@@ -1,0 +1,48 @@
+import type { ManifestOptions } from 'vite-plugin-pwa';
+
+export const DEFAULT_BASE_PATH = '/translation-website/';
+
+const SAFE_PATH = /^\/(?:[A-Za-z0-9._~-]+\/)*$/;
+
+/**
+ * Normalise and validate a public base path. GitHub Pages project sites live
+ * under /<repo-name>/ (the default); Cloudflare Pages serves from '/'.
+ */
+export function resolveBasePath(input: string | undefined): string {
+  const raw = input?.trim() ?? '';
+  if (raw === '') {
+    return DEFAULT_BASE_PATH;
+  }
+  const withLeading = raw.startsWith('/') ? raw : `/${raw}`;
+  const path = withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+  if (!SAFE_PATH.test(path) || path.split('/').some((part) => part === '..' || part === '.')) {
+    throw new Error(`Invalid BASE_PATH: ${JSON.stringify(input)}`);
+  }
+  return path;
+}
+
+/**
+ * Public path the app is served from, set at build time with the BASE_PATH
+ * environment variable. Every asset URL and the PWA scope include it.
+ */
+export const BASE_PATH = resolveBasePath(process.env['BASE_PATH']);
+
+export const THEME_COLOR = '#0f172a';
+
+export const pwaManifest: Partial<ManifestOptions> = {
+  name: 'Live Translator',
+  short_name: 'Translator',
+  description: 'Offline Chinese (Mandarin and Cantonese) to English live translation.',
+  lang: 'en',
+  display: 'standalone',
+  orientation: 'portrait',
+  start_url: BASE_PATH,
+  scope: BASE_PATH,
+  theme_color: THEME_COLOR,
+  background_color: THEME_COLOR,
+  icons: [
+    { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
+};
