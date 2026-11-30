@@ -25,6 +25,12 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run test
+      # Speech engine + models (about 250 MB) are fetched at build time, not stored in git.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/sherpa
+          key: sherpa-${{ hashFiles('scripts/fetch-models.mjs') }}
+      - run: npm run models
       - run: npm run build
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
@@ -66,6 +72,13 @@ jobs:
           cache: npm
       - if: env.HAS_CLOUDFLARE == 'true'
         run: npm ci
+      - if: env.HAS_CLOUDFLARE == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .cache/sherpa
+          key: sherpa-${{ hashFiles('scripts/fetch-models.mjs') }}
+      - if: env.HAS_CLOUDFLARE == 'true'
+        run: npm run models
       # Cloudflare serves the site from the domain root.
       - if: env.HAS_CLOUDFLARE == 'true'
         run: npm run build

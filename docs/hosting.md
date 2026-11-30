@@ -50,18 +50,17 @@ Only revisit 2 or 3 if Phase 1 shows the single-thread build is too slow.
 
 ## Large model files
 
-GitHub blocks files over 100 MB in git (warns over 50 MB), and a Pages site
-should stay under ~1 GB. The SenseVoice int8 model is roughly 230 MB, so it
-cannot be committed as a normal file. Phase 1/5 options:
+GitHub blocks files over 100 MB in git, GitHub Pages caps a site at about 1 GB,
+and Cloudflare Pages caps a single file at 25 MiB. The SenseVoice model package
+is 240 MB, so it is never committed:
 
-- Split model files into < 50 MB chunks committed to the repo (or downloaded at
-  build time in the workflow) and reassembled by the downloader, which already
-  verifies per-file SHA-256.
-- Download models at workflow build time from Hugging Face / GitHub Releases into
-  `dist/models/` so they are served same-origin without living in git history.
-  Note that Pages also caps a single deployed file at 100 MB, so chunking is
-  still needed for the largest files.
-- Git LFS is **not** served by Pages, so it is not an option on its own.
-- Cloudflare Pages caps a single file at **25 MiB** (20,000 files per deploy),
-  so on Cloudflare the chunks must be under 25 MiB. Chunking at ~20 MiB works on
-  both hosts.
+- `npm run models` (`scripts/fetch-models.mjs`) downloads the pinned sherpa-onnx
+  release, verifies its SHA-256, and writes `public/sherpa/`: the runtime, the
+  model package split into 20 MiB parts, and a `manifest.json` with the size and
+  SHA-256 of every file.
+- The deploy workflow runs it before `npm run build` and caches the download.
+- In the app, the speech worker fetches the parts, verifies each hash, stores
+  them in the Cache API (`sherpa-models-v1`) and joins them in memory. Later
+  starts read from the cache and work offline.
+
+Git LFS is not served by Pages, so it is not an option.

@@ -15,11 +15,14 @@ export default defineConfig({
       manifest: pwaManifest,
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        // Model files are large and are cached by the model downloader instead.
+        globIgnores: ['sherpa/**'],
         navigateFallback: `${BASE_PATH}index.html`,
         cleanupOutdatedCaches: true,
       },
     }),
   ],
+  worker: { format: 'es' },
   define: {
     __APP_VERSION__: JSON.stringify(process.env['npm_package_version'] ?? '0.0.0'),
   },

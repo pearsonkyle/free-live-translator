@@ -18,3 +18,13 @@ describe('App', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/online|offline/i);
   });
 });
+
+describe('App navigation', () => {
+  it('links to the speech test', () => {
+    render(<App />);
+    expect(screen.getByRole('link', { name: /open speech test/i })).toHaveAttribute(
+      'href',
+      '#spike',
+    );
+  });
+});

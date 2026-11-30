@@ -9,6 +9,7 @@ Live site: https://pearsonkyle.github.io/translation-website/
 
 ```sh
 npm ci
+npm run models   # one-time: download the speech engine + model (about 166 MB)
 npm run dev      # http://localhost:5173/translation-website/
 npm run test     # Vitest + React Testing Library
 npm run lint     # ESLint + Prettier check
