@@ -1,0 +1,6 @@
+# Cross-origin isolation for the threaded sherpa-onnx WASM build.
+# Honoured by Cloudflare Pages and Netlify. GitHub Pages IGNORES this file,
+# so on GitHub Pages the app runs the single-thread WASM build (see docs/hosting.md).
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
