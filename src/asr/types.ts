@@ -1,0 +1,50 @@
+import type { LanguageCode } from './language';
+
+/** Messages from the page to the ASR worker. */
+export type WorkerRequest =
+  | { type: 'init'; baseUrl: string }
+  | { type: 'audio'; samples: Float32Array }
+  | { type: 'flush' }
+  | { type: 'reset' };
+
+export const PROGRESS_STAGES = ['download', 'init'] as const;
+export type ProgressStage = (typeof PROGRESS_STAGES)[number];
+
+export interface ProgressMessage {
+  type: 'progress';
+  stage: ProgressStage;
+  loaded: number;
+  total: number;
+}
+
+export interface ReadyMessage {
+  type: 'ready';
+  /** Total time from init request to ready. */
+  loadMs: number;
+  downloadMs: number;
+  initMs: number;
+  /** WebAssembly heap size after the models are loaded. */
+  heapBytes: number;
+  modelBytes: number;
+  fromCache: boolean;
+  version: string;
+}
+
+export interface UtteranceMessage {
+  type: 'utterance';
+  text: string;
+  lang: LanguageCode;
+  /** Offset of the utterance from the start of listening. */
+  startSec: number;
+  durationSec: number;
+  decodeMs: number;
+  rtf: number;
+}
+
+/** Messages from the ASR worker to the page. */
+export type WorkerResponse =
+  | ProgressMessage
+  | ReadyMessage
+  | UtteranceMessage
+  | { type: 'speech'; active: boolean }
+  | { type: 'error'; message: string };

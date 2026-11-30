@@ -1,0 +1,105 @@
+import { isLanguageCode } from '../asr/language';
+import {
+  PROGRESS_STAGES,
+  type ProgressStage,
+  type WorkerRequest,
+  type WorkerResponse,
+} from '../asr/types';
+
+/** Longest audio message accepted by the worker (60 s at 16 kHz). */
+const MAX_AUDIO_SAMPLES = 16000 * 60;
+const MAX_TEXT_LENGTH = 20000;
+const SAFE_BASE_URL = /^\/(?:[A-Za-z0-9._~-]+\/)*$/;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+}
+
+function isText(value: unknown): value is string {
+  return typeof value === 'string' && value.length <= MAX_TEXT_LENGTH;
+}
+
+/** A same-origin absolute directory path such as "/translation-website/sherpa/". */
+export function isSafeBaseUrl(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    SAFE_BASE_URL.test(value) &&
+    !value.split('/').some((part) => part === '..' || part === '.')
+  );
+}
+
+/** Validates a message arriving in the ASR worker. Returns null if malformed. */
+export function parseWorkerRequest(msg: unknown): WorkerRequest | null {
+  if (!isRecord(msg)) {
+    return null;
+  }
+  switch (msg['type']) {
+    case 'init':
+      return isSafeBaseUrl(msg['baseUrl']) ? { type: 'init', baseUrl: msg['baseUrl'] } : null;
+    case 'audio': {
+      const samples = msg['samples'];
+      return samples instanceof Float32Array &&
+        samples.length > 0 &&
+        samples.length <= MAX_AUDIO_SAMPLES
+        ? { type: 'audio', samples }
+        : null;
+    }
+    case 'flush':
+      return { type: 'flush' };
+    case 'reset':
+      return { type: 'reset' };
+    default:
+      return null;
+  }
+}
+
+/** Validates a message arriving from the ASR worker. Returns null if malformed. */
+export function parseWorkerResponse(msg: unknown): WorkerResponse | null {
+  if (!isRecord(msg)) {
+    return null;
+  }
+  switch (msg['type']) {
+    case 'progress': {
+      const { stage, loaded, total } = msg;
+      return typeof stage === 'string' &&
+        (PROGRESS_STAGES as readonly string[]).includes(stage) &&
+        isCount(loaded) &&
+        isCount(total)
+        ? { type: 'progress', stage: stage as ProgressStage, loaded, total }
+        : null;
+    }
+    case 'ready': {
+      const { loadMs, downloadMs, initMs, heapBytes, modelBytes, fromCache, version } = msg;
+      return isCount(loadMs) &&
+        isCount(downloadMs) &&
+        isCount(initMs) &&
+        isCount(heapBytes) &&
+        isCount(modelBytes) &&
+        typeof fromCache === 'boolean' &&
+        isText(version)
+        ? { type: 'ready', loadMs, downloadMs, initMs, heapBytes, modelBytes, fromCache, version }
+        : null;
+    }
+    case 'utterance': {
+      const { text, lang, startSec, durationSec, decodeMs, rtf } = msg;
+      return isText(text) &&
+        isLanguageCode(lang) &&
+        isCount(startSec) &&
+        isCount(durationSec) &&
+        isCount(decodeMs) &&
+        isCount(rtf)
+        ? { type: 'utterance', text, lang, startSec, durationSec, decodeMs, rtf }
+        : null;
+    }
+    case 'speech':
+      return typeof msg['active'] === 'boolean' ? { type: 'speech', active: msg['active'] } : null;
+    case 'error':
+      return isText(msg['message']) ? { type: 'error', message: msg['message'] } : null;
+    default:
+      return null;
+  }
+}

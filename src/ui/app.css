@@ -49,3 +49,139 @@ body,
   opacity: 0.6;
   font-size: 0.875rem;
 }
+
+a.button,
+button {
+  font: inherit;
+  font-weight: 600;
+  color: #0f172a;
+  background: #38bdf8;
+  border: 0;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  min-height: 44px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.stop {
+  background: #f87171;
+}
+
+.spike {
+  width: 100%;
+  max-width: 40rem;
+  text-align: left;
+}
+
+.spike h2 {
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 0.75rem 0;
+}
+
+.hint {
+  opacity: 0.7;
+  text-align: center;
+}
+
+.warning,
+.error {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #7f1d1d;
+}
+
+.warning {
+  background: #92400e;
+}
+
+.bar {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: #38bdf8;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.stats dt {
+  opacity: 0.7;
+}
+
+.stats dd {
+  margin: 0;
+}
+
+.report {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+
+.transcript {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.transcript li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #1e293b;
+}
+
+.badge {
+  justify-self: start;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #475569;
+}
+
+.badge.lang-zh {
+  background: #b91c1c;
+}
+
+.badge.lang-yue {
+  background: #7e22ce;
+}
+
+.badge.lang-en {
+  background: #1d4ed8;
+}
+
+.transcript .text {
+  font-size: 1.25rem;
+}
+
+.timing {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
