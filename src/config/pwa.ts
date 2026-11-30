@@ -1,10 +1,31 @@
 import type { ManifestOptions } from 'vite-plugin-pwa';
 
+export const DEFAULT_BASE_PATH = '/translation-website/';
+
+const SAFE_PATH = /^\/(?:[A-Za-z0-9._~-]+\/)*$/;
+
 /**
- * Public path the app is served from. GitHub Pages project sites live under
- * /<repo-name>/, so every asset URL and the PWA scope must include it.
+ * Normalise and validate a public base path. GitHub Pages project sites live
+ * under /<repo-name>/ (the default); Cloudflare Pages serves from '/'.
  */
-export const BASE_PATH = '/translation-website/';
+export function resolveBasePath(input: string | undefined): string {
+  const raw = input?.trim() ?? '';
+  if (raw === '') {
+    return DEFAULT_BASE_PATH;
+  }
+  const withLeading = raw.startsWith('/') ? raw : `/${raw}`;
+  const path = withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+  if (!SAFE_PATH.test(path) || path.split('/').some((part) => part === '..' || part === '.')) {
+    throw new Error(`Invalid BASE_PATH: ${JSON.stringify(input)}`);
+  }
+  return path;
+}
+
+/**
+ * Public path the app is served from, set at build time with the BASE_PATH
+ * environment variable. Every asset URL and the PWA scope include it.
+ */
+export const BASE_PATH = resolveBasePath(process.env['BASE_PATH']);
 
 export const THEME_COLOR = '#0f172a';
 

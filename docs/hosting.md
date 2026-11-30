@@ -1,13 +1,30 @@
-# Hosting notes (GitHub Pages)
+# Hosting notes
 
-The app is hosted on GitHub Pages at `https://pearsonkyle.github.io/translation-website/`.
+Primary host: GitHub Pages at `https://pearsonkyle.github.io/translation-website/`.
+Optional second host: Cloudflare Pages at `https://translation-website.pages.dev/`.
+Both deploy from `.github/workflows/deploy.yml` on every push to `main`.
+
+## Cloudflare Pages setup
+
+The `deploy-cloudflare` job is skipped until both repository secrets exist:
+
+1. Cloudflare dashboard → My Profile → API Tokens → Create Token → Create Custom
+   Token. Permission: **Account · Cloudflare Pages · Edit**, scoped to your account.
+2. Copy the Account ID from the Workers & Pages overview.
+3. GitHub → Settings → Secrets and variables → Actions → add
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+The job builds with `BASE_PATH=/`, creates the `translation-website` Pages
+project if it does not exist, and deploys `dist/`. Cloudflare honours
+`public/_headers`, so the site there is cross-origin isolated.
 
 ## Base path
 
-GitHub Pages serves project sites under `/<repo>/`. `BASE_PATH` in
-`src/config/pwa.ts` is the single source of truth; Vite `base`, the PWA
-`start_url`/`scope` and the Workbox navigate fallback all derive from it. If
-the repo is renamed or a custom domain is added, change it there.
+GitHub Pages serves project sites under `/<repo>/`; Cloudflare serves from `/`.
+`BASE_PATH` in `src/config/pwa.ts` is the single source of truth (default
+`/translation-website/`, override with the `BASE_PATH` env var at build time);
+Vite `base`, the PWA `start_url`/`scope` and the Workbox navigate fallback all
+derive from it.
 
 ## No custom headers → no cross-origin isolation
 
@@ -45,3 +62,6 @@ cannot be committed as a normal file. Phase 1/5 options:
   Note that Pages also caps a single deployed file at 100 MB, so chunking is
   still needed for the largest files.
 - Git LFS is **not** served by Pages, so it is not an option on its own.
+- Cloudflare Pages caps a single file at **25 MiB** (20,000 files per deploy),
+  so on Cloudflare the chunks must be under 25 MiB. Chunking at ~20 MiB works on
+  both hosts.

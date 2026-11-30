@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE_PATH, pwaManifest } from '../../src/config/pwa';
+import { BASE_PATH, pwaManifest, resolveBasePath } from '../../src/config/pwa';
 
 const root = resolve(__dirname, '../..');
 
@@ -39,5 +39,27 @@ describe('index.html', () => {
 
   it('ships an apple-touch-icon file', () => {
     expect(existsSync(resolve(root, 'public/icons/apple-touch-icon.png'))).toBe(true);
+  });
+});
+
+describe('resolveBasePath', () => {
+  it('defaults to the GitHub Pages subpath', () => {
+    expect(resolveBasePath(undefined)).toBe('/translation-website/');
+    expect(resolveBasePath('')).toBe('/translation-website/');
+  });
+
+  it('accepts root for hosts that serve from /', () => {
+    expect(resolveBasePath('/')).toBe('/');
+  });
+
+  it('adds missing leading and trailing slashes', () => {
+    expect(resolveBasePath('app')).toBe('/app/');
+    expect(resolveBasePath('/app')).toBe('/app/');
+  });
+
+  it('rejects unsafe values', () => {
+    expect(() => resolveBasePath('https://evil.example/')).toThrow();
+    expect(() => resolveBasePath('/a/../b/')).toThrow();
+    expect(() => resolveBasePath('/a b/')).toThrow();
   });
 });
