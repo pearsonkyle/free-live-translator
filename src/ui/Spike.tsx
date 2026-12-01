@@ -9,14 +9,21 @@ import {
   type JSX,
 } from 'react';
 import { languageLabel, needsTranslation } from '../asr/language';
-import { summarise } from '../asr/metrics';
 import type { ReadyMessage, UtteranceMessage, WorkerRequest } from '../asr/types';
 import type { CaptureHandle, CaptureOptions } from '../audio/capture';
 import { safeLocalStorage, SessionMarker } from '../lib/sessionMarker';
 import { parseMtResponse, parseWorkerResponse } from '../lib/validate';
 import { prepareForTranslation } from '../mt/normalize';
 import { MAX_SOURCE_LENGTH, type MtReadyMessage, type MtRequest } from '../mt/types';
-import { buildReport, formatDuration, type TranslationStats } from './spikeReport';
+import {
+  EMPTY_STATS,
+  addTranslation,
+  addUtterance,
+  timingSummary,
+  translationStats,
+  type SessionStats,
+} from './sessionStats';
+import { buildReport, formatDuration } from './spikeReport';
 
 export interface WorkerLike<TRequest = WorkerRequest> {
   postMessage: (message: TRequest, transfer?: Transferable[]) => void;
@@ -63,7 +70,12 @@ interface State {
   /** First-use download of the English to Chinese model. */
   reverseProgress: { loaded: number; total: number } | null;
   mtReady: MtReadyMessage | null;
+  /** Newest first, at most MAX_ROWS. */
   rows: Row[];
+  /** Totals for the whole session, including rows already trimmed. */
+  stats: SessionStats;
+  /** True once old rows have been dropped from the screen. */
+  trimmed: boolean;
   speaking: boolean;
   errors: string[];
   inputSampleRate: number | null;
@@ -96,12 +108,19 @@ const INITIAL: State = {
   reverseProgress: null,
   mtReady: null,
   rows: [],
+  stats: EMPTY_STATS,
+  trimmed: false,
   speaking: false,
   errors: [],
   inputSampleRate: null,
 };
 
 const MAX_ERRORS = 20;
+/**
+ * Lines kept on screen. A long session would otherwise grow the page without
+ * limit: about an hour of steady talk fits, older lines are removed.
+ */
+export const MAX_ROWS = 300;
 const MB = 1048576;
 
 function withError(state: State, message: string): string[] {
@@ -138,10 +157,16 @@ function reducer(state: State, action: Action): State {
         errors: withError(state, `Translation: ${action.message}`),
       };
     case 'row':
-      return { ...state, rows: [...state.rows, action.row] };
+      return {
+        ...state,
+        rows: [action.row, ...state.rows].slice(0, MAX_ROWS),
+        trimmed: state.trimmed || state.rows.length >= MAX_ROWS,
+        stats: action.row.utterance ? addUtterance(state.stats, action.row.utterance) : state.stats,
+      };
     case 'translation':
       return {
         ...state,
+        stats: addTranslation(state.stats, action.translation),
         // A typed row that failed ends any download shown for its model.
         reverseProgress:
           action.translation.status === 'failed' &&
@@ -219,24 +244,6 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-function translationStats(rows: readonly Row[]): TranslationStats {
-  let done = 0;
-  let skipped = 0;
-  let failed = 0;
-  let totalMs = 0;
-  for (const { translation } of rows) {
-    if (translation.status === 'done') {
-      done += 1;
-      totalMs += translation.ms;
-    } else if (translation.status === 'skipped') {
-      skipped += 1;
-    } else if (translation.status === 'failed') {
-      failed += 1;
-    }
-  }
-  return { done, skipped, failed, meanMs: done > 0 ? totalMs / done : 0 };
-}
-
 const TRANSLATION_NOTES: Record<Exclude<Translation['status'], 'none' | 'done'>, string> = {
   pending: 'Translating…',
   skipped: 'Translation skipped (fell behind)',
@@ -288,21 +295,22 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     };
   }, []);
 
-  // Keep the newest line in view, unless the reader has scrolled up to an older one.
-  const rowCount = state.rows.length;
+  // The newest line is at the top. Keep it in view, unless the reader has
+  // scrolled down to an older one.
+  const newestId = state.rows[0]?.id;
   useEffect(() => {
-    const last = transcriptRef.current?.lastElementChild;
-    if (!last || typeof last.scrollIntoView !== 'function') {
+    const first = transcriptRef.current?.firstElementChild;
+    if (!first || typeof first.scrollIntoView !== 'function') {
       return;
     }
-    const previous = last.previousElementSibling;
+    const previous = first.nextElementSibling;
     if (previous === null || isInView(previous)) {
-      last.scrollIntoView({
+      first.scrollIntoView({
         block: 'nearest',
         behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       });
     }
-  }, [rowCount]);
+  }, [newestId]);
 
   const listening = state.status === 'listening';
 
@@ -533,12 +541,8 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     workerRef.current?.postMessage({ type: 'configure', noisy: next });
   }, []);
 
-  const utterances = useMemo(
-    () => state.rows.flatMap((row) => (row.utterance ? [row.utterance] : [])),
-    [state.rows],
-  );
-  const summary = useMemo(() => summarise(utterances), [utterances]);
-  const mtStats = useMemo(() => translationStats(state.rows), [state.rows]);
+  const summary = useMemo(() => timingSummary(state.stats), [state.stats]);
+  const mtStats = useMemo(() => translationStats(state.stats), [state.stats]);
 
   const report = useMemo(
     () =>
@@ -553,13 +557,14 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
         noisy,
         ready: state.ready,
         listeningSec,
-        utterances,
+        summary,
+        languages: state.stats.languages,
         mt: state.mtReady,
         translations: mtStats,
         previousCrashSec,
         errors: state.errors,
       }),
-    [state, utterances, mtStats, listeningSec, previousCrashSec, noisy],
+    [state, summary, mtStats, listeningSec, previousCrashSec, noisy],
   );
 
   const copyReport = useCallback(async (): Promise<void> => {
@@ -774,6 +779,12 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
             </li>
           ))}
         </ol>
+        {state.trimmed && (
+          <p className="hint">
+            Showing the latest {MAX_ROWS} lines. Older lines are removed to keep long sessions
+            running.
+          </p>
+        )}
       </div>
     </section>
   );

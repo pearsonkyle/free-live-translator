@@ -45,7 +45,9 @@ function readField(result: unknown, key: string): unknown {
 
 /** Cuts a 16 kHz stream into utterances with the VAD and decodes each one. */
 export class Segmenter {
-  private pending = new Float32Array(0);
+  /** One VAD window, reused: audio arrives ten times a second for hours. */
+  private readonly window = new Float32Array(VAD_WINDOW);
+  private filled = 0;
   private speaking = false;
   private readonly now: () => number;
 
@@ -58,17 +60,20 @@ export class Segmenter {
   }
 
   push(samples: Float32Array): void {
-    const joined = new Float32Array(this.pending.length + samples.length);
-    joined.set(this.pending);
-    joined.set(samples, this.pending.length);
     let offset = 0;
-    while (offset + VAD_WINDOW <= joined.length) {
-      this.vad.acceptWaveform(joined.subarray(offset, offset + VAD_WINDOW));
-      offset += VAD_WINDOW;
-      this.reportSpeech();
-      this.drain();
+    while (offset < samples.length) {
+      const take = Math.min(VAD_WINDOW - this.filled, samples.length - offset);
+      this.window.set(samples.subarray(offset, offset + take), this.filled);
+      this.filled += take;
+      offset += take;
+      if (this.filled === VAD_WINDOW) {
+        this.filled = 0;
+        // The VAD copies the window into its own memory before returning.
+        this.vad.acceptWaveform(this.window);
+        this.reportSpeech();
+        this.drain();
+      }
     }
-    this.pending = joined.slice(offset);
   }
 
   /** Force the VAD to close any open speech segment and decode it. */
@@ -82,13 +87,13 @@ export class Segmenter {
   setVad(vad: VadLike): void {
     this.vad.free?.();
     this.vad = vad;
-    this.pending = new Float32Array(0);
+    this.filled = 0;
     this.speaking = false;
   }
 
   reset(): void {
     this.vad.reset();
-    this.pending = new Float32Array(0);
+    this.filled = 0;
     this.speaking = false;
   }
 

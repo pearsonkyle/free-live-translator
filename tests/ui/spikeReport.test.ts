@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { summarise } from '../../src/asr/metrics';
 import { buildReport, type SpikeSnapshot } from '../../src/ui/spikeReport';
 
 const snapshot: SpikeSnapshot = {
@@ -19,26 +20,12 @@ const snapshot: SpikeSnapshot = {
     version: '1.12.20',
   },
   listeningSec: 605,
-  utterances: [
-    {
-      type: 'utterance',
-      text: '你好',
-      lang: 'zh',
-      startSec: 1,
-      durationSec: 2,
-      decodeMs: 400,
-      rtf: 0.2,
-    },
-    {
-      type: 'utterance',
-      text: '早晨',
-      lang: 'yue',
-      startSec: 5,
-      durationSec: 4,
-      decodeMs: 1200,
-      rtf: 0.3,
-    },
-  ],
+  // One 2 s Mandarin utterance decoded in 400 ms, one 4 s Cantonese in 1200 ms.
+  summary: summarise([
+    { durationSec: 2, decodeMs: 400 },
+    { durationSec: 4, decodeMs: 1200 },
+  ]),
+  languages: { zh: 1, yue: 1 },
   mt: { type: 'ready', loadMs: 6500, modelBytes: 128 * 1048576, fromCache: true },
   translations: { done: 2, skipped: 1, failed: 0, meanMs: 345.4 },
   previousCrashSec: 120,
@@ -81,7 +68,8 @@ describe('buildReport', () => {
       ...snapshot,
       ready: null,
       mt: null,
-      utterances: [],
+      summary: summarise([]),
+      languages: {},
       previousCrashSec: null,
       errors: [],
     });

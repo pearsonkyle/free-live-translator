@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkerRequest } from '../../src/asr/types';
 import type { MtRequest } from '../../src/mt/types';
-import { Spike, type SpikeDeps, type WorkerLike } from '../../src/ui/Spike';
+import { MAX_ROWS, Spike, type SpikeDeps, type WorkerLike } from '../../src/ui/Spike';
 
 class FakeWorker<T = WorkerRequest> implements WorkerLike<T> {
   onmessage: ((event: MessageEvent<unknown>) => void) | null = null;
@@ -356,5 +356,59 @@ describe('Spike', () => {
       direction: 'zh-en',
     });
     expect(screen.getByText('佢喺边度？')).toBeInTheDocument();
+  });
+
+  it('shows the newest block first', async () => {
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    mt.emit(MT_READY);
+    const utterance = {
+      type: 'utterance',
+      lang: 'zh',
+      startSec: 0,
+      durationSec: 1,
+      decodeMs: 200,
+      rtf: 0.2,
+    };
+    worker.emit({ ...utterance, text: '第一句' });
+    worker.emit({ ...utterance, text: '第二句' });
+    await userEvent.type(screen.getByLabelText(/type english/i), 'Thanks');
+    await userEvent.click(screen.getByRole('button', { name: /show in chinese/i }));
+    const items = screen.getAllByRole('listitem');
+    expect(items.map((item) => item.textContent)).toEqual([
+      expect.stringContaining('Thanks'),
+      expect.stringContaining('第二句'),
+      expect.stringContaining('第一句'),
+    ]);
+  });
+
+  it('keeps only recent blocks on screen but counts the whole session', async () => {
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    mt.emit(MT_READY);
+    const total = MAX_ROWS + 5;
+    for (let i = 0; i < total; i++) {
+      worker.emit({
+        type: 'utterance',
+        text: `句子${String(i)}。`,
+        lang: 'zh',
+        startSec: i,
+        durationSec: 1,
+        decodeMs: 200,
+        rtf: 0.2,
+      });
+      mt.emit({ type: 'translation', id: i, text: `Sentence ${String(i)}.`, ms: 100 });
+    }
+    const items = screen.getAllByRole('listitem');
+    expect(items).toHaveLength(MAX_ROWS);
+    expect(items[0]).toHaveTextContent(`句子${String(total - 1)}。`);
+    expect(screen.queryByText('句子0。')).toBeNull();
+    expect(screen.getByText(String(total))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`${String(total)} done, mean 100 ms`))).toBeInTheDocument();
+    expect(screen.getByText(/older lines are removed/i)).toBeInTheDocument();
   });
 });
