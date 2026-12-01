@@ -34,9 +34,8 @@ The cost is decoding 0.3 s more audio per segment, about 5% more work.
 
 ## Not changed yet
 
-- The 5 s cut: cutting at 8 s instead lowers CER further (about 6.4% with the
-  lead-in in an offline replica) but delays the finished line by up to 3 s
-  during long speech.
+- The 5 s cut: an 8 s cut with the lead-in scored 7.07% against 7.08%, so it is
+  not worth the longer wait for the finished line.
 - Fixing the recogniser's language to Chinese would remove wrong English,
   Japanese and Korean tags, at the cost of real English speech and the
   automatic Mandarin/Cantonese label.
