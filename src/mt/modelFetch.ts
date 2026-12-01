@@ -4,6 +4,12 @@ import type { MtManifest } from '../models/mtManifest';
 export interface ManifestFetchOptions extends DownloadOptions {
   /** Origin the app is served from, e.g. "https://example.org". */
   origin: string;
+  /**
+   * Called when a listed file cannot be downloaded. transformers.js swallows
+   * the rejection and reports "file was not found locally", so this is the
+   * only way to learn the real cause.
+   */
+  onError?: (error: Error) => void;
 }
 
 const CONTENT_TYPES: Record<string, string> = {
@@ -66,7 +72,14 @@ export function createManifestFetch(
         },
       });
     }
-    const { buffer } = await assembleParts({ size: file.size, parts: file.parts }, options);
+    let buffer: ArrayBuffer;
+    try {
+      ({ buffer } = await assembleParts({ size: file.size, parts: file.parts }, options));
+    } catch (error) {
+      const failure = error instanceof Error ? error : new Error(String(error));
+      options.onError?.(failure);
+      throw failure;
+    }
     return new Response(buffer, {
       status: 200,
       headers: { 'Content-Type': contentType, 'Content-Length': String(file.size) },

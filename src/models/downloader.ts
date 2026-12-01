@@ -16,7 +16,19 @@ export interface DownloadOptions {
   onProgress?: (deltaBytes: number) => void;
   /** How many parts to download at the same time (default 4). */
   concurrency?: number;
+  /** Waits between retries (injectable for tests). */
+  sleep?: (ms: number) => Promise<void>;
 }
+
+/** Network downloads are tried this many times before giving up. */
+export const MAX_ATTEMPTS = 3;
+const RETRY_BASE_MS = 500;
+
+/** An HTTP status that will not get better by asking again (e.g. 404). */
+class PermanentDownloadError extends Error {}
+
+const defaultSleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
 
 const DEFAULT_CONCURRENCY = 4;
 
@@ -67,6 +79,69 @@ async function readWithProgress(
   return out.buffer;
 }
 
+/** One network attempt: fetch, read fully, and check size and hash. */
+async function downloadOnce(
+  entry: FileEntry,
+  url: string,
+  options: DownloadOptions,
+  onProgress: (deltaBytes: number) => void,
+): Promise<ArrayBuffer> {
+  const fetchFn = options.fetchFn ?? ((u: string) => fetch(u));
+  const response = await fetchFn(url);
+  if (!response.ok) {
+    const message = `Download failed (${String(response.status)}) for ${entry.path}`;
+    throw response.status >= 400 &&
+      response.status < 500 &&
+      response.status !== 408 &&
+      response.status !== 429
+      ? new PermanentDownloadError(message)
+      : new Error(message);
+  }
+  const buffer = await readWithProgress(response, entry.size, onProgress);
+  if ((await sha256Hex(buffer)) !== entry.sha256) {
+    throw new Error(`Hash mismatch for ${entry.path}`);
+  }
+  return buffer;
+}
+
+/**
+ * Mobile connections drop requests and truncate responses; one failed part
+ * must not fail a 370 MB model load. Retries with backoff, and takes back the
+ * progress reported by a failed attempt so the total stays accurate.
+ */
+async function downloadWithRetry(
+  entry: FileEntry,
+  url: string,
+  options: DownloadOptions,
+): Promise<ArrayBuffer> {
+  const sleep = options.sleep ?? defaultSleep;
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    let reported = 0;
+    try {
+      return await downloadOnce(entry, url, options, (delta) => {
+        reported += delta;
+        options.onProgress?.(delta);
+      });
+    } catch (error) {
+      if (reported > 0) {
+        options.onProgress?.(-reported);
+      }
+      if (error instanceof PermanentDownloadError) {
+        throw error;
+      }
+      lastError = error;
+      if (attempt < MAX_ATTEMPTS) {
+        await sleep(RETRY_BASE_MS * 2 ** (attempt - 1));
+      }
+    }
+  }
+  const reason = lastError instanceof Error ? lastError.message : String(lastError);
+  throw new Error(
+    `Could not download ${entry.path} after ${String(MAX_ATTEMPTS)} attempts: ${reason}`,
+  );
+}
+
 /**
  * Returns one file's bytes, from the cache when possible. Network downloads
  * are checked against the manifest's size and SHA-256 before being cached.
@@ -84,15 +159,7 @@ export async function fetchVerified(
       return { buffer, fromCache: true };
     }
   }
-  const fetchFn = options.fetchFn ?? ((u: string) => fetch(u));
-  const response = await fetchFn(url);
-  if (!response.ok) {
-    throw new Error(`Download failed (${String(response.status)}) for ${entry.path}`);
-  }
-  const buffer = await readWithProgress(response, entry.size, options.onProgress);
-  if ((await sha256Hex(buffer)) !== entry.sha256) {
-    throw new Error(`Hash mismatch for ${entry.path}`);
-  }
+  const buffer = await downloadWithRetry(entry, url, options);
   await options.cache?.put(
     url,
     new Response(buffer, { headers: { 'Content-Length': String(entry.size) } }),

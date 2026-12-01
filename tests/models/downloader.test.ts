@@ -29,6 +29,7 @@ function memoryCache(): CacheLike & { store: Map<string, Uint8Array<ArrayBuffer>
 }
 
 const BASE = '/app/sherpa/';
+const noSleep = (): Promise<void> => Promise.resolve();
 
 describe('fetchVerified', () => {
   it('downloads, verifies, caches and reports progress', async () => {
@@ -52,7 +53,7 @@ describe('fetchVerified', () => {
     const cache = memoryCache();
     cache.store.set('/app/sherpa/a.bin', body);
     const fetchFn = vi.fn();
-    const result = await fetchVerified(e, { baseUrl: BASE, cache, fetchFn });
+    const result = await fetchVerified(e, { baseUrl: BASE, cache, fetchFn, sleep: noSleep });
     expect(result.fromCache).toBe(true);
     expect(fetchFn).not.toHaveBeenCalled();
   });
@@ -63,7 +64,7 @@ describe('fetchVerified', () => {
     const cache = memoryCache();
     cache.store.set('/app/sherpa/a.bin', bytes(7, 0));
     const fetchFn = vi.fn(() => Promise.resolve(new Response(body)));
-    const result = await fetchVerified(e, { baseUrl: BASE, cache, fetchFn });
+    const result = await fetchVerified(e, { baseUrl: BASE, cache, fetchFn, sleep: noSleep });
     expect(result.fromCache).toBe(false);
     expect(cache.store.get('/app/sherpa/a.bin')?.length).toBe(100);
   });
@@ -72,7 +73,9 @@ describe('fetchVerified', () => {
     const e = entry('a.bin', bytes(100, 4));
     const cache = memoryCache();
     const fetchFn = vi.fn(() => Promise.resolve(new Response(bytes(100, 5))));
-    await expect(fetchVerified(e, { baseUrl: BASE, cache, fetchFn })).rejects.toThrow(/hash/i);
+    await expect(
+      fetchVerified(e, { baseUrl: BASE, cache, fetchFn, sleep: noSleep }),
+    ).rejects.toThrow(/hash/i);
     expect(cache.store.size).toBe(0);
   });
 
@@ -80,7 +83,7 @@ describe('fetchVerified', () => {
     const e = entry('a.bin', bytes(100, 6));
     const fetchFn = vi.fn(() => Promise.resolve(new Response(bytes(99, 6))));
     await expect(
-      fetchVerified(e, { baseUrl: BASE, cache: memoryCache(), fetchFn }),
+      fetchVerified(e, { baseUrl: BASE, cache: memoryCache(), fetchFn, sleep: noSleep }),
     ).rejects.toThrow(/size/i);
   });
 
@@ -88,7 +91,7 @@ describe('fetchVerified', () => {
     const e = entry('a.bin', bytes(10, 7));
     const fetchFn = vi.fn(() => Promise.resolve(new Response('nope', { status: 404 })));
     await expect(
-      fetchVerified(e, { baseUrl: BASE, cache: memoryCache(), fetchFn }),
+      fetchVerified(e, { baseUrl: BASE, cache: memoryCache(), fetchFn, sleep: noSleep }),
     ).rejects.toThrow(/404/);
   });
 
@@ -101,6 +104,92 @@ describe('fetchVerified', () => {
       fetchFn,
     });
     expect(result.buffer.byteLength).toBe(64);
+  });
+});
+
+describe('fetchVerified retries', () => {
+  const noWait = (): Promise<void> => Promise.resolve();
+
+  it('retries a network failure and then succeeds', async () => {
+    const body = bytes(200, 1);
+    let calls = 0;
+    const fetchFn = vi.fn(() =>
+      ++calls < 3
+        ? Promise.reject(new TypeError('Load failed'))
+        : Promise.resolve(new Response(body)),
+    );
+    const sleep = vi.fn<(ms: number) => Promise<void>>(noWait);
+    const result = await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache: null,
+      fetchFn,
+      sleep,
+    });
+    expect(result.buffer.byteLength).toBe(200);
+    expect(fetchFn).toHaveBeenCalledTimes(3);
+    expect(sleep.mock.calls.map((c) => c[0])).toEqual([500, 1000]);
+  });
+
+  it('retries a truncated download and a server error', async () => {
+    const body = bytes(200, 2);
+    const responses = [
+      new Response(body.subarray(0, 50)),
+      new Response(null, { status: 503 }),
+      new Response(body),
+    ];
+    const fetchFn = vi.fn(() =>
+      Promise.resolve(responses.shift() ?? new Response(null, { status: 500 })),
+    );
+    const result = await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache: null,
+      fetchFn,
+      sleep: noWait,
+    });
+    expect(new Uint8Array(result.buffer)).toEqual(body);
+  });
+
+  it('does not double-count progress from a failed attempt', async () => {
+    const body = bytes(200, 3);
+    const responses = [new Response(body.subarray(0, 120)), new Response(body)];
+    const fetchFn = vi.fn(() => Promise.resolve(responses.shift() ?? new Response(body)));
+    let total = 0;
+    await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache: null,
+      fetchFn,
+      sleep: noWait,
+      onProgress: (delta) => {
+        total += delta;
+      },
+    });
+    expect(total).toBe(200);
+  });
+
+  it('gives up after the attempt limit with the last error', async () => {
+    const fetchFn = vi.fn(() => Promise.reject(new TypeError('Load failed')));
+    await expect(
+      fetchVerified(entry('a.bin', bytes(10, 4)), {
+        baseUrl: BASE,
+        cache: null,
+        fetchFn,
+        sleep: noWait,
+      }),
+    ).rejects.toThrow(/a\.bin.*3 attempts.*Load failed/);
+    expect(fetchFn).toHaveBeenCalledTimes(3);
+  });
+
+  it('does not retry a missing file', async () => {
+    const fetchFn = vi.fn(() => Promise.resolve(new Response(null, { status: 404 })));
+    await expect(
+      fetchVerified(entry('a.bin', bytes(10, 5)), {
+        baseUrl: BASE,
+        cache: null,
+        fetchFn,
+        sleep: noWait,
+      }),
+    ).rejects.toThrow(/404/);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -161,7 +250,7 @@ describe('assembleParts', () => {
     await expect(
       assembleParts(
         { size: 20, parts: [entry('a.bin', good), entry('b.bin', good)] },
-        { baseUrl: BASE, cache: null, fetchFn },
+        { baseUrl: BASE, cache: null, fetchFn, sleep: noSleep },
       ),
     ).rejects.toThrow(/500/);
   });
