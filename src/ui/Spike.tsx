@@ -11,8 +11,8 @@ import {
 import { languageLabel, needsTranslation } from '../asr/language';
 import { summarise } from '../asr/metrics';
 import type { ReadyMessage, UtteranceMessage, WorkerRequest } from '../asr/types';
-import type { CaptureHandle } from '../audio/capture';
-import { SessionMarker } from '../lib/sessionMarker';
+import type { CaptureHandle, CaptureOptions } from '../audio/capture';
+import { safeLocalStorage, SessionMarker } from '../lib/sessionMarker';
 import { parseMtResponse, parseWorkerResponse } from '../lib/validate';
 import { MAX_SOURCE_LENGTH, type MtReadyMessage, type MtRequest } from '../mt/types';
 import { buildReport, formatDuration, type TranslationStats } from './spikeReport';
@@ -27,14 +27,17 @@ export interface WorkerLike<TRequest = WorkerRequest> {
 export interface SpikeDeps {
   createWorker: () => WorkerLike;
   createMtWorker: () => WorkerLike<MtRequest>;
-  startCapture: (onFrame: (samples: Float32Array) => void) => Promise<CaptureHandle>;
+  startCapture: (
+    onFrame: (samples: Float32Array) => void,
+    options?: CaptureOptions,
+  ) => Promise<CaptureHandle>;
   /** Directory the speech model manifest is served from. */
   baseUrl: string;
   /** Directory the translation model manifest is served from. */
   mtBaseUrl: string;
 }
 
-type Status = 'idle' | 'loading' | 'ready' | 'listening';
+type Status = 'idle' | 'loading' | 'ready' | 'starting' | 'listening';
 type MtStatus = 'idle' | 'loading' | 'ready' | 'failed';
 
 type Translation =
@@ -74,6 +77,9 @@ type Action =
   | { type: 'translation'; id: number; translation: Translation }
   | { type: 'speech'; active: boolean }
   | { type: 'error'; message: string }
+  /** The speech worker died; its model must be loaded again. */
+  | { type: 'crashed'; message: string }
+  | { type: 'starting' }
   | { type: 'listening'; inputSampleRate: number }
   | { type: 'stopped' };
 
@@ -133,11 +139,28 @@ function reducer(state: State, action: Action): State {
     case 'error':
       return {
         ...state,
-        // A failure while loading returns to idle so the download can be retried.
-        status: state.status === 'loading' ? 'idle' : state.status,
+        // A failure while loading returns to idle so the download can be retried;
+        // a failure while starting the mic returns to ready.
+        status:
+          state.status === 'loading'
+            ? 'idle'
+            : state.status === 'starting'
+              ? 'ready'
+              : state.status,
         progress: state.status === 'loading' ? null : state.progress,
         errors: withError(state, action.message),
       };
+    case 'crashed':
+      return {
+        ...state,
+        status: 'idle',
+        progress: null,
+        ready: null,
+        speaking: false,
+        errors: withError(state, action.message),
+      };
+    case 'starting':
+      return state.status === 'ready' ? { ...state, status: 'starting' } : state;
     case 'listening':
       return { ...state, status: 'listening', inputSampleRate: action.inputSampleRate };
     case 'stopped':
@@ -150,6 +173,28 @@ function isStandalone(): boolean {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(display-mode: standalone)').matches;
   return displayMode || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+}
+
+/** True if any part of the element is inside the viewport and its scroll container. */
+function isInView(element: Element): boolean {
+  const rect = element.getBoundingClientRect();
+  const height = window.innerHeight || document.documentElement.clientHeight;
+  if (rect.bottom < 0 || rect.top > height) {
+    return false;
+  }
+  const container = element.closest('.spike-feed');
+  if (!container) {
+    return true;
+  }
+  const box = container.getBoundingClientRect();
+  return rect.bottom >= box.top && rect.top <= box.bottom;
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 }
 
 function errorMessage(error: unknown): string {
@@ -202,21 +247,42 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const mtReadyRef = useRef(false);
   const nextIdRef = useRef(0);
   const captureRef = useRef<CaptureHandle | null>(null);
+  const startingRef = useRef(false);
+  const mountedRef = useRef(true);
   const wakeLockRef = useRef<WakeLockSentinel | null>(null);
-  const marker = useMemo(() => new SessionMarker(localStorage), []);
+  const transcriptRef = useRef<HTMLOListElement | null>(null);
+  const marker = useMemo(() => new SessionMarker(safeLocalStorage()), []);
   const [previousCrashSec] = useState(() => marker.takeCrash()?.ranForSec ?? null);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
       workerRef.current?.terminate();
       workerRef.current = null;
       mtRef.current?.terminate();
       mtRef.current = null;
       void captureRef.current?.stop();
+      captureRef.current = null;
       void wakeLockRef.current?.release();
-    },
-    [],
-  );
+    };
+  }, []);
+
+  // Keep the newest line in view, unless the reader has scrolled up to an older one.
+  const rowCount = state.rows.length;
+  useEffect(() => {
+    const last = transcriptRef.current?.lastElementChild;
+    if (!last || typeof last.scrollIntoView !== 'function') {
+      return;
+    }
+    const previous = last.previousElementSibling;
+    if (previous === null || isInView(previous)) {
+      last.scrollIntoView({
+        block: 'nearest',
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      });
+    }
+  }, [rowCount]);
 
   const listening = state.status === 'listening';
 
@@ -345,26 +411,25 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
       }
     };
     worker.onerror = (event): void => {
-      dispatch({ type: 'error', message: event.message || 'Speech worker crashed' });
+      // A dead worker cannot recover (often out of memory on iOS): release the
+      // mic and the worker, and let the user load the model again.
+      worker.terminate();
+      if (workerRef.current === worker) {
+        workerRef.current = null;
+      }
+      const capture = captureRef.current;
+      captureRef.current = null;
+      void capture?.stop().catch(() => undefined);
+      dispatch({
+        type: 'crashed',
+        message: `Speech engine stopped: ${event.message || 'the worker crashed'}. Load the models again.`,
+      });
     };
     worker.postMessage({ type: 'init', baseUrl: deps.baseUrl });
     if (!mtReadyRef.current) {
       startMtWorker();
     }
   }, [deps, addRow, startMtWorker]);
-
-  const start = useCallback(async (): Promise<void> => {
-    try {
-      const capture = await deps.startCapture((samples) => {
-        workerRef.current?.postMessage({ type: 'audio', samples }, [samples.buffer]);
-      });
-      captureRef.current = capture;
-      setListeningSec(0);
-      dispatch({ type: 'listening', inputSampleRate: capture.inputSampleRate });
-    } catch (error) {
-      dispatch({ type: 'error', message: `Microphone: ${errorMessage(error)}` });
-    }
-  }, [deps]);
 
   const stop = useCallback(async (): Promise<void> => {
     const capture = captureRef.current;
@@ -377,6 +442,43 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     workerRef.current?.postMessage({ type: 'flush' });
     dispatch({ type: 'stopped' });
   }, []);
+
+  const start = useCallback(async (): Promise<void> => {
+    // A second tap while the permission prompt is up must not open a second mic.
+    if (startingRef.current || captureRef.current) {
+      return;
+    }
+    startingRef.current = true;
+    dispatch({ type: 'starting' });
+    let capture: CaptureHandle | null = null;
+    const onEnded = (reason: string): void => {
+      if (captureRef.current === capture && capture !== null) {
+        dispatch({ type: 'error', message: `Microphone: ${reason}` });
+        void stop();
+      }
+    };
+    try {
+      capture = await deps.startCapture(
+        (samples) => {
+          workerRef.current?.postMessage({ type: 'audio', samples }, [samples.buffer]);
+        },
+        { onEnded },
+      );
+      if (!mountedRef.current) {
+        void capture.stop().catch(() => undefined);
+        return;
+      }
+      captureRef.current = capture;
+      setListeningSec(0);
+      dispatch({ type: 'listening', inputSampleRate: capture.inputSampleRate });
+    } catch (error) {
+      if (mountedRef.current) {
+        dispatch({ type: 'error', message: `Microphone: ${errorMessage(error)}` });
+      }
+    } finally {
+      startingRef.current = false;
+    }
+  }, [deps, stop]);
 
   const submitTyped = useCallback(
     (event: SyntheticEvent): void => {
@@ -434,157 +536,164 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
 
   return (
     <section className="spike">
-      <h2>Live test</h2>
-      <p className="hint">Everything runs on this device; no audio or text leaves it.</p>
+      <div className="spike-panel">
+        <h2>Live test</h2>
+        <p className="hint">Everything runs on this device; no audio or text leaves it.</p>
 
-      {previousCrashSec !== null && (
-        <p className="warning">
-          The previous session ended unexpectedly after {formatDuration(previousCrashSec)}. iOS may
-          have closed the app to free memory.
-        </p>
-      )}
+        {previousCrashSec !== null && (
+          <p className="warning">
+            The previous session ended unexpectedly after {formatDuration(previousCrashSec)}. iOS
+            may have closed the app to free memory.
+          </p>
+        )}
 
-      <div className="controls">
-        <button type="button" onClick={loadModels} disabled={state.status !== 'idle'}>
-          {loaded ? 'Models loaded' : 'Load models'}
-        </button>
-        {listening ? (
-          <button type="button" className="stop" onClick={() => void stop()}>
-            Stop
+        <div className="controls">
+          <button type="button" onClick={loadModels} disabled={state.status !== 'idle'}>
+            {loaded ? 'Models loaded' : 'Load models'}
           </button>
-        ) : (
-          <button type="button" onClick={() => void start()} disabled={state.status !== 'ready'}>
-            Start listening
-          </button>
+          {listening ? (
+            <button type="button" className="stop" onClick={() => void stop()}>
+              Stop
+            </button>
+          ) : (
+            <button type="button" onClick={() => void start()} disabled={state.status !== 'ready'}>
+              {state.status === 'starting' ? 'Starting…' : 'Start listening'}
+            </button>
+          )}
+        </div>
+
+        {state.status === 'idle' && !loaded && (
+          <p className="hint">The first load downloads about 370 MB. Use Wi-Fi.</p>
+        )}
+
+        {progress && (
+          <div className="progress">
+            <div
+              role="progressbar"
+              aria-label="Speech model download"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(percent)}
+              className="bar"
+            >
+              <div className="fill" style={{ width: `${percent.toFixed(1)}%` }} />
+            </div>
+            <p>
+              {progress.stage === 'download'
+                ? `Speech model: ${String(Math.round(progress.loaded / MB))} of ${String(Math.round(progress.total / MB))} MB`
+                : 'Starting the speech engine…'}
+            </p>
+          </div>
+        )}
+
+        {state.mtStatus === 'loading' && (
+          <p className="hint">
+            {mtProgress
+              ? `Translation model: ${String(Math.round(mtProgress.loaded / MB))} of ${String(Math.round(mtProgress.total / MB))} MB`
+              : 'Translation model: starting…'}
+          </p>
+        )}
+        {state.mtStatus === 'ready' && <p className="hint">Translation ready</p>}
+        {state.mtStatus === 'failed' && (
+          <p className="hint">
+            Translation is unavailable.{' '}
+            <button type="button" className="link" onClick={startMtWorker}>
+              Retry
+            </button>
+          </p>
+        )}
+
+        {lastError !== undefined && (
+          <p role="alert" className="error">
+            {lastError}
+          </p>
+        )}
+
+        {ready && (
+          <dl className="stats">
+            <dt>Model load</dt>
+            <dd>
+              {(ready.loadMs / 1000).toFixed(1)} s ({ready.fromCache ? 'from cache' : 'downloaded'})
+            </dd>
+            <dt>Engine memory</dt>
+            <dd>{Math.round(ready.heapBytes / MB)} MB</dd>
+            <dt>Listening</dt>
+            <dd>
+              {formatDuration(listeningSec)}
+              {listening && (state.speaking ? ' · hearing speech' : ' · waiting for speech')}
+            </dd>
+            <dt>Utterances</dt>
+            <dd>{summary.count}</dd>
+            <dt>Speed (RTF)</dt>
+            <dd>
+              {summary.count === 0
+                ? 'n/a'
+                : `mean ${summary.meanRtf.toFixed(2)}, worst ${summary.worstRtf.toFixed(2)} · ${summary.passesGate ? 'PASS' : 'FAIL'}`}
+            </dd>
+            <dt>Translation</dt>
+            <dd>
+              {mtStats.done === 0
+                ? 'n/a'
+                : `${String(mtStats.done)} done, mean ${String(Math.round(mtStats.meanMs))} ms`}
+            </dd>
+          </dl>
+        )}
+
+        <form className="try" onSubmit={submitTyped}>
+          <label htmlFor="typed-chinese">Type Chinese to translate</label>
+          <div className="controls">
+            <input
+              id="typed-chinese"
+              type="text"
+              lang="zh"
+              value={typed}
+              maxLength={MAX_SOURCE_LENGTH}
+              onChange={(event) => {
+                setTyped(event.target.value);
+              }}
+            />
+            <button type="submit" disabled={state.mtStatus !== 'ready' || typed.trim() === ''}>
+              Translate
+            </button>
+          </div>
+        </form>
+
+        {(loaded || state.mtReady) && (
+          <div className="controls">
+            <button type="button" onClick={() => void copyReport()}>
+              {copied === 'yes' ? 'Report copied' : 'Copy report'}
+            </button>
+          </div>
+        )}
+        {copied === 'failed' && (
+          <textarea className="report" readOnly aria-label="Report" value={report} rows={12} />
         )}
       </div>
 
-      {state.status === 'idle' && !loaded && (
-        <p className="hint">The first load downloads about 370 MB. Use Wi-Fi.</p>
-      )}
-
-      {progress && (
-        <div className="progress">
-          <div
-            role="progressbar"
-            aria-label="Speech model download"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(percent)}
-            className="bar"
-          >
-            <div className="fill" style={{ width: `${percent.toFixed(1)}%` }} />
-          </div>
-          <p>
-            {progress.stage === 'download'
-              ? `Speech model: ${String(Math.round(progress.loaded / MB))} of ${String(Math.round(progress.total / MB))} MB`
-              : 'Starting the speech engine…'}
-          </p>
-        </div>
-      )}
-
-      {state.mtStatus === 'loading' && (
-        <p className="hint">
-          {mtProgress
-            ? `Translation model: ${String(Math.round(mtProgress.loaded / MB))} of ${String(Math.round(mtProgress.total / MB))} MB`
-            : 'Translation model: starting…'}
-        </p>
-      )}
-      {state.mtStatus === 'ready' && <p className="hint">Translation ready</p>}
-      {state.mtStatus === 'failed' && (
-        <p className="hint">
-          Translation is unavailable.{' '}
-          <button type="button" className="link" onClick={startMtWorker}>
-            Retry
-          </button>
-        </p>
-      )}
-
-      {lastError !== undefined && (
-        <p role="alert" className="error">
-          {lastError}
-        </p>
-      )}
-
-      {ready && (
-        <dl className="stats">
-          <dt>Model load</dt>
-          <dd>
-            {(ready.loadMs / 1000).toFixed(1)} s ({ready.fromCache ? 'from cache' : 'downloaded'})
-          </dd>
-          <dt>Engine memory</dt>
-          <dd>{Math.round(ready.heapBytes / MB)} MB</dd>
-          <dt>Listening</dt>
-          <dd>
-            {formatDuration(listeningSec)}
-            {listening && (state.speaking ? ' · hearing speech' : ' · waiting for speech')}
-          </dd>
-          <dt>Utterances</dt>
-          <dd>{summary.count}</dd>
-          <dt>Speed (RTF)</dt>
-          <dd>
-            {summary.count === 0
-              ? 'n/a'
-              : `mean ${summary.meanRtf.toFixed(2)}, worst ${summary.worstRtf.toFixed(2)} · ${summary.passesGate ? 'PASS' : 'FAIL'}`}
-          </dd>
-          <dt>Translation</dt>
-          <dd>
-            {mtStats.done === 0
-              ? 'n/a'
-              : `${String(mtStats.done)} done, mean ${String(Math.round(mtStats.meanMs))} ms`}
-          </dd>
-        </dl>
-      )}
-
-      <form className="try" onSubmit={submitTyped}>
-        <label htmlFor="typed-chinese">Type Chinese to translate</label>
-        <div className="controls">
-          <input
-            id="typed-chinese"
-            type="text"
-            lang="zh"
-            value={typed}
-            maxLength={MAX_SOURCE_LENGTH}
-            onChange={(event) => {
-              setTyped(event.target.value);
-            }}
-          />
-          <button type="submit" disabled={state.mtStatus !== 'ready' || typed.trim() === ''}>
-            Translate
-          </button>
-        </div>
-      </form>
-
-      {(loaded || state.mtReady) && (
-        <div className="controls">
-          <button type="button" onClick={() => void copyReport()}>
-            {copied === 'yes' ? 'Report copied' : 'Copy report'}
-          </button>
-        </div>
-      )}
-      {copied === 'failed' && (
-        <textarea className="report" readOnly aria-label="Report" value={report} rows={12} />
-      )}
-
-      <ol className="transcript" aria-label="Transcript">
-        {state.rows.map(({ id, utterance, text, translation }) => (
-          <li key={id}>
-            <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
-              {utterance ? languageLabel(utterance.lang) : 'Typed'}
-            </span>
-            <span className="text" lang={utterance?.lang === 'en' ? 'en' : 'zh'}>
-              {text}
-            </span>
-            <TranslationLine translation={translation} />
-            <span className="timing">
-              {utterance &&
-                `${utterance.durationSec.toFixed(1)} s audio · ${String(Math.round(utterance.decodeMs))} ms · RTF ${utterance.rtf.toFixed(2)}`}
-              {translation.status === 'done' &&
-                `${utterance ? ' · ' : ''}translated in ${String(Math.round(translation.ms))} ms`}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <div className="spike-feed">
+        {state.rows.length === 0 && (
+          <p className="hint empty">Speech and its translation will appear here.</p>
+        )}
+        <ol className="transcript" aria-label="Transcript" ref={transcriptRef}>
+          {state.rows.map(({ id, utterance, text, translation }) => (
+            <li key={id}>
+              <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
+                {utterance ? languageLabel(utterance.lang) : 'Typed'}
+              </span>
+              <span className="text" lang={utterance?.lang === 'en' ? 'en' : 'zh'}>
+                {text}
+              </span>
+              <TranslationLine translation={translation} />
+              <span className="timing">
+                {utterance &&
+                  `${utterance.durationSec.toFixed(1)} s audio · ${String(Math.round(utterance.decodeMs))} ms · RTF ${utterance.rtf.toFixed(2)}`}
+                {translation.status === 'done' &&
+                  `${utterance ? ' · ' : ''}translated in ${String(Math.round(translation.ms))} ms`}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
