@@ -1,0 +1,84 @@
+{
+  "mandarin": [
+    { "zh": "你好，很高兴认识你。", "ref": "Hello, nice to meet you." },
+    { "zh": "请问洗手间在哪里？", "ref": "Excuse me, where is the restroom?" },
+    { "zh": "我们明天早上九点开会。", "ref": "We have a meeting at nine tomorrow morning." },
+    { "zh": "这个多少钱？可以便宜一点吗？", "ref": "How much is this? Can it be a bit cheaper?" },
+    {
+      "zh": "我不太明白你的意思，可以再说一遍吗？",
+      "ref": "I don't quite understand what you mean, can you say it again?"
+    },
+    {
+      "zh": "今天天气很好，我们出去走走吧。",
+      "ref": "The weather is nice today, let's go out for a walk."
+    },
+    {
+      "zh": "他已经在路上了，大概十分钟就到。",
+      "ref": "He is already on the way and will arrive in about ten minutes."
+    },
+    {
+      "zh": "你吃饭了吗？要不要一起去吃午饭？",
+      "ref": "Have you eaten? Do you want to go for lunch together?"
+    },
+    { "zh": "这份合同需要你签字。", "ref": "This contract needs your signature." },
+    {
+      "zh": "我对花生过敏，请不要放花生。",
+      "ref": "I am allergic to peanuts, please don't add peanuts."
+    },
+    { "zh": "麻烦你帮我叫一辆出租车去机场。", "ref": "Please call me a taxi to the airport." },
+    {
+      "zh": "我们需要在周五之前完成这个项目。",
+      "ref": "We need to finish this project before Friday."
+    },
+    { "zh": "不好意思，我迟到了，路上堵车。", "ref": "Sorry I'm late, there was a traffic jam." },
+    {
+      "zh": "医生说你需要多休息，多喝水。",
+      "ref": "The doctor says you need to rest more and drink more water."
+    },
+    {
+      "zh": "如果有什么问题，随时给我打电话。",
+      "ref": "If there are any problems, call me anytime."
+    }
+  ],
+  "cantonese": [
+    { "zh": "你好，好高兴识到你。", "ref": "Hello, nice to meet you." },
+    { "zh": "唔该，洗手间喺边度？", "ref": "Excuse me, where is the restroom?" },
+    { "zh": "我哋听日朝早九点开会。", "ref": "We have a meeting at nine tomorrow morning." },
+    { "zh": "呢个几多钱？可唔可以平啲？", "ref": "How much is this? Can it be a bit cheaper?" },
+    {
+      "zh": "我唔系好明你讲乜，可唔可以讲多次？",
+      "ref": "I don't quite understand what you're saying, can you say it again?"
+    },
+    {
+      "zh": "今日天气好好，我哋出去行下啦。",
+      "ref": "The weather is nice today, let's go out for a walk."
+    },
+    {
+      "zh": "佢已经喺路上，大概十分钟就到。",
+      "ref": "He is already on the way and will arrive in about ten minutes."
+    },
+    {
+      "zh": "你食咗饭未？要唔要一齐去食晏？",
+      "ref": "Have you eaten yet? Do you want to go for lunch together?"
+    },
+    { "zh": "呢份合约要你签名。", "ref": "This contract needs your signature." },
+    {
+      "zh": "我对花生敏感，唔该唔好落花生。",
+      "ref": "I am allergic to peanuts, please don't add peanuts."
+    },
+    { "zh": "唔该帮我叫架的士去机场。", "ref": "Please call me a taxi to the airport." },
+    {
+      "zh": "我哋要喺星期五之前搞掂呢个项目。",
+      "ref": "We need to finish this project before Friday."
+    },
+    { "zh": "唔好意思，我迟到咗，塞车呀。", "ref": "Sorry I'm late, there was a traffic jam." },
+    {
+      "zh": "医生话你要休息多啲，饮多啲水。",
+      "ref": "The doctor says you need to rest more and drink more water."
+    },
+    {
+      "zh": "呢几个字都表达唔到我想讲嘅意思。",
+      "ref": "These few words can't express what I want to say."
+    }
+  ]
+}

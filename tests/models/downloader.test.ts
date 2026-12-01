@@ -123,4 +123,46 @@ describe('assembleParts', () => {
     expect(out.subarray(300)).toEqual(b);
     expect(result.fromCache).toBe(false);
   });
+
+  it('downloads several parts at once but never more than the limit', async () => {
+    const parts = Array.from({ length: 7 }, (_, i) => bytes(50 + i, i));
+    let active = 0;
+    let peak = 0;
+    const fetchFn = vi.fn(async (url: string) => {
+      active += 1;
+      peak = Math.max(peak, active);
+      await new Promise((r) => setTimeout(r, 5));
+      active -= 1;
+      const index = Number(/part-(\d+)/.exec(url)?.[1]);
+      return new Response(parts[index]);
+    });
+    const entries = parts.map((p, i) => entry(`data/part-${String(i)}.bin`, p));
+    const size = parts.reduce((n, p) => n + p.length, 0);
+    const result = await assembleParts(
+      { size, parts: entries },
+      { baseUrl: BASE, cache: null, fetchFn, concurrency: 3 },
+    );
+    expect(peak).toBe(3);
+    const out = new Uint8Array(result.buffer);
+    let offset = 0;
+    for (const p of parts) {
+      expect(out.subarray(offset, offset + p.length)).toEqual(p);
+      offset += p.length;
+    }
+  });
+
+  it('fails as a whole when one part fails', async () => {
+    const good = bytes(10, 1);
+    const fetchFn = vi.fn((url: string) =>
+      Promise.resolve(
+        url.endsWith('b.bin') ? new Response(null, { status: 500 }) : new Response(good),
+      ),
+    );
+    await expect(
+      assembleParts(
+        { size: 20, parts: [entry('a.bin', good), entry('b.bin', good)] },
+        { baseUrl: BASE, cache: null, fetchFn },
+      ),
+    ).rejects.toThrow(/500/);
+  });
 });

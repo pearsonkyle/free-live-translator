@@ -1,0 +1,128 @@
+import { parseMtRequest } from '../lib/validate';
+import type { CacheLike } from '../models/downloader';
+import { parseMtManifest, type MtManifest } from '../models/mtManifest';
+import { createManifestFetch } from './modelFetch';
+import { createOfflineTranslator } from './offline';
+import { TranslationQueue } from './queue';
+import type { MtResponse } from './types';
+
+const CACHE_NAME = 'mt-models-v1';
+const MANIFEST_NAME = 'manifest.json';
+const PROGRESS_INTERVAL_MS = 100;
+
+const scope = self as unknown as {
+  postMessage: (message: MtResponse) => void;
+  onmessage: ((event: MessageEvent<unknown>) => void) | null;
+  location: { origin: string };
+};
+
+function post(message: MtResponse): void {
+  scope.postMessage(message);
+}
+
+let queue: TranslationQueue | null = null;
+let initStarted = false;
+
+async function openCache(): Promise<Cache | null> {
+  try {
+    return await caches.open(CACHE_NAME);
+  } catch {
+    return null;
+  }
+}
+
+/** Network first so new deployments are picked up; cached copy when offline. */
+async function loadManifest(baseUrl: string, cache: Cache | null): Promise<MtManifest> {
+  const url = baseUrl + MANIFEST_NAME;
+  try {
+    const response = await fetch(url, { cache: 'no-cache' });
+    if (!response.ok) {
+      throw new Error(`Manifest request failed (${String(response.status)})`);
+    }
+    const manifest = parseMtManifest(await response.clone().json());
+    await cache?.put(url, response);
+    return manifest;
+  } catch (error) {
+    const cached = await cache?.match(url);
+    if (cached) {
+      return parseMtManifest(await cached.json());
+    }
+    throw error;
+  }
+}
+
+async function init(baseUrl: string): Promise<void> {
+  const t0 = performance.now();
+  const cache = await openCache();
+  const manifest = await loadManifest(baseUrl, cache);
+  const total = manifest.files.reduce((n, file) => n + file.size, 0);
+
+  let loaded = 0;
+  let lastPost = 0;
+  let fromCache = true;
+  const cacheLike: CacheLike | null = cache
+    ? { match: (url) => cache.match(url), put: (url, response) => cache.put(url, response) }
+    : null;
+  const modelFetch = createManifestFetch(manifest, {
+    baseUrl,
+    origin: scope.location.origin,
+    cache: cacheLike,
+    fetchFn: (url) => {
+      fromCache = false;
+      return fetch(url);
+    },
+    onProgress: (delta) => {
+      // The library may read a file more than once; never report past 100%.
+      loaded = Math.min(total, loaded + delta);
+      const now = performance.now();
+      if (now - lastPost >= PROGRESS_INTERVAL_MS || loaded === total) {
+        lastPost = now;
+        post({ type: 'progress', loaded, total });
+      }
+    },
+  });
+
+  const translate = await createOfflineTranslator(manifest, baseUrl, modelFetch);
+  queue = new TranslationQueue(translate, {
+    onResult: (id, text, ms) => {
+      post({ type: 'translation', id, text, ms });
+    },
+    onSkipped: (id) => {
+      post({ type: 'skipped', id });
+    },
+    onError: (id, message) => {
+      post({ type: 'error', id, message });
+    },
+  });
+  post({ type: 'ready', loadMs: performance.now() - t0, modelBytes: total, fromCache });
+}
+
+function fail(error: unknown): void {
+  post({ type: 'error', message: error instanceof Error ? error.message : String(error) });
+}
+
+scope.onmessage = (event: MessageEvent<unknown>): void => {
+  const request = parseMtRequest(event.data);
+  if (!request) {
+    post({ type: 'error', message: 'Ignored a malformed message' });
+    return;
+  }
+  switch (request.type) {
+    case 'init':
+      if (!initStarted) {
+        initStarted = true;
+        init(request.baseUrl).catch((error: unknown) => {
+          initStarted = false;
+          fail(error);
+        });
+      }
+      break;
+    case 'translate':
+      if (queue) {
+        queue.enqueue(request.id, request.text);
+      } else {
+        post({ type: 'error', id: request.id, message: 'Translation model is not loaded' });
+      }
+      break;
+  }
+};

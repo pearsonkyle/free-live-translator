@@ -1,13 +1,40 @@
 /// <reference types="vitest/config" />
+import { readdir, rm } from 'node:fs/promises';
+import { join } from 'node:path';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { BASE_PATH, pwaManifest } from './src/config/pwa.ts';
+
+/**
+ * onnxruntime-web makes Vite emit its 27 MB default WebAssembly binary. The app
+ * loads the runtime from mt/ort/ instead (hash-verified, see scripts/fetch-mt-model.mjs),
+ * so the bundled copy is dead weight and exceeds Cloudflare's 25 MiB file limit.
+ */
+function dropBundledOrtWasm(): Plugin {
+  let assetsDir = '';
+  return {
+    name: 'drop-bundled-ort-wasm',
+    apply: 'build',
+    configResolved(config) {
+      assetsDir = join(config.root, config.build.outDir, config.build.assetsDir);
+    },
+    async closeBundle() {
+      const files = await readdir(assetsDir).catch(() => []);
+      await Promise.all(
+        files
+          .filter((file) => /^ort-wasm.*\.wasm$/.test(file))
+          .map((file) => rm(join(assetsDir, file))),
+      );
+    },
+  };
+}
 
 export default defineConfig({
   base: BASE_PATH,
   plugins: [
     react(),
+    dropBundledOrtWasm(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
@@ -16,7 +43,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         // Model files are large and are cached by the model downloader instead.
-        globIgnores: ['sherpa/**'],
+        globIgnores: ['sherpa/**', 'mt/**'],
         navigateFallback: `${BASE_PATH}index.html`,
         cleanupOutdatedCaches: true,
       },

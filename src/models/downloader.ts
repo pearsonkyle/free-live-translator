@@ -14,7 +14,11 @@ export interface DownloadOptions {
   fetchFn?: (url: string) => Promise<Response>;
   /** Called with the number of bytes that just became available. */
   onProgress?: (deltaBytes: number) => void;
+  /** How many parts to download at the same time (default 4). */
+  concurrency?: number;
 }
+
+const DEFAULT_CONCURRENCY = 4;
 
 export interface Downloaded {
   buffer: ArrayBuffer;
@@ -96,19 +100,38 @@ export async function fetchVerified(
   return { buffer, fromCache: false };
 }
 
-/** Fetches every part in order and joins them into a single buffer. */
+/**
+ * Fetches every part and joins them, in order, into a single buffer. Several
+ * parts download at once: on slow links each connection is often the limit.
+ */
 export async function assembleParts(
   data: ModelManifest['data'],
   options: DownloadOptions,
 ): Promise<Downloaded> {
   const out = new Uint8Array(data.size);
-  let offset = 0;
-  let fromCache = true;
+  const offsets: number[] = [];
+  let total = 0;
   for (const part of data.parts) {
-    const piece = await fetchVerified(part, options);
-    out.set(new Uint8Array(piece.buffer), offset);
-    offset += part.size;
-    fromCache &&= piece.fromCache;
+    offsets.push(total);
+    total += part.size;
   }
+  let fromCache = true;
+  let next = 0;
+  const worker = async (): Promise<void> => {
+    for (let index = next++; index < data.parts.length; index = next++) {
+      const part = data.parts[index];
+      if (!part) {
+        return;
+      }
+      const piece = await fetchVerified(part, options);
+      out.set(new Uint8Array(piece.buffer), offsets[index] ?? 0);
+      fromCache &&= piece.fromCache;
+    }
+  };
+  const limit = Math.max(
+    1,
+    Math.min(options.concurrency ?? DEFAULT_CONCURRENCY, data.parts.length),
+  );
+  await Promise.all(Array.from({ length: limit }, worker));
   return { buffer: out.buffer, fromCache };
 }

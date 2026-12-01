@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { languageLabel, parseLanguageTag } from '../../src/asr/language';
+import { languageLabel, needsTranslation, parseLanguageTag } from '../../src/asr/language';
 
 describe('parseLanguageTag', () => {
   it.each([
@@ -28,5 +28,15 @@ describe('languageLabel', () => {
     expect(languageLabel('yue')).toBe('Cantonese');
     expect(languageLabel('en')).toBe('English');
     expect(languageLabel('unknown')).toBe('Unknown');
+  });
+});
+
+describe('needsTranslation', () => {
+  it('translates Chinese and passes everything else through', () => {
+    expect(needsTranslation('zh')).toBe(true);
+    expect(needsTranslation('yue')).toBe(true);
+    expect(needsTranslation('en')).toBe(false);
+    expect(needsTranslation('ja')).toBe(false);
+    expect(needsTranslation('unknown')).toBe(false);
   });
 });

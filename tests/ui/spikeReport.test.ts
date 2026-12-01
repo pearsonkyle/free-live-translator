@@ -38,6 +38,8 @@ const snapshot: SpikeSnapshot = {
       rtf: 0.3,
     },
   ],
+  mt: { type: 'ready', loadMs: 6500, modelBytes: 128 * 1048576, fromCache: true },
+  translations: { done: 2, skipped: 1, failed: 0, meanMs: 345.4 },
   previousCrashSec: 120,
   errors: ['boom'],
 };
@@ -68,15 +70,22 @@ describe('buildReport', () => {
     expect(report).toContain('boom');
   });
 
+  it('includes translation stats', () => {
+    expect(report).toContain('Translation model: 6.5 s (from cache), 128 MB');
+    expect(report).toContain('Translations: 2 done, 1 skipped, 0 failed, mean 345 ms');
+  });
+
   it('handles a session where the model never loaded', () => {
     const empty = buildReport({
       ...snapshot,
       ready: null,
+      mt: null,
       utterances: [],
       previousCrashSec: null,
       errors: [],
     });
     expect(empty).toContain('Model load: not loaded');
     expect(empty).toContain('Utterances: 0');
+    expect(empty).toContain('Translation model: not loaded');
   });
 });

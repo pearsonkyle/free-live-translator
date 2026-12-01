@@ -34,7 +34,7 @@ export function App(): JSX.Element {
         </Suspense>
       ) : (
         <a className="button" href={SPIKE_HASH}>
-          Open speech test
+          Open live test
         </a>
       )}
       <footer className="version">v{__APP_VERSION__}</footer>

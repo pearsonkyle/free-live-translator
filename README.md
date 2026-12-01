@@ -9,11 +9,13 @@ Live site: https://pearsonkyle.github.io/translation-website/
 
 ```sh
 npm ci
-npm run models   # one-time: download the speech engine + model (about 166 MB)
+npm run models   # one-time: download the speech and translation models (about 300 MB)
 npm run dev      # http://localhost:5173/translation-website/
 npm run test     # Vitest + React Testing Library
 npm run lint     # ESLint + Prettier check
 npm run build    # type-check + production build to dist/
+npm run e2e      # headless Chrome check of the build (needs models + build)
+npm run mt-eval  # translate the 30-sentence fixture (see docs/mt-eval.md)
 ```
 
 ## Deploy

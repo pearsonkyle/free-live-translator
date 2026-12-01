@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { parseWorkerRequest, parseWorkerResponse } from '../../src/lib/validate';
+import {
+  parseMtRequest,
+  parseMtResponse,
+  parseWorkerRequest,
+  parseWorkerResponse,
+} from '../../src/lib/validate';
 
 describe('parseWorkerRequest', () => {
   it('accepts init with a safe base URL', () => {
@@ -109,5 +114,69 @@ describe('parseWorkerResponse', () => {
     expect(parseWorkerResponse({ type: 'ready', loadMs: 'fast' })).toBeNull();
     expect(parseWorkerResponse({ type: 'speech', active: 'yes' })).toBeNull();
     expect(parseWorkerResponse({ type: 'error', message: {} })).toBeNull();
+  });
+});
+
+describe('parseMtRequest', () => {
+  it('accepts init and translate', () => {
+    expect(parseMtRequest({ type: 'init', baseUrl: '/translation-website/mt/' })).toEqual({
+      type: 'init',
+      baseUrl: '/translation-website/mt/',
+    });
+    expect(parseMtRequest({ type: 'translate', id: 3, text: '你好' })).toEqual({
+      type: 'translate',
+      id: 3,
+      text: '你好',
+    });
+  });
+
+  it('rejects bad input', () => {
+    expect(parseMtRequest({ type: 'init', baseUrl: 'https://evil.example/' })).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: -1, text: 'x' })).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: 1.5, text: 'x' })).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: 1, text: '' })).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: 1, text: 'x'.repeat(2001) })).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: 1, text: 5 })).toBeNull();
+    expect(parseMtRequest(null)).toBeNull();
+  });
+});
+
+describe('parseMtResponse', () => {
+  it('accepts every message type', () => {
+    expect(parseMtResponse({ type: 'progress', loaded: 1, total: 2 })).toEqual({
+      type: 'progress',
+      loaded: 1,
+      total: 2,
+    });
+    expect(
+      parseMtResponse({ type: 'ready', loadMs: 900, modelBytes: 5, fromCache: false }),
+    ).toEqual({ type: 'ready', loadMs: 900, modelBytes: 5, fromCache: false });
+    expect(parseMtResponse({ type: 'translation', id: 2, text: 'Hello', ms: 120 })).toEqual({
+      type: 'translation',
+      id: 2,
+      text: 'Hello',
+      ms: 120,
+    });
+    expect(parseMtResponse({ type: 'skipped', id: 2 })).toEqual({ type: 'skipped', id: 2 });
+    expect(parseMtResponse({ type: 'error', message: 'x' })).toEqual({
+      type: 'error',
+      message: 'x',
+    });
+    expect(parseMtResponse({ type: 'error', id: 4, message: 'x' })).toEqual({
+      type: 'error',
+      id: 4,
+      message: 'x',
+    });
+  });
+
+  it('rejects malformed messages', () => {
+    expect(parseMtResponse({ type: 'translation', id: 'a', text: 'Hello', ms: 1 })).toBeNull();
+    expect(parseMtResponse({ type: 'translation', id: 1, text: {}, ms: 1 })).toBeNull();
+    expect(
+      parseMtResponse({ type: 'ready', loadMs: -1, modelBytes: 5, fromCache: false }),
+    ).toBeNull();
+    expect(parseMtResponse({ type: 'skipped' })).toBeNull();
+    expect(parseMtResponse({ type: 'error', id: 'x', message: 'x' })).toBeNull();
+    expect(parseMtResponse('nope')).toBeNull();
   });
 });

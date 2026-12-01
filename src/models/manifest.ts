@@ -25,7 +25,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function parseEntry(value: unknown, name: string): FileEntry {
+export function parseEntry(value: unknown, name: string): FileEntry {
   if (!isRecord(value)) {
     throw new Error(`Manifest: ${name} is not an object`);
   }

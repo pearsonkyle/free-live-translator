@@ -1,0 +1,79 @@
+// End-to-end check of the production build in headless Chrome: loads both
+// models from the local preview server and translates a typed sentence.
+// Needs `npm run models` and `npm run build` first. Run with: npm run e2e
+import { spawn } from 'node:child_process';
+import { chromium } from 'playwright-core';
+
+const PORT = 4173;
+const URL = `http://localhost:${String(PORT)}/translation-website/#spike`;
+const SENTENCE = '你好，你今天怎么样？';
+
+const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
+  stdio: 'ignore',
+});
+
+async function waitForServer() {
+  for (let attempt = 0; attempt < 50; attempt++) {
+    try {
+      if ((await fetch(URL)).ok) {
+        return;
+      }
+    } catch {
+      // not up yet
+    }
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error('Preview server did not start');
+}
+
+let browser;
+let failed = false;
+try {
+  await waitForServer();
+  browser = await chromium.launch({
+    channel: process.env.CHROME_PATH ? undefined : 'chrome',
+    executablePath: process.env.CHROME_PATH,
+    args: ['--no-sandbox'],
+  });
+  const page = await browser.newPage();
+  page.on('pageerror', (error) => {
+    console.log('[pageerror]', error.message);
+  });
+  page.on('console', (message) => {
+    if (message.type() === 'error') {
+      console.log('[console error]', message.text());
+    }
+  });
+  await page.goto(URL);
+  await page.getByRole('button', { name: 'Load models' }).click();
+  await page.getByText('Translation ready').waitFor({ timeout: 180_000 });
+  await page.getByRole('button', { name: 'Start listening' }).isEnabled({ timeout: 180_000 });
+
+  await page.getByLabel('Type Chinese to translate').fill(SENTENCE);
+  await page.getByRole('button', { name: 'Translate', exact: true }).click();
+  const english = page.locator('.transcript .english:not(.note)');
+  await english.waitFor({ timeout: 60_000 });
+  const text = (await english.innerText()).trim();
+  console.log(`${SENTENCE} -> ${text}`);
+  console.log(await page.locator('.transcript .timing').innerText());
+  if (!/[A-Za-z]{2,}/.test(text) || /[一-鿿]/.test(text)) {
+    throw new Error(`Unexpected translation: ${text}`);
+  }
+  const offOrigin = await page.evaluate(() =>
+    performance
+      .getEntriesByType('resource')
+      .map((entry) => entry.name)
+      .filter((name) => !name.startsWith(location.origin) && !name.startsWith('blob:')),
+  );
+  if (offOrigin.length > 0) {
+    throw new Error(`Page loaded resources from other origins: ${offOrigin.join(', ')}`);
+  }
+  console.log('e2e passed');
+} catch (error) {
+  failed = true;
+  console.error(error);
+} finally {
+  await browser?.close();
+  preview.kill();
+}
+process.exit(failed ? 1 : 0);
