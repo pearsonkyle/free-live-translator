@@ -33,32 +33,62 @@ function parseStored(raw: string | null): Stored | null {
  * stop; finding one at startup means the previous session died.
  */
 export class SessionMarker {
-  constructor(private readonly storage: Storage) {}
+  /** Storage may be null or may throw (private browsing, full quota): the marker is best effort. */
+  constructor(private readonly storage: Storage | null) {}
 
   begin(now: number): void {
     this.write({ startedAt: now, lastBeatAt: now });
   }
 
   beat(now: number): void {
-    const current = parseStored(this.storage.getItem(KEY));
+    const current = parseStored(this.read());
     if (current) {
       this.write({ startedAt: current.startedAt, lastBeatAt: now });
     }
   }
 
   end(): void {
-    this.storage.removeItem(KEY);
+    this.remove();
   }
 
   /** Returns details of an unclean previous session, once, then clears it. */
   takeCrash(): { ranForSec: number } | null {
-    const raw = this.storage.getItem(KEY);
-    this.storage.removeItem(KEY);
+    const raw = this.read();
+    this.remove();
     const stored = parseStored(raw);
     return stored ? { ranForSec: Math.round((stored.lastBeatAt - stored.startedAt) / 1000) } : null;
   }
 
+  private read(): string | null {
+    try {
+      return this.storage?.getItem(KEY) ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   private write(value: Stored): void {
-    this.storage.setItem(KEY, JSON.stringify(value));
+    try {
+      this.storage?.setItem(KEY, JSON.stringify(value));
+    } catch {
+      // Best effort: crash detection is lost, nothing else is.
+    }
+  }
+
+  private remove(): void {
+    try {
+      this.storage?.removeItem(KEY);
+    } catch {
+      // Ignored, as in write().
+    }
+  }
+}
+
+/** `window.localStorage`, or null where merely touching it throws (some privacy modes). */
+export function safeLocalStorage(): Storage | null {
+  try {
+    return typeof localStorage === 'undefined' ? null : localStorage;
+  } catch {
+    return null;
   }
 }

@@ -17,6 +17,14 @@ function post(message: WorkerResponse): void {
   scope.postMessage(message);
 }
 
+let warnedCacheFull = false;
+function warnCacheFull(error: unknown): void {
+  if (!warnedCacheFull) {
+    warnedCacheFull = true;
+    console.warn('Speech model could not be stored offline; it will download again.', error);
+  }
+}
+
 let segmenter: Segmenter | null = null;
 let initStarted = false;
 
@@ -63,6 +71,7 @@ async function init(baseUrl: string): Promise<void> {
   const options = {
     baseUrl,
     cache: cacheLike,
+    onCacheError: warnCacheFull,
     onProgress: (delta: number): void => {
       loaded += delta;
       const now = performance.now();

@@ -41,7 +41,7 @@ describe('fetchVerified', () => {
     const result = await fetchVerified(e, { baseUrl: BASE, cache, fetchFn, onProgress });
     expect(new Uint8Array(result.buffer)).toEqual(body);
     expect(result.fromCache).toBe(false);
-    expect(fetchFn).toHaveBeenCalledWith('/app/sherpa/a.bin');
+    expect(fetchFn).toHaveBeenCalledWith('/app/sherpa/a.bin', expect.anything());
     expect(cache.store.has('/app/sherpa/a.bin')).toBe(true);
     const total = onProgress.mock.calls.reduce((n, [delta]) => n + (delta as number), 0);
     expect(total).toBe(5000);
@@ -253,5 +253,77 @@ describe('assembleParts', () => {
         { baseUrl: BASE, cache: null, fetchFn, sleep: noSleep },
       ),
     ).rejects.toThrow(/500/);
+  });
+});
+
+describe('fetchVerified stalls and storage', () => {
+  it('aborts and retries a download that stalls', async () => {
+    const body = bytes(100, 3);
+    let calls = 0;
+    const fetchFn = vi.fn((_url: string, init?: { signal?: AbortSignal }) => {
+      calls += 1;
+      if (calls === 1) {
+        const stream = new ReadableStream<Uint8Array>({
+          start(controller) {
+            init?.signal?.addEventListener('abort', () => {
+              controller.error(new DOMException('Aborted', 'AbortError'));
+            });
+          },
+        });
+        return Promise.resolve(new Response(stream));
+      }
+      return Promise.resolve(new Response(body));
+    });
+    const result = await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache: null,
+      fetchFn,
+      sleep: noSleep,
+      stallTimeoutMs: 20,
+    });
+    expect(result.buffer.byteLength).toBe(100);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+
+  it('names the stall when every attempt stalls', async () => {
+    const fetchFn = vi.fn((_url: string, init?: { signal?: AbortSignal }) =>
+      Promise.resolve(
+        new Response(
+          new ReadableStream<Uint8Array>({
+            start(controller) {
+              init?.signal?.addEventListener('abort', () => {
+                controller.error(new DOMException('Aborted', 'AbortError'));
+              });
+            },
+          }),
+        ),
+      ),
+    );
+    await expect(
+      fetchVerified(entry('a.bin', bytes(10, 1)), {
+        baseUrl: BASE,
+        cache: null,
+        fetchFn,
+        sleep: noSleep,
+        stallTimeoutMs: 10,
+      }),
+    ).rejects.toThrow(/stalled/i);
+  });
+
+  it('still returns verified bytes when the cache is full', async () => {
+    const body = bytes(50, 4);
+    const cache: CacheLike = {
+      match: () => Promise.resolve(undefined),
+      put: () => Promise.reject(new DOMException('Quota exceeded', 'QuotaExceededError')),
+    };
+    const onCacheError = vi.fn();
+    const result = await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache,
+      fetchFn: () => Promise.resolve(new Response(body)),
+      onCacheError,
+    });
+    expect(result.buffer.byteLength).toBe(50);
+    expect(onCacheError).toHaveBeenCalledTimes(1);
   });
 });

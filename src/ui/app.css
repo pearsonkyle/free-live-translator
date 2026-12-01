@@ -6,6 +6,12 @@
   color: #e2e8f0;
 }
 
+html {
+  /* Stop iOS Safari enlarging text when the phone turns to landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 html,
 body,
 #root {
@@ -13,8 +19,13 @@ body,
   min-height: 100%;
 }
 
+body {
+  background: #0f172a;
+}
+
 .app {
   box-sizing: border-box;
+  min-height: 100vh; /* fallback for browsers without dvh (iOS < 15.4) */
   min-height: 100dvh;
   padding: calc(env(safe-area-inset-top) + 1.5rem) calc(env(safe-area-inset-right) + 1rem)
     calc(env(safe-area-inset-bottom) + 1rem) calc(env(safe-area-inset-left) + 1rem);
@@ -23,6 +34,22 @@ body,
   align-items: center;
   gap: 0.5rem;
   text-align: center;
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 2vw, 2.25rem);
+}
+
+.app-header p {
+  margin: 0;
 }
 
 .tagline {
@@ -62,6 +89,16 @@ button {
   min-height: 44px;
   text-decoration: none;
   cursor: pointer;
+  /* No double-tap zoom delay on the main controls. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a.button:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 2px;
 }
 
 button:disabled {
@@ -75,8 +112,12 @@ button.stop {
 
 .spike {
   width: 100%;
-  max-width: 40rem;
+  max-width: 44rem;
   text-align: left;
+}
+
+.spike-feed .empty {
+  margin: 1.5rem 0;
 }
 
 .spike h2 {
@@ -150,6 +191,7 @@ button.stop {
 
 .transcript li {
   display: grid;
+  overflow-wrap: anywhere;
   gap: 0.25rem;
   padding: 0.75rem;
   border-radius: 0.5rem;
@@ -178,7 +220,7 @@ button.stop {
 }
 
 .transcript .text {
-  font-size: 1.25rem;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
 }
 
 .timing {
@@ -187,7 +229,7 @@ button.stop {
 }
 
 .transcript .english {
-  font-size: 1.5rem;
+  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.9rem);
   font-weight: 600;
   color: #7dd3fc;
 }
@@ -218,6 +260,8 @@ button.stop {
   min-height: 44px;
   box-sizing: border-box;
   font: inherit;
+  /* Below 16px iOS zooms the page on focus and does not zoom back. */
+  font-size: max(16px, 1em);
   padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
   border: 1px solid #475569;
@@ -231,4 +275,91 @@ button.link {
   padding: 0;
   min-height: 0;
   text-decoration: underline;
+}
+
+/*
+ * Wide screens and phones turned sideways: controls on the left, transcript on
+ * the right, each scrolling on its own so the newest line stays on screen.
+ */
+@media (min-width: 52rem), (orientation: landscape) and (min-width: 36rem) {
+  .app.app-live {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app-live .spike {
+    flex: 1;
+    min-height: 0;
+    max-width: 80rem;
+    display: grid;
+    grid-template-columns: minmax(16rem, 26rem) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .app-live .spike-panel,
+  .app-live .spike-feed {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-live .spike-feed .transcript {
+    margin: 0;
+  }
+
+  .app-live .spike-panel h2 {
+    margin-top: 0;
+  }
+
+  .app-live .app-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+  }
+}
+
+/* Short screens (phones in landscape): one compact header row. */
+@media (max-height: 32rem) {
+  .app {
+    padding-top: calc(env(safe-area-inset-top) + 0.5rem);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
+  }
+
+  .app-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+
+  .status {
+    padding: 0.1rem 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  .app-live .version {
+    display: none;
+  }
+
+  .spike-panel h2 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
 }

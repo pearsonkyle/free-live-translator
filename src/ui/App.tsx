@@ -22,12 +22,14 @@ export function App(): JSX.Element {
   const showSpike = hash === SPIKE_HASH;
 
   return (
-    <main className="app">
-      <h1>Live Translator</h1>
-      <p className="tagline">中文 → English</p>
-      <p role="status" className={online ? 'status online' : 'status offline'}>
-        {online ? 'Online' : 'Offline'}
-      </p>
+    <main className={showSpike ? 'app app-live' : 'app'}>
+      <header className="app-header">
+        <h1>Live Translator</h1>
+        <p className="tagline">中文 → English</p>
+        <p role="status" className={online ? 'status online' : 'status offline'}>
+          {online ? 'Online' : 'Offline'}
+        </p>
+      </header>
       {showSpike ? (
         <Suspense fallback={<p>Loading…</p>}>
           <SpikePage />
