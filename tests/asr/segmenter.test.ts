@@ -4,6 +4,7 @@ import {
   MAX_PARTIAL_LAG_MS,
   PARTIAL_GROWTH,
   PARTIAL_INTERVAL_SEC,
+  PRE_ROLL_SAMPLES,
   Segmenter,
   VAD_WINDOW,
   type RecognizerLike,
@@ -317,5 +318,113 @@ describe('Segmenter', () => {
       expect(onPartial).toHaveBeenCalledTimes(2);
       expect(rec.freed).toBe(1);
     });
+  });
+});
+
+/** Recognizer that keeps a copy of the audio handed to each stream. */
+function capturingRecognizer(): RecognizerLike & { heard: Float32Array[] } {
+  const heard: Float32Array[] = [];
+  return {
+    heard,
+    createStream: () => ({
+      acceptWaveform: (_rate: number, samples: Float32Array): void => {
+        heard.push(samples.slice());
+      },
+      free: (): void => undefined,
+    }),
+    decode: (): void => undefined,
+    getResult: () => ({ text: '你好你好', lang: '<|yue|>' }),
+  };
+}
+
+/** Audio whose every sample holds its own position, so slices can be traced back. */
+function ramp(from: number, length: number): Float32Array {
+  return Float32Array.from({ length }, (_, i) => from + i);
+}
+
+/**
+ * Fake VAD that hands back the real audio of each segment and its start index.
+ * Like the fake above, its sample count survives a reset.
+ */
+function audioVad(cutAfter: number): VadLike {
+  const queue: { samples: Float32Array; start: number }[] = [];
+  const recent: number[] = [];
+  let total = 0;
+  return {
+    acceptWaveform(samples: Float32Array): void {
+      recent.push(...samples);
+      total += samples.length;
+      if (recent.length === cutAfter * VAD_WINDOW) {
+        queue.push({ samples: Float32Array.from(recent), start: total - recent.length });
+        recent.length = 0;
+      }
+    },
+    isDetected: (): boolean => recent.length > 0,
+    isEmpty: (): boolean => queue.length === 0,
+    front: () => {
+      const seg = queue[0];
+      if (!seg) throw new Error('empty');
+      return seg;
+    },
+    pop(): void {
+      queue.shift();
+    },
+    flush(): void {
+      recent.length = 0;
+    },
+    reset(): void {
+      queue.length = 0;
+      recent.length = 0;
+    },
+  };
+}
+
+describe('Segmenter lead-in', () => {
+  const cut = 20; // windows per segment, longer than the lead-in
+
+  it('decodes the audio just before each segment along with it', () => {
+    const rec = capturingRecognizer();
+    const seg = new Segmenter(audioVad(cut), rec, { onUtterance: vi.fn() });
+    seg.setPreviews(false);
+    seg.push(ramp(0, VAD_WINDOW * cut * 2));
+    const second = rec.heard[1];
+    const segmentStart = VAD_WINDOW * cut;
+    expect(second?.length).toBe(VAD_WINDOW * cut + PRE_ROLL_SAMPLES);
+    expect(second?.[0]).toBe(segmentStart - PRE_ROLL_SAMPLES);
+    expect(second?.[PRE_ROLL_SAMPLES]).toBe(segmentStart);
+  });
+
+  it('adds only the audio that exists before the first segment', () => {
+    const rec = capturingRecognizer();
+    const seg = new Segmenter(audioVad(cut), rec, { onUtterance: vi.fn() });
+    seg.setPreviews(false);
+    seg.push(ramp(0, VAD_WINDOW * cut));
+    expect(rec.heard[0]?.length).toBe(VAD_WINDOW * cut);
+    expect(rec.heard[0]?.[0]).toBe(0);
+  });
+
+  it('reports the speech itself, not the lead-in, as the duration', () => {
+    const utterances: UtteranceMessage[] = [];
+    const seg = new Segmenter(audioVad(cut), capturingRecognizer(), {
+      onUtterance: (u) => utterances.push(u),
+    });
+    seg.setPreviews(false);
+    seg.push(ramp(0, VAD_WINDOW * cut * 2));
+    expect(utterances[1]?.durationSec).toBeCloseTo((VAD_WINDOW * cut) / 16000);
+    expect(utterances[1]?.startSec).toBeCloseTo((VAD_WINDOW * cut) / 16000);
+  });
+
+  it('does not reach back past a reset', () => {
+    const rec = capturingRecognizer();
+    const seg = new Segmenter(audioVad(cut), rec, { onUtterance: vi.fn() });
+    seg.setPreviews(false);
+    seg.push(ramp(0, VAD_WINDOW * 5));
+    seg.reset();
+    // The fake VAD keeps counting samples across its reset, like a start index
+    // the segmenter cannot trust; the lead-in must come from after the reset only.
+    seg.push(ramp(1_000_000, VAD_WINDOW * cut));
+    for (const audio of rec.heard) {
+      expect(audio[0]).toBeGreaterThanOrEqual(1_000_000);
+    }
   });
 });

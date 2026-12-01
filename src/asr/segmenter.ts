@@ -19,6 +19,13 @@ export const HARD_MAX_SPEECH_SEC = 8;
 /** Audio kept from just before speech was detected, so first words are not clipped. */
 const PRE_ROLL_SEC = 0.3;
 
+/**
+ * How far back the final decode can reach for that lead-in. A segment is
+ * handed over at most HARD_MAX_SPEECH_SEC after it starts plus the VAD's
+ * silence wait, so a few seconds of margin is enough.
+ */
+const HISTORY_SEC = HARD_MAX_SPEECH_SEC + 4;
+
 /** Share of the interval a look at the words so far may take before backing off. */
 const PARTIAL_BUDGET = 1 / 3;
 
@@ -31,7 +38,8 @@ export const PARTIAL_GROWTH = 2;
 /** No look at the words so far while audio is waiting this long to be processed. */
 export const MAX_PARTIAL_LAG_MS = 400;
 
-const PRE_ROLL_SAMPLES = Math.round(PRE_ROLL_SEC * TARGET_SAMPLE_RATE);
+export const PRE_ROLL_SAMPLES = Math.round(PRE_ROLL_SEC * TARGET_SAMPLE_RATE);
+const HISTORY_SAMPLES = HISTORY_SEC * TARGET_SAMPLE_RATE;
 const HARD_MAX_SAMPLES = HARD_MAX_SPEECH_SEC * TARGET_SAMPLE_RATE;
 const PARTIAL_INTERVAL_SAMPLES = PARTIAL_INTERVAL_SEC * TARGET_SAMPLE_RATE;
 
@@ -89,6 +97,10 @@ export class Segmenter {
   private partialGap = PARTIAL_INTERVAL_SAMPLES;
   private partialShown = false;
   private behind = false;
+  /** The audio most recently given to the VAD, as a ring, for the lead-in. */
+  private readonly history = new Float32Array(HISTORY_SAMPLES);
+  /** Samples given to the current VAD so far; its segment starts count from here. */
+  private fed = 0;
   private previews = true;
   private readonly now: () => number;
 
@@ -116,6 +128,7 @@ export class Segmenter {
         this.filled = 0;
         // The VAD copies the window into its own memory before returning.
         this.vad.acceptWaveform(this.window);
+        this.remember(this.window);
         this.reportSpeech();
         this.track();
         this.drain();
@@ -146,6 +159,7 @@ export class Segmenter {
     this.vad.free?.();
     this.vad = vad;
     this.filled = 0;
+    this.fed = 0;
     this.speaking = false;
     this.clearCurrent();
     this.withdrawPartial();
@@ -154,6 +168,7 @@ export class Segmenter {
   reset(): void {
     this.vad.reset();
     this.filled = 0;
+    this.fed = 0;
     this.speaking = false;
     this.clearCurrent();
     this.withdrawPartial();
@@ -193,6 +208,35 @@ export class Segmenter {
     if (!this.speaking) {
       this.withdrawPartial();
     }
+  }
+
+  private remember(window: Float32Array): void {
+    const at = this.fed % HISTORY_SAMPLES;
+    const head = Math.min(window.length, HISTORY_SAMPLES - at);
+    this.history.set(window.subarray(0, head), at);
+    this.history.set(window.subarray(head), 0);
+    this.fed += window.length;
+  }
+
+  /**
+   * The segment with up to PRE_ROLL_SAMPLES of the audio before it. The VAD
+   * only marks speech once it is sure, which can clip the first syllable;
+   * decoding without that lead-in measurably raised the error rate
+   * (docs/asr-eval.md). Falls back to the bare segment when its start does
+   * not match the audio still held.
+   */
+  private withLeadIn(samples: Float32Array, start: number): Float32Array {
+    const lead = Math.min(PRE_ROLL_SAMPLES, start);
+    const from = start - lead;
+    if (lead <= 0 || start + samples.length > this.fed || this.fed - from > HISTORY_SAMPLES) {
+      return samples;
+    }
+    const out = new Float32Array(lead + samples.length);
+    for (let i = 0; i < lead; i++) {
+      out[i] = this.history[(from + i) % HISTORY_SAMPLES] ?? 0;
+    }
+    out.set(samples, lead);
+    return out;
   }
 
   private appendCurrent(): void {
@@ -268,7 +312,7 @@ export class Segmenter {
   private decode(samples: Float32Array, start: number): void {
     const stream = this.recognizer.createStream();
     try {
-      stream.acceptWaveform(TARGET_SAMPLE_RATE, samples);
+      stream.acceptWaveform(TARGET_SAMPLE_RATE, this.withLeadIn(samples, start));
       const t0 = this.now();
       this.recognizer.decode(stream);
       const decodeMs = this.now() - t0;
