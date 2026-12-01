@@ -27,3 +27,8 @@ export function parseLanguageTag(raw: unknown): LanguageCode {
 export function languageLabel(code: LanguageCode): string {
   return LABELS[code];
 }
+
+/** Chinese is translated; English (and anything else) is shown as heard. */
+export function needsTranslation(code: LanguageCode): boolean {
+  return code === 'zh' || code === 'yue';
+}

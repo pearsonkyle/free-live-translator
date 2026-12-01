@@ -1,6 +1,14 @@
 import { languageLabel, type LanguageCode } from '../asr/language';
 import { RTF_GATE, summarise } from '../asr/metrics';
 import type { ReadyMessage, UtteranceMessage } from '../asr/types';
+import type { MtReadyMessage } from '../mt/types';
+
+export interface TranslationStats {
+  done: number;
+  skipped: number;
+  failed: number;
+  meanMs: number;
+}
 
 export interface SpikeSnapshot {
   appVersion: string;
@@ -11,6 +19,8 @@ export interface SpikeSnapshot {
   ready: ReadyMessage | null;
   listeningSec: number;
   utterances: readonly UtteranceMessage[];
+  mt: MtReadyMessage | null;
+  translations: TranslationStats;
   previousCrashSec: number | null;
   errors: readonly string[];
 }
@@ -34,7 +44,7 @@ export function buildReport(s: SpikeSnapshot): string {
     counts.set(u.lang, (counts.get(u.lang) ?? 0) + 1);
   }
   const lines = [
-    `Live Translator v${s.appVersion}: Phase 1 device report`,
+    `Live Translator v${s.appVersion}: device report`,
     `Mode: ${s.standalone ? 'home screen (standalone)' : 'browser tab'}`,
     `Cross-origin isolated: ${s.crossOriginIsolated ? 'yes' : 'no'}`,
     `Mic sample rate: ${s.inputSampleRate === null ? 'n/a' : `${String(s.inputSampleRate)} Hz`}`,
@@ -55,6 +65,12 @@ export function buildReport(s: SpikeSnapshot): string {
     `Mean RTF: ${summary.meanRtf.toFixed(3)}`,
     `Worst RTF: ${summary.worstRtf.toFixed(3)}`,
     `Gate (mean RTF <= ${String(RTF_GATE)}): ${summary.count === 0 ? 'n/a' : summary.passesGate ? 'PASS' : 'FAIL'}`,
+  );
+  lines.push(
+    s.mt
+      ? `Translation model: ${seconds(s.mt.loadMs)} (from ${s.mt.fromCache ? 'cache' : 'network'}), ${String(Math.round(s.mt.modelBytes / MB))} MB`
+      : 'Translation model: not loaded',
+    `Translations: ${String(s.translations.done)} done, ${String(s.translations.skipped)} skipped, ${String(s.translations.failed)} failed, mean ${String(Math.round(s.translations.meanMs))} ms`,
   );
   for (const [lang, count] of counts) {
     lines.push(`${languageLabel(lang)}: ${String(count)}`);

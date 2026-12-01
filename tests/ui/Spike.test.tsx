@@ -2,14 +2,15 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkerRequest } from '../../src/asr/types';
+import type { MtRequest } from '../../src/mt/types';
 import { Spike, type SpikeDeps, type WorkerLike } from '../../src/ui/Spike';
 
-class FakeWorker implements WorkerLike {
+class FakeWorker<T = WorkerRequest> implements WorkerLike<T> {
   onmessage: ((event: MessageEvent<unknown>) => void) | null = null;
   onerror: ((event: ErrorEvent) => void) | null = null;
-  sent: WorkerRequest[] = [];
+  sent: T[] = [];
   terminated = false;
-  postMessage(message: WorkerRequest): void {
+  postMessage(message: T): void {
     this.sent.push(message);
   }
   terminate(): void {
@@ -33,24 +34,30 @@ const READY = {
   version: '1.12.20',
 };
 
+const MT_READY = { type: 'ready', loadMs: 4000, modelBytes: 128 * 1048576, fromCache: false };
+
 function setup(): {
   worker: FakeWorker;
+  mt: FakeWorker<MtRequest>;
   deps: SpikeDeps;
   frames: { push?: (s: Float32Array) => void };
   stop: ReturnType<typeof vi.fn>;
 } {
   const worker = new FakeWorker();
+  const mt = new FakeWorker<MtRequest>();
   const frames: { push?: (s: Float32Array) => void } = {};
   const stop = vi.fn(() => Promise.resolve());
   const deps: SpikeDeps = {
     createWorker: () => worker,
+    createMtWorker: () => mt,
+    mtBaseUrl: '/translation-website/mt/',
     startCapture: (onFrame) => {
       frames.push = onFrame;
       return Promise.resolve({ inputSampleRate: 48000, stop });
     },
     baseUrl: '/translation-website/sherpa/',
   };
-  return { worker, deps, frames, stop };
+  return { worker, mt, deps, frames, stop };
 }
 
 describe('Spike', () => {
@@ -60,14 +67,14 @@ describe('Spike', () => {
 
   it('starts with only the model download available', () => {
     render(<Spike deps={setup().deps} />);
-    expect(screen.getByRole('button', { name: /load speech model/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /load models/i })).toBeEnabled();
     expect(screen.getByRole('button', { name: /start listening/i })).toBeDisabled();
   });
 
   it('asks the worker to load and shows download progress', async () => {
     const { worker, deps } = setup();
     render(<Spike deps={deps} />);
-    await userEvent.click(screen.getByRole('button', { name: /load speech model/i }));
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     expect(worker.sent).toEqual([{ type: 'init', baseUrl: '/translation-website/sherpa/' }]);
     worker.emit({
       type: 'progress',
@@ -82,7 +89,7 @@ describe('Spike', () => {
   it('enables listening once the model is ready and shows load stats', async () => {
     const { worker, deps } = setup();
     render(<Spike deps={deps} />);
-    await userEvent.click(screen.getByRole('button', { name: /load speech model/i }));
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     worker.emit(READY);
     expect(screen.getByRole('button', { name: /start listening/i })).toBeEnabled();
     expect(screen.getByText(/3\.0 s/)).toBeInTheDocument();
@@ -92,7 +99,7 @@ describe('Spike', () => {
   it('forwards mic frames, renders utterances and stops cleanly', async () => {
     const { worker, deps, frames, stop } = setup();
     render(<Spike deps={deps} />);
-    await userEvent.click(screen.getByRole('button', { name: /load speech model/i }));
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     worker.emit(READY);
     await userEvent.click(screen.getByRole('button', { name: /start listening/i }));
 
@@ -122,7 +129,7 @@ describe('Spike', () => {
   it('renders transcript text as plain text, never HTML', async () => {
     const { worker, deps } = setup();
     render(<Spike deps={deps} />);
-    await userEvent.click(screen.getByRole('button', { name: /load speech model/i }));
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     worker.emit(READY);
     worker.emit({
       type: 'utterance',
@@ -140,13 +147,13 @@ describe('Spike', () => {
   it('ignores malformed worker messages and shows worker errors', async () => {
     const { worker, deps } = setup();
     render(<Spike deps={deps} />);
-    await userEvent.click(screen.getByRole('button', { name: /load speech model/i }));
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     worker.emit({ type: 'utterance', text: 'bad', lang: 'klingon' });
     worker.emit('garbage');
     expect(screen.queryByText('bad')).toBeNull();
     worker.emit({ type: 'error', message: 'Hash mismatch for x' });
     expect(screen.getByRole('alert')).toHaveTextContent('Hash mismatch for x');
-    expect(screen.getByRole('button', { name: /load speech model/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /load models/i })).toBeEnabled();
   });
 
   it('reports a previous session that was killed', () => {
@@ -158,8 +165,116 @@ describe('Spike', () => {
   it('terminates the worker on unmount', async () => {
     const { worker, deps } = setup();
     const view = render(<Spike deps={deps} />);
-    await userEvent.click(screen.getByRole('button', { name: /load speech model/i }));
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     view.unmount();
     expect(worker.terminated).toBe(true);
+  });
+
+  it('loads the translation model alongside the speech model', async () => {
+    const { mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    expect(mt.sent).toEqual([{ type: 'init', baseUrl: '/translation-website/mt/' }]);
+    mt.emit({ type: 'progress', loaded: 64 * 1048576, total: 128 * 1048576 });
+    expect(screen.getByText(/translation model: 64 of 128 MB/i)).toBeInTheDocument();
+    mt.emit(MT_READY);
+    expect(screen.getByText(/translation ready/i)).toBeInTheDocument();
+  });
+
+  it('translates Chinese utterances and shows the English under them', async () => {
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    mt.emit(MT_READY);
+    worker.emit({
+      type: 'utterance',
+      text: '你好吗',
+      lang: 'zh',
+      startSec: 0,
+      durationSec: 1,
+      decodeMs: 200,
+      rtf: 0.2,
+    });
+    expect(mt.sent.at(-1)).toEqual({ type: 'translate', id: 0, text: '你好吗' });
+    expect(screen.getByText(/translating/i)).toBeInTheDocument();
+    mt.emit({ type: 'translation', id: 0, text: 'How are you?', ms: 320 });
+    expect(screen.getByText('How are you?')).toBeInTheDocument();
+    expect(screen.queryByText(/translating/i)).toBeNull();
+  });
+
+  it('does not translate English utterances', async () => {
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    mt.emit(MT_READY);
+    worker.emit({
+      type: 'utterance',
+      text: 'Hello there.',
+      lang: 'en',
+      startSec: 0,
+      durationSec: 1,
+      decodeMs: 200,
+      rtf: 0.2,
+    });
+    expect(mt.sent).toHaveLength(1);
+  });
+
+  it('marks skipped and failed translations', async () => {
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    mt.emit(MT_READY);
+    const utterance = {
+      type: 'utterance',
+      lang: 'yue',
+      startSec: 0,
+      durationSec: 1,
+      decodeMs: 200,
+      rtf: 0.2,
+    };
+    worker.emit({ ...utterance, text: '一' });
+    worker.emit({ ...utterance, text: '二' });
+    mt.emit({ type: 'skipped', id: 0 });
+    mt.emit({ type: 'error', id: 1, message: 'bad' });
+    expect(screen.getByText(/translation skipped/i)).toBeInTheDocument();
+    expect(screen.getByText(/translation failed/i)).toBeInTheDocument();
+  });
+
+  it('still transcribes when the translation model fails to load', async () => {
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    mt.emit({ type: 'error', message: 'Hash mismatch for enc' });
+    worker.emit(READY);
+    expect(screen.getByRole('button', { name: /start listening/i })).toBeEnabled();
+    worker.emit({
+      type: 'utterance',
+      text: '你好',
+      lang: 'zh',
+      startSec: 0,
+      durationSec: 1,
+      decodeMs: 200,
+      rtf: 0.2,
+    });
+    expect(screen.getByText('你好')).toBeInTheDocument();
+    expect(screen.getByText(/no translation/i)).toBeInTheDocument();
+    expect(mt.sent).toHaveLength(1);
+  });
+
+  it('translates typed text', async () => {
+    const { mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    expect(screen.getByRole('button', { name: /^translate$/i })).toBeDisabled();
+    mt.emit(MT_READY);
+    await userEvent.type(screen.getByLabelText(/type chinese/i), '  谢谢  ');
+    await userEvent.click(screen.getByRole('button', { name: /^translate$/i }));
+    expect(mt.sent.at(-1)).toEqual({ type: 'translate', id: 0, text: '谢谢' });
+    mt.emit({ type: 'translation', id: 0, text: 'Thank you.', ms: 100 });
+    expect(screen.getByText('Thank you.')).toBeInTheDocument();
+    expect(screen.getByText('Typed')).toBeInTheDocument();
   });
 });

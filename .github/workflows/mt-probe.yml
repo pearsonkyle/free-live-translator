@@ -15,10 +15,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: curl -fsSL https://huggingface.co/api/models/Xenova/opus-mt-zh-en | head -c 3000
-      - run: node scripts/fetch-mt-model.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/cache@v4
         with:
-          name: mt
-          path: public/mt
-          retention-days: 1
+          path: .cache/sherpa
+          key: sherpa-${{ hashFiles('scripts/fetch-models.mjs') }}
+      - run: npm run models
+      - run: npm run mt-eval
+      - run: npm run build
+      - run: npm run e2e

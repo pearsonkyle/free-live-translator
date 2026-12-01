@@ -20,11 +20,8 @@ describe('App', () => {
 });
 
 describe('App navigation', () => {
-  it('links to the speech test', () => {
+  it('links to the live test', () => {
     render(<App />);
-    expect(screen.getByRole('link', { name: /open speech test/i })).toHaveAttribute(
-      'href',
-      '#spike',
-    );
+    expect(screen.getByRole('link', { name: /open live test/i })).toHaveAttribute('href', '#spike');
   });
 });

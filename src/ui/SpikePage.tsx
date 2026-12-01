@@ -2,12 +2,8 @@ import type { JSX } from 'react';
 import { startCapture } from '../audio/capture';
 import { Spike, type SpikeDeps, type WorkerLike } from './Spike';
 
-function createAsrWorker(): WorkerLike {
-  const worker = new Worker(new URL('../asr/asr.worker.ts', import.meta.url), {
-    type: 'module',
-    name: 'asr',
-  });
-  const adapter: WorkerLike = {
+function adapt<TRequest>(worker: Worker): WorkerLike<TRequest> {
+  const adapter: WorkerLike<TRequest> = {
     postMessage: (message, transfer) => {
       worker.postMessage(message, transfer ?? []);
     },
@@ -27,12 +23,20 @@ function createAsrWorker(): WorkerLike {
 }
 
 const deps: SpikeDeps = {
-  createWorker: createAsrWorker,
+  createWorker: () =>
+    adapt(
+      new Worker(new URL('../asr/asr.worker.ts', import.meta.url), { type: 'module', name: 'asr' }),
+    ),
+  createMtWorker: () =>
+    adapt(
+      new Worker(new URL('../mt/mt.worker.ts', import.meta.url), { type: 'module', name: 'mt' }),
+    ),
   startCapture,
   baseUrl: `${import.meta.env.BASE_URL}sherpa/`,
+  mtBaseUrl: `${import.meta.env.BASE_URL}mt/`,
 };
 
-/** The speech test wired to the real worker and microphone. */
+/** The live test wired to the real worker and microphone. */
 export default function SpikePage(): JSX.Element {
   return <Spike deps={deps} />;
 }

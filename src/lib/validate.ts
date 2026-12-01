@@ -5,6 +5,7 @@ import {
   type WorkerRequest,
   type WorkerResponse,
 } from '../asr/types';
+import { MAX_SOURCE_LENGTH, type MtRequest, type MtResponse } from '../mt/types';
 
 /** Longest audio message accepted by the worker (60 s at 16 kHz). */
 const MAX_AUDIO_SAMPLES = 16000 * 60;
@@ -99,6 +100,66 @@ export function parseWorkerResponse(msg: unknown): WorkerResponse | null {
       return typeof msg['active'] === 'boolean' ? { type: 'speech', active: msg['active'] } : null;
     case 'error':
       return isText(msg['message']) ? { type: 'error', message: msg['message'] } : null;
+    default:
+      return null;
+  }
+}
+
+function isId(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+/** Validates a message arriving in the translation worker. Returns null if malformed. */
+export function parseMtRequest(msg: unknown): MtRequest | null {
+  if (!isRecord(msg)) {
+    return null;
+  }
+  switch (msg['type']) {
+    case 'init':
+      return isSafeBaseUrl(msg['baseUrl']) ? { type: 'init', baseUrl: msg['baseUrl'] } : null;
+    case 'translate': {
+      const { id, text } = msg;
+      return isId(id) &&
+        typeof text === 'string' &&
+        text.length > 0 &&
+        text.length <= MAX_SOURCE_LENGTH
+        ? { type: 'translate', id, text }
+        : null;
+    }
+    default:
+      return null;
+  }
+}
+
+/** Validates a message arriving from the translation worker. Returns null if malformed. */
+export function parseMtResponse(msg: unknown): MtResponse | null {
+  if (!isRecord(msg)) {
+    return null;
+  }
+  switch (msg['type']) {
+    case 'progress': {
+      const { loaded, total } = msg;
+      return isCount(loaded) && isCount(total) ? { type: 'progress', loaded, total } : null;
+    }
+    case 'ready': {
+      const { loadMs, modelBytes, fromCache } = msg;
+      return isCount(loadMs) && isCount(modelBytes) && typeof fromCache === 'boolean'
+        ? { type: 'ready', loadMs, modelBytes, fromCache }
+        : null;
+    }
+    case 'translation': {
+      const { id, text, ms } = msg;
+      return isId(id) && isText(text) && isCount(ms) ? { type: 'translation', id, text, ms } : null;
+    }
+    case 'skipped':
+      return isId(msg['id']) ? { type: 'skipped', id: msg['id'] } : null;
+    case 'error': {
+      const { id, message } = msg;
+      if (!isText(message) || (id !== undefined && !isId(id))) {
+        return null;
+      }
+      return id === undefined ? { type: 'error', message } : { type: 'error', id, message };
+    }
     default:
       return null;
   }
