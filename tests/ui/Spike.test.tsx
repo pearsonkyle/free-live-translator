@@ -277,4 +277,23 @@ describe('Spike', () => {
     expect(screen.getByText('Thank you.')).toBeInTheDocument();
     expect(screen.getByText('Typed')).toBeInTheDocument();
   });
+
+  it('rewrites Cantonese into Mandarin before translating but shows the original', async () => {
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    mt.emit(MT_READY);
+    worker.emit({
+      type: 'utterance',
+      text: '佢喺边度？',
+      lang: 'yue',
+      startSec: 0,
+      durationSec: 1,
+      decodeMs: 200,
+      rtf: 0.2,
+    });
+    expect(mt.sent.at(-1)).toEqual({ type: 'translate', id: 0, text: '他在哪里？' });
+    expect(screen.getByText('佢喺边度？')).toBeInTheDocument();
+  });
 });
