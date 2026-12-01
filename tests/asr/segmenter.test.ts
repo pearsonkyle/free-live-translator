@@ -106,10 +106,10 @@ describe('Segmenter', () => {
 
   it('tolerates malformed recognizer output', () => {
     const utterances: UtteranceMessage[] = [];
-    const seg = new Segmenter(fakeVad(2), fakeRecognizer({ text: 'hi', lang: 7 }), {
+    const seg = new Segmenter(fakeVad(10), fakeRecognizer({ text: 'hi there', lang: 7 }), {
       onUtterance: (u) => utterances.push(u),
     });
-    seg.push(new Float32Array(VAD_WINDOW * 2));
+    seg.push(new Float32Array(VAD_WINDOW * 10));
     expect(utterances[0]?.lang).toBe('unknown');
   });
 
@@ -130,10 +130,41 @@ describe('Segmenter', () => {
     const seg = new Segmenter(vad, fakeRecognizer({ text: 'tail', lang: '<|en|>' }), {
       onUtterance,
     });
-    seg.push(new Float32Array(VAD_WINDOW * 4));
+    seg.push(new Float32Array(VAD_WINDOW * 12));
     expect(onUtterance).not.toHaveBeenCalled();
     seg.flush();
     expect(vad.flushed).toBe(1);
     expect(onUtterance).toHaveBeenCalledTimes(1);
+  });
+
+  it('drops background sounds and reports that it did', () => {
+    const onUtterance = vi.fn();
+    const onDropped = vi.fn();
+    const rec = fakeRecognizer({ text: '嗯。', lang: '<|zh|>', event: '<|Speech|>' });
+    new Segmenter(fakeVad(10), rec, { onUtterance, onDropped }).push(
+      new Float32Array(VAD_WINDOW * 10),
+    );
+    expect(onUtterance).not.toHaveBeenCalled();
+    expect(onDropped).toHaveBeenCalledTimes(1);
+    expect(rec.freed).toBe(1);
+  });
+
+  it('keeps speech over background music', () => {
+    const onUtterance = vi.fn();
+    const rec = fakeRecognizer({ text: '你今天去哪里？', lang: '<|zh|>', event: '<|BGM|>' });
+    new Segmenter(fakeVad(10), rec, { onUtterance }).push(new Float32Array(VAD_WINDOW * 10));
+    expect(onUtterance).toHaveBeenCalledTimes(1);
+  });
+
+  it('can switch to a different VAD', () => {
+    const first = Object.assign(fakeVad(1000), { free: vi.fn() });
+    const second = fakeVad(1000);
+    const seg = new Segmenter(first, fakeRecognizer({}), { onUtterance: vi.fn() });
+    seg.push(new Float32Array(VAD_WINDOW + 100));
+    seg.setVad(second);
+    expect(first.free).toHaveBeenCalled();
+    seg.push(new Float32Array(VAD_WINDOW));
+    expect(first.windows).toBe(1);
+    expect(second.windows).toBe(1);
   });
 });

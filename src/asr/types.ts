@@ -4,6 +4,8 @@ import type { LanguageCode } from './language';
 export type WorkerRequest =
   | { type: 'init'; baseUrl: string }
   | { type: 'audio'; samples: Float32Array }
+  /** Switches between normal and noisy-room speech detection. */
+  | { type: 'configure'; noisy: boolean }
   | { type: 'flush' }
   | { type: 'reset' };
 

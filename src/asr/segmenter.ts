@@ -1,4 +1,5 @@
 import { TARGET_SAMPLE_RATE } from '../audio/resampler';
+import { isNoiseUtterance, parseEventTag } from './filter';
 import { parseLanguageTag } from './language';
 import { realTimeFactor } from './metrics';
 import type { UtteranceMessage } from './types';
@@ -14,6 +15,7 @@ export interface VadLike {
   pop(): void;
   flush(): void;
   reset(): void;
+  free?: () => void;
 }
 
 export interface StreamLike {
@@ -30,6 +32,8 @@ export interface RecognizerLike {
 export interface SegmenterEvents {
   onUtterance: (utterance: UtteranceMessage) => void;
   onSpeech?: (active: boolean) => void;
+  /** A segment was recognised but judged to be background sound. */
+  onDropped?: () => void;
   now?: () => number;
 }
 
@@ -46,7 +50,7 @@ export class Segmenter {
   private readonly now: () => number;
 
   constructor(
-    private readonly vad: VadLike,
+    private vad: VadLike,
     private readonly recognizer: RecognizerLike,
     private readonly events: SegmenterEvents,
   ) {
@@ -72,6 +76,14 @@ export class Segmenter {
     this.vad.flush();
     this.drain();
     this.reportSpeech();
+  }
+
+  /** Swaps in a VAD with different settings (e.g. for a noisy room). */
+  setVad(vad: VadLike): void {
+    this.vad.free?.();
+    this.vad = vad;
+    this.pending = new Float32Array(0);
+    this.speaking = false;
   }
 
   reset(): void {
@@ -106,10 +118,14 @@ export class Segmenter {
       const result = this.recognizer.getResult(stream);
       const rawText = readField(result, 'text');
       const text = typeof rawText === 'string' ? rawText.trim() : '';
-      if (text === '') {
+      const durationSec = samples.length / TARGET_SAMPLE_RATE;
+      const event = parseEventTag(readField(result, 'event'));
+      if (isNoiseUtterance({ text, event, durationSec })) {
+        if (text !== '') {
+          this.events.onDropped?.();
+        }
         return;
       }
-      const durationSec = samples.length / TARGET_SAMPLE_RATE;
       this.events.onUtterance({
         type: 'utterance',
         text,

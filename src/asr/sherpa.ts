@@ -11,15 +11,41 @@ export interface SherpaSources {
 }
 
 export interface VadSettings {
+  /** Speech probability needed to count a frame as speech (0 to 1). */
+  threshold: number;
   minSilenceSec: number;
+  minSpeechSec: number;
   maxSpeechSec: number;
 }
 
 /** PLAN.md section 5: cut after ~400 ms of silence, force a cut at ~12 s. */
-export const DEFAULT_VAD_SETTINGS: VadSettings = { minSilenceSec: 0.4, maxSpeechSec: 12 };
+export const DEFAULT_VAD_SETTINGS: VadSettings = {
+  threshold: 0.5,
+  minSilenceSec: 0.4,
+  minSpeechSec: 0.25,
+  maxSpeechSec: 12,
+};
+
+/**
+ * For noisy rooms: only confident speech opens a segment and it must last
+ * longer, which ignores clatter and distant chatter at the cost of sometimes
+ * missing quiet or very short speech.
+ */
+export const NOISY_VAD_SETTINGS: VadSettings = {
+  threshold: 0.7,
+  minSilenceSec: 0.4,
+  minSpeechSec: 0.4,
+  maxSpeechSec: 12,
+};
+
+export function vadSettingsFor(noisy: boolean): VadSettings {
+  return noisy ? NOISY_VAD_SETTINGS : DEFAULT_VAD_SETTINGS;
+}
 
 export interface SherpaRuntime {
   vad: VadLike;
+  /** Creates another VAD with different settings; the caller frees the old one. */
+  createVad: (settings: VadSettings) => VadLike;
   recognizer: RecognizerLike;
   heapBytes: () => number;
 }
@@ -32,8 +58,11 @@ interface EmscriptenModule {
 
 type Factory = (module: EmscriptenModule, nodeModule: object) => Record<string, unknown>;
 
-/** Files inside the data package. They live in the in-memory filesystem until unlinked. */
-const PACKAGED_FILES = ['/sense-voice.onnx', '/silero_vad.onnx', '/tokens.txt'];
+/**
+ * Large files inside the data package, removed from the in-memory filesystem
+ * once loaded. The small VAD model stays so that a VAD can be re-created.
+ */
+const PACKAGED_FILES = ['/sense-voice.onnx', '/tokens.txt'];
 
 /**
  * Runs upstream sherpa-onnx script source with our Module object in scope.
@@ -91,21 +120,23 @@ export async function loadSherpa(
     m: EmscriptenModule,
   ) => RecognizerLike;
 
-  const vad = createVad(module, {
-    sileroVad: {
-      model: './silero_vad.onnx',
-      threshold: 0.5,
-      minSilenceDuration: settings.minSilenceSec,
-      minSpeechDuration: 0.25,
-      maxSpeechDuration: settings.maxSpeechSec,
-      windowSize: 512,
-    },
-    sampleRate: 16000,
-    numThreads: 1,
-    provider: 'cpu',
-    debug: 0,
-    bufferSizeInSeconds: 30,
-  });
+  const makeVad = (vadSettings: VadSettings): VadLike =>
+    createVad(module, {
+      sileroVad: {
+        model: './silero_vad.onnx',
+        threshold: vadSettings.threshold,
+        minSilenceDuration: vadSettings.minSilenceSec,
+        minSpeechDuration: vadSettings.minSpeechSec,
+        maxSpeechDuration: vadSettings.maxSpeechSec,
+        windowSize: 512,
+      },
+      sampleRate: 16000,
+      numThreads: 1,
+      provider: 'cpu',
+      debug: 0,
+      bufferSizeInSeconds: 30,
+    });
+  const vad = makeVad(settings);
   const recognizer = new OfflineRecognizer(
     {
       modelConfig: {
@@ -127,5 +158,5 @@ export async function loadSherpa(
     }
   }
 
-  return { vad, recognizer, heapBytes: () => module.HEAPU8?.length ?? 0 };
+  return { vad, createVad: makeVad, recognizer, heapBytes: () => module.HEAPU8?.length ?? 0 };
 }

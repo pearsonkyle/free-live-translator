@@ -37,6 +37,14 @@ describe('parseWorkerRequest', () => {
     },
   );
 
+  it('accepts configure with a boolean', () => {
+    expect(parseWorkerRequest({ type: 'configure', noisy: true })).toEqual({
+      type: 'configure',
+      noisy: true,
+    });
+    expect(parseWorkerRequest({ type: 'configure', noisy: 'yes' })).toBeNull();
+  });
+
   it('accepts flush and reset', () => {
     expect(parseWorkerRequest({ type: 'flush' })).toEqual({ type: 'flush' });
     expect(parseWorkerRequest({ type: 'reset' })).toEqual({ type: 'reset' });
@@ -123,28 +131,36 @@ describe('parseMtRequest', () => {
       type: 'init',
       baseUrl: '/translation-website/mt/',
     });
-    expect(parseMtRequest({ type: 'translate', id: 3, text: '你好' })).toEqual({
+    expect(parseMtRequest({ type: 'translate', id: 3, text: '你好', direction: 'en-zh' })).toEqual({
       type: 'translate',
       id: 3,
       text: '你好',
+      direction: 'en-zh',
     });
   });
 
   it('rejects bad input', () => {
     expect(parseMtRequest({ type: 'init', baseUrl: 'https://evil.example/' })).toBeNull();
-    expect(parseMtRequest({ type: 'translate', id: -1, text: 'x' })).toBeNull();
-    expect(parseMtRequest({ type: 'translate', id: 1.5, text: 'x' })).toBeNull();
-    expect(parseMtRequest({ type: 'translate', id: 1, text: '' })).toBeNull();
-    expect(parseMtRequest({ type: 'translate', id: 1, text: 'x'.repeat(2001) })).toBeNull();
-    expect(parseMtRequest({ type: 'translate', id: 1, text: 5 })).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: -1, text: 'x', direction: 'en-zh' })).toBeNull();
+    expect(
+      parseMtRequest({ type: 'translate', id: 1.5, text: 'x', direction: 'en-zh' }),
+    ).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: 1, text: '', direction: 'en-zh' })).toBeNull();
+    expect(
+      parseMtRequest({ type: 'translate', id: 1, text: 'x'.repeat(2001), direction: 'en-zh' }),
+    ).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: 1, text: 5, direction: 'en-zh' })).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: 1, text: 'x' })).toBeNull();
+    expect(parseMtRequest({ type: 'translate', id: 1, text: 'x', direction: 'fr-de' })).toBeNull();
     expect(parseMtRequest(null)).toBeNull();
   });
 });
 
 describe('parseMtResponse', () => {
   it('accepts every message type', () => {
-    expect(parseMtResponse({ type: 'progress', loaded: 1, total: 2 })).toEqual({
+    expect(parseMtResponse({ type: 'progress', direction: 'en-zh', loaded: 1, total: 2 })).toEqual({
       type: 'progress',
+      direction: 'en-zh',
       loaded: 1,
       total: 2,
     });
@@ -177,6 +193,7 @@ describe('parseMtResponse', () => {
     ).toBeNull();
     expect(parseMtResponse({ type: 'skipped' })).toBeNull();
     expect(parseMtResponse({ type: 'error', id: 'x', message: 'x' })).toBeNull();
+    expect(parseMtResponse({ type: 'progress', loaded: 1, total: 2 })).toBeNull();
     expect(parseMtResponse('nope')).toBeNull();
   });
 });

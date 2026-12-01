@@ -10,7 +10,10 @@ export interface MtFile extends FileEntry {
  * Generated at build time by scripts/fetch-mt-model.mjs.
  */
 export interface MtManifest {
+  /** Chinese to English model id. */
   model: string;
+  /** English to Chinese model id. */
+  reverseModel: string;
   revision: string;
   ort: string;
   files: MtFile[];
@@ -23,14 +26,27 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+/** Total size of the files belonging to one model. */
+export function modelBytes(manifest: MtManifest, modelId: string): number {
+  const prefix = `models/${modelId}/`;
+  return manifest.files.reduce((n, file) => (file.path.startsWith(prefix) ? n + file.size : n), 0);
+}
+
 /** Validates untrusted JSON into an MtManifest, throwing on any problem. */
 export function parseMtManifest(value: unknown): MtManifest {
   if (!isRecord(value)) {
     throw new Error('MT manifest: wrong shape');
   }
-  const { model, revision, ort, files } = value;
+  const { model, reverseModel, revision, ort, files } = value;
   if (typeof model !== 'string' || !MODEL_ID.test(model) || model.includes('..')) {
     throw new Error('MT manifest: invalid model id');
+  }
+  if (
+    typeof reverseModel !== 'string' ||
+    !MODEL_ID.test(reverseModel) ||
+    reverseModel.includes('..')
+  ) {
+    throw new Error('MT manifest: invalid reverse model id');
   }
   if (typeof revision !== 'string' || !VERSION.test(revision)) {
     throw new Error('MT manifest: invalid revision');
@@ -54,5 +70,5 @@ export function parseMtManifest(value: unknown): MtManifest {
     }
     return { ...entry, parts: parsedParts };
   });
-  return { model, revision, ort, files: parsed };
+  return { model, reverseModel, revision, ort, files: parsed };
 }

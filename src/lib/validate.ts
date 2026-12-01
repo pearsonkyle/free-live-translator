@@ -5,7 +5,13 @@ import {
   type WorkerRequest,
   type WorkerResponse,
 } from '../asr/types';
-import { MAX_SOURCE_LENGTH, type MtRequest, type MtResponse } from '../mt/types';
+import {
+  DIRECTIONS,
+  MAX_SOURCE_LENGTH,
+  type Direction,
+  type MtRequest,
+  type MtResponse,
+} from '../mt/types';
 
 /** Longest audio message accepted by the worker (60 s at 16 kHz). */
 const MAX_AUDIO_SAMPLES = 16000 * 60;
@@ -49,6 +55,8 @@ export function parseWorkerRequest(msg: unknown): WorkerRequest | null {
         ? { type: 'audio', samples }
         : null;
     }
+    case 'configure':
+      return typeof msg['noisy'] === 'boolean' ? { type: 'configure', noisy: msg['noisy'] } : null;
     case 'flush':
       return { type: 'flush' };
     case 'reset':
@@ -105,6 +113,10 @@ export function parseWorkerResponse(msg: unknown): WorkerResponse | null {
   }
 }
 
+function isDirection(value: unknown): value is Direction {
+  return typeof value === 'string' && (DIRECTIONS as readonly string[]).includes(value);
+}
+
 function isId(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 }
@@ -118,12 +130,13 @@ export function parseMtRequest(msg: unknown): MtRequest | null {
     case 'init':
       return isSafeBaseUrl(msg['baseUrl']) ? { type: 'init', baseUrl: msg['baseUrl'] } : null;
     case 'translate': {
-      const { id, text } = msg;
+      const { id, text, direction } = msg;
       return isId(id) &&
         typeof text === 'string' &&
         text.length > 0 &&
-        text.length <= MAX_SOURCE_LENGTH
-        ? { type: 'translate', id, text }
+        text.length <= MAX_SOURCE_LENGTH &&
+        isDirection(direction)
+        ? { type: 'translate', id, text, direction }
         : null;
     }
     default:
@@ -138,8 +151,10 @@ export function parseMtResponse(msg: unknown): MtResponse | null {
   }
   switch (msg['type']) {
     case 'progress': {
-      const { loaded, total } = msg;
-      return isCount(loaded) && isCount(total) ? { type: 'progress', loaded, total } : null;
+      const { direction, loaded, total } = msg;
+      return isDirection(direction) && isCount(loaded) && isCount(total)
+        ? { type: 'progress', direction, loaded, total }
+        : null;
     }
     case 'ready': {
       const { loadMs, modelBytes, fromCache } = msg;
