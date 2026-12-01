@@ -16,6 +16,14 @@ class FakeWorker<T = WorkerRequest> implements WorkerLike<T> {
   terminate(): void {
     this.terminated = true;
   }
+  /** Delivers many messages in one render pass, for tests with hundreds of them. */
+  emitAll(messages: readonly unknown[]): void {
+    act(() => {
+      for (const data of messages) {
+        this.onmessage?.(new MessageEvent('message', { data }));
+      }
+    });
+  }
   emit(data: unknown): void {
     act(() => {
       this.onmessage?.(new MessageEvent('message', { data }));
@@ -391,8 +399,9 @@ describe('Spike', () => {
     worker.emit(READY);
     mt.emit(MT_READY);
     const total = MAX_ROWS + 5;
-    for (let i = 0; i < total; i++) {
-      worker.emit({
+    const indexes = Array.from({ length: total }, (_, i) => i);
+    worker.emitAll(
+      indexes.map((i) => ({
         type: 'utterance',
         text: `句子${String(i)}。`,
         lang: 'zh',
@@ -400,9 +409,11 @@ describe('Spike', () => {
         durationSec: 1,
         decodeMs: 200,
         rtf: 0.2,
-      });
-      mt.emit({ type: 'translation', id: i, text: `Sentence ${String(i)}.`, ms: 100 });
-    }
+      })),
+    );
+    mt.emitAll(
+      indexes.map((i) => ({ type: 'translation', id: i, text: `Sentence ${String(i)}.`, ms: 100 })),
+    );
     const items = screen.getAllByRole('listitem');
     expect(items).toHaveLength(MAX_ROWS);
     expect(items[0]).toHaveTextContent(`句子${String(total - 1)}。`);
