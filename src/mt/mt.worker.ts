@@ -60,6 +60,7 @@ async function init(baseUrl: string): Promise<void> {
   let loaded = 0;
   let lastPost = 0;
   let fromCache = true;
+  let downloadError: Error | null = null;
   const cacheLike: CacheLike | null = cache
     ? { match: (url) => cache.match(url), put: (url, response) => cache.put(url, response) }
     : null;
@@ -71,9 +72,13 @@ async function init(baseUrl: string): Promise<void> {
       fromCache = false;
       return fetch(url);
     },
+    onError: (error) => {
+      downloadError = error;
+    },
     onProgress: (delta) => {
       // The library may read a file more than once; never report past 100%.
-      loaded = Math.min(total, loaded + delta);
+      // Deltas are negative when a failed attempt is rolled back before a retry.
+      loaded = Math.max(0, Math.min(total, loaded + delta));
       const now = performance.now();
       if (now - lastPost >= PROGRESS_INTERVAL_MS || loaded === total) {
         lastPost = now;
@@ -82,7 +87,13 @@ async function init(baseUrl: string): Promise<void> {
     },
   });
 
-  const translate = await createOfflineTranslator(manifest, baseUrl, modelFetch);
+  let translate: Awaited<ReturnType<typeof createOfflineTranslator>>;
+  try {
+    translate = await createOfflineTranslator(manifest, baseUrl, modelFetch);
+  } catch (error) {
+    // Prefer the download failure over the library's generic "file not found".
+    throw (downloadError as Error | null) ?? error;
+  }
   queue = new TranslationQueue(translate, {
     onResult: (id, text, ms) => {
       post({ type: 'translation', id, text, ms });
