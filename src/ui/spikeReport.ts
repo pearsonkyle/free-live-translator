@@ -12,6 +12,8 @@ export interface SpikeSnapshot {
   inputSampleRate: number | null;
   /** Noisy place mode: stricter speech detection and mic noise suppression. */
   noisy: boolean;
+  /** Live previews of unfinished speech are off. */
+  batterySaver: boolean;
   ready: ReadyMessage | null;
   listeningSec: number;
   /** Whole-session timing totals, including lines no longer on screen. */
@@ -43,6 +45,7 @@ export function buildReport(s: SpikeSnapshot): string {
     `Cross-origin isolated: ${s.crossOriginIsolated ? 'yes' : 'no'}`,
     `Mic sample rate: ${s.inputSampleRate === null ? 'n/a' : `${String(s.inputSampleRate)} Hz`}`,
     `Noisy place mode: ${s.noisy ? 'on' : 'off'}`,
+    `Battery saver: ${s.batterySaver ? 'on' : 'off'}`,
     s.ready
       ? `Model load: ${seconds(s.ready.loadMs)} (download ${seconds(s.ready.downloadMs)}, init ${seconds(s.ready.initMs)}, from ${s.ready.fromCache ? 'cache' : 'network'})`
       : 'Model load: not loaded',

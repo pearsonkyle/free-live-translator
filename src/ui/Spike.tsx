@@ -1,4 +1,5 @@
 import {
+  memo,
   useCallback,
   useEffect,
   useMemo,
@@ -281,6 +282,48 @@ function TranslationLine({ translation }: { translation: Translation }): JSX.Ele
   return <span className="english note">{TRANSLATION_NOTES[translation.status]}</span>;
 }
 
+/**
+ * One transcript line. Memoised so that the once-a-second timer and each new
+ * line do not redraw every line already on screen.
+ */
+const TranscriptRow = memo(function TranscriptRow({ row }: { row: Row }): JSX.Element {
+  const { utterance, text, translation } = row;
+  return (
+    <li>
+      <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
+        {utterance ? languageLabel(utterance.lang) : 'Typed'}
+      </span>
+      {utterance ? (
+        <>
+          <span className="text" lang={utterance.lang === 'en' ? 'en' : 'zh'}>
+            {text}
+          </span>
+          <TranslationLine translation={translation} />
+        </>
+      ) : (
+        <>
+          {translation.status === 'done' ? (
+            <span className="text shown" lang="zh-Hans">
+              {translation.text}
+            </span>
+          ) : (
+            <TranslationLine translation={translation} />
+          )}
+          <span className="source" lang="en">
+            {text}
+          </span>
+        </>
+      )}
+      <span className="timing">
+        {utterance &&
+          `${utterance.durationSec.toFixed(1)} s audio · ${String(Math.round(utterance.decodeMs))} ms · RTF ${utterance.rtf.toFixed(2)}`}
+        {translation.status === 'done' &&
+          `${utterance ? ' · ' : ''}translated in ${String(Math.round(translation.ms))} ms`}
+      </span>
+    </li>
+  );
+});
+
 /** Device test page: mic → VAD → SenseVoice → translation, with timings. */
 export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const [state, dispatch] = useReducer(reducer, INITIAL);
@@ -289,6 +332,8 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const [typed, setTyped] = useState('');
   const [noisy, setNoisy] = useState(false);
   const noisyRef = useRef(false);
+  const [saver, setSaver] = useState(false);
+  const saverRef = useRef(false);
   const workerRef = useRef<WorkerLike | null>(null);
   const mtRef = useRef<WorkerLike<MtRequest> | null>(null);
   const mtReadyRef = useRef(false);
@@ -526,6 +571,9 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     if (noisyRef.current) {
       worker.postMessage({ type: 'configure', noisy: true });
     }
+    if (saverRef.current) {
+      worker.postMessage({ type: 'previews', enabled: false });
+    }
     if (!mtReadyRef.current) {
       startMtWorker();
     }
@@ -560,7 +608,9 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     try {
       capture = await deps.startCapture(
         (samples) => {
-          workerRef.current?.postMessage({ type: 'audio', samples }, [samples.buffer]);
+          workerRef.current?.postMessage({ type: 'audio', samples, sentAt: Date.now() }, [
+            samples.buffer,
+          ]);
         },
         { onEnded, noisy: noisyRef.current },
       );
@@ -598,40 +648,46 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     workerRef.current?.postMessage({ type: 'configure', noisy: next });
   }, []);
 
+  const changeSaver = useCallback((next: boolean): void => {
+    saverRef.current = next;
+    setSaver(next);
+    workerRef.current?.postMessage({ type: 'previews', enabled: !next });
+  }, []);
+
   const summary = useMemo(() => timingSummary(state.stats), [state.stats]);
   const mtStats = useMemo(() => translationStats(state.stats), [state.stats]);
 
-  const report = useMemo(
-    () =>
-      buildReport({
-        appVersion: __APP_VERSION__,
-        userAgent: navigator.userAgent,
-        standalone: isStandalone(),
-        crossOriginIsolated: Boolean(
-          (globalThis as { crossOriginIsolated?: boolean }).crossOriginIsolated,
-        ),
-        inputSampleRate: state.inputSampleRate,
-        noisy,
-        ready: state.ready,
-        listeningSec,
-        summary,
-        languages: state.stats.languages,
-        mt: state.mtReady,
-        translations: mtStats,
-        previousCrashSec,
-        errors: state.errors,
-      }),
-    [state, summary, mtStats, listeningSec, previousCrashSec, noisy],
-  );
+  const [reportText, setReportText] = useState('');
 
-  const copyReport = useCallback(async (): Promise<void> => {
+  /** Built only when asked for: it changes every second while listening. */
+  const copyReport = async (): Promise<void> => {
+    const report = buildReport({
+      appVersion: __APP_VERSION__,
+      userAgent: navigator.userAgent,
+      standalone: isStandalone(),
+      crossOriginIsolated: Boolean(
+        (globalThis as { crossOriginIsolated?: boolean }).crossOriginIsolated,
+      ),
+      inputSampleRate: state.inputSampleRate,
+      noisy,
+      batterySaver: saver,
+      ready: state.ready,
+      listeningSec,
+      summary,
+      languages: state.stats.languages,
+      mt: state.mtReady,
+      translations: mtStats,
+      previousCrashSec,
+      errors: state.errors,
+    });
+    setReportText(report);
     try {
       await navigator.clipboard.writeText(report);
       setCopied('yes');
     } catch {
       setCopied('failed');
     }
-  }, [report]);
+  };
 
   const { progress, ready, mtProgress, reverseProgress } = state;
   const percent = progress && progress.total > 0 ? (progress.loaded / progress.total) * 100 : 0;
@@ -676,6 +732,16 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
             }}
           />
           Noisy place (background noise or music)
+        </label>
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={saver}
+            onChange={(event) => {
+              changeSaver(event.target.checked);
+            }}
+          />
+          Battery saver (text appears after each pause)
         </label>
 
         {state.status === 'idle' && !loaded && (
@@ -789,7 +855,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
           </div>
         )}
         {copied === 'failed' && (
-          <textarea className="report" readOnly aria-label="Report" value={report} rows={12} />
+          <textarea className="report" readOnly aria-label="Report" value={reportText} rows={12} />
         )}
       </div>
 
@@ -812,39 +878,8 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
           </div>
         )}
         <ol className="transcript" aria-label="Transcript" ref={transcriptRef}>
-          {state.rows.map(({ id, utterance, text, translation }) => (
-            <li key={id}>
-              <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
-                {utterance ? languageLabel(utterance.lang) : 'Typed'}
-              </span>
-              {utterance ? (
-                <>
-                  <span className="text" lang={utterance.lang === 'en' ? 'en' : 'zh'}>
-                    {text}
-                  </span>
-                  <TranslationLine translation={translation} />
-                </>
-              ) : (
-                <>
-                  {translation.status === 'done' ? (
-                    <span className="text shown" lang="zh-Hans">
-                      {translation.text}
-                    </span>
-                  ) : (
-                    <TranslationLine translation={translation} />
-                  )}
-                  <span className="source" lang="en">
-                    {text}
-                  </span>
-                </>
-              )}
-              <span className="timing">
-                {utterance &&
-                  `${utterance.durationSec.toFixed(1)} s audio · ${String(Math.round(utterance.decodeMs))} ms · RTF ${utterance.rtf.toFixed(2)}`}
-                {translation.status === 'done' &&
-                  `${utterance ? ' · ' : ''}translated in ${String(Math.round(translation.ms))} ms`}
-              </span>
-            </li>
+          {state.rows.map((row) => (
+            <TranscriptRow key={row.id} row={row} />
           ))}
         </ol>
         {state.trimmed && (

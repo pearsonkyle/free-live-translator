@@ -216,3 +216,31 @@ describe('partial messages from the speech worker', () => {
     expect(parseWorkerResponse({ type: 'partial', text: 'x'.repeat(2001), lang: 'zh' })).toBeNull();
   });
 });
+
+describe('audio send time', () => {
+  it('accepts a send time and rejects a bad one', async () => {
+    const { parseWorkerRequest } = await import('../../src/lib/validate');
+    const samples = new Float32Array(1600);
+    expect(parseWorkerRequest({ type: 'audio', samples, sentAt: 1700000000000 })).toEqual({
+      type: 'audio',
+      samples,
+      sentAt: 1700000000000,
+    });
+    expect(parseWorkerRequest({ type: 'audio', samples })).toEqual({ type: 'audio', samples });
+    expect(parseWorkerRequest({ type: 'audio', samples, sentAt: 'now' })).toBeNull();
+    expect(parseWorkerRequest({ type: 'audio', samples, sentAt: Number.NaN })).toBeNull();
+    expect(parseWorkerRequest({ type: 'audio', samples, sentAt: -1 })).toBeNull();
+  });
+});
+
+describe('previews request', () => {
+  it('accepts a boolean only', async () => {
+    const { parseWorkerRequest } = await import('../../src/lib/validate');
+    expect(parseWorkerRequest({ type: 'previews', enabled: false })).toEqual({
+      type: 'previews',
+      enabled: false,
+    });
+    expect(parseWorkerRequest({ type: 'previews', enabled: 'no' })).toBeNull();
+    expect(parseWorkerRequest({ type: 'previews' })).toBeNull();
+  });
+});

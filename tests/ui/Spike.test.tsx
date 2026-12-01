@@ -114,7 +114,8 @@ describe('Spike', () => {
 
     const samples = new Float32Array(1600);
     frames.push?.(samples);
-    expect(worker.sent.at(-1)).toEqual({ type: 'audio', samples });
+    expect(worker.sent.at(-1)).toMatchObject({ type: 'audio', samples });
+    expect((worker.sent.at(-1) as { sentAt?: unknown }).sentAt).toBeTypeOf('number');
 
     worker.emit({
       type: 'utterance',
@@ -491,5 +492,20 @@ describe('Spike', () => {
       expect(screen.queryByText('You today')).toBeNull();
       expect(mt.sent.at(-1)).toMatchObject({ text: '我很好' });
     });
+  });
+
+  it('turns live previews off for battery saver, before or after loading', async () => {
+    const { worker, deps } = setup();
+    render(<Spike deps={deps} />);
+    const toggle = screen.getByRole('checkbox', { name: /battery saver/i });
+    expect(toggle).not.toBeChecked();
+    await userEvent.click(toggle);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    expect(worker.sent).toEqual([
+      { type: 'init', baseUrl: '/translation-website/sherpa/' },
+      { type: 'previews', enabled: false },
+    ]);
+    await userEvent.click(toggle);
+    expect(worker.sent.at(-1)).toEqual({ type: 'previews', enabled: true });
   });
 });

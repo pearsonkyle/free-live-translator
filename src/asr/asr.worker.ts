@@ -28,6 +28,7 @@ function warnCacheFull(error: unknown): void {
 let segmenter: Segmenter | null = null;
 let createVad: ((settings: VadSettings) => VadLike) | null = null;
 let noisy = false;
+let previews = true;
 let initStarted = false;
 
 async function openCache(): Promise<Cache | null> {
@@ -114,6 +115,7 @@ async function init(baseUrl: string): Promise<void> {
       post({ type: 'speech', active });
     },
   });
+  segmenter.setPreviews(previews); // may have been set while loading
   const now = performance.now();
   post({
     type: 'ready',
@@ -156,8 +158,15 @@ scope.onmessage = (event: MessageEvent<unknown>): void => {
           }
         }
         break;
+      case 'previews':
+        previews = request.enabled;
+        segmenter?.setPreviews(previews);
+        break;
       case 'audio':
-        segmenter?.push(request.samples);
+        segmenter?.push(
+          request.samples,
+          request.sentAt === undefined ? 0 : Date.now() - request.sentAt,
+        );
         break;
       case 'flush':
         segmenter?.flush();
