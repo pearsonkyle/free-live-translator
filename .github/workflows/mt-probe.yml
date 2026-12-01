@@ -1,0 +1,24 @@
+# Temporary: fetches the translation model so it can be inspected. Removed before merge.
+name: MT probe
+on:
+  push:
+    branches: [phase-2-translation]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: curl -fsSL https://huggingface.co/api/models/Xenova/opus-mt-zh-en | head -c 3000
+      - run: node scripts/fetch-mt-model.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mt
+          path: public/mt
+          retention-days: 1
