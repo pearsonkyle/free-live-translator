@@ -1,8 +1,8 @@
 import { parseWorkerRequest } from '../lib/validate';
 import { assembleParts, fetchVerified, type CacheLike } from '../models/downloader';
 import { MANIFEST_NAME, parseManifest, type ModelManifest } from '../models/manifest';
-import { Segmenter } from './segmenter';
-import { loadSherpa } from './sherpa';
+import { Segmenter, type VadLike } from './segmenter';
+import { loadSherpa, vadSettingsFor, type VadSettings } from './sherpa';
 import type { WorkerResponse } from './types';
 
 const CACHE_NAME = 'sherpa-models-v1';
@@ -26,6 +26,8 @@ function warnCacheFull(error: unknown): void {
 }
 
 let segmenter: Segmenter | null = null;
+let createVad: ((settings: VadSettings) => VadLike) | null = null;
+let noisy = false;
 let initStarted = false;
 
 async function openCache(): Promise<Cache | null> {
@@ -99,7 +101,13 @@ async function init(baseUrl: string): Promise<void> {
     wasm: wasmFile.buffer,
     data: data.buffer,
   });
-  segmenter = new Segmenter(runtime.vad, runtime.recognizer, {
+  // The page may have asked for noisy-room mode before the engine finished loading.
+  const activeVad = noisy ? runtime.createVad(vadSettingsFor(true)) : runtime.vad;
+  if (noisy) {
+    runtime.vad.free?.();
+  }
+  createVad = runtime.createVad;
+  segmenter = new Segmenter(activeVad, runtime.recognizer, {
     onUtterance: post,
     onSpeech: (active) => {
       post({ type: 'speech', active });
@@ -137,6 +145,14 @@ scope.onmessage = (event: MessageEvent<unknown>): void => {
             initStarted = false;
             fail(error);
           });
+        }
+        break;
+      case 'configure':
+        if (request.noisy !== noisy) {
+          noisy = request.noisy;
+          if (segmenter && createVad) {
+            segmenter.setVad(createVad(vadSettingsFor(noisy)));
+          }
         }
         break;
       case 'audio':

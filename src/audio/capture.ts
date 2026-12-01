@@ -14,7 +14,20 @@ export const MIC_CONSTRAINTS: MediaTrackConstraints = {
   channelCount: 1,
 };
 
+/** Rumble from traffic, wind and handling sits below speech; cut it in noisy places. */
+export const HIGH_PASS_HZ = 100;
+
+/**
+ * Microphone settings. In a noisy place the device's own noise suppression is
+ * requested; browsers that cannot provide it ignore the request.
+ */
+export function micConstraints(noisy: boolean): MediaTrackConstraints {
+  return { ...MIC_CONSTRAINTS, noiseSuppression: noisy };
+}
+
 export interface CaptureOptions {
+  /** Background noise or music is expected: suppress noise and cut low rumble. */
+  noisy?: boolean;
   /**
    * Called once if capture stops by itself: the microphone was unplugged or
    * taken by another app, or the browser closed the audio. Not called after stop().
@@ -32,11 +45,12 @@ export async function startCapture(
   onFrame: (samples: Float32Array) => void,
   options: CaptureOptions = {},
 ): Promise<CaptureHandle> {
+  const noisy = options.noisy === true;
   const context = new AudioContext();
   let stopped = false;
   let stream: MediaStream | null = null;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: MIC_CONSTRAINTS });
+    stream = await navigator.mediaDevices.getUserMedia({ audio: micConstraints(noisy) });
     await context.audioWorklet.addModule(workletUrl);
     await context.resume();
 
@@ -55,7 +69,14 @@ export async function startCapture(
     // Safari only runs a worklet that is connected to the destination; mute it.
     const mute = context.createGain();
     mute.gain.value = 0;
-    source.connect(node).connect(mute).connect(context.destination);
+    let input: AudioNode = source;
+    if (noisy) {
+      const highPass = context.createBiquadFilter();
+      highPass.type = 'highpass';
+      highPass.frequency.value = HIGH_PASS_HZ;
+      input = source.connect(highPass);
+    }
+    input.connect(node).connect(mute).connect(context.destination);
 
     let ended = false;
     const end = (reason: string): void => {
@@ -100,6 +121,9 @@ export async function startCapture(
         }
         node.port.onmessage = null;
         source.disconnect();
+        if (input !== source) {
+          input.disconnect();
+        }
         node.disconnect();
         for (const track of tracks) {
           track.stop();

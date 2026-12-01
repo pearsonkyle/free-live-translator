@@ -110,4 +110,18 @@ describe('TranslationQueue', () => {
       () => new TranslationQueue(() => Promise.resolve(''), events, { maxPending: 0 }),
     ).toThrow();
   });
+
+  it('passes the item id to the translator', async () => {
+    const translate = vi.fn<(text: string, id: number) => Promise<string>>(() =>
+      Promise.resolve('x'),
+    );
+    const queue = new TranslationQueue(translate, {
+      onResult: vi.fn(),
+      onSkipped: vi.fn(),
+      onError: vi.fn(),
+    });
+    queue.enqueue(42, 'hello');
+    await flush();
+    expect(translate).toHaveBeenCalledWith('hello', 42);
+  });
 });

@@ -1,18 +1,18 @@
-import type { MtManifest } from '../models/mtManifest';
-
 export type Translate = (text: string) => Promise<string>;
 
 /** Upper bound on generated tokens, so a bad input cannot stall the queue. */
 const MAX_NEW_TOKENS = 256;
 
+type ModelFetch = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+
 /**
- * Loads opus-mt-zh-en (8-bit ONNX) with transformers.js on single-threaded
+ * Loads an opus-mt model (8-bit ONNX) with transformers.js on single-threaded
  * WebAssembly. All files come through `modelFetch`, i.e. from our own origin.
  */
 export async function createOfflineTranslator(
-  manifest: MtManifest,
+  modelId: string,
   baseUrl: string,
-  modelFetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+  modelFetch: ModelFetch,
 ): Promise<Translate> {
   const { env, pipeline } = await import('@huggingface/transformers');
   env.allowRemoteModels = false;
@@ -30,7 +30,7 @@ export async function createOfflineTranslator(
     };
   }
 
-  const translator = await pipeline('translation', manifest.model, {
+  const translator = await pipeline('translation', modelId, {
     dtype: 'q8',
     device: 'wasm',
   });

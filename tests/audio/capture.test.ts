@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { startCapture } from '../../src/audio/capture';
+import { micConstraints, startCapture } from '../../src/audio/capture';
 
 class FakeNode {
   connect<T>(next: T): T {
@@ -36,6 +36,12 @@ class FakeContext extends EventTarget {
   createGain(): FakeNode & { gain: { value: number } } {
     return Object.assign(new FakeNode(), { gain: { value: 1 } });
   }
+  filters: { type: string; frequency: { value: number } }[] = [];
+  createBiquadFilter(): FakeNode & { type: string; frequency: { value: number } } {
+    const filter = Object.assign(new FakeNode(), { type: 'lowpass', frequency: { value: 350 } });
+    this.filters.push(filter);
+    return filter;
+  }
   setState(state: string): void {
     this.state = state;
     this.dispatchEvent(new Event('statechange'));
@@ -47,6 +53,7 @@ class FakeWorkletNode extends FakeNode {
 }
 
 let track: FakeTrack;
+let getUserMedia = vi.fn<(constraints: unknown) => Promise<unknown>>();
 
 function lastContext(): FakeContext {
   if (!FakeContext.last) {
@@ -59,11 +66,12 @@ beforeEach(() => {
   track = new FakeTrack();
   vi.stubGlobal('AudioContext', FakeContext);
   vi.stubGlobal('AudioWorkletNode', FakeWorkletNode);
+  getUserMedia = vi.fn<(constraints: unknown) => Promise<unknown>>(() =>
+    Promise.resolve({ getTracks: () => [track] }),
+  );
   Object.defineProperty(navigator, 'mediaDevices', {
     configurable: true,
-    value: {
-      getUserMedia: vi.fn(() => Promise.resolve({ getTracks: () => [track] })),
-    },
+    value: { getUserMedia },
   });
 });
 
@@ -115,5 +123,27 @@ describe('startCapture interruptions', () => {
     vi.stubGlobal('AudioContext', failing);
     await expect(startCapture(() => undefined)).rejects.toThrow(/no worklet/);
     expect(track.stop).toHaveBeenCalled();
+  });
+});
+
+describe('startCapture noisy place mode', () => {
+  const requested = (): unknown => getUserMedia.mock.calls.at(-1)?.[0];
+
+  it('leaves the audio untouched by default', async () => {
+    const handle = await startCapture(() => undefined);
+    expect(requested()).toEqual({ audio: micConstraints(false) });
+    expect(micConstraints(false).noiseSuppression).toBe(false);
+    expect(lastContext().filters).toHaveLength(0);
+    await handle.stop();
+  });
+
+  it('asks for noise suppression and cuts low rumble when noisy', async () => {
+    const handle = await startCapture(() => undefined, { noisy: true });
+    expect(requested()).toEqual({ audio: micConstraints(true) });
+    expect(micConstraints(true).noiseSuppression).toBe(true);
+    expect(lastContext().filters).toEqual([
+      expect.objectContaining({ type: 'highpass', frequency: { value: 100 } }),
+    ]);
+    await handle.stop();
   });
 });

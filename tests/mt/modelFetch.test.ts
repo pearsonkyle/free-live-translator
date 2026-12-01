@@ -13,6 +13,7 @@ const cfg = enc.encode('{"x":1}');
 
 const manifest: MtManifest = {
   model: 'Xenova/opus-mt-zh-en',
+  reverseModel: 'Xenova/opus-mt-en-zh',
   revision: 'r',
   ort: '1',
   files: [

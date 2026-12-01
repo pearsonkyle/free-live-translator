@@ -66,7 +66,9 @@ is 240 MB, so it is never committed:
 Git LFS is not served by Pages, so it is not an option.
 
 The translation model follows the same pattern under `public/mt/`
-(`scripts/fetch-mt-model.mjs`): the pinned `Xenova/opus-mt-zh-en` files and the
+(`scripts/fetch-mt-model.mjs`): the pinned `Xenova/opus-mt-zh-en` files, the pinned
+`Xenova/opus-mt-en-zh` files (English to Chinese for typed text, downloaded by
+the browser only on first use) and the
 ONNX Runtime WebAssembly binary from `node_modules`, with files over 20 MiB
 split into `.partNNN` pieces. transformers.js is given a custom `fetch`
 (`src/mt/modelFetch.ts`) that only serves files listed in that manifest, so it

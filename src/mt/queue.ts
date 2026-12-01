@@ -25,7 +25,7 @@ export class TranslationQueue {
   private busy = false;
 
   constructor(
-    private readonly translate: (text: string) => Promise<string>,
+    private readonly translate: (text: string, id: number) => Promise<string>,
     private readonly events: QueueEvents,
     options: QueueOptions = {},
   ) {
@@ -56,7 +56,7 @@ export class TranslationQueue {
       for (let item = this.pending.shift(); item; item = this.pending.shift()) {
         const t0 = this.now();
         try {
-          const text = await this.translate(item.text);
+          const text = await this.translate(item.text, item.id);
           this.events.onResult(item.id, text, this.now() - t0);
         } catch (error) {
           this.events.onError(item.id, error instanceof Error ? error.message : String(error));

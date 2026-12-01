@@ -1,12 +1,12 @@
 // End-to-end check of the production build in headless Chrome: loads both
-// models from the local preview server and translates a typed sentence.
+// models from the local preview server and turns a typed English sentence into Chinese.
 // Needs `npm run models` and `npm run build` first. Run with: npm run e2e
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
 const PORT = 4173;
 const URL = `http://localhost:${String(PORT)}/translation-website/#spike`;
-const SENTENCE = '你好，你今天怎么样？';
+const SENTENCE = 'Hello, where is the train station?';
 
 const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
   stdio: 'ignore',
@@ -49,14 +49,14 @@ try {
   await page.getByText('Translation ready').waitFor({ timeout: 180_000 });
   await page.getByRole('button', { name: 'Start listening' }).isEnabled({ timeout: 180_000 });
 
-  await page.getByLabel('Type Chinese to translate').fill(SENTENCE);
-  await page.getByRole('button', { name: 'Translate', exact: true }).click();
-  const english = page.locator('.transcript .english:not(.note)');
-  await english.waitFor({ timeout: 60_000 });
-  const text = (await english.innerText()).trim();
+  await page.getByLabel('Type English to show in Chinese').fill(SENTENCE);
+  await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
+  const chinese = page.locator('.transcript .text.shown');
+  await chinese.waitFor({ timeout: 180_000 });
+  const text = (await chinese.innerText()).trim();
   console.log(`${SENTENCE} -> ${text}`);
   console.log(await page.locator('.transcript .timing').innerText());
-  if (!/[A-Za-z]{2,}/.test(text) || /[一-鿿]/.test(text)) {
+  if (!/[一-鿿]{2,}/.test(text)) {
     throw new Error(`Unexpected translation: ${text}`);
   }
   const offOrigin = await page.evaluate(() =>
