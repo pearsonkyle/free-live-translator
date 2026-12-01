@@ -109,14 +109,19 @@ describe('createManifestFetch', () => {
     expect(fetchFn).not.toHaveBeenCalled();
   });
 
-  it('rejects corrupted parts', async () => {
+  it('rejects corrupted parts and reports the real cause', async () => {
     const fetchFn = vi.fn(() => Promise.resolve(new Response(enc.encode('{"x":2}'))));
+    const onError = vi.fn<(error: Error) => void>();
     const modelFetch = createManifestFetch(manifest, {
       baseUrl: '/app/mt/',
       origin: 'https://example.test',
       cache: null,
       fetchFn,
+      sleep: () => Promise.resolve(),
+      onError,
     });
     await expect(modelFetch('/app/mt/models/m/config.json')).rejects.toThrow(/hash/i);
+    expect(onError).toHaveBeenCalledTimes(1);
+    expect(onError.mock.calls[0]?.[0].message).toMatch(/config\.json.*3 attempts.*hash/i);
   });
 });
