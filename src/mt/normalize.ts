@@ -223,6 +223,15 @@ const PHRASES: Record<string, string> = {
   好靓: '很漂亮',
   好攰: '很累',
   肚饿: '肚子饿',
+  瞓觉: '睡觉',
+  唔得闲: '没空',
+  得闲: '有空',
+  后日: '后天',
+  等阵: '等一下',
+  咩名: '什么名字',
+  件衫: '件衣服',
+  太细: '太小',
+  细个: '小的',
   // Single characters
   唔: '不',
   喺: '在',
@@ -288,6 +297,8 @@ const RULES: readonly [RegExp, string][] = [
   [new RegExp(`未${CLAUSE_END}`, 'g'), '了吗'],
   // "X 话 ..." meaning "X says": only after a person, to avoid 电话, 说话 etc.
   [/(我|你|佢|他|她|医生|老师|老板|妈妈|爸爸|人)话(?!题|费)/g, '$1说'],
+  // Cantonese puts the recipient last: 俾杯水我 → 给我杯水.
+  [new RegExp(`[俾畀]([^我你佢${PUNCTUATION}]{1,6})我${CLAUSE_END}`, 'g'), '给我$1'],
   // Cantonese puts 多啲 after the verb; Mandarin puts 多 before it.
   [/(休息|饮|喝|食|吃|讲|说|做|买|睇|看)多啲/g, '多$1啲'],
   // 好 + adjective as "very" in the 唔系好X pattern.
