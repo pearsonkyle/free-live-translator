@@ -11,14 +11,20 @@ export interface DownloadOptions {
   baseUrl: string;
   /** Persistent store; null disables caching (e.g. private browsing). */
   cache: CacheLike | null;
-  fetchFn?: (url: string) => Promise<Response>;
+  fetchFn?: (url: string, init?: { signal?: AbortSignal }) => Promise<Response>;
   /** Called with the number of bytes that just became available. */
   onProgress?: (deltaBytes: number) => void;
   /** How many parts to download at the same time (default 4). */
   concurrency?: number;
   /** Waits between retries (injectable for tests). */
   sleep?: (ms: number) => Promise<void>;
+  /** Abort an attempt that receives no bytes for this long (default 30 s). */
+  stallTimeoutMs?: number;
+  /** Told when verified bytes could not be stored, e.g. the quota is full. */
+  onCacheError?: (error: unknown) => void;
 }
+
+const DEFAULT_STALL_TIMEOUT_MS = 30_000;
 
 /** Network downloads are tried this many times before giving up. */
 export const MAX_ATTEMPTS = 3;
@@ -46,6 +52,7 @@ async function readWithProgress(
   response: Response,
   expectedSize: number,
   onProgress?: (deltaBytes: number) => void,
+  onChunk?: () => void,
 ): Promise<ArrayBuffer> {
   const out = new Uint8Array(expectedSize);
   let received = 0;
@@ -71,6 +78,7 @@ async function readWithProgress(
     }
     out.set(value, received);
     received += value.length;
+    onChunk?.();
     onProgress?.(value.length);
   }
   if (received !== expectedSize) {
@@ -79,15 +87,50 @@ async function readWithProgress(
   return out.buffer;
 }
 
-/** One network attempt: fetch, read fully, and check size and hash. */
+/**
+ * One network attempt: fetch, read fully, and check size and hash. Aborts when
+ * no bytes arrive for `stallTimeoutMs`, so a connection that silently dies
+ * (common on mobile) fails and is retried instead of hanging the load.
+ */
 async function downloadOnce(
   entry: FileEntry,
   url: string,
   options: DownloadOptions,
   onProgress: (deltaBytes: number) => void,
 ): Promise<ArrayBuffer> {
-  const fetchFn = options.fetchFn ?? ((u: string) => fetch(u));
-  const response = await fetchFn(url);
+  const controller = new AbortController();
+  const stallMs = options.stallTimeoutMs ?? DEFAULT_STALL_TIMEOUT_MS;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const arm = (): void => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      controller.abort(new Error(`Download stalled for ${entry.path}`));
+    }, stallMs);
+  };
+  arm();
+  try {
+    return await fetchAndVerify(entry, url, options, onProgress, controller.signal, arm);
+  } catch (error) {
+    // Prefer the stall reason over the generic AbortError it causes.
+    throw controller.signal.aborted && controller.signal.reason instanceof Error
+      ? controller.signal.reason
+      : error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchAndVerify(
+  entry: FileEntry,
+  url: string,
+  options: DownloadOptions,
+  onProgress: (deltaBytes: number) => void,
+  signal: AbortSignal,
+  onChunk: () => void,
+): Promise<ArrayBuffer> {
+  const fetchFn =
+    options.fetchFn ?? ((u: string, init?: { signal?: AbortSignal }) => fetch(u, init));
+  const response = await fetchFn(url, { signal });
   if (!response.ok) {
     const message = `Download failed (${String(response.status)}) for ${entry.path}`;
     throw response.status >= 400 &&
@@ -97,7 +140,7 @@ async function downloadOnce(
       ? new PermanentDownloadError(message)
       : new Error(message);
   }
-  const buffer = await readWithProgress(response, entry.size, onProgress);
+  const buffer = await readWithProgress(response, entry.size, onProgress, onChunk);
   if ((await sha256Hex(buffer)) !== entry.sha256) {
     throw new Error(`Hash mismatch for ${entry.path}`);
   }
@@ -160,10 +203,15 @@ export async function fetchVerified(
     }
   }
   const buffer = await downloadWithRetry(entry, url, options);
-  await options.cache?.put(
-    url,
-    new Response(buffer, { headers: { 'Content-Length': String(entry.size) } }),
-  );
+  try {
+    await options.cache?.put(
+      url,
+      new Response(buffer, { headers: { 'Content-Length': String(entry.size) } }),
+    );
+  } catch (error) {
+    // The bytes are verified; not being able to keep them is not fatal.
+    options.onCacheError?.(error);
+  }
   return { buffer, fromCache: false };
 }
 

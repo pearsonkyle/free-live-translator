@@ -35,7 +35,8 @@ export const pwaManifest: Partial<ManifestOptions> = {
   description: 'Offline Chinese (Mandarin and Cantonese) to English live translation.',
   lang: 'en',
   display: 'standalone',
-  orientation: 'portrait',
+  // Phones in either orientation, tablets and desktops all get a layout.
+  orientation: 'any',
   start_url: BASE_PATH,
   scope: BASE_PATH,
   theme_color: THEME_COLOR,

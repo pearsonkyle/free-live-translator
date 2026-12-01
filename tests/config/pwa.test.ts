@@ -14,7 +14,7 @@ describe('PWA config', () => {
     expect(pwaManifest.display).toBe('standalone');
     expect(pwaManifest.start_url).toBe(BASE_PATH);
     expect(pwaManifest.scope).toBe(BASE_PATH);
-    expect(pwaManifest.orientation).toBe('portrait');
+    expect(pwaManifest.orientation).toBe('any');
   });
 
   it('declares 192 px, 512 px and maskable icons that exist in public/', () => {

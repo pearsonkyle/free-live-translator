@@ -20,6 +20,14 @@ function post(message: MtResponse): void {
   scope.postMessage(message);
 }
 
+let warnedCacheFull = false;
+function warnCacheFull(error: unknown): void {
+  if (!warnedCacheFull) {
+    warnedCacheFull = true;
+    console.warn('Translation model could not be stored offline; it will download again.', error);
+  }
+}
+
 let queue: TranslationQueue | null = null;
 let initStarted = false;
 
@@ -68,10 +76,11 @@ async function init(baseUrl: string): Promise<void> {
     baseUrl,
     origin: scope.location.origin,
     cache: cacheLike,
-    fetchFn: (url) => {
+    fetchFn: (url, init) => {
       fromCache = false;
-      return fetch(url);
+      return fetch(url, init);
     },
+    onCacheError: warnCacheFull,
     onError: (error) => {
       downloadError = error;
     },
