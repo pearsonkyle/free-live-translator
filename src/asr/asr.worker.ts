@@ -109,6 +109,7 @@ async function init(baseUrl: string): Promise<void> {
   createVad = runtime.createVad;
   segmenter = new Segmenter(activeVad, runtime.recognizer, {
     onUtterance: post,
+    onPartial: post,
     onSpeech: (active) => {
       post({ type: 'speech', active });
     },

@@ -43,10 +43,21 @@ export interface UtteranceMessage {
   rtf: number;
 }
 
+/**
+ * The words recognised so far in speech that has not finished yet. Replaced by
+ * the next partial or by the utterance; empty text withdraws it.
+ */
+export interface PartialMessage {
+  type: 'partial';
+  text: string;
+  lang: LanguageCode;
+}
+
 /** Messages from the ASR worker to the page. */
 export type WorkerResponse =
   | ProgressMessage
   | ReadyMessage
   | UtteranceMessage
+  | PartialMessage
   | { type: 'speech'; active: boolean }
   | { type: 'error'; message: string };

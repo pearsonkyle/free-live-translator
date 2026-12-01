@@ -197,3 +197,22 @@ describe('parseMtResponse', () => {
     expect(parseMtResponse('nope')).toBeNull();
   });
 });
+
+describe('partial messages from the speech worker', () => {
+  it('accepts words so far, including the empty withdrawal', async () => {
+    const { parseWorkerResponse } = await import('../../src/lib/validate');
+    expect(parseWorkerResponse({ type: 'partial', text: '你好', lang: 'zh' })).toEqual({
+      type: 'partial',
+      text: '你好',
+      lang: 'zh',
+    });
+    expect(parseWorkerResponse({ type: 'partial', text: '', lang: 'unknown' })).not.toBeNull();
+  });
+
+  it('rejects bad text or language', async () => {
+    const { parseWorkerResponse } = await import('../../src/lib/validate');
+    expect(parseWorkerResponse({ type: 'partial', text: 5, lang: 'zh' })).toBeNull();
+    expect(parseWorkerResponse({ type: 'partial', text: 'x', lang: 'klingon' })).toBeNull();
+    expect(parseWorkerResponse({ type: 'partial', text: 'x'.repeat(2001), lang: 'zh' })).toBeNull();
+  });
+});

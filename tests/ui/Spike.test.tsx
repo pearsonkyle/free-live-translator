@@ -422,4 +422,74 @@ describe('Spike', () => {
     expect(screen.getByText(new RegExp(`${String(total)} done, mean 100 ms`))).toBeInTheDocument();
     expect(screen.getByText(/older lines are removed/i)).toBeInTheDocument();
   });
+
+  describe('words so far', () => {
+    const utterance = {
+      type: 'utterance',
+      lang: 'zh',
+      startSec: 0,
+      durationSec: 3,
+      decodeMs: 600,
+      rtf: 0.2,
+    };
+
+    it('shows and translates speech that has not finished, then replaces it', async () => {
+      const { worker, mt, deps } = setup();
+      render(<Spike deps={deps} />);
+      await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+      worker.emit(READY);
+      mt.emit(MT_READY);
+      worker.emit({ type: 'partial', text: '你今天', lang: 'zh' });
+      expect(screen.getByText('你今天')).toBeInTheDocument();
+      expect(screen.getByText(/still talking/i)).toBeInTheDocument();
+      expect(mt.sent.at(-1)).toEqual({
+        type: 'translate',
+        id: 0,
+        text: '你今天',
+        direction: 'zh-en',
+      });
+      // A second partial does not queue another translation while one is running.
+      worker.emit({ type: 'partial', text: '你今天怎么', lang: 'zh' });
+      expect(mt.sent).toHaveLength(2);
+      mt.emit({ type: 'translation', id: 0, text: 'You today', ms: 200 });
+      expect(screen.getByText('You today')).toBeInTheDocument();
+      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+
+      worker.emit({ ...utterance, text: '你今天怎么样？' });
+      expect(screen.queryByText(/still talking/i)).toBeNull();
+      expect(screen.queryByText('You today')).toBeNull();
+      expect(screen.getAllByRole('listitem')).toHaveLength(1);
+      expect(mt.sent.at(-1)).toMatchObject({ text: '你今天怎么样？', direction: 'zh-en' });
+      // Partial translations are not counted as session translations.
+      expect(screen.queryByText(/1 done/)).toBeNull();
+    });
+
+    it('withdraws them on an empty partial and does not translate English', async () => {
+      const { worker, mt, deps } = setup();
+      render(<Spike deps={deps} />);
+      await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+      worker.emit(READY);
+      mt.emit(MT_READY);
+      worker.emit({ type: 'partial', text: 'Hello there', lang: 'en' });
+      expect(screen.getByText('Hello there')).toBeInTheDocument();
+      expect(mt.sent).toHaveLength(1);
+      worker.emit({ type: 'partial', text: '', lang: 'unknown' });
+      expect(screen.queryByText('Hello there')).toBeNull();
+    });
+
+    it('ignores a late translation of words that have been replaced', async () => {
+      const { worker, mt, deps } = setup();
+      render(<Spike deps={deps} />);
+      await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+      worker.emit(READY);
+      mt.emit(MT_READY);
+      worker.emit({ type: 'partial', text: '你今天', lang: 'zh' });
+      worker.emit({ ...utterance, text: '你今天怎么样？' });
+      mt.emit({ type: 'translation', id: 0, text: 'You today', ms: 200 });
+      expect(screen.queryByText('You today')).toBeNull();
+      worker.emit({ type: 'partial', text: '我很好', lang: 'zh' });
+      expect(screen.queryByText('You today')).toBeNull();
+      expect(mt.sent.at(-1)).toMatchObject({ text: '我很好' });
+    });
+  });
 });

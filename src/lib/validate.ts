@@ -39,6 +39,9 @@ export function isSafeBaseUrl(value: unknown): value is string {
   );
 }
 
+/** Longest partial transcript accepted from the ASR worker. */
+const MAX_PARTIAL_LENGTH = 2000;
+
 /** Validates a message arriving in the ASR worker. Returns null if malformed. */
 export function parseWorkerRequest(msg: unknown): WorkerRequest | null {
   if (!isRecord(msg)) {
@@ -102,6 +105,12 @@ export function parseWorkerResponse(msg: unknown): WorkerResponse | null {
         isCount(decodeMs) &&
         isCount(rtf)
         ? { type: 'utterance', text, lang, startSec, durationSec, decodeMs, rtf }
+        : null;
+    }
+    case 'partial': {
+      const { text, lang } = msg;
+      return typeof text === 'string' && text.length <= MAX_PARTIAL_LENGTH && isLanguageCode(lang)
+        ? { type: 'partial', text, lang }
         : null;
     }
     case 'speech':
