@@ -52,14 +52,23 @@ export function parseWorkerRequest(msg: unknown): WorkerRequest | null {
       return isSafeBaseUrl(msg['baseUrl']) ? { type: 'init', baseUrl: msg['baseUrl'] } : null;
     case 'audio': {
       const samples = msg['samples'];
-      return samples instanceof Float32Array &&
-        samples.length > 0 &&
-        samples.length <= MAX_AUDIO_SAMPLES
-        ? { type: 'audio', samples }
-        : null;
+      const sentAt = msg['sentAt'];
+      if (
+        !(samples instanceof Float32Array) ||
+        samples.length === 0 ||
+        samples.length > MAX_AUDIO_SAMPLES ||
+        (sentAt !== undefined && !isCount(sentAt))
+      ) {
+        return null;
+      }
+      return sentAt === undefined ? { type: 'audio', samples } : { type: 'audio', samples, sentAt };
     }
     case 'configure':
       return typeof msg['noisy'] === 'boolean' ? { type: 'configure', noisy: msg['noisy'] } : null;
+    case 'previews':
+      return typeof msg['enabled'] === 'boolean'
+        ? { type: 'previews', enabled: msg['enabled'] }
+        : null;
     case 'flush':
       return { type: 'flush' };
     case 'reset':

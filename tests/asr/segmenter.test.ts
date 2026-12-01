@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   HARD_MAX_SPEECH_SEC,
+  MAX_PARTIAL_LAG_MS,
+  PARTIAL_GROWTH,
   PARTIAL_INTERVAL_SEC,
   Segmenter,
   VAD_WINDOW,
@@ -195,7 +197,10 @@ describe('Segmenter', () => {
         text: '你好吗朋友',
         lang: 'zh',
       });
+      // Each look waits longer than the last, since it re-reads everything so far.
       seg.push(speech(PARTIAL_INTERVAL_SEC + 0.1));
+      expect(onPartial).toHaveBeenCalledTimes(1);
+      seg.push(speech(PARTIAL_INTERVAL_SEC * (PARTIAL_GROWTH - 1)));
       expect(onPartial).toHaveBeenCalledTimes(2);
       expect(onUtterance).not.toHaveBeenCalled();
       expect(rec.freed).toBe(2);
@@ -225,6 +230,22 @@ describe('Segmenter', () => {
       });
       seg.push(speech(PARTIAL_INTERVAL_SEC * 3 + 0.2));
       expect(onPartial.mock.calls.length).toBeLessThan(3);
+    });
+
+    it('skips the words so far while it is behind the microphone', () => {
+      const onPartial = vi.fn();
+      const rec = fakeRecognizer({ text: '你好吗朋友', lang: '<|zh|>' });
+      const seg = new Segmenter(fakeVad(100000), rec, {
+        onUtterance: vi.fn(),
+        onPartial,
+        now: () => 0,
+      });
+      seg.push(speech(PARTIAL_INTERVAL_SEC + 0.1), MAX_PARTIAL_LAG_MS + 1);
+      expect(onPartial).not.toHaveBeenCalled();
+      expect(rec.freed).toBe(0);
+      // Caught up again: the next chunk is looked at straight away.
+      seg.push(speech(0.1), 0);
+      expect(onPartial).toHaveBeenCalledTimes(1);
     });
 
     it('forces a cut when speech runs on with no pause', () => {
@@ -278,6 +299,23 @@ describe('Segmenter', () => {
       vad.isDetected = (): boolean => false; // the VAD decides it was not speech after all
       seg.push(new Float32Array(VAD_WINDOW));
       expect(onPartial).toHaveBeenLastCalledWith({ type: 'partial', text: '', lang: 'unknown' });
+    });
+
+    it('stops looking at the words so far when previews are turned off', () => {
+      const onPartial = vi.fn();
+      const rec = fakeRecognizer({ text: '你好吗朋友', lang: '<|zh|>' });
+      const seg = new Segmenter(fakeVad(100000), rec, {
+        onUtterance: vi.fn(),
+        onPartial,
+        now: () => 0,
+      });
+      seg.push(speech(PARTIAL_INTERVAL_SEC + 0.1));
+      expect(onPartial).toHaveBeenCalledTimes(1);
+      seg.setPreviews(false);
+      expect(onPartial).toHaveBeenLastCalledWith({ type: 'partial', text: '', lang: 'unknown' });
+      seg.push(speech(PARTIAL_INTERVAL_SEC * 4));
+      expect(onPartial).toHaveBeenCalledTimes(2);
+      expect(rec.freed).toBe(1);
     });
   });
 });

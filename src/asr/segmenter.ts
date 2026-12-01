@@ -22,6 +22,15 @@ const PRE_ROLL_SEC = 0.3;
 /** Share of the interval a look at the words so far may take before backing off. */
 const PARTIAL_BUDGET = 1 / 3;
 
+/**
+ * Each look re-reads all the speech so far, so its cost grows with the segment.
+ * Waiting this much longer each time keeps the total under one extra pass.
+ */
+export const PARTIAL_GROWTH = 2;
+
+/** No look at the words so far while audio is waiting this long to be processed. */
+export const MAX_PARTIAL_LAG_MS = 400;
+
 const PRE_ROLL_SAMPLES = Math.round(PRE_ROLL_SEC * TARGET_SAMPLE_RATE);
 const HARD_MAX_SAMPLES = HARD_MAX_SPEECH_SEC * TARGET_SAMPLE_RATE;
 const PARTIAL_INTERVAL_SAMPLES = PARTIAL_INTERVAL_SEC * TARGET_SAMPLE_RATE;
@@ -79,6 +88,8 @@ export class Segmenter {
   private speechStart = 0;
   private partialGap = PARTIAL_INTERVAL_SAMPLES;
   private partialShown = false;
+  private behind = false;
+  private previews = true;
   private readonly now: () => number;
 
   constructor(
@@ -89,7 +100,12 @@ export class Segmenter {
     this.now = events.now ?? (() => performance.now());
   }
 
-  push(samples: Float32Array): void {
+  /**
+   * @param lagMs how long these samples waited before reaching us; previews
+   *   of unfinished speech are skipped while the engine is behind.
+   */
+  push(samples: Float32Array, lagMs = 0): void {
+    this.behind = lagMs > MAX_PARTIAL_LAG_MS;
     let offset = 0;
     while (offset < samples.length) {
       const take = Math.min(VAD_WINDOW - this.filled, samples.length - offset);
@@ -115,6 +131,14 @@ export class Segmenter {
     this.reportSpeech();
     this.clearCurrent();
     this.settle();
+  }
+
+  /** Previews roughly double the processing while someone talks; off saves battery. */
+  setPreviews(enabled: boolean): void {
+    this.previews = enabled;
+    if (!enabled) {
+      this.withdrawPartial();
+    }
   }
 
   /** Swaps in a VAD with different settings (e.g. for a noisy room). */
@@ -153,7 +177,12 @@ export class Segmenter {
       this.vad.flush(); // drained and decoded by the caller
       return;
     }
-    if (this.events.onPartial && this.currentLength - this.lastPartialAt >= this.partialGap) {
+    if (
+      this.events.onPartial &&
+      this.previews &&
+      !this.behind &&
+      this.currentLength - this.lastPartialAt >= this.partialGap
+    ) {
       this.lastPartialAt = this.currentLength;
       this.decodePartial();
     }
@@ -200,6 +229,7 @@ export class Segmenter {
       if (decodeMs > (this.partialGap / TARGET_SAMPLE_RATE) * 1000 * PARTIAL_BUDGET) {
         this.partialGap *= 2;
       }
+      this.partialGap *= PARTIAL_GROWTH;
       const result = this.recognizer.getResult(stream);
       const rawText = readField(result, 'text');
       const text = typeof rawText === 'string' ? rawText.trim() : '';

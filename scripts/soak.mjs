@@ -33,6 +33,21 @@ function rendererMb() {
   return Math.round(kb / 1024);
 }
 
+/** CPU seconds used so far by all Chrome renderer processes. */
+function rendererCpuSec() {
+  const out = execFileSync('ps', ['-eo', 'cputimes=,args='], {
+    encoding: 'utf8',
+    maxBuffer: 1 << 26,
+  });
+  let sec = 0;
+  for (const line of out.split('\n')) {
+    if (line.includes('--type=renderer')) {
+      sec += Number(line.trim().split(/\s+/)[0]);
+    }
+  }
+  return sec;
+}
+
 /** JavaScript heap in use on the page and in each worker, in MB. */
 async function jsHeapMb(page) {
   const used = () => Math.round((performance.memory?.usedJSHeapSize ?? 0) / 1048576);
@@ -106,6 +121,7 @@ try {
 
   if (MINUTES > 0) {
     await page.getByRole('button', { name: 'Start listening' }).click();
+    const cpuStart = rendererCpuSec();
     for (let minute = 1; minute <= MINUTES; minute++) {
       await page.waitForTimeout(60_000);
       const rows = await page.locator('.transcript li').count();
@@ -114,6 +130,9 @@ try {
         `minute ${String(minute)}: renderers ${String(rendererMb())} MB, ${await jsHeapMb(page)}, rows ${String(rows)}, ${stats.replace(/\s+/g, ' ')}`,
       );
     }
+    console.log(
+      `CPU while listening: ${String(rendererCpuSec() - cpuStart)} s over ${String(MINUTES * 60)} s`,
+    );
     await page.getByRole('button', { name: 'Stop' }).click();
   }
   // Memory that a forced collection gives back was garbage, not a leak.
