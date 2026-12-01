@@ -3,10 +3,11 @@
 Checked on 2026-12-01 with `npm run soak` and a Node script driving the same
 speech engine files.
 
-| Check                                                        | Result                                                                          |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| Speech engine alone, 40 min of nonstop speech (400 segments) | WASM heap stayed 512 MB, process memory 1311 to 1317 MB                         |
-| Browser, 8 min of nonstop speech on a fake microphone        | Rose about 6 MB a minute, back to the starting figure after a forced collection |
+| Check                                                        | Result                                                                             |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Speech engine alone, 40 min of nonstop speech (400 segments) | WASM heap stayed 512 MB, process memory 1311 to 1317 MB                            |
+| Browser, 8 min of nonstop speech on a fake microphone        | Rose about 6 MB a minute, back to the starting figure after a forced collection    |
+| Browser on CI, 250 typed translations with all three models  | 2059 MB after the first, 2021 MB after the last, 1984 MB after a forced collection |
 
 The rise in the browser is audio that has already been used and is waiting for
 the garbage collector (about 6 MB of buffers are produced per minute), not
