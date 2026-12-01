@@ -16,6 +16,8 @@ export interface SpikeSnapshot {
   standalone: boolean;
   crossOriginIsolated: boolean;
   inputSampleRate: number | null;
+  /** Noisy place mode: stricter speech detection and mic noise suppression. */
+  noisy: boolean;
   ready: ReadyMessage | null;
   listeningSec: number;
   utterances: readonly UtteranceMessage[];
@@ -48,6 +50,7 @@ export function buildReport(s: SpikeSnapshot): string {
     `Mode: ${s.standalone ? 'home screen (standalone)' : 'browser tab'}`,
     `Cross-origin isolated: ${s.crossOriginIsolated ? 'yes' : 'no'}`,
     `Mic sample rate: ${s.inputSampleRate === null ? 'n/a' : `${String(s.inputSampleRate)} Hz`}`,
+    `Noisy place mode: ${s.noisy ? 'on' : 'off'}`,
     s.ready
       ? `Model load: ${seconds(s.ready.loadMs)} (download ${seconds(s.ready.downloadMs)}, init ${seconds(s.ready.initMs)}, from ${s.ready.fromCache ? 'cache' : 'network'})`
       : 'Model load: not loaded',

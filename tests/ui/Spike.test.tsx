@@ -40,19 +40,20 @@ function setup(): {
   worker: FakeWorker;
   mt: FakeWorker<MtRequest>;
   deps: SpikeDeps;
-  frames: { push?: (s: Float32Array) => void };
+  frames: { push?: (s: Float32Array) => void; noisy?: boolean };
   stop: ReturnType<typeof vi.fn>;
 } {
   const worker = new FakeWorker();
   const mt = new FakeWorker<MtRequest>();
-  const frames: { push?: (s: Float32Array) => void } = {};
+  const frames: { push?: (s: Float32Array) => void; noisy?: boolean } = {};
   const stop = vi.fn(() => Promise.resolve());
   const deps: SpikeDeps = {
     createWorker: () => worker,
     createMtWorker: () => mt,
     mtBaseUrl: '/translation-website/mt/',
-    startCapture: (onFrame) => {
+    startCapture: (onFrame, options) => {
       frames.push = onFrame;
+      frames.noisy = options?.noisy === true;
       return Promise.resolve({ inputSampleRate: 48000, stop });
     },
     baseUrl: '/translation-website/sherpa/',
@@ -175,7 +176,7 @@ describe('Spike', () => {
     render(<Spike deps={deps} />);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     expect(mt.sent).toEqual([{ type: 'init', baseUrl: '/translation-website/mt/' }]);
-    mt.emit({ type: 'progress', loaded: 64 * 1048576, total: 128 * 1048576 });
+    mt.emit({ type: 'progress', direction: 'zh-en', loaded: 64 * 1048576, total: 128 * 1048576 });
     expect(screen.getByText(/translation model: 64 of 128 MB/i)).toBeInTheDocument();
     mt.emit(MT_READY);
     expect(screen.getByText(/translation ready/i)).toBeInTheDocument();
@@ -196,7 +197,12 @@ describe('Spike', () => {
       decodeMs: 200,
       rtf: 0.2,
     });
-    expect(mt.sent.at(-1)).toEqual({ type: 'translate', id: 0, text: '你好吗' });
+    expect(mt.sent.at(-1)).toEqual({
+      type: 'translate',
+      id: 0,
+      text: '你好吗',
+      direction: 'zh-en',
+    });
     expect(screen.getByText(/translating/i)).toBeInTheDocument();
     mt.emit({ type: 'translation', id: 0, text: 'How are you?', ms: 320 });
     expect(screen.getByText('How are you?')).toBeInTheDocument();
@@ -264,18 +270,68 @@ describe('Spike', () => {
     expect(mt.sent).toHaveLength(1);
   });
 
-  it('translates typed text', async () => {
+  it('turns typed English into Chinese to show someone', async () => {
     const { mt, deps } = setup();
     render(<Spike deps={deps} />);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
-    expect(screen.getByRole('button', { name: /^translate$/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /show in chinese/i })).toBeDisabled();
     mt.emit(MT_READY);
-    await userEvent.type(screen.getByLabelText(/type chinese/i), '  谢谢  ');
-    await userEvent.click(screen.getByRole('button', { name: /^translate$/i }));
-    expect(mt.sent.at(-1)).toEqual({ type: 'translate', id: 0, text: '谢谢' });
-    mt.emit({ type: 'translation', id: 0, text: 'Thank you.', ms: 100 });
-    expect(screen.getByText('Thank you.')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText(/type english/i), '  Where is the station?  ');
+    await userEvent.click(screen.getByRole('button', { name: /show in chinese/i }));
+    expect(mt.sent.at(-1)).toEqual({
+      type: 'translate',
+      id: 0,
+      text: 'Where is the station?',
+      direction: 'en-zh',
+    });
+    expect(screen.getByText('Where is the station?')).toBeInTheDocument();
+    mt.emit({ type: 'translation', id: 0, text: '车站在哪里？', ms: 100 });
+    const chinese = screen.getByText('车站在哪里？');
+    expect(chinese).toHaveClass('shown');
+    expect(chinese).toHaveAttribute('lang', 'zh-Hans');
     expect(screen.getByText('Typed')).toBeInTheDocument();
+  });
+
+  it('does not rewrite typed English as if it were Cantonese', async () => {
+    const { mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    mt.emit(MT_READY);
+    await userEvent.type(screen.getByLabelText(/type english/i), 'OK 唔该');
+    await userEvent.click(screen.getByRole('button', { name: /show in chinese/i }));
+    expect(mt.sent.at(-1)).toMatchObject({ text: 'OK 唔该', direction: 'en-zh' });
+  });
+
+  it('shows the first-use download of the Chinese output model', async () => {
+    const { mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    mt.emit(MT_READY);
+    mt.emit({ type: 'progress', direction: 'en-zh', loaded: 32 * 1048576, total: 128 * 1048576 });
+    expect(screen.getByText(/chinese output model: 32 of 128 MB/i)).toBeInTheDocument();
+    expect(screen.getByText('Translation ready')).toBeInTheDocument();
+    mt.emit({ type: 'progress', direction: 'en-zh', loaded: 128 * 1048576, total: 128 * 1048576 });
+    expect(screen.queryByText(/chinese output model/i)).toBeNull();
+  });
+
+  it('tells the speech engine and the microphone about a noisy place', async () => {
+    const { worker, deps, frames } = setup();
+    render(<Spike deps={deps} />);
+    const toggle = screen.getByRole('checkbox', { name: /noisy place/i });
+    expect(toggle).not.toBeChecked();
+    await userEvent.click(toggle);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    expect(worker.sent).toEqual([
+      { type: 'init', baseUrl: '/translation-website/sherpa/' },
+      { type: 'configure', noisy: true },
+    ]);
+    worker.emit(READY);
+    await userEvent.click(screen.getByRole('button', { name: /start listening/i }));
+    expect(frames.noisy).toBe(true);
+    expect(toggle).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: /stop/i }));
+    await userEvent.click(toggle);
+    expect(worker.sent.at(-1)).toEqual({ type: 'configure', noisy: false });
   });
 
   it('rewrites Cantonese into Mandarin before translating but shows the original', async () => {
@@ -293,7 +349,12 @@ describe('Spike', () => {
       decodeMs: 200,
       rtf: 0.2,
     });
-    expect(mt.sent.at(-1)).toEqual({ type: 'translate', id: 0, text: '他在哪里？' });
+    expect(mt.sent.at(-1)).toEqual({
+      type: 'translate',
+      id: 0,
+      text: '他在哪里？',
+      direction: 'zh-en',
+    });
     expect(screen.getByText('佢喺边度？')).toBeInTheDocument();
   });
 });

@@ -1,10 +1,10 @@
 import { parseMtRequest } from '../lib/validate';
 import type { CacheLike } from '../models/downloader';
-import { parseMtManifest, type MtManifest } from '../models/mtManifest';
+import { modelBytes, parseMtManifest, type MtManifest } from '../models/mtManifest';
 import { createManifestFetch } from './modelFetch';
-import { createOfflineTranslator } from './offline';
+import { createOfflineTranslator, type Translate } from './offline';
 import { TranslationQueue } from './queue';
-import type { MtResponse } from './types';
+import type { Direction, MtResponse } from './types';
 
 const CACHE_NAME = 'mt-models-v1';
 const MANIFEST_NAME = 'manifest.json';
@@ -29,6 +29,8 @@ function warnCacheFull(error: unknown): void {
 }
 
 let queue: TranslationQueue | null = null;
+/** Which way each queued request translates, by request id. */
+const directions = new Map<number, Direction>();
 let initStarted = false;
 
 async function openCache(): Promise<Cache | null> {
@@ -59,11 +61,20 @@ async function loadManifest(baseUrl: string, cache: Cache | null): Promise<MtMan
   }
 }
 
-async function init(baseUrl: string): Promise<void> {
-  const t0 = performance.now();
-  const cache = await openCache();
-  const manifest = await loadManifest(baseUrl, cache);
-  const total = manifest.files.reduce((n, file) => n + file.size, 0);
+/** Loads one direction's model, reporting download progress for it. */
+async function loadTranslator(
+  direction: Direction,
+  manifest: MtManifest,
+  baseUrl: string,
+  cache: Cache | null,
+): Promise<{ translate: Translate; bytes: number; fromCache: boolean }> {
+  const modelId = direction === 'zh-en' ? manifest.model : manifest.reverseModel;
+  // The runtime is downloaded with whichever model loads first.
+  const runtimeBytes = manifest.files.reduce(
+    (n, file) => (file.path.startsWith('ort/') ? n + file.size : n),
+    0,
+  );
+  const total = modelBytes(manifest, modelId) + (direction === 'zh-en' ? runtimeBytes : 0);
 
   let loaded = 0;
   let lastPost = 0;
@@ -91,30 +102,66 @@ async function init(baseUrl: string): Promise<void> {
       const now = performance.now();
       if (now - lastPost >= PROGRESS_INTERVAL_MS || loaded === total) {
         lastPost = now;
-        post({ type: 'progress', loaded, total });
+        post({ type: 'progress', direction, loaded, total });
       }
     },
   });
 
-  let translate: Awaited<ReturnType<typeof createOfflineTranslator>>;
   try {
-    translate = await createOfflineTranslator(manifest, baseUrl, modelFetch);
+    const translate = await createOfflineTranslator(modelId, baseUrl, modelFetch);
+    return { translate, bytes: total, fromCache };
   } catch (error) {
     // Prefer the download failure over the library's generic "file not found".
     throw (downloadError as Error | null) ?? error;
   }
-  queue = new TranslationQueue(translate, {
-    onResult: (id, text, ms) => {
-      post({ type: 'translation', id, text, ms });
+}
+
+async function init(baseUrl: string): Promise<void> {
+  const t0 = performance.now();
+  const cache = await openCache();
+  const manifest = await loadManifest(baseUrl, cache);
+  const forward = await loadTranslator('zh-en', manifest, baseUrl, cache);
+
+  // English to Chinese is only needed when the user types, so its 128 MB model
+  // is downloaded and held in memory from the first such request onwards.
+  let reverse: Promise<Translate> | null = null;
+  const reverseTranslator = (): Promise<Translate> => {
+    reverse ??= loadTranslator('en-zh', manifest, baseUrl, cache).then(
+      (result) => result.translate,
+      (error: unknown) => {
+        reverse = null; // allow a retry on the next request
+        throw error;
+      },
+    );
+    return reverse;
+  };
+
+  queue = new TranslationQueue(
+    async (text, id) => {
+      const direction = directions.get(id) ?? 'zh-en';
+      directions.delete(id);
+      const translate = direction === 'zh-en' ? forward.translate : await reverseTranslator();
+      return translate(text);
     },
-    onSkipped: (id) => {
-      post({ type: 'skipped', id });
+    {
+      onResult: (id, text, ms) => {
+        post({ type: 'translation', id, text, ms });
+      },
+      onSkipped: (id) => {
+        directions.delete(id);
+        post({ type: 'skipped', id });
+      },
+      onError: (id, message) => {
+        post({ type: 'error', id, message });
+      },
     },
-    onError: (id, message) => {
-      post({ type: 'error', id, message });
-    },
+  );
+  post({
+    type: 'ready',
+    loadMs: performance.now() - t0,
+    modelBytes: forward.bytes,
+    fromCache: forward.fromCache,
   });
-  post({ type: 'ready', loadMs: performance.now() - t0, modelBytes: total, fromCache });
 }
 
 function fail(error: unknown): void {
@@ -139,6 +186,7 @@ scope.onmessage = (event: MessageEvent<unknown>): void => {
       break;
     case 'translate':
       if (queue) {
+        directions.set(request.id, request.direction);
         queue.enqueue(request.id, request.text);
       } else {
         post({ type: 'error', id: request.id, message: 'Translation model is not loaded' });

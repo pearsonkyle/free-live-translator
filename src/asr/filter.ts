@@ -70,14 +70,14 @@ export function isNoiseUtterance({ text, event, durationSec }: Candidate): boole
   if (durationSec < MIN_DURATION_SEC) {
     return true;
   }
-  if ([...core].every((char) => FILLERS.has(char)) || LATIN_FILLER.test(core)) {
+  if (Array.from(core).every((char) => FILLERS.has(char)) || LATIN_FILLER.test(core)) {
     return true;
   }
   if (event !== 'speech' && event !== 'unknown') {
     // Latin words are several letters each; count them as one unit per word.
     const units = /^[\p{Script=Latin}\p{N}]+$/u.test(core)
       ? text.trim().split(/\s+/).length
-      : [...core].length;
+      : Array.from(core).length;
     return units < MIN_CONTENT_WITH_EVENT;
   }
   return false;

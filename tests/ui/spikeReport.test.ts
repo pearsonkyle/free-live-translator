@@ -7,6 +7,7 @@ const snapshot: SpikeSnapshot = {
   standalone: true,
   crossOriginIsolated: false,
   inputSampleRate: 48000,
+  noisy: false,
   ready: {
     type: 'ready',
     loadMs: 5200,
