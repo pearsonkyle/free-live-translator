@@ -25,9 +25,16 @@ memory the app still holds. The collector decides when to release it.
 ## Translation cadence
 
 Speech is cut after 0.4 s of silence. Someone who talks without pausing is cut
-at the first weak point after 5 s (`MAX_SPEECH_SEC`); on gapless looped speech
-the segments were 4.8 to 7.4 s long, median 6.1 s. Shorter cuts give faster but
-choppier translations, because each piece is translated on its own.
+at the first weak point after 5 s (`MAX_SPEECH_SEC`), and regardless at 8 s
+(`HARD_MAX_SPEECH_SEC`), because a fast talker may leave no weak point.
+
+Finished segments are not the only output. While speech is in progress the
+segmenter decodes the audio so far every 1.2 s (`PARTIAL_INTERVAL_SEC`) and the
+screen shows those words, and their translation, in a "Still talking" block
+that the finished segment replaces. If a look takes more than a third of the
+interval, the interval doubles for the rest of that segment so listening never
+falls behind. In desktop Chrome with looped speech the first words appeared
+about 2 s after speech began, against about 7 s when waiting for the segment.
 
 ## Not verified
 

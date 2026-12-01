@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { Segmenter, VAD_WINDOW, type RecognizerLike, type VadLike } from '../../src/asr/segmenter';
+import {
+  HARD_MAX_SPEECH_SEC,
+  PARTIAL_INTERVAL_SEC,
+  Segmenter,
+  VAD_WINDOW,
+  type RecognizerLike,
+  type VadLike,
+} from '../../src/asr/segmenter';
 import type { UtteranceMessage } from '../../src/asr/types';
 
 /** Fake VAD: emits one segment of the audio seen so far each time `cutAfter` windows arrive. */
@@ -48,7 +55,9 @@ function fakeVad(cutAfter: number): VadLike & { windows: number; flushed: number
   return vad;
 }
 
-function fakeRecognizer(result: unknown): RecognizerLike & { freed: number } {
+function fakeRecognizer(
+  result: unknown,
+): RecognizerLike & { freed: number; decode: ReturnType<typeof vi.fn<() => void>> } {
   const rec = {
     freed: 0,
     createStream: () => ({
@@ -57,7 +66,7 @@ function fakeRecognizer(result: unknown): RecognizerLike & { freed: number } {
         rec.freed += 1;
       },
     }),
-    decode: vi.fn(),
+    decode: vi.fn<() => void>(),
     getResult: () => result,
   };
   return rec;
@@ -166,5 +175,109 @@ describe('Segmenter', () => {
     seg.push(new Float32Array(VAD_WINDOW));
     expect(first.windows).toBe(1);
     expect(second.windows).toBe(1);
+  });
+
+  describe('while someone is still talking', () => {
+    const windowsFor = (sec: number): number => Math.ceil((sec * 16000) / VAD_WINDOW);
+    const speech = (sec: number): Float32Array => new Float32Array(windowsFor(sec) * VAD_WINDOW);
+
+    it('reports the words so far at intervals, before the segment ends', () => {
+      const onPartial = vi.fn();
+      const onUtterance = vi.fn();
+      const rec = fakeRecognizer({ text: '你好吗朋友', lang: '<|zh|>' });
+      const seg = new Segmenter(fakeVad(100000), rec, { onUtterance, onPartial, now: () => 0 });
+      seg.push(speech(PARTIAL_INTERVAL_SEC - 0.2));
+      expect(onPartial).not.toHaveBeenCalled();
+      seg.push(speech(0.3));
+      expect(onPartial).toHaveBeenCalledTimes(1);
+      expect(onPartial).toHaveBeenLastCalledWith({
+        type: 'partial',
+        text: '你好吗朋友',
+        lang: 'zh',
+      });
+      seg.push(speech(PARTIAL_INTERVAL_SEC + 0.1));
+      expect(onPartial).toHaveBeenCalledTimes(2);
+      expect(onUtterance).not.toHaveBeenCalled();
+      expect(rec.freed).toBe(2);
+    });
+
+    it('does not report silence or noise as words so far', () => {
+      const onPartial = vi.fn();
+      const seg = new Segmenter(fakeVad(100000), fakeRecognizer({ text: '嗯', lang: '<|zh|>' }), {
+        onUtterance: vi.fn(),
+        onPartial,
+      });
+      seg.push(speech(PARTIAL_INTERVAL_SEC * 2 + 0.2));
+      expect(onPartial).not.toHaveBeenCalled();
+    });
+
+    it('backs off when decoding the words so far is slow', () => {
+      const onPartial = vi.fn();
+      let clock = 0;
+      const rec = fakeRecognizer({ text: '你好吗朋友', lang: '<|zh|>' });
+      rec.decode.mockImplementation(() => {
+        clock += PARTIAL_INTERVAL_SEC * 1000; // as slow as the interval itself
+      });
+      const seg = new Segmenter(fakeVad(100000), rec, {
+        onUtterance: vi.fn(),
+        onPartial,
+        now: () => clock,
+      });
+      seg.push(speech(PARTIAL_INTERVAL_SEC * 3 + 0.2));
+      expect(onPartial.mock.calls.length).toBeLessThan(3);
+    });
+
+    it('forces a cut when speech runs on with no pause', () => {
+      const vad = fakeVad(100000);
+      const onUtterance = vi.fn();
+      const seg = new Segmenter(vad, fakeRecognizer({ text: '你好吗朋友', lang: '<|zh|>' }), {
+        onUtterance,
+        onPartial: vi.fn(),
+        now: () => 0,
+      });
+      seg.push(speech(HARD_MAX_SPEECH_SEC - 0.5));
+      expect(vad.flushed).toBe(0);
+      seg.push(speech(0.6));
+      expect(vad.flushed).toBe(1);
+      expect(onUtterance).toHaveBeenCalledTimes(1);
+      seg.push(speech(HARD_MAX_SPEECH_SEC + 0.1));
+      expect(onUtterance).toHaveBeenCalledTimes(2);
+    });
+
+    it('withdraws the words so far when the finished segment is dropped as noise', () => {
+      const onPartial = vi.fn();
+      const results = [
+        { text: '你好吗朋友', lang: '<|zh|>' },
+        { text: '', lang: '<|zh|>' },
+      ];
+      const rec = fakeRecognizer(null);
+      rec.getResult = () => results.shift() ?? { text: '' };
+      const cut = windowsFor(PARTIAL_INTERVAL_SEC) + 2;
+      const seg = new Segmenter(fakeVad(cut), rec, {
+        onUtterance: vi.fn(),
+        onPartial,
+        now: () => 0,
+      });
+      seg.push(new Float32Array(cut * VAD_WINDOW));
+      expect(onPartial.mock.calls.map((call) => (call[0] as { text: string }).text)).toEqual([
+        '你好吗朋友',
+        '',
+      ]);
+    });
+
+    it('withdraws the words so far when speech ends without a segment', () => {
+      const onPartial = vi.fn();
+      const vad = fakeVad(100000);
+      const seg = new Segmenter(vad, fakeRecognizer({ text: '你好吗朋友', lang: '<|zh|>' }), {
+        onUtterance: vi.fn(),
+        onPartial,
+        now: () => 0,
+      });
+      seg.push(speech(PARTIAL_INTERVAL_SEC + 0.1));
+      expect(onPartial).toHaveBeenCalledTimes(1);
+      vad.isDetected = (): boolean => false; // the VAD decides it was not speech after all
+      seg.push(new Float32Array(VAD_WINDOW));
+      expect(onPartial).toHaveBeenLastCalledWith({ type: 'partial', text: '', lang: 'unknown' });
+    });
   });
 });

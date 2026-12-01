@@ -8,7 +8,7 @@ import {
   type SyntheticEvent,
   type JSX,
 } from 'react';
-import { languageLabel, needsTranslation } from '../asr/language';
+import { languageLabel, needsTranslation, type LanguageCode } from '../asr/language';
 import type { ReadyMessage, UtteranceMessage, WorkerRequest } from '../asr/types';
 import type { CaptureHandle, CaptureOptions } from '../audio/capture';
 import { safeLocalStorage, SessionMarker } from '../lib/sessionMarker';
@@ -72,6 +72,8 @@ interface State {
   mtReady: MtReadyMessage | null;
   /** Newest first, at most MAX_ROWS. */
   rows: Row[];
+  /** Speech that has not finished yet: the words so far and their translation. */
+  partial: { text: string; lang: LanguageCode; english: string | null } | null;
   /** Totals for the whole session, including rows already trimmed. */
   stats: SessionStats;
   /** True once old rows have been dropped from the screen. */
@@ -89,6 +91,8 @@ type Action =
   | { type: 'reverseProgress'; loaded: number; total: number }
   | { type: 'mtReady'; ready: MtReadyMessage }
   | { type: 'mtFailed'; message: string }
+  | { type: 'partial'; text: string; lang: LanguageCode }
+  | { type: 'partialEnglish'; text: string }
   | { type: 'row'; row: Row }
   | { type: 'translation'; id: number; translation: Translation }
   | { type: 'speech'; active: boolean }
@@ -108,6 +112,7 @@ const INITIAL: State = {
   reverseProgress: null,
   mtReady: null,
   rows: [],
+  partial: null,
   stats: EMPTY_STATS,
   trimmed: false,
   speaking: false,
@@ -156,9 +161,23 @@ function reducer(state: State, action: Action): State {
         reverseProgress: null,
         errors: withError(state, `Translation: ${action.message}`),
       };
+    case 'partial':
+      return {
+        ...state,
+        partial:
+          action.text === ''
+            ? null
+            : { text: action.text, lang: action.lang, english: state.partial?.english ?? null },
+      };
+    case 'partialEnglish':
+      return state.partial
+        ? { ...state, partial: { ...state.partial, english: action.text } }
+        : state;
     case 'row':
       return {
         ...state,
+        // Finished speech replaces the words so far.
+        partial: action.row.utterance ? null : state.partial,
         rows: [action.row, ...state.rows].slice(0, MAX_ROWS),
         trimmed: state.trimmed || state.rows.length >= MAX_ROWS,
         stats: action.row.utterance ? addUtterance(state.stats, action.row.utterance) : state.stats,
@@ -199,6 +218,7 @@ function reducer(state: State, action: Action): State {
         status: 'idle',
         progress: null,
         ready: null,
+        partial: null,
         speaking: false,
         errors: withError(state, action.message),
       };
@@ -273,6 +293,8 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const mtRef = useRef<WorkerLike<MtRequest> | null>(null);
   const mtReadyRef = useRef(false);
   const nextIdRef = useRef(0);
+  /** Id of the one translation of unfinished speech in flight, if any. */
+  const partialMtIdRef = useRef<number | null>(null);
   const captureRef = useRef<CaptureHandle | null>(null);
   const startingRef = useRef(false);
   const mountedRef = useRef(true);
@@ -351,6 +373,9 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
    * (no utterance) is translated to Chinese to show to someone.
    */
   const addRow = useCallback((text: string, utterance: UtteranceMessage | null): void => {
+    if (utterance) {
+      partialMtIdRef.current = null; // a translation still running is for replaced words
+    }
     const id = nextIdRef.current++;
     const wantsTranslation = utterance === null || needsTranslation(utterance.lang);
     const canTranslate = mtReadyRef.current && text.length <= MAX_SOURCE_LENGTH;
@@ -370,6 +395,27 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     }
   }, []);
 
+  /** Shows the words so far and translates them, one request at a time. */
+  const showPartial = useCallback((text: string, lang: LanguageCode): void => {
+    dispatch({ type: 'partial', text, lang });
+    if (
+      text !== '' &&
+      needsTranslation(lang) &&
+      mtReadyRef.current &&
+      partialMtIdRef.current === null &&
+      text.length <= MAX_SOURCE_LENGTH
+    ) {
+      const id = nextIdRef.current++;
+      partialMtIdRef.current = id;
+      mtRef.current?.postMessage({
+        type: 'translate',
+        id,
+        text: prepareForTranslation(text, lang),
+        direction: 'zh-en',
+      });
+    }
+  }, []);
+
   const startMtWorker = useCallback((): void => {
     mtRef.current?.terminate();
     mtReadyRef.current = false;
@@ -378,6 +424,14 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     mt.onmessage = (event): void => {
       const message = parseMtResponse(event.data);
       if (!message) {
+        return;
+      }
+      // Replies about unfinished speech never touch the transcript or its totals.
+      if ('id' in message && message.id === partialMtIdRef.current) {
+        partialMtIdRef.current = null;
+        if (message.type === 'translation') {
+          dispatch({ type: 'partialEnglish', text: message.text });
+        }
         return;
       }
       switch (message.type) {
@@ -442,6 +496,9 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
         case 'utterance':
           addRow(message.text, message);
           break;
+        case 'partial':
+          showPartial(message.text, message.lang);
+          break;
         case 'speech':
           dispatch(message);
           break;
@@ -472,7 +529,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     if (!mtReadyRef.current) {
       startMtWorker();
     }
-  }, [deps, addRow, startMtWorker]);
+  }, [deps, addRow, showPartial, startMtWorker]);
 
   const stop = useCallback(async (): Promise<void> => {
     const capture = captureRef.current;
@@ -737,11 +794,22 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
       </div>
 
       <div className="spike-feed">
-        {state.rows.length === 0 && (
+        {state.rows.length === 0 && !state.partial && (
           <p className="hint empty">
             Speech and its translation will appear here, and so will the Chinese for anything you
             type.
           </p>
+        )}
+        {state.partial && (
+          <div className="partial">
+            <span className="badge">Still talking…</span>
+            <span className="text" lang={state.partial.lang === 'en' ? 'en' : 'zh'}>
+              {state.partial.text}
+            </span>
+            {state.partial.english !== null && (
+              <span className="english">{state.partial.english}</span>
+            )}
+          </div>
         )}
         <ol className="transcript" aria-label="Transcript" ref={transcriptRef}>
           {state.rows.map(({ id, utterance, text, translation }) => (
