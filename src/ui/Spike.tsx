@@ -14,6 +14,7 @@ import type { ReadyMessage, UtteranceMessage, WorkerRequest } from '../asr/types
 import type { CaptureHandle } from '../audio/capture';
 import { SessionMarker } from '../lib/sessionMarker';
 import { parseMtResponse, parseWorkerResponse } from '../lib/validate';
+import { prepareForTranslation } from '../mt/normalize';
 import { MAX_SOURCE_LENGTH, type MtReadyMessage, type MtRequest } from '../mt/types';
 import { buildReport, formatDuration, type TranslationStats } from './spikeReport';
 
@@ -264,7 +265,11 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
         : { status: 'unavailable' };
     dispatch({ type: 'row', row: { id, utterance, text, translation } });
     if (translation.status === 'pending') {
-      mtRef.current?.postMessage({ type: 'translate', id, text });
+      mtRef.current?.postMessage({
+        type: 'translate',
+        id,
+        text: prepareForTranslation(text, utterance?.lang ?? null),
+      });
     }
   }, []);
 
