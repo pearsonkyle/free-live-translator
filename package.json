@@ -1,7 +1,7 @@
 {
   "name": "translation-website",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,8 @@
     "typecheck": "tsc -b",
     "models": "node scripts/fetch-models.mjs && node scripts/fetch-mt-model.mjs",
     "mt-eval": "node scripts/mt-eval.mjs",
-    "e2e": "node scripts/e2e.mjs"
+    "e2e": "node scripts/e2e.mjs",
+    "soak": "node scripts/soak.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

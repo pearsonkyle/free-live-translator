@@ -188,7 +188,7 @@ describe('Spike robustness', () => {
     expect(screen.getByRole('button', { name: /load models/i })).toBeEnabled();
   });
 
-  it('keeps the newest transcript line in view', async () => {
+  it('keeps the newest transcript line, at the top, in view', async () => {
     const scrolled: Element[] = [];
     const original = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollIntoView');
     Element.prototype.scrollIntoView = function (this: Element) {
@@ -201,6 +201,9 @@ describe('Spike robustness', () => {
       worker.emit(UTTERANCE);
       worker.emit({ ...UTTERANCE, text: 'second line' });
       expect(scrolled.at(-1)).toHaveTextContent('second line');
+      const items = screen.getAllByRole('listitem');
+      expect(items[0]).toHaveTextContent('second line');
+      expect(items[0]).toBe(scrolled.at(-1));
     } finally {
       if (original) {
         Object.defineProperty(Element.prototype, 'scrollIntoView', original);

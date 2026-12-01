@@ -1,14 +1,8 @@
-import { languageLabel, type LanguageCode } from '../asr/language';
-import { RTF_GATE, summarise } from '../asr/metrics';
-import type { ReadyMessage, UtteranceMessage } from '../asr/types';
+import { LANGUAGE_CODES, languageLabel, type LanguageCode } from '../asr/language';
+import { RTF_GATE, type TimingSummary } from '../asr/metrics';
+import type { ReadyMessage } from '../asr/types';
 import type { MtReadyMessage } from '../mt/types';
-
-export interface TranslationStats {
-  done: number;
-  skipped: number;
-  failed: number;
-  meanMs: number;
-}
+import type { TranslationStats } from './sessionStats';
 
 export interface SpikeSnapshot {
   appVersion: string;
@@ -20,7 +14,9 @@ export interface SpikeSnapshot {
   noisy: boolean;
   ready: ReadyMessage | null;
   listeningSec: number;
-  utterances: readonly UtteranceMessage[];
+  /** Whole-session timing totals, including lines no longer on screen. */
+  summary: TimingSummary;
+  languages: Partial<Record<LanguageCode, number>>;
   mt: MtReadyMessage | null;
   translations: TranslationStats;
   previousCrashSec: number | null;
@@ -40,11 +36,7 @@ const seconds = (ms: number): string => `${(ms / 1000).toFixed(1)} s`;
 
 /** Plain-text summary of a device test, for pasting back into the project. */
 export function buildReport(s: SpikeSnapshot): string {
-  const summary = summarise(s.utterances);
-  const counts = new Map<LanguageCode, number>();
-  for (const u of s.utterances) {
-    counts.set(u.lang, (counts.get(u.lang) ?? 0) + 1);
-  }
+  const { summary } = s;
   const lines = [
     `Live Translator v${s.appVersion}: device report`,
     `Mode: ${s.standalone ? 'home screen (standalone)' : 'browser tab'}`,
@@ -75,8 +67,11 @@ export function buildReport(s: SpikeSnapshot): string {
       : 'Translation model: not loaded',
     `Translations: ${String(s.translations.done)} done, ${String(s.translations.skipped)} skipped, ${String(s.translations.failed)} failed, mean ${String(Math.round(s.translations.meanMs))} ms`,
   );
-  for (const [lang, count] of counts) {
-    lines.push(`${languageLabel(lang)}: ${String(count)}`);
+  for (const lang of LANGUAGE_CODES) {
+    const count = s.languages[lang];
+    if (count !== undefined) {
+      lines.push(`${languageLabel(lang)}: ${String(count)}`);
+    }
   }
   if (s.previousCrashSec !== null) {
     lines.push(`Previous session was killed after ${formatDuration(s.previousCrashSec)}`);

@@ -18,12 +18,18 @@ export interface VadSettings {
   maxSpeechSec: number;
 }
 
-/** PLAN.md section 5: cut after ~400 ms of silence, force a cut at ~12 s. */
+/**
+ * Cut after ~400 ms of silence. Someone talking without pausing is cut at the
+ * first weak point after MAX_SPEECH_SEC, so a translation still appears every
+ * few seconds (PLAN.md section 5 started at ~12 s, which felt stalled).
+ */
+export const MAX_SPEECH_SEC = 5;
+
 export const DEFAULT_VAD_SETTINGS: VadSettings = {
   threshold: 0.5,
   minSilenceSec: 0.4,
   minSpeechSec: 0.25,
-  maxSpeechSec: 12,
+  maxSpeechSec: MAX_SPEECH_SEC,
 };
 
 /**
@@ -35,7 +41,7 @@ export const NOISY_VAD_SETTINGS: VadSettings = {
   threshold: 0.7,
   minSilenceSec: 0.4,
   minSpeechSec: 0.4,
-  maxSpeechSec: 12,
+  maxSpeechSec: MAX_SPEECH_SEC,
 };
 
 export function vadSettingsFor(noisy: boolean): VadSettings {
