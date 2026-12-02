@@ -1,0 +1,64 @@
+name: README screenshot
+
+# Renders docs/images/app.png from the real build with both models loaded and
+# commits it to the branch the workflow runs on. Run it from the Actions tab
+# after a visible UI change.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Chinese glyphs for the screenshot; the runner has no CJK font.
+      - run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs') }}
+      - run: npm run models
+      - run: npm run build
+      # SenseVoice's own Mandarin and Cantonese sample clips, joined with pauses.
+      - name: Fetch sample speech
+        run: |
+          base=https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/test_wavs
+          curl -fsSL --retry 3 -o zh.wav "$base/zh.wav"
+          curl -fsSL --retry 3 -o yue.wav "$base/yue.wav"
+          python3 - "$RUNNER_TEMP/speech.wav" zh.wav yue.wav <<'PY'
+          import sys, wave
+          out, *clips = sys.argv[1:]
+          with wave.open(clips[0]) as first:
+              params = first.getparams()
+          pause = b"\0" * int(1.5 * params.framerate) * params.sampwidth * params.nchannels
+          with wave.open(out, "wb") as joined:
+              joined.setparams(params)
+              joined.writeframes(pause)
+              for clip in clips:
+                  with wave.open(clip) as w:
+                      assert w.getparams()[:3] == params[:3], clip
+                      joined.writeframes(w.readframes(w.getnframes()) + pause)
+          PY
+      - run: npm run screenshot
+        env:
+          SCREENSHOT_WAV: ${{ runner.temp }}/speech.wav
+      - name: Commit the screenshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/images/app.png
+          git diff --cached --quiet && exit 0
+          git commit -m "Update README screenshot"
+          git push
