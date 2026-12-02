@@ -31,6 +31,7 @@ jobs:
           path: .cache
           key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs') }}
       - run: npm run models
+      - run: node scripts/en-zh-eval.mjs # TEMP
       - run: npm run build
       # Loads both models in headless Chrome and translates a sentence.
       - run: npm run e2e
