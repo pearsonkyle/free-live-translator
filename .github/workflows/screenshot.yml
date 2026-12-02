@@ -38,9 +38,20 @@ jobs:
           base=https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/test_wavs
           curl -fsSL --retry 3 -o zh.wav "$base/zh.wav"
           curl -fsSL --retry 3 -o yue.wav "$base/yue.wav"
-          ffmpeg -loglevel error -f lavfi -t 1.5 -i anullsrc=r=16000:cl=mono -i zh.wav -i yue.wav \
-            -filter_complex "[1:a]aresample=48000[a];[0:a]aresample=48000,asplit=3[s1][s2][s3];[2:a]aresample=48000[b];[s1][a][s2][b][s3]concat=n=5:v=0:a=1" \
-            -ac 1 -c:a pcm_s16le "$RUNNER_TEMP/speech.wav"
+          python3 - "$RUNNER_TEMP/speech.wav" zh.wav yue.wav <<'PY'
+          import sys, wave
+          out, *clips = sys.argv[1:]
+          with wave.open(clips[0]) as first:
+              params = first.getparams()
+          pause = b"\0" * int(1.5 * params.framerate) * params.sampwidth * params.nchannels
+          with wave.open(out, "wb") as joined:
+              joined.setparams(params)
+              joined.writeframes(pause)
+              for clip in clips:
+                  with wave.open(clip) as w:
+                      assert w.getparams()[:3] == params[:3], clip
+                      joined.writeframes(w.readframes(w.getnframes()) + pause)
+          PY
       - run: npm run screenshot
         env:
           SCREENSHOT_WAV: ${{ runner.temp }}/speech.wav
