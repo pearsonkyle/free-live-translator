@@ -86,10 +86,40 @@ same clips in brackets):
 
 FunASR-Nano is the only one that beat SenseVoice, and it did so in every
 condition tried (crowd, across the room, echo, low pitch), but at about 950 MB
-it is too large to ship as is. A quantized version is under evaluation.
+it is too large to ship as is. A 4-bit version was tried and rejected; see
+below.
 Putting a noise-removal model (GTCRN or DPDFNet) in front of SenseVoice made
 errors worse in every noisy condition (for example 19.4% to 26.2% with GTCRN in
 the louder crowd).
+
+### FunASR-Nano at 4 bits: tried and rejected (December 2026)
+
+Do not repeat this without a new reason (see "When to revisit").
+
+What was done: the int8 language model and audio encoder were converted back to
+float, then quantized to 4 bits with ONNX Runtime's `MatMulNBits` (block 32 and
+64, symmetric). The int8 word-embedding table was kept. Scripts: `dequant.py`,
+`q4.py`, `guard.py` and `run.js` in the project files under `asr-eval/`.
+
+| Version               | Size   | Clean: Cantonese / Mandarin | Crowd: Cantonese / Mandarin |
+| --------------------- | ------ | --------------------------- | --------------------------- |
+| SenseVoice (shipped)  | 240 MB | 5.69% / 4.24%               | 7.97% / 12.74%              |
+| Nano int8             | 950 MB | 5.01% / 3.02%               | 7.22% / 11.18%              |
+| Nano 4-bit (block 32) | 690 MB | 5.57% / 3.07%               | 8.00% / 9.89%               |
+
+Crowd figures for Nano include a guard that cuts runaway repeats (for example
+六六六六…); without it, 4-bit Mandarin in the crowd rose to 15–49%.
+
+Why it was rejected: in the sherpa-onnx 2.0.3 WebAssembly build on one thread,
+the 4-bit model ran at 5.3x real time with a 1.8 GB heap. SenseVoice in the same
+build ran at 0.17x real time with a 537 MB heap. The int8 version was slower
+still. Natively, the 4-bit model ran at 0.46x real time, so the browser build,
+not the model, is the bottleneck. A 5 s sentence would take about 26 s, and the
+memory is beyond what iPhone Safari reliably gives a page.
+
+When to revisit: in a dedicated native app (iOS or Android), where this model
+runs about 11x faster than in the browser; or if the WebAssembly runtime gains
+fast 4-bit kernels, or threads become available on the hosting.
 
 ## Speech detection: Silero VAD
 
