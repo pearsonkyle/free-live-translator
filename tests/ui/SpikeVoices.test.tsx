@@ -243,10 +243,16 @@ describe('Voices', () => {
     await userEvent.type(screen.getByLabelText('Type English to show in Chinese'), 'Thank you');
     await userEvent.click(screen.getByRole('button', { name: 'Show in Chinese' }));
     const request = s.mt.sent.find((m) => m.type === 'translate');
-    s.mt.emit({ type: 'translation', id: (request as { id: number }).id, text: '多謝', ms: 50 });
+    s.mt.emit({
+      type: 'translation',
+      id: (request as { id: number }).id,
+      text: '多謝,你好?',
+      ms: 50,
+    });
+    // English punctuation in Chinese is cleaned first: it crashes the voice engine.
     expect(s.tts[0]?.sent).toEqual([
       { type: 'load', baseUrl: '/tts/', voiceId: 'yue-xiaomai' },
-      { type: 'speak', id: 0, text: '多謝', speed: 1 },
+      { type: 'speak', id: 0, text: '多謝，你好？', speed: 1 },
     ]);
   });
 
@@ -276,6 +282,7 @@ describe('Voices', () => {
     s.mt.emit({ type: 'translation', id: heard.id, text: 'Thanks', ms: 50 });
     const [newest] = await screen.findAllByRole('button', { name: 'Read aloud' });
     await userEvent.click(newest as HTMLElement);
+    // The failed worker was dropped when it reported the error.
     expect(s.tts[0]?.terminated).toBe(true);
     expect(s.tts[1]?.sent).toEqual([
       { type: 'load', baseUrl: '/tts/', voiceId: 'en-ryan' },

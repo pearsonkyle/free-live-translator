@@ -150,6 +150,8 @@ scope.onmessage = (event: MessageEvent<unknown>): void => {
             [speech.samples.buffer],
           );
         } catch (error) {
+          // A WebAssembly trap can leave the engine broken; the page starts a new worker.
+          voice = null;
           post({ type: 'error', id, message: errorText(error) });
         }
       };

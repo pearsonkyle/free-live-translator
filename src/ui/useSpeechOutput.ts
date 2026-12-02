@@ -10,6 +10,7 @@ import { PARTIAL_SUFFIX } from '../models/downloader';
 import { runtimeBytes, type TtsManifest } from '../tts/manifest';
 import type { Player } from '../tts/player';
 import { deleteVoice, loadTtsManifest, openTtsCache, storedVoices } from '../tts/store';
+import { prepareForSpeech } from '../tts/text';
 import { MAX_SPEAK_LENGTH, parseTtsResponse, type TtsRequest } from '../tts/types';
 import {
   DEFAULT_ENGLISH_VOICE,
@@ -242,10 +243,9 @@ export function useSpeechOutput(
               setReading(null);
               setError(message.message);
             }
-            if (message.id === undefined) {
-              // The voice did not load; start afresh next time.
-              unloadVoice();
-            }
+            // The voice did not load, or its engine failed mid-sentence and
+            // may be broken: start afresh next time.
+            unloadVoice();
             break;
           default:
             break;
@@ -273,7 +273,7 @@ export function useSpeechOutput(
   const speak = useCallback(
     (key: number, text: string, language: SpokenLanguage): void => {
       const voice = pickVoice(language, storedRef.current, englishVoiceRef.current);
-      const trimmed = text.trim().slice(0, MAX_SPEAK_LENGTH);
+      const trimmed = prepareForSpeech(text, language).slice(0, MAX_SPEAK_LENGTH);
       if (!deps || !voice || trimmed === '') {
         return;
       }
