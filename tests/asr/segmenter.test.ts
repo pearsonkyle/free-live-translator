@@ -11,6 +11,7 @@ import {
   type VadLike,
 } from '../../src/asr/segmenter';
 import type { UtteranceMessage } from '../../src/asr/types';
+import { TARGET_PEAK } from '../../src/audio/inputGain';
 
 /** Fake VAD: emits one segment of the audio seen so far each time `cutAfter` windows arrive. */
 function fakeVad(cutAfter: number): VadLike & { windows: number; flushed: number } {
@@ -166,6 +167,26 @@ describe('Segmenter', () => {
     const rec = fakeRecognizer({ text: '你今天去哪里？', lang: '<|zh|>', event: '<|BGM|>' });
     new Segmenter(fakeVad(10), rec, { onUtterance }).push(new Float32Array(VAD_WINDOW * 10));
     expect(onUtterance).toHaveBeenCalledTimes(1);
+  });
+
+  it('raises quiet audio before the VAD hears it, and leaves loud audio alone', () => {
+    const heard: Float32Array[] = [];
+    const vad = fakeVad(100000);
+    const accept = vad.acceptWaveform.bind(vad);
+    vad.acceptWaveform = (samples: Float32Array): void => {
+      heard.push(samples.slice());
+      accept(samples);
+    };
+    const seg = new Segmenter(vad, fakeRecognizer({}), { onUtterance: vi.fn() });
+    const quiet = new Float32Array(VAD_WINDOW * 400).fill(0.005);
+    seg.push(quiet);
+    const last = heard.at(-1)?.[0] ?? 0;
+    expect(last).toBeGreaterThan(0.005 * 10);
+    expect(last).toBeLessThanOrEqual(TARGET_PEAK + 1e-6);
+    seg.reset();
+    heard.length = 0;
+    seg.push(new Float32Array(VAD_WINDOW).fill(0.5));
+    expect(heard[0]?.[0]).toBeCloseTo(0.5);
   });
 
   it('can switch to a different VAD', () => {

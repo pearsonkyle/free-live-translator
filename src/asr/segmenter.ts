@@ -1,3 +1,4 @@
+import { InputGain } from '../audio/inputGain';
 import { TARGET_SAMPLE_RATE } from '../audio/resampler';
 import { isNoiseUtterance, parseEventTag } from './filter';
 import { chineseVariety, hasKanaOrHangul, parseLanguageTag, type LanguageCode } from './language';
@@ -93,6 +94,8 @@ function readField(result: unknown, key: string): unknown {
 export class Segmenter {
   /** One VAD window, reused: audio arrives ten times a second for hours. */
   private readonly window = new Float32Array(VAD_WINDOW);
+  /** Raises quiet voices before detection; the recogniser hears the same audio. */
+  private readonly gain = new InputGain();
   private filled = 0;
   private speaking = false;
   /** The speech in progress (plus pre-roll), for looking at the words so far. */
@@ -137,6 +140,7 @@ export class Segmenter {
       offset += take;
       if (this.filled === VAD_WINDOW) {
         this.filled = 0;
+        this.gain.process(this.window);
         // The VAD copies the window into its own memory before returning.
         this.vad.acceptWaveform(this.window);
         this.remember(this.window);
@@ -178,6 +182,7 @@ export class Segmenter {
 
   reset(): void {
     this.vad.reset();
+    this.gain.reset();
     this.filled = 0;
     this.fed = 0;
     this.speaking = false;

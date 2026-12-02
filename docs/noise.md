@@ -29,4 +29,5 @@ carries that tag too.
 - Songs with vocals and other people talking nearby are speech, so they are
   still transcribed.
 - iOS may ignore the noise suppression request; the other measures still apply.
-- Noisy place can miss quiet or very short replies. Turn it off in a quiet room.
+- Noisy place can miss very short replies. Turn it off in a quiet room.
+- Quiet input is boosted before detection in both modes; see `docs/quiet-voices.md`.
