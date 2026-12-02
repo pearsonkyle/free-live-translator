@@ -91,6 +91,7 @@ try {
   await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
   await page.locator('.transcript .text.shown').waitFor({ timeout: 180_000 });
   await input.fill('');
+  await input.blur();
   await page.evaluate(() => {
     window.scrollTo(0, 0);
   });

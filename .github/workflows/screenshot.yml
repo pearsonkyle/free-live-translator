@@ -26,6 +26,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Chinese glyphs for the screenshot; the runner has no CJK font.
+      - run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - uses: actions/cache@v4
         with:
           path: .cache
