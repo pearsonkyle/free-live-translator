@@ -1,5 +1,7 @@
 import type { JSX } from 'react';
+import { hasSpeechCache } from '../asr/cache';
 import { startCapture } from '../audio/capture';
+import type { Locale } from '../i18n/locale';
 import { Spike, type SpikeDeps, type WorkerLike } from './Spike';
 
 function adapt<TRequest>(worker: Worker): WorkerLike<TRequest> {
@@ -34,9 +36,14 @@ const deps: SpikeDeps = {
   startCapture,
   baseUrl: `${import.meta.env.BASE_URL}sherpa/`,
   mtBaseUrl: `${import.meta.env.BASE_URL}mt/`,
+  hasCachedModels: () => hasSpeechCache(globalThis.caches),
 };
 
-/** The live test wired to the real worker and microphone. */
-export default function SpikePage(): JSX.Element {
-  return <Spike deps={deps} />;
+/** The translator wired to the real workers and microphone. */
+export default function SpikePage({
+  onLocaleChange,
+}: {
+  onLocaleChange?: ((locale: Locale) => void) | undefined;
+}): JSX.Element {
+  return <Spike deps={deps} onLocaleChange={onLocaleChange} />;
 }

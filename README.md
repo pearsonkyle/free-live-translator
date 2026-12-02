@@ -37,9 +37,29 @@ own Mandarin and Cantonese sample clips (`npm run screenshot`, refreshed by the
 - Both translation models run with
   [transformers.js](https://github.com/huggingface/transformers.js).
 
+## Using it
+
+The app opens straight into the translator. On the first visit it asks once
+before downloading the models (about 370 MB, use Wi-Fi); on every later visit
+they load from the phone's storage by themselves, so the only tap needed is
+**Start listening**. If the browser has cleared its storage, it asks again
+rather than downloading over a mobile connection unasked.
+
+The main screen holds only the transcript, the typing box and the microphone
+button. Everything else is behind the gear button:
+
+- **Interface language:** English, 简体中文 or 繁體中文.
+- **Translation:** "Translate my English into" (see below).
+- **Listening:** "Chinese only" and "Battery saver" (text appears after each
+  pause instead of while people talk). Changing "Chinese only" restarts the
+  speech engine from storage, which takes a few seconds.
+- **Models and diagnostics:** load times, memory, speed, per-line timings and
+  "Copy report" for bug reports.
+
 ## Translate my English
 
-Pick **Mandarin** or **Cantonese** under "Translate my English into" and
+Pick **Mandarin** or **Cantonese** under "Translate my English into" (in
+Settings) and
 each English sentence you say is shown large in Chinese, with your English
 under it, so the people at the table can read it. The choice is remembered, also
 applies to typed English, and takes effect from the next sentence. It needs

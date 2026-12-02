@@ -2,8 +2,20 @@
   color-scheme: dark;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font: -apple-system-body;
-  background: #0f172a;
-  color: #e2e8f0;
+  --bg: #0b1120;
+  --surface: #151e32;
+  --surface-2: #1e293b;
+  --line: #2a3650;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-ink: #082032;
+  --translation: #7dd3fc;
+  --shown: #fde68a;
+  --danger: #f87171;
+  --radius: 1rem;
+  background: var(--bg);
+  color: var(--text);
 }
 
 html {
@@ -16,185 +28,578 @@ html,
 body,
 #root {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
 }
 
 body {
-  background: #0f172a;
+  background: var(--bg);
 }
 
-.app {
-  box-sizing: border-box;
-  min-height: 100vh; /* fallback for browsers without dvh (iOS < 15.4) */
-  min-height: 100dvh;
-  padding: calc(env(safe-area-inset-top) + 1.5rem) calc(env(safe-area-inset-right) + 1rem)
-    calc(env(safe-area-inset-bottom) + 1rem) calc(env(safe-area-inset-left) + 1rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  text-align: center;
-}
-
-.app-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.app-header h1 {
-  margin: 0;
-  font-size: clamp(1.5rem, 1.2rem + 2vw, 2.25rem);
-}
-
-.app-header p {
-  margin: 0;
-}
-
-.tagline {
-  font-size: 1.5rem;
-  margin: 0;
-}
-
-.status {
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-weight: 600;
-}
-
-.status.online {
-  background: #166534;
-}
-
-.status.offline {
-  background: #92400e;
-}
-
-/* Interface language: small enough to sit above the title on any phone. */
-.language-switch {
-  display: inline-flex;
-  border: 1px solid #334155;
-  border-radius: 999px;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.language-switch button {
-  min-height: 36px;
-  padding: 0.35rem 0.8rem;
-  border-radius: 0;
-  font-size: 0.875rem;
+/* The whole screen: a bar on top, the transcript in the middle, controls at the bottom. */
+.translator {
+  box-sizing: border-box;
+  height: 100vh; /* fallback for browsers without dvh (iOS < 15.4) */
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.topbar,
+.spike-feed > *,
+.dock > * {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  margin-right: auto;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.chip {
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #cbd5e1;
-  background: transparent;
 }
 
-.language-switch button + button {
-  border-left: 1px solid #334155;
+.chip.offline {
+  color: #fde68a;
+  background: #422006;
 }
 
-.language-switch button[aria-pressed='true'] {
-  color: #0f172a;
-  background: #38bdf8;
-}
+/* Buttons */
 
-.version {
-  margin-top: auto;
-  opacity: 0.6;
-  font-size: 0.875rem;
-}
-
-a.button,
 button {
   font: inherit;
   font-weight: 600;
-  color: #0f172a;
-  background: #38bdf8;
+  color: var(--accent-ink);
+  background: var(--accent);
   border: 0;
   border-radius: 0.75rem;
   padding: 0.75rem 1.25rem;
   min-height: 44px;
-  text-decoration: none;
   cursor: pointer;
   /* No double-tap zoom delay on the main controls. */
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-a.button:focus-visible,
 button:focus-visible,
-input:focus-visible {
-  outline: 3px solid #7dd3fc;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--translation);
   outline-offset: 2px;
 }
 
 button:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: default;
 }
 
-button.stop {
-  background: #f87171;
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--text);
+  background: transparent;
 }
 
-.spike {
+.icon-button:active:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.icon {
+  flex: none;
+}
+
+button.secondary {
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+button.link {
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  min-height: 0;
+  text-decoration: underline;
+}
+
+/* Transcript and status cards */
+
+.spike-feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.25rem 1rem 1rem;
+}
+
+.card,
+.notice {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.card p {
+  margin: 0.5rem 0;
+}
+
+.card .primary {
   width: 100%;
-  max-width: 44rem;
-  text-align: left;
+  margin-top: 0.5rem;
 }
 
-.spike-feed .empty {
-  margin: 1.5rem 0;
+.card.setup {
+  padding: 1.25rem;
 }
 
-.spike h2 {
+.card.setup h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+}
+
+.card-hint,
+.empty {
+  color: var(--muted);
+}
+
+.empty {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
   text-align: center;
+  line-height: 1.5;
 }
 
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  justify-content: center;
-  margin: 0.75rem 0;
+.notice {
+  padding: 0.75rem 1rem;
 }
 
-.hint {
-  opacity: 0.7;
-  text-align: center;
+.notice.warning {
+  background: #3b2106;
+  border-color: #92400e;
 }
 
-.warning,
-.error {
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  background: #7f1d1d;
-}
-
-.warning {
-  background: #92400e;
+.notice.error {
+  background: #3f1212;
+  border-color: #7f1d1d;
 }
 
 .bar {
-  height: 0.75rem;
+  height: 0.5rem;
   border-radius: 999px;
-  background: #1e293b;
+  background: var(--surface-2);
   overflow: hidden;
 }
 
 .fill {
   height: 100%;
-  background: #38bdf8;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.transcript {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.transcript li,
+.partial {
+  display: grid;
+  overflow-wrap: anywhere;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.partial {
+  margin-top: 0.5rem;
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+
+.badge {
+  justify-self: start;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: #475569;
+}
+
+.badge.lang-zh {
+  background: #9f1239;
+}
+
+.badge.lang-yue {
+  background: #6b21a8;
+}
+
+.badge.lang-en {
+  background: #1e40af;
+}
+
+.badge.lang-typed {
+  background: #0f766e;
+}
+
+.transcript .text,
+.partial .text {
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+}
+
+.transcript .english,
+.partial .english {
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--translation);
+}
+
+.transcript .english.note {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Chinese produced from English: large enough to hold up to someone. */
+.transcript .text.shown {
+  font-size: clamp(2rem, 1.4rem + 3.5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--shown);
+}
+
+.transcript .source {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.timing {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Bottom controls */
+
+.dock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.try {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.try input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  font: inherit;
+  /* Below 16px iOS zooms the page on focus and does not zoom back. */
+  font-size: max(16px, 1em);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+}
+
+.try input::placeholder {
+  color: var(--muted);
+}
+
+.icon-button.send {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.dock-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.dock-hint.live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #64748b;
+}
+
+.speaking .dot {
+  background: #4ade80;
+}
+
+button.mic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  border-radius: 999px;
+  font-size: 1.1rem;
+}
+
+button.mic.stop {
+  color: #1f0707;
+  background: var(--danger);
+}
+
+/* Settings sheet */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(2 6 23 / 70%);
+}
+
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  max-height: calc(100dvh - env(safe-area-inset-top) - 2rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: sheet-in 0.2s ease-out;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(2rem);
+    opacity: 0;
+  }
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.5rem 0.25rem 1.25rem;
+}
+
+.sheet-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.sheet-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem 1.25rem;
+}
+
+.settings-section h3 {
+  margin: 1.25rem 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-group {
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+}
+
+.setting-row.column {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.setting-row + .setting-row,
+.setting-row + .version {
+  border-top: 1px solid var(--line);
+}
+
+.setting-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.setting-note {
+  display: block;
+  margin-top: 0.2rem;
+  color: #fbbf24;
+}
+
+.setting-label {
+  font-weight: 600;
+}
+
+.setting-detail {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.setting-row select {
+  flex: none;
+  max-width: 100%;
+  min-height: 44px;
+  font: inherit;
+  /* Below 16px iOS zooms the page on focus and does not zoom back. */
+  font-size: max(16px, 1em);
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: inherit;
+}
+
+/* An iOS-style switch drawn on a real checkbox, so it keeps its keyboard and screen reader behaviour. */
+.switch {
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  border-radius: 999px;
+  background: #475569;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 999px;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.switch:checked {
+  background: #22c55e;
+}
+
+.switch:checked::after {
+  transform: translateX(20px);
+}
+
+.switch:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Interface language: three equal segments, each written in its own language. */
+.language-switch {
+  display: flex;
+  flex: 1;
+  padding: 2px;
+  border-radius: 0.75rem;
+  background: var(--surface-2);
+}
+
+.language-switch button {
+  flex: 1;
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: transparent;
+}
+
+.language-switch button[aria-pressed='true'] {
+  color: var(--accent-ink);
+  background: var(--accent);
 }
 
 .stats {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.25rem 1rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
 }
 
 .stats dt {
-  opacity: 0.7;
+  color: var(--muted);
 }
 
 .stats dd {
@@ -206,264 +611,65 @@ button.stop {
   box-sizing: border-box;
   font-family: ui-monospace, monospace;
   font-size: 0.8rem;
-}
-
-.transcript {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.transcript li {
-  display: grid;
-  overflow-wrap: anywhere;
-  gap: 0.25rem;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  background: #1e293b;
-}
-
-.badge {
-  justify-self: start;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  background: #475569;
-}
-
-.badge.lang-zh {
-  background: #b91c1c;
-}
-
-.badge.lang-yue {
-  background: #7e22ce;
-}
-
-.badge.lang-en {
-  background: #1d4ed8;
-}
-
-.transcript .text {
-  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
-}
-
-.timing {
-  font-size: 0.8rem;
-  opacity: 0.7;
-}
-
-.transcript .english {
-  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.9rem);
-  font-weight: 600;
-  color: #7dd3fc;
-}
-
-.transcript .english.note {
-  font-size: 0.9rem;
-  font-weight: 400;
-  opacity: 0.7;
-}
-
-.badge.lang-typed {
-  background: #0f766e;
-}
-
-.try {
-  margin: 1rem 0;
-}
-
-.try label {
-  display: block;
-  text-align: center;
-  opacity: 0.7;
-}
-
-.try input {
-  flex: 1;
-  min-width: 10rem;
-  min-height: 44px;
-  box-sizing: border-box;
-  font: inherit;
-  /* Below 16px iOS zooms the page on focus and does not zoom back. */
-  font-size: max(16px, 1em);
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.75rem;
-  border: 1px solid #475569;
-  background: #1e293b;
   color: inherit;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
 }
 
-button.link {
-  background: none;
-  color: #38bdf8;
-  padding: 0;
-  min-height: 0;
-  text-decoration: underline;
+.version {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
-/*
- * Wide screens and phones turned sideways: controls on the left, transcript on
- * the right, each scrolling on its own so the newest line stays on screen.
- */
-@media (min-width: 52rem), (orientation: landscape) and (min-width: 36rem) {
-  .app.app-live {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
+/* Wide screens: the settings sheet becomes a centred panel. */
+@media (min-width: 40rem) {
+  .sheet-backdrop {
+    align-items: center;
   }
 
-  .app-live .spike {
+  .sheet {
+    border-radius: 1.25rem;
+    border-bottom: 1px solid var(--line);
+    max-height: min(46rem, calc(100dvh - 4rem));
+  }
+}
+
+/* Short screens (phones in landscape): the controls share one row. */
+@media (max-height: 32rem) and (min-width: 36rem) {
+  .topbar {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .dock {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .dock .try {
     flex: 1;
-    min-height: 0;
-    max-width: 80rem;
-    display: grid;
-    grid-template-columns: minmax(16rem, 26rem) minmax(0, 1fr);
-    gap: 1.5rem;
   }
 
-  .app-live .spike-panel,
-  .app-live .spike-feed {
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .app-live .spike-feed .transcript {
+  .dock > * {
+    width: auto;
     margin: 0;
   }
 
-  .app-live .spike-panel h2 {
-    margin-top: 0;
-  }
-
-  .app-live .app-header {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.25rem 1rem;
-  }
-}
-
-/* Short screens (phones in landscape): one compact header row. */
-@media (max-height: 32rem) {
-  .app {
-    padding-top: calc(env(safe-area-inset-top) + 0.5rem);
-    padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
-  }
-
-  .app-header {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.25rem 1rem;
-  }
-
-  .app-header h1 {
-    font-size: 1.25rem;
-  }
-
-  .tagline {
-    font-size: 1rem;
-  }
-
-  .status {
-    padding: 0.1rem 0.6rem;
-    font-size: 0.875rem;
-  }
-
-  .app-live .version {
-    display: none;
-  }
-
-  .spike-panel h2 {
-    display: none;
+  button.mic {
+    min-height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
   }
-}
-
-/* Chinese produced from typed English: large enough to hold up to someone. */
-.transcript .text.shown {
-  font-size: clamp(2rem, 1.4rem + 3.5vw, 3.4rem);
-  font-weight: 600;
-  line-height: 1.25;
-  color: #fde68a;
-}
-
-.transcript .source {
-  font-size: 0.95rem;
-  opacity: 0.75;
-}
-
-.toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  margin: 0.25rem 0;
-}
-
-.toggle input {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-/* A labelled drop-down, such as "Translate my English into". */
-.choice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  margin: 0.25rem 0;
-}
-
-.choice select {
-  min-height: 44px;
-  max-width: 100%;
-  font: inherit;
-  /* Below 16px iOS zooms the page on focus and does not zoom back. */
-  font-size: max(16px, 1em);
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.75rem;
-  border: 1px solid #475569;
-  background: #1e293b;
-  color: inherit;
-}
-
-/* Speech still in progress: shown above the transcript until it is finished. */
-.partial {
-  display: grid;
-  overflow-wrap: anywhere;
-  gap: 0.25rem;
-  padding: 0.75rem;
-  margin-bottom: 0.5rem;
-  border: 1px dashed #475569;
-  border-radius: 0.5rem;
-  opacity: 0.85;
-}
-
-.partial .badge {
-  background: #475569;
-}
-
-.partial .text {
-  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
-}
-
-.partial .english {
-  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.9rem);
-  font-weight: 600;
-  color: #7dd3fc;
 }

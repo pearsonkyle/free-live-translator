@@ -1,11 +1,11 @@
 import { parseWorkerRequest } from '../lib/validate';
 import { assembleParts, fetchVerified, type CacheLike } from '../models/downloader';
 import { MANIFEST_NAME, parseManifest, type ModelManifest } from '../models/manifest';
+import { SPEECH_CACHE_NAME } from './cache';
 import { Segmenter } from './segmenter';
 import { DEFAULT_VAD_SETTINGS, loadSherpa } from './sherpa';
 import type { WorkerResponse } from './types';
 
-const CACHE_NAME = 'sherpa-models-v1';
 const PROGRESS_INTERVAL_MS = 100;
 
 const scope = self as unknown as {
@@ -31,7 +31,7 @@ let initStarted = false;
 
 async function openCache(): Promise<Cache | null> {
   try {
-    return await caches.open(CACHE_NAME);
+    return await caches.open(SPEECH_CACHE_NAME);
   } catch {
     return null; // e.g. private browsing; fall back to network every time
   }

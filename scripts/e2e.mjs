@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
 const PORT = 4173;
-const URL = `http://localhost:${String(PORT)}/translation-website/#spike`;
+const URL = `http://localhost:${String(PORT)}/translation-website/`;
 const SENTENCE = 'Hello, where is the train station?';
 
 const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
@@ -46,8 +46,11 @@ try {
     }
   });
   await page.goto(URL);
-  await page.getByRole('button', { name: 'Load models' }).click();
-  await page.getByText('Translation ready').waitFor({ timeout: 180_000 });
+  await page.getByRole('button', { name: 'Download models' }).click();
+  // Both models are loaded once their progress card is gone.
+  await page.waitForFunction(() => document.querySelector('.card.loading') === null, null, {
+    timeout: 300_000,
+  });
   await page.getByRole('button', { name: 'Start listening' }).isEnabled({ timeout: 180_000 });
 
   await page.getByLabel('Type English to show in Chinese').fill(SENTENCE);
@@ -56,14 +59,15 @@ try {
   await chinese.waitFor({ timeout: 180_000 });
   const text = (await chinese.innerText()).trim();
   console.log(`${SENTENCE} -> ${text}`);
-  console.log(await page.locator('.transcript .timing').innerText());
   if (!/[一-鿿]{2,}/.test(text)) {
     throw new Error(`Unexpected translation: ${text}`);
   }
 
   // Cantonese readers get the same sentence in Hong Kong Traditional characters
   // (车 becomes 車), which loads the conversion tables in the translation worker.
+  await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByLabel('Translate my English into').selectOption('cantonese');
+  await page.getByRole('button', { name: 'Close' }).click();
   await page.getByLabel('Type English to show in Chinese').fill(SENTENCE);
   await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
   const newest = page.locator('.transcript li').first().locator('.text.shown');

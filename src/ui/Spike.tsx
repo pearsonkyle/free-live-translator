@@ -2,6 +2,7 @@ import {
   memo,
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useReducer,
   useRef,
@@ -12,7 +13,8 @@ import {
 import { needsTranslation, type LanguageCode } from '../asr/language';
 import type { ReadyMessage, UtteranceMessage, WorkerRequest } from '../asr/types';
 import type { CaptureHandle, CaptureOptions } from '../audio/capture';
-import { useMessages } from '../i18n/context';
+import { useLocale, useMessages } from '../i18n/context';
+import type { Locale } from '../i18n/locale';
 import type { Messages } from '../i18n/messages';
 import {
   readChineseOnly,
@@ -34,7 +36,11 @@ import {
   translationStats,
   type SessionStats,
 } from './sessionStats';
+import { GearIcon, MicIcon, SendIcon, StopIcon } from './icons';
+import { LanguageSwitch } from './LanguageSwitch';
+import { SettingsSection, SettingsSheet, ToggleSetting } from './SettingsSheet';
 import { buildReport } from './spikeReport';
+import { useOnlineStatus } from './useOnlineStatus';
 
 export interface WorkerLike<TRequest = WorkerRequest> {
   postMessage: (message: TRequest, transfer?: Transferable[]) => void;
@@ -54,6 +60,12 @@ export interface SpikeDeps {
   baseUrl: string;
   /** Directory the translation model manifest is served from. */
   mtBaseUrl: string;
+  /**
+   * Whether this browser already holds the speech models (or a download it
+   * agreed to). If so the models load on their own; otherwise the user is
+   * asked before the 370 MB download. Left out, the user is always asked.
+   */
+  hasCachedModels?: () => Promise<boolean>;
 }
 
 type Status = 'idle' | 'loading' | 'ready' | 'starting' | 'listening';
@@ -76,6 +88,8 @@ interface Row {
 
 interface State {
   status: Status;
+  /** True once a model load has been asked for in this visit. */
+  attempted: boolean;
   progress: { stage: 'download' | 'init'; loaded: number; total: number } | null;
   ready: ReadyMessage | null;
   mtStatus: MtStatus;
@@ -118,6 +132,7 @@ type Action =
 
 const INITIAL: State = {
   status: 'idle',
+  attempted: false,
   progress: null,
   ready: null,
   mtStatus: 'idle',
@@ -152,7 +167,16 @@ function withError(state: State, message: string): string[] {
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'load':
-      return { ...state, status: 'loading', progress: null, mtStatus: 'loading', mtProgress: null };
+      // Reloading the speech engine keeps a translation model that is ready or loading.
+      return {
+        ...state,
+        status: 'loading',
+        attempted: true,
+        progress: null,
+        ready: null,
+        mtStatus: state.mtStatus === 'ready' ? 'ready' : 'loading',
+        mtProgress: state.mtStatus === 'loading' ? state.mtProgress : null,
+      };
     case 'progress':
       return {
         ...state,
@@ -296,7 +320,13 @@ function TranslationLine({ translation }: { translation: Translation }): JSX.Ele
  * One transcript line. Memoised so that the once-a-second timer and each new
  * line do not redraw every line already on screen.
  */
-const TranscriptRow = memo(function TranscriptRow({ row }: { row: Row }): JSX.Element {
+const TranscriptRow = memo(function TranscriptRow({
+  row,
+  showTimings,
+}: {
+  row: Row;
+  showTimings: boolean;
+}): JSX.Element {
   const t = useMessages();
   const { utterance, text, toChinese, translation } = row;
   return (
@@ -325,24 +355,49 @@ const TranscriptRow = memo(function TranscriptRow({ row }: { row: Row }): JSX.El
           </span>
         </>
       )}
-      <span className="timing">
-        {utterance &&
-          t.timing(
-            utterance.durationSec.toFixed(1),
-            String(Math.round(utterance.decodeMs)),
-            utterance.rtf.toFixed(2),
-          )}
-        {translation.status === 'done' &&
-          `${utterance ? ' · ' : ''}${t.translatedIn(String(Math.round(translation.ms)))}`}
-      </span>
+      {showTimings && (
+        <span className="timing">
+          {utterance &&
+            t.timing(
+              utterance.durationSec.toFixed(1),
+              String(Math.round(utterance.decodeMs)),
+              utterance.rtf.toFixed(2),
+            )}
+          {translation.status === 'done' &&
+            `${utterance ? ' · ' : ''}${t.translatedIn(String(Math.round(translation.ms)))}`}
+        </span>
+      )}
     </li>
   );
 });
 
-/** Device test page: mic → VAD → SenseVoice → translation, with timings. */
-export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
+/**
+ * The translator: mic → VAD → SenseVoice → translation. The main screen holds
+ * only the transcript and the controls used while talking; settings and
+ * diagnostics live in a sheet behind the gear button.
+ */
+export function Spike({
+  deps,
+  onLocaleChange,
+}: {
+  deps: SpikeDeps;
+  /** Lets the settings change the interface language; without it that section is hidden. */
+  onLocaleChange?: ((locale: Locale) => void) | undefined;
+}): JSX.Element {
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const t = useMessages();
+  const locale = useLocale();
+  const online = useOnlineStatus();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const closeSettings = useCallback((): void => {
+    setSettingsOpen(false);
+  }, []);
+  const [showTimings, setShowTimings] = useState(false);
+  const myEnglishLabelId = useId();
+  /** Null while checking; true if the models were downloaded on an earlier visit. */
+  const [cachedAtStart, setCachedAtStart] = useState<boolean | null>(
+    deps.hasCachedModels ? null : false,
+  );
   /** For messages written from worker and microphone callbacks. */
   const textRef = useRef<Messages>(t);
   useEffect(() => {
@@ -360,6 +415,8 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const workerRef = useRef<WorkerLike | null>(null);
   const mtRef = useRef<WorkerLike<MtRequest> | null>(null);
   const mtReadyRef = useRef(false);
+  /** True while a translation model load is under way, so a reload does not repeat it. */
+  const mtBusyRef = useRef(false);
   const nextIdRef = useRef(0);
   /** Id of the one translation of unfinished speech in flight, if any. */
   const partialMtIdRef = useRef<number | null>(null);
@@ -509,6 +566,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const startMtWorker = useCallback((): void => {
     mtRef.current?.terminate();
     mtReadyRef.current = false;
+    mtBusyRef.current = true;
     const mt = deps.createMtWorker();
     mtRef.current = mt;
     mt.onmessage = (event): void => {
@@ -534,6 +592,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
           break;
         case 'ready':
           mtReadyRef.current = true;
+          mtBusyRef.current = false;
           dispatch({ type: 'mtReady', ready: message });
           if (myEnglishRef.current !== 'off') {
             mt.postMessage({ type: 'prepare', direction: 'en-zh' });
@@ -551,6 +610,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
           break;
         case 'error':
           if (message.id === undefined) {
+            mtBusyRef.current = false;
             dispatch({
               type: 'mtFailed',
               message: textRef.current.translationError(message.message),
@@ -563,6 +623,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     };
     mt.onerror = (event): void => {
       mtReadyRef.current = false;
+      mtBusyRef.current = false;
       const text = textRef.current;
       dispatch({
         type: 'mtFailed',
@@ -631,10 +692,34 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     if (saverRef.current) {
       worker.postMessage({ type: 'previews', enabled: false });
     }
-    if (!mtReadyRef.current) {
+    if (!mtReadyRef.current && !mtBusyRef.current) {
       startMtWorker();
     }
   }, [deps, addRow, showPartial, startMtWorker]);
+
+  // A returning visitor's models are on the device: load them straight away
+  // instead of asking. A first visit waits for a tap before the big download.
+  useEffect(() => {
+    const check = deps.hasCachedModels;
+    if (!check) {
+      return;
+    }
+    let cancelled = false;
+    void check()
+      .catch(() => false)
+      .then((cached) => {
+        if (cancelled) {
+          return;
+        }
+        setCachedAtStart(cached);
+        if (cached) {
+          loadModels();
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [deps, loadModels]);
 
   const stop = useCallback(async (): Promise<void> => {
     const capture = captureRef.current;
@@ -709,12 +794,22 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     }
   }, []);
 
-  /** Only before loading: the engine fixes its language when it starts. */
-  const changeChineseOnly = useCallback((next: boolean): void => {
-    chineseOnlyRef.current = next;
-    setChineseOnly(next);
-    saveChineseOnly(safeLocalStorage(), next);
-  }, []);
+  /**
+   * The engine fixes its language when it starts, so a change made once it is
+   * loaded restarts it (from the cache, a few seconds). Not offered while
+   * loading or listening.
+   */
+  const changeChineseOnly = useCallback(
+    (next: boolean): void => {
+      chineseOnlyRef.current = next;
+      setChineseOnly(next);
+      saveChineseOnly(safeLocalStorage(), next);
+      if (workerRef.current !== null) {
+        loadModels();
+      }
+    },
+    [loadModels],
+  );
 
   const changeSaver = useCallback((next: boolean): void => {
     saverRef.current = next;
@@ -761,106 +856,104 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const { progress, ready, mtProgress, reverseProgress } = state;
   const percent = progress && progress.total > 0 ? (progress.loaded / progress.total) * 100 : 0;
   const lastError = state.errors.at(-1);
-  const loaded = ready !== null;
+  const busy =
+    state.status === 'loading' || state.status === 'starting' || state.status === 'listening';
+  const showSetup = state.status === 'idle' && cachedAtStart !== null;
+  const showLoading = state.status === 'loading' || state.mtStatus === 'loading';
 
   return (
-    <section className="spike">
-      <div className="spike-panel">
-        <h2>{t.liveTest}</h2>
-        <p className="hint">{t.privacyHint}</p>
-
-        {previousCrashSec !== null && (
-          <p className="warning">{t.previousCrash(t.duration(previousCrashSec))}</p>
-        )}
-
-        <div className="controls">
-          <button type="button" onClick={loadModels} disabled={state.status !== 'idle'}>
-            {loaded ? t.modelsLoaded : t.loadModels}
-          </button>
-          {listening ? (
-            <button type="button" className="stop" onClick={() => void stop()}>
-              {t.stop}
-            </button>
-          ) : (
-            <button type="button" onClick={() => void start()} disabled={state.status !== 'ready'}>
-              {state.status === 'starting' ? t.starting : t.startListening}
-            </button>
-          )}
-        </div>
-
-        <label className="choice">
-          {t.translateMyEnglish}
-          <select
-            value={myEnglish}
-            onChange={(event) => {
-              const value = event.target.value;
-              changeMyEnglish(value === 'mandarin' || value === 'cantonese' ? value : 'off');
-            }}
-          >
-            <option value="off">{t.myEnglishOff}</option>
-            <option value="mandarin">{t.myEnglishMandarin}</option>
-            <option value="cantonese">{t.myEnglishCantonese}</option>
-          </select>
-        </label>
-        {myEnglish !== 'off' && chineseOnly && <p className="hint">{t.chineseOnlyBlocksEnglish}</p>}
-        {myEnglish === 'cantonese' && <p className="hint">{t.cantoneseHint}</p>}
-        <label className="toggle">
-          <input
-            type="checkbox"
-            checked={chineseOnly}
-            disabled={state.status !== 'idle'}
-            onChange={(event) => {
-              changeChineseOnly(event.target.checked);
-            }}
-          />
-          {t.chineseOnly}
-        </label>
-        <label className="toggle">
-          <input
-            type="checkbox"
-            checked={saver}
-            onChange={(event) => {
-              changeSaver(event.target.checked);
-            }}
-          />
-          {t.batterySaver}
-        </label>
-
-        {state.status === 'idle' && !loaded && <p className="hint">{t.firstLoadHint}</p>}
-
-        {progress && (
-          <div className="progress">
-            <div
-              role="progressbar"
-              aria-label={t.speechModelDownload}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(percent)}
-              className="bar"
-            >
-              <div className="fill" style={{ width: `${percent.toFixed(1)}%` }} />
-            </div>
-            <p>
-              {progress.stage === 'download'
-                ? t.speechModelProgress(megabytes(progress.loaded), megabytes(progress.total))
-                : t.startingEngine}
-            </p>
-          </div>
-        )}
-
-        {state.mtStatus === 'loading' && (
-          <p className="hint">
-            {mtProgress
-              ? t.translationModelProgress(
-                  megabytes(mtProgress.loaded),
-                  megabytes(mtProgress.total),
-                )
-              : t.translationModelStarting}
+    <div className="translator">
+      <header className="topbar">
+        <h1>{t.appTitle}</h1>
+        {!online && (
+          <p role="status" className="chip offline">
+            {t.offline}
           </p>
         )}
-        {state.mtStatus === 'ready' && <p className="hint">{t.translationReady}</p>}
+        <button
+          type="button"
+          className="icon-button"
+          aria-label={t.settings}
+          aria-haspopup="dialog"
+          aria-expanded={settingsOpen}
+          onClick={() => {
+            setSettingsOpen(true);
+          }}
+        >
+          <GearIcon />
+        </button>
+      </header>
+
+      <main className="spike-feed">
+        {previousCrashSec !== null && (
+          <p className="notice warning">{t.previousCrash(t.duration(previousCrashSec))}</p>
+        )}
+        {lastError !== undefined && (
+          <p role="alert" className="notice error">
+            {lastError}
+          </p>
+        )}
+
+        {state.status === 'idle' && cachedAtStart === null && (
+          <div className="card">
+            <p className="card-hint">{t.preparing}</p>
+          </div>
+        )}
+        {showSetup &&
+          (cachedAtStart || state.attempted ? (
+            <div className="card">
+              <button type="button" className="primary" onClick={loadModels}>
+                {t.reloadModels}
+              </button>
+            </div>
+          ) : (
+            <div className="card setup">
+              <h2>{t.setupTitle}</h2>
+              <p>{t.firstLoadHint}</p>
+              <p className="card-hint">{t.privacyHint}</p>
+              <button type="button" className="primary" onClick={loadModels}>
+                {t.loadModels}
+              </button>
+            </div>
+          ))}
+
+        {showLoading && (
+          <div className="card loading">
+            {state.status === 'loading' && (
+              <>
+                <div
+                  role="progressbar"
+                  aria-label={t.speechModelDownload}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(percent)}
+                  className="bar"
+                >
+                  <div className="fill" style={{ width: `${percent.toFixed(1)}%` }} />
+                </div>
+                <p>
+                  {progress === null
+                    ? t.preparing
+                    : progress.stage === 'download'
+                      ? t.speechModelProgress(megabytes(progress.loaded), megabytes(progress.total))
+                      : t.startingEngine}
+                </p>
+              </>
+            )}
+            {state.mtStatus === 'loading' && (
+              <p className="card-hint">
+                {mtProgress
+                  ? t.translationModelProgress(
+                      megabytes(mtProgress.loaded),
+                      megabytes(mtProgress.total),
+                    )
+                  : t.translationModelStarting}
+              </p>
+            )}
+          </div>
+        )}
         {state.mtStatus === 'failed' && (
-          <p className="hint">
+          <p className="notice">
             {t.translationUnavailable}{' '}
             <button type="button" className="link" onClick={startMtWorker}>
               {t.retry}
@@ -868,93 +961,9 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
           </p>
         )}
 
-        {lastError !== undefined && (
-          <p role="alert" className="error">
-            {lastError}
-          </p>
+        {state.rows.length === 0 && !state.partial && ready !== null && (
+          <p className="empty">{t.emptyFeed}</p>
         )}
-
-        {ready && (
-          <dl className="stats">
-            <dt>{t.statModelLoad}</dt>
-            <dd>{t.modelLoadTime((ready.loadMs / 1000).toFixed(1), ready.fromCache)}</dd>
-            <dt>{t.statEngineMemory}</dt>
-            <dd>{megabytes(ready.heapBytes)} MB</dd>
-            <dt>{t.statListening}</dt>
-            <dd>
-              {t.duration(listeningSec)}
-              {listening && ` · ${state.speaking ? t.hearingSpeech : t.waitingForSpeech}`}
-            </dd>
-            <dt>{t.statUtterances}</dt>
-            <dd>{summary.count}</dd>
-            <dt>{t.statSpeed}</dt>
-            <dd>
-              {summary.count === 0
-                ? t.notApplicable
-                : t.rtfSummary(
-                    summary.meanRtf.toFixed(2),
-                    summary.worstRtf.toFixed(2),
-                    summary.passesGate,
-                  )}
-            </dd>
-            <dt>{t.statTranslation}</dt>
-            <dd>
-              {mtStats.done === 0
-                ? t.notApplicable
-                : t.translationSummary(String(mtStats.done), String(Math.round(mtStats.meanMs)))}
-            </dd>
-          </dl>
-        )}
-
-        <form className="try" onSubmit={submitTyped}>
-          <label htmlFor="typed-english">{t.typeEnglish}</label>
-          <div className="controls">
-            <input
-              id="typed-english"
-              type="text"
-              lang="en"
-              autoComplete="off"
-              enterKeyHint="send"
-              value={typed}
-              maxLength={MAX_SOURCE_LENGTH}
-              onChange={(event) => {
-                setTyped(event.target.value);
-              }}
-            />
-            <button type="submit" disabled={state.mtStatus !== 'ready' || typed.trim() === ''}>
-              {t.showInChinese}
-            </button>
-          </div>
-          {reverseProgress && (
-            <p className="hint">
-              {t.chineseOutputProgress(
-                megabytes(reverseProgress.loaded),
-                megabytes(reverseProgress.total),
-              )}
-            </p>
-          )}
-        </form>
-
-        {(loaded || state.mtReady) && (
-          <div className="controls">
-            <button type="button" onClick={() => void copyReport()}>
-              {copied === 'yes' ? t.reportCopied : t.copyReport}
-            </button>
-          </div>
-        )}
-        {copied === 'failed' && (
-          <textarea
-            className="report"
-            readOnly
-            aria-label={t.report}
-            value={reportText}
-            rows={12}
-          />
-        )}
-      </div>
-
-      <div className="spike-feed">
-        {state.rows.length === 0 && !state.partial && <p className="hint empty">{t.emptyFeed}</p>}
         {state.partial && (
           <div className="partial">
             <span className="badge">{t.stillTalking}</span>
@@ -968,11 +977,181 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
         )}
         <ol className="transcript" aria-label={t.transcript} ref={transcriptRef}>
           {state.rows.map((row) => (
-            <TranscriptRow key={row.id} row={row} />
+            <TranscriptRow key={row.id} row={row} showTimings={showTimings} />
           ))}
         </ol>
-        {state.trimmed && <p className="hint">{t.trimmed(String(MAX_ROWS))}</p>}
-      </div>
-    </section>
+        {state.trimmed && <p className="empty">{t.trimmed(String(MAX_ROWS))}</p>}
+      </main>
+
+      <footer className="dock">
+        <form className="try" onSubmit={submitTyped}>
+          <label htmlFor="typed-english" className="visually-hidden">
+            {t.typeEnglish}
+          </label>
+          <input
+            id="typed-english"
+            type="text"
+            lang="en"
+            autoComplete="off"
+            enterKeyHint="send"
+            placeholder={t.typeEnglish}
+            value={typed}
+            maxLength={MAX_SOURCE_LENGTH}
+            onChange={(event) => {
+              setTyped(event.target.value);
+            }}
+          />
+          <button
+            type="submit"
+            className="icon-button send"
+            aria-label={t.showInChinese}
+            disabled={state.mtStatus !== 'ready' || typed.trim() === ''}
+          >
+            <SendIcon />
+          </button>
+        </form>
+        {reverseProgress && (
+          <p className="dock-hint">
+            {t.chineseOutputProgress(
+              megabytes(reverseProgress.loaded),
+              megabytes(reverseProgress.total),
+            )}
+          </p>
+        )}
+        {listening && (
+          <p className={state.speaking ? 'dock-hint live speaking' : 'dock-hint live'}>
+            <span className="dot" aria-hidden="true" />
+            {t.duration(listeningSec)} · {state.speaking ? t.hearingSpeech : t.waitingForSpeech}
+          </p>
+        )}
+        {listening ? (
+          <button type="button" className="mic stop" onClick={() => void stop()}>
+            <StopIcon />
+            {t.stop}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="mic"
+            onClick={() => void start()}
+            disabled={state.status !== 'ready'}
+          >
+            <MicIcon />
+            {state.status === 'starting' ? t.starting : t.startListening}
+          </button>
+        )}
+      </footer>
+
+      <SettingsSheet open={settingsOpen} onClose={closeSettings}>
+        {onLocaleChange && (
+          <SettingsSection title={t.interfaceLanguage}>
+            <div className="setting-row">
+              <LanguageSwitch locale={locale} onChange={onLocaleChange} />
+            </div>
+          </SettingsSection>
+        )}
+
+        <SettingsSection title={t.sectionTranslation}>
+          <label className="setting-row column">
+            <span className="setting-text">
+              <span className="setting-label" id={myEnglishLabelId}>
+                {t.translateMyEnglish}
+              </span>
+              {myEnglish !== 'off' && chineseOnly && (
+                <span className="setting-detail">{t.chineseOnlyBlocksEnglish}</span>
+              )}
+              {myEnglish === 'cantonese' && (
+                <span className="setting-detail">{t.cantoneseHint}</span>
+              )}
+            </span>
+            <select
+              aria-labelledby={myEnglishLabelId}
+              value={myEnglish}
+              onChange={(event) => {
+                const value = event.target.value;
+                changeMyEnglish(value === 'mandarin' || value === 'cantonese' ? value : 'off');
+              }}
+            >
+              <option value="off">{t.myEnglishOff}</option>
+              <option value="mandarin">{t.myEnglishMandarin}</option>
+              <option value="cantonese">{t.myEnglishCantonese}</option>
+            </select>
+          </label>
+        </SettingsSection>
+
+        <SettingsSection title={t.sectionListening}>
+          <ToggleSetting
+            label={t.chineseOnly}
+            detail={t.chineseOnlyDetail}
+            note={listening ? t.listeningLocked : undefined}
+            checked={chineseOnly}
+            disabled={busy}
+            onChange={changeChineseOnly}
+          />
+          <ToggleSetting
+            label={t.batterySaver}
+            detail={t.batterySaverDetail}
+            checked={saver}
+            onChange={changeSaver}
+          />
+        </SettingsSection>
+
+        <SettingsSection title={t.sectionDiagnostics}>
+          <div className="setting-row column">
+            <p className="setting-detail">{t.privacyHint}</p>
+            {state.mtStatus === 'ready' && <p className="setting-detail">{t.translationReady}</p>}
+            {ready && (
+              <dl className="stats">
+                <dt>{t.statModelLoad}</dt>
+                <dd>{t.modelLoadTime((ready.loadMs / 1000).toFixed(1), ready.fromCache)}</dd>
+                <dt>{t.statEngineMemory}</dt>
+                <dd>{megabytes(ready.heapBytes)} MB</dd>
+                <dt>{t.statListening}</dt>
+                <dd>{t.duration(listeningSec)}</dd>
+                <dt>{t.statUtterances}</dt>
+                <dd>{summary.count}</dd>
+                <dt>{t.statSpeed}</dt>
+                <dd>
+                  {summary.count === 0
+                    ? t.notApplicable
+                    : t.rtfSummary(
+                        summary.meanRtf.toFixed(2),
+                        summary.worstRtf.toFixed(2),
+                        summary.passesGate,
+                      )}
+                </dd>
+                <dt>{t.statTranslation}</dt>
+                <dd>
+                  {mtStats.done === 0
+                    ? t.notApplicable
+                    : t.translationSummary(
+                        String(mtStats.done),
+                        String(Math.round(mtStats.meanMs)),
+                      )}
+                </dd>
+              </dl>
+            )}
+          </div>
+          <ToggleSetting label={t.showTimings} checked={showTimings} onChange={setShowTimings} />
+          {(ready !== null || state.mtReady !== null) && (
+            <div className="setting-row column">
+              <button type="button" className="secondary" onClick={() => void copyReport()}>
+                {copied === 'yes' ? t.reportCopied : t.copyReport}
+              </button>
+              {copied === 'failed' && (
+                <textarea
+                  className="report"
+                  readOnly
+                  aria-label={t.report}
+                  value={reportText}
+                  rows={12}
+                />
+              )}
+            </div>
+          )}
+          <p className="version">{t.version(__APP_VERSION__)}</p>
+        </SettingsSection>
+      </SettingsSheet>
+    </div>
   );
 }

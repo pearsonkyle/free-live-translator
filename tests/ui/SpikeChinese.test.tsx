@@ -60,12 +60,17 @@ describe('Spike in Chinese', () => {
 
   it('shows controls, status and transcript labels in Traditional Chinese', async () => {
     const { worker } = renderIn('zh-Hant');
-    expect(screen.getByRole('heading', { name: '即時測試' })).toBeInTheDocument();
-    expect(screen.getByLabelText(/只限中文/)).toBeInTheDocument();
-    expect(screen.getByText(/首次載入/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: '載入模型' }));
+    expect(screen.getByRole('heading', { name: '即時翻譯' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '下載翻譯器' })).toBeInTheDocument();
+    expect(screen.getByText(/只需下載一次/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '下載模型' }));
     worker.emit(READY);
+    await userEvent.click(screen.getByRole('button', { name: '設定' }));
+    expect(screen.getByRole('dialog', { name: '設定' })).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: '只限中文' })).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: '省電模式' })).toBeInTheDocument();
     expect(screen.getByText(/來自快取/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '關閉' }));
     await userEvent.click(screen.getByRole('button', { name: '開始收聽' }));
     expect(screen.getByText(/等待說話/)).toBeInTheDocument();
     worker.emit({ type: 'speech', active: true });
@@ -86,10 +91,10 @@ describe('Spike in Chinese', () => {
 
   it('shows the typing box and translation status in Simplified Chinese', async () => {
     const { mt } = renderIn('zh-Hans');
-    await userEvent.click(screen.getByRole('button', { name: '加载模型' }));
+    await userEvent.click(screen.getByRole('button', { name: '下载模型' }));
     expect(screen.getByText('翻译模型：正在启动…')).toBeInTheDocument();
     mt.emit({ type: 'ready', loadMs: 4000, modelBytes: 1, fromCache: false });
-    expect(screen.getByText('翻译已就绪')).toBeInTheDocument();
+    expect(screen.queryByText('翻译模型：正在启动…')).toBeNull();
     await userEvent.type(screen.getByLabelText('输入英文，显示为中文'), 'Hello');
     await userEvent.click(screen.getByRole('button', { name: '显示中文' }));
     expect(screen.getByText('正在翻译…')).toBeInTheDocument();
@@ -98,6 +103,7 @@ describe('Spike in Chinese', () => {
 
   it('shows the English to Chinese option in Chinese', async () => {
     renderIn('zh-Hant');
+    await userEvent.click(screen.getByRole('button', { name: '設定' }));
     const select = screen.getByRole('combobox', { name: /把我的英語翻譯成/ });
     expect(screen.getByRole('option', { name: '粵語（繁體字）' })).toBeInTheDocument();
     await userEvent.selectOptions(select, 'cantonese');
@@ -119,7 +125,7 @@ describe('Spike in Chinese', () => {
         <Spike deps={deps} />
       </LocaleContext>,
     );
-    await userEvent.click(screen.getByRole('button', { name: '加载模型' }));
+    await userEvent.click(screen.getByRole('button', { name: '下载模型' }));
     worker.emit(READY);
     await userEvent.click(screen.getByRole('button', { name: '开始收听' }));
     expect(screen.getByRole('alert')).toHaveTextContent('麦克风：Permission denied');
