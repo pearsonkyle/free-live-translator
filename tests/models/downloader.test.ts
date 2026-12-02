@@ -14,16 +14,28 @@ function entry(path: string, body: Uint8Array): FileEntry {
   return { path, size: body.length, sha256: createHash('sha256').update(body).digest('hex') };
 }
 
-function memoryCache(): CacheLike & { store: Map<string, Uint8Array<ArrayBuffer>> } {
+function memoryCache(): CacheLike & {
+  store: Map<string, Uint8Array<ArrayBuffer>>;
+  headers: Map<string, Headers>;
+} {
   const store = new Map<string, Uint8Array<ArrayBuffer>>();
+  const headers = new Map<string, Headers>();
   return {
     store,
+    headers,
     match: (url) => {
       const hit = store.get(url);
-      return Promise.resolve(hit ? new Response(hit) : undefined);
+      return Promise.resolve(
+        hit ? new Response(hit, { headers: headers.get(url) ?? {} }) : undefined,
+      );
     },
     put: async (url, response) => {
+      headers.set(url, response.headers);
       store.set(url, new Uint8Array(await response.arrayBuffer()));
+    },
+    delete: (url) => {
+      headers.delete(url);
+      return Promise.resolve(store.delete(url));
     },
   };
 }
@@ -315,6 +327,7 @@ describe('fetchVerified stalls and storage', () => {
     const cache: CacheLike = {
       match: () => Promise.resolve(undefined),
       put: () => Promise.reject(new DOMException('Quota exceeded', 'QuotaExceededError')),
+      delete: () => Promise.resolve(false),
     };
     const onCacheError = vi.fn();
     const result = await fetchVerified(entry('a.bin', body), {
@@ -325,5 +338,267 @@ describe('fetchVerified stalls and storage', () => {
     });
     expect(result.buffer.byteLength).toBe(50);
     expect(onCacheError).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('fetchVerified resume', () => {
+  const ETAG = '"abc123"';
+
+  /** A body that delivers `piece` and then the connection drops. */
+  function dropping(piece: Uint8Array<ArrayBuffer>): ReadableStream<Uint8Array> {
+    let sent = false;
+    return new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (sent) {
+          controller.error(new TypeError('Load failed'));
+        } else {
+          sent = true;
+          controller.enqueue(piece);
+        }
+      },
+    });
+  }
+
+  function dropsAfter(piece: Uint8Array<ArrayBuffer>): Response {
+    return new Response(dropping(piece), { headers: { ETag: ETAG } });
+  }
+
+  function ranged(body: Uint8Array<ArrayBuffer>, from: number): Response {
+    return new Response(body.subarray(from), {
+      status: 206,
+      headers: {
+        ETag: ETAG,
+        'Content-Range': `bytes ${String(from)}-${String(body.length - 1)}/${String(body.length)}`,
+      },
+    });
+  }
+
+  function headersOf(init: unknown): Record<string, string> | undefined {
+    return (init as { headers?: Record<string, string> } | undefined)?.headers;
+  }
+
+  it('asks only for the missing bytes after a dropped connection', async () => {
+    const body = bytes(1000, 1);
+    const fetchFn = vi.fn((_url: string, init?: unknown) =>
+      Promise.resolve(headersOf(init) ? ranged(body, 400) : dropsAfter(body.slice(0, 400))),
+    );
+    let total = 0;
+    const result = await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache: null,
+      fetchFn,
+      sleep: noSleep,
+      onProgress: (delta) => {
+        total += delta;
+      },
+    });
+    expect(new Uint8Array(result.buffer)).toEqual(body);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+    expect(headersOf(fetchFn.mock.calls[1]?.[1])).toEqual({
+      Range: 'bytes=400-',
+      'If-Range': ETAG,
+    });
+    expect(total).toBe(1000);
+  });
+
+  it('starts again when the server sends the whole file instead of a range', async () => {
+    const body = bytes(1000, 2);
+    const responses = [dropsAfter(body.slice(0, 400)), new Response(body)];
+    const fetchFn = vi.fn(() => Promise.resolve(responses.shift() ?? new Response(body)));
+    let total = 0;
+    const result = await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache: null,
+      fetchFn,
+      sleep: noSleep,
+      onProgress: (delta) => {
+        total += delta;
+      },
+    });
+    expect(new Uint8Array(result.buffer)).toEqual(body);
+    expect(total).toBe(1000);
+  });
+
+  it('starts again when the range does not match what was asked', async () => {
+    const body = bytes(1000, 3);
+    const responses = [
+      dropsAfter(body.slice(0, 400)),
+      new Response(body.subarray(300), {
+        status: 206,
+        headers: { 'Content-Range': 'bytes 300-999/1000' },
+      }),
+      new Response(body),
+    ];
+    const fetchFn = vi.fn<(url: string, init?: unknown) => Promise<Response>>(() =>
+      Promise.resolve(responses.shift() ?? new Response(body)),
+    );
+    const result = await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache: null,
+      fetchFn,
+      sleep: noSleep,
+    });
+    expect(new Uint8Array(result.buffer)).toEqual(body);
+    expect(fetchFn).toHaveBeenCalledTimes(3);
+    expect(headersOf(fetchFn.mock.calls[2]?.[1])).toBeUndefined();
+  });
+
+  it('keeps the bytes of a failed download for the next load', async () => {
+    const body = bytes(1000, 4);
+    const e = entry('a.bin', body);
+    const cache = memoryCache();
+    const failing = vi.fn(() => Promise.resolve(dropsAfter(body.slice(0, 600))));
+    await expect(
+      fetchVerified(e, { baseUrl: BASE, cache, fetchFn: failing, sleep: noSleep }),
+    ).rejects.toThrow(/a\.bin/);
+    expect(cache.store.get('/app/sherpa/a.bin?partial')?.length).toBe(600);
+    expect(cache.headers.get('/app/sherpa/a.bin?partial')?.get('X-Resume-Validator')).toBe(ETAG);
+    expect(cache.store.has('/app/sherpa/a.bin')).toBe(false);
+
+    // A new load (e.g. after the app was reopened) continues from byte 600.
+    const fetchFn = vi.fn((_url: string, init?: unknown) =>
+      Promise.resolve(headersOf(init) ? ranged(body, 600) : new Response(body)),
+    );
+    let total = 0;
+    const result = await fetchVerified(e, {
+      baseUrl: BASE,
+      cache,
+      fetchFn,
+      sleep: noSleep,
+      onProgress: (delta) => {
+        total += delta;
+      },
+    });
+    expect(new Uint8Array(result.buffer)).toEqual(body);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(headersOf(fetchFn.mock.calls[0]?.[1])?.['Range']).toBe('bytes=600-');
+    expect(total).toBe(1000);
+    expect(cache.store.has('/app/sherpa/a.bin?partial')).toBe(false);
+    expect(cache.store.get('/app/sherpa/a.bin')?.length).toBe(1000);
+  });
+
+  it('throws away stored bytes that do not hash and downloads from the start', async () => {
+    const body = bytes(1000, 5);
+    const cache = memoryCache();
+    cache.store.set('/app/sherpa/a.bin?partial', bytes(600, 99)); // from an older model
+    const fetchFn = vi.fn((_url: string, init?: unknown) =>
+      Promise.resolve(headersOf(init) ? ranged(body, 600) : new Response(body)),
+    );
+    const result = await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache,
+      fetchFn,
+      sleep: noSleep,
+    });
+    expect(new Uint8Array(result.buffer)).toEqual(body);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+    expect(headersOf(fetchFn.mock.calls[1]?.[1])).toBeUndefined();
+    expect(cache.store.has('/app/sherpa/a.bin?partial')).toBe(false);
+  });
+
+  it('keeps going while each attempt gets further than the last', async () => {
+    const body = bytes(1000, 6);
+    let calls = 0;
+    const fetchFn = vi.fn(() => {
+      calls += 1;
+      const from = (calls - 1) * 100;
+      if (calls < 8) {
+        const piece = body.slice(from, from + 100);
+        if (from === 0) {
+          return Promise.resolve(dropsAfter(piece));
+        }
+        return Promise.resolve(
+          new Response(dropping(piece), {
+            status: 206,
+            headers: { 'Content-Range': `bytes ${String(from)}-999/1000` },
+          }),
+        );
+      }
+      return Promise.resolve(ranged(body, from));
+    });
+    const result = await fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache: null,
+      fetchFn,
+      sleep: noSleep,
+    });
+    expect(new Uint8Array(result.buffer)).toEqual(body);
+    expect(fetchFn).toHaveBeenCalledTimes(8);
+  });
+
+  it('stores progress while downloading, not only when an attempt fails', async () => {
+    const body = bytes(1000, 7);
+    const cache = memoryCache();
+    const controller = new AbortController();
+    const fetchFn = vi.fn((_url: string, init?: { signal?: AbortSignal }) =>
+      Promise.resolve(
+        new Response(
+          new ReadableStream<Uint8Array>({
+            start(stream) {
+              stream.enqueue(body.slice(0, 300));
+              stream.enqueue(body.slice(300, 600));
+              init?.signal?.addEventListener('abort', () => {
+                stream.error(new DOMException('Aborted', 'AbortError'));
+              });
+            },
+          }),
+        ),
+      ),
+    );
+    const pending = fetchVerified(entry('a.bin', body), {
+      baseUrl: BASE,
+      cache,
+      fetchFn,
+      sleep: noSleep,
+      checkpointBytes: 250,
+      signal: controller.signal,
+    });
+    await vi.waitFor(() => {
+      expect(cache.store.get('/app/sherpa/a.bin?partial')?.length).toBeGreaterThanOrEqual(300);
+    });
+    controller.abort(new Error('closed'));
+    await expect(pending).rejects.toThrow(/closed/);
+    expect(cache.store.get('/app/sherpa/a.bin?partial')?.length).toBe(600);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('assembleParts after a failure', () => {
+  it('stops the other parts, keeps their bytes and starts no new ones', async () => {
+    const parts = Array.from({ length: 6 }, (_, i) => bytes(1000, i));
+    const cache = memoryCache();
+    const requested: string[] = [];
+    const fetchFn = vi.fn((url: string, init?: { signal?: AbortSignal }) => {
+      requested.push(url);
+      if (url.endsWith('part-0.bin')) {
+        return Promise.resolve(new Response(null, { status: 404 }));
+      }
+      const index = Number(/part-(\d+)/.exec(url)?.[1]);
+      return Promise.resolve(
+        new Response(
+          new ReadableStream<Uint8Array>({
+            start(stream) {
+              stream.enqueue(parts[index]?.slice(0, 500) ?? new Uint8Array());
+              init?.signal?.addEventListener('abort', () => {
+                stream.error(new DOMException('Aborted', 'AbortError'));
+              });
+            },
+          }),
+        ),
+      );
+    });
+    const entries = parts.map((p, i) => entry(`data/part-${String(i)}.bin`, p));
+    await expect(
+      assembleParts(
+        { size: 6000, parts: entries },
+        { baseUrl: BASE, cache, fetchFn, sleep: noSleep, concurrency: 3 },
+      ),
+    ).rejects.toThrow(/404/);
+    expect(requested.length).toBeLessThanOrEqual(3);
+    const kept = [...cache.store.keys()].filter((key) => key.endsWith('?partial'));
+    expect(kept.length).toBe(2);
+    for (const key of kept) {
+      expect(cache.store.get(key)?.length).toBe(500);
+    }
   });
 });

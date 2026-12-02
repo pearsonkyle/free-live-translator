@@ -91,7 +91,11 @@ async function loadTranslator(
   let fromCache = true;
   let downloadError: Error | null = null;
   const cacheLike: CacheLike | null = cache
-    ? { match: (url) => cache.match(url), put: (url, response) => cache.put(url, response) }
+    ? {
+        match: (url) => cache.match(url),
+        put: (url, response) => cache.put(url, response),
+        delete: (url) => cache.delete(url),
+      }
     : null;
   const modelFetch = createManifestFetch(manifest, {
     baseUrl,
