@@ -1,6 +1,7 @@
 // End-to-end check of the production build in headless Chrome: loads both
 // models from the local preview server and turns a typed English sentence into
-// Chinese, in Simplified and then Hong Kong Traditional characters.
+// Chinese, in Simplified and then Hong Kong Traditional characters, then
+// downloads the Mandarin voice and reads the Chinese aloud.
 // Needs `npm run models` and `npm run build` first. Run with: npm run e2e
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
@@ -45,6 +46,15 @@ try {
       console.log('[console error]', message.text());
     }
   });
+  // Records each clip the app plays, so speech output can be checked without speakers.
+  await page.addInitScript(() => {
+    window.__played = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      window.__played.push(this.buffer ? this.buffer.duration : 0);
+      return start.apply(this, args);
+    };
+  });
   await page.goto(URL);
   await page.getByRole('button', { name: 'Download models' }).click();
   // Both models are loaded once their progress card is gone.
@@ -77,6 +87,22 @@ try {
   if (traditional === text || !/[一-鿿]{2,}/.test(traditional)) {
     throw new Error(`Expected Traditional characters, got: ${traditional}`);
   }
+  // Speech output: download the Mandarin voice and read the newest line.
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Download Huayan' }).click();
+  await page.getByRole('button', { name: 'Delete Huayan' }).waitFor({ timeout: 300_000 });
+  await page.getByRole('button', { name: 'Close' }).click();
+  const started = Date.now();
+  await page.locator('.transcript li').first().getByRole('button', { name: 'Read aloud' }).click();
+  await page.waitForFunction(() => window.__played.length > 0, null, { timeout: 120_000 });
+  const seconds = await page.evaluate(() => window.__played[0]);
+  console.log(
+    `Read aloud: ${seconds.toFixed(1)} s of speech, started after ${String(Date.now() - started)} ms (includes loading the voice)`,
+  );
+  if (!(seconds > 0.5)) {
+    throw new Error(`Expected speech, got ${String(seconds)} s`);
+  }
+
   const offOrigin = await page.evaluate(() =>
     performance
       .getEntriesByType('resource')

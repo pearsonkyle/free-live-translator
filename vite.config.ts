@@ -43,7 +43,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         // Model files are large and are cached by the model downloader instead.
-        globIgnores: ['sherpa/**', 'mt/**'],
+        globIgnores: ['sherpa/**', 'mt/**', 'tts/**'],
         navigateFallback: `${BASE_PATH}index.html`,
         cleanupOutdatedCaches: true,
       },

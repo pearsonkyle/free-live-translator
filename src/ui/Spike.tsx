@@ -11,7 +11,7 @@ import {
   type JSX,
 } from 'react';
 import { needsTranslation, type LanguageCode } from '../asr/language';
-import type { ReadyMessage, UtteranceMessage, WorkerRequest } from '../asr/types';
+import type { ReadyMessage, UtteranceMessage } from '../asr/types';
 import type { CaptureHandle, CaptureOptions } from '../audio/capture';
 import { useLocale, useMessages } from '../i18n/context';
 import type { Locale } from '../i18n/locale';
@@ -26,6 +26,7 @@ import {
 import { safeLocalStorage, SessionMarker } from '../lib/sessionMarker';
 import { parseMtResponse, parseWorkerResponse } from '../lib/validate';
 import { prepareForTranslation } from '../mt/normalize';
+import type { SpokenLanguage } from '../tts/voices';
 import { targetLang, type ChineseTarget } from '../mt/target';
 import { MAX_SOURCE_LENGTH, type MtReadyMessage, type MtRequest } from '../mt/types';
 import {
@@ -36,18 +37,16 @@ import {
   translationStats,
   type SessionStats,
 } from './sessionStats';
-import { GearIcon, MicIcon, SendIcon, StopIcon } from './icons';
+import { GearIcon, MicIcon, SendIcon, SpeakerIcon, StopIcon } from './icons';
 import { LanguageSwitch } from './LanguageSwitch';
 import { SettingsSection, SettingsSheet, ToggleSetting } from './SettingsSheet';
 import { buildReport } from './spikeReport';
 import { useOnlineStatus } from './useOnlineStatus';
+import { useSpeechOutput, type Reading, type SpeechDeps } from './useSpeechOutput';
+import { VoiceSettings } from './VoiceSettings';
+import type { WorkerLike } from './workerLike';
 
-export interface WorkerLike<TRequest = WorkerRequest> {
-  postMessage: (message: TRequest, transfer?: Transferable[]) => void;
-  terminate: () => void;
-  onmessage: ((event: MessageEvent<unknown>) => void) | null;
-  onerror: ((event: ErrorEvent) => void) | null;
-}
+export type { WorkerLike } from './workerLike';
 
 export interface SpikeDeps {
   createWorker: () => WorkerLike;
@@ -66,6 +65,8 @@ export interface SpikeDeps {
    * asked before the 370 MB download. Left out, the user is always asked.
    */
   hasCachedModels?: () => Promise<boolean>;
+  /** Reading translations aloud; left out, the Voices settings are hidden. */
+  speech?: SpeechDeps;
 }
 
 type Status = 'idle' | 'loading' | 'ready' | 'starting' | 'listening';
@@ -316,6 +317,14 @@ function TranslationLine({ translation }: { translation: Translation }): JSX.Ele
   return <span className="english note">{t.translationNotes[translation.status]}</span>;
 }
 
+/** The text a line reads aloud and its language: its output, once translated. */
+function readable(row: Row): { text: string; language: SpokenLanguage } | null {
+  if (row.translation.status !== 'done') {
+    return null;
+  }
+  return { text: row.translation.text, language: row.toChinese ?? 'en' };
+}
+
 /**
  * One transcript line. Memoised so that the once-a-second timer and each new
  * line do not redraw every line already on screen.
@@ -323,16 +332,45 @@ function TranslationLine({ translation }: { translation: Translation }): JSX.Ele
 const TranscriptRow = memo(function TranscriptRow({
   row,
   showTimings,
+  canRead,
+  reading,
+  onRead,
+  onStopReading,
 }: {
   row: Row;
   showTimings: boolean;
+  /** True if a stored voice can read this line's output aloud. */
+  canRead: boolean;
+  /** Set while this line is being read. */
+  reading: Reading['phase'] | null;
+  onRead: (row: Row) => void;
+  onStopReading: () => void;
 }): JSX.Element {
   const t = useMessages();
   const { utterance, text, toChinese, translation } = row;
   return (
     <li>
-      <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
-        {utterance ? t.languages[utterance.lang] : t.typed}
+      <span className="row-head">
+        <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
+          {utterance ? t.languages[utterance.lang] : t.typed}
+        </span>
+        {canRead && (
+          <button
+            type="button"
+            className={reading === null ? 'icon-button read' : 'icon-button read active'}
+            aria-label={reading === null ? t.readThisAloud : t.stopReading}
+            aria-pressed={reading !== null}
+            onClick={() => {
+              if (reading === null) {
+                onRead(row);
+              } else {
+                onStopReading();
+              }
+            }}
+          >
+            {reading === null ? <SpeakerIcon /> : <StopIcon />}
+          </button>
+        )}
       </span>
       {toChinese === null ? (
         <>
@@ -427,6 +465,41 @@ export function Spike({
   const transcriptRef = useRef<HTMLOListElement | null>(null);
   const marker = useMemo(() => new SessionMarker(safeLocalStorage()), []);
   const [previousCrashSec] = useState(() => marker.takeCrash()?.ranForSec ?? null);
+
+  /**
+   * While the app speaks, the mic's audio is dropped so its own voice is not
+   * transcribed; speech already under way is finished off first.
+   */
+  const flushForOutput = useCallback((): void => {
+    if (captureRef.current) {
+      workerRef.current?.postMessage({ type: 'flush' });
+    }
+  }, []);
+  const speech = useSpeechOutput(deps.speech, { onOutputStart: flushForOutput });
+  const { speak, isOutputActive, unlock: unlockAudio } = speech;
+  const readAloudRef = useRef(speech.readAloud);
+  useEffect(() => {
+    readAloudRef.current = speech.readAloud;
+  }, [speech.readAloud]);
+  /** Lines whose Chinese is still being translated, to read aloud when it arrives. */
+  const chineseRowsRef = useRef(new Map<number, ChineseTarget>());
+  const { voiceFor } = speech;
+  const canRead = useCallback(
+    (row: Row): boolean => {
+      const output = readable(row);
+      return output !== null && voiceFor(output.language) !== null;
+    },
+    [voiceFor],
+  );
+  const readRow = useCallback(
+    (row: Row): void => {
+      const output = readable(row);
+      if (output) {
+        speak(row.id, output.text, output.language);
+      }
+    },
+    [speak],
+  );
 
   useEffect(() => {
     mountedRef.current = true;
@@ -532,6 +605,7 @@ export function Spike({
         direction: 'zh-en',
       });
     } else if (toChinese !== null) {
+      chineseRowsRef.current.set(id, toChinese);
       mtRef.current?.postMessage({
         type: 'translate',
         id,
@@ -598,14 +672,21 @@ export function Spike({
             mt.postMessage({ type: 'prepare', direction: 'en-zh' });
           }
           break;
-        case 'translation':
+        case 'translation': {
           dispatch({
             type: 'translation',
             id: message.id,
             translation: { status: 'done', text: message.text, ms: message.ms },
           });
+          const target = chineseRowsRef.current.get(message.id);
+          chineseRowsRef.current.delete(message.id);
+          if (target !== undefined && readAloudRef.current) {
+            speak(message.id, message.text, target);
+          }
           break;
+        }
         case 'skipped':
+          chineseRowsRef.current.delete(message.id);
           dispatch({ type: 'translation', id: message.id, translation: { status: 'skipped' } });
           break;
         case 'error':
@@ -616,6 +697,7 @@ export function Spike({
               message: textRef.current.translationError(message.message),
             });
           } else {
+            chineseRowsRef.current.delete(message.id);
             dispatch({ type: 'translation', id: message.id, translation: { status: 'failed' } });
           }
           break;
@@ -631,7 +713,7 @@ export function Spike({
       });
     };
     mt.postMessage({ type: 'init', baseUrl: deps.mtBaseUrl });
-  }, [deps]);
+  }, [deps, speak]);
 
   const loadModels = useCallback((): void => {
     dispatch({ type: 'load' });
@@ -739,6 +821,7 @@ export function Spike({
       return;
     }
     startingRef.current = true;
+    unlockAudio();
     dispatch({ type: 'starting' });
     let capture: CaptureHandle | null = null;
     const onEnded = (reason: string): void => {
@@ -750,6 +833,9 @@ export function Spike({
     try {
       capture = await deps.startCapture(
         (samples) => {
+          if (isOutputActive()) {
+            return; // the app's own voice
+          }
           workerRef.current?.postMessage({ type: 'audio', samples, sentAt: Date.now() }, [
             samples.buffer,
           ]);
@@ -770,18 +856,19 @@ export function Spike({
     } finally {
       startingRef.current = false;
     }
-  }, [deps, stop]);
+  }, [deps, stop, isOutputActive, unlockAudio]);
 
   const submitTyped = useCallback(
     (event: SyntheticEvent): void => {
       event.preventDefault();
       const text = typed.trim().slice(0, MAX_SOURCE_LENGTH);
+      unlockAudio();
       if (text !== '') {
         addRow(text, null);
         setTyped('');
       }
     },
-    [typed, addRow],
+    [typed, addRow, unlockAudio],
   );
 
   /** Takes effect from the next line; picking a language loads its model now. */
@@ -893,6 +980,11 @@ export function Spike({
             {lastError}
           </p>
         )}
+        {speech.error !== null && (
+          <p role="alert" className="notice error">
+            {t.voiceError(speech.error)}
+          </p>
+        )}
 
         {state.status === 'idle' && cachedAtStart === null && (
           <div className="card">
@@ -977,7 +1069,15 @@ export function Spike({
         )}
         <ol className="transcript" aria-label={t.transcript} ref={transcriptRef}>
           {state.rows.map((row) => (
-            <TranscriptRow key={row.id} row={row} showTimings={showTimings} />
+            <TranscriptRow
+              key={row.id}
+              row={row}
+              showTimings={showTimings}
+              canRead={canRead(row)}
+              reading={speech.reading?.key === row.id ? speech.reading.phase : null}
+              onRead={readRow}
+              onStopReading={speech.stop}
+            />
           ))}
         </ol>
         {state.trimmed && <p className="empty">{t.trimmed(String(MAX_ROWS))}</p>}
@@ -1095,6 +1195,12 @@ export function Spike({
             onChange={changeSaver}
           />
         </SettingsSection>
+
+        {deps.speech && (
+          <SettingsSection title={t.sectionVoices}>
+            <VoiceSettings speech={speech} myEnglish={myEnglish} />
+          </SettingsSection>
+        )}
 
         <SettingsSection title={t.sectionDiagnostics}>
           <div className="setting-row column">

@@ -1,6 +1,7 @@
 import type { JSX } from 'react';
 import { hasSpeechCache } from '../asr/cache';
 import { startCapture } from '../audio/capture';
+import { createPlayer } from '../tts/player';
 import type { Locale } from '../i18n/locale';
 import { Spike, type SpikeDeps, type WorkerLike } from './Spike';
 
@@ -37,6 +38,18 @@ const deps: SpikeDeps = {
   baseUrl: `${import.meta.env.BASE_URL}sherpa/`,
   mtBaseUrl: `${import.meta.env.BASE_URL}mt/`,
   hasCachedModels: () => hasSpeechCache(globalThis.caches),
+  speech: {
+    baseUrl: `${import.meta.env.BASE_URL}tts/`,
+    createWorker: () =>
+      adapt(
+        new Worker(new URL('../tts/tts.worker.ts', import.meta.url), {
+          type: 'module',
+          name: 'tts',
+        }),
+      ),
+    player: createPlayer(),
+    caches: globalThis.caches,
+  },
 };
 
 /** The translator wired to the real workers and microphone. */

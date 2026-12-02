@@ -1,7 +1,7 @@
 {
   "name": "translation-website",
   "private": true,
-  "version": "0.14.0",
+  "version": "0.15.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,7 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc -b",
-    "models": "node scripts/fetch-models.mjs && node scripts/fetch-mt-model.mjs",
+    "models": "node scripts/fetch-models.mjs && node scripts/fetch-mt-model.mjs && node scripts/fetch-tts.mjs",
     "mt-eval": "node scripts/mt-eval.mjs",
     "e2e": "node scripts/e2e.mjs",
     "soak": "node scripts/soak.mjs",

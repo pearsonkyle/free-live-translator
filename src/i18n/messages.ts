@@ -90,6 +90,28 @@ export interface Messages {
   translationWorkerCrashed: string;
   engineStopped: (detail: string) => string;
   engineWorkerCrashed: string;
+  sectionVoices: string;
+  voicesIntro: string;
+  voiceEngineNote: (mb: string) => string;
+  voiceLanguages: { en: string; mandarin: string; cantonese: string };
+  voiceGenders: { female: string; male: string };
+  voiceSize: (mb: string) => string;
+  voiceSlowNote: string;
+  voiceStored: string;
+  downloadVoice: string;
+  deleteVoice: string;
+  deleteVoiceNamed: (name: string) => string;
+  downloadVoiceNamed: (name: string) => string;
+  voiceProgress: (loadedMb: string, totalMb: string) => string;
+  voicesUnavailable: string;
+  englishVoice: string;
+  readAloud: string;
+  readAloudDetail: string;
+  readAloudNeedsVoice: string;
+  mandarinReadsCantonese: string;
+  readThisAloud: string;
+  stopReading: string;
+  voiceError: (detail: string) => string;
 }
 
 function splitDuration(totalSec: number): { min: string; sec: string; long: boolean } {
@@ -203,6 +225,33 @@ const en: Messages = {
   translationWorkerCrashed: 'Translation worker crashed',
   engineStopped: (detail) => `Speech engine stopped: ${detail}. Load the models again.`,
   engineWorkerCrashed: 'the worker crashed',
+  sectionVoices: 'Voices',
+  voicesIntro:
+    'Voices read translations aloud. Each is an optional download kept on this device, and works offline.',
+  voiceEngineNote: (mb) => `The first voice also downloads the ${mb} MB voice engine.`,
+  voiceLanguages: { en: 'English', mandarin: 'Mandarin', cantonese: 'Cantonese' },
+  voiceGenders: { female: 'female', male: 'male' },
+  voiceSize: (mb) => `${mb} MB`,
+  voiceSlowNote:
+    'Slow: about 3 seconds of work per second of speech, and about 260 MB of memory while in use.',
+  voiceStored: 'On this device',
+  downloadVoice: 'Download',
+  deleteVoice: 'Delete',
+  deleteVoiceNamed: (name) => `Delete ${name}`,
+  downloadVoiceNamed: (name) => `Download ${name}`,
+  voiceProgress: (loaded, total) => `${loaded} of ${total} MB`,
+  voicesUnavailable:
+    'The voice list could not be loaded. Connect to the internet and reopen Settings.',
+  englishVoice: 'English voice',
+  readAloud: 'Read my Chinese aloud',
+  readAloudDetail:
+    'Speaks the Chinese for your English as soon as it appears. The microphone ignores the app while it talks.',
+  readAloudNeedsVoice: 'Download a Mandarin or Cantonese voice first.',
+  mandarinReadsCantonese:
+    'No Cantonese voice on this device: the Mandarin voice reads the Cantonese text in Mandarin.',
+  readThisAloud: 'Read aloud',
+  stopReading: 'Stop reading',
+  voiceError: (detail) => `Voice: ${detail}`,
 };
 
 const zhHans: Messages = {
@@ -301,6 +350,28 @@ const zhHans: Messages = {
   translationWorkerCrashed: '翻译进程崩溃',
   engineStopped: (detail) => `语音引擎已停止：${detail}。请重新加载模型。`,
   engineWorkerCrashed: '后台进程崩溃',
+  sectionVoices: '语音朗读',
+  voicesIntro: '语音会朗读译文。每个语音都可选择下载，保存在本设备上，离线可用。',
+  voiceEngineNote: (mb) => `首次下载语音时，还会下载 ${mb} MB 的语音引擎。`,
+  voiceLanguages: { en: '英语', mandarin: '普通话', cantonese: '粤语' },
+  voiceGenders: { female: '女声', male: '男声' },
+  voiceSize: (mb) => `${mb} MB`,
+  voiceSlowNote: '较慢：每秒语音约需 3 秒生成，使用时约占 260 MB 内存。',
+  voiceStored: '已在本设备上',
+  downloadVoice: '下载',
+  deleteVoice: '删除',
+  deleteVoiceNamed: (name) => `删除 ${name}`,
+  downloadVoiceNamed: (name) => `下载 ${name}`,
+  voiceProgress: (loaded, total) => `${loaded} / ${total} MB`,
+  voicesUnavailable: '无法载入语音列表。请连接网络后重新打开设置。',
+  englishVoice: '英语语音',
+  readAloud: '朗读我的中文',
+  readAloudDetail: '你的英语译成中文后立即朗读。朗读时麦克风会忽略本应用的声音。',
+  readAloudNeedsVoice: '请先下载普通话或粤语语音。',
+  mandarinReadsCantonese: '本设备上没有粤语语音：将由普通话语音用普通话朗读粤语文字。',
+  readThisAloud: '朗读',
+  stopReading: '停止朗读',
+  voiceError: (detail) => `语音：${detail}`,
 };
 
 const zhHant: Messages = {
@@ -399,6 +470,28 @@ const zhHant: Messages = {
   translationWorkerCrashed: '翻譯程序當機',
   engineStopped: (detail) => `語音引擎已停止：${detail}。請重新載入模型。`,
   engineWorkerCrashed: '背景程序當機',
+  sectionVoices: '語音朗讀',
+  voicesIntro: '語音會朗讀譯文。每個語音都可選擇下載，儲存在本裝置上，離線可用。',
+  voiceEngineNote: (mb) => `首次下載語音時，還會下載 ${mb} MB 的語音引擎。`,
+  voiceLanguages: { en: '英語', mandarin: '普通話', cantonese: '粵語' },
+  voiceGenders: { female: '女聲', male: '男聲' },
+  voiceSize: (mb) => `${mb} MB`,
+  voiceSlowNote: '較慢：每秒語音約需 3 秒生成，使用時約佔 260 MB 記憶體。',
+  voiceStored: '已在本裝置上',
+  downloadVoice: '下載',
+  deleteVoice: '刪除',
+  deleteVoiceNamed: (name) => `刪除 ${name}`,
+  downloadVoiceNamed: (name) => `下載 ${name}`,
+  voiceProgress: (loaded, total) => `${loaded} / ${total} MB`,
+  voicesUnavailable: '無法載入語音列表。請連接網絡後重新開啟設定。',
+  englishVoice: '英語語音',
+  readAloud: '朗讀我的中文',
+  readAloudDetail: '你的英語譯成中文後立即朗讀。朗讀時麥克風會忽略本應用程式的聲音。',
+  readAloudNeedsVoice: '請先下載普通話或粵語語音。',
+  mandarinReadsCantonese: '本裝置上沒有粵語語音：將由普通話語音以普通話朗讀粵語文字。',
+  readThisAloud: '朗讀',
+  stopReading: '停止朗讀',
+  voiceError: (detail) => `語音：${detail}`,
 };
 
 export const MESSAGES: Record<Locale, Messages> = {
