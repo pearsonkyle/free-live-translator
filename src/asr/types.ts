@@ -2,7 +2,8 @@ import type { LanguageCode } from './language';
 
 /** Messages from the page to the ASR worker. */
 export type WorkerRequest =
-  | { type: 'init'; baseUrl: string }
+  /** `chineseOnly` fixes the recogniser's language; it cannot change after loading. */
+  | { type: 'init'; baseUrl: string; chineseOnly?: boolean }
   /** `sentAt` (Date.now() on the page) lets the worker see how far behind it is. */
   | { type: 'audio'; samples: Float32Array; sentAt?: number }
   /** Switches between normal and noisy-room speech detection. */

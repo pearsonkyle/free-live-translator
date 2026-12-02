@@ -48,8 +48,18 @@ export function parseWorkerRequest(msg: unknown): WorkerRequest | null {
     return null;
   }
   switch (msg['type']) {
-    case 'init':
-      return isSafeBaseUrl(msg['baseUrl']) ? { type: 'init', baseUrl: msg['baseUrl'] } : null;
+    case 'init': {
+      const chineseOnly = msg['chineseOnly'];
+      if (!isSafeBaseUrl(msg['baseUrl'])) {
+        return null;
+      }
+      if (chineseOnly === undefined) {
+        return { type: 'init', baseUrl: msg['baseUrl'] };
+      }
+      return typeof chineseOnly === 'boolean'
+        ? { type: 'init', baseUrl: msg['baseUrl'], chineseOnly }
+        : null;
+    }
     case 'audio': {
       const samples = msg['samples'];
       const sentAt = msg['sentAt'];

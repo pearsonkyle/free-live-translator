@@ -1,6 +1,6 @@
 import { TARGET_SAMPLE_RATE } from '../audio/resampler';
 import { isNoiseUtterance, parseEventTag } from './filter';
-import { parseLanguageTag } from './language';
+import { chineseVariety, hasKanaOrHangul, parseLanguageTag, type LanguageCode } from './language';
 import { realTimeFactor } from './metrics';
 import type { PartialMessage, UtteranceMessage } from './types';
 
@@ -65,6 +65,14 @@ export interface RecognizerLike {
   getResult(stream: StreamLike): unknown;
 }
 
+export interface SegmenterOptions {
+  /**
+   * The recogniser was told the language is Chinese, so its tag says nothing:
+   * label Mandarin or Cantonese from the words instead.
+   */
+  chineseOnly?: boolean;
+}
+
 export interface SegmenterEvents {
   onUtterance: (utterance: UtteranceMessage) => void;
   onSpeech?: (active: boolean) => void;
@@ -101,6 +109,8 @@ export class Segmenter {
   private readonly history = new Float32Array(HISTORY_SAMPLES);
   /** Samples given to the current VAD so far; its segment starts count from here. */
   private fed = 0;
+  /** Last Chinese variety heard, for text that shows neither (Chinese only mode). */
+  private variety: 'zh' | 'yue' = 'yue';
   private previews = true;
   private readonly now: () => number;
 
@@ -108,6 +118,7 @@ export class Segmenter {
     private vad: VadLike,
     private readonly recognizer: RecognizerLike,
     private readonly events: SegmenterEvents,
+    private readonly options: SegmenterOptions = {},
   ) {
     this.now = events.now ?? (() => performance.now());
   }
@@ -210,6 +221,30 @@ export class Segmenter {
     }
   }
 
+  /**
+   * The language to report, or null for text to drop. Only English, Cantonese
+   * and Mandarin are spoken here: a Japanese or Korean guess on Chinese
+   * characters is Chinese misheard, and kana or hangul is noise. `settled`
+   * text also becomes the Chinese label to keep for unclear text.
+   */
+  private languageOf(text: string, result: unknown, settled: boolean): LanguageCode | null {
+    const tag = parseLanguageTag(readField(result, 'lang'));
+    if (!this.options.chineseOnly && tag !== 'ja' && tag !== 'ko') {
+      if (settled && (tag === 'zh' || tag === 'yue')) {
+        this.variety = tag;
+      }
+      return tag;
+    }
+    if (hasKanaOrHangul(text)) {
+      return null;
+    }
+    const variety = chineseVariety(text, this.variety);
+    if (settled) {
+      this.variety = variety;
+    }
+    return variety;
+  }
+
   private remember(window: Float32Array): void {
     const at = this.fed % HISTORY_SAMPLES;
     const head = Math.min(window.length, HISTORY_SAMPLES - at);
@@ -279,13 +314,12 @@ export class Segmenter {
       const text = typeof rawText === 'string' ? rawText.trim() : '';
       const durationSec = samples.length / TARGET_SAMPLE_RATE;
       const event = parseEventTag(readField(result, 'event'));
-      if (!isNoiseUtterance({ text, event, durationSec })) {
+      const lang = isNoiseUtterance({ text, event, durationSec })
+        ? null
+        : this.languageOf(text, result, false);
+      if (lang !== null) {
         this.partialShown = true;
-        this.events.onPartial?.({
-          type: 'partial',
-          text,
-          lang: parseLanguageTag(readField(result, 'lang')),
-        });
+        this.events.onPartial?.({ type: 'partial', text, lang });
       }
     } finally {
       stream.free();
@@ -321,7 +355,10 @@ export class Segmenter {
       const text = typeof rawText === 'string' ? rawText.trim() : '';
       const durationSec = samples.length / TARGET_SAMPLE_RATE;
       const event = parseEventTag(readField(result, 'event'));
-      if (isNoiseUtterance({ text, event, durationSec })) {
+      const lang = isNoiseUtterance({ text, event, durationSec })
+        ? null
+        : this.languageOf(text, result, true);
+      if (lang === null) {
         if (text !== '') {
           this.events.onDropped?.();
         }
@@ -332,7 +369,7 @@ export class Segmenter {
       this.events.onUtterance({
         type: 'utterance',
         text,
-        lang: parseLanguageTag(readField(result, 'lang')),
+        lang,
         startSec: start / TARGET_SAMPLE_RATE,
         durationSec,
         decodeMs,

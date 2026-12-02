@@ -32,10 +32,23 @@ build, single thread, on the 400 clean clips:
 
 The cost is decoding 0.3 s more audio per segment, about 5% more work.
 
+## Languages (v0.9.0)
+
+The app now handles English, Cantonese and Mandarin only.
+
+- Default: when the recogniser tags a line Japanese or Korean but the text is
+  Chinese characters, the line is relabelled Cantonese or Mandarin from marker
+  characters (唔, 喺, 嘅, 咗 for Cantonese; 是, 的, 了, 这 for Mandarin), or keeps
+  the previous line's label when there are no markers. Lines with kana or
+  hangul are dropped. English tags are kept, so about 3% of Chinese lines can
+  still come out as English.
+- "Chinese only" (off by default, set before loading): fixes the recogniser's
+  language, which stops the wrong English tags too. Real English then comes out
+  as garbled Chinese, and the Cantonese/Mandarin label comes from the marker
+  characters. In offline tests on FLEURS it did not change Chinese accuracy
+  (4.93% against 4.94% CER).
+
 ## Not changed yet
 
 - The 5 s cut: an 8 s cut with the lead-in scored 7.07% against 7.08%, so it is
   not worth the longer wait for the finished line.
-- Fixing the recogniser's language to Chinese would remove wrong English,
-  Japanese and Korean tags, at the cost of real English speech and the
-  automatic Mandarin/Cantonese label.

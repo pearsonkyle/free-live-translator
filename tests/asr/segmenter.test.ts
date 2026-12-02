@@ -428,3 +428,97 @@ describe('Segmenter lead-in', () => {
     }
   });
 });
+
+describe('Segmenter with the language fixed to Chinese', () => {
+  function scripted(texts: string[]): RecognizerLike {
+    let call = 0;
+    return {
+      createStream: () => ({ acceptWaveform: (): void => undefined, free: (): void => undefined }),
+      decode: (): void => undefined,
+      // The engine reports the fixed language whatever was said.
+      getResult: () => ({ text: texts[Math.min(call++, texts.length - 1)], lang: '<|yue|>' }),
+    };
+  }
+
+  it('labels Mandarin or Cantonese from the words, keeping the last label when unclear', () => {
+    const utterances: UtteranceMessage[] = [];
+    const seg = new Segmenter(
+      fakeVad(10),
+      scripted(['我们去吃饭了。', '好呀好呀。', '佢哋去咗边度？', '好呀好呀。']),
+      { onUtterance: (u) => utterances.push(u) },
+      { chineseOnly: true },
+    );
+    seg.setPreviews(false);
+    seg.push(new Float32Array(VAD_WINDOW * 40));
+    expect(utterances.map((u) => u.lang)).toEqual(['zh', 'zh', 'yue', 'yue']);
+  });
+
+  it('labels the words so far the same way', () => {
+    const partials: string[] = [];
+    const seg = new Segmenter(
+      fakeVad(1000),
+      scripted(['我们去吃饭了。']),
+      { onUtterance: vi.fn(), onPartial: (p) => partials.push(p.lang) },
+      { chineseOnly: true },
+    );
+    seg.push(
+      new Float32Array(Math.ceil((PARTIAL_INTERVAL_SEC * 16000) / VAD_WINDOW + 2) * VAD_WINDOW),
+    );
+    expect(partials).toContain('zh');
+    expect(partials).not.toContain('yue');
+  });
+
+  it('uses the engine tag when the language is not fixed', () => {
+    const utterances: UtteranceMessage[] = [];
+    const seg = new Segmenter(fakeVad(10), scripted(['我们去吃饭了。']), {
+      onUtterance: (u) => utterances.push(u),
+    });
+    seg.push(new Float32Array(VAD_WINDOW * 10));
+    expect(utterances[0]?.lang).toBe('yue');
+  });
+});
+
+describe('Segmenter in the default English, Cantonese and Mandarin mode', () => {
+  function tagged(results: { text: string; lang: string }[]): RecognizerLike {
+    let call = 0;
+    return {
+      createStream: () => ({ acceptWaveform: (): void => undefined, free: (): void => undefined }),
+      decode: (): void => undefined,
+      getResult: () => results[Math.min(call++, results.length - 1)],
+    };
+  }
+
+  it('turns a Japanese or Korean guess on Chinese text back into Chinese', () => {
+    const utterances: UtteranceMessage[] = [];
+    const seg = new Segmenter(
+      fakeVad(10),
+      tagged([
+        { text: '佢哋去咗边度？', lang: '<|yue|>' },
+        { text: '他全回来了。', lang: '<|ja|>' },
+        { text: '欧洲签证申请。', lang: '<|ko|>' },
+        { text: 'See you tomorrow.', lang: '<|en|>' },
+      ]),
+      { onUtterance: (u) => utterances.push(u) },
+    );
+    seg.setPreviews(false);
+    seg.push(new Float32Array(VAD_WINDOW * 40));
+    expect(utterances.map((u) => u.lang)).toEqual(['yue', 'zh', 'zh', 'en']);
+  });
+
+  it('drops Japanese or Korean script, which no one here speaks', () => {
+    const onUtterance = vi.fn();
+    const onDropped = vi.fn();
+    const seg = new Segmenter(
+      fakeVad(10),
+      tagged([
+        { text: 'ありがとうございます', lang: '<|ja|>' },
+        { text: '감사합니다', lang: '<|ko|>' },
+      ]),
+      { onUtterance, onDropped },
+    );
+    seg.setPreviews(false);
+    seg.push(new Float32Array(VAD_WINDOW * 20));
+    expect(onUtterance).not.toHaveBeenCalled();
+    expect(onDropped).toHaveBeenCalledTimes(2);
+  });
+});
