@@ -9,7 +9,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
 const PORT = 4174;
-const URL = `http://localhost:${String(PORT)}/translation-website/#spike`;
+const URL = `http://localhost:${String(PORT)}/translation-website/`;
 const TRANSLATIONS = Number(process.env.SOAK_TRANSLATIONS ?? 0);
 const MINUTES = Number(process.env.SOAK_MINUTES ?? 0);
 const WAV = process.env.SOAK_WAV;
@@ -86,7 +86,7 @@ try {
     console.log('[pageerror]', error.message);
   });
   await page.goto(URL);
-  await page.getByRole('button', { name: 'Load models' }).click();
+  await page.getByRole('button', { name: 'Download models' }).click();
   await page.getByRole('button', { name: 'Start listening' }).waitFor();
   await page.waitForFunction(
     () =>
@@ -99,7 +99,10 @@ try {
   console.log(`models loaded: renderers ${String(rendererMb())} MB`);
 
   if (TRANSLATIONS > 0) {
-    await page.getByText('Translation ready').waitFor({ timeout: 300_000 });
+    // Both models are loaded once their progress card is gone.
+    await page.waitForFunction(() => document.querySelector('.card.loading') === null, null, {
+      timeout: 300_000,
+    });
     const input = page.getByLabel('Type English to show in Chinese');
     for (let i = 1; i <= TRANSLATIONS; i++) {
       await input.fill(`${SENTENCES[i % SENTENCES.length]} (${String(i)})`);
@@ -125,7 +128,9 @@ try {
     for (let minute = 1; minute <= MINUTES; minute++) {
       await page.waitForTimeout(60_000);
       const rows = await page.locator('.transcript li').count();
+      await page.getByRole('button', { name: 'Settings' }).click();
       const stats = await page.locator('.stats').innerText();
+      await page.getByRole('button', { name: 'Close' }).click();
       console.log(
         `minute ${String(minute)}: renderers ${String(rendererMb())} MB, ${await jsHeapMb(page)}, rows ${String(rows)}, ${stats.replace(/\s+/g, ' ')}`,
       );

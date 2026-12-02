@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const PORT = 4174;
-const URL = `http://localhost:${String(PORT)}/translation-website/#spike`;
+const URL = `http://localhost:${String(PORT)}/translation-website/`;
 const SENTENCE = 'Where is the train station?';
 const LINES_WANTED = 2;
 const OUTPUT = resolve(process.env.SCREENSHOT_OUT ?? 'docs/images/app.png');
@@ -66,8 +66,11 @@ try {
     console.log('[pageerror]', error.message);
   });
   await page.goto(URL);
-  await page.getByRole('button', { name: 'Load models' }).click();
-  await page.getByText('Translation ready').waitFor({ timeout: 300_000 });
+  await page.getByRole('button', { name: 'Download models' }).click();
+  // Both models are loaded once their progress card is gone.
+  await page.waitForFunction(() => document.querySelector('.card.loading') === null, null, {
+    timeout: 300_000,
+  });
   await page.waitForFunction(
     () =>
       [...document.querySelectorAll('button')].some(

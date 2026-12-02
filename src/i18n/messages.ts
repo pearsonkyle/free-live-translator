@@ -8,17 +8,21 @@ import type { Locale } from './locale';
  */
 export interface Messages {
   appTitle: string;
-  online: string;
   offline: string;
-  loading: string;
-  openLiveTest: string;
   interfaceLanguage: string;
+  settings: string;
+  close: string;
+  sectionTranslation: string;
+  sectionListening: string;
+  sectionDiagnostics: string;
+  version: (version: string) => string;
 
-  liveTest: string;
   privacyHint: string;
   previousCrash: (duration: string) => string;
+  setupTitle: string;
   loadModels: string;
-  modelsLoaded: string;
+  reloadModels: string;
+  preparing: string;
   stop: string;
   starting: string;
   startListening: string;
@@ -29,8 +33,12 @@ export interface Messages {
   chineseOnlyBlocksEnglish: string;
   cantoneseHint: string;
   chineseOnly: string;
+  chineseOnlyDetail: string;
+  listeningLocked: string;
   batterySaver: string;
+  batterySaverDetail: string;
   firstLoadHint: string;
+  showTimings: string;
 
   speechModelDownload: string;
   speechModelProgress: (loadedMb: string, totalMb: string) => string;
@@ -95,18 +103,22 @@ function splitDuration(totalSec: number): { min: string; sec: string; long: bool
 
 const en: Messages = {
   appTitle: 'Live Translator',
-  online: 'Online',
   offline: 'Offline',
-  loading: 'Loading…',
-  openLiveTest: 'Open live test',
   interfaceLanguage: 'Interface language',
+  settings: 'Settings',
+  close: 'Close',
+  sectionTranslation: 'Translation',
+  sectionListening: 'Listening',
+  sectionDiagnostics: 'Models and diagnostics',
+  version: (version) => `Version ${version}`,
 
-  liveTest: 'Live test',
   privacyHint: 'Everything runs on this device; no audio or text leaves it.',
   previousCrash: (duration) =>
     `The previous session ended unexpectedly after ${duration}. iOS may have closed the app to free memory.`,
-  loadModels: 'Load models',
-  modelsLoaded: 'Models loaded',
+  setupTitle: 'Download the translator',
+  loadModels: 'Download models',
+  reloadModels: 'Load models again',
+  preparing: 'Getting ready…',
   stop: 'Stop',
   starting: 'Starting…',
   startListening: 'Start listening',
@@ -114,12 +126,18 @@ const en: Messages = {
   myEnglishOff: 'Off',
   myEnglishMandarin: 'Mandarin (Simplified)',
   myEnglishCantonese: 'Cantonese (Traditional)',
-  chineseOnlyBlocksEnglish: 'Turn off Chinese only, or English speech is not recognised.',
+  chineseOnlyBlocksEnglish:
+    'Turn off Chinese only under Listening, or English speech is not recognised.',
   cantoneseHint:
     'Written Chinese in Hong Kong characters, which Cantonese speakers read; not spoken-style Cantonese.',
-  chineseOnly: 'Chinese only (stops English, Japanese and Korean misreads; set before loading)',
-  batterySaver: 'Battery saver (text appears after each pause)',
-  firstLoadHint: 'The first load downloads about 370 MB. Use Wi-Fi.',
+  chineseOnly: 'Chinese only',
+  chineseOnlyDetail:
+    'Ignores English, Japanese and Korean so they are not misread. Changing it restarts the speech engine.',
+  listeningLocked: 'Stop listening to change this.',
+  batterySaver: 'Battery saver',
+  batterySaverDetail: 'Text appears after each pause instead of while people talk.',
+  firstLoadHint: 'A one-time download of about 370 MB. After that it works offline. Use Wi-Fi.',
+  showTimings: 'Show timings on each line',
 
   speechModelDownload: 'Speech model download',
   speechModelProgress: (loaded, total) => `Speech model: ${loaded} of ${total} MB`,
@@ -153,7 +171,7 @@ const en: Messages = {
   report: 'Report',
 
   emptyFeed:
-    'Speech and its translation will appear here, and so will the Chinese for anything you type.',
+    'Tap Start listening and speak. Speech and its translation appear here, and so does the Chinese for anything you type.',
   stillTalking: 'Still talking…',
   transcript: 'Transcript',
   trimmed: (maxRows) =>
@@ -189,18 +207,22 @@ const en: Messages = {
 
 const zhHans: Messages = {
   appTitle: '实时翻译',
-  online: '在线',
   offline: '离线',
-  loading: '正在加载…',
-  openLiveTest: '打开实时测试',
   interfaceLanguage: '界面语言',
+  settings: '设置',
+  close: '关闭',
+  sectionTranslation: '翻译',
+  sectionListening: '收听',
+  sectionDiagnostics: '模型与诊断',
+  version: (version) => `版本 ${version}`,
 
-  liveTest: '实时测试',
   privacyHint: '所有处理都在本机完成，音频和文字不会离开这台设备。',
   previousCrash: (duration) =>
     `上次使用在 ${duration} 后意外结束。iOS 可能为了释放内存而关闭了应用。`,
-  loadModels: '加载模型',
-  modelsLoaded: '模型已加载',
+  setupTitle: '下载翻译器',
+  loadModels: '下载模型',
+  reloadModels: '重新加载模型',
+  preparing: '正在准备…',
   stop: '停止',
   starting: '正在启动…',
   startListening: '开始收听',
@@ -208,11 +230,15 @@ const zhHans: Messages = {
   myEnglishOff: '关闭',
   myEnglishMandarin: '普通话（简体字）',
   myEnglishCantonese: '粤语（繁体字）',
-  chineseOnlyBlocksEnglish: '请关闭“仅中文”，否则无法识别英语语音。',
+  chineseOnlyBlocksEnglish: '请在“收听”中关闭“仅中文”，否则无法识别英语语音。',
   cantoneseHint: '以香港繁体字书写的书面中文，粤语使用者可以阅读；不是粤语口语。',
-  chineseOnly: '仅中文（避免误识别为英语、日语和韩语；请在加载前设置）',
-  batterySaver: '省电模式（每次停顿后才显示文字）',
-  firstLoadHint: '首次加载需下载约 370 MB，请使用 Wi-Fi。',
+  chineseOnly: '仅中文',
+  chineseOnlyDetail: '不识别英语、日语和韩语，避免误识别。更改后会重新启动语音引擎。',
+  listeningLocked: '停止收听后才能更改。',
+  batterySaver: '省电模式',
+  batterySaverDetail: '每次停顿后才显示文字，说话时不显示。',
+  firstLoadHint: '只需下载一次，约 370 MB，之后可离线使用。请使用 Wi-Fi。',
+  showTimings: '在每行显示用时',
 
   speechModelDownload: '语音模型下载',
   speechModelProgress: (loaded, total) => `语音模型：${loaded} / ${total} MB`,
@@ -244,7 +270,7 @@ const zhHans: Messages = {
   reportCopied: '报告已复制',
   report: '报告',
 
-  emptyFeed: '语音和翻译会显示在这里，您输入的英文也会在这里显示为中文。',
+  emptyFeed: '点按“开始收听”后说话。语音和翻译会显示在这里，您输入的英文也会在这里显示为中文。',
   stillTalking: '还在说…',
   transcript: '文字记录',
   trimmed: (maxRows) => `仅显示最新的 ${maxRows} 行。较早的内容已移除，以便长时间使用。`,
@@ -279,18 +305,22 @@ const zhHans: Messages = {
 
 const zhHant: Messages = {
   appTitle: '即時翻譯',
-  online: '在線',
   offline: '離線',
-  loading: '正在載入…',
-  openLiveTest: '開啟即時測試',
   interfaceLanguage: '介面語言',
+  settings: '設定',
+  close: '關閉',
+  sectionTranslation: '翻譯',
+  sectionListening: '收聽',
+  sectionDiagnostics: '模型與診斷',
+  version: (version) => `版本 ${version}`,
 
-  liveTest: '即時測試',
   privacyHint: '所有處理都在本機完成，音訊和文字不會離開這部裝置。',
   previousCrash: (duration) =>
     `上次使用在 ${duration} 後意外結束。iOS 可能為了釋放記憶體而關閉了應用程式。`,
-  loadModels: '載入模型',
-  modelsLoaded: '模型已載入',
+  setupTitle: '下載翻譯器',
+  loadModels: '下載模型',
+  reloadModels: '重新載入模型',
+  preparing: '正在準備…',
   stop: '停止',
   starting: '正在啟動…',
   startListening: '開始收聽',
@@ -298,11 +328,15 @@ const zhHant: Messages = {
   myEnglishOff: '關閉',
   myEnglishMandarin: '普通話（簡體字）',
   myEnglishCantonese: '粵語（繁體字）',
-  chineseOnlyBlocksEnglish: '請關閉「只限中文」，否則無法辨認英語語音。',
+  chineseOnlyBlocksEnglish: '請在「收聽」中關閉「只限中文」，否則無法辨認英語語音。',
   cantoneseHint: '以香港繁體字書寫的書面中文，粵語使用者可以閱讀；不是粵語口語。',
-  chineseOnly: '只限中文（避免誤認為英語、日語和韓語；請在載入前設定）',
-  batterySaver: '省電模式（每次停頓後才顯示文字）',
-  firstLoadHint: '首次載入需下載約 370 MB，請使用 Wi-Fi。',
+  chineseOnly: '只限中文',
+  chineseOnlyDetail: '不辨認英語、日語和韓語，避免誤認。更改後會重新啟動語音引擎。',
+  listeningLocked: '停止收聽後才能更改。',
+  batterySaver: '省電模式',
+  batterySaverDetail: '每次停頓後才顯示文字，說話時不顯示。',
+  firstLoadHint: '只需下載一次，約 370 MB，之後可離線使用。請使用 Wi-Fi。',
+  showTimings: '在每行顯示用時',
 
   speechModelDownload: '語音模型下載',
   speechModelProgress: (loaded, total) => `語音模型：${loaded} / ${total} MB`,
@@ -334,7 +368,7 @@ const zhHant: Messages = {
   reportCopied: '報告已複製',
   report: '報告',
 
-  emptyFeed: '語音和翻譯會顯示在這裏，你輸入的英文也會在這裏顯示為中文。',
+  emptyFeed: '按「開始收聽」後說話。語音和翻譯會顯示在這裏，你輸入的英文也會在這裏顯示為中文。',
   stillTalking: '還在說…',
   transcript: '文字記錄',
   trimmed: (maxRows) => `只顯示最新的 ${maxRows} 行。較早的內容已移除，以便長時間使用。`,

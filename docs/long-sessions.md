@@ -55,7 +55,7 @@ someone talks. What limits that:
   twice the last (`PARTIAL_GROWTH`).
 - A preview is skipped when audio has waited more than 0.4 s to be processed
   (`MAX_PARTIAL_LAG_MS`), so a phone that is behind catches up first.
-- "Battery saver" on the live screen turns previews off; text then appears
+- "Battery saver" in Settings turns previews off; text then appears
   after each pause, as before v0.7.0.
 - Transcript lines are memoised, so the once-a-second timer and each new line
   do not redraw the lines already on screen, and the report is only built when

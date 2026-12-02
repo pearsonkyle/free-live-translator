@@ -42,7 +42,7 @@ The app now handles English, Cantonese and Mandarin only.
   the previous line's label when there are no markers. Lines with kana or
   hangul are dropped. English tags are kept, so about 3% of Chinese lines can
   still come out as English.
-- "Chinese only" (off by default, set before loading): fixes the recogniser's
+- "Chinese only" (off by default; changing it restarts the speech engine): fixes the recogniser's
   language, which stops the wrong English tags too. Real English then comes out
   as garbled Chinese, and the Cantonese/Mandarin label comes from the marker
   characters. In offline tests on FLEURS it did not change Chinese accuracy

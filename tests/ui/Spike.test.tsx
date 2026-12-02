@@ -44,6 +44,11 @@ const READY = {
 
 const MT_READY = { type: 'ready', loadMs: 4000, modelBytes: 128 * 1048576, fromCache: false };
 
+/** Settings and diagnostics live behind the gear button. */
+async function openSettings(): Promise<void> {
+  await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+}
+
 function setup(): {
   worker: FakeWorker;
   mt: FakeWorker<MtRequest>;
@@ -75,8 +80,75 @@ describe('Spike', () => {
 
   it('starts with only the model download available', () => {
     render(<Spike deps={setup().deps} />);
-    expect(screen.getByRole('button', { name: /load models/i })).toBeEnabled();
+    expect(screen.getByRole('heading', { name: /download the translator/i })).toBeInTheDocument();
+    expect(screen.getByText(/370 MB/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /download models/i })).toBeEnabled();
     expect(screen.getByRole('button', { name: /start listening/i })).toBeDisabled();
+  });
+
+  it('loads the models by itself when they were downloaded before', async () => {
+    const { worker, mt, deps } = setup();
+    deps.hasCachedModels = () => Promise.resolve(true);
+    render(<Spike deps={deps} />);
+    expect(screen.getByText(/getting ready/i)).toBeInTheDocument();
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(worker.sent[0]).toEqual({
+      type: 'init',
+      baseUrl: '/translation-website/sherpa/',
+      chineseOnly: false,
+    });
+    expect(mt.sent[0]).toEqual({ type: 'init', baseUrl: '/translation-website/mt/' });
+    expect(screen.queryByRole('button', { name: /download models/i })).toBeNull();
+    worker.emit(READY);
+    expect(screen.getByRole('button', { name: /start listening/i })).toBeEnabled();
+    expect(screen.getByText(/tap start listening/i)).toBeInTheDocument();
+  });
+
+  it('asks before the first download when nothing is stored yet', async () => {
+    const { worker, deps } = setup();
+    deps.hasCachedModels = () => Promise.resolve(false);
+    render(<Spike deps={deps} />);
+    expect(await screen.findByRole('button', { name: /download models/i })).toBeEnabled();
+    expect(worker.sent).toEqual([]);
+  });
+
+  it('asks before downloading when the storage check fails', async () => {
+    const { worker, deps } = setup();
+    deps.hasCachedModels = () => Promise.reject(new Error('denied'));
+    render(<Spike deps={deps} />);
+    expect(await screen.findByRole('button', { name: /download models/i })).toBeEnabled();
+    expect(worker.sent).toEqual([]);
+  });
+
+  it('offers to load again, not download, after the engine stops', async () => {
+    const { worker, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /download models/i }));
+    worker.emit({ type: 'error', message: 'network down' });
+    expect(screen.getByRole('button', { name: /load models again/i })).toBeEnabled();
+  });
+
+  it('keeps settings in a sheet that opens from the gear and closes with Escape', async () => {
+    render(<Spike deps={setup().deps} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByRole('switch', { name: /battery saver/i })).toBeNull();
+    const gear = screen.getByRole('button', { name: 'Settings' });
+    await userEvent.click(gear);
+    expect(screen.getByRole('dialog', { name: 'Settings' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus();
+    expect(screen.getByText(/Version \d+\.\d+\.\d+/)).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(gear).toHaveFocus();
+  });
+
+  it('shows an offline badge only when offline', () => {
+    const spy = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    render(<Spike deps={setup().deps} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Offline');
+    spy.mockRestore();
   });
 
   it('asks the worker to load and shows download progress', async () => {
@@ -102,6 +174,7 @@ describe('Spike', () => {
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     worker.emit(READY);
     expect(screen.getByRole('button', { name: /start listening/i })).toBeEnabled();
+    await openSettings();
     expect(screen.getByText(/3\.0 s/)).toBeInTheDocument();
     expect(screen.getByText(/512 MB/)).toBeInTheDocument();
   });
@@ -129,7 +202,13 @@ describe('Spike', () => {
     });
     expect(screen.getByText('呢几个字')).toBeInTheDocument();
     expect(screen.getByText('Cantonese')).toBeInTheDocument();
+    // Timings are diagnostics: off the main screen unless asked for.
+    expect(screen.queryByText(/RTF 0\.20/)).toBeNull();
+    await openSettings();
     expect(screen.getByText(/PASS/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('switch', { name: /show timings/i }));
+    expect(screen.getByText(/RTF 0\.20/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
 
     await userEvent.click(screen.getByRole('button', { name: /stop/i }));
     expect(stop).toHaveBeenCalled();
@@ -189,6 +268,8 @@ describe('Spike', () => {
     mt.emit({ type: 'progress', direction: 'zh-en', loaded: 64 * 1048576, total: 128 * 1048576 });
     expect(screen.getByText(/translation model: 64 of 128 MB/i)).toBeInTheDocument();
     mt.emit(MT_READY);
+    expect(screen.queryByText(/translation model/i)).toBeNull();
+    await openSettings();
     expect(screen.getByText(/translation ready/i)).toBeInTheDocument();
   });
 
@@ -320,14 +401,13 @@ describe('Spike', () => {
     mt.emit(MT_READY);
     mt.emit({ type: 'progress', direction: 'en-zh', loaded: 32 * 1048576, total: 128 * 1048576 });
     expect(screen.getByText(/chinese output model: 32 of 128 MB/i)).toBeInTheDocument();
-    expect(screen.getByText('Translation ready')).toBeInTheDocument();
     mt.emit({ type: 'progress', direction: 'en-zh', loaded: 128 * 1048576, total: 128 * 1048576 });
     expect(screen.queryByText(/chinese output model/i)).toBeNull();
   });
 
   it('no longer offers a noisy place switch', () => {
     render(<Spike deps={setup().deps} />);
-    expect(screen.queryByRole('checkbox', { name: /noisy/i })).toBeNull();
+    expect(screen.queryByRole('switch', { name: /noisy/i })).toBeNull();
   });
 
   const ENGLISH = {
@@ -343,6 +423,7 @@ describe('Spike', () => {
   it('translates my spoken English into the chosen Chinese and shows it large', async () => {
     const { worker, mt, deps } = setup();
     render(<Spike deps={deps} />);
+    await openSettings();
     const choice = screen.getByRole('combobox', { name: /translate my english/i });
     expect(choice).toHaveValue('off');
     await userEvent.selectOptions(choice, 'cantonese');
@@ -376,6 +457,7 @@ describe('Spike', () => {
     worker.emit(READY);
     mt.emit(MT_READY);
     expect(mt.sent.some((m) => m.type === 'prepare')).toBe(false);
+    await openSettings();
     const choice = screen.getByRole('combobox', { name: /translate my english/i });
     await userEvent.selectOptions(choice, 'mandarin');
     expect(mt.sent.at(-1)).toEqual({ type: 'prepare', direction: 'en-zh' });
@@ -392,6 +474,7 @@ describe('Spike', () => {
     localStorage.setItem('my-english', 'cantonese');
     const { mt, deps } = setup();
     render(<Spike deps={deps} />);
+    await openSettings();
     expect(screen.getByRole('combobox', { name: /translate my english/i })).toHaveValue(
       'cantonese',
     );
@@ -404,7 +487,8 @@ describe('Spike', () => {
 
   it('warns that Chinese only stops English being heard', async () => {
     render(<Spike deps={setup().deps} />);
-    await userEvent.click(screen.getByRole('checkbox', { name: /chinese only/i }));
+    await openSettings();
+    await userEvent.click(screen.getByRole('switch', { name: /chinese only/i }));
     expect(screen.queryByText(/english speech is not recognised/i)).toBeNull();
     await userEvent.selectOptions(
       screen.getByRole('combobox', { name: /translate my english/i }),
@@ -431,7 +515,8 @@ describe('Spike', () => {
   it('keeps English by default and remembers turning Chinese only on', async () => {
     const first = setup();
     const { unmount } = render(<Spike deps={first.deps} />);
-    const toggle = screen.getByRole('checkbox', { name: /chinese only/i });
+    await openSettings();
+    const toggle = screen.getByRole('switch', { name: /chinese only/i });
     expect(toggle).not.toBeChecked();
     await userEvent.click(toggle);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
@@ -440,13 +525,67 @@ describe('Spike', () => {
       baseUrl: '/translation-website/sherpa/',
       chineseOnly: true,
     });
-    // The language is fixed when the engine loads, so it cannot change afterwards.
+    // Not while the engine is loading.
     expect(toggle).toBeDisabled();
     unmount();
 
     const second = setup();
     render(<Spike deps={second.deps} />);
-    expect(screen.getByRole('checkbox', { name: /chinese only/i })).toBeChecked();
+    await openSettings();
+    expect(screen.getByRole('switch', { name: /chinese only/i })).toBeChecked();
+  });
+
+  it('restarts only the speech engine when Chinese only changes after loading', async () => {
+    const workers: FakeWorker[] = [];
+    const mtWorkers: FakeWorker<MtRequest>[] = [];
+    const { deps } = setup();
+    deps.createWorker = () => {
+      const worker = new FakeWorker();
+      workers.push(worker);
+      return worker;
+    };
+    deps.createMtWorker = () => {
+      const mt = new FakeWorker<MtRequest>();
+      mtWorkers.push(mt);
+      return mt;
+    };
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    workers[0]?.emit(READY);
+    mtWorkers[0]?.emit(MT_READY);
+    await openSettings();
+    await userEvent.click(screen.getByRole('switch', { name: /chinese only/i }));
+    expect(workers).toHaveLength(2);
+    expect(workers[0]?.terminated).toBe(true);
+    expect(workers[1]?.sent[0]).toEqual({
+      type: 'init',
+      baseUrl: '/translation-website/sherpa/',
+      chineseOnly: true,
+    });
+    // The translation model stays loaded.
+    expect(mtWorkers).toHaveLength(1);
+    expect(mtWorkers[0]?.terminated).toBe(false);
+    expect(screen.getByRole('switch', { name: /chinese only/i })).toBeDisabled();
+    workers[1]?.emit(READY);
+    expect(screen.getByRole('switch', { name: /chinese only/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /start listening/i })).toBeEnabled();
+  });
+
+  it('does not restart a translation model that is still loading', async () => {
+    const mtWorkers: FakeWorker<MtRequest>[] = [];
+    const { deps, worker } = setup();
+    deps.createMtWorker = () => {
+      const mt = new FakeWorker<MtRequest>();
+      mtWorkers.push(mt);
+      return mt;
+    };
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    await openSettings();
+    await userEvent.click(screen.getByRole('switch', { name: /chinese only/i }));
+    expect(mtWorkers).toHaveLength(1);
+    expect(screen.getByText(/translation model: starting/i)).toBeInTheDocument();
   });
 
   it('rewrites Cantonese into Mandarin before translating but shows the original', async () => {
@@ -525,9 +664,10 @@ describe('Spike', () => {
     expect(items).toHaveLength(MAX_ROWS);
     expect(items[0]).toHaveTextContent(`句子${String(total - 1)}。`);
     expect(screen.queryByText('句子0。')).toBeNull();
+    expect(screen.getByText(/older lines are removed/i)).toBeInTheDocument();
+    await openSettings();
     expect(screen.getByText(String(total))).toBeInTheDocument();
     expect(screen.getByText(new RegExp(`${String(total)} done, mean 100 ms`))).toBeInTheDocument();
-    expect(screen.getByText(/older lines are removed/i)).toBeInTheDocument();
   });
 
   describe('words so far', () => {
@@ -603,7 +743,8 @@ describe('Spike', () => {
   it('turns live previews off for battery saver, before or after loading', async () => {
     const { worker, deps } = setup();
     render(<Spike deps={deps} />);
-    const toggle = screen.getByRole('checkbox', { name: /battery saver/i });
+    await openSettings();
+    const toggle = screen.getByRole('switch', { name: /battery saver/i });
     expect(toggle).not.toBeChecked();
     await userEvent.click(toggle);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
