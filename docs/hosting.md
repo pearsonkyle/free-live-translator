@@ -62,6 +62,16 @@ is 240 MB, so it is never committed:
 - In the app, the speech worker fetches the parts, verifies each hash, stores
   them in the Cache API (`sherpa-models-v1`) and joins them in memory. Later
   starts read from the cache and work offline.
+- Downloads resume. Each finished part stays in the cache, so a failed load
+  only fetches the parts it is missing. A part that is cut off keeps its bytes:
+  the retry asks for the rest with `Range` and `If-Range` (the part's ETag), and
+  the bytes received so far are written to the cache as `<part>?partial` every
+  4 MiB and when an attempt fails, so a new load after closing the app also
+  continues. If the server sends the whole file instead of a range, or the
+  joined bytes fail the SHA-256 check (for example after a new model was
+  deployed), the part starts again from zero. A part gives up only after three
+  attempts in a row that bring no new bytes. GitHub Pages and Cloudflare Pages
+  both answer range requests for these static files.
 
 Git LFS is not served by Pages, so it is not an option.
 

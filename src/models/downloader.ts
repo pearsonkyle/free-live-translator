@@ -4,6 +4,12 @@ import type { FileEntry, ModelManifest } from './manifest';
 export interface CacheLike {
   match(url: string): Promise<Response | undefined>;
   put(url: string, response: Response): Promise<void>;
+  delete(url: string): Promise<boolean>;
+}
+
+export interface FetchInit {
+  signal?: AbortSignal;
+  headers?: Record<string, string>;
 }
 
 export interface DownloadOptions {
@@ -11,8 +17,8 @@ export interface DownloadOptions {
   baseUrl: string;
   /** Persistent store; null disables caching (e.g. private browsing). */
   cache: CacheLike | null;
-  fetchFn?: (url: string, init?: { signal?: AbortSignal }) => Promise<Response>;
-  /** Called with the number of bytes that just became available. */
+  fetchFn?: (url: string, init?: FetchInit) => Promise<Response>;
+  /** Called with the number of bytes that just became available (negative when bytes are dropped). */
   onProgress?: (deltaBytes: number) => void;
   /** How many parts to download at the same time (default 4). */
   concurrency?: number;
@@ -22,13 +28,27 @@ export interface DownloadOptions {
   stallTimeoutMs?: number;
   /** Told when verified bytes could not be stored, e.g. the quota is full. */
   onCacheError?: (error: unknown) => void;
+  /** Stops the download; the bytes received so far are kept for the next try. */
+  signal?: AbortSignal;
+  /** Store a partly downloaded file after every this many new bytes (default 4 MiB). */
+  checkpointBytes?: number;
 }
 
 const DEFAULT_STALL_TIMEOUT_MS = 30_000;
+const DEFAULT_CHECKPOINT_BYTES = 4 * 1024 * 1024;
 
-/** Network downloads are tried this many times before giving up. */
+/**
+ * A file gives up after this many attempts in a row that add no new bytes.
+ * An attempt that gets further than any before it resets the count, so a
+ * patchy connection keeps going as long as it makes progress.
+ */
 export const MAX_ATTEMPTS = 3;
 const RETRY_BASE_MS = 500;
+
+/** Cache key suffix for the bytes of a file that has not finished downloading. */
+export const PARTIAL_SUFFIX = '?partial';
+/** Stored with a partial file: the ETag or Last-Modified its bytes came from. */
+const VALIDATOR_HEADER = 'X-Resume-Validator';
 
 /** An HTTP status that will not get better by asking again (e.g. 404). */
 class PermanentDownloadError extends Error {}
@@ -48,89 +68,184 @@ async function sha256Hex(buffer: ArrayBuffer): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function readWithProgress(
-  response: Response,
-  expectedSize: number,
-  onProgress?: (deltaBytes: number) => void,
-  onChunk?: () => void,
-): Promise<ArrayBuffer> {
-  const out = new Uint8Array(expectedSize);
-  let received = 0;
-  if (!response.body) {
-    const whole = new Uint8Array(await response.arrayBuffer());
-    if (whole.length !== expectedSize) {
-      throw new Error(
-        `Size mismatch: got ${String(whole.length)}, expected ${String(expectedSize)}`,
-      );
+/**
+ * One file's download in progress. `bytes[0, received)` is a prefix of the
+ * file as served under `validator`; it survives failed attempts, and is
+ * stored in the cache so a reload or a new worker can continue from it.
+ */
+interface PartialFile {
+  readonly entry: FileEntry;
+  readonly url: string;
+  readonly bytes: Uint8Array<ArrayBuffer>;
+  received: number;
+  validator: string | null;
+  /** How many bytes the stored copy holds. */
+  saved: number;
+  /** Serialises cache writes so an older prefix never overwrites a newer one. */
+  writes: Promise<void>;
+}
+
+function partialKey(url: string): string {
+  return url + PARTIAL_SUFFIX;
+}
+
+/** A strong ETag, else Last-Modified: what If-Range accepts. */
+function validatorOf(response: Response): string | null {
+  const etag = response.headers.get('ETag');
+  if (etag && !etag.startsWith('W/')) {
+    return etag;
+  }
+  return response.headers.get('Last-Modified');
+}
+
+async function loadPartial(
+  entry: FileEntry,
+  url: string,
+  cache: CacheLike | null,
+): Promise<PartialFile> {
+  const state: PartialFile = {
+    entry,
+    url,
+    bytes: new Uint8Array(entry.size),
+    received: 0,
+    validator: null,
+    saved: 0,
+    writes: Promise.resolve(),
+  };
+  try {
+    const stored = await cache?.match(partialKey(url));
+    if (stored) {
+      const prefix = new Uint8Array(await stored.arrayBuffer());
+      if (prefix.length > 0 && prefix.length < entry.size) {
+        state.bytes.set(prefix);
+        state.received = prefix.length;
+        state.saved = prefix.length;
+        state.validator = stored.headers.get(VALIDATOR_HEADER) || null;
+      }
     }
-    onProgress?.(whole.length);
-    return whole.buffer;
+  } catch {
+    // An unreadable partial copy only costs a fresh start.
+  }
+  return state;
+}
+
+/** Queues a write of the current prefix; failures are ignored (it is only a head start). */
+function checkpoint(state: PartialFile, cache: CacheLike | null): Promise<void> {
+  if (!cache || state.received === 0 || state.received === state.saved) {
+    return state.writes;
+  }
+  const received = state.received;
+  const prefix = state.bytes.slice(0, received);
+  const headers: Record<string, string> = { 'Content-Length': String(received) };
+  if (state.validator) {
+    headers[VALIDATOR_HEADER] = state.validator;
+  }
+  state.saved = received;
+  state.writes = state.writes.then(async () => {
+    try {
+      await cache.put(partialKey(state.url), new Response(prefix, { headers }));
+    } catch {
+      state.saved = 0; // e.g. the quota is full; try again at the next checkpoint
+    }
+  });
+  return state.writes;
+}
+
+/** Drops the bytes received so far, takes back their progress, and forgets the stored copy. */
+function restart(
+  state: PartialFile,
+  cache: CacheLike | null,
+  onProgress?: (deltaBytes: number) => void,
+): void {
+  if (state.received > 0) {
+    onProgress?.(-state.received);
+  }
+  state.received = 0;
+  state.validator = null;
+  if (state.saved > 0) {
+    state.saved = 0;
+    state.writes = state.writes.then(async () => {
+      await cache?.delete(partialKey(state.url)).catch(() => false);
+    });
+  }
+}
+
+function parseContentRange(
+  value: string | null,
+): { start: number; end: number; total: number } | null {
+  const match = value ? /^bytes (\d+)-(\d+)\/(\d+)$/.exec(value.trim()) : null;
+  if (!match) {
+    return null;
+  }
+  return { start: Number(match[1]), end: Number(match[2]), total: Number(match[3]) };
+}
+
+async function readInto(
+  state: PartialFile,
+  response: Response,
+  options: DownloadOptions,
+  onChunk: () => void,
+): Promise<void> {
+  const size = state.entry.size;
+  const every = options.checkpointBytes ?? DEFAULT_CHECKPOINT_BYTES;
+  const add = (value: Uint8Array): void => {
+    if (state.received + value.length > size) {
+      throw new Error(`Size mismatch: more than the expected ${String(size)} bytes`);
+    }
+    state.bytes.set(value, state.received);
+    state.received += value.length;
+    options.onProgress?.(value.length);
+  };
+  if (!response.body) {
+    add(new Uint8Array(await response.arrayBuffer()));
+    return;
   }
   const reader = response.body.getReader();
   for (;;) {
     const { done, value } = await reader.read();
     if (done) {
-      break;
+      return;
     }
-    if (received + value.length > expectedSize) {
+    try {
+      add(value);
+    } catch (error) {
       await reader.cancel();
-      throw new Error(`Size mismatch: more than the expected ${String(expectedSize)} bytes`);
+      throw error;
     }
-    out.set(value, received);
-    received += value.length;
-    onChunk?.();
-    onProgress?.(value.length);
+    onChunk();
+    if (state.received - state.saved >= every) {
+      void checkpoint(state, options.cache);
+    }
   }
-  if (received !== expectedSize) {
-    throw new Error(`Size mismatch: got ${String(received)}, expected ${String(expectedSize)}`);
-  }
-  return out.buffer;
 }
 
 /**
- * One network attempt: fetch, read fully, and check size and hash. Aborts when
- * no bytes arrive for `stallTimeoutMs`, so a connection that silently dies
- * (common on mobile) fails and is retried instead of hanging the load.
+ * One network attempt. Asks only for the bytes still missing when some are
+ * already here (If-Range makes the server send the whole file instead if it
+ * changed), checks the size and hash, and keeps every byte that arrived when
+ * the connection drops.
  */
-async function downloadOnce(
-  entry: FileEntry,
-  url: string,
+async function attempt(
+  state: PartialFile,
   options: DownloadOptions,
-  onProgress: (deltaBytes: number) => void,
-): Promise<ArrayBuffer> {
-  const controller = new AbortController();
-  const stallMs = options.stallTimeoutMs ?? DEFAULT_STALL_TIMEOUT_MS;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const arm = (): void => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      controller.abort(new Error(`Download stalled for ${entry.path}`));
-    }, stallMs);
-  };
-  arm();
-  try {
-    return await fetchAndVerify(entry, url, options, onProgress, controller.signal, arm);
-  } catch (error) {
-    // Prefer the stall reason over the generic AbortError it causes.
-    throw controller.signal.aborted && controller.signal.reason instanceof Error
-      ? controller.signal.reason
-      : error;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function fetchAndVerify(
-  entry: FileEntry,
-  url: string,
-  options: DownloadOptions,
-  onProgress: (deltaBytes: number) => void,
   signal: AbortSignal,
   onChunk: () => void,
-): Promise<ArrayBuffer> {
-  const fetchFn =
-    options.fetchFn ?? ((u: string, init?: { signal?: AbortSignal }) => fetch(u, init));
-  const response = await fetchFn(url, { signal });
+): Promise<void> {
+  const { entry, url } = state;
+  const fetchFn = options.fetchFn ?? ((u: string, init?: FetchInit) => fetch(u, init));
+  const resumeFrom = state.received;
+  const init: FetchInit = { signal };
+  if (resumeFrom > 0) {
+    init.headers = { Range: `bytes=${String(resumeFrom)}-` };
+    if (state.validator) {
+      init.headers['If-Range'] = state.validator;
+    }
+  }
+  const response = await fetchFn(url, init);
+  if (response.status === 416) {
+    restart(state, options.cache, options.onProgress);
+    throw new Error(`Could not resume ${entry.path}; starting it again`);
+  }
   if (!response.ok) {
     const message = `Download failed (${String(response.status)}) for ${entry.path}`;
     throw response.status >= 400 &&
@@ -140,43 +255,115 @@ async function fetchAndVerify(
       ? new PermanentDownloadError(message)
       : new Error(message);
   }
-  const buffer = await readWithProgress(response, entry.size, onProgress, onChunk);
-  if ((await sha256Hex(buffer)) !== entry.sha256) {
+  if (response.status === 206) {
+    const range = parseContentRange(response.headers.get('Content-Range'));
+    if (
+      resumeFrom === 0 ||
+      !range ||
+      range.start !== resumeFrom ||
+      range.end !== entry.size - 1 ||
+      range.total !== entry.size
+    ) {
+      await response.body?.cancel();
+      restart(state, options.cache, options.onProgress);
+      throw new Error(`Unexpected partial response for ${entry.path}`);
+    }
+  } else {
+    // The whole file: the server ignored the range, or the file changed.
+    restart(state, options.cache, options.onProgress);
+    state.validator = validatorOf(response);
+  }
+  await readInto(state, response, options, onChunk);
+  if (state.received !== entry.size) {
+    throw new Error(`Size mismatch: got ${String(state.received)}, expected ${String(entry.size)}`);
+  }
+  if ((await sha256Hex(state.bytes.buffer)) !== entry.sha256) {
+    restart(state, options.cache, options.onProgress);
     throw new Error(`Hash mismatch for ${entry.path}`);
   }
-  return buffer;
+}
+
+/**
+ * Runs one attempt, aborting it when no bytes arrive for `stallTimeoutMs`, so
+ * a connection that silently dies (common on mobile) fails and is retried
+ * instead of hanging the load. Also aborts when `options.signal` does.
+ */
+async function attemptWithStallTimeout(
+  state: PartialFile,
+  options: DownloadOptions,
+): Promise<void> {
+  const controller = new AbortController();
+  const stallMs = options.stallTimeoutMs ?? DEFAULT_STALL_TIMEOUT_MS;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const arm = (): void => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      controller.abort(new Error(`Download stalled for ${state.entry.path}`));
+    }, stallMs);
+  };
+  const outer = options.signal;
+  const forward = (): void => {
+    controller.abort(outer?.reason);
+  };
+  outer?.addEventListener('abort', forward);
+  arm();
+  try {
+    await attempt(state, options, controller.signal, arm);
+  } catch (error) {
+    // Prefer the stall reason over the generic AbortError it causes.
+    throw controller.signal.aborted && controller.signal.reason instanceof Error
+      ? controller.signal.reason
+      : error;
+  } finally {
+    clearTimeout(timer);
+    outer?.removeEventListener('abort', forward);
+  }
 }
 
 /**
  * Mobile connections drop requests and truncate responses; one failed part
- * must not fail a 370 MB model load. Retries with backoff, and takes back the
- * progress reported by a failed attempt so the total stays accurate.
+ * must not fail a 370 MB model load, and must not throw away what arrived.
+ * Starts from any stored partial copy, retries with backoff while attempts
+ * make progress, and stores what it has before giving up.
  */
-async function downloadWithRetry(
+async function downloadWithResume(
   entry: FileEntry,
   url: string,
   options: DownloadOptions,
-): Promise<ArrayBuffer> {
+): Promise<{ buffer: ArrayBuffer; hadPartial: boolean }> {
   const sleep = options.sleep ?? defaultSleep;
+  const state = await loadPartial(entry, url, options.cache);
+  const hadPartial = state.saved > 0;
+  if (state.received > 0) {
+    options.onProgress?.(state.received);
+  }
+  let best = state.received;
+  let failures = 0;
   let lastError: unknown;
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    let reported = 0;
+  for (;;) {
+    if (options.signal?.aborted) {
+      throw options.signal.reason instanceof Error ? options.signal.reason : new Error('Aborted');
+    }
     try {
-      return await downloadOnce(entry, url, options, (delta) => {
-        reported += delta;
-        options.onProgress?.(delta);
-      });
+      await attemptWithStallTimeout(state, options);
+      await state.writes;
+      return { buffer: state.bytes.buffer, hadPartial: hadPartial || state.saved > 0 };
     } catch (error) {
-      if (reported > 0) {
-        options.onProgress?.(-reported);
-      }
-      if (error instanceof PermanentDownloadError) {
+      await checkpoint(state, options.cache);
+      if (error instanceof PermanentDownloadError || options.signal?.aborted) {
         throw error;
       }
       lastError = error;
-      if (attempt < MAX_ATTEMPTS) {
-        await sleep(RETRY_BASE_MS * 2 ** (attempt - 1));
+      if (state.received > best) {
+        best = state.received;
+        failures = 0;
+      } else {
+        failures += 1;
       }
+      if (failures >= MAX_ATTEMPTS) {
+        break;
+      }
+      await sleep(RETRY_BASE_MS * 2 ** Math.max(0, failures - 1));
     }
   }
   const reason = lastError instanceof Error ? lastError.message : String(lastError);
@@ -187,7 +374,8 @@ async function downloadWithRetry(
 
 /**
  * Returns one file's bytes, from the cache when possible. Network downloads
- * are checked against the manifest's size and SHA-256 before being cached.
+ * are checked against the manifest's size and SHA-256 before being cached; a
+ * download that fails part way leaves its bytes in the cache to resume from.
  */
 export async function fetchVerified(
   entry: FileEntry,
@@ -202,12 +390,15 @@ export async function fetchVerified(
       return { buffer, fromCache: true };
     }
   }
-  const buffer = await downloadWithRetry(entry, url, options);
+  const { buffer, hadPartial } = await downloadWithResume(entry, url, options);
   try {
     await options.cache?.put(
       url,
       new Response(buffer, { headers: { 'Content-Length': String(entry.size) } }),
     );
+    if (hadPartial) {
+      await options.cache?.delete(partialKey(url));
+    }
   } catch (error) {
     // The bytes are verified; not being able to keep them is not fatal.
     options.onCacheError?.(error);
@@ -232,21 +423,50 @@ export async function assembleParts(
   }
   let fromCache = true;
   let next = 0;
+  const failure: { failed: boolean; error?: unknown } = { failed: false };
+  // When one part fails, stop the others so they store what they have, and
+  // settle before reporting: a retry then resumes instead of racing them.
+  const controller = new AbortController();
+  const outer = options.signal;
+  const forward = (): void => {
+    controller.abort(outer?.reason);
+  };
+  outer?.addEventListener('abort', forward);
+  const fail = (error: unknown): void => {
+    if (!failure.failed) {
+      failure.failed = true;
+      failure.error = error;
+      controller.abort(error);
+    }
+  };
+  const partOptions: DownloadOptions = { ...options, signal: controller.signal };
   const worker = async (): Promise<void> => {
-    for (let index = next++; index < data.parts.length; index = next++) {
+    for (let index = next++; index < data.parts.length && !failure.failed; index = next++) {
       const part = data.parts[index];
       if (!part) {
         return;
       }
-      const piece = await fetchVerified(part, options);
-      out.set(new Uint8Array(piece.buffer), offsets[index] ?? 0);
-      fromCache &&= piece.fromCache;
+      try {
+        const piece = await fetchVerified(part, partOptions);
+        out.set(new Uint8Array(piece.buffer), offsets[index] ?? 0);
+        fromCache &&= piece.fromCache;
+      } catch (error) {
+        fail(error);
+        return;
+      }
     }
   };
   const limit = Math.max(
     1,
     Math.min(options.concurrency ?? DEFAULT_CONCURRENCY, data.parts.length),
   );
-  await Promise.all(Array.from({ length: limit }, worker));
+  try {
+    await Promise.all(Array.from({ length: limit }, worker));
+  } finally {
+    outer?.removeEventListener('abort', forward);
+  }
+  if (failure.failed) {
+    throw failure.error;
+  }
   return { buffer: out.buffer, fromCache };
 }

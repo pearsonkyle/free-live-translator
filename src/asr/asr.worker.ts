@@ -67,7 +67,11 @@ async function init(baseUrl: string, chineseOnly: boolean): Promise<void> {
   let loaded = 0;
   let lastPost = 0;
   const cacheLike: CacheLike | null = cache
-    ? { match: (url) => cache.match(url), put: (url, response) => cache.put(url, response) }
+    ? {
+        match: (url) => cache.match(url),
+        put: (url, response) => cache.put(url, response),
+        delete: (url) => cache.delete(url),
+      }
     : null;
   const options = {
     baseUrl,
