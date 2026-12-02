@@ -9,9 +9,11 @@ import {
   type SyntheticEvent,
   type JSX,
 } from 'react';
-import { languageLabel, needsTranslation, type LanguageCode } from '../asr/language';
+import { needsTranslation, type LanguageCode } from '../asr/language';
 import type { ReadyMessage, UtteranceMessage, WorkerRequest } from '../asr/types';
 import type { CaptureHandle, CaptureOptions } from '../audio/capture';
+import { useMessages } from '../i18n/context';
+import type { Messages } from '../i18n/messages';
 import {
   readChineseOnly,
   readMyEnglish,
@@ -32,7 +34,7 @@ import {
   translationStats,
   type SessionStats,
 } from './sessionStats';
-import { buildReport, formatDuration } from './spikeReport';
+import { buildReport } from './spikeReport';
 
 export interface WorkerLike<TRequest = WorkerRequest> {
   postMessage: (message: TRequest, transfer?: Transferable[]) => void;
@@ -139,6 +141,10 @@ const MAX_ERRORS = 20;
 export const MAX_ROWS = 300;
 const MB = 1048576;
 
+function megabytes(bytes: number): string {
+  return String(Math.round(bytes / MB));
+}
+
 function withError(state: State, message: string): string[] {
   return [...state.errors, message].slice(-MAX_ERRORS);
 }
@@ -170,7 +176,7 @@ function reducer(state: State, action: Action): State {
         mtStatus: 'failed',
         mtProgress: null,
         reverseProgress: null,
-        errors: withError(state, `Translation: ${action.message}`),
+        errors: withError(state, action.message),
       };
     case 'partial':
       return {
@@ -275,21 +281,15 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-const TRANSLATION_NOTES: Record<Exclude<Translation['status'], 'none' | 'done'>, string> = {
-  pending: 'Translating…',
-  skipped: 'Translation skipped (fell behind)',
-  failed: 'Translation failed',
-  unavailable: 'No translation (model not loaded)',
-};
-
 function TranslationLine({ translation }: { translation: Translation }): JSX.Element | null {
+  const t = useMessages();
   if (translation.status === 'none') {
     return null;
   }
   if (translation.status === 'done') {
     return <span className="english">{translation.text}</span>;
   }
-  return <span className="english note">{TRANSLATION_NOTES[translation.status]}</span>;
+  return <span className="english note">{t.translationNotes[translation.status]}</span>;
 }
 
 /**
@@ -297,11 +297,12 @@ function TranslationLine({ translation }: { translation: Translation }): JSX.Ele
  * line do not redraw every line already on screen.
  */
 const TranscriptRow = memo(function TranscriptRow({ row }: { row: Row }): JSX.Element {
+  const t = useMessages();
   const { utterance, text, toChinese, translation } = row;
   return (
     <li>
       <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
-        {utterance ? languageLabel(utterance.lang) : 'Typed'}
+        {utterance ? t.languages[utterance.lang] : t.typed}
       </span>
       {toChinese === null ? (
         <>
@@ -326,9 +327,13 @@ const TranscriptRow = memo(function TranscriptRow({ row }: { row: Row }): JSX.El
       )}
       <span className="timing">
         {utterance &&
-          `${utterance.durationSec.toFixed(1)} s audio · ${String(Math.round(utterance.decodeMs))} ms · RTF ${utterance.rtf.toFixed(2)}`}
+          t.timing(
+            utterance.durationSec.toFixed(1),
+            String(Math.round(utterance.decodeMs)),
+            utterance.rtf.toFixed(2),
+          )}
         {translation.status === 'done' &&
-          `${utterance ? ' · ' : ''}translated in ${String(Math.round(translation.ms))} ms`}
+          `${utterance ? ' · ' : ''}${t.translatedIn(String(Math.round(translation.ms)))}`}
       </span>
     </li>
   );
@@ -337,6 +342,12 @@ const TranscriptRow = memo(function TranscriptRow({ row }: { row: Row }): JSX.El
 /** Device test page: mic → VAD → SenseVoice → translation, with timings. */
 export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const [state, dispatch] = useReducer(reducer, INITIAL);
+  const t = useMessages();
+  /** For messages written from worker and microphone callbacks. */
+  const textRef = useRef<Messages>(t);
+  useEffect(() => {
+    textRef.current = t;
+  }, [t]);
   const [listeningSec, setListeningSec] = useState(0);
   const [copied, setCopied] = useState<'no' | 'yes' | 'failed'>('no');
   const [typed, setTyped] = useState('');
@@ -540,7 +551,10 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
           break;
         case 'error':
           if (message.id === undefined) {
-            dispatch({ type: 'mtFailed', message: message.message });
+            dispatch({
+              type: 'mtFailed',
+              message: textRef.current.translationError(message.message),
+            });
           } else {
             dispatch({ type: 'translation', id: message.id, translation: { status: 'failed' } });
           }
@@ -549,7 +563,11 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     };
     mt.onerror = (event): void => {
       mtReadyRef.current = false;
-      dispatch({ type: 'mtFailed', message: event.message || 'Translation worker crashed' });
+      const text = textRef.current;
+      dispatch({
+        type: 'mtFailed',
+        message: text.translationError(event.message || text.translationWorkerCrashed),
+      });
     };
     mt.postMessage({ type: 'init', baseUrl: deps.mtBaseUrl });
   }, [deps]);
@@ -599,9 +617,10 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
       const capture = captureRef.current;
       captureRef.current = null;
       void capture?.stop().catch(() => undefined);
+      const text = textRef.current;
       dispatch({
         type: 'crashed',
-        message: `Speech engine stopped: ${event.message || 'the worker crashed'}. Load the models again.`,
+        message: text.engineStopped(event.message || text.engineWorkerCrashed),
       });
     };
     worker.postMessage({
@@ -623,7 +642,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     try {
       await capture?.stop();
     } catch (error) {
-      dispatch({ type: 'error', message: `Microphone: ${errorMessage(error)}` });
+      dispatch({ type: 'error', message: textRef.current.microphoneError(errorMessage(error)) });
     }
     workerRef.current?.postMessage({ type: 'flush' });
     dispatch({ type: 'stopped' });
@@ -639,7 +658,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     let capture: CaptureHandle | null = null;
     const onEnded = (reason: string): void => {
       if (captureRef.current === capture && capture !== null) {
-        dispatch({ type: 'error', message: `Microphone: ${reason}` });
+        dispatch({ type: 'error', message: textRef.current.microphoneError(reason) });
         void stop();
       }
     };
@@ -661,7 +680,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
       dispatch({ type: 'listening', inputSampleRate: capture.inputSampleRate });
     } catch (error) {
       if (mountedRef.current) {
-        dispatch({ type: 'error', message: `Microphone: ${errorMessage(error)}` });
+        dispatch({ type: 'error', message: textRef.current.microphoneError(errorMessage(error)) });
       }
     } finally {
       startingRef.current = false;
@@ -747,33 +766,30 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   return (
     <section className="spike">
       <div className="spike-panel">
-        <h2>Live test</h2>
-        <p className="hint">Everything runs on this device; no audio or text leaves it.</p>
+        <h2>{t.liveTest}</h2>
+        <p className="hint">{t.privacyHint}</p>
 
         {previousCrashSec !== null && (
-          <p className="warning">
-            The previous session ended unexpectedly after {formatDuration(previousCrashSec)}. iOS
-            may have closed the app to free memory.
-          </p>
+          <p className="warning">{t.previousCrash(t.duration(previousCrashSec))}</p>
         )}
 
         <div className="controls">
           <button type="button" onClick={loadModels} disabled={state.status !== 'idle'}>
-            {loaded ? 'Models loaded' : 'Load models'}
+            {loaded ? t.modelsLoaded : t.loadModels}
           </button>
           {listening ? (
             <button type="button" className="stop" onClick={() => void stop()}>
-              Stop
+              {t.stop}
             </button>
           ) : (
             <button type="button" onClick={() => void start()} disabled={state.status !== 'ready'}>
-              {state.status === 'starting' ? 'Starting…' : 'Start listening'}
+              {state.status === 'starting' ? t.starting : t.startListening}
             </button>
           )}
         </div>
 
         <label className="choice">
-          Translate my English into
+          {t.translateMyEnglish}
           <select
             value={myEnglish}
             onChange={(event) => {
@@ -781,20 +797,13 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
               changeMyEnglish(value === 'mandarin' || value === 'cantonese' ? value : 'off');
             }}
           >
-            <option value="off">Off</option>
-            <option value="mandarin">Mandarin (Simplified)</option>
-            <option value="cantonese">Cantonese (Traditional)</option>
+            <option value="off">{t.myEnglishOff}</option>
+            <option value="mandarin">{t.myEnglishMandarin}</option>
+            <option value="cantonese">{t.myEnglishCantonese}</option>
           </select>
         </label>
-        {myEnglish !== 'off' && chineseOnly && (
-          <p className="hint">Turn off Chinese only, or English speech is not recognised.</p>
-        )}
-        {myEnglish === 'cantonese' && (
-          <p className="hint">
-            Written Chinese in Hong Kong characters, which Cantonese speakers read; not spoken-style
-            Cantonese.
-          </p>
-        )}
+        {myEnglish !== 'off' && chineseOnly && <p className="hint">{t.chineseOnlyBlocksEnglish}</p>}
+        {myEnglish === 'cantonese' && <p className="hint">{t.cantoneseHint}</p>}
         <label className="toggle">
           <input
             type="checkbox"
@@ -804,7 +813,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
               changeChineseOnly(event.target.checked);
             }}
           />
-          Chinese only (stops English, Japanese and Korean misreads; set before loading)
+          {t.chineseOnly}
         </label>
         <label className="toggle">
           <input
@@ -814,18 +823,16 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
               changeSaver(event.target.checked);
             }}
           />
-          Battery saver (text appears after each pause)
+          {t.batterySaver}
         </label>
 
-        {state.status === 'idle' && !loaded && (
-          <p className="hint">The first load downloads about 370 MB. Use Wi-Fi.</p>
-        )}
+        {state.status === 'idle' && !loaded && <p className="hint">{t.firstLoadHint}</p>}
 
         {progress && (
           <div className="progress">
             <div
               role="progressbar"
-              aria-label="Speech model download"
+              aria-label={t.speechModelDownload}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(percent)}
@@ -835,8 +842,8 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
             </div>
             <p>
               {progress.stage === 'download'
-                ? `Speech model: ${String(Math.round(progress.loaded / MB))} of ${String(Math.round(progress.total / MB))} MB`
-                : 'Starting the speech engine…'}
+                ? t.speechModelProgress(megabytes(progress.loaded), megabytes(progress.total))
+                : t.startingEngine}
             </p>
           </div>
         )}
@@ -844,16 +851,19 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
         {state.mtStatus === 'loading' && (
           <p className="hint">
             {mtProgress
-              ? `Translation model: ${String(Math.round(mtProgress.loaded / MB))} of ${String(Math.round(mtProgress.total / MB))} MB`
-              : 'Translation model: starting…'}
+              ? t.translationModelProgress(
+                  megabytes(mtProgress.loaded),
+                  megabytes(mtProgress.total),
+                )
+              : t.translationModelStarting}
           </p>
         )}
-        {state.mtStatus === 'ready' && <p className="hint">Translation ready</p>}
+        {state.mtStatus === 'ready' && <p className="hint">{t.translationReady}</p>}
         {state.mtStatus === 'failed' && (
           <p className="hint">
-            Translation is unavailable.{' '}
+            {t.translationUnavailable}{' '}
             <button type="button" className="link" onClick={startMtWorker}>
-              Retry
+              {t.retry}
             </button>
           </p>
         )}
@@ -866,36 +876,38 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
 
         {ready && (
           <dl className="stats">
-            <dt>Model load</dt>
+            <dt>{t.statModelLoad}</dt>
+            <dd>{t.modelLoadTime((ready.loadMs / 1000).toFixed(1), ready.fromCache)}</dd>
+            <dt>{t.statEngineMemory}</dt>
+            <dd>{megabytes(ready.heapBytes)} MB</dd>
+            <dt>{t.statListening}</dt>
             <dd>
-              {(ready.loadMs / 1000).toFixed(1)} s ({ready.fromCache ? 'from cache' : 'downloaded'})
+              {t.duration(listeningSec)}
+              {listening && ` · ${state.speaking ? t.hearingSpeech : t.waitingForSpeech}`}
             </dd>
-            <dt>Engine memory</dt>
-            <dd>{Math.round(ready.heapBytes / MB)} MB</dd>
-            <dt>Listening</dt>
-            <dd>
-              {formatDuration(listeningSec)}
-              {listening && (state.speaking ? ' · hearing speech' : ' · waiting for speech')}
-            </dd>
-            <dt>Utterances</dt>
+            <dt>{t.statUtterances}</dt>
             <dd>{summary.count}</dd>
-            <dt>Speed (RTF)</dt>
+            <dt>{t.statSpeed}</dt>
             <dd>
               {summary.count === 0
-                ? 'n/a'
-                : `mean ${summary.meanRtf.toFixed(2)}, worst ${summary.worstRtf.toFixed(2)} · ${summary.passesGate ? 'PASS' : 'FAIL'}`}
+                ? t.notApplicable
+                : t.rtfSummary(
+                    summary.meanRtf.toFixed(2),
+                    summary.worstRtf.toFixed(2),
+                    summary.passesGate,
+                  )}
             </dd>
-            <dt>Translation</dt>
+            <dt>{t.statTranslation}</dt>
             <dd>
               {mtStats.done === 0
-                ? 'n/a'
-                : `${String(mtStats.done)} done, mean ${String(Math.round(mtStats.meanMs))} ms`}
+                ? t.notApplicable
+                : t.translationSummary(String(mtStats.done), String(Math.round(mtStats.meanMs)))}
             </dd>
           </dl>
         )}
 
         <form className="try" onSubmit={submitTyped}>
-          <label htmlFor="typed-english">Type English to show in Chinese</label>
+          <label htmlFor="typed-english">{t.typeEnglish}</label>
           <div className="controls">
             <input
               id="typed-english"
@@ -910,12 +922,15 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
               }}
             />
             <button type="submit" disabled={state.mtStatus !== 'ready' || typed.trim() === ''}>
-              Show in Chinese
+              {t.showInChinese}
             </button>
           </div>
           {reverseProgress && (
             <p className="hint">
-              {`Chinese output model: ${String(Math.round(reverseProgress.loaded / MB))} of ${String(Math.round(reverseProgress.total / MB))} MB (first use only)`}
+              {t.chineseOutputProgress(
+                megabytes(reverseProgress.loaded),
+                megabytes(reverseProgress.total),
+              )}
             </p>
           )}
         </form>
@@ -923,25 +938,26 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
         {(loaded || state.mtReady) && (
           <div className="controls">
             <button type="button" onClick={() => void copyReport()}>
-              {copied === 'yes' ? 'Report copied' : 'Copy report'}
+              {copied === 'yes' ? t.reportCopied : t.copyReport}
             </button>
           </div>
         )}
         {copied === 'failed' && (
-          <textarea className="report" readOnly aria-label="Report" value={reportText} rows={12} />
+          <textarea
+            className="report"
+            readOnly
+            aria-label={t.report}
+            value={reportText}
+            rows={12}
+          />
         )}
       </div>
 
       <div className="spike-feed">
-        {state.rows.length === 0 && !state.partial && (
-          <p className="hint empty">
-            Speech and its translation will appear here, and so will the Chinese for anything you
-            type.
-          </p>
-        )}
+        {state.rows.length === 0 && !state.partial && <p className="hint empty">{t.emptyFeed}</p>}
         {state.partial && (
           <div className="partial">
-            <span className="badge">Still talking…</span>
+            <span className="badge">{t.stillTalking}</span>
             <span className="text" lang={state.partial.lang === 'en' ? 'en' : 'zh'}>
               {state.partial.text}
             </span>
@@ -950,17 +966,12 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
             )}
           </div>
         )}
-        <ol className="transcript" aria-label="Transcript" ref={transcriptRef}>
+        <ol className="transcript" aria-label={t.transcript} ref={transcriptRef}>
           {state.rows.map((row) => (
             <TranscriptRow key={row.id} row={row} />
           ))}
         </ol>
-        {state.trimmed && (
-          <p className="hint">
-            Showing the latest {MAX_ROWS} lines. Older lines are removed to keep long sessions
-            running.
-          </p>
-        )}
+        {state.trimmed && <p className="hint">{t.trimmed(String(MAX_ROWS))}</p>}
       </div>
     </section>
   );
