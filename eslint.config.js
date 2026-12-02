@@ -15,6 +15,7 @@ export default tseslint.config(
       '.cache',
       'public/sherpa',
       'public/mt',
+      'public/tts',
     ],
   },
   {

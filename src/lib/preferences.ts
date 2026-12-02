@@ -43,3 +43,45 @@ export function saveMyEnglish(storage: Storage | null, choice: MyEnglish): void 
     // Not saved (private mode or full storage); the choice holds for this visit.
   }
 }
+
+const ENGLISH_VOICE_KEY = 'english-voice';
+
+/** The saved English voice id, or null if none was picked (or it is no longer offered). */
+export function readEnglishVoice(
+  storage: Storage | null,
+  isValid: (id: string) => boolean,
+): string | null {
+  try {
+    const saved = storage?.getItem(ENGLISH_VOICE_KEY);
+    return typeof saved === 'string' && isValid(saved) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveEnglishVoice(storage: Storage | null, id: string): void {
+  try {
+    storage?.setItem(ENGLISH_VOICE_KEY, id);
+  } catch {
+    // Not saved (private mode or full storage); the choice holds for this visit.
+  }
+}
+
+const READ_ALOUD_KEY = 'read-aloud';
+
+/** The saved "Read my Chinese aloud" choice; off unless the user turned it on. */
+export function readReadAloud(storage: Storage | null): boolean {
+  try {
+    return storage?.getItem(READ_ALOUD_KEY) === 'on';
+  } catch {
+    return false;
+  }
+}
+
+export function saveReadAloud(storage: Storage | null, on: boolean): void {
+  try {
+    storage?.setItem(READ_ALOUD_KEY, on ? 'on' : 'off');
+  } catch {
+    // Not saved (private mode or full storage); the choice holds for this visit.
+  }
+}

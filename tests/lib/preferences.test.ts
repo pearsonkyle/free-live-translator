@@ -64,3 +64,27 @@ describe('Translate my English preference', () => {
     expect(readMyEnglish(null)).toBe('off');
   });
 });
+
+describe('voice preferences', () => {
+  it('remembers the English voice, ignoring ids that are no longer offered', async () => {
+    const { readEnglishVoice, saveEnglishVoice } = await import('../../src/lib/preferences');
+    localStorage.clear();
+    const isEnglish = (id: string): boolean => id === 'en-ryan' || id === 'en-lessac';
+    expect(readEnglishVoice(localStorage, isEnglish)).toBeNull();
+    saveEnglishVoice(localStorage, 'en-ryan');
+    expect(readEnglishVoice(localStorage, isEnglish)).toBe('en-ryan');
+    localStorage.setItem('english-voice', 'en-gone');
+    expect(readEnglishVoice(localStorage, isEnglish)).toBeNull();
+    expect(readEnglishVoice(null, isEnglish)).toBeNull();
+  });
+
+  it('keeps reading aloud off until turned on', async () => {
+    const { readReadAloud, saveReadAloud } = await import('../../src/lib/preferences');
+    localStorage.clear();
+    expect(readReadAloud(localStorage)).toBe(false);
+    saveReadAloud(localStorage, true);
+    expect(readReadAloud(localStorage)).toBe(true);
+    saveReadAloud(localStorage, false);
+    expect(readReadAloud(localStorage)).toBe(false);
+  });
+});

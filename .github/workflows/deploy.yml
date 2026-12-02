@@ -29,7 +29,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .cache
-          key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs') }}
+          key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs', 'scripts/fetch-tts.mjs', 'scripts/tts-config.mjs') }}
       - run: npm run models
       - run: npm run build
       # Loads both models in headless Chrome and translates a sentence.
@@ -78,7 +78,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cache
-          key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs') }}
+          key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs', 'scripts/fetch-tts.mjs', 'scripts/tts-config.mjs') }}
       - if: env.HAS_CLOUDFLARE == 'true'
         run: npm run models
       # Cloudflare serves the site from the domain root.

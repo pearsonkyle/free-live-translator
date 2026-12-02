@@ -148,6 +148,11 @@ button.secondary {
   border: 1px solid var(--line);
 }
 
+button.small {
+  flex: none;
+  padding: 0.5rem 1rem;
+}
+
 button.link {
   background: none;
   color: var(--accent);
@@ -257,6 +262,25 @@ button.link {
   margin-top: 0.5rem;
   background: transparent;
   border: 1px dashed var(--line);
+}
+
+/* A line's language badge, with its read-aloud button at the far end. */
+.row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+}
+
+.icon-button.read {
+  /* Full-size tap target that does not make the line taller. */
+  margin: -0.75rem -0.6rem;
+  color: var(--muted);
+}
+
+.icon-button.read.active {
+  color: var(--accent);
 }
 
 .badge {

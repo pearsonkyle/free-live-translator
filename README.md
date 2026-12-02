@@ -36,6 +36,8 @@ own Mandarin and Cantonese sample clips (`npm run screenshot`, refreshed by the
   an 8-bit ONNX copy of [Helsinki-NLP/opus-mt-en-zh](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh).
 - Both translation models run with
   [transformers.js](https://github.com/huggingface/transformers.js).
+- **Reading aloud** (optional downloads): Piper and VITS voices run with the
+  sherpa-onnx 1.12.20 text to speech WebAssembly build; see [docs/tts.md](docs/tts.md).
 
 ## Using it
 
@@ -76,6 +78,17 @@ applies to typed English, and takes effect from the next sentence. It needs
 - Cost: the 128 MB model is held in memory once the option is on, and each
   English sentence takes a few hundred milliseconds of translation.
 
+## Read aloud
+
+Settings → Voices offers four optional voices that read lines aloud, offline:
+**Huayan** (Mandarin, 62 MB), **Xiaomai** (Cantonese, 109 MB, slow),
+**Lessac** and **Ryan** (US English, 18 MB each), plus an 11 MB voice engine
+with the first one. Each line gets a speaker button, and **Read my Chinese
+aloud** speaks the Chinese for your English as soon as it appears. The
+microphone ignores the app while it speaks. Without the Cantonese voice,
+Cantonese text is read by the Mandarin voice, in Mandarin. Voices, sizes,
+speed and memory are compared in [docs/tts.md](docs/tts.md).
+
 Versions are pinned with SHA-256 checksums in
 [`scripts/fetch-models.mjs`](scripts/fetch-models.mjs) and
 [`scripts/mt-config.mjs`](scripts/mt-config.mjs). The app serves every file from
@@ -115,7 +128,7 @@ quality: [docs/benchmarks.md](docs/benchmarks.md).
 
 ```sh
 npm ci
-npm run models   # one-time: download the speech and translation models (about 300 MB)
+npm run models   # one-time: download the speech, translation and voice models
 npm run dev      # http://localhost:5173/translation-website/
 npm run test     # Vitest + React Testing Library
 npm run lint     # ESLint + Prettier check
