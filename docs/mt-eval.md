@@ -111,3 +111,29 @@ such as 关系, 食物, 电话).
 | 8   | 我头先打电话俾你，点解你唔听？   | I'll call you first. Why don't you listen?                  | 我刚才打电话给你，为什么你不听？ | I just called you. Why didn't you listen?                 | I called you just now, why didn't you answer?            |
 | 9   | 呢件衫太细，有冇大啲嘅？         | It's too thin. Is it any big?                               | 这件衫太细，有没有大点的？       | It's too thin. Is it bigger?                              | This shirt is too small, do you have a bigger one?       |
 | 10  | 我今日好攰，想早啲返屋企瞓觉。   | I'm fine today, I want to go home early and get some sleep. | 我今天很累，想早点回家瞓觉。     | I'm tired today and I want to go home early and clean up. | I'm very tired today and want to go home early to sleep. |
+
+## English to Chinese: target tags (2026-12-02)
+
+`Xenova/opus-mt-en-zh` (8-bit) is a multi-target Marian model whose upstream
+card asks for a leading `>>tag<<` naming the output variety. Output of
+`node scripts/en-zh-eval.mjs` in CI on 15 dinner-table sentences
+(`tests/fixtures/en-sentences.json`), shortened to six rows:
+
+| English                        | No tag (used)       | `>>cmn_Hant<<`                  | `>>yue_Hant<<`              |
+| ------------------------------ | ------------------- | ------------------------------- | --------------------------- |
+| Hello, nice to meet you.       | 你好,很高兴见到你。 | "你好,很高兴见到你"             | "你好,很高兴认识你"         |
+| Where is the bathroom?         | 厕所在哪里?         | 洗手间在哪里?                   | "浴室在哪里?"               |
+| Can you pass me the soy sauce? | 能把酱油递给我吗?   | 能不能把酱汁递给我?             | "你给我的酱油递给我好吗?    |
+| What is this dish called?      | 这盘菜叫什么?       | " \` mmn_Hant < < 这道菜叫什么? | "yue_Hant < < 这盘菜叫什么? |
+| Do you want more tea?          | 还要茶吗?           | "你还要茶吗?                    | "你还要茶吗?                |
+| I don't eat spicy food.        | 我不吃辣食,我吃辣食 | "不吃辣味食物"                  | "我不吃辣味食物"            |
+
+- Every tag still gives Simplified Mandarin. None gives Traditional characters
+  or Cantonese words.
+- The converted tokenizer does not treat the tags as single tokens, so they add
+  stray quotes and sometimes pieces of the tag itself to the output.
+- A tag occasionally reads better (the spicy food row, where the untagged
+  output contradicts itself), but stray quotes and tag pieces on a screen shown
+  to someone are worse, so the app sends no tag. For Cantonese readers it converts the output to Hong
+  Kong Traditional characters with OpenCC's tables (`src/mt/hant.ts`), which
+  is standard written Chinese, not colloquial Cantonese.

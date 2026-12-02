@@ -48,20 +48,19 @@ function setup(): {
   worker: FakeWorker;
   mt: FakeWorker<MtRequest>;
   deps: SpikeDeps;
-  frames: { push?: (s: Float32Array) => void; noisy?: boolean };
+  frames: { push?: (s: Float32Array) => void };
   stop: ReturnType<typeof vi.fn>;
 } {
   const worker = new FakeWorker();
   const mt = new FakeWorker<MtRequest>();
-  const frames: { push?: (s: Float32Array) => void; noisy?: boolean } = {};
+  const frames: { push?: (s: Float32Array) => void } = {};
   const stop = vi.fn(() => Promise.resolve());
   const deps: SpikeDeps = {
     createWorker: () => worker,
     createMtWorker: () => mt,
     mtBaseUrl: '/translation-website/mt/',
-    startCapture: (onFrame, options) => {
+    startCapture: (onFrame) => {
       frames.push = onFrame;
-      frames.noisy = options?.noisy === true;
       return Promise.resolve({ inputSampleRate: 48000, stop });
     },
     baseUrl: '/translation-website/sherpa/',
@@ -294,6 +293,7 @@ describe('Spike', () => {
       id: 0,
       text: 'Where is the station?',
       direction: 'en-zh',
+      target: 'mandarin',
     });
     expect(screen.getByText('Where is the station?')).toBeInTheDocument();
     mt.emit({ type: 'translation', id: 0, text: '车站在哪里？', ms: 100 });
@@ -325,24 +325,107 @@ describe('Spike', () => {
     expect(screen.queryByText(/chinese output model/i)).toBeNull();
   });
 
-  it('tells the speech engine and the microphone about a noisy place', async () => {
-    const { worker, deps, frames } = setup();
+  it('no longer offers a noisy place switch', () => {
+    render(<Spike deps={setup().deps} />);
+    expect(screen.queryByRole('checkbox', { name: /noisy/i })).toBeNull();
+  });
+
+  const ENGLISH = {
+    type: 'utterance',
+    text: 'This food is delicious.',
+    lang: 'en',
+    startSec: 0,
+    durationSec: 1.5,
+    decodeMs: 200,
+    rtf: 0.13,
+  };
+
+  it('translates my spoken English into the chosen Chinese and shows it large', async () => {
+    const { worker, mt, deps } = setup();
     render(<Spike deps={deps} />);
-    const toggle = screen.getByRole('checkbox', { name: /noisy place/i });
-    expect(toggle).not.toBeChecked();
-    await userEvent.click(toggle);
+    const choice = screen.getByRole('combobox', { name: /translate my english/i });
+    expect(choice).toHaveValue('off');
+    await userEvent.selectOptions(choice, 'cantonese');
+    expect(localStorage.getItem('my-english')).toBe('cantonese');
+    expect(screen.getByText(/not spoken-style cantonese/i)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
-    expect(worker.sent).toEqual([
-      { type: 'init', baseUrl: '/translation-website/sherpa/', chineseOnly: false },
-      { type: 'configure', noisy: true },
-    ]);
     worker.emit(READY);
-    await userEvent.click(screen.getByRole('button', { name: /start listening/i }));
-    expect(frames.noisy).toBe(true);
-    expect(toggle).toBeDisabled();
-    await userEvent.click(screen.getByRole('button', { name: /stop/i }));
-    await userEvent.click(toggle);
-    expect(worker.sent.at(-1)).toEqual({ type: 'configure', noisy: false });
+    mt.emit(MT_READY);
+    // The English to Chinese model starts loading as soon as translation is ready.
+    expect(mt.sent.at(-1)).toEqual({ type: 'prepare', direction: 'en-zh' });
+    worker.emit(ENGLISH);
+    expect(mt.sent.at(-1)).toEqual({
+      type: 'translate',
+      id: 0,
+      text: 'This food is delicious.',
+      direction: 'en-zh',
+      target: 'cantonese',
+    });
+    mt.emit({ type: 'translation', id: 0, text: '這食物很好吃', ms: 150 });
+    const chinese = screen.getByText('這食物很好吃');
+    expect(chinese).toHaveClass('shown');
+    expect(chinese).toHaveAttribute('lang', 'zh-HK');
+    expect(screen.getByText('This food is delicious.')).toHaveClass('source');
+    expect(screen.getByText('English')).toBeInTheDocument();
+  });
+
+  it('switches target from the next line and loads the model when picked', async () => {
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    mt.emit(MT_READY);
+    expect(mt.sent.some((m) => m.type === 'prepare')).toBe(false);
+    const choice = screen.getByRole('combobox', { name: /translate my english/i });
+    await userEvent.selectOptions(choice, 'mandarin');
+    expect(mt.sent.at(-1)).toEqual({ type: 'prepare', direction: 'en-zh' });
+    worker.emit(ENGLISH);
+    expect(mt.sent.at(-1)).toMatchObject({ direction: 'en-zh', target: 'mandarin' });
+    await userEvent.selectOptions(choice, 'off');
+    const before = mt.sent.length;
+    worker.emit({ ...ENGLISH, text: 'Thanks.' });
+    expect(mt.sent).toHaveLength(before);
+    expect(screen.getByText('Thanks.')).toHaveAttribute('lang', 'en');
+  });
+
+  it('remembers the choice and uses it for typed English too', async () => {
+    localStorage.setItem('my-english', 'cantonese');
+    const { mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    expect(screen.getByRole('combobox', { name: /translate my english/i })).toHaveValue(
+      'cantonese',
+    );
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    mt.emit(MT_READY);
+    await userEvent.type(screen.getByLabelText(/type english/i), 'Thank you');
+    await userEvent.click(screen.getByRole('button', { name: /show in chinese/i }));
+    expect(mt.sent.at(-1)).toMatchObject({ direction: 'en-zh', target: 'cantonese' });
+  });
+
+  it('warns that Chinese only stops English being heard', async () => {
+    render(<Spike deps={setup().deps} />);
+    await userEvent.click(screen.getByRole('checkbox', { name: /chinese only/i }));
+    expect(screen.queryByText(/english speech is not recognised/i)).toBeNull();
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: /translate my english/i }),
+      'mandarin',
+    );
+    expect(screen.getByText(/english speech is not recognised/i)).toBeInTheDocument();
+  });
+
+  it('ends the download line when English to Chinese fails for a spoken line', async () => {
+    localStorage.setItem('my-english', 'mandarin');
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    mt.emit(MT_READY);
+    mt.emit({ type: 'progress', direction: 'en-zh', loaded: 10 * 1048576, total: 128 * 1048576 });
+    expect(screen.getByText(/chinese output model/i)).toBeInTheDocument();
+    worker.emit(ENGLISH);
+    mt.emit({ type: 'error', id: 0, message: 'offline' });
+    expect(screen.queryByText(/chinese output model/i)).toBeNull();
+    expect(screen.getByText(/translation failed/i)).toBeInTheDocument();
   });
 
   it('keeps English by default and remembers turning Chinese only on', async () => {

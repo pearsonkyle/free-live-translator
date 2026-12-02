@@ -1,6 +1,7 @@
 import { LANGUAGE_CODES, languageLabel, type LanguageCode } from '../asr/language';
 import { RTF_GATE, type TimingSummary } from '../asr/metrics';
 import type { ReadyMessage } from '../asr/types';
+import type { MyEnglish } from '../lib/preferences';
 import type { MtReadyMessage } from '../mt/types';
 import type { TranslationStats } from './sessionStats';
 
@@ -10,8 +11,8 @@ export interface SpikeSnapshot {
   standalone: boolean;
   crossOriginIsolated: boolean;
   inputSampleRate: number | null;
-  /** Noisy place mode: stricter speech detection and mic noise suppression. */
-  noisy: boolean;
+  /** What the user's own spoken English is translated into. */
+  myEnglish: MyEnglish;
   /** Recogniser told the speech is Chinese; labels come from the words. */
   chineseOnly: boolean;
   /** Live previews of unfinished speech are off. */
@@ -46,7 +47,7 @@ export function buildReport(s: SpikeSnapshot): string {
     `Mode: ${s.standalone ? 'home screen (standalone)' : 'browser tab'}`,
     `Cross-origin isolated: ${s.crossOriginIsolated ? 'yes' : 'no'}`,
     `Mic sample rate: ${s.inputSampleRate === null ? 'n/a' : `${String(s.inputSampleRate)} Hz`}`,
-    `Noisy place mode: ${s.noisy ? 'on' : 'off'}`,
+    `Translate my English: ${s.myEnglish}`,
     `Chinese only: ${s.chineseOnly ? 'on' : 'off'}`,
     `Battery saver: ${s.batterySaver ? 'on' : 'off'}`,
     s.ready

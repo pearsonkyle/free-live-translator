@@ -8,7 +8,7 @@ const snapshot: SpikeSnapshot = {
   standalone: true,
   crossOriginIsolated: false,
   inputSampleRate: 48000,
-  noisy: false,
+  myEnglish: 'cantonese',
   chineseOnly: true,
   batterySaver: false,
   ready: {
@@ -39,6 +39,10 @@ describe('buildReport', () => {
 
   it('says whether the language was fixed to Chinese', () => {
     expect(report).toContain('Chinese only: on');
+  });
+
+  it('says what my English is translated into', () => {
+    expect(report).toContain('Translate my English: cantonese');
   });
 
   it('includes the gate numbers', () => {

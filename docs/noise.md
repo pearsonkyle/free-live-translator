@@ -19,15 +19,18 @@ carries that tag too.
 - `src/asr/filter.ts` drops segments that are empty or punctuation only, shorter
   than 0.3 s, made only of fillers (嗯, 啊, uh, mm), or tagged as a non-speech
   event (music, applause, laughter) with fewer than four characters or words.
-- "Noisy place" on the live screen (off by default) raises the speech detection
-  threshold from 0.5 to 0.7 and the minimum speech length from 0.25 s to 0.4 s,
-  asks the device for microphone noise suppression, and cuts rumble below 100 Hz.
+- Rumble below 100 Hz (traffic, air conditioning, handling) is always cut
+  before speech detection. Speech detection uses one fixed setting: threshold
+  0.5, minimum speech 0.25 s. The microphone's own noise suppression is not
+  requested, since noise removal raised recognition errors in every noisy test
+  (docs/asr-eval.md).
+- Until v0.11.0 a "Noisy place" switch raised the threshold to 0.7 and the
+  minimum speech to 0.4 s and asked for noise suppression. It was removed
+  because it did not work well in real use.
 
 ## Limits
 
 - The mixes were synthetic. Real rooms need a device check.
 - Songs with vocals and other people talking nearby are speech, so they are
   still transcribed.
-- iOS may ignore the noise suppression request; the other measures still apply.
-- Noisy place can miss very short replies. Turn it off in a quiet room.
-- Quiet input is boosted before detection in both modes; see `docs/quiet-voices.md`.
+- Quiet input is boosted before detection; see `docs/quiet-voices.md`.
