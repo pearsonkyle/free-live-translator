@@ -9,6 +9,7 @@ const snapshot: SpikeSnapshot = {
   crossOriginIsolated: false,
   inputSampleRate: 48000,
   noisy: false,
+  chineseOnly: true,
   batterySaver: false,
   ready: {
     type: 'ready',
@@ -35,6 +36,10 @@ const snapshot: SpikeSnapshot = {
 
 describe('buildReport', () => {
   const report = buildReport(snapshot);
+
+  it('says whether the language was fixed to Chinese', () => {
+    expect(report).toContain('Chinese only: on');
+  });
 
   it('includes the gate numbers', () => {
     expect(report).toContain('Mean RTF: 0.267');

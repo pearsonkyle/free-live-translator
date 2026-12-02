@@ -12,6 +12,7 @@ import {
 import { languageLabel, needsTranslation, type LanguageCode } from '../asr/language';
 import type { ReadyMessage, UtteranceMessage, WorkerRequest } from '../asr/types';
 import type { CaptureHandle, CaptureOptions } from '../audio/capture';
+import { readChineseOnly, saveChineseOnly } from '../lib/preferences';
 import { safeLocalStorage, SessionMarker } from '../lib/sessionMarker';
 import { parseMtResponse, parseWorkerResponse } from '../lib/validate';
 import { prepareForTranslation } from '../mt/normalize';
@@ -332,6 +333,8 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const [typed, setTyped] = useState('');
   const [noisy, setNoisy] = useState(false);
   const noisyRef = useRef(false);
+  const [chineseOnly, setChineseOnly] = useState(() => readChineseOnly(safeLocalStorage()));
+  const chineseOnlyRef = useRef(chineseOnly);
   const [saver, setSaver] = useState(false);
   const saverRef = useRef(false);
   const workerRef = useRef<WorkerLike | null>(null);
@@ -567,7 +570,11 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
         message: `Speech engine stopped: ${event.message || 'the worker crashed'}. Load the models again.`,
       });
     };
-    worker.postMessage({ type: 'init', baseUrl: deps.baseUrl });
+    worker.postMessage({
+      type: 'init',
+      baseUrl: deps.baseUrl,
+      chineseOnly: chineseOnlyRef.current,
+    });
     if (noisyRef.current) {
       worker.postMessage({ type: 'configure', noisy: true });
     }
@@ -648,6 +655,13 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     workerRef.current?.postMessage({ type: 'configure', noisy: next });
   }, []);
 
+  /** Only before loading: the engine fixes its language when it starts. */
+  const changeChineseOnly = useCallback((next: boolean): void => {
+    chineseOnlyRef.current = next;
+    setChineseOnly(next);
+    saveChineseOnly(safeLocalStorage(), next);
+  }, []);
+
   const changeSaver = useCallback((next: boolean): void => {
     saverRef.current = next;
     setSaver(next);
@@ -670,6 +684,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
       ),
       inputSampleRate: state.inputSampleRate,
       noisy,
+      chineseOnly,
       batterySaver: saver,
       ready: state.ready,
       listeningSec,
@@ -732,6 +747,17 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
             }}
           />
           Noisy place (background noise or music)
+        </label>
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={chineseOnly}
+            disabled={state.status !== 'idle'}
+            onChange={(event) => {
+              changeChineseOnly(event.target.checked);
+            }}
+          />
+          Chinese only (stops English, Japanese and Korean misreads; set before loading)
         </label>
         <label className="toggle">
           <input

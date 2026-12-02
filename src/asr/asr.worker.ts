@@ -59,7 +59,7 @@ async function loadManifest(baseUrl: string, cache: Cache | null): Promise<Model
   }
 }
 
-async function init(baseUrl: string): Promise<void> {
+async function init(baseUrl: string, chineseOnly: boolean): Promise<void> {
   const t0 = performance.now();
   const cache = await openCache();
   const manifest = await loadManifest(baseUrl, cache);
@@ -95,26 +95,35 @@ async function init(baseUrl: string): Promise<void> {
 
   post({ type: 'progress', stage: 'init', loaded: total, total });
   const t1 = performance.now();
-  const runtime = await loadSherpa({
-    glue: decoder.decode(glueFile.buffer),
-    asr: decoder.decode(asrFile.buffer),
-    vad: decoder.decode(vadFile.buffer),
-    wasm: wasmFile.buffer,
-    data: data.buffer,
-  });
+  const runtime = await loadSherpa(
+    {
+      glue: decoder.decode(glueFile.buffer),
+      asr: decoder.decode(asrFile.buffer),
+      vad: decoder.decode(vadFile.buffer),
+      wasm: wasmFile.buffer,
+      data: data.buffer,
+    },
+    vadSettingsFor(false),
+    { chineseOnly },
+  );
   // The page may have asked for noisy-room mode before the engine finished loading.
   const activeVad = noisy ? runtime.createVad(vadSettingsFor(true)) : runtime.vad;
   if (noisy) {
     runtime.vad.free?.();
   }
   createVad = runtime.createVad;
-  segmenter = new Segmenter(activeVad, runtime.recognizer, {
-    onUtterance: post,
-    onPartial: post,
-    onSpeech: (active) => {
-      post({ type: 'speech', active });
+  segmenter = new Segmenter(
+    activeVad,
+    runtime.recognizer,
+    {
+      onUtterance: post,
+      onPartial: post,
+      onSpeech: (active) => {
+        post({ type: 'speech', active });
+      },
     },
-  });
+    { chineseOnly },
+  );
   segmenter.setPreviews(previews); // may have been set while loading
   const now = performance.now();
   post({
@@ -144,7 +153,7 @@ scope.onmessage = (event: MessageEvent<unknown>): void => {
       case 'init':
         if (!initStarted) {
           initStarted = true;
-          init(request.baseUrl).catch((error: unknown) => {
+          init(request.baseUrl, request.chineseOnly ?? false).catch((error: unknown) => {
             initStarted = false;
             fail(error);
           });

@@ -84,7 +84,9 @@ describe('Spike', () => {
     const { worker, deps } = setup();
     render(<Spike deps={deps} />);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
-    expect(worker.sent).toEqual([{ type: 'init', baseUrl: '/translation-website/sherpa/' }]);
+    expect(worker.sent).toEqual([
+      { type: 'init', baseUrl: '/translation-website/sherpa/', chineseOnly: false },
+    ]);
     worker.emit({
       type: 'progress',
       stage: 'download',
@@ -331,7 +333,7 @@ describe('Spike', () => {
     await userEvent.click(toggle);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     expect(worker.sent).toEqual([
-      { type: 'init', baseUrl: '/translation-website/sherpa/' },
+      { type: 'init', baseUrl: '/translation-website/sherpa/', chineseOnly: false },
       { type: 'configure', noisy: true },
     ]);
     worker.emit(READY);
@@ -341,6 +343,27 @@ describe('Spike', () => {
     await userEvent.click(screen.getByRole('button', { name: /stop/i }));
     await userEvent.click(toggle);
     expect(worker.sent.at(-1)).toEqual({ type: 'configure', noisy: false });
+  });
+
+  it('keeps English by default and remembers turning Chinese only on', async () => {
+    const first = setup();
+    const { unmount } = render(<Spike deps={first.deps} />);
+    const toggle = screen.getByRole('checkbox', { name: /chinese only/i });
+    expect(toggle).not.toBeChecked();
+    await userEvent.click(toggle);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    expect(first.worker.sent[0]).toEqual({
+      type: 'init',
+      baseUrl: '/translation-website/sherpa/',
+      chineseOnly: true,
+    });
+    // The language is fixed when the engine loads, so it cannot change afterwards.
+    expect(toggle).toBeDisabled();
+    unmount();
+
+    const second = setup();
+    render(<Spike deps={second.deps} />);
+    expect(screen.getByRole('checkbox', { name: /chinese only/i })).toBeChecked();
   });
 
   it('rewrites Cantonese into Mandarin before translating but shows the original', async () => {
@@ -502,7 +525,7 @@ describe('Spike', () => {
     await userEvent.click(toggle);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     expect(worker.sent).toEqual([
-      { type: 'init', baseUrl: '/translation-website/sherpa/' },
+      { type: 'init', baseUrl: '/translation-website/sherpa/', chineseOnly: false },
       { type: 'previews', enabled: false },
     ]);
     await userEvent.click(toggle);

@@ -14,6 +14,23 @@ describe('parseWorkerRequest', () => {
     });
   });
 
+  it('accepts the Chinese only choice on init and rejects a non-boolean one', () => {
+    expect(
+      parseWorkerRequest({
+        type: 'init',
+        baseUrl: '/translation-website/sherpa/',
+        chineseOnly: true,
+      }),
+    ).toEqual({ type: 'init', baseUrl: '/translation-website/sherpa/', chineseOnly: true });
+    expect(
+      parseWorkerRequest({
+        type: 'init',
+        baseUrl: '/translation-website/sherpa/',
+        chineseOnly: 'yes',
+      }),
+    ).toBeNull();
+  });
+
   it.each([
     'https://evil.example/sherpa/',
     '//evil.example/',

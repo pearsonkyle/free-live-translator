@@ -111,10 +111,24 @@ function startRuntime(sources: SherpaSources): Promise<EmscriptenModule> {
   });
 }
 
+export interface RecognizerSettings {
+  /**
+   * Tell SenseVoice the speech is Chinese instead of letting it guess. Its
+   * guesses of English, Japanese or Korean on Chinese speech come with
+   * nonsense text; fixed to Cantonese it was as accurate on Mandarin as
+   * automatic detection (docs/asr-eval.md).
+   */
+  chineseOnly: boolean;
+}
+
+/** SenseVoice language code used when the language is fixed to Chinese. */
+export const CHINESE_ONLY_LANGUAGE = 'yue';
+
 /** Boots the WebAssembly runtime and creates the VAD and SenseVoice recognizer. */
 export async function loadSherpa(
   sources: SherpaSources,
   settings: VadSettings = DEFAULT_VAD_SETTINGS,
+  recognizerSettings: RecognizerSettings = { chineseOnly: false },
 ): Promise<SherpaRuntime> {
   const module = await startRuntime(sources);
   const asr = evaluate(sources.asr, '{ OfflineRecognizer }')(module, {});
@@ -148,7 +162,11 @@ export async function loadSherpa(
       modelConfig: {
         debug: 0,
         tokens: './tokens.txt',
-        senseVoice: { model: './sense-voice.onnx', useInverseTextNormalization: 1 },
+        senseVoice: {
+          model: './sense-voice.onnx',
+          useInverseTextNormalization: 1,
+          language: recognizerSettings.chineseOnly ? CHINESE_ONLY_LANGUAGE : '',
+        },
       },
     },
     module,

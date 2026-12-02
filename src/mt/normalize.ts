@@ -1,4 +1,6 @@
-import type { LanguageCode } from '../asr/language';
+import { looksCantonese, type LanguageCode } from '../asr/language';
+
+export { looksCantonese };
 
 /**
  * Rewrites colloquial Cantonese (in Simplified characters, as SenseVoice
@@ -324,13 +326,6 @@ export function normaliseCantonese(text: string): string {
 }
 
 /** Characters used in written Cantonese but essentially never in Mandarin. */
-const CANTONESE_MARKERS = /[唔喺嘅咗佢冇乜啲嘢哋嚟睇揾俾畀嗰咁噉㗎嘞喎]/;
-
-/** True if the text contains characters that only occur in written Cantonese. */
-export function looksCantonese(text: string): boolean {
-  return CANTONESE_MARKERS.test(text);
-}
-
 /**
  * The text to hand to the translator. Cantonese is normalised to Mandarin
  * first, whether the recogniser tagged it as Cantonese or the text itself
