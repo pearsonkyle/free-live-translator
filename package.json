@@ -15,7 +15,8 @@
     "models": "node scripts/fetch-models.mjs && node scripts/fetch-mt-model.mjs",
     "mt-eval": "node scripts/mt-eval.mjs",
     "e2e": "node scripts/e2e.mjs",
-    "soak": "node scripts/soak.mjs"
+    "soak": "node scripts/soak.mjs",
+    "screenshot": "node scripts/screenshot.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

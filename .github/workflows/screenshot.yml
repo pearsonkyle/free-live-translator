@@ -1,0 +1,54 @@
+name: README screenshot
+
+# Renders docs/images/app.png from the real build with both models loaded and
+# commits it to the branch the workflow runs on. Run it from the Actions tab
+# after a visible UI change.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-yrwn0a]
+    paths: [scripts/screenshot.mjs, .github/workflows/screenshot.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs') }}
+      - run: npm run models
+      - run: npm run build
+      # SenseVoice's own Mandarin and Cantonese sample clips, joined with pauses.
+      - name: Fetch sample speech
+        run: |
+          base=https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/test_wavs
+          curl -fsSL --retry 3 -o zh.wav "$base/zh.wav"
+          curl -fsSL --retry 3 -o yue.wav "$base/yue.wav"
+          ffmpeg -loglevel error -f lavfi -t 1.5 -i anullsrc=r=16000:cl=mono -i zh.wav -i yue.wav \
+            -filter_complex "[1:a]aresample=48000[a];[0:a]aresample=48000,asplit=3[s1][s2][s3];[2:a]aresample=48000[b];[s1][a][s2][b][s3]concat=n=5:v=0:a=1" \
+            -ac 1 -c:a pcm_s16le "$RUNNER_TEMP/speech.wav"
+      - run: npm run screenshot
+        env:
+          SCREENSHOT_WAV: ${{ runner.temp }}/speech.wav
+      - name: Commit the screenshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/images/app.png
+          git diff --cached --quiet && exit 0
+          git commit -m "Update README screenshot"
+          git push
