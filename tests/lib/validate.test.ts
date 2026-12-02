@@ -54,12 +54,8 @@ describe('parseWorkerRequest', () => {
     },
   );
 
-  it('accepts configure with a boolean', () => {
-    expect(parseWorkerRequest({ type: 'configure', noisy: true })).toEqual({
-      type: 'configure',
-      noisy: true,
-    });
-    expect(parseWorkerRequest({ type: 'configure', noisy: 'yes' })).toBeNull();
+  it('no longer accepts the removed noisy-place switch', () => {
+    expect(parseWorkerRequest({ type: 'configure', noisy: true })).toBeNull();
   });
 
   it('accepts flush and reset', () => {
@@ -154,6 +150,38 @@ describe('parseMtRequest', () => {
       text: '你好',
       direction: 'en-zh',
     });
+  });
+
+  it('accepts a Chinese target for English and a request to prepare it', () => {
+    expect(
+      parseMtRequest({
+        type: 'translate',
+        id: 4,
+        text: 'Hi',
+        direction: 'en-zh',
+        target: 'cantonese',
+      }),
+    ).toEqual({ type: 'translate', id: 4, text: 'Hi', direction: 'en-zh', target: 'cantonese' });
+    expect(parseMtRequest({ type: 'prepare', direction: 'en-zh' })).toEqual({
+      type: 'prepare',
+      direction: 'en-zh',
+    });
+  });
+
+  it('rejects an unknown target or preparation', () => {
+    expect(
+      parseMtRequest({ type: 'translate', id: 4, text: 'Hi', direction: 'en-zh', target: 'wuu' }),
+    ).toBeNull();
+    expect(
+      parseMtRequest({
+        type: 'translate',
+        id: 4,
+        text: '你好',
+        direction: 'zh-en',
+        target: 'mandarin',
+      }),
+    ).toBeNull();
+    expect(parseMtRequest({ type: 'prepare', direction: 'xx' })).toBeNull();
   });
 
   it('rejects bad input', () => {

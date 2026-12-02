@@ -1,5 +1,6 @@
 // End-to-end check of the production build in headless Chrome: loads both
-// models from the local preview server and turns a typed English sentence into Chinese.
+// models from the local preview server and turns a typed English sentence into
+// Chinese, in Simplified and then Hong Kong Traditional characters.
 // Needs `npm run models` and `npm run build` first. Run with: npm run e2e
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
@@ -58,6 +59,19 @@ try {
   console.log(await page.locator('.transcript .timing').innerText());
   if (!/[一-鿿]{2,}/.test(text)) {
     throw new Error(`Unexpected translation: ${text}`);
+  }
+
+  // Cantonese readers get the same sentence in Hong Kong Traditional characters
+  // (车 becomes 車), which loads the conversion tables in the translation worker.
+  await page.getByLabel('Translate my English into').selectOption('cantonese');
+  await page.getByLabel('Type English to show in Chinese').fill(SENTENCE);
+  await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
+  const newest = page.locator('.transcript li').first().locator('.text.shown');
+  await newest.waitFor({ timeout: 60_000 });
+  const traditional = (await newest.innerText()).trim();
+  console.log(`${SENTENCE} -> ${traditional} (Cantonese readers)`);
+  if (traditional === text || !/[一-鿿]{2,}/.test(traditional)) {
+    throw new Error(`Expected Traditional characters, got: ${traditional}`);
   }
   const offOrigin = await page.evaluate(() =>
     performance

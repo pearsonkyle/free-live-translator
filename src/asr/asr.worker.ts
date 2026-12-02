@@ -1,8 +1,8 @@
 import { parseWorkerRequest } from '../lib/validate';
 import { assembleParts, fetchVerified, type CacheLike } from '../models/downloader';
 import { MANIFEST_NAME, parseManifest, type ModelManifest } from '../models/manifest';
-import { Segmenter, type VadLike } from './segmenter';
-import { loadSherpa, vadSettingsFor, type VadSettings } from './sherpa';
+import { Segmenter } from './segmenter';
+import { DEFAULT_VAD_SETTINGS, loadSherpa } from './sherpa';
 import type { WorkerResponse } from './types';
 
 const CACHE_NAME = 'sherpa-models-v1';
@@ -26,8 +26,6 @@ function warnCacheFull(error: unknown): void {
 }
 
 let segmenter: Segmenter | null = null;
-let createVad: ((settings: VadSettings) => VadLike) | null = null;
-let noisy = false;
 let previews = true;
 let initStarted = false;
 
@@ -103,17 +101,11 @@ async function init(baseUrl: string, chineseOnly: boolean): Promise<void> {
       wasm: wasmFile.buffer,
       data: data.buffer,
     },
-    vadSettingsFor(false),
+    DEFAULT_VAD_SETTINGS,
     { chineseOnly },
   );
-  // The page may have asked for noisy-room mode before the engine finished loading.
-  const activeVad = noisy ? runtime.createVad(vadSettingsFor(true)) : runtime.vad;
-  if (noisy) {
-    runtime.vad.free?.();
-  }
-  createVad = runtime.createVad;
   segmenter = new Segmenter(
-    activeVad,
+    runtime.vad,
     runtime.recognizer,
     {
       onUtterance: post,
@@ -157,14 +149,6 @@ scope.onmessage = (event: MessageEvent<unknown>): void => {
             initStarted = false;
             fail(error);
           });
-        }
-        break;
-      case 'configure':
-        if (request.noisy !== noisy) {
-          noisy = request.noisy;
-          if (segmenter && createVad) {
-            segmenter.setVad(createVad(vadSettingsFor(noisy)));
-          }
         }
         break;
       case 'previews':

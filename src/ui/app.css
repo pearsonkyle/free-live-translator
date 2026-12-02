@@ -391,6 +391,30 @@ button.link {
   height: 1.25rem;
 }
 
+/* A labelled drop-down, such as "Translate my English into". */
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin: 0.25rem 0;
+}
+
+.choice select {
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+  /* Below 16px iOS zooms the page on focus and does not zoom back. */
+  font-size: max(16px, 1em);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: inherit;
+}
+
 /* Speech still in progress: shown above the transcript until it is finished. */
 .partial {
   display: grid;

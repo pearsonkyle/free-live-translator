@@ -112,7 +112,9 @@ With more speech detected, recognition improved too: SenseVoice CER with the
 background 10 dB below went from 44.6% to 21.3% at -45 dBFS and from 61.6% to
 21.9% at -55 dBFS. The cost: chatter from other tables, with nobody at the
 phone's table talking, now produces about 5 short lines a minute at -55 dBFS
-(none before); "Noisy place" cuts that to about 1.4 a minute. Steady noise and
+(none before). A "Noisy place" switch cut that to about 1.4 a minute in this
+test, but was removed in v0.11.0 because it did not work well at real tables.
+Steady noise and
 clatter alone never started a segment. Details in [quiet-voices.md](quiet-voices.md).
 
 ## Translation: Opus-MT

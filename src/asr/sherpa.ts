@@ -32,22 +32,6 @@ export const DEFAULT_VAD_SETTINGS: VadSettings = {
   maxSpeechSec: MAX_SPEECH_SEC,
 };
 
-/**
- * For noisy rooms: only confident speech opens a segment and it must last
- * longer, which ignores clatter and distant chatter at the cost of sometimes
- * missing quiet or very short speech.
- */
-export const NOISY_VAD_SETTINGS: VadSettings = {
-  threshold: 0.7,
-  minSilenceSec: 0.4,
-  minSpeechSec: 0.4,
-  maxSpeechSec: MAX_SPEECH_SEC,
-};
-
-export function vadSettingsFor(noisy: boolean): VadSettings {
-  return noisy ? NOISY_VAD_SETTINGS : DEFAULT_VAD_SETTINGS;
-}
-
 export interface SherpaRuntime {
   vad: VadLike;
   /** Creates another VAD with different settings; the caller frees the old one. */

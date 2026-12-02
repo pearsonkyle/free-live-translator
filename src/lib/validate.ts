@@ -12,6 +12,7 @@ import {
   type MtRequest,
   type MtResponse,
 } from '../mt/types';
+import { isChineseTarget } from '../mt/target';
 
 /** Longest audio message accepted by the worker (60 s at 16 kHz). */
 const MAX_AUDIO_SAMPLES = 16000 * 60;
@@ -73,8 +74,6 @@ export function parseWorkerRequest(msg: unknown): WorkerRequest | null {
       }
       return sentAt === undefined ? { type: 'audio', samples } : { type: 'audio', samples, sentAt };
     }
-    case 'configure':
-      return typeof msg['noisy'] === 'boolean' ? { type: 'configure', noisy: msg['noisy'] } : null;
     case 'previews':
       return typeof msg['enabled'] === 'boolean'
         ? { type: 'previews', enabled: msg['enabled'] }
@@ -158,15 +157,28 @@ export function parseMtRequest(msg: unknown): MtRequest | null {
     case 'init':
       return isSafeBaseUrl(msg['baseUrl']) ? { type: 'init', baseUrl: msg['baseUrl'] } : null;
     case 'translate': {
-      const { id, text, direction } = msg;
-      return isId(id) &&
-        typeof text === 'string' &&
-        text.length > 0 &&
-        text.length <= MAX_SOURCE_LENGTH &&
-        isDirection(direction)
-        ? { type: 'translate', id, text, direction }
+      const { id, text, direction, target } = msg;
+      if (
+        !isId(id) ||
+        typeof text !== 'string' ||
+        text.length === 0 ||
+        text.length > MAX_SOURCE_LENGTH ||
+        !isDirection(direction)
+      ) {
+        return null;
+      }
+      if (target === undefined) {
+        return { type: 'translate', id, text, direction };
+      }
+      // Only Chinese output has a choice of variety.
+      return direction === 'en-zh' && isChineseTarget(target)
+        ? { type: 'translate', id, text, direction, target }
         : null;
     }
+    case 'prepare':
+      return isDirection(msg['direction'])
+        ? { type: 'prepare', direction: msg['direction'] }
+        : null;
     default:
       return null;
   }

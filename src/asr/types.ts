@@ -6,8 +6,6 @@ export type WorkerRequest =
   | { type: 'init'; baseUrl: string; chineseOnly?: boolean }
   /** `sentAt` (Date.now() on the page) lets the worker see how far behind it is. */
   | { type: 'audio'; samples: Float32Array; sentAt?: number }
-  /** Switches between normal and noisy-room speech detection. */
-  | { type: 'configure'; noisy: boolean }
   /** Turns the words-so-far previews on or off (off saves battery). */
   | { type: 'previews'; enabled: boolean }
   | { type: 'flush' }

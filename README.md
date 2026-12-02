@@ -1,7 +1,8 @@
 # translation-website
 
 Offline Chinese (Mandarin + Cantonese) → English live translator, built as an
-installable iPhone PWA. See [PLAN.md](PLAN.md) for the full plan and phases.
+installable iPhone PWA, that can also turn your own English into Chinese. See
+[PLAN.md](PLAN.md) for the full plan and phases.
 
 Live site: https://pearsonkyle.github.io/translation-website/
 
@@ -29,11 +30,31 @@ own Mandarin and Cantonese sample clips (`npm run screenshot`, refreshed by the
   [Xenova/opus-mt-zh-en](https://huggingface.co/Xenova/opus-mt-zh-en/tree/39d480d52a9ea3065a1f117adfe4dbc55de10e6f),
   an 8-bit ONNX copy of [Helsinki-NLP/opus-mt-zh-en](https://huggingface.co/Helsinki-NLP/opus-mt-zh-en)
   (about 113 MB).
-- **Translation, English → Chinese** (for typed sentences):
+- **Translation, English → Chinese** (for typed sentences, and for your spoken
+  English when "Translate my English" is on; downloaded on first use, about 128 MB):
   [Xenova/opus-mt-en-zh](https://huggingface.co/Xenova/opus-mt-en-zh/tree/046f55aec303cdee3e0318604406d4df20f1e8ea),
   an 8-bit ONNX copy of [Helsinki-NLP/opus-mt-en-zh](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh).
 - Both translation models run with
   [transformers.js](https://github.com/huggingface/transformers.js).
+
+## Translate my English
+
+Pick **Mandarin** or **Cantonese** under "Translate my English into" and
+each English sentence you say is shown large in Chinese, with your English
+under it, so the people at the table can read it. The choice is remembered, also
+applies to typed English, and takes effect from the next sentence. It needs
+"Chinese only" off, since that setting stops English being recognised.
+
+- The English → Chinese model only writes standard Mandarin in Simplified
+  characters. Its Cantonese and Traditional target tags do not change that and
+  garble the output (`scripts/en-zh-eval.mjs`).
+- So **Cantonese** gives the same standard written Chinese in Hong Kong
+  Traditional characters (OpenCC's tables, about 100 KB, loaded only when
+  used), which is how Cantonese speakers in Hong Kong and overseas read formal
+  Chinese. It is not colloquial written Cantonese (佢哋, 係, 唔); that would
+  need a much larger model.
+- Cost: the 128 MB model is held in memory once the option is on, and each
+  English sentence takes a few hundred milliseconds of translation.
 
 Versions are pinned with SHA-256 checksums in
 [`scripts/fetch-models.mjs`](scripts/fetch-models.mjs) and
@@ -81,6 +102,7 @@ npm run lint     # ESLint + Prettier check
 npm run build    # type-check + production build to dist/
 npm run e2e      # headless Chrome check of the build (needs models + build)
 npm run mt-eval  # translate the 30-sentence fixture (see docs/mt-eval.md)
+node scripts/en-zh-eval.mjs  # English → Chinese with each target tag
 ```
 
 ## Deploy

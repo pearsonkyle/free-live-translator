@@ -53,7 +53,9 @@ passes over each 32 ms window, no extra model.
   picked up when it is loud enough: about 5 short lines a minute (often
   fragments such as "It." or "I.") with the chatter at -55 dBFS, against none
   before. When people at the table talk, the boost drops and this shrinks.
-- "Noisy place" with the boost: about 1.4 such lines a minute at -55 dBFS, while
-  still covering 92% of table speech at -55 dBFS with the background 10 dB below
-  (22% before the boost). Use it in a busy restaurant.
+- A "Noisy place" switch (stricter detection, mic noise suppression) cut that
+  to about 1.4 lines a minute at -55 dBFS in this test. It did not work well at
+  real tables and was removed in v0.11.0. The app now always uses the normal
+  detection settings, which keep short replies and quiet voices, and always
+  cuts rumble below 100 Hz. Stray lines from other tables remain possible.
 - The mixes are synthetic; levels on a real iPhone still need a device check.

@@ -12,10 +12,17 @@ import {
 import { languageLabel, needsTranslation, type LanguageCode } from '../asr/language';
 import type { ReadyMessage, UtteranceMessage, WorkerRequest } from '../asr/types';
 import type { CaptureHandle, CaptureOptions } from '../audio/capture';
-import { readChineseOnly, saveChineseOnly } from '../lib/preferences';
+import {
+  readChineseOnly,
+  readMyEnglish,
+  saveChineseOnly,
+  saveMyEnglish,
+  type MyEnglish,
+} from '../lib/preferences';
 import { safeLocalStorage, SessionMarker } from '../lib/sessionMarker';
 import { parseMtResponse, parseWorkerResponse } from '../lib/validate';
 import { prepareForTranslation } from '../mt/normalize';
+import { targetLang, type ChineseTarget } from '../mt/target';
 import { MAX_SOURCE_LENGTH, type MtReadyMessage, type MtRequest } from '../mt/types';
 import {
   EMPTY_STATS,
@@ -60,6 +67,8 @@ interface Row {
   /** Null for text typed into the test box. */
   utterance: UtteranceMessage | null;
   text: string;
+  /** Set for the user's English (typed or spoken): shown in this Chinese, large. */
+  toChinese: ChineseTarget | null;
   translation: Translation;
 }
 
@@ -188,10 +197,10 @@ function reducer(state: State, action: Action): State {
       return {
         ...state,
         stats: addTranslation(state.stats, action.translation),
-        // A typed row that failed ends any download shown for its model.
+        // An English row that failed ends any download shown for its model.
         reverseProgress:
           action.translation.status === 'failed' &&
-          state.rows.some((row) => row.id === action.id && row.utterance === null)
+          state.rows.some((row) => row.id === action.id && row.toChinese !== null)
             ? null
             : state.reverseProgress,
         rows: state.rows.map((row) =>
@@ -288,15 +297,15 @@ function TranslationLine({ translation }: { translation: Translation }): JSX.Ele
  * line do not redraw every line already on screen.
  */
 const TranscriptRow = memo(function TranscriptRow({ row }: { row: Row }): JSX.Element {
-  const { utterance, text, translation } = row;
+  const { utterance, text, toChinese, translation } = row;
   return (
     <li>
       <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
         {utterance ? languageLabel(utterance.lang) : 'Typed'}
       </span>
-      {utterance ? (
+      {toChinese === null ? (
         <>
-          <span className="text" lang={utterance.lang === 'en' ? 'en' : 'zh'}>
+          <span className="text" lang={utterance?.lang === 'en' ? 'en' : 'zh'}>
             {text}
           </span>
           <TranslationLine translation={translation} />
@@ -304,7 +313,7 @@ const TranscriptRow = memo(function TranscriptRow({ row }: { row: Row }): JSX.El
       ) : (
         <>
           {translation.status === 'done' ? (
-            <span className="text shown" lang="zh-Hans">
+            <span className="text shown" lang={targetLang(toChinese)}>
               {translation.text}
             </span>
           ) : (
@@ -331,8 +340,8 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   const [listeningSec, setListeningSec] = useState(0);
   const [copied, setCopied] = useState<'no' | 'yes' | 'failed'>('no');
   const [typed, setTyped] = useState('');
-  const [noisy, setNoisy] = useState(false);
-  const noisyRef = useRef(false);
+  const [myEnglish, setMyEnglish] = useState(() => readMyEnglish(safeLocalStorage()));
+  const myEnglishRef = useRef(myEnglish);
   const [chineseOnly, setChineseOnly] = useState(() => readChineseOnly(safeLocalStorage()));
   const chineseOnlyRef = useRef(chineseOnly);
   const [saver, setSaver] = useState(false);
@@ -417,28 +426,50 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
   }, [listening, marker]);
 
   /**
-   * Adds a transcript row. Heard Chinese is translated to English; typed text
-   * (no utterance) is translated to Chinese to show to someone.
+   * Adds a transcript row. Heard Chinese is translated to English. Typed text
+   * (no utterance), and heard English when "Translate my English" is on, is
+   * translated to Chinese to show to someone.
    */
   const addRow = useCallback((text: string, utterance: UtteranceMessage | null): void => {
     if (utterance) {
       partialMtIdRef.current = null; // a translation still running is for replaced words
     }
     const id = nextIdRef.current++;
-    const wantsTranslation = utterance === null || needsTranslation(utterance.lang);
+    const choice = myEnglishRef.current;
+    const toChinese: ChineseTarget | null =
+      utterance === null
+        ? choice === 'off'
+          ? 'mandarin'
+          : choice
+        : utterance.lang === 'en' && choice !== 'off'
+          ? choice
+          : null;
+    const wantsTranslation =
+      toChinese !== null || (utterance !== null && needsTranslation(utterance.lang));
     const canTranslate = mtReadyRef.current && text.length <= MAX_SOURCE_LENGTH;
     const translation: Translation = !wantsTranslation
       ? { status: 'none' }
       : canTranslate
         ? { status: 'pending' }
         : { status: 'unavailable' };
-    dispatch({ type: 'row', row: { id, utterance, text, translation } });
-    if (translation.status === 'pending') {
+    dispatch({ type: 'row', row: { id, utterance, text, toChinese, translation } });
+    if (translation.status !== 'pending') {
+      return;
+    }
+    if (toChinese === null && utterance) {
       mtRef.current?.postMessage({
         type: 'translate',
         id,
-        text: utterance ? prepareForTranslation(text, utterance.lang) : text,
-        direction: utterance ? 'zh-en' : 'en-zh',
+        text: prepareForTranslation(text, utterance.lang),
+        direction: 'zh-en',
+      });
+    } else if (toChinese !== null) {
+      mtRef.current?.postMessage({
+        type: 'translate',
+        id,
+        text,
+        direction: 'en-zh',
+        target: toChinese,
       });
     }
   }, []);
@@ -493,6 +524,9 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
         case 'ready':
           mtReadyRef.current = true;
           dispatch({ type: 'mtReady', ready: message });
+          if (myEnglishRef.current !== 'off') {
+            mt.postMessage({ type: 'prepare', direction: 'en-zh' });
+          }
           break;
         case 'translation':
           dispatch({
@@ -575,9 +609,6 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
       baseUrl: deps.baseUrl,
       chineseOnly: chineseOnlyRef.current,
     });
-    if (noisyRef.current) {
-      worker.postMessage({ type: 'configure', noisy: true });
-    }
     if (saverRef.current) {
       worker.postMessage({ type: 'previews', enabled: false });
     }
@@ -619,7 +650,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
             samples.buffer,
           ]);
         },
-        { onEnded, noisy: noisyRef.current },
+        { onEnded },
       );
       if (!mountedRef.current) {
         void capture.stop().catch(() => undefined);
@@ -649,10 +680,14 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
     [typed, addRow],
   );
 
-  const changeNoisy = useCallback((next: boolean): void => {
-    noisyRef.current = next;
-    setNoisy(next);
-    workerRef.current?.postMessage({ type: 'configure', noisy: next });
+  /** Takes effect from the next line; picking a language loads its model now. */
+  const changeMyEnglish = useCallback((next: MyEnglish): void => {
+    myEnglishRef.current = next;
+    setMyEnglish(next);
+    saveMyEnglish(safeLocalStorage(), next);
+    if (next !== 'off' && mtReadyRef.current) {
+      mtRef.current?.postMessage({ type: 'prepare', direction: 'en-zh' });
+    }
   }, []);
 
   /** Only before loading: the engine fixes its language when it starts. */
@@ -683,7 +718,7 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
         (globalThis as { crossOriginIsolated?: boolean }).crossOriginIsolated,
       ),
       inputSampleRate: state.inputSampleRate,
-      noisy,
+      myEnglish,
       chineseOnly,
       batterySaver: saver,
       ready: state.ready,
@@ -737,17 +772,29 @@ export function Spike({ deps }: { deps: SpikeDeps }): JSX.Element {
           )}
         </div>
 
-        <label className="toggle">
-          <input
-            type="checkbox"
-            checked={noisy}
-            disabled={state.status === 'starting' || listening}
+        <label className="choice">
+          Translate my English into
+          <select
+            value={myEnglish}
             onChange={(event) => {
-              changeNoisy(event.target.checked);
+              const value = event.target.value;
+              changeMyEnglish(value === 'mandarin' || value === 'cantonese' ? value : 'off');
             }}
-          />
-          Noisy place (background noise or music)
+          >
+            <option value="off">Off</option>
+            <option value="mandarin">Mandarin (Simplified)</option>
+            <option value="cantonese">Cantonese (Traditional)</option>
+          </select>
         </label>
+        {myEnglish !== 'off' && chineseOnly && (
+          <p className="hint">Turn off Chinese only, or English speech is not recognised.</p>
+        )}
+        {myEnglish === 'cantonese' && (
+          <p className="hint">
+            Written Chinese in Hong Kong characters, which Cantonese speakers read; not spoken-style
+            Cantonese.
+          </p>
+        )}
         <label className="toggle">
           <input
             type="checkbox"

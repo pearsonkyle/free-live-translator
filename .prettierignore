@@ -7,3 +7,4 @@ PLAN.md
 .cache
 public/sherpa
 public/mt
+src/mt/hantData.ts

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { micConstraints, startCapture } from '../../src/audio/capture';
+import { MIC_CONSTRAINTS, startCapture } from '../../src/audio/capture';
 
 class FakeNode {
   connect<T>(next: T): T {
@@ -126,21 +126,13 @@ describe('startCapture interruptions', () => {
   });
 });
 
-describe('startCapture noisy place mode', () => {
+describe('startCapture microphone settings', () => {
   const requested = (): unknown => getUserMedia.mock.calls.at(-1)?.[0];
 
-  it('leaves the audio untouched by default', async () => {
+  it('asks for raw audio and always cuts low rumble', async () => {
     const handle = await startCapture(() => undefined);
-    expect(requested()).toEqual({ audio: micConstraints(false) });
-    expect(micConstraints(false).noiseSuppression).toBe(false);
-    expect(lastContext().filters).toHaveLength(0);
-    await handle.stop();
-  });
-
-  it('asks for noise suppression and cuts low rumble when noisy', async () => {
-    const handle = await startCapture(() => undefined, { noisy: true });
-    expect(requested()).toEqual({ audio: micConstraints(true) });
-    expect(micConstraints(true).noiseSuppression).toBe(true);
+    expect(requested()).toEqual({ audio: MIC_CONSTRAINTS });
+    expect(MIC_CONSTRAINTS.noiseSuppression).toBe(false);
     expect(lastContext().filters).toEqual([
       expect.objectContaining({ type: 'highpass', frequency: { value: 100 } }),
     ]);

@@ -1,14 +1,22 @@
+import type { ChineseTarget } from './target';
+
 /** Longest text accepted for one translation request. */
 export const MAX_SOURCE_LENGTH = 2000;
 
-/** zh-en translates what is heard; en-zh translates what the user types to show someone. */
+/**
+ * zh-en translates Chinese that is heard; en-zh translates the user's English,
+ * typed or spoken, to show someone.
+ */
 export const DIRECTIONS = ['zh-en', 'en-zh'] as const;
 export type Direction = (typeof DIRECTIONS)[number];
 
 /** Messages from the page to the translation worker. */
 export type MtRequest =
   | { type: 'init'; baseUrl: string }
-  | { type: 'translate'; id: number; text: string; direction: Direction };
+  /** `target` picks Mandarin or Cantonese output; only for en-zh (default Mandarin). */
+  | { type: 'translate'; id: number; text: string; direction: Direction; target?: ChineseTarget }
+  /** Loads a direction's model ahead of its first use (downloads it if needed). */
+  | { type: 'prepare'; direction: Direction };
 
 export interface MtReadyMessage {
   type: 'ready';

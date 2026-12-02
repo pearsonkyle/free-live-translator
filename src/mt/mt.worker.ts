@@ -4,6 +4,7 @@ import { modelBytes, parseMtManifest, type MtManifest } from '../models/mtManife
 import { createManifestFetch } from './modelFetch';
 import { createOfflineTranslator, type Translate } from './offline';
 import { TranslationQueue } from './queue';
+import type { ChineseTarget } from './target';
 import type { Direction, MtResponse } from './types';
 
 const CACHE_NAME = 'mt-models-v1';
@@ -30,7 +31,16 @@ function warnCacheFull(error: unknown): void {
 
 let queue: TranslationQueue | null = null;
 /** Which way each queued request translates, by request id. */
-const directions = new Map<number, Direction>();
+const directions = new Map<number, { direction: Direction; target?: ChineseTarget }>();
+/** Set once English to Chinese has been asked for, so it can be loaded ahead of use. */
+let reverseTranslator: (() => Promise<Translate>) | null = null;
+let prepareRequested = false;
+
+/** Hong Kong Traditional characters, loaded only if Cantonese output is used. */
+async function toCantonese(text: string): Promise<string> {
+  const { toHongKong } = await import('./hant');
+  return toHongKong(text);
+}
 let initStarted = false;
 
 async function openCache(): Promise<Cache | null> {
@@ -122,10 +132,11 @@ async function init(baseUrl: string): Promise<void> {
   const manifest = await loadManifest(baseUrl, cache);
   const forward = await loadTranslator('zh-en', manifest, baseUrl, cache);
 
-  // English to Chinese is only needed when the user types, so its 128 MB model
-  // is downloaded and held in memory from the first such request onwards.
+  // English to Chinese is only needed when the user types or turns on
+  // "Translate my English", so its 128 MB model is downloaded and held in
+  // memory from the first such request onwards.
   let reverse: Promise<Translate> | null = null;
-  const reverseTranslator = (): Promise<Translate> => {
+  reverseTranslator = (): Promise<Translate> => {
     reverse ??= loadTranslator('en-zh', manifest, baseUrl, cache).then(
       (result) => result.translate,
       (error: unknown) => {
@@ -138,10 +149,13 @@ async function init(baseUrl: string): Promise<void> {
 
   queue = new TranslationQueue(
     async (text, id) => {
-      const direction = directions.get(id) ?? 'zh-en';
+      const { direction, target } = directions.get(id) ?? { direction: 'zh-en' };
       directions.delete(id);
-      const translate = direction === 'zh-en' ? forward.translate : await reverseTranslator();
-      return translate(text);
+      if (direction === 'zh-en' || !reverseTranslator) {
+        return forward.translate(text);
+      }
+      const chinese = await (await reverseTranslator())(text);
+      return target === 'cantonese' ? toCantonese(chinese) : chinese;
     },
     {
       onResult: (id, text, ms) => {
@@ -156,11 +170,26 @@ async function init(baseUrl: string): Promise<void> {
       },
     },
   );
+  if (prepareRequested) {
+    prepareReverse();
+  }
   post({
     type: 'ready',
     loadMs: performance.now() - t0,
     modelBytes: forward.bytes,
     fromCache: forward.fromCache,
+  });
+}
+
+/**
+ * Loads English to Chinese ahead of its first use. A failure here is not
+ * fatal: Chinese to English still works, and the next English line retries.
+ */
+function prepareReverse(): void {
+  prepareRequested = true;
+  reverseTranslator?.().catch((error: unknown) => {
+    console.warn('English to Chinese model did not load; it will retry on next use.', error);
+    post({ type: 'progress', direction: 'en-zh', loaded: 0, total: 0 }); // ends the progress line
   });
 }
 
@@ -186,10 +215,20 @@ scope.onmessage = (event: MessageEvent<unknown>): void => {
       break;
     case 'translate':
       if (queue) {
-        directions.set(request.id, request.direction);
+        directions.set(
+          request.id,
+          request.target === undefined
+            ? { direction: request.direction }
+            : { direction: request.direction, target: request.target },
+        );
         queue.enqueue(request.id, request.text);
       } else {
         post({ type: 'error', id: request.id, message: 'Translation model is not loaded' });
+      }
+      break;
+    case 'prepare':
+      if (request.direction === 'en-zh') {
+        prepareReverse();
       }
       break;
   }
