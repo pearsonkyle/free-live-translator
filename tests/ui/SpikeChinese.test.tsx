@@ -1,0 +1,127 @@
+import { act, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { WorkerRequest } from '../../src/asr/types';
+import { LocaleContext } from '../../src/i18n/context';
+import type { Locale } from '../../src/i18n/locale';
+import type { MtRequest } from '../../src/mt/types';
+import { Spike, type SpikeDeps, type WorkerLike } from '../../src/ui/Spike';
+
+class FakeWorker<T = WorkerRequest> implements WorkerLike<T> {
+  onmessage: ((event: MessageEvent<unknown>) => void) | null = null;
+  onerror: ((event: ErrorEvent) => void) | null = null;
+  sent: T[] = [];
+  postMessage(message: T): void {
+    this.sent.push(message);
+  }
+  terminate(): void {
+    // nothing to release
+  }
+  emit(data: unknown): void {
+    act(() => {
+      this.onmessage?.(new MessageEvent('message', { data }));
+    });
+  }
+}
+
+const READY = {
+  type: 'ready',
+  loadMs: 3000,
+  downloadMs: 2000,
+  initMs: 1000,
+  heapBytes: 512 * 1048576,
+  modelBytes: 252 * 1048576,
+  fromCache: true,
+  version: '1.12.20',
+};
+
+function renderIn(locale: Locale): { worker: FakeWorker; mt: FakeWorker<MtRequest> } {
+  const worker = new FakeWorker();
+  const mt = new FakeWorker<MtRequest>();
+  const deps: SpikeDeps = {
+    createWorker: () => worker,
+    createMtWorker: () => mt,
+    startCapture: () => Promise.resolve({ inputSampleRate: 48000, stop: () => Promise.resolve() }),
+    baseUrl: '/sherpa/',
+    mtBaseUrl: '/mt/',
+  };
+  render(
+    <LocaleContext value={locale}>
+      <Spike deps={deps} />
+    </LocaleContext>,
+  );
+  return { worker, mt };
+}
+
+describe('Spike in Chinese', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('shows controls, status and transcript labels in Traditional Chinese', async () => {
+    const { worker } = renderIn('zh-Hant');
+    expect(screen.getByRole('heading', { name: '即時測試' })).toBeInTheDocument();
+    expect(screen.getByLabelText(/只限中文/)).toBeInTheDocument();
+    expect(screen.getByText(/首次載入/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '載入模型' }));
+    worker.emit(READY);
+    expect(screen.getByText(/來自快取/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '開始收聽' }));
+    expect(screen.getByText(/等待說話/)).toBeInTheDocument();
+    worker.emit({ type: 'speech', active: true });
+    expect(screen.getByText(/正在聽到說話/)).toBeInTheDocument();
+    worker.emit({
+      type: 'utterance',
+      text: '呢几个字',
+      lang: 'yue',
+      startSec: 0,
+      durationSec: 3,
+      decodeMs: 600,
+      rtf: 0.2,
+    });
+    expect(screen.getByText('粵語')).toBeInTheDocument();
+    expect(screen.getByText('沒有翻譯（模型未載入）')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '停止' })).toBeInTheDocument();
+  });
+
+  it('shows the typing box and translation status in Simplified Chinese', async () => {
+    const { mt } = renderIn('zh-Hans');
+    await userEvent.click(screen.getByRole('button', { name: '加载模型' }));
+    expect(screen.getByText('翻译模型：正在启动…')).toBeInTheDocument();
+    mt.emit({ type: 'ready', loadMs: 4000, modelBytes: 1, fromCache: false });
+    expect(screen.getByText('翻译已就绪')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('输入英文，显示为中文'), 'Hello');
+    await userEvent.click(screen.getByRole('button', { name: '显示中文' }));
+    expect(screen.getByText('正在翻译…')).toBeInTheDocument();
+    expect(screen.getByText('输入')).toBeInTheDocument();
+  });
+
+  it('shows the English to Chinese option in Chinese', async () => {
+    renderIn('zh-Hant');
+    const select = screen.getByRole('combobox', { name: /把我的英語翻譯成/ });
+    expect(screen.getByRole('option', { name: '粵語（繁體字）' })).toBeInTheDocument();
+    await userEvent.selectOptions(select, 'cantonese');
+    expect(screen.getByText(/粵語使用者可以閱讀/)).toBeInTheDocument();
+    expect(screen.queryByText(/嘈雜|noisy/i)).toBeNull();
+  });
+
+  it('labels microphone errors in Chinese', async () => {
+    const worker = new FakeWorker();
+    const deps: SpikeDeps = {
+      createWorker: () => worker,
+      createMtWorker: () => new FakeWorker<MtRequest>(),
+      startCapture: () => Promise.reject(new Error('Permission denied')),
+      baseUrl: '/sherpa/',
+      mtBaseUrl: '/mt/',
+    };
+    render(
+      <LocaleContext value="zh-Hans">
+        <Spike deps={deps} />
+      </LocaleContext>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: '加载模型' }));
+    worker.emit(READY);
+    await userEvent.click(screen.getByRole('button', { name: '开始收听' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('麦克风：Permission denied');
+  });
+});
