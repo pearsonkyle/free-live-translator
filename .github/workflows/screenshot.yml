@@ -5,9 +5,6 @@ name: README screenshot
 # after a visible UI change.
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-yrwn0a]
-    paths: [scripts/screenshot.mjs, .github/workflows/screenshot.yml]
 
 permissions:
   contents: write
