@@ -8,9 +8,9 @@ import {
 
 describe('parseWorkerRequest', () => {
   it('accepts init with a safe base URL', () => {
-    expect(parseWorkerRequest({ type: 'init', baseUrl: '/translation-website/sherpa/' })).toEqual({
+    expect(parseWorkerRequest({ type: 'init', baseUrl: '/free-live-translator/sherpa/' })).toEqual({
       type: 'init',
-      baseUrl: '/translation-website/sherpa/',
+      baseUrl: '/free-live-translator/sherpa/',
     });
   });
 
@@ -18,14 +18,14 @@ describe('parseWorkerRequest', () => {
     expect(
       parseWorkerRequest({
         type: 'init',
-        baseUrl: '/translation-website/sherpa/',
+        baseUrl: '/free-live-translator/sherpa/',
         chineseOnly: true,
       }),
-    ).toEqual({ type: 'init', baseUrl: '/translation-website/sherpa/', chineseOnly: true });
+    ).toEqual({ type: 'init', baseUrl: '/free-live-translator/sherpa/', chineseOnly: true });
     expect(
       parseWorkerRequest({
         type: 'init',
-        baseUrl: '/translation-website/sherpa/',
+        baseUrl: '/free-live-translator/sherpa/',
         chineseOnly: 'yes',
       }),
     ).toBeNull();
@@ -140,9 +140,9 @@ describe('parseWorkerResponse', () => {
 
 describe('parseMtRequest', () => {
   it('accepts init and translate', () => {
-    expect(parseMtRequest({ type: 'init', baseUrl: '/translation-website/mt/' })).toEqual({
+    expect(parseMtRequest({ type: 'init', baseUrl: '/free-live-translator/mt/' })).toEqual({
       type: 'init',
-      baseUrl: '/translation-website/mt/',
+      baseUrl: '/free-live-translator/mt/',
     });
     expect(parseMtRequest({ type: 'translate', id: 3, text: '你好', direction: 'en-zh' })).toEqual({
       type: 'translate',

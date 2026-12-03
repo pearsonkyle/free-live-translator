@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
 const PORT = 4173;
-const URL = `http://localhost:${String(PORT)}/translation-website/`;
+const URL = `http://localhost:${String(PORT)}/free-live-translator/`;
 const SENTENCE = 'Hello, where is the train station?';
 
 const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {

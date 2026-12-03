@@ -7,7 +7,7 @@ const root = resolve(__dirname, '../..');
 
 describe('PWA config', () => {
   it('serves from the GitHub Pages repo subpath', () => {
-    expect(BASE_PATH).toBe('/translation-website/');
+    expect(BASE_PATH).toBe('/free-live-translator/');
   });
 
   it('opens standalone, scoped to the base path', () => {
@@ -44,8 +44,8 @@ describe('index.html', () => {
 
 describe('resolveBasePath', () => {
   it('defaults to the GitHub Pages subpath', () => {
-    expect(resolveBasePath(undefined)).toBe('/translation-website/');
-    expect(resolveBasePath('')).toBe('/translation-website/');
+    expect(resolveBasePath(undefined)).toBe('/free-live-translator/');
+    expect(resolveBasePath('')).toBe('/free-live-translator/');
   });
 
   it('accepts root for hosts that serve from /', () => {

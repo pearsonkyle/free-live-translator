@@ -1,19 +1,36 @@
-// Takes the README screenshot of the real app: the production build with both
+// Takes the README screenshots of the real app: the production build with both
 // models loaded, listening to a recorded Chinese clip through Chrome's fake
-// microphone, plus one typed English sentence shown in Chinese.
+// microphone, plus one typed English sentence shown in Chinese (app.png); the
+// settings sheet (settings.png); the voices with the Mandarin voice downloaded
+// (voices.png); and the main screen in Traditional Chinese (app-zh-hant.png).
 // Needs `npm run models`, `npm run build` and a 16-bit WAV clip.
 // Run with: SCREENSHOT_WAV=clip.wav npm run screenshot
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const PORT = 4174;
-const URL = `http://localhost:${String(PORT)}/translation-website/`;
+const URL = `http://localhost:${String(PORT)}/free-live-translator/`;
 const SENTENCE = 'Where is the train station?';
 const LINES_WANTED = 2;
 const OUTPUT = resolve(process.env.SCREENSHOT_OUT ?? 'docs/images/app.png');
 const WAV = process.env.SCREENSHOT_WAV;
+
+/** Waits for the settings sheet's open or close animation to finish. */
+async function settled(page) {
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().map((animation) => animation.finished)),
+  );
+  await page.waitForTimeout(300);
+}
+
+/** Path of an extra screenshot, saved next to the main one. */
+function shot(name) {
+  const path = resolve(dirname(OUTPUT), name);
+  console.log(`Saving ${path}`);
+  return path;
+}
 
 if (!WAV || !existsSync(WAV)) {
   console.error('Set SCREENSHOT_WAV to a WAV file of Chinese speech.');
@@ -79,8 +96,27 @@ try {
     undefined,
     { timeout: 300_000 },
   );
-  await page.getByRole('button', { name: 'Start listening' }).click();
 
+  // Settings: the top of the sheet, then the voices with the Mandarin voice downloaded.
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const sheet = page.locator('.sheet-body');
+  await sheet.waitFor();
+  await page
+    .getByLabel('Translate my English into')
+    .selectOption({ label: 'Mandarin (Simplified)' });
+  await settled(page);
+  await page.screenshot({ path: shot('settings.png') });
+  await page.getByRole('button', { name: 'Download Huayan' }).click();
+  await page.getByRole('button', { name: 'Delete Huayan' }).waitFor({ timeout: 300_000 });
+  await page.getByRole('heading', { name: 'Voices' }).evaluate((heading) => {
+    heading.scrollIntoView({ block: 'start' });
+  });
+  await settled(page);
+  await page.screenshot({ path: shot('voices.png') });
+  await page.getByRole('button', { name: 'Close' }).click();
+  await settled(page);
+
+  await page.getByRole('button', { name: 'Start listening' }).click();
   // Wait for spoken lines whose English translation has arrived.
   await page.waitForFunction(
     (wanted) => document.querySelectorAll('.transcript li .english:not(.note)').length >= wanted,
@@ -103,6 +139,16 @@ try {
   }
   await page.screenshot({ path: OUTPUT, fullPage: true });
   console.log(`Saved ${OUTPUT}`);
+
+  // The same screen with the interface in Traditional Chinese.
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: '繁體中文' }).click();
+  await page.getByRole('button', { name: '關閉' }).click();
+  await settled(page);
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
+  await page.screenshot({ path: shot('app-zh-hant.png'), fullPage: true });
 } catch (error) {
   failed = true;
   console.error(error);

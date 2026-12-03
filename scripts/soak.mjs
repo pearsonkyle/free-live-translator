@@ -9,7 +9,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
 const PORT = 4174;
-const URL = `http://localhost:${String(PORT)}/translation-website/`;
+const URL = `http://localhost:${String(PORT)}/free-live-translator/`;
 const TRANSLATIONS = Number(process.env.SOAK_TRANSLATIONS ?? 0);
 const MINUTES = Number(process.env.SOAK_MINUTES ?? 0);
 const WAV = process.env.SOAK_WAV;

@@ -1,6 +1,6 @@
 import type { ManifestOptions } from 'vite-plugin-pwa';
 
-export const DEFAULT_BASE_PATH = '/translation-website/';
+export const DEFAULT_BASE_PATH = '/free-live-translator/';
 
 const SAFE_PATH = /^\/(?:[A-Za-z0-9._~-]+\/)*$/;
 
@@ -32,7 +32,7 @@ export const THEME_COLOR = '#0f172a';
 export const pwaManifest: Partial<ManifestOptions> = {
   name: 'Live Translator',
   short_name: 'Translator',
-  description: 'Offline Chinese (Mandarin and Cantonese) to English live translation.',
+  description: 'Free, offline live translation between Chinese (Mandarin and Cantonese) and English.',
   lang: 'en',
   display: 'standalone',
   // Phones in either orientation, tablets and desktops all get a layout.

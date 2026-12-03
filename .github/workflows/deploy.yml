@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
-      CLOUDFLARE_PROJECT: translation-website
+      CLOUDFLARE_PROJECT: free-live-translator
     steps:
       - if: env.HAS_CLOUDFLARE != 'true'
         run: echo "Cloudflare secrets not set; skipping Cloudflare Pages deploy."
