@@ -95,6 +95,8 @@ export interface Messages {
   voiceEngineNote: (mb: string) => string;
   voiceLanguages: { en: string; mandarin: string; cantonese: string };
   voiceGenders: { female: string; male: string };
+  /** A voice's language and gender, such as "Mandarin, female". */
+  voiceKind: (language: string, gender: string) => string;
   voiceSize: (mb: string) => string;
   voiceSlowNote: string;
   voiceStored: string;
@@ -231,6 +233,7 @@ const en: Messages = {
   voiceEngineNote: (mb) => `The first voice also downloads the ${mb} MB voice engine.`,
   voiceLanguages: { en: 'English', mandarin: 'Mandarin', cantonese: 'Cantonese' },
   voiceGenders: { female: 'female', male: 'male' },
+  voiceKind: (language, gender) => `${language}, ${gender}`,
   voiceSize: (mb) => `${mb} MB`,
   voiceSlowNote:
     'Slow: about 3 seconds of work per second of speech, and about 260 MB of memory while in use.',
@@ -355,6 +358,7 @@ const zhHans: Messages = {
   voiceEngineNote: (mb) => `首次下载语音时，还会下载 ${mb} MB 的语音引擎。`,
   voiceLanguages: { en: '英语', mandarin: '普通话', cantonese: '粤语' },
   voiceGenders: { female: '女声', male: '男声' },
+  voiceKind: (language, gender) => `${language}，${gender}`,
   voiceSize: (mb) => `${mb} MB`,
   voiceSlowNote: '较慢：每秒语音约需 3 秒生成，使用时约占 260 MB 内存。',
   voiceStored: '已在本设备上',
@@ -475,6 +479,7 @@ const zhHant: Messages = {
   voiceEngineNote: (mb) => `首次下載語音時，還會下載 ${mb} MB 的語音引擎。`,
   voiceLanguages: { en: '英語', mandarin: '普通話', cantonese: '粵語' },
   voiceGenders: { female: '女聲', male: '男聲' },
+  voiceKind: (language, gender) => `${language}，${gender}`,
   voiceSize: (mb) => `${mb} MB`,
   voiceSlowNote: '較慢：每秒語音約需 3 秒生成，使用時約佔 260 MB 記憶體。',
   voiceStored: '已在本裝置上',
