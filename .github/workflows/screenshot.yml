@@ -1,6 +1,6 @@
 name: README screenshot
 
-# Renders docs/images/app.png from the real build with both models loaded and
+# Renders the docs/images screenshots from the real build with both models loaded and
 # commits it to the branch the workflow runs on. Run it from the Actions tab
 # after a visible UI change.
 on:
@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/images/app.png
+          git add docs/images/*.png
           git diff --cached --quiet && exit 0
           git commit -m "Update README screenshot"
           git push

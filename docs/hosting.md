@@ -1,7 +1,7 @@
 # Hosting notes
 
-Primary host: GitHub Pages at `https://pearsonkyle.github.io/translation-website/`.
-Optional second host: Cloudflare Pages at `https://translation-website.pages.dev/`.
+Primary host: GitHub Pages at `https://pearsonkyle.github.io/free-live-translator/`.
+Optional second host: Cloudflare Pages at `https://free-live-translator.pages.dev/`.
 Both deploy from `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Cloudflare Pages setup
@@ -14,7 +14,7 @@ The `deploy-cloudflare` job is skipped until both repository secrets exist:
 3. GitHub → Settings → Secrets and variables → Actions → add
    `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-The job builds with `BASE_PATH=/`, creates the `translation-website` Pages
+The job builds with `BASE_PATH=/`, creates the `free-live-translator` Pages
 project if it does not exist, and deploys `dist/`. Cloudflare honours
 `public/_headers`, so the site there is cross-origin isolated.
 
@@ -22,7 +22,7 @@ project if it does not exist, and deploys `dist/`. Cloudflare honours
 
 GitHub Pages serves project sites under `/<repo>/`; Cloudflare serves from `/`.
 `BASE_PATH` in `src/config/pwa.ts` is the single source of truth (default
-`/translation-website/`, override with the `BASE_PATH` env var at build time);
+`/free-live-translator/`, override with the `BASE_PATH` env var at build time);
 Vite `base`, the PWA `start_url`/`scope` and the Workbox navigate fallback all
 derive from it.
 

@@ -63,12 +63,12 @@ function setup(): {
   const deps: SpikeDeps = {
     createWorker: () => worker,
     createMtWorker: () => mt,
-    mtBaseUrl: '/translation-website/mt/',
+    mtBaseUrl: '/free-live-translator/mt/',
     startCapture: (onFrame) => {
       frames.push = onFrame;
       return Promise.resolve({ inputSampleRate: 48000, stop });
     },
-    baseUrl: '/translation-website/sherpa/',
+    baseUrl: '/free-live-translator/sherpa/',
   };
   return { worker, mt, deps, frames, stop };
 }
@@ -96,10 +96,10 @@ describe('Spike', () => {
     });
     expect(worker.sent[0]).toEqual({
       type: 'init',
-      baseUrl: '/translation-website/sherpa/',
+      baseUrl: '/free-live-translator/sherpa/',
       chineseOnly: false,
     });
-    expect(mt.sent[0]).toEqual({ type: 'init', baseUrl: '/translation-website/mt/' });
+    expect(mt.sent[0]).toEqual({ type: 'init', baseUrl: '/free-live-translator/mt/' });
     expect(screen.queryByRole('button', { name: /download models/i })).toBeNull();
     worker.emit(READY);
     expect(screen.getByRole('button', { name: /start listening/i })).toBeEnabled();
@@ -156,7 +156,7 @@ describe('Spike', () => {
     render(<Spike deps={deps} />);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     expect(worker.sent).toEqual([
-      { type: 'init', baseUrl: '/translation-website/sherpa/', chineseOnly: false },
+      { type: 'init', baseUrl: '/free-live-translator/sherpa/', chineseOnly: false },
     ]);
     worker.emit({
       type: 'progress',
@@ -264,7 +264,7 @@ describe('Spike', () => {
     const { mt, deps } = setup();
     render(<Spike deps={deps} />);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
-    expect(mt.sent).toEqual([{ type: 'init', baseUrl: '/translation-website/mt/' }]);
+    expect(mt.sent).toEqual([{ type: 'init', baseUrl: '/free-live-translator/mt/' }]);
     mt.emit({ type: 'progress', direction: 'zh-en', loaded: 64 * 1048576, total: 128 * 1048576 });
     expect(screen.getByText(/translation model: 64 of 128 MB/i)).toBeInTheDocument();
     mt.emit(MT_READY);
@@ -522,7 +522,7 @@ describe('Spike', () => {
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     expect(first.worker.sent[0]).toEqual({
       type: 'init',
-      baseUrl: '/translation-website/sherpa/',
+      baseUrl: '/free-live-translator/sherpa/',
       chineseOnly: true,
     });
     // Not while the engine is loading.
@@ -559,7 +559,7 @@ describe('Spike', () => {
     expect(workers[0]?.terminated).toBe(true);
     expect(workers[1]?.sent[0]).toEqual({
       type: 'init',
-      baseUrl: '/translation-website/sherpa/',
+      baseUrl: '/free-live-translator/sherpa/',
       chineseOnly: true,
     });
     // The translation model stays loaded.
@@ -749,7 +749,7 @@ describe('Spike', () => {
     await userEvent.click(toggle);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
     expect(worker.sent).toEqual([
-      { type: 'init', baseUrl: '/translation-website/sherpa/', chineseOnly: false },
+      { type: 'init', baseUrl: '/free-live-translator/sherpa/', chineseOnly: false },
       { type: 'previews', enabled: false },
     ]);
     await userEvent.click(toggle);

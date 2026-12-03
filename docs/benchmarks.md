@@ -1,10 +1,17 @@
 # Benchmarks
 
-Measured accuracy of the speech detection and speech recognition the app ships,
-and of the alternatives that were tried. All numbers come from the evaluations
-written up in [asr-eval.md](asr-eval.md), [quiet-voices.md](quiet-voices.md) and
-[mt-eval.md](mt-eval.md); scripts and raw outputs are in the project's
-`asr-eval/` folder. Nothing on this page was re-run for it.
+Measured accuracy and speed of the speech detection, speech recognition,
+translation and voices the app ships, and of the alternatives that were tried.
+All numbers come from the evaluations written up in [asr-eval.md](asr-eval.md),
+[quiet-voices.md](quiet-voices.md), [mt-eval.md](mt-eval.md) and
+[tts.md](tts.md); scripts and raw outputs are in the project's `asr-eval/` and
+`tts-eval/` folders. Nothing on this page was re-run for it.
+
+- [Speech recognition](#speech-recognition-sensevoice-small)
+- [Speech detection](#speech-detection-silero-vad)
+- [Translation](#translation-opus-mt)
+- [Reading aloud](#reading-aloud-text-to-speech)
+- [Downloads and memory](#downloads-and-memory)
 
 ## Test set and limits
 
@@ -160,3 +167,53 @@ everyday sentences, judged by one reviewer (not a formal metric):
 | Cantonese held-out, normalised (10) | 6             | 3            | 1     |
 
 About 120 to 300 ms per sentence. Details in [mt-eval.md](mt-eval.md).
+
+English to Chinese (`Xenova/opus-mt-en-zh`) was checked on 15 dinner-table
+sentences for which target tag to send, not scored for accuracy; see
+[mt-eval.md](mt-eval.md#english-to-chinese-target-tags-2026-12-02).
+
+## Reading aloud: text to speech
+
+The four voices offered in Settings → Voices, run in the app's sherpa-onnx
+1.12.20 WebAssembly build on one thread (4-core cloud CPU, December 2026).
+Speed is seconds of computing per second of speech (below 1 is faster than
+real time). Clarity is how often the app's own recogniser misheard the voice:
+characters wrong for Chinese, words wrong for English. Lower is better.
+
+| Voice   | Speaks    | Download | Memory while loaded | Speed     | Clarity (error) |
+| ------- | --------- | -------- | ------------------- | --------- | --------------- |
+| Huayan  | Mandarin  | 62 MB    | 139–153 MB          | 0.33–0.35 | 4.4%            |
+| Xiaomai | Cantonese | 109 MB   | 258 MB              | 2.7–2.8   | 15–21%          |
+| Lessac  | English   | 18 MB    | 53–79 MB            | 0.45–0.51 | 2.3%            |
+| Ryan    | English   | 18 MB    | 53–75 MB            | 0.46      | 2.3%            |
+
+- Loading a voice takes about 2 s; a Piper voice (Huayan, Lessac, Ryan) then
+  starts a sentence in 0.5 to 1 s. Xiaomai takes about 6 s for a 2 s
+  sentence.
+- Xiaomai's two error figures are for colloquial Cantonese and for the app's
+  own output (standard written Chinese in Hong Kong characters); part of the
+  error is the recogniser, which gets 5.7% wrong on recorded Cantonese.
+- On an iPhone, Huayan sounded good and Xiaomai noticeably less natural
+  (one listener, December 2026). Xiaomai is the only offline Cantonese voice
+  sherpa-onnx offers.
+- Fifteen voices were compared; the full table is in [tts.md](tts.md#how-the-voices-were-chosen).
+
+## Downloads and memory
+
+| Part                                | Download  | When                  |
+| ----------------------------------- | --------- | --------------------- |
+| Speech detection and recognition    | 240 MB    | first visit           |
+| Chinese to English translation      | 113 MB    | first visit           |
+| English to Chinese translation      | 128 MB    | first time it is used |
+| Hong Kong character tables (OpenCC) | 0.1 MB    | first Cantonese use   |
+| Voice engine                        | 11 MB     | with the first voice  |
+| Each voice                          | 18–109 MB | when you download it  |
+
+- Every download is split into 20 MiB parts that are checked by SHA-256 and
+  kept in the browser's storage; an interrupted download resumes where it
+  stopped (v0.13.0).
+- The speech engine reserves 512 to 600 MB of WebAssembly memory. Only one
+  voice is in memory at a time, and it is unloaded after 3 minutes unused.
+- Launching with everything already stored took about 4 to 5 s in desktop
+  Chrome, from the app's own diagnostics (Settings → Models and
+  diagnostics).

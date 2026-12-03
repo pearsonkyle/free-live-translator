@@ -31,7 +31,7 @@ function isText(value: unknown): value is string {
   return typeof value === 'string' && value.length <= MAX_TEXT_LENGTH;
 }
 
-/** A same-origin absolute directory path such as "/translation-website/sherpa/". */
+/** A same-origin absolute directory path such as "/free-live-translator/sherpa/". */
 export function isSafeBaseUrl(value: unknown): value is string {
   return (
     typeof value === 'string' &&
