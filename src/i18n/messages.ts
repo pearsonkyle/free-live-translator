@@ -113,6 +113,11 @@ export interface Messages {
   mandarinReadsCantonese: string;
   readThisAloud: string;
   stopReading: string;
+  copyTranslation: string;
+  copied: string;
+  copyFailed: string;
+  clearTranscript: string;
+  confirmClear: string;
   voiceError: (detail: string) => string;
 }
 
@@ -254,6 +259,11 @@ const en: Messages = {
     'No Cantonese voice on this device: the Mandarin voice reads the Cantonese text in Mandarin.',
   readThisAloud: 'Read aloud',
   stopReading: 'Stop reading',
+  copyTranslation: 'Copy translation',
+  copied: 'Copied',
+  copyFailed: 'Could not copy',
+  clearTranscript: 'Clear transcript',
+  confirmClear: 'Tap again to clear',
   voiceError: (detail) => `Voice: ${detail}`,
 };
 
@@ -375,6 +385,11 @@ const zhHans: Messages = {
   mandarinReadsCantonese: '本设备上没有粤语语音：将由普通话语音用普通话朗读粤语文字。',
   readThisAloud: '朗读',
   stopReading: '停止朗读',
+  copyTranslation: '复制译文',
+  copied: '已复制',
+  copyFailed: '无法复制',
+  clearTranscript: '清除文字记录',
+  confirmClear: '再点一次清除',
   voiceError: (detail) => `语音：${detail}`,
 };
 
@@ -496,6 +511,11 @@ const zhHant: Messages = {
   mandarinReadsCantonese: '本裝置上沒有粵語語音：將由普通話語音以普通話朗讀粵語文字。',
   readThisAloud: '朗讀',
   stopReading: '停止朗讀',
+  copyTranslation: '複製譯文',
+  copied: '已複製',
+  copyFailed: '無法複製',
+  clearTranscript: '清除文字記錄',
+  confirmClear: '再按一次清除',
   voiceError: (detail) => `語音：${detail}`,
 };
 

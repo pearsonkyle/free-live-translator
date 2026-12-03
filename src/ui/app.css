@@ -138,6 +138,23 @@ button:disabled {
   background: var(--surface-2);
 }
 
+/* The clear button's second step: a labelled pill, so the second tap is deliberate. */
+button.confirm-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.9rem 0 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: #fff;
+  background: #b91c1c;
+}
+
+button.confirm-clear .icon {
+  width: 18px;
+  height: 18px;
+}
+
 .icon {
   flex: none;
 }
@@ -273,13 +290,18 @@ button.link {
   min-height: 1.5rem;
 }
 
-.icon-button.read {
-  /* Full-size tap target that does not make the line taller. */
+.row-actions {
+  display: flex;
+  /* Full-size tap targets that do not make the line taller. */
   margin: -0.75rem -0.6rem;
+}
+
+.icon-button.row-action {
   color: var(--muted);
 }
 
-.icon-button.read.active {
+.icon-button.row-action.active,
+.icon-button.row-action.done {
   color: var(--accent);
 }
 

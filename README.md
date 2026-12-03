@@ -37,6 +37,8 @@ works offline after the first download.
 4. The gear button opens Settings: the interface language, **Translate my
    English into** (Mandarin or Cantonese), **Chinese only** (ignore English
    speech), **Battery saver**, the voices and diagnostics.
+5. The copy button on a line copies its translation. The bin button at the top
+   clears the transcript; tap it again within a few seconds to confirm.
 
 <p align="center">
   <img src="docs/images/app-zh-hant.png" alt="The same screen with the interface in Traditional Chinese" width="300">

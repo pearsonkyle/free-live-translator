@@ -37,7 +37,16 @@ import {
   translationStats,
   type SessionStats,
 } from './sessionStats';
-import { GearIcon, MicIcon, SendIcon, SpeakerIcon, StopIcon } from './icons';
+import {
+  CheckIcon,
+  CopyIcon,
+  GearIcon,
+  MicIcon,
+  SendIcon,
+  SpeakerIcon,
+  StopIcon,
+  TrashIcon,
+} from './icons';
 import { LanguageSwitch } from './LanguageSwitch';
 import { SettingsSection, SettingsSheet, ToggleSetting } from './SettingsSheet';
 import { buildReport } from './spikeReport';
@@ -122,6 +131,8 @@ type Action =
   | { type: 'partial'; text: string; lang: LanguageCode }
   | { type: 'partialEnglish'; text: string }
   | { type: 'row'; row: Row }
+  /** Removes every line from the screen; session totals are kept. */
+  | { type: 'clear' }
   | { type: 'translation'; id: number; translation: Translation }
   | { type: 'speech'; active: boolean }
   | { type: 'error'; message: string }
@@ -156,6 +167,10 @@ const MAX_ERRORS = 20;
  */
 export const MAX_ROWS = 300;
 const MB = 1048576;
+/** How long the clear button waits for its second tap. */
+export const CLEAR_CONFIRM_MS = 3000;
+/** How long a copy button shows that it worked (or did not). */
+const COPIED_MS = 1500;
 
 function megabytes(bytes: number): string {
   return String(Math.round(bytes / MB));
@@ -224,6 +239,8 @@ function reducer(state: State, action: Action): State {
         trimmed: state.trimmed || state.rows.length >= MAX_ROWS,
         stats: action.row.utterance ? addUtterance(state.stats, action.row.utterance) : state.stats,
       };
+    case 'clear':
+      return { ...state, rows: [], trimmed: false };
     case 'translation':
       return {
         ...state,
@@ -325,6 +342,49 @@ function readable(row: Row): { text: string; language: SpokenLanguage } | null {
   return { text: row.translation.text, language: row.toChinese ?? 'en' };
 }
 
+/** The translated text of a line, the words to copy; null until it is translated. */
+function translatedText(row: Row): string | null {
+  return row.translation.status === 'done' ? row.translation.text : null;
+}
+
+/** Copies a line's translation and shows for a moment whether that worked. */
+function CopyButton({ text }: { text: string }): JSX.Element {
+  const t = useMessages();
+  const [result, setResult] = useState<'idle' | 'copied' | 'failed'>('idle');
+  useEffect(() => {
+    if (result === 'idle') {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setResult('idle');
+    }, COPIED_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [result]);
+  const copy = async (): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setResult('copied');
+    } catch {
+      setResult('failed');
+    }
+  };
+  return (
+    <button
+      type="button"
+      className={result === 'copied' ? 'icon-button row-action done' : 'icon-button row-action'}
+      aria-label={
+        result === 'copied' ? t.copied : result === 'failed' ? t.copyFailed : t.copyTranslation
+      }
+      title={t.copyTranslation}
+      onClick={() => void copy()}
+    >
+      {result === 'copied' ? <CheckIcon /> : <CopyIcon />}
+    </button>
+  );
+}
+
 /**
  * One transcript line. Memoised so that the once-a-second timer and each new
  * line do not redraw every line already on screen.
@@ -348,29 +408,35 @@ const TranscriptRow = memo(function TranscriptRow({
 }): JSX.Element {
   const t = useMessages();
   const { utterance, text, toChinese, translation } = row;
+  const copyable = translatedText(row);
   return (
     <li>
       <span className="row-head">
         <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
           {utterance ? t.languages[utterance.lang] : t.typed}
         </span>
-        {canRead && (
-          <button
-            type="button"
-            className={reading === null ? 'icon-button read' : 'icon-button read active'}
-            aria-label={reading === null ? t.readThisAloud : t.stopReading}
-            aria-pressed={reading !== null}
-            onClick={() => {
-              if (reading === null) {
-                onRead(row);
-              } else {
-                onStopReading();
+        <span className="row-actions">
+          {copyable !== null && <CopyButton text={copyable} />}
+          {canRead && (
+            <button
+              type="button"
+              className={
+                reading === null ? 'icon-button row-action' : 'icon-button row-action active'
               }
-            }}
-          >
-            {reading === null ? <SpeakerIcon /> : <StopIcon />}
-          </button>
-        )}
+              aria-label={reading === null ? t.readThisAloud : t.stopReading}
+              aria-pressed={reading !== null}
+              onClick={() => {
+                if (reading === null) {
+                  onRead(row);
+                } else {
+                  onStopReading();
+                }
+              }}
+            >
+              {reading === null ? <SpeakerIcon /> : <StopIcon />}
+            </button>
+          )}
+        </span>
       </span>
       {toChinese === null ? (
         <>
@@ -431,6 +497,8 @@ export function Spike({
     setSettingsOpen(false);
   }, []);
   const [showTimings, setShowTimings] = useState(false);
+  /** True after one tap on the clear button, until the second tap or a timeout. */
+  const [clearArmed, setClearArmed] = useState(false);
   const myEnglishLabelId = useId();
   /** Null while checking; true if the models were downloaded on an earlier visit. */
   const [cachedAtStart, setCachedAtStart] = useState<boolean | null>(
@@ -533,6 +601,27 @@ export function Spike({
   }, [newestId]);
 
   const listening = state.status === 'listening';
+
+  useEffect(() => {
+    if (!clearArmed) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setClearArmed(false);
+    }, CLEAR_CONFIRM_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [clearArmed]);
+
+  const { stop: stopReading } = speech;
+  const clearTranscript = useCallback((): void => {
+    setClearArmed(false);
+    // Lines still waiting for their Chinese are not read aloud once gone.
+    chineseRowsRef.current.clear();
+    stopReading();
+    dispatch({ type: 'clear' });
+  }, [stopReading]);
 
   useEffect(() => {
     if (!listening) {
@@ -957,6 +1046,25 @@ export function Spike({
             {t.offline}
           </p>
         )}
+        {state.rows.length > 0 &&
+          (clearArmed ? (
+            <button type="button" className="confirm-clear" onClick={clearTranscript}>
+              <TrashIcon />
+              {t.confirmClear}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={t.clearTranscript}
+              title={t.clearTranscript}
+              onClick={() => {
+                setClearArmed(true);
+              }}
+            >
+              <TrashIcon />
+            </button>
+          ))}
         <button
           type="button"
           className="icon-button"

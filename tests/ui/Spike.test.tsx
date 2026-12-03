@@ -638,6 +638,169 @@ describe('Spike', () => {
     ]);
   });
 
+  describe('copy translation', () => {
+    it('copies only the translated text of a line', async () => {
+      const writeText = vi.fn(() => Promise.resolve());
+      const user = userEvent.setup();
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText },
+        configurable: true,
+      });
+      const { worker, mt, deps } = setup();
+      render(<Spike deps={deps} />);
+      await user.click(screen.getByRole('button', { name: /load models/i }));
+      worker.emit(READY);
+      mt.emit(MT_READY);
+      worker.emit({
+        type: 'utterance',
+        text: '你好',
+        lang: 'zh',
+        startSec: 0,
+        durationSec: 1,
+        decodeMs: 200,
+        rtf: 0.2,
+      });
+      // Nothing to copy until the translation arrives.
+      expect(screen.queryByRole('button', { name: /copy translation/i })).toBeNull();
+      mt.emit({ type: 'translation', id: 0, text: 'Hello', ms: 100 });
+
+      await user.click(screen.getByRole('button', { name: /copy translation/i }));
+      expect(writeText).toHaveBeenCalledWith('Hello');
+      expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument();
+    });
+
+    it('copies the Chinese shown for typed English', async () => {
+      const writeText = vi.fn(() => Promise.resolve());
+      const user = userEvent.setup();
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText },
+        configurable: true,
+      });
+      const { worker, mt, deps } = setup();
+      render(<Spike deps={deps} />);
+      await user.click(screen.getByRole('button', { name: /load models/i }));
+      worker.emit(READY);
+      mt.emit(MT_READY);
+      await user.type(screen.getByLabelText(/type english/i), 'Thanks');
+      await user.click(screen.getByRole('button', { name: /show in chinese/i }));
+      mt.emit({ type: 'translation', id: 0, text: '谢谢', ms: 100 });
+      await user.click(screen.getByRole('button', { name: /copy translation/i }));
+      expect(writeText).toHaveBeenCalledWith('谢谢');
+    });
+
+    it('says so when the browser refuses to copy', async () => {
+      const user = userEvent.setup();
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: vi.fn(() => Promise.reject(new Error('denied'))) },
+        configurable: true,
+      });
+      const { worker, mt, deps } = setup();
+      render(<Spike deps={deps} />);
+      await user.click(screen.getByRole('button', { name: /load models/i }));
+      worker.emit(READY);
+      mt.emit(MT_READY);
+      worker.emit({
+        type: 'utterance',
+        text: '你好',
+        lang: 'zh',
+        startSec: 0,
+        durationSec: 1,
+        decodeMs: 200,
+        rtf: 0.2,
+      });
+      mt.emit({ type: 'translation', id: 0, text: 'Hello', ms: 100 });
+      await user.click(screen.getByRole('button', { name: /copy translation/i }));
+      expect(await screen.findByRole('button', { name: /could not copy/i })).toBeInTheDocument();
+    });
+  });
+
+  describe('clear transcript', () => {
+    const utterance = {
+      type: 'utterance',
+      lang: 'zh',
+      startSec: 0,
+      durationSec: 1,
+      decodeMs: 200,
+      rtf: 0.2,
+    };
+
+    it('is hidden until there is something to clear', async () => {
+      const { worker, deps } = setup();
+      render(<Spike deps={deps} />);
+      expect(screen.queryByRole('button', { name: /clear transcript/i })).toBeNull();
+      await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+      worker.emit(READY);
+      expect(screen.queryByRole('button', { name: /clear transcript/i })).toBeNull();
+      worker.emit({ ...utterance, text: '第一句' });
+      expect(screen.getByRole('button', { name: /clear transcript/i })).toBeInTheDocument();
+    });
+
+    it('asks for a second tap, then clears the lines but keeps session totals', async () => {
+      const { worker, mt, deps } = setup();
+      render(<Spike deps={deps} />);
+      await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+      worker.emit(READY);
+      mt.emit(MT_READY);
+      worker.emit({ ...utterance, text: '第一句' });
+      worker.emit({ ...utterance, text: '第二句' });
+
+      await userEvent.click(screen.getByRole('button', { name: /clear transcript/i }));
+      // One tap only arms it, so a stray touch never wipes the conversation.
+      expect(screen.getByText('第一句')).toBeInTheDocument();
+      const confirm = screen.getByRole('button', { name: /tap again to clear/i });
+      await userEvent.click(confirm);
+
+      expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+      expect(screen.queryByText('第一句')).toBeNull();
+      expect(screen.getByText(/tap.*start listening/i)).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /clear transcript/i })).toBeNull();
+
+      // A translation that arrives for a cleared line does not bring it back.
+      mt.emit({ type: 'translation', id: 0, text: 'First line.', ms: 100 });
+      expect(screen.queryByText('First line.')).toBeNull();
+
+      // New lines still appear after clearing.
+      worker.emit({ ...utterance, text: '第三句' });
+      expect(screen.getAllByRole('listitem')).toHaveLength(1);
+      await openSettings();
+      expect(screen.getByText('3')).toBeInTheDocument();
+    });
+
+    it('goes back to unarmed if the second tap does not come', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      try {
+        const { worker, deps } = setup();
+        render(<Spike deps={deps} />);
+        await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+        worker.emit(READY);
+        worker.emit({ ...utterance, text: '第一句' });
+        await userEvent.click(screen.getByRole('button', { name: /clear transcript/i }));
+        expect(screen.getByRole('button', { name: /tap again to clear/i })).toBeInTheDocument();
+        act(() => {
+          vi.advanceTimersByTime(4000);
+        });
+        expect(screen.getByRole('button', { name: /clear transcript/i })).toBeInTheDocument();
+        expect(screen.getByText('第一句')).toBeInTheDocument();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('also removes the note about older lines', async () => {
+      const { worker, deps } = setup();
+      render(<Spike deps={deps} />);
+      await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+      worker.emit(READY);
+      worker.emitAll(
+        Array.from({ length: MAX_ROWS + 1 }, (_, i) => ({ ...utterance, text: `句${String(i)}` })),
+      );
+      expect(screen.getByText(/older lines are removed/i)).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: /clear transcript/i }));
+      await userEvent.click(screen.getByRole('button', { name: /tap again to clear/i }));
+      expect(screen.queryByText(/older lines are removed/i)).toBeNull();
+    });
+  });
+
   it('keeps only recent blocks on screen but counts the whole session', async () => {
     const { worker, mt, deps } = setup();
     render(<Spike deps={deps} />);
