@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { detectLocale, isLocale, readLocale, saveLocale } from '../../src/i18n/locale';
+import {
+  detectLocale,
+  isLocale,
+  readLocale,
+  saveLocale,
+  typingLanguage,
+} from '../../src/i18n/locale';
 
 describe('detectLocale', () => {
   it('picks Traditional Chinese for Hong Kong, Macau, Taiwan and Cantonese', () => {
@@ -57,5 +63,13 @@ describe('interface language preference', () => {
     expect(isLocale('zh-Hant')).toBe(true);
     expect(isLocale('zh')).toBe(false);
     expect(isLocale(3)).toBe(false);
+  });
+});
+
+describe('typingLanguage', () => {
+  it('takes English in the English interface and Chinese in either Chinese one', () => {
+    expect(typingLanguage('en')).toBe('en');
+    expect(typingLanguage('zh-Hans')).toBe('zh');
+    expect(typingLanguage('zh-Hant')).toBe('zh');
   });
 });

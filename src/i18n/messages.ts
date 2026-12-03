@@ -64,6 +64,8 @@ export interface Messages {
 
   typeEnglish: string;
   showInChinese: string;
+  typeChinese: string;
+  showInEnglish: string;
   chineseOutputProgress: (loadedMb: string, totalMb: string) => string;
   copyReport: string;
   reportCopied: string;
@@ -193,6 +195,8 @@ const en: Messages = {
 
   typeEnglish: 'Type English to show in Chinese',
   showInChinese: 'Show in Chinese',
+  typeChinese: 'Type Chinese to show in English',
+  showInEnglish: 'Show in English',
   chineseOutputProgress: (loaded, total) =>
     `Chinese output model: ${loaded} of ${total} MB (first use only)`,
   copyReport: 'Copy report',
@@ -327,12 +331,14 @@ const zhHans: Messages = {
 
   typeEnglish: '输入英文，显示为中文',
   showInChinese: '显示中文',
+  typeChinese: '输入中文，显示为英文',
+  showInEnglish: '显示英文',
   chineseOutputProgress: (loaded, total) => `中文输出模型：${loaded} / ${total} MB（仅首次使用）`,
   copyReport: '复制报告',
   reportCopied: '报告已复制',
   report: '报告',
 
-  emptyFeed: '点按“开始收听”后说话。语音和翻译会显示在这里，您输入的英文也会在这里显示为中文。',
+  emptyFeed: '点按“开始收听”后说话。语音和翻译会显示在这里，您输入的中文也会在这里显示为英文。',
   stillTalking: '还在说…',
   transcript: '文字记录',
   trimmed: (maxRows) => `仅显示最新的 ${maxRows} 行。较早的内容已移除，以便长时间使用。`,
@@ -453,12 +459,14 @@ const zhHant: Messages = {
 
   typeEnglish: '輸入英文，顯示為中文',
   showInChinese: '顯示中文',
+  typeChinese: '輸入中文，顯示為英文',
+  showInEnglish: '顯示英文',
   chineseOutputProgress: (loaded, total) => `中文輸出模型：${loaded} / ${total} MB（只限首次使用）`,
   copyReport: '複製報告',
   reportCopied: '報告已複製',
   report: '報告',
 
-  emptyFeed: '按「開始收聽」後說話。語音和翻譯會顯示在這裏，你輸入的英文也會在這裏顯示為中文。',
+  emptyFeed: '按「開始收聽」後說話。語音和翻譯會顯示在這裏，你輸入的中文也會在這裏顯示為英文。',
   stillTalking: '還在說…',
   transcript: '文字記錄',
   trimmed: (maxRows) => `只顯示最新的 ${maxRows} 行。較早的內容已移除，以便長時間使用。`,
