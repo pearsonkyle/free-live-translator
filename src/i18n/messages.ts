@@ -27,6 +27,8 @@ export interface Messages {
   starting: string;
   startListening: string;
   translateMyEnglish: string;
+  showMyChinese: string;
+  showMyChineseDetail: string;
   myEnglishOff: string;
   myEnglishMandarin: string;
   myEnglishCantonese: string;
@@ -111,6 +113,9 @@ export interface Messages {
   englishVoice: string;
   readAloud: string;
   readAloudDetail: string;
+  readEnglishAloud: string;
+  readEnglishAloudDetail: string;
+  readAloudNeedsEnglishVoice: string;
   readAloudNeedsVoice: string;
   mandarinReadsCantonese: string;
   readThisAloud: string;
@@ -154,6 +159,8 @@ const en: Messages = {
   starting: 'Starting…',
   startListening: 'Start listening',
   translateMyEnglish: 'Translate my English into',
+  showMyChinese: 'Show my Chinese in English',
+  showMyChineseDetail: 'What you say in Chinese appears as large English to show someone.',
   myEnglishOff: 'Off',
   myEnglishMandarin: 'Mandarin (Simplified)',
   myEnglishCantonese: 'Cantonese (Traditional)',
@@ -258,6 +265,10 @@ const en: Messages = {
   readAloud: 'Read my Chinese aloud',
   readAloudDetail:
     'Speaks the Chinese for your English as soon as it appears. The microphone ignores the app while it talks.',
+  readEnglishAloud: 'Read the English aloud',
+  readEnglishAloudDetail:
+    'Speaks the English for your Chinese as soon as it appears. The microphone ignores the app while it talks.',
+  readAloudNeedsEnglishVoice: 'Download an English voice first.',
   readAloudNeedsVoice: 'Download a Mandarin or Cantonese voice first.',
   mandarinReadsCantonese:
     'No Cantonese voice on this device: the Mandarin voice reads the Cantonese text in Mandarin.',
@@ -293,6 +304,8 @@ const zhHans: Messages = {
   starting: '正在启动…',
   startListening: '开始收听',
   translateMyEnglish: '把我的英语翻译成',
+  showMyChinese: '把我说的中文显示为英文',
+  showMyChineseDetail: '你说的中文会译成英文并以大字显示，方便给对方看。',
   myEnglishOff: '关闭',
   myEnglishMandarin: '普通话（简体字）',
   myEnglishCantonese: '粤语（繁体字）',
@@ -387,6 +400,9 @@ const zhHans: Messages = {
   englishVoice: '英语语音',
   readAloud: '朗读我的中文',
   readAloudDetail: '你的英语译成中文后立即朗读。朗读时麦克风会忽略本应用的声音。',
+  readEnglishAloud: '朗读英文译文',
+  readEnglishAloudDetail: '你的中文译成英文后立即朗读。朗读时麦克风会忽略本应用的声音。',
+  readAloudNeedsEnglishVoice: '请先下载英语语音。',
   readAloudNeedsVoice: '请先下载普通话或粤语语音。',
   mandarinReadsCantonese: '本设备上没有粤语语音：将由普通话语音用普通话朗读粤语文字。',
   readThisAloud: '朗读',
@@ -421,6 +437,8 @@ const zhHant: Messages = {
   starting: '正在啟動…',
   startListening: '開始收聽',
   translateMyEnglish: '把我的英語翻譯成',
+  showMyChinese: '把我說的中文顯示為英文',
+  showMyChineseDetail: '你說的中文會譯成英文並以大字顯示，方便給對方看。',
   myEnglishOff: '關閉',
   myEnglishMandarin: '普通話（簡體字）',
   myEnglishCantonese: '粵語（繁體字）',
@@ -515,6 +533,9 @@ const zhHant: Messages = {
   englishVoice: '英語語音',
   readAloud: '朗讀我的中文',
   readAloudDetail: '你的英語譯成中文後立即朗讀。朗讀時麥克風會忽略本應用程式的聲音。',
+  readEnglishAloud: '朗讀英文譯文',
+  readEnglishAloudDetail: '你的中文譯成英文後立即朗讀。朗讀時麥克風會忽略本應用程式的聲音。',
+  readAloudNeedsEnglishVoice: '請先下載英語語音。',
   readAloudNeedsVoice: '請先下載普通話或粵語語音。',
   mandarinReadsCantonese: '本裝置上沒有粵語語音：將由普通話語音以普通話朗讀粵語文字。',
   readThisAloud: '朗讀',

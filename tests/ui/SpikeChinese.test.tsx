@@ -162,13 +162,12 @@ describe('Spike in Chinese', () => {
     expect(mt.sent.at(-1)).toMatchObject({ text: 'Thanks', direction: 'en-zh' });
   });
 
-  it('shows the English to Chinese option in Chinese', async () => {
+  it('offers showing my Chinese in English instead of translating my English', async () => {
     renderIn('zh-Hant');
     await userEvent.click(screen.getByRole('button', { name: '設定' }));
-    const select = screen.getByRole('combobox', { name: /把我的英語翻譯成/ });
-    expect(screen.getByRole('option', { name: '粵語（繁體字）' })).toBeInTheDocument();
-    await userEvent.selectOptions(select, 'cantonese');
-    expect(screen.getByText(/粵語使用者可以閱讀/)).toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: /把我的英語翻譯成/ })).toBeNull();
+    expect(screen.getByRole('switch', { name: '把我說的中文顯示為英文' })).toBeInTheDocument();
+    expect(screen.getByText(/以大字顯示/)).toBeInTheDocument();
     expect(screen.queryByText(/嘈雜|noisy/i)).toBeNull();
   });
 

@@ -302,6 +302,117 @@ describe('Voices', () => {
     const voices = screen.getByRole('region', { name: '语音朗读' });
     expect(await within(voices).findByText('Huayan')).toBeInTheDocument();
     expect(within(voices).getByText('普通话，女声 · 62 MB')).toBeInTheDocument();
-    expect(within(voices).getByRole('switch', { name: '朗读我的中文' })).toBeInTheDocument();
+    expect(within(voices).getByRole('switch', { name: '朗读英文译文' })).toBeInTheDocument();
+    expect(within(voices).getByText('请先下载英语语音。')).toBeInTheDocument();
+  });
+});
+
+const HEARD = { startSec: 0, durationSec: 1, decodeMs: 100, rtf: 0.1 };
+
+function lastTranslate(s: Setup): Extract<MtRequest, { type: 'translate' }> {
+  const request = s.mt.sent.filter((m) => m.type === 'translate').at(-1);
+  if (request?.type !== 'translate') {
+    throw new Error('no translate request');
+  }
+  return request;
+}
+
+/** A Chinese speaker using the Chinese interface: the owner settings are mirrored. */
+describe('Chinese-speaking owner', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  async function loadAllChinese(s: Setup): Promise<void> {
+    await userEvent.click(screen.getByRole('button', { name: /^下[载載]模型$/ }));
+    s.worker.emit(READY);
+    s.mt.emit({ type: 'ready', loadMs: 4000, modelBytes: 1, fromCache: true });
+  }
+
+  it('offers "show my Chinese in English" instead of "translate my English"', async () => {
+    setup([], 'zh-Hans');
+    await userEvent.click(screen.getByRole('button', { name: '设置' }));
+    expect(screen.queryByRole('combobox', { name: /把我的英语翻译成/ })).toBeNull();
+    const toggle = screen.getByRole('switch', { name: '把我说的中文显示为英文' });
+    expect(toggle).not.toBeChecked();
+    await userEvent.click(toggle);
+    expect(localStorage.getItem('my-chinese')).toBe('on');
+  });
+
+  it('keeps "translate my English" in the English interface', async () => {
+    setup([], 'en');
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(screen.getByRole('combobox', { name: /translate my english/i })).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: /show my chinese/i })).toBeNull();
+  });
+
+  it('shows typed Chinese as large English and reads it aloud in English', async () => {
+    localStorage.setItem('read-aloud', 'on');
+    const s = setup(['en-ryan'], 'zh-Hans');
+    await loadAllChinese(s);
+    await userEvent.type(screen.getByLabelText('输入中文，显示为英文'), '谢谢你');
+    await userEvent.click(screen.getByRole('button', { name: '显示英文' }));
+    const request = lastTranslate(s);
+    expect(request).toMatchObject({ text: '谢谢你', direction: 'zh-en' });
+    s.mt.emit({ type: 'translation', id: request.id, text: 'Thank you', ms: 50 });
+    const english = screen.getByText('Thank you');
+    expect(english).toHaveClass('shown');
+    expect(english).toHaveAttribute('lang', 'en');
+    expect(screen.getByText('谢谢你')).toHaveAttribute('lang', 'zh-Hans');
+    await waitFor(() => {
+      expect(s.tts[0]?.sent).toEqual([
+        { type: 'load', baseUrl: '/tts/', voiceId: 'en-ryan' },
+        { type: 'speak', id: 0, text: 'Thank you', speed: 1 },
+      ]);
+    });
+  });
+
+  it('turns heard English into Chinese to read, in the interface script, without reading it aloud', async () => {
+    localStorage.setItem('read-aloud', 'on');
+    const s = setup(['en-ryan', 'yue-xiaomai'], 'zh-Hant');
+    await loadAllChinese(s);
+    s.worker.emit({ type: 'utterance', text: 'Where is the toilet?', lang: 'en', ...HEARD });
+    const request = lastTranslate(s);
+    expect(request).toMatchObject({
+      text: 'Where is the toilet?',
+      direction: 'en-zh',
+      target: 'cantonese',
+    });
+    s.mt.emit({ type: 'translation', id: request.id, text: '洗手間在哪裡？', ms: 50 });
+    const chinese = screen.getByText('洗手間在哪裡？');
+    expect(chinese).not.toHaveClass('shown');
+    expect(chinese).toHaveAttribute('lang', 'zh-HK');
+    expect(screen.getByText('Where is the toilet?')).toHaveAttribute('lang', 'en');
+    expect(s.tts).toHaveLength(0);
+  });
+
+  it('shows heard Chinese as large English only when "show my Chinese" is on', async () => {
+    localStorage.setItem('read-aloud', 'on');
+    const s = setup(['en-ryan'], 'zh-Hans');
+    await loadAllChinese(s);
+    s.worker.emit({ type: 'utterance', text: '你好', lang: 'zh', ...HEARD });
+    let request = lastTranslate(s);
+    s.mt.emit({ type: 'translation', id: request.id, text: 'Hello', ms: 50 });
+    expect(screen.getByText('Hello')).not.toHaveClass('shown');
+    expect(s.tts).toHaveLength(0);
+
+    await userEvent.click(screen.getByRole('button', { name: '设置' }));
+    await userEvent.click(screen.getByRole('switch', { name: '把我说的中文显示为英文' }));
+    await userEvent.click(screen.getByRole('button', { name: '关闭' }));
+    s.worker.emit({ type: 'utterance', text: '再见', lang: 'zh', ...HEARD });
+    request = lastTranslate(s);
+    expect(request).toMatchObject({ text: '再见', direction: 'zh-en' });
+    s.mt.emit({ type: 'translation', id: request.id, text: 'Goodbye', ms: 50 });
+    expect(screen.getByText('Goodbye')).toHaveClass('shown');
+    await waitFor(() => {
+      expect(s.tts[0]?.sent.at(-1)).toMatchObject({ type: 'speak', text: 'Goodbye' });
+    });
+  });
+
+  it('leaves heard English untranslated in the English interface unless asked', async () => {
+    const s = setup([], 'en');
+    await loadAll(s);
+    s.worker.emit({ type: 'utterance', text: 'Where is the toilet?', lang: 'en', ...HEARD });
+    expect(s.mt.sent.some((m) => m.type === 'translate')).toBe(false);
   });
 });
