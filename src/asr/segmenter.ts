@@ -1,5 +1,6 @@
 import { InputGain } from '../audio/inputGain';
 import { TARGET_SAMPLE_RATE } from '../audio/resampler';
+import { collapseRepeats } from '../lib/repetition';
 import { isNoiseUtterance, parseEventTag } from './filter';
 import { chineseVariety, hasKanaOrHangul, parseLanguageTag, type LanguageCode } from './language';
 import { realTimeFactor } from './metrics';
@@ -316,7 +317,7 @@ export class Segmenter {
       this.partialGap *= PARTIAL_GROWTH;
       const result = this.recognizer.getResult(stream);
       const rawText = readField(result, 'text');
-      const text = typeof rawText === 'string' ? rawText.trim() : '';
+      const text = typeof rawText === 'string' ? collapseRepeats(rawText.trim()) : '';
       const durationSec = samples.length / TARGET_SAMPLE_RATE;
       const event = parseEventTag(readField(result, 'event'));
       const lang = isNoiseUtterance({ text, event, durationSec })
@@ -357,7 +358,7 @@ export class Segmenter {
       const decodeMs = this.now() - t0;
       const result = this.recognizer.getResult(stream);
       const rawText = readField(result, 'text');
-      const text = typeof rawText === 'string' ? rawText.trim() : '';
+      const text = typeof rawText === 'string' ? collapseRepeats(rawText.trim()) : '';
       const durationSec = samples.length / TARGET_SAMPLE_RATE;
       const event = parseEventTag(readField(result, 'event'));
       const lang = isNoiseUtterance({ text, event, durationSec })

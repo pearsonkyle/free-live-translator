@@ -1,7 +1,21 @@
+import { collapseRepeats } from '../lib/repetition';
+
 export type Translate = (text: string) => Promise<string>;
 
 /** Upper bound on generated tokens, so a bad input cannot stall the queue. */
 const MAX_NEW_TOKENS = 256;
+/** Generated tokens allowed per input character, plus a fixed allowance. */
+const TOKENS_PER_CHAR = 2;
+const BASE_TOKENS = 16;
+
+/**
+ * How many tokens the model may generate for `text`. Tied to the input's
+ * length so that, when the model loops on a short input ("Hi" gave 嗨 over
+ * and over), it stops after a few tokens instead of running to the cap.
+ */
+export function maxNewTokens(text: string): number {
+  return Math.min(MAX_NEW_TOKENS, BASE_TOKENS + TOKENS_PER_CHAR * Array.from(text).length);
+}
 
 type ModelFetch = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 
@@ -36,7 +50,7 @@ export async function createOfflineTranslator(
   });
 
   return async (text: string): Promise<string> => {
-    const output: unknown = await translator(text, { max_new_tokens: MAX_NEW_TOKENS });
+    const output: unknown = await translator(text, { max_new_tokens: maxNewTokens(text) });
     const first: unknown = Array.isArray(output) ? output[0] : output;
     const translated =
       typeof first === 'object' && first !== null
@@ -45,6 +59,6 @@ export async function createOfflineTranslator(
     if (typeof translated !== 'string') {
       throw new Error('Translator returned an unexpected result');
     }
-    return translated.trim();
+    return collapseRepeats(translated.trim());
   };
 }

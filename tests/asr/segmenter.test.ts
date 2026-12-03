@@ -109,6 +109,16 @@ describe('Segmenter', () => {
     expect(rec.freed).toBe(1);
   });
 
+  it('collapses text the recogniser repeated over and over', () => {
+    const utterances: UtteranceMessage[] = [];
+    const looping = `我想去${'机场'.repeat(10)}。`;
+    const seg = new Segmenter(fakeVad(10), fakeRecognizer({ text: looping, lang: '<|zh|>' }), {
+      onUtterance: (u) => utterances.push(u),
+    });
+    seg.push(new Float32Array(VAD_WINDOW * 10));
+    expect(utterances[0]?.text).toBe('我想去机场。');
+  });
+
   it('skips empty transcripts but still frees the stream', () => {
     const onUtterance = vi.fn();
     const rec = fakeRecognizer({ text: '', lang: '<|zh|>' });

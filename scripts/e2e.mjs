@@ -103,6 +103,23 @@ try {
   if (!(seconds > 0.5)) {
     throw new Error(`Expected speech, got ${String(seconds)} s`);
   }
+  // A one-word greeting once made the model repeat 嗨 until its length cap.
+  await page.getByLabel('Type English to show in Chinese').fill('Hi');
+  await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
+  const greeting = page.locator('.transcript li').first().locator('.text.shown');
+  await page.waitForFunction(
+    (before) => {
+      const shown = document.querySelector('.transcript li .text.shown');
+      return shown !== null && shown.textContent.trim() !== before;
+    },
+    traditional,
+    { timeout: 60_000 },
+  );
+  const hi = (await greeting.innerText()).trim();
+  console.log(`Hi -> ${hi} (Cantonese readers)`);
+  if (!/[一-鿿]/.test(hi) || Array.from(hi.replace(/\s/g, '')).length > 6) {
+    throw new Error(`Expected a short greeting, got: ${hi}`);
+  }
 
   // In a Chinese interface the typing box takes Chinese and shows it in English.
   const typedChinese = [
