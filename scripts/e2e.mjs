@@ -87,6 +87,23 @@ try {
   if (traditional === text || !/[一-鿿]{2,}/.test(traditional)) {
     throw new Error(`Expected Traditional characters, got: ${traditional}`);
   }
+  // A one-word greeting once made the model repeat 嗨 until its length cap.
+  await page.getByLabel('Type English to show in Chinese').fill('Hi');
+  await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
+  const greeting = page.locator('.transcript li').first().locator('.text.shown');
+  await page.waitForFunction(
+    (before) => {
+      const shown = document.querySelector('.transcript li .text.shown');
+      return shown !== null && shown.textContent.trim() !== before;
+    },
+    traditional,
+    { timeout: 60_000 },
+  );
+  const hi = (await greeting.innerText()).trim();
+  console.log(`Hi -> ${hi} (Cantonese readers)`);
+  if (!/[一-鿿]/.test(hi) || Array.from(hi.replace(/\s/g, '')).length > 6) {
+    throw new Error(`Expected a short greeting, got: ${hi}`);
+  }
   // Speech output: download the Mandarin voice and read the newest line.
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Download Huayan' }).click();
