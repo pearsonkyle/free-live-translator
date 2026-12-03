@@ -24,7 +24,9 @@ works offline after the first download.
 - **Read aloud.** Optional voices speak the Chinese for your English, or the
   English for what you heard (Mandarin, Cantonese and two US English voices).
 - **English or Chinese interface.** English, 简体中文 or 繁體中文, picked from
-  the phone's language on the first visit.
+  the phone's language on the first visit. The typing box follows it: type
+  English to show in Chinese, or, in a Chinese interface, type Chinese to show
+  in English.
 - **Works offline.** Everything is downloaded once (about 370 MB, resumes if
   cut off) and loads by itself on later visits.
 

@@ -14,7 +14,7 @@ import { needsTranslation, type LanguageCode } from '../asr/language';
 import type { ReadyMessage, UtteranceMessage } from '../asr/types';
 import type { CaptureHandle, CaptureOptions } from '../audio/capture';
 import { useLocale, useMessages } from '../i18n/context';
-import type { Locale } from '../i18n/locale';
+import { typingLanguage, type Locale } from '../i18n/locale';
 import type { Messages } from '../i18n/messages';
 import {
   readChineseOnly,
@@ -81,6 +81,13 @@ export interface SpikeDeps {
 type Status = 'idle' | 'loading' | 'ready' | 'starting' | 'listening';
 type MtStatus = 'idle' | 'loading' | 'ready' | 'failed';
 
+/** What the typing box takes: English to show in Chinese, or Chinese to show in English. */
+interface TypedText {
+  language: 'en' | 'zh';
+  /** The `lang` attribute for the typed words. */
+  lang: string;
+}
+
 type Translation =
   | { status: 'none' | 'pending' | 'skipped' | 'failed' | 'unavailable' }
   | { status: 'done'; text: string; ms: number };
@@ -91,6 +98,8 @@ interface Row {
   /** Null for text typed into the test box. */
   utterance: UtteranceMessage | null;
   text: string;
+  /** The `lang` attribute of `text`. */
+  textLang: string;
   /** Set for the user's English (typed or spoken): shown in this Chinese, large. */
   toChinese: ChineseTarget | null;
   translation: Translation;
@@ -407,7 +416,7 @@ const TranscriptRow = memo(function TranscriptRow({
   onStopReading: () => void;
 }): JSX.Element {
   const t = useMessages();
-  const { utterance, text, toChinese, translation } = row;
+  const { utterance, text, textLang, toChinese, translation } = row;
   const copyable = translatedText(row);
   return (
     <li>
@@ -440,7 +449,7 @@ const TranscriptRow = memo(function TranscriptRow({
       </span>
       {toChinese === null ? (
         <>
-          <span className="text" lang={utterance?.lang === 'en' ? 'en' : 'zh'}>
+          <span className="text" lang={textLang}>
             {text}
           </span>
           <TranslationLine translation={translation} />
@@ -512,6 +521,10 @@ export function Spike({
   const [listeningSec, setListeningSec] = useState(0);
   const [copied, setCopied] = useState<'no' | 'yes' | 'failed'>('no');
   const [typed, setTyped] = useState('');
+  const typingBox = useMemo((): TypedText => {
+    const language = typingLanguage(locale);
+    return { language, lang: language === 'en' ? 'en' : locale };
+  }, [locale]);
   const [myEnglish, setMyEnglish] = useState(() => readMyEnglish(safeLocalStorage()));
   const myEnglishRef = useRef(myEnglish);
   const [chineseOnly, setChineseOnly] = useState(() => readChineseOnly(safeLocalStorage()));
@@ -656,54 +669,63 @@ export function Spike({
   }, [listening, marker]);
 
   /**
-   * Adds a transcript row. Heard Chinese is translated to English. Typed text
-   * (no utterance), and heard English when "Translate my English" is on, is
-   * translated to Chinese to show to someone.
+   * Adds a transcript row. Heard Chinese, and typed Chinese, is translated to
+   * English. Typed English, and heard English when "Translate my English" is
+   * on, is translated to Chinese to show to someone.
    */
-  const addRow = useCallback((text: string, utterance: UtteranceMessage | null): void => {
-    if (utterance) {
-      partialMtIdRef.current = null; // a translation still running is for replaced words
-    }
-    const id = nextIdRef.current++;
-    const choice = myEnglishRef.current;
-    const toChinese: ChineseTarget | null =
-      utterance === null
-        ? choice === 'off'
-          ? 'mandarin'
-          : choice
-        : utterance.lang === 'en' && choice !== 'off'
-          ? choice
-          : null;
-    const wantsTranslation =
-      toChinese !== null || (utterance !== null && needsTranslation(utterance.lang));
-    const canTranslate = mtReadyRef.current && text.length <= MAX_SOURCE_LENGTH;
-    const translation: Translation = !wantsTranslation
-      ? { status: 'none' }
-      : canTranslate
-        ? { status: 'pending' }
-        : { status: 'unavailable' };
-    dispatch({ type: 'row', row: { id, utterance, text, toChinese, translation } });
-    if (translation.status !== 'pending') {
-      return;
-    }
-    if (toChinese === null && utterance) {
-      mtRef.current?.postMessage({
-        type: 'translate',
-        id,
-        text: prepareForTranslation(text, utterance.lang),
-        direction: 'zh-en',
-      });
-    } else if (toChinese !== null) {
-      chineseRowsRef.current.set(id, toChinese);
-      mtRef.current?.postMessage({
-        type: 'translate',
-        id,
-        text,
-        direction: 'en-zh',
-        target: toChinese,
-      });
-    }
-  }, []);
+  const addRow = useCallback(
+    (text: string, utterance: UtteranceMessage | null, typed: TypedText | null = null): void => {
+      if (utterance) {
+        partialMtIdRef.current = null; // a translation still running is for replaced words
+      }
+      const id = nextIdRef.current++;
+      const choice = myEnglishRef.current;
+      const typedChinese = utterance === null && typed?.language === 'zh';
+      const toChinese: ChineseTarget | null =
+        utterance === null
+          ? typedChinese
+            ? null
+            : choice === 'off'
+              ? 'mandarin'
+              : choice
+          : utterance.lang === 'en' && choice !== 'off'
+            ? choice
+            : null;
+      const textLang = utterance ? (utterance.lang === 'en' ? 'en' : 'zh') : (typed?.lang ?? 'en');
+      const wantsTranslation =
+        toChinese !== null ||
+        typedChinese ||
+        (utterance !== null && needsTranslation(utterance.lang));
+      const canTranslate = mtReadyRef.current && text.length <= MAX_SOURCE_LENGTH;
+      const translation: Translation = !wantsTranslation
+        ? { status: 'none' }
+        : canTranslate
+          ? { status: 'pending' }
+          : { status: 'unavailable' };
+      dispatch({ type: 'row', row: { id, utterance, text, textLang, toChinese, translation } });
+      if (translation.status !== 'pending') {
+        return;
+      }
+      if (toChinese === null) {
+        mtRef.current?.postMessage({
+          type: 'translate',
+          id,
+          text: prepareForTranslation(text, utterance?.lang ?? null),
+          direction: 'zh-en',
+        });
+      } else {
+        chineseRowsRef.current.set(id, toChinese);
+        mtRef.current?.postMessage({
+          type: 'translate',
+          id,
+          text,
+          direction: 'en-zh',
+          target: toChinese,
+        });
+      }
+    },
+    [],
+  );
 
   /** Shows the words so far and translates them, one request at a time. */
   const showPartial = useCallback((text: string, lang: LanguageCode): void => {
@@ -953,11 +975,11 @@ export function Spike({
       const text = typed.trim().slice(0, MAX_SOURCE_LENGTH);
       unlockAudio();
       if (text !== '') {
-        addRow(text, null);
+        addRow(text, null, typingBox);
         setTyped('');
       }
     },
-    [typed, addRow, unlockAudio],
+    [typed, typingBox, addRow, unlockAudio],
   );
 
   /** Takes effect from the next line; picking a language loads its model now. */
@@ -1193,16 +1215,16 @@ export function Spike({
 
       <footer className="dock">
         <form className="try" onSubmit={submitTyped}>
-          <label htmlFor="typed-english" className="visually-hidden">
-            {t.typeEnglish}
+          <label htmlFor="typed-text" className="visually-hidden">
+            {typingBox.language === 'en' ? t.typeEnglish : t.typeChinese}
           </label>
           <input
-            id="typed-english"
+            id="typed-text"
             type="text"
-            lang="en"
+            lang={typingBox.lang}
             autoComplete="off"
             enterKeyHint="send"
-            placeholder={t.typeEnglish}
+            placeholder={typingBox.language === 'en' ? t.typeEnglish : t.typeChinese}
             value={typed}
             maxLength={MAX_SOURCE_LENGTH}
             onChange={(event) => {
@@ -1212,7 +1234,7 @@ export function Spike({
           <button
             type="submit"
             className="icon-button send"
-            aria-label={t.showInChinese}
+            aria-label={typingBox.language === 'en' ? t.showInChinese : t.showInEnglish}
             disabled={state.mtStatus !== 'ready' || typed.trim() === ''}
           >
             <SendIcon />

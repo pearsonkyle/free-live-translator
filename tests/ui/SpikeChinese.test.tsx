@@ -89,16 +89,77 @@ describe('Spike in Chinese', () => {
     expect(screen.getByRole('button', { name: '停止' })).toBeInTheDocument();
   });
 
-  it('shows the typing box and translation status in Simplified Chinese', async () => {
+  it('takes typed Chinese and shows it in English in the Simplified interface', async () => {
     const { mt } = renderIn('zh-Hans');
     await userEvent.click(screen.getByRole('button', { name: '下载模型' }));
     expect(screen.getByText('翻译模型：正在启动…')).toBeInTheDocument();
     mt.emit({ type: 'ready', loadMs: 4000, modelBytes: 1, fromCache: false });
     expect(screen.queryByText('翻译模型：正在启动…')).toBeNull();
-    await userEvent.type(screen.getByLabelText('输入英文，显示为中文'), 'Hello');
-    await userEvent.click(screen.getByRole('button', { name: '显示中文' }));
+    expect(screen.queryByLabelText('输入英文，显示为中文')).toBeNull();
+    const box = screen.getByLabelText('输入中文，显示为英文');
+    expect(box).toHaveAttribute('lang', 'zh-Hans');
+    await userEvent.type(box, '  车站在哪里？  ');
+    await userEvent.click(screen.getByRole('button', { name: '显示英文' }));
+    expect(mt.sent.at(-1)).toEqual({
+      type: 'translate',
+      id: 0,
+      text: '车站在哪里？',
+      direction: 'zh-en',
+    });
     expect(screen.getByText('正在翻译…')).toBeInTheDocument();
     expect(screen.getByText('输入')).toBeInTheDocument();
+    mt.emit({ type: 'translation', id: 0, text: 'Where is the station?', ms: 100 });
+    expect(screen.getByText('Where is the station?')).toBeInTheDocument();
+    expect(screen.getByText('车站在哪里？')).toBeInTheDocument();
+  });
+
+  it('takes typed Chinese in the Traditional interface and rewrites Cantonese words', async () => {
+    const { mt } = renderIn('zh-Hant');
+    await userEvent.click(screen.getByRole('button', { name: '下載模型' }));
+    mt.emit({ type: 'ready', loadMs: 4000, modelBytes: 1, fromCache: false });
+    const box = screen.getByLabelText('輸入中文，顯示為英文');
+    expect(box).toHaveAttribute('lang', 'zh-Hant');
+    await userEvent.type(box, '唔该晒');
+    await userEvent.click(screen.getByRole('button', { name: '顯示英文' }));
+    expect(mt.sent.at(-1)).toEqual({ type: 'translate', id: 0, text: '谢谢', direction: 'zh-en' });
+    expect(screen.getByText('唔该晒')).toHaveAttribute('lang', 'zh-Hant');
+  });
+
+  it('switches the typing box when the interface language changes', async () => {
+    const worker = new FakeWorker();
+    const mt = new FakeWorker<MtRequest>();
+    const deps: SpikeDeps = {
+      createWorker: () => worker,
+      createMtWorker: () => mt,
+      startCapture: () =>
+        Promise.resolve({ inputSampleRate: 48000, stop: () => Promise.resolve() }),
+      baseUrl: '/sherpa/',
+      mtBaseUrl: '/mt/',
+    };
+    const { rerender } = render(
+      <LocaleContext value="en">
+        <Spike deps={deps} />
+      </LocaleContext>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    mt.emit({ type: 'ready', loadMs: 4000, modelBytes: 1, fromCache: false });
+    expect(screen.getByLabelText('Type English to show in Chinese')).toHaveAttribute('lang', 'en');
+    rerender(
+      <LocaleContext value="zh-Hans">
+        <Spike deps={deps} />
+      </LocaleContext>,
+    );
+    await userEvent.type(screen.getByLabelText('输入中文，显示为英文'), '谢谢');
+    await userEvent.click(screen.getByRole('button', { name: '显示英文' }));
+    expect(mt.sent.at(-1)).toMatchObject({ text: '谢谢', direction: 'zh-en' });
+    rerender(
+      <LocaleContext value="en">
+        <Spike deps={deps} />
+      </LocaleContext>,
+    );
+    await userEvent.type(screen.getByLabelText('Type English to show in Chinese'), 'Thanks');
+    await userEvent.click(screen.getByRole('button', { name: 'Show in Chinese' }));
+    expect(mt.sent.at(-1)).toMatchObject({ text: 'Thanks', direction: 'en-zh' });
   });
 
   it('shows the English to Chinese option in Chinese', async () => {
