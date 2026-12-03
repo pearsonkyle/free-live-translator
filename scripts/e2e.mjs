@@ -88,6 +88,21 @@ try {
   if (traditional === text || !/[一-鿿]{2,}/.test(traditional)) {
     throw new Error(`Expected Traditional characters, got: ${traditional}`);
   }
+  // Speech output: download the Mandarin voice and read the newest line.
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Download Huayan' }).click();
+  await page.getByRole('button', { name: 'Delete Huayan' }).waitFor({ timeout: 300_000 });
+  await page.getByRole('button', { name: 'Close' }).click();
+  const started = Date.now();
+  await page.locator('.transcript li').first().getByRole('button', { name: 'Read aloud' }).click();
+  await page.waitForFunction(() => window.__played.length > 0, null, { timeout: 120_000 });
+  const seconds = await page.evaluate(() => window.__played[0]);
+  console.log(
+    `Read aloud: ${seconds.toFixed(1)} s of speech, started after ${String(Date.now() - started)} ms (includes loading the voice)`,
+  );
+  if (!(seconds > 0.5)) {
+    throw new Error(`Expected speech, got ${String(seconds)} s`);
+  }
   // A one-word greeting once made the model repeat 嗨 until its length cap.
   await page.getByLabel('Type English to show in Chinese').fill('Hi');
   await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
@@ -104,21 +119,6 @@ try {
   console.log(`Hi -> ${hi} (Cantonese readers)`);
   if (!/[一-鿿]/.test(hi) || Array.from(hi.replace(/\s/g, '')).length > 6) {
     throw new Error(`Expected a short greeting, got: ${hi}`);
-  }
-  // Speech output: download the Mandarin voice and read the newest line.
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('button', { name: 'Download Huayan' }).click();
-  await page.getByRole('button', { name: 'Delete Huayan' }).waitFor({ timeout: 300_000 });
-  await page.getByRole('button', { name: 'Close' }).click();
-  const started = Date.now();
-  await page.locator('.transcript li').first().getByRole('button', { name: 'Read aloud' }).click();
-  await page.waitForFunction(() => window.__played.length > 0, null, { timeout: 120_000 });
-  const seconds = await page.evaluate(() => window.__played[0]);
-  console.log(
-    `Read aloud: ${seconds.toFixed(1)} s of speech, started after ${String(Date.now() - started)} ms (includes loading the voice)`,
-  );
-  if (!(seconds > 0.5)) {
-    throw new Error(`Expected speech, got ${String(seconds)} s`);
   }
 
   // In a Chinese interface the typing box takes Chinese and shows it in English.
