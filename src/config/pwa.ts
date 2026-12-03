@@ -32,7 +32,8 @@ export const THEME_COLOR = '#0f172a';
 export const pwaManifest: Partial<ManifestOptions> = {
   name: 'Live Translator',
   short_name: 'Translator',
-  description: 'Free, offline live translation between Chinese (Mandarin and Cantonese) and English.',
+  description:
+    'Free, offline live translation between Chinese (Mandarin and Cantonese) and English.',
   lang: 'en',
   display: 'standalone',
   // Phones in either orientation, tablets and desktops all get a layout.
