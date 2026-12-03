@@ -64,9 +64,12 @@ function VoiceRow({ entry, speech }: { entry: VoiceEntry; speech: SpeechOutput }
 export function VoiceSettings({
   speech,
   myEnglish,
+  owner,
 }: {
   speech: SpeechOutput;
   myEnglish: MyEnglish;
+  /** Who reads aloud what: an English owner's Chinese, or a Chinese owner's English. */
+  owner: 'en' | 'zh';
 }): JSX.Element {
   const t = useMessages();
   const englishLabelId = useId();
@@ -117,14 +120,18 @@ export function VoiceSettings({
         </label>
       )}
       <ToggleSetting
-        label={t.readAloud}
-        detail={t.readAloudDetail}
+        label={owner === 'zh' ? t.readEnglishAloud : t.readAloud}
+        detail={owner === 'zh' ? t.readEnglishAloudDetail : t.readAloudDetail}
         note={
-          chineseVoice === null
-            ? t.readAloudNeedsVoice
-            : myEnglish === 'cantonese' && chineseVoice.language === 'mandarin'
-              ? t.mandarinReadsCantonese
+          owner === 'zh'
+            ? englishChoice === null
+              ? t.readAloudNeedsEnglishVoice
               : undefined
+            : chineseVoice === null
+              ? t.readAloudNeedsVoice
+              : myEnglish === 'cantonese' && chineseVoice.language === 'mandarin'
+                ? t.mandarinReadsCantonese
+                : undefined
         }
         checked={speech.readAloud}
         onChange={(on) => {

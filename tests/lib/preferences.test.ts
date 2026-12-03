@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   readChineseOnly,
+  readMyChinese,
   readMyEnglish,
   saveChineseOnly,
+  saveMyChinese,
   saveMyEnglish,
 } from '../../src/lib/preferences';
 
@@ -86,5 +88,32 @@ describe('voice preferences', () => {
     expect(readReadAloud(localStorage)).toBe(true);
     saveReadAloud(localStorage, false);
     expect(readReadAloud(localStorage)).toBe(false);
+  });
+});
+
+describe('Show my Chinese in English preference', () => {
+  it('is off until turned on, and remembers the choice', () => {
+    localStorage.clear();
+    expect(readMyChinese(localStorage)).toBe(false);
+    saveMyChinese(localStorage, true);
+    expect(readMyChinese(localStorage)).toBe(true);
+    saveMyChinese(localStorage, false);
+    expect(readMyChinese(localStorage)).toBe(false);
+  });
+
+  it('defaults to off with storage that throws or is missing', () => {
+    const broken = {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      setItem: () => {
+        throw new Error('blocked');
+      },
+    } as unknown as Storage;
+    expect(readMyChinese(broken)).toBe(false);
+    expect(() => {
+      saveMyChinese(broken, true);
+    }).not.toThrow();
+    expect(readMyChinese(null)).toBe(false);
   });
 });

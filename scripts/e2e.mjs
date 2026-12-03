@@ -121,7 +121,7 @@ try {
     throw new Error(`Expected a short greeting, got: ${hi}`);
   }
 
-  // In a Chinese interface the typing box takes Chinese and shows it in English.
+  // In a Chinese interface the typing box takes Chinese and shows it as large English.
   const typedChinese = [
     {
       from: 'Settings',
@@ -146,7 +146,7 @@ try {
     await page.getByRole('button', { name: step.close }).click();
     await page.getByLabel(step.label).fill(step.text);
     await page.getByRole('button', { name: step.send, exact: true }).click();
-    const english = page.locator('.transcript li').first().locator('.english:not(.note)');
+    const english = page.locator('.transcript li').first().locator('.text.shown');
     await english.waitFor({ timeout: 60_000 });
     const result = (await english.innerText()).trim();
     console.log(`${step.text} -> ${result} (${step.to} interface)`);

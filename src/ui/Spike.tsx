@@ -18,8 +18,10 @@ import { typingLanguage, type Locale } from '../i18n/locale';
 import type { Messages } from '../i18n/messages';
 import {
   readChineseOnly,
+  readMyChinese,
   readMyEnglish,
   saveChineseOnly,
+  saveMyChinese,
   saveMyEnglish,
   type MyEnglish,
 } from '../lib/preferences';
@@ -52,6 +54,7 @@ import { SettingsSection, SettingsSheet, ToggleSetting } from './SettingsSheet';
 import { buildReport } from './spikeReport';
 import { useOnlineStatus } from './useOnlineStatus';
 import { useSpeechOutput, type Reading, type SpeechDeps } from './useSpeechOutput';
+import { planRow } from './rowPlan';
 import { VoiceSettings } from './VoiceSettings';
 import type { WorkerLike } from './workerLike';
 
@@ -100,8 +103,10 @@ interface Row {
   text: string;
   /** The `lang` attribute of `text`. */
   textLang: string;
-  /** Set for the user's English (typed or spoken): shown in this Chinese, large. */
+  /** The Chinese that English is translated into; null for Chinese to English. */
   toChinese: ChineseTarget | null;
+  /** The owner's own words: the translation is shown large, to show someone. */
+  large: boolean;
   translation: Translation;
 }
 
@@ -332,13 +337,24 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-function TranslationLine({ translation }: { translation: Translation }): JSX.Element | null {
+function TranslationLine({
+  translation,
+  lang,
+}: {
+  translation: Translation;
+  /** The `lang` attribute of the translated text. */
+  lang: string;
+}): JSX.Element | null {
   const t = useMessages();
   if (translation.status === 'none') {
     return null;
   }
   if (translation.status === 'done') {
-    return <span className="english">{translation.text}</span>;
+    return (
+      <span className="english" lang={lang}>
+        {translation.text}
+      </span>
+    );
   }
   return <span className="english note">{t.translationNotes[translation.status]}</span>;
 }
@@ -416,7 +432,8 @@ const TranscriptRow = memo(function TranscriptRow({
   onStopReading: () => void;
 }): JSX.Element {
   const t = useMessages();
-  const { utterance, text, textLang, toChinese, translation } = row;
+  const { utterance, text, textLang, toChinese, large, translation } = row;
+  const outputLang = toChinese === null ? 'en' : targetLang(toChinese);
   const copyable = translatedText(row);
   return (
     <li>
@@ -447,25 +464,25 @@ const TranscriptRow = memo(function TranscriptRow({
           )}
         </span>
       </span>
-      {toChinese === null ? (
+      {large ? (
+        <>
+          {translation.status === 'done' ? (
+            <span className="text shown" lang={outputLang}>
+              {translation.text}
+            </span>
+          ) : (
+            <TranslationLine translation={translation} lang={outputLang} />
+          )}
+          <span className="source" lang={textLang}>
+            {text}
+          </span>
+        </>
+      ) : (
         <>
           <span className="text" lang={textLang}>
             {text}
           </span>
-          <TranslationLine translation={translation} />
-        </>
-      ) : (
-        <>
-          {translation.status === 'done' ? (
-            <span className="text shown" lang={targetLang(toChinese)}>
-              {translation.text}
-            </span>
-          ) : (
-            <TranslationLine translation={translation} />
-          )}
-          <span className="source" lang="en">
-            {text}
-          </span>
+          <TranslationLine translation={translation} lang={outputLang} />
         </>
       )}
       {showTimings && (
@@ -527,6 +544,13 @@ export function Spike({
   }, [locale]);
   const [myEnglish, setMyEnglish] = useState(() => readMyEnglish(safeLocalStorage()));
   const myEnglishRef = useRef(myEnglish);
+  const [myChinese, setMyChinese] = useState(() => readMyChinese(safeLocalStorage()));
+  const myChineseRef = useRef(myChinese);
+  /** The interface language, for callbacks that outlive a render. */
+  const localeRef = useRef(locale);
+  useEffect(() => {
+    localeRef.current = locale;
+  }, [locale]);
   const [chineseOnly, setChineseOnly] = useState(() => readChineseOnly(safeLocalStorage()));
   const chineseOnlyRef = useRef(chineseOnly);
   const [saver, setSaver] = useState(false);
@@ -562,8 +586,8 @@ export function Spike({
   useEffect(() => {
     readAloudRef.current = speech.readAloud;
   }, [speech.readAloud]);
-  /** Lines whose Chinese is still being translated, to read aloud when it arrives. */
-  const chineseRowsRef = useRef(new Map<number, ChineseTarget>());
+  /** The owner's lines still being translated, to read aloud in this language when done. */
+  const autoReadRef = useRef(new Map<number, SpokenLanguage>());
   const { voiceFor } = speech;
   const canRead = useCallback(
     (row: Row): boolean => {
@@ -631,7 +655,7 @@ export function Spike({
   const clearTranscript = useCallback((): void => {
     setClearArmed(false);
     // Lines still waiting for their Chinese are not read aloud once gone.
-    chineseRowsRef.current.clear();
+    autoReadRef.current.clear();
     stopReading();
     dispatch({ type: 'clear' });
   }, [stopReading]);
@@ -669,9 +693,7 @@ export function Spike({
   }, [listening, marker]);
 
   /**
-   * Adds a transcript row. Heard Chinese, and typed Chinese, is translated to
-   * English. Typed English, and heard English when "Translate my English" is
-   * on, is translated to Chinese to show to someone.
+   * Adds a transcript row, translated as `planRow` decides.
    */
   const addRow = useCallback(
     (text: string, utterance: UtteranceMessage | null, typed: TypedText | null = null): void => {
@@ -679,32 +701,29 @@ export function Spike({
         partialMtIdRef.current = null; // a translation still running is for replaced words
       }
       const id = nextIdRef.current++;
-      const choice = myEnglishRef.current;
-      const typedChinese = utterance === null && typed?.language === 'zh';
-      const toChinese: ChineseTarget | null =
-        utterance === null
-          ? typedChinese
-            ? null
-            : choice === 'off'
-              ? 'mandarin'
-              : choice
-          : utterance.lang === 'en' && choice !== 'off'
-            ? choice
-            : null;
+      const plan = planRow(utterance, typed?.language ?? 'en', {
+        owner: typingLanguage(localeRef.current),
+        myEnglish: myEnglishRef.current,
+        myChinese: myChineseRef.current,
+        readsIn: localeRef.current === 'zh-Hant' ? 'cantonese' : 'mandarin',
+      });
+      const { toChinese, large } = plan;
       const textLang = utterance ? (utterance.lang === 'en' ? 'en' : 'zh') : (typed?.lang ?? 'en');
-      const wantsTranslation =
-        toChinese !== null ||
-        typedChinese ||
-        (utterance !== null && needsTranslation(utterance.lang));
       const canTranslate = mtReadyRef.current && text.length <= MAX_SOURCE_LENGTH;
-      const translation: Translation = !wantsTranslation
+      const translation: Translation = !plan.translate
         ? { status: 'none' }
         : canTranslate
           ? { status: 'pending' }
           : { status: 'unavailable' };
-      dispatch({ type: 'row', row: { id, utterance, text, textLang, toChinese, translation } });
+      dispatch({
+        type: 'row',
+        row: { id, utterance, text, textLang, toChinese, large, translation },
+      });
       if (translation.status !== 'pending') {
         return;
+      }
+      if (large) {
+        autoReadRef.current.set(id, toChinese ?? 'en');
       }
       if (toChinese === null) {
         mtRef.current?.postMessage({
@@ -714,7 +733,6 @@ export function Spike({
           direction: 'zh-en',
         });
       } else {
-        chineseRowsRef.current.set(id, toChinese);
         mtRef.current?.postMessage({
           type: 'translate',
           id,
@@ -789,15 +807,15 @@ export function Spike({
             id: message.id,
             translation: { status: 'done', text: message.text, ms: message.ms },
           });
-          const target = chineseRowsRef.current.get(message.id);
-          chineseRowsRef.current.delete(message.id);
-          if (target !== undefined && readAloudRef.current) {
-            speak(message.id, message.text, target);
+          const language = autoReadRef.current.get(message.id);
+          autoReadRef.current.delete(message.id);
+          if (language !== undefined && readAloudRef.current) {
+            speak(message.id, message.text, language);
           }
           break;
         }
         case 'skipped':
-          chineseRowsRef.current.delete(message.id);
+          autoReadRef.current.delete(message.id);
           dispatch({ type: 'translation', id: message.id, translation: { status: 'skipped' } });
           break;
         case 'error':
@@ -808,7 +826,7 @@ export function Spike({
               message: textRef.current.translationError(message.message),
             });
           } else {
-            chineseRowsRef.current.delete(message.id);
+            autoReadRef.current.delete(message.id);
             dispatch({ type: 'translation', id: message.id, translation: { status: 'failed' } });
           }
           break;
@@ -983,6 +1001,12 @@ export function Spike({
   );
 
   /** Takes effect from the next line; picking a language loads its model now. */
+  const changeMyChinese = useCallback((next: boolean): void => {
+    myChineseRef.current = next;
+    setMyChinese(next);
+    saveMyChinese(safeLocalStorage(), next);
+  }, []);
+
   const changeMyEnglish = useCallback((next: MyEnglish): void => {
     myEnglishRef.current = next;
     setMyEnglish(next);
@@ -1282,31 +1306,40 @@ export function Spike({
         )}
 
         <SettingsSection title={t.sectionTranslation}>
-          <label className="setting-row column">
-            <span className="setting-text">
-              <span className="setting-label" id={myEnglishLabelId}>
-                {t.translateMyEnglish}
+          {typingBox.language === 'zh' ? (
+            <ToggleSetting
+              label={t.showMyChinese}
+              detail={t.showMyChineseDetail}
+              checked={myChinese}
+              onChange={changeMyChinese}
+            />
+          ) : (
+            <label className="setting-row column">
+              <span className="setting-text">
+                <span className="setting-label" id={myEnglishLabelId}>
+                  {t.translateMyEnglish}
+                </span>
+                {myEnglish !== 'off' && chineseOnly && (
+                  <span className="setting-detail">{t.chineseOnlyBlocksEnglish}</span>
+                )}
+                {myEnglish === 'cantonese' && (
+                  <span className="setting-detail">{t.cantoneseHint}</span>
+                )}
               </span>
-              {myEnglish !== 'off' && chineseOnly && (
-                <span className="setting-detail">{t.chineseOnlyBlocksEnglish}</span>
-              )}
-              {myEnglish === 'cantonese' && (
-                <span className="setting-detail">{t.cantoneseHint}</span>
-              )}
-            </span>
-            <select
-              aria-labelledby={myEnglishLabelId}
-              value={myEnglish}
-              onChange={(event) => {
-                const value = event.target.value;
-                changeMyEnglish(value === 'mandarin' || value === 'cantonese' ? value : 'off');
-              }}
-            >
-              <option value="off">{t.myEnglishOff}</option>
-              <option value="mandarin">{t.myEnglishMandarin}</option>
-              <option value="cantonese">{t.myEnglishCantonese}</option>
-            </select>
-          </label>
+              <select
+                aria-labelledby={myEnglishLabelId}
+                value={myEnglish}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  changeMyEnglish(value === 'mandarin' || value === 'cantonese' ? value : 'off');
+                }}
+              >
+                <option value="off">{t.myEnglishOff}</option>
+                <option value="mandarin">{t.myEnglishMandarin}</option>
+                <option value="cantonese">{t.myEnglishCantonese}</option>
+              </select>
+            </label>
+          )}
         </SettingsSection>
 
         <SettingsSection title={t.sectionListening}>
@@ -1328,7 +1361,7 @@ export function Spike({
 
         {deps.speech && (
           <SettingsSection title={t.sectionVoices}>
-            <VoiceSettings speech={speech} myEnglish={myEnglish} />
+            <VoiceSettings speech={speech} myEnglish={myEnglish} owner={typingBox.language} />
           </SettingsSection>
         )}
 

@@ -44,6 +44,28 @@ export function saveMyEnglish(storage: Storage | null, choice: MyEnglish): void 
   }
 }
 
+const MY_CHINESE_KEY = 'my-chinese';
+
+/**
+ * The saved "Show my Chinese in English" choice, the Chinese interface's
+ * mirror of "Translate my English"; off unless the user turned it on.
+ */
+export function readMyChinese(storage: Storage | null): boolean {
+  try {
+    return storage?.getItem(MY_CHINESE_KEY) === 'on';
+  } catch {
+    return false;
+  }
+}
+
+export function saveMyChinese(storage: Storage | null, on: boolean): void {
+  try {
+    storage?.setItem(MY_CHINESE_KEY, on ? 'on' : 'off');
+  } catch {
+    // Not saved (private mode or full storage); the choice holds for this visit.
+  }
+}
+
 const ENGLISH_VOICE_KEY = 'english-voice';
 
 /** The saved English voice id, or null if none was picked (or it is no longer offered). */
