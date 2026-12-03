@@ -1,7 +1,8 @@
 // End-to-end check of the production build in headless Chrome: loads both
 // models from the local preview server and turns a typed English sentence into
 // Chinese, in Simplified and then Hong Kong Traditional characters, then
-// downloads the Mandarin voice and reads the Chinese aloud.
+// downloads the Mandarin voice and reads the Chinese aloud, then switches the
+// interface to Chinese and turns typed Chinese into English.
 // Needs `npm run models` and `npm run build` first. Run with: npm run e2e
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
@@ -119,6 +120,45 @@ try {
   if (!(seconds > 0.5)) {
     throw new Error(`Expected speech, got ${String(seconds)} s`);
   }
+
+  // In a Chinese interface the typing box takes Chinese and shows it in English.
+  const typedChinese = [
+    {
+      from: 'Settings',
+      to: '简体中文',
+      close: '关闭',
+      label: '输入中文，显示为英文',
+      send: '显示英文',
+      text: '请问火车站在哪里？',
+    },
+    {
+      from: '设置',
+      to: '繁體中文',
+      close: '關閉',
+      label: '輸入中文，顯示為英文',
+      send: '顯示英文',
+      text: '請問火車站在哪裡？',
+    },
+  ];
+  for (const step of typedChinese) {
+    await page.getByRole('button', { name: step.from }).click();
+    await page.getByRole('button', { name: step.to, exact: true }).click();
+    await page.getByRole('button', { name: step.close }).click();
+    await page.getByLabel(step.label).fill(step.text);
+    await page.getByRole('button', { name: step.send, exact: true }).click();
+    const english = page.locator('.transcript li').first().locator('.english:not(.note)');
+    await english.waitFor({ timeout: 60_000 });
+    const result = (await english.innerText()).trim();
+    console.log(`${step.text} -> ${result} (${step.to} interface)`);
+    if (!/station/i.test(result)) {
+      throw new Error(`Expected English about a station, got: ${result}`);
+    }
+  }
+  // And back: the English interface takes English again.
+  await page.getByRole('button', { name: '設定' }).click();
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByLabel('Type English to show in Chinese').waitFor();
 
   const offOrigin = await page.evaluate(() =>
     performance

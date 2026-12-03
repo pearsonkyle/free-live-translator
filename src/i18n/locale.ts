@@ -4,6 +4,15 @@ export type Locale = (typeof LOCALES)[number];
 
 const LOCALE_KEY = 'ui-language';
 
+/**
+ * The language the typing box takes, which follows the interface: someone
+ * reading the app in Chinese types Chinese to show in English, and someone
+ * reading it in English types English to show in Chinese.
+ */
+export function typingLanguage(locale: Locale): 'en' | 'zh' {
+  return locale === 'en' ? 'en' : 'zh';
+}
+
 export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && (LOCALES as readonly string[]).includes(value);
 }
