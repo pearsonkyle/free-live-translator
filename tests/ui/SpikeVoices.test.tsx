@@ -132,9 +132,12 @@ describe('Voices', () => {
   it('lists the voices with their sizes and downloads one on request', async () => {
     const s = setup();
     const voices = await openVoices();
-    expect(await within(voices).findByText('Huayan · Mandarin, female')).toBeInTheDocument();
-    expect(within(voices).getByText('Xiaomai · Cantonese, female')).toBeInTheDocument();
-    expect(within(voices).getByText('Ryan · English, male')).toBeInTheDocument();
+    // The name on its own line, so it does not wrap beside the button on a phone.
+    expect(await within(voices).findByText('Huayan')).toBeInTheDocument();
+    expect(within(voices).getByText('Mandarin, female · 62 MB')).toBeInTheDocument();
+    expect(within(voices).getByText('Xiaomai')).toBeInTheDocument();
+    expect(within(voices).getByText('Ryan')).toBeInTheDocument();
+    expect(within(voices).getByText(/^English, male · \d+ MB$/)).toBeInTheDocument();
     expect(within(voices).getByText(/about 3 seconds of work per second/)).toBeInTheDocument();
     expect(within(voices).getByText(/also downloads the 12 MB voice engine/)).toBeInTheDocument();
     expect(
@@ -153,13 +156,15 @@ describe('Voices', () => {
       loaded: 10 * 1048576,
       total: 74 * 1048576,
     });
-    expect(within(voices).getByText('10 of 74 MB')).toBeInTheDocument();
+    expect(within(voices).getByText('Mandarin, female · 10 of 74 MB')).toBeInTheDocument();
     expect(within(voices).getByRole('button', { name: 'Download Huayan' })).toBeDisabled();
 
     s.keys.add('/tts/voices/zh-huayan/part-000.bin');
     downloader?.emit({ type: 'downloaded', voiceId: 'zh-huayan' });
     expect(downloader?.terminated).toBe(true);
-    expect(await within(voices).findByText('On this device · 62 MB')).toBeInTheDocument();
+    expect(
+      await within(voices).findByText('Mandarin, female · On this device · 62 MB'),
+    ).toBeInTheDocument();
     expect(within(voices).queryByText(/Download a Mandarin or Cantonese voice first/)).toBeNull();
   });
 
@@ -295,7 +300,8 @@ describe('Voices', () => {
     setup([], 'zh-Hans');
     await userEvent.click(screen.getByRole('button', { name: '设置' }));
     const voices = screen.getByRole('region', { name: '语音朗读' });
-    expect(await within(voices).findByText('Huayan · 普通话, 女声')).toBeInTheDocument();
+    expect(await within(voices).findByText('Huayan')).toBeInTheDocument();
+    expect(within(voices).getByText('普通话，女声 · 62 MB')).toBeInTheDocument();
     expect(within(voices).getByRole('switch', { name: '朗读我的中文' })).toBeInTheDocument();
   });
 });

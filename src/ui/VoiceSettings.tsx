@@ -13,19 +13,21 @@ function megabytes(bytes: number): string {
 function VoiceRow({ entry, speech }: { entry: VoiceEntry; speech: SpeechOutput }): JSX.Element {
   const t = useMessages();
   const { voice, bytes, status } = entry;
-  const title = `${voice.name} · ${t.voiceLanguages[voice.language]}, ${t.voiceGenders[voice.gender]}`;
+  const kind = t.voiceKind(t.voiceLanguages[voice.language], t.voiceGenders[voice.gender]);
+  const state =
+    status.state === 'downloading'
+      ? status.total > 0
+        ? t.voiceProgress(megabytes(status.loaded), megabytes(status.total))
+        : t.voiceProgress('0', megabytes(bytes))
+      : status.state === 'stored'
+        ? `${t.voiceStored} · ${t.voiceSize(megabytes(bytes))}`
+        : t.voiceSize(megabytes(bytes));
   return (
     <div className="setting-row voice-row">
       <span className="setting-text">
-        <span className="setting-label">{title}</span>
+        <span className="setting-label">{voice.name}</span>
         <span className="setting-detail">
-          {status.state === 'downloading'
-            ? status.total > 0
-              ? t.voiceProgress(megabytes(status.loaded), megabytes(status.total))
-              : t.voiceProgress('0', megabytes(bytes))
-            : status.state === 'stored'
-              ? `${t.voiceStored} · ${t.voiceSize(megabytes(bytes))}`
-              : t.voiceSize(megabytes(bytes))}
+          {`${kind} · ${state}`}
           {voice.realTimeFactor > 1 && <span className="setting-note">{t.voiceSlowNote}</span>}
         </span>
       </span>

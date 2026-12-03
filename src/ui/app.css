@@ -360,7 +360,9 @@ button.link {
 .try {
   display: flex;
   gap: 0.5rem;
-  margin: 0;
+  /* Only the vertical margins: the side margins centre it with the rest of the dock. */
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .try input {
@@ -443,7 +445,8 @@ button.mic.stop {
   box-sizing: border-box;
   width: 100%;
   max-width: 34rem;
-  max-height: calc(100dvh - env(safe-area-inset-top) - 2rem);
+  /* Stops below the top bar, so the dimmed title shows whole rather than cut in half. */
+  max-height: calc(100dvh - env(safe-area-inset-top) - 4rem);
   display: flex;
   flex-direction: column;
   border-radius: 1.25rem 1.25rem 0 0;
@@ -495,6 +498,7 @@ button.mic.stop {
 }
 
 .setting-row {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -674,6 +678,9 @@ button.mic.stop {
     align-items: center;
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
+    /* Line the row up with the transcript's column above it. */
+    padding-left: max(1rem, calc((100% - 44rem) / 2));
+    padding-right: max(1rem, calc((100% - 44rem) / 2));
   }
 
   .dock .try {
