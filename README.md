@@ -1,150 +1,132 @@
-# translation-website
+# Free Live Translator
 
-Offline Chinese (Mandarin + Cantonese) → English live translator, built as an
-installable iPhone PWA, that can also turn your own English into Chinese. See
-[PLAN.md](PLAN.md) for the full plan and phases.
+A free live translator between Chinese and English that runs entirely on your
+phone. It listens to Mandarin or Cantonese and shows the English as people
+talk, and turns your English (spoken or typed) into Chinese for the people at
+the table. No account, no server: audio and text never leave the device, and it
+works offline after the first download.
 
-Live site: https://pearsonkyle.github.io/translation-website/
+**Open it:** https://pearsonkyle.github.io/free-live-translator/
 
 <p align="center">
-  <img src="docs/images/app.png" alt="Live Translator on a phone-sized screen: models loaded, Mandarin and Cantonese speech transcribed with English translations, and a typed English sentence shown in Chinese" width="360">
+  <img src="docs/images/app.png" alt="The translator on a phone: Mandarin and Cantonese speech with English translations, and a typed English sentence shown in Chinese" width="300">
+  &nbsp;
+  <img src="docs/images/settings.png" alt="Settings: interface language, translate my English into Mandarin, Chinese only and battery saver" width="300">
 </p>
 
-Everything runs on the device: no audio or text leaves it. The screenshot is
-the real production build with both models loaded, listening to SenseVoice's
-own Mandarin and Cantonese sample clips (`npm run screenshot`, refreshed by the
-"README screenshot" workflow).
+## What it does
+
+- **Hear Chinese, read English.** Mandarin and Cantonese speech is written down
+  and translated line by line while people talk.
+- **Speak or type English, show Chinese.** Your English appears large in
+  Mandarin (Simplified) or in Hong Kong Traditional characters for Cantonese
+  readers.
+- **Read aloud.** Optional voices speak the Chinese for your English, or the
+  English for what you heard (Mandarin, Cantonese and two US English voices).
+- **English or Chinese interface.** English, 简体中文 or 繁體中文, picked from
+  the phone's language on the first visit.
+- **Works offline.** Everything is downloaded once (about 370 MB, resumes if
+  cut off) and loads by itself on later visits.
+
+## How to use it
+
+1. Open the link above in Safari (iPhone) or Chrome (Android), then **Share →
+   Add to Home Screen** so it opens like an app.
+2. On the first visit tap **Download models** (about 370 MB, use Wi-Fi).
+3. Tap **Start listening** and put the phone on the table.
+4. The gear button opens Settings: the interface language, **Translate my
+   English into** (Mandarin or Cantonese), **Chinese only** (ignore English
+   speech), **Battery saver**, the voices and diagnostics.
+
+<p align="center">
+  <img src="docs/images/app-zh-hant.png" alt="The same screen with the interface in Traditional Chinese" width="300">
+  &nbsp;
+  <img src="docs/images/voices.png" alt="Settings, Voices: Huayan downloaded; Xiaomai, Lessac and Ryan available to download" width="300">
+</p>
+
+Good to know:
+
+- Cantonese output is standard written Chinese in Hong Kong characters, which
+  Cantonese speakers read, not spoken-style Cantonese (佢哋, 係, 唔).
+- The Cantonese voice is slow (a sentence takes a few seconds to start) and
+  sounds less natural than the Mandarin one. Without it, the Mandarin voice
+  reads Cantonese text in Mandarin.
+- Noisy rooms and several people talking at once make mistakes more likely.
+
+## How well it works
+
+Measured on 400 recorded sentences from
+[FLEURS](https://huggingface.co/datasets/google/fleurs) (200 Cantonese, 200
+Mandarin). Lower error is better.
+
+| Speech recognition                       | Characters wrong |
+| ---------------------------------------- | ---------------- |
+| Quiet room                               | 5% (7% live)     |
+| Steady background noise                  | 7%               |
+| Speaker across the room                  | 10%              |
+| Crowd talking, a little quieter than you | 10%              |
+| Crowd talking, almost as loud as you     | 19%              |
+
+| Translation, everyday sentences | Right meaning                                       |
+| ------------------------------- | --------------------------------------------------- |
+| Mandarin to English             | 12 of 15                                            |
+| Cantonese to English            | 12 of 15 (6 of 10 on sentences it was not tuned on) |
+
+| Speed (desktop Chrome, one core) | Time                                   |
+| -------------------------------- | -------------------------------------- |
+| Speech recognition               | about a quarter of the speech's length |
+| Translation                      | 0.1 to 0.3 s per sentence              |
+| Loading from storage on launch   | about 4 to 5 s                         |
+| Mandarin and English voices      | starts in under 1 s                    |
+| Cantonese voice                  | about 3 s of work per 1 s of speech    |
+
+| Download                                 | Size                  | When                  |
+| ---------------------------------------- | --------------------- | --------------------- |
+| Speech recognition (SenseVoice)          | 240 MB                | first visit           |
+| Chinese to English translation           | 113 MB                | first visit           |
+| English to Chinese translation           | 128 MB                | first time it is used |
+| Voice engine                             | 11 MB                 | with the first voice  |
+| Voices: Huayan / Xiaomai / Lessac / Ryan | 62 / 109 / 18 / 18 MB | only if you pick one  |
+
+The tests used read-aloud speech with simulated noise, not real dinners, so
+expect real conversations to do somewhat worse. Full results, including every
+model that was compared and how each voice was chosen:
+[docs/benchmarks.md](docs/benchmarks.md).
 
 ## Models
 
-- **Speech detection:** [Silero VAD](https://github.com/snakers4/silero-vad)
-  (`silero_vad.onnx`), which decides when someone is talking.
-- **Speech recognition:** [SenseVoice small](https://github.com/FunAudioLLM/SenseVoice)
-  (2024 release), which writes down Mandarin, Cantonese and English and tags the
-  language.
-- Both run in the browser with the
-  [sherpa-onnx 1.12.20](https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.12.20)
-  WebAssembly build, downloaded as one package of about 166 MB:
-  [`sherpa-onnx-wasm-simd-1.12.20-vad-asr-zh_en_ja_ko_cantonese-sense_voice_small.tar.bz2`](https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.20/sherpa-onnx-wasm-simd-1.12.20-vad-asr-zh_en_ja_ko_cantonese-sense_voice_small.tar.bz2).
-- **Translation, Chinese → English:**
-  [Xenova/opus-mt-zh-en](https://huggingface.co/Xenova/opus-mt-zh-en/tree/39d480d52a9ea3065a1f117adfe4dbc55de10e6f),
-  an 8-bit ONNX copy of [Helsinki-NLP/opus-mt-zh-en](https://huggingface.co/Helsinki-NLP/opus-mt-zh-en)
-  (about 113 MB).
-- **Translation, English → Chinese** (for typed sentences, and for your spoken
-  English when "Translate my English" is on; downloaded on first use, about 128 MB):
-  [Xenova/opus-mt-en-zh](https://huggingface.co/Xenova/opus-mt-en-zh/tree/046f55aec303cdee3e0318604406d4df20f1e8ea),
-  an 8-bit ONNX copy of [Helsinki-NLP/opus-mt-en-zh](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh).
-- Both translation models run with
-  [transformers.js](https://github.com/huggingface/transformers.js).
-- **Reading aloud** (optional downloads): Piper and VITS voices run with the
-  sherpa-onnx 1.12.20 text to speech WebAssembly build; see [docs/tts.md](docs/tts.md).
+All open models, run in the browser with
+[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and
+[transformers.js](https://github.com/huggingface/transformers.js):
 
-## Using it
+| Job                | Model                                                                                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Detect speech      | [Silero VAD](https://github.com/snakers4/silero-vad)                                                                                                 |
+| Write down speech  | [SenseVoice small](https://github.com/FunAudioLLM/SenseVoice) (Mandarin, Cantonese, English)                                                         |
+| Chinese to English | [Opus-MT zh-en](https://huggingface.co/Xenova/opus-mt-zh-en), 8-bit                                                                                  |
+| English to Chinese | [Opus-MT en-zh](https://huggingface.co/Xenova/opus-mt-en-zh), 8-bit, plus [OpenCC](https://github.com/BYVoid/OpenCC) tables for Hong Kong characters |
+| Read aloud         | Piper and VITS voices from [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models); see [docs/tts.md](docs/tts.md)              |
 
-The app opens straight into the translator. On the first visit it asks once
-before downloading the models (about 370 MB, use Wi-Fi); on every later visit
-they load from the phone's storage by themselves, so the only tap needed is
-**Start listening**. If the browser has cleared its storage, it asks again
-rather than downloading over a mobile connection unasked.
+Every file is pinned by SHA-256 in `scripts/` and served from the site itself,
+so the app never contacts another server.
 
-The main screen holds only the transcript, the typing box and the microphone
-button. Everything else is behind the gear button:
-
-- **Interface language:** English, 简体中文 or 繁體中文.
-- **Translation:** "Translate my English into" (see below).
-- **Listening:** "Chinese only" and "Battery saver" (text appears after each
-  pause instead of while people talk). Changing "Chinese only" restarts the
-  speech engine from storage, which takes a few seconds.
-- **Models and diagnostics:** load times, memory, speed, per-line timings and
-  "Copy report" for bug reports.
-
-## Translate my English
-
-Pick **Mandarin** or **Cantonese** under "Translate my English into" (in
-Settings) and
-each English sentence you say is shown large in Chinese, with your English
-under it, so the people at the table can read it. The choice is remembered, also
-applies to typed English, and takes effect from the next sentence. It needs
-"Chinese only" off, since that setting stops English being recognised.
-
-- The English → Chinese model only writes standard Mandarin in Simplified
-  characters. Its Cantonese and Traditional target tags do not change that and
-  garble the output (`scripts/en-zh-eval.mjs`).
-- So **Cantonese** gives the same standard written Chinese in Hong Kong
-  Traditional characters (OpenCC's tables, about 100 KB, loaded only when
-  used), which is how Cantonese speakers in Hong Kong and overseas read formal
-  Chinese. It is not colloquial written Cantonese (佢哋, 係, 唔); that would
-  need a much larger model.
-- Cost: the 128 MB model is held in memory once the option is on, and each
-  English sentence takes a few hundred milliseconds of translation.
-
-## Read aloud
-
-Settings → Voices offers four optional voices that read lines aloud, offline:
-**Huayan** (Mandarin, 62 MB), **Xiaomai** (Cantonese, 109 MB, slow),
-**Lessac** and **Ryan** (US English, 18 MB each), plus an 11 MB voice engine
-with the first one. Each line gets a speaker button, and **Read my Chinese
-aloud** speaks the Chinese for your English as soon as it appears. The
-microphone ignores the app while it speaks. Without the Cantonese voice,
-Cantonese text is read by the Mandarin voice, in Mandarin. Voices, sizes,
-speed and memory are compared in [docs/tts.md](docs/tts.md).
-
-Versions are pinned with SHA-256 checksums in
-[`scripts/fetch-models.mjs`](scripts/fetch-models.mjs) and
-[`scripts/mt-config.mjs`](scripts/mt-config.mjs). The app serves every file from
-its own origin; the first load downloads about 370 MB in total.
-
-## Benchmarks
-
-Measured on 400 [FLEURS](https://huggingface.co/datasets/google/fleurs) clips
-(200 Cantonese, 200 Mandarin, half male and half female voices). Character error
-rate (CER) is the share of characters transcribed wrong; lower is better.
-
-| Speech recognition (SenseVoice small)              | CER                                  |
-| -------------------------------------------------- | ------------------------------------ |
-| Clean speech, whole clips                          | 4.9% (Cantonese 5.7%, Mandarin 4.2%) |
-| Clean speech, as segmented live in the app         | 7.1%                                 |
-| Steady background noise, 5 dB below the speech     | 6.8%                                 |
-| Talker across the room (echo, quieter, room noise) | 9.9%                                 |
-| Crowd talking, 10 dB below the speech              | 10.5%                                |
-| Crowd talking, 5 dB below the speech               | 19.4%                                |
-
-| Speech detection (Silero VAD), speech covered at -55 dBFS with dinner noise 10 dB below | Share |
-| --------------------------------------------------------------------------------------- | ----- |
-| Before v0.10.0                                                                          | 46%   |
-| With the input boost (v0.10.0)                                                          | 97%   |
-
-- None of the 14 alternatives tried was better than SenseVoice on both
-  languages. FunASR-Nano was the only larger model that did (5.0% Cantonese,
-  3.0% Mandarin) but is about 950 MB; a quantized version is under evaluation.
-- Recognition runs at about a quarter of real time on one WebAssembly thread.
-- Limits: FLEURS is read-aloud speech, and all noise, echo and distance were
-  simulated rather than recorded, so expect real conversations to score worse.
-
-Full tables, including per-voice results, every model compared and translation
-quality: [docs/benchmarks.md](docs/benchmarks.md).
-
-## Develop
+## For developers
 
 ```sh
 npm ci
 npm run models   # one-time: download the speech, translation and voice models
-npm run dev      # http://localhost:5173/translation-website/
-npm run test     # Vitest + React Testing Library
-npm run lint     # ESLint + Prettier check
-npm run build    # type-check + production build to dist/
-npm run e2e      # headless Chrome check of the build (needs models + build)
-npm run mt-eval  # translate the 30-sentence fixture (see docs/mt-eval.md)
-node scripts/en-zh-eval.mjs  # English → Chinese with each target tag
+npm run dev      # http://localhost:5173/free-live-translator/
+npm run test     # unit tests
+npm run lint     # ESLint + Prettier
+npm run build    # production build to dist/
+npm run e2e      # headless Chrome check of the build
 ```
 
-## Deploy
+Every push to `main` is tested, built and published to GitHub Pages by
+`.github/workflows/deploy.yml`. The screenshots above come from the real build
+and are retaken by the **README screenshot** workflow in the Actions tab.
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which lints, tests,
-builds and publishes `dist/` to GitHub Pages. Pull requests run the same checks
-without deploying. Hosting trade-offs are in [docs/hosting.md](docs/hosting.md).
-
-## Install on iPhone
-
-Open the live site in Safari → Share → Add to Home Screen. Open it once while
-online so the service worker caches the app; after that it opens offline.
+More detail: [hosting](docs/hosting.md), [speech recognition tests](docs/asr-eval.md),
+[translation tests](docs/mt-eval.md), [quiet voices](docs/quiet-voices.md),
+[long sessions](docs/long-sessions.md), [voices](docs/tts.md) and the original
+[plan](PLAN.md).
