@@ -12,6 +12,7 @@ import {
   type LibraryItemId,
   type StorageUse,
 } from './library';
+import { PackSection } from './Packs';
 
 const CONFIRM_MS = 4000;
 
@@ -198,9 +199,7 @@ export default function OfflinePage(): JSX.Element {
         {t.offline.manage} <Link to="/">{t.common.openTranslator}</Link>
       </p>
 
-      <Section title={t.offline.packs}>
-        <div className="hatched">{t.offline.packsDetail}</div>
-      </Section>
+      <PackSection use={use} onChange={refresh} />
     </main>
   );
 }

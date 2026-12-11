@@ -11,7 +11,13 @@ import { runtimeBytes, type TtsManifest } from '../../tts/manifest';
 import type { Player } from '../../tts/player';
 import { deleteVoice, loadTtsManifest, openTtsCache, storedVoices } from '../../tts/store';
 import { prepareForSpeech } from '../../tts/text';
-import { MAX_SPEAK_LENGTH, parseTtsResponse, type TtsRequest } from '../../tts/types';
+import {
+  MAX_SPEAK_LENGTH,
+  MAX_SPEED,
+  MIN_SPEED,
+  parseTtsResponse,
+  type TtsRequest,
+} from '../../tts/types';
 import {
   DEFAULT_ENGLISH_VOICE,
   findVoice,
@@ -65,8 +71,8 @@ export interface SpeechOutput {
   remove: (id: string) => void;
   /** The voice that would read this language now, if any is stored. */
   voiceFor: (language: SpokenLanguage) => Voice | null;
-  /** Reads text aloud; `key` names the line (one line at a time). */
-  speak: (key: number, text: string, language: SpokenLanguage) => void;
+  /** Reads text aloud; `key` names the line (one line at a time). Speed 1 is normal. */
+  speak: (key: number, text: string, language: SpokenLanguage, speed?: number) => void;
   stop: () => void;
   /** Call from taps so iOS allows audio later on. */
   unlock: () => void;
@@ -271,7 +277,7 @@ export function useSpeechOutput(
   );
 
   const speak = useCallback(
-    (key: number, text: string, language: SpokenLanguage): void => {
+    (key: number, text: string, language: SpokenLanguage, speed = 1): void => {
       const voice = pickVoice(language, storedRef.current, englishVoiceRef.current);
       const trimmed = prepareForSpeech(text, language).slice(0, MAX_SPEAK_LENGTH);
       if (!deps || !voice || trimmed === '') {
@@ -290,7 +296,8 @@ export function useSpeechOutput(
       latestRef.current = { id, key };
       setError(null);
       setReading({ key, phase: 'preparing' });
-      worker.postMessage({ type: 'speak', id, text: trimmed, speed: 1 });
+      const rate = Math.min(MAX_SPEED, Math.max(MIN_SPEED, speed));
+      worker.postMessage({ type: 'speak', id, text: trimmed, speed: rate });
     },
     [deps, startSpeaker],
   );

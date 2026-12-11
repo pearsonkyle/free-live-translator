@@ -61,8 +61,16 @@ export default defineConfig({
       includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.svg'],
       manifest: pwaManifest,
       workbox: {
-        // The app and its Latin fonts. Other font subsets load only when a page needs them.
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}', '**/*-latin-*.woff2'],
+        // The app, its Latin fonts and the core learning content (everyday dictionary,
+        // characters, pictures, common stroke order). Other font subsets load only when
+        // a page needs them; the optional packs are downloaded from the Offline library.
+        globPatterns: [
+          '**/*.{js,css,html,svg,png,webmanifest}',
+          '**/*-latin-*.woff2',
+          'content/manifest.json',
+          'content/core/**/*.{tsv,json}',
+          'content/licences/*.txt',
+        ],
         // Model files are large and are cached by the model downloader instead.
         globIgnores: ['sherpa/**', 'mt/**', 'tts/**', '404.html', '**/*-latin-ext-*.woff2'],
         navigateFallback: `${BASE_PATH}index.html`,

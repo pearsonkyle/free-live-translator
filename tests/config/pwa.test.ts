@@ -17,6 +17,14 @@ describe('PWA config', () => {
     expect(pwaManifest.orientation).toBe('any');
   });
 
+  it('opens text shared from Android in the Reader', () => {
+    expect(pwaManifest.share_target).toEqual({
+      action: `${BASE_PATH}read`,
+      method: 'GET',
+      params: { title: 'title', text: 'text', url: 'url' },
+    });
+  });
+
   it('declares 192 px, 512 px and maskable icons that exist in public/', () => {
     const icons = pwaManifest.icons ?? [];
     const sizes = icons.map((icon) => icon.sizes);

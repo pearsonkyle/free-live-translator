@@ -40,8 +40,34 @@ and Cantonese, built around the translator. Since version 0.19 it has tabs for
 **Translate**, **Learn**, **For you**, **Review** and **Me**. **Me** already has
 six colour themes, a calm mode, text and character sizes, learning
 preferences, an offline library and backup files that combine progress from
-several devices. Lessons, review, writing, speaking and the study buddy follow
-in the next versions: see the [plan and designs](docs/learning/README.md).
+several devices.
+
+Since version 0.20 there is also a dictionary and a reader, offline:
+
+- **Dictionary** (Learn → Dictionary): search by characters, pinyin with or
+  without tones, or English. Each word has its readings (pinyin and jyutping)
+  in tone colours, audio, a picture for common words, its characters and the
+  longer words that contain it.
+- **Characters**: tap a character for its stroke order, the parts it is built
+  from, its origin and the characters that contain it. Long-press (or right
+  click) any character in a text to enlarge it.
+- **Reader** (Learn → Reader): paste Chinese, or open a `.txt`, `.srt` or
+  `.vtt` file. Every word can be tapped; the words you have not saved yet are
+  listed by how useful they are, and the text can be read aloud sentence by
+  sentence at 0.5–1.5× speed. On Android, text shared to the installed app
+  opens here.
+- **Translator**: tap a Chinese word in a heard line to look it up. With
+  traditional characters chosen in Me, heard Chinese is shown in Hong Kong
+  characters.
+- **Saved words** are kept on the device, with the sentence they came from,
+  ready for review in the next version.
+
+The everyday dictionary (about 51,000 words) and stroke order for common
+characters come with the app. The full dictionary and stroke order for every
+character are downloads in **Me → Offline library**, with **Get ready for a
+trip** to fetch everything at once. Lessons, review, writing, speaking and the
+study buddy follow in the next versions: see the
+[plan and designs](docs/learning/README.md).
 
 ## How to use it
 
@@ -127,11 +153,22 @@ All open models, run in the browser with
 Every file is pinned by SHA-256 in `scripts/` and served from the site itself,
 so the app never contacts another server.
 
+Learning data, built by `scripts/build-content.mjs` from pinned sources (see
+**About** in the app and `content/licences/` in the build):
+[CC-CEDICT](https://cc-cedict.org/wiki/) (CC BY-SA 4.0), the
+[HSK 3.0 list](https://github.com/ivankra/hsk30) (MIT),
+[jieba](https://github.com/fxsjy/jieba) word frequencies (MIT),
+[Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL-3.0+),
+[hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) stroke order
+(Arphic PL), [OpenMoji](https://openmoji.org) pictures (CC BY-SA 4.0) and
+[to-jyutping](https://github.com/CanCLID/to-jyutping) (BSD-2-Clause).
+
 ## For developers
 
 ```sh
 npm ci
 npm run models   # one-time: download the speech, translation and voice models
+npm run content  # one-time: build the dictionary, characters and stroke order into public/content
 npm run dev      # http://localhost:5173/free-live-translator/
 npm run test     # unit tests
 npm run lint     # ESLint + Prettier
@@ -146,7 +183,9 @@ and are retaken by the **README screenshot** workflow in the Actions tab.
 Code layout: `src/app` (shell, routes, settings), `src/features/*` (one folder
 per screen; the translator is in `src/features/translator`), `src/data`
 (IndexedDB through Dexie, backups and merging), `src/design` (themes and the
-shared `design.css`). Course text is English for now; the interface around it
+shared `design.css`), `src/engines` (dictionary, word splitting, romanisation,
+characters: plain functions with tests) and `src/content` (loading the content
+build and the optional packs). Course text is English for now; the interface around it
 is in English, 简体中文 and 繁體中文.
 
 More detail: [learning app](docs/learning/README.md), [hosting](docs/hosting.md), [speech recognition tests](docs/asr-eval.md),

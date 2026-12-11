@@ -12,6 +12,30 @@ The service worker precaches the app shell, fonts and the **Core pack**:
 - stroke data and pictures for those characters;
 - look-alike neighbours for those characters.
 
+### Built so far (0.20)
+
+`npm run content` (`scripts/build-content.mjs`) fetches the pinned sources into `.cache/content`,
+checks each SHA-256 and writes `public/content/`:
+
+| File                                   | Contents                                                                                            |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `manifest.json`                        | Every file with its size and SHA-256 (format 1)                                                     |
+| `core/words-N.<hash>.tsv`              | About 51,000 words: all of HSK 3.0, every single character and the 30,000 most frequent other words |
+| `core/chars.<hash>.json`               | About 9,500 characters: parts, radical, origin hint, readings, HSK level, frequency                 |
+| `core/pictures.<hash>.json`            | OpenMoji outlines for about 170 everyday words, drawn in the theme's ink                            |
+| `core/strokes/sN.<hash>.json`          | Stroke order for the HSK characters (16 buckets by code point)                                      |
+| `dictionary/words-N.<hash>.tsv` (pack) | The other 73,000 CC-CEDICT words                                                                    |
+| `strokes/sN.<hash>.json` (pack)        | Stroke order for every character (64 buckets)                                                       |
+| `licences/*.txt`                       | The licence texts of the sources                                                                    |
+
+Word files are tab-separated: simplified, traditional (empty when the same), numbered pinyin,
+jyutping, jieba frequency, HSK level (7 for 7–9) and definitions joined by `/`. Readings are ordered
+so that the everyday one comes first (the HSK reading, lowest level first). The core is about
+8 MB (about 3.4 MB compressed) and is precached; the packs are 7 MB and 31 MB.
+
+Content is loaded by `src/content/store.ts`. Pack files are read only from the pack cache, never
+fetched by a page, so a page never starts a large download by itself.
+
 ## Optional packs
 
 Listed in **Me → Offline library** with their size, a progress bar and a delete button. Modules

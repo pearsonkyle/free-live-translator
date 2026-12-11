@@ -1,5 +1,8 @@
 import type { JSX } from 'react';
+import { Link } from 'react-router';
 import { useShellMessages } from '../../app/shellMessages';
+import { ChevronIcon } from '../../design/navIcons';
+import { useWordsMessages } from '../words/messages';
 import { ComingSoon } from './ComingSoon';
 
 /** A sketch of the course path: units as stops along a line. */
@@ -44,10 +47,42 @@ function PathSketch(): JSX.Element {
   );
 }
 
+function ToolLink({
+  to,
+  title,
+  detail,
+}: {
+  to: string;
+  title: string;
+  detail: string;
+}): JSX.Element {
+  return (
+    <li>
+      <Link className="link-row" to={to}>
+        <span className="stack tight">
+          <span className="field-label">{title}</span>
+          <span className="muted small">{detail}</span>
+        </span>
+        <ChevronIcon />
+      </Link>
+    </li>
+  );
+}
+
 export default function LearnPage(): JSX.Element {
   const t = useShellMessages().learn;
+  const words = useWordsMessages();
   return (
     <ComingSoon title={t.title} lead={t.lead} coming={t.coming} picture={<PathSketch />}>
+      <section className="stack tight" aria-labelledby="learn-ready">
+        <h2 className="section-title" id="learn-ready">
+          {t.readyNow}
+        </h2>
+        <ul className="link-list panel flush">
+          <ToolLink to="/dictionary" title={words.dictionary.title} detail={t.dictionaryDetail} />
+          <ToolLink to="/read" title={words.reader.title} detail={t.readerDetail} />
+        </ul>
+      </section>
       <p className="muted">{t.meanwhile}</p>
     </ComingSoon>
   );

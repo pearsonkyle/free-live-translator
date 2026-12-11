@@ -1,5 +1,7 @@
 import {
+  lazy,
   memo,
+  Suspense,
   useCallback,
   useEffect,
   useId,
@@ -7,9 +9,11 @@ import {
   useReducer,
   useRef,
   useState,
+  type MouseEvent as ReactMouseEvent,
   type SyntheticEvent,
   type JSX,
 } from 'react';
+import { useSettings } from '../../app/settings';
 import { needsTranslation, type LanguageCode } from '../../asr/language';
 import type { UtteranceMessage } from '../../asr/types';
 import type { CaptureHandle, CaptureOptions } from '../../audio/capture';
@@ -45,14 +49,24 @@ import {
 import { LanguageSwitch } from './LanguageSwitch';
 import { SettingsSection, SettingsSheet, ToggleSetting } from './SettingsSheet';
 import { buildReport } from './spikeReport';
+import { chineseTarget, textOffsetAt } from './lookup';
+import { useHongKong } from './useHongKong';
 import { useOnlineStatus } from './useOnlineStatus';
 import { useSpeechOutput, type Reading, type SpeechDeps } from './useSpeechOutput';
 import { planRow } from './rowPlan';
 import { VoiceSettings } from './VoiceSettings';
 import { INITIAL, MAX_ROWS, reducer, type Row, type Translation, type TypedText } from './state';
 import type { WorkerLike } from './workerLike';
+import type { LookupRequest } from '../words/TranslatorLookup';
+import type { VoiceApi } from '../words/voiceContext';
 
 export type { WorkerLike } from './workerLike';
+
+/** The word sheet, loaded on the first tap on a Chinese line. */
+const TranslatorLookup = lazy(() => import('../words/TranslatorLookup'));
+
+/** The read-aloud key for words spoken from the word sheet; never a row's id. */
+const LOOKUP_KEY = -1;
 export { MAX_ROWS } from './state';
 
 export interface SpikeDeps {
@@ -203,6 +217,8 @@ const TranscriptRow = memo(function TranscriptRow({
   reading,
   onRead,
   onStopReading,
+  convert,
+  onLookup,
 }: {
   row: Row;
   showTimings: boolean;
@@ -212,13 +228,18 @@ const TranscriptRow = memo(function TranscriptRow({
   reading: Reading['phase'] | null;
   onRead: (row: Row) => void;
   onStopReading: () => void;
+  /** Simplified → traditional for heard Chinese, when the learner reads traditional. */
+  convert: ((text: string) => string) | null;
+  /** A tap on Chinese text: look up the word under it. */
+  onLookup: (event: ReactMouseEvent<HTMLLIElement>) => void;
 }): JSX.Element {
   const t = useMessages();
-  const { utterance, text, textLang, toChinese, large, translation } = row;
+  const { utterance, textLang, toChinese, large, translation } = row;
+  const text = convert && textLang.startsWith('zh') ? convert(row.text) : row.text;
   const outputLang = toChinese === null ? 'en' : targetLang(toChinese);
   const copyable = translatedText(row);
   return (
-    <li>
+    <li onClick={onLookup}>
       <span className="row-head">
         <span className={`badge lang-${utterance ? utterance.lang : 'typed'}`}>
           {utterance ? t.languages[utterance.lang] : t.typed}
@@ -386,6 +407,36 @@ export function Spike({
       }
     },
     [speak],
+  );
+
+  // Tap-to-learn: a tap on Chinese in a line opens the word sheet, in the
+  // script the learner reads.
+  const traditional = useSettings((settings) => settings.script === 'traditional');
+  const convert = useHongKong(traditional);
+  const [lookup, setLookup] = useState<LookupRequest | null>(null);
+  const onLookup = useCallback((event: ReactMouseEvent<HTMLLIElement>): void => {
+    const element = chineseTarget(event.target, event.currentTarget);
+    if (!element) {
+      return;
+    }
+    const text = element.textContent;
+    if (!/\p{Script=Han}/u.test(text)) {
+      return;
+    }
+    setLookup({ text, offset: textOffsetAt(element, event.clientX, event.clientY) });
+  }, []);
+  const { stop: stopSpeech, reading: speechReading } = speech;
+  const lookupVoice = useMemo<VoiceApi>(
+    () => ({
+      canSpeak: (language) => voiceFor(language) !== null,
+      speak: (text, language, rate) => {
+        unlockAudio();
+        speak(LOOKUP_KEY, text, language, rate);
+      },
+      stop: stopSpeech,
+      speaking: speechReading?.key === LOOKUP_KEY,
+    }),
+    [voiceFor, unlockAudio, speak, stopSpeech, speechReading],
   );
 
   useEffect(() => {
@@ -996,7 +1047,9 @@ export function Spike({
           <div className="partial">
             <span className="badge">{t.stillTalking}</span>
             <span className="text" lang={state.partial.lang === 'en' ? 'en' : 'zh'}>
-              {state.partial.text}
+              {convert && state.partial.lang !== 'en'
+                ? convert(state.partial.text)
+                : state.partial.text}
             </span>
             {state.partial.english !== null && (
               <span className="english">{state.partial.english}</span>
@@ -1013,6 +1066,8 @@ export function Spike({
               reading={speech.reading?.key === row.id ? speech.reading.phase : null}
               onRead={readRow}
               onStopReading={speech.stop}
+              convert={convert}
+              onLookup={onLookup}
             />
           ))}
         </ol>
@@ -1203,6 +1258,11 @@ export function Spike({
           <p className="version">{t.version(__APP_VERSION__)}</p>
         </SettingsSection>
       </SettingsSheet>
+      {lookup && (
+        <Suspense fallback={null}>
+          <TranslatorLookup request={lookup} voice={lookupVoice} />
+        </Suspense>
+      )}
     </div>
   );
 }

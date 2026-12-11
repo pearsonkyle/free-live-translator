@@ -1,29 +1,10 @@
 import type { JSX } from 'react';
 import { hasSpeechCache } from '../../asr/cache';
 import { startCapture } from '../../audio/capture';
-import { createPlayer } from '../../tts/player';
 import type { Locale } from '../../i18n/locale';
-import { Spike, type SpikeDeps, type WorkerLike } from './Spike';
-
-function adapt<TRequest>(worker: Worker): WorkerLike<TRequest> {
-  const adapter: WorkerLike<TRequest> = {
-    postMessage: (message, transfer) => {
-      worker.postMessage(message, transfer ?? []);
-    },
-    terminate: () => {
-      worker.terminate();
-    },
-    onmessage: null,
-    onerror: null,
-  };
-  worker.onmessage = (event: MessageEvent<unknown>): void => {
-    adapter.onmessage?.(event);
-  };
-  worker.onerror = (event): void => {
-    adapter.onerror?.(event);
-  };
-  return adapter;
-}
+import { adapt } from './adaptWorker';
+import { createSpeechDeps } from './speechDeps';
+import { Spike, type SpikeDeps } from './Spike';
 
 const deps: SpikeDeps = {
   createWorker: () =>
@@ -41,18 +22,7 @@ const deps: SpikeDeps = {
   baseUrl: `${import.meta.env.BASE_URL}sherpa/`,
   mtBaseUrl: `${import.meta.env.BASE_URL}mt/`,
   hasCachedModels: () => hasSpeechCache(globalThis.caches),
-  speech: {
-    baseUrl: `${import.meta.env.BASE_URL}tts/`,
-    createWorker: () =>
-      adapt(
-        new Worker(new URL('../../tts/tts.worker.ts', import.meta.url), {
-          type: 'module',
-          name: 'tts',
-        }),
-      ),
-    player: createPlayer(),
-    caches: globalThis.caches,
-  },
+  speech: createSpeechDeps(),
 };
 
 /** The translator wired to the real workers and microphone. */

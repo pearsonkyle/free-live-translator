@@ -30,6 +30,48 @@ const CREDITS: { name: string; use: string; licence: string | null; url: string 
     url: 'https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models',
   },
   {
+    name: 'CC-CEDICT',
+    use: 'dictionary meanings and pinyin, combined with the sources below',
+    licence: 'CC BY-SA 4.0',
+    url: 'https://cc-cedict.org/wiki/',
+  },
+  {
+    name: 'HSK 3.0 word list (ivankra/hsk30)',
+    use: 'HSK levels',
+    licence: 'MIT',
+    url: 'https://github.com/ivankra/hsk30',
+  },
+  {
+    name: 'jieba',
+    use: 'word frequencies for splitting text into words',
+    licence: 'MIT',
+    url: 'https://github.com/fxsjy/jieba',
+  },
+  {
+    name: 'Make Me a Hanzi',
+    use: 'character parts and origins',
+    licence: 'LGPL-3.0-or-later',
+    url: 'https://github.com/skishore/makemeahanzi',
+  },
+  {
+    name: 'Hanzi Writer and hanzi-writer-data',
+    use: 'stroke order (MIT; stroke data under the Arphic Public License)',
+    licence: 'Arphic PL',
+    url: 'https://github.com/chanind/hanzi-writer',
+  },
+  {
+    name: 'OpenMoji',
+    use: 'word pictures',
+    licence: 'CC BY-SA 4.0',
+    url: 'https://openmoji.org',
+  },
+  {
+    name: 'to-jyutping',
+    use: 'Cantonese readings',
+    licence: 'BSD-2-Clause',
+    url: 'https://github.com/CanCLID/to-jyutping',
+  },
+  {
     name: 'Lilita One',
     use: 'headings',
     licence: 'SIL OFL 1.1',
@@ -89,6 +131,10 @@ export default function AboutPage(): JSX.Element {
             </li>
           ))}
         </ul>
+        <p className="muted small">
+          {about.licenceFiles}{' '}
+          <a href={`${import.meta.env.BASE_URL}content/licences/README.txt`}>README.txt</a>
+        </p>
       </Section>
 
       <p className="muted small">{about.version(__APP_VERSION__)}</p>

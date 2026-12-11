@@ -28,7 +28,15 @@ export interface ShellMessages {
     confirmRemove: string;
     checking: string;
   };
-  learn: { title: string; lead: string; coming: string[]; meanwhile: string };
+  learn: {
+    title: string;
+    lead: string;
+    coming: string[];
+    meanwhile: string;
+    readyNow: string;
+    dictionaryDetail: string;
+    readerDetail: string;
+  };
   feed: { title: string; lead: string; coming: string[] };
   review: { title: string; lead: string; empty: string };
   me: {
@@ -105,6 +113,21 @@ export interface ShellMessages {
     manage: string;
     packs: string;
     packsDetail: string;
+    dictionaryPack: string;
+    dictionaryPackDetail: (words: string) => string;
+    strokesPack: string;
+    strokesPackDetail: string;
+    download: string;
+    downloading: (done: string, total: string) => string;
+    partial: (stored: string, total: string) => string;
+    packsMissing: string;
+    downloadFailed: (reason: string) => string;
+    trip: string;
+    tripNeeds: (need: string) => string;
+    tripFree: (free: string) => string;
+    tripTight: string;
+    tripReady: string;
+    tripButton: (need: string) => string;
   };
   transfer: {
     title: string;
@@ -139,6 +162,7 @@ export interface ShellMessages {
     privacyDetail: string;
     credits: string;
     creditsDetail: string;
+    licenceFiles: string;
     version: (version: string) => string;
   };
   notFound: { title: string; detail: string };
@@ -173,6 +197,9 @@ const en: ShellMessages = {
       'Talk: role-play out loud with your study buddy',
     ],
     meanwhile: 'The translator already works, on this device and offline.',
+    readyNow: 'Ready now',
+    dictionaryDetail: 'Look up any word by characters, pinyin or English, with stroke order.',
+    readerDetail: 'Paste Chinese text or open subtitles, tap any word, and listen.',
   },
   feed: {
     title: 'For you',
@@ -257,7 +284,8 @@ const en: ShellMessages = {
     notKept:
       'The browser may clear these files when space runs low. Adding the app to your home screen usually helps.',
     appShell: 'App and fonts',
-    appShellDetail: 'Saved automatically on your first visit.',
+    appShellDetail:
+      'The app, fonts, the everyday dictionary and stroke order for common characters. Saved automatically on your first visit.',
     speech: 'Speech recognition',
     speechDetail: 'Hears Mandarin, Cantonese and English.',
     translation: 'Translation',
@@ -268,9 +296,23 @@ const en: ShellMessages = {
     notDownloaded: 'Not downloaded',
     files: (count) => (count === 1 ? '1 file' : `${String(count)} files`),
     manage: 'Download speech, translation and voices on the Translate tab.',
-    packs: 'Course packs',
-    packsDetail:
-      'Dictionary, stroke order and lesson packs arrive in the next versions, each with its size and a download button.',
+    packs: 'Downloads for learning',
+    packsDetail: 'Add these for lookups and stroke order beyond the everyday words.',
+    dictionaryPack: 'Full dictionary',
+    dictionaryPackDetail: (words) => `${words} more words from CC-CEDICT, for any text you read.`,
+    strokesPack: 'Stroke order for every character',
+    strokesPackDetail: 'Animated stroke order for about 9,500 characters, rare ones included.',
+    download: 'Download',
+    downloading: (done, total) => `Downloading: ${done} of ${total}`,
+    partial: (stored, total) => `${stored} of ${total} stored`,
+    packsMissing: 'This build of the app has no learning content to download.',
+    downloadFailed: (reason) => `The download stopped: ${reason}`,
+    trip: 'Get ready for a trip',
+    tripNeeds: (need) => `Everything for learning offline needs ${need} more.`,
+    tripFree: (free) => `About ${free} is free on this device.`,
+    tripTight: 'That may not fit. Remove something first, or download one item at a time.',
+    tripReady: 'Everything for learning is on this device. It works in airplane mode.',
+    tripButton: (need) => `Download everything (${need})`,
   },
   transfer: {
     title: 'Backup and transfer',
@@ -355,7 +397,9 @@ const en: ShellMessages = {
     privacyDetail:
       'Speech, text and progress stay in this browser. Models are downloaded once, from this site, and then run on your device. Nothing you say or write is sent anywhere.',
     credits: 'Credits',
-    creditsDetail: 'Fonts and models used by the app, with their licences:',
+    creditsDetail: 'Fonts, models and learning data used by the app, with their licences:',
+    licenceFiles:
+      'The learning data was converted and combined for this app. Its licence texts come with it:',
     version: (version) => `Version ${version}`,
   },
   notFound: {
@@ -393,6 +437,9 @@ const zhHans: ShellMessages = {
       '对话：和你的学习伙伴开口练习情景对话',
     ],
     meanwhile: '翻译功能现在就能用，在你的设备上运行，也可离线使用。',
+    readyNow: '现在可用',
+    dictionaryDetail: '用汉字、拼音或英文查任何词，还能看笔顺。',
+    readerDetail: '粘贴中文或打开字幕，点任何词就能查，还能朗读。',
   },
   feed: {
     title: '推荐',
@@ -472,7 +519,7 @@ const zhHans: ShellMessages = {
     kept: '浏览器会保留这些文件。',
     notKept: '空间不足时，浏览器可能会清除这些文件。把应用添加到主屏幕通常会有帮助。',
     appShell: '应用和字体',
-    appShellDetail: '第一次打开时自动保存。',
+    appShellDetail: '应用、字体、常用词典和常用字笔顺。第一次打开时自动保存。',
     speech: '语音识别',
     speechDetail: '能听懂普通话、粤语和英语。',
     translation: '翻译',
@@ -483,8 +530,23 @@ const zhHans: ShellMessages = {
     notDownloaded: '尚未下载',
     files: (count) => `${String(count)} 个文件`,
     manage: '语音识别、翻译和朗读声音可在“翻译”页下载。',
-    packs: '课程资料包',
-    packsDetail: '词典、笔顺和课程资料包会在之后的版本推出，每个都标明大小并提供下载按钮。',
+    packs: '学习资料下载',
+    packsDetail: '下载这些，就能查常用词以外的词，看更多字的笔顺。',
+    dictionaryPack: '完整词典',
+    dictionaryPackDetail: (words) => `来自 CC-CEDICT 的另外 ${words} 个词，读什么都能查。`,
+    strokesPack: '所有汉字的笔顺',
+    strokesPackDetail: '约 9,500 个汉字的笔顺动画，包括生僻字。',
+    download: '下载',
+    downloading: (done, total) => `正在下载：${done} / ${total}`,
+    partial: (stored, total) => `已保存 ${stored} / ${total}`,
+    packsMissing: '这个版本没有可下载的学习资料。',
+    downloadFailed: (reason) => `下载中断：${reason}`,
+    trip: '出行前准备',
+    tripNeeds: (need) => `离线学习所需的全部资料还需要 ${need}。`,
+    tripFree: (free) => `这台设备大约还有 ${free} 可用空间。`,
+    tripTight: '空间可能不够。先删除一些内容，或者一次下载一项。',
+    tripReady: '学习资料已全部保存在这台设备上，开飞行模式也能用。',
+    tripButton: (need) => `全部下载（${need}）`,
   },
   transfer: {
     title: '备份与转移',
@@ -538,7 +600,8 @@ const zhHans: ShellMessages = {
     privacyDetail:
       '语音、文字和学习进度都留在这个浏览器中。模型只从本站下载一次，之后在你的设备上运行。你说的和写的都不会被发送到任何地方。',
     credits: '鸣谢',
-    creditsDetail: '应用使用的字体和模型，以及它们的许可：',
+    creditsDetail: '应用使用的字体、模型和学习资料，以及它们的许可：',
+    licenceFiles: '学习资料经过转换和合并，许可文本随资料一起提供：',
     version: (version) => `版本 ${version}`,
   },
   notFound: {
@@ -576,6 +639,9 @@ const zhHant: ShellMessages = {
       '對話：和你的學習夥伴開口練習情景對話',
     ],
     meanwhile: '翻譯功能現在就能用，在你的裝置上運行，也可離線使用。',
+    readyNow: '現在可用',
+    dictionaryDetail: '用漢字、拼音或英文查任何詞，還能看筆順。',
+    readerDetail: '貼上中文或打開字幕，按任何詞就能查，還能朗讀。',
   },
   feed: {
     title: '推介',
@@ -655,7 +721,7 @@ const zhHant: ShellMessages = {
     kept: '瀏覽器會保留這些檔案。',
     notKept: '空間不足時，瀏覽器可能會清除這些檔案。把應用程式加到主畫面通常會有幫助。',
     appShell: '應用程式和字型',
-    appShellDetail: '第一次打開時自動儲存。',
+    appShellDetail: '應用程式、字型、常用詞典和常用字筆順。第一次打開時自動儲存。',
     speech: '語音識別',
     speechDetail: '能聽懂普通話、粵語和英語。',
     translation: '翻譯',
@@ -666,8 +732,23 @@ const zhHant: ShellMessages = {
     notDownloaded: '尚未下載',
     files: (count) => `${String(count)} 個檔案`,
     manage: '語音識別、翻譯和朗讀聲音可在「翻譯」頁下載。',
-    packs: '課程資料包',
-    packsDetail: '詞典、筆順和課程資料包會在之後的版本推出，每個都標明大小並提供下載按鈕。',
+    packs: '學習資料下載',
+    packsDetail: '下載這些，就能查常用詞以外的詞，看更多字的筆順。',
+    dictionaryPack: '完整詞典',
+    dictionaryPackDetail: (words) => `來自 CC-CEDICT 的另外 ${words} 個詞，讀甚麼都能查。`,
+    strokesPack: '所有漢字的筆順',
+    strokesPackDetail: '約 9,500 個漢字的筆順動畫，包括罕用字。',
+    download: '下載',
+    downloading: (done, total) => `正在下載：${done} / ${total}`,
+    partial: (stored, total) => `已儲存 ${stored} / ${total}`,
+    packsMissing: '這個版本沒有可下載的學習資料。',
+    downloadFailed: (reason) => `下載中斷：${reason}`,
+    trip: '出行前準備',
+    tripNeeds: (need) => `離線學習所需的全部資料還需要 ${need}。`,
+    tripFree: (free) => `這部裝置大約還有 ${free} 可用空間。`,
+    tripTight: '空間可能不夠。先刪除一些內容，或者一次下載一項。',
+    tripReady: '學習資料已全部儲存在這部裝置上，開飛行模式也能用。',
+    tripButton: (need) => `全部下載（${need}）`,
   },
   transfer: {
     title: '備份與轉移',
@@ -721,7 +802,8 @@ const zhHant: ShellMessages = {
     privacyDetail:
       '語音、文字和學習進度都留在這個瀏覽器中。模型只從本站下載一次，之後在你的裝置上運行。你說的和寫的都不會被傳送到任何地方。',
     credits: '鳴謝',
-    creditsDetail: '應用程式使用的字型和模型，以及它們的授權：',
+    creditsDetail: '應用程式使用的字型、模型和學習資料，以及它們的授權：',
+    licenceFiles: '學習資料經過轉換和合併，授權文本隨資料一起提供：',
     version: (version) => `版本 ${version}`,
   },
   notFound: {

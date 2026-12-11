@@ -15,6 +15,10 @@ const OfflinePage = lazy(() => import('../features/offline/OfflinePage'));
 const TransferPage = lazy(() => import('../features/transfer/TransferPage'));
 const AboutPage = lazy(() => import('../features/about/AboutPage'));
 const NotFoundPage = lazy(() => import('./NotFoundPage'));
+const WordsLayout = lazy(() => import('../features/words/WordsLayout'));
+const DictionaryPage = lazy(() => import('../features/dictionary/DictionaryPage'));
+const CharPage = lazy(() => import('../features/char/CharPage'));
+const ReaderPage = lazy(() => import('../features/reader/ReaderPage'));
 
 /** The saved choice, else the browser's own language. */
 function initialLocale(): Locale {
@@ -50,29 +54,69 @@ export function App(): JSX.Element {
           <Route element={<AppShell />}>
             <Route index element={<SpikePage onLocaleChange={changeLocale} />} />
             <Route
-              path="learn"
               element={
                 <Lazy>
-                  <LearnPage />
+                  <WordsLayout />
                 </Lazy>
               }
-            />
-            <Route
-              path="feed"
-              element={
-                <Lazy>
-                  <FeedPage />
-                </Lazy>
-              }
-            />
-            <Route
-              path="review"
-              element={
-                <Lazy>
-                  <ReviewPage />
-                </Lazy>
-              }
-            />
+            >
+              <Route
+                path="learn"
+                element={
+                  <Lazy>
+                    <LearnPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="feed"
+                element={
+                  <Lazy>
+                    <FeedPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="review"
+                element={
+                  <Lazy>
+                    <ReviewPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="dictionary"
+                element={
+                  <Lazy>
+                    <DictionaryPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="dictionary/:word"
+                element={
+                  <Lazy>
+                    <DictionaryPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="char/:char"
+                element={
+                  <Lazy>
+                    <CharPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="read"
+                element={
+                  <Lazy>
+                    <ReaderPage />
+                  </Lazy>
+                }
+              />
+            </Route>
             <Route
               path="me"
               element={
