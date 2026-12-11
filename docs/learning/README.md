@@ -1,0 +1,21 @@
+# Learning Chinese: design notes
+
+How the translator grows into a free, offline-first place to learn to read, speak and write
+Mandarin and Cantonese.
+
+- [Vision](vision.md): principles, modes, personas and the graduation ladder
+- [Research](research.md): what learners use, what to borrow, what to avoid
+- [Design system](design-system.md): Paper & Ink tokens, themes and comfort settings
+- [Curriculum](curriculum.md): the unit map and two sample lessons
+- [Writing scorer](writing-scorer.md): scoring handwriting with geometry
+- [Look-alikes](look-alikes.md): finding similar characters by shape
+- [Speaking](speaking.md): the tone trainer and shadowing
+- [Clips](clips.md): scenes, your own media, online embeds and the For-you feed
+- [Talk and the study buddy](talk-and-buddy.md): the 3D buddy, lip-sync, role-play and wardrobe
+- [Offline](offline.md): packs, trip downloads, backup and transfer
+- [Gamification](gamification.md): XP, goals, streaks and rewards without pressure
+
+**Mockup:** a clickable design canvas with the phone prototype (Learn, lesson, Review, Write, Talk,
+Me with themes and wardrobe, For you, Translate with the word sheet), the character page, the tone
+trainer with shadowing, and the desktop Reader:
+https://claude.ai/artifact/KYDPU5ekJwNNmbLkMrLXSC (private to the owner until shared).

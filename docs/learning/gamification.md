@@ -1,0 +1,47 @@
+# Gamification
+
+Game elements are for motivation, never pressure. They appear only in **Playful**; **Classic**
+hides them and keeps the same lessons, review and progress.
+
+## Rules
+
+- **No competition.** No leaderboards, leagues or friends lists.
+- **No timers** by default. Timed drills are opt-in.
+- **No punishment.** No hearts or lives; a missed day never removes anything.
+- **No nagging.** No push notifications.
+- **No purchases.** Everything is earned by learning, by fixed rules.
+
+## XP
+
+| Action                     | XP  |
+| -------------------------- | --- |
+| Review card (any grade)    | 1   |
+| Lesson exercise, first try | 2   |
+| Lesson finished            | 10  |
+| Writing score ≥ 70         | 3   |
+| Tone drill ≥ 90 %          | 3   |
+| Talk scenario finished     | 15  |
+| Clip finished              | 5   |
+
+## Daily goal and streak
+
+- **Daily goal**: 10, 20, 30 or 50 XP (or off). A ring fills on the Learn page.
+- **Streak**: consecutive local days with the goal met. Days are counted in the learner's time
+  zone at the time of study, so travel and daylight-saving changes do not break a streak.
+- **Freezes**: one freeze is earned for every 7-day streak (up to 2 held). A missed day uses a
+  freeze automatically. Without a freeze the streak simply restarts; nothing else is lost.
+
+## Rewards
+
+The study buddy's wardrobe is the reward system (see [talk-and-buddy.md](talk-and-buddy.md)).
+Unlock rules are deterministic and linked to modules, so every reward points at something to
+learn.
+
+## Celebrations
+
+A short confetti burst and the buddy's smile at the end of a lesson, only in Playful and never
+with Reduce motion.
+
+## Later
+
+Achievements (badges for milestones) and mini-games (tone tennis, radical match), both opt-in.
