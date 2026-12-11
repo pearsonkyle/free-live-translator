@@ -27,13 +27,14 @@ export function resolveBasePath(input: string | undefined): string {
  */
 export const BASE_PATH = resolveBasePath(process.env['BASE_PATH']);
 
-export const THEME_COLOR = '#0f172a';
+/** The Paper theme's page colour; the page sets the live theme's colour itself. */
+export const THEME_COLOR = '#e9e6dd';
 
 export const pwaManifest: Partial<ManifestOptions> = {
   name: 'Live Translator',
   short_name: 'Translator',
   description:
-    'Free, offline live translation between Chinese (Mandarin and Cantonese) and English.',
+    'Free, offline live translation between Chinese (Mandarin and Cantonese) and English, and a place to learn to read, speak and write Chinese.',
   lang: 'en',
   display: 'standalone',
   // Phones in either orientation, tablets and desktops all get a layout.

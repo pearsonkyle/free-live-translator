@@ -4,7 +4,10 @@ Ported from the Agent Loop Index Space
 (`agent-loop-bench/src/agent_loop_bench/space_template/style.css`). The aim is calm and legible:
 one accent per screen, plenty of whitespace, chunky but quiet shapes, and motion only in Playful.
 
-Tokens live in `src/design/tokens.css`; themes in `src/design/themes.css`.
+Palettes live in `src/design/themes.ts`. `src/app/appearance.ts` writes the chosen theme onto
+`<html>` as `--c-*` variables, plus `data-theme`, `data-calm` and `data-motion`. The shared
+classes are in one global stylesheet, `src/design/design.css`, rather than CSS Modules. The tokens
+below use their short names; the variables in code are `--c-bg`, `--c-surface` and so on.
 
 ## Tokens
 
@@ -32,14 +35,18 @@ chosen.
 
 The Space's outcome palette is reused for learning states and tones.
 
-| Learning state | Colour             | Tone         | Colour    |
-| -------------- | ------------------ | ------------ | --------- |
-| mastered       | `#3E8E5E`          | T1           | `#EF3E36` |
-| learning       | `#3B7CF6`          | T2           | `#FF9D00` |
-| new or due     | `#FF9D00`          | T3           | `#3E8E5E` |
-| lapsed         | `#EF3E36`, hatched | T4           | `#3B7CF6` |
-|                |                    | Cantonese T5 | `#8E5BD0` |
-|                |                    | Cantonese T6 | `#178A8A` |
+| Learning state | Colour             | Tone         | Colour    | Text on light themes |
+| -------------- | ------------------ | ------------ | --------- | -------------------- |
+| mastered       | `#3E8E5E`          | T1           | `#EF3E36` | `#BD2A24`            |
+| learning       | `#3B7CF6`          | T2           | `#FF9D00` | `#9A5300`            |
+| new or due     | `#FF9D00`          | T3           | `#3E8E5E` | `#2E6E48`            |
+| lapsed         | `#EF3E36`, hatched | T4           | `#3B7CF6` | `#2558C9`            |
+|                |                    | Cantonese T5 | `#8E5BD0` | `#7A45BF`            |
+|                |                    | Cantonese T6 | `#178A8A` | `#0F7272`            |
+
+The bright values are for fills and charts. Tone-coloured text uses darker values so that it
+passes WCAG AA on every light theme's page, surface and highlight; dark themes have their own
+lighter set.
 
 Colour never carries meaning alone: tones also show marks or numbers, and states also show a
 label or pattern.
@@ -57,8 +64,9 @@ Set with `data-theme` on `<html>`. **Auto** follows the system (Paper or Ink).
 | **Ink** (dark)     | `#16161A` | `#222227` | `#EEEAE0` | `#FFD21E` |
 | **Midnight Jade**  | `#121917` | `#1B2421` | `#E6F0EA` | `#3CCB9A` |
 
-A unit test checks WCAG AA contrast (4.5:1) for ink and soft text on page and surface in every
-theme.
+A unit test (`tests/design/themes.test.ts`) checks WCAG AA contrast (4.5:1) in every theme: ink,
+soft, link, shown and warning text and all six tone colours on the page, surface and highlight
+colours, and text on the accent.
 
 ## Comfort settings (anti-migraine)
 

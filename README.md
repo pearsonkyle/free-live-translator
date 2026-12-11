@@ -33,6 +33,16 @@ works offline after the first download.
 - **Works offline.** Everything is downloaded once (about 370 MB, resumes if
   cut off) and loads by itself on later visits.
 
+## Learning Chinese (in progress)
+
+The app is growing into a free place to learn to read, speak and write Mandarin
+and Cantonese, built around the translator. Since version 0.19 it has tabs for
+**Translate**, **Learn**, **For you**, **Review** and **Me**. **Me** already has
+six colour themes, a calm mode, text and character sizes, learning
+preferences, an offline library and backup files that combine progress from
+several devices. Lessons, review, writing, speaking and the study buddy follow
+in the next versions: see the [plan and designs](docs/learning/README.md).
+
 ## How to use it
 
 1. Open the link above in Safari (iPhone) or Chrome (Android), then **Share →
@@ -133,7 +143,13 @@ Every push to `main` is tested, built and published to GitHub Pages by
 `.github/workflows/deploy.yml`. The screenshots above come from the real build
 and are retaken by the **README screenshot** workflow in the Actions tab.
 
-More detail: [hosting](docs/hosting.md), [speech recognition tests](docs/asr-eval.md),
+Code layout: `src/app` (shell, routes, settings), `src/features/*` (one folder
+per screen; the translator is in `src/features/translator`), `src/data`
+(IndexedDB through Dexie, backups and merging), `src/design` (themes and the
+shared `design.css`). Course text is English for now; the interface around it
+is in English, 简体中文 and 繁體中文.
+
+More detail: [learning app](docs/learning/README.md), [hosting](docs/hosting.md), [speech recognition tests](docs/asr-eval.md),
 [translation tests](docs/mt-eval.md), [quiet voices](docs/quiet-voices.md),
 [long sessions](docs/long-sessions.md), [voices](docs/tts.md) and the original
 [plan](PLAN.md).

@@ -1,13 +1,13 @@
 import { parseMtRequest } from '../lib/validate';
 import type { CacheLike } from '../models/downloader';
 import { modelBytes, parseMtManifest, type MtManifest } from '../models/mtManifest';
+import { MT_CACHE_NAME as CACHE_NAME } from './cache';
 import { createManifestFetch } from './modelFetch';
 import { createOfflineTranslator, type Translate } from './offline';
 import { TranslationQueue } from './queue';
 import type { ChineseTarget } from './target';
 import type { Direction, MtResponse } from './types';
 
-const CACHE_NAME = 'mt-models-v1';
 const MANIFEST_NAME = 'manifest.json';
 const PROGRESS_INTERVAL_MS = 100;
 

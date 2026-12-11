@@ -1,0 +1,121 @@
+import { lazy, Suspense, useCallback, useEffect, useState, type JSX, type ReactNode } from 'react';
+import { Route, Routes } from 'react-router';
+import { LocaleContext } from '../i18n/context';
+import { detectLocale, readLocale, saveLocale, type Locale } from '../i18n/locale';
+import { safeLocalStorage } from '../lib/sessionMarker';
+import SpikePage from '../features/translator/SpikePage';
+import { AppShell } from './AppShell';
+import { SetLocaleContext } from './localeControl';
+
+const LearnPage = lazy(() => import('../features/learn/LearnPage'));
+const FeedPage = lazy(() => import('../features/feed/FeedPage'));
+const ReviewPage = lazy(() => import('../features/review/ReviewPage'));
+const MePage = lazy(() => import('../features/me/MePage'));
+const OfflinePage = lazy(() => import('../features/offline/OfflinePage'));
+const TransferPage = lazy(() => import('../features/transfer/TransferPage'));
+const AboutPage = lazy(() => import('../features/about/AboutPage'));
+const NotFoundPage = lazy(() => import('./NotFoundPage'));
+
+/** The saved choice, else the browser's own language. */
+function initialLocale(): Locale {
+  return readLocale(safeLocalStorage()) ?? detectLocale(navigator.languages);
+}
+
+/** A page loaded on first visit; the frame stays while it loads. */
+function Lazy({ children }: { children: ReactNode }): JSX.Element {
+  return <Suspense fallback={<div className="page" aria-busy="true" />}>{children}</Suspense>;
+}
+
+/**
+ * Opens straight into the translator, in the interface language last chosen.
+ * The learning pages sit around it, one tab each. Needs a router around it
+ * (BrowserRouter in main.tsx, MemoryRouter in tests).
+ */
+export function App(): JSX.Element {
+  const [locale, setLocale] = useState(initialLocale);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const changeLocale = useCallback((next: Locale): void => {
+    setLocale(next);
+    saveLocale(safeLocalStorage(), next);
+  }, []);
+
+  return (
+    <LocaleContext value={locale}>
+      <SetLocaleContext value={changeLocale}>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route index element={<SpikePage onLocaleChange={changeLocale} />} />
+            <Route
+              path="learn"
+              element={
+                <Lazy>
+                  <LearnPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="feed"
+              element={
+                <Lazy>
+                  <FeedPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="review"
+              element={
+                <Lazy>
+                  <ReviewPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="me"
+              element={
+                <Lazy>
+                  <MePage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="me/offline"
+              element={
+                <Lazy>
+                  <OfflinePage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="me/transfer"
+              element={
+                <Lazy>
+                  <TransferPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="about"
+              element={
+                <Lazy>
+                  <AboutPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="*"
+              element={
+                <Lazy>
+                  <NotFoundPage />
+                </Lazy>
+              }
+            />
+          </Route>
+        </Routes>
+      </SetLocaleContext>
+    </LocaleContext>
+  );
+}
