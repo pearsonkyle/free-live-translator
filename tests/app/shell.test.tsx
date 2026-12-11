@@ -48,8 +48,11 @@ describe('app shell', () => {
       screen.getByRole('heading', { level: 2, name: 'What matters most to you?' }),
     ).toBeInTheDocument();
     await user.click(within(nav()).getByRole('link', { name: 'For you' }));
-    expect(await screen.findByText('Coming in a later version')).toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: 'Open the translator' }));
+    expect(await screen.findByRole('tab', { name: 'For you' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await user.click(within(nav()).getByRole('link', { name: 'Translate' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Live Translator' })).toBeInTheDocument();
   });
 

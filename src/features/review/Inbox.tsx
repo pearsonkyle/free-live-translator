@@ -71,7 +71,9 @@ export function Inbox({
                   <span className="small inbox-gloss">{row.gloss}</span>
                 </span>
               </button>
-              <span className="chip">{t.sources[row.source] ?? row.source}</span>
+              <span className="chip">
+                {t.sources[row.source] ?? t.sources[row.source.split(':')[0] ?? ''] ?? row.source}
+              </span>
               <span className="row tight">
                 <button
                   type="button"

@@ -135,11 +135,32 @@ Recordings stay in the browser and are not kept.
   <img src="docs/images/lesson.png" alt="A lesson question: which is company? 公司 is picked and marked right" width="300">
 </p>
 
+Since version 0.25 there are clips and the **For you** tab:
+
+- **Clips** (Learn → Tools): five short drawn scenes (a café, the office
+  _工作_, a family dinner, a taxi and Cantonese dim sum), read aloud line by
+  line by the device's voice. Play, step through the lines, loop one, slow it
+  to 0.75× or 0.5×, or hide the translation; each line has a word worth saving
+  with a **+**. On a computer, Space plays, ← → change line, L loops, S slows
+  and T hides the translation.
+- **Your own videos and recordings** (Clips): open a file and the
+  translator's speech recogniser writes down what is said, on the device, with
+  a translation of each line; a `.srt` or `.vtt` file skips the listening.
+  Long files become study parts of two to three minutes. The transcript is
+  kept; the file too, if you choose. Phones take files of up to 20 minutes.
+- **Online video** (off unless you turn it on in **Me**): study a YouTube or
+  Bilibili video line by line with its subtitles, or by listening along as it
+  plays. The video loads from that site only after you agree, each time.
+- **For you**: a scroll of scenes, picture words, look-alike quizzes and
+  stories, with a nudge when cards are due. Nothing plays by itself. **My
+  words** lists the words you saved from clips, reading and the translator,
+  ready to send to review.
+
 The everyday dictionary (about 51,000 words), stroke order and look-alikes
 for common characters come with the app. The full dictionary, and stroke order
 and look-alikes for every character, are downloads in **Me → Offline
-library**, with **Get ready for a trip** to fetch everything at once. Clips
-and the study buddy follow in the next versions: see the
+library**, with **Get ready for a trip** to fetch everything at once. The study
+buddy follows in the next version: see the
 [plan and designs](docs/learning/README.md).
 
 ## How to use it
@@ -224,7 +245,9 @@ All open models, run in the browser with
 | Read aloud         | Piper and VITS voices from [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models); see [docs/tts.md](docs/tts.md)              |
 
 Every file is pinned by SHA-256 in `scripts/` and served from the site itself,
-so the app never contacts another server.
+so the app never contacts another server. The one exception is online video in
+Clips, which is off unless you turn it on, and asks before each video loads
+from YouTube or Bilibili.
 
 Learning data, built by `scripts/build-content.mjs` from pinned sources (see
 **About** in the app and `content/licences/` in the build):

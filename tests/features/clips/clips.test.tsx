@@ -1,0 +1,334 @@
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it, vi } from 'vitest';
+import scenes from '../../../content/clips/scenes.json';
+import { useSettings } from '../../../src/app/settings';
+import { sceneClipSchema, type ClipLine } from '../../../src/content/clips';
+import { XP } from '../../../src/engines/progress/streak';
+import { ClipPlayer } from '../../../src/features/clips/ClipPlayer';
+import {
+  findSceneClip,
+  nextSceneClip,
+  SCENE_CLIPS,
+  scenesFor,
+} from '../../../src/features/clips/clipData';
+import {
+  clipKey,
+  focusSave,
+  nextRate,
+  type LinePlayer,
+  type Rate,
+} from '../../../src/features/clips/player';
+import { SceneArt } from '../../../src/features/clips/SceneArt';
+import { renderApp } from '../../app/renderApp';
+import { fixtureDictionary } from '../../engines/fixtures';
+import { learningFixtures } from '../words/learningSetup';
+
+const fixtures = learningFixtures();
+
+interface Played {
+  zh: string;
+  index: number;
+  rate: Rate;
+  onEnd: () => void;
+}
+
+function fakePlayer(ready = true): { player: LinePlayer; played: Played[]; stop: () => void } {
+  const played: Played[] = [];
+  const stop = vi.fn();
+  return {
+    played,
+    stop,
+    player: {
+      ready,
+      play: (line, index, rate, onEnd) => {
+        played.push({ zh: line.zh, index, rate, onEnd });
+      },
+      stop,
+    },
+  };
+}
+
+function office(): NonNullable<ReturnType<typeof findSceneClip>> {
+  const clip = findSceneClip('office');
+  if (!clip) {
+    throw new Error('no office clip');
+  }
+  return clip;
+}
+
+function renderPlayer(player: LinePlayer): void {
+  render(
+    <MemoryRouter>
+      <ClipPlayer clip={office()} player={player} stage={({ line }) => <p>stage {line?.zh}</p>} />
+    </MemoryRouter>,
+  );
+}
+
+describe('scene clips', () => {
+  it('are five scenes, each checked against the schema', () => {
+    expect(SCENE_CLIPS.map((clip) => clip.scene).sort()).toEqual([
+      'cafe',
+      'dimsum',
+      'family',
+      'office',
+      'taxi',
+    ]);
+    expect(SCENE_CLIPS.find((clip) => clip.scene === 'dimsum')?.lang).toBe('zh-HK');
+    const lastOffice = office().lines.at(-1);
+    expect(lastOffice?.focus).toBe('工作');
+    for (const clip of SCENE_CLIPS) {
+      for (const line of clip.lines) {
+        expect(clip.speakers.some((one) => one.id === line.speaker)).toBe(true);
+        if (line.focus) {
+          expect(line.zh).toContain(line.focus);
+        }
+      }
+    }
+  });
+
+  it('turn away unknown speakers and focus words missing from their line', () => {
+    const base = scenes.clips[0];
+    const firstLine = base?.lines[0];
+    if (!base || !firstLine) {
+      throw new Error('no scenes');
+    }
+    expect(sceneClipSchema.safeParse(base).success).toBe(true);
+    const stranger = { ...base, lines: [{ ...firstLine, speaker: 'nobody' }, ...base.lines] };
+    expect(sceneClipSchema.safeParse(stranger).success).toBe(false);
+    const lost = { ...base, lines: [{ ...firstLine, focus: '飞机' }, ...base.lines] };
+    expect(sceneClipSchema.safeParse(lost).success).toBe(false);
+  });
+
+  it('are found by id, follow on in the same language and follow the track', () => {
+    expect(findSceneClip('office')?.source).toMatchObject({ kind: 'scene', scene: 'office' });
+    expect(findSceneClip('nothing')).toBeNull();
+    const mandarin = SCENE_CLIPS.filter((clip) => clip.lang === 'zh-Hans');
+    expect(nextSceneClip(mandarin[0]?.id ?? '')?.id).toBe(mandarin[1]?.id);
+    expect(nextSceneClip(mandarin.at(-1)?.id ?? '')).toBeNull();
+    expect(scenesFor('mandarin').every((clip) => clip.lang === 'zh-Hans')).toBe(true);
+    expect(scenesFor('cantonese').map((clip) => clip.id)).toEqual(['dimsum']);
+    expect(scenesFor('both')).toHaveLength(SCENE_CLIPS.length);
+  });
+
+  it('are drawn with the speaker of the line marked', () => {
+    const clip = office();
+    const source = clip.source;
+    if (source.kind !== 'scene') {
+      throw new Error('not a scene');
+    }
+    const { container } = render(
+      <SceneArt
+        scene={source.scene}
+        speakers={source.speakers}
+        speaking="wang"
+        label="At work: Xiao Wang is speaking"
+      />,
+    );
+    expect(screen.getByRole('img', { name: 'At work: Xiao Wang is speaking' })).toBeTruthy();
+    expect(container.querySelectorAll('.scene-figure')).toHaveLength(2);
+    expect(container.querySelectorAll('.scene-figure.speaking')).toHaveLength(1);
+    expect(container.querySelectorAll('.scene-bubble')).toHaveLength(1);
+  });
+
+  it('are only decoration without a label', () => {
+    const { container } = render(<SceneArt scene="taxi" speakers={[]} speaking={null} />);
+    expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(screen.queryByRole('img')).toBeNull();
+  });
+});
+
+describe('player helpers', () => {
+  it('step the speed down and back to normal', () => {
+    expect(nextRate(1)).toBe(0.75);
+    expect(nextRate(0.75)).toBe(0.5);
+    expect(nextRate(0.5)).toBe(1);
+  });
+
+  it('leave keys to fields, dialogs and focused buttons', () => {
+    const plain = { altKey: false, ctrlKey: false, metaKey: false };
+    const body = document.body;
+    const input = document.createElement('input');
+    const button = document.createElement('button');
+    const dialog = document.createElement('div');
+    dialog.setAttribute('role', 'dialog');
+    const inDialog = document.createElement('span');
+    dialog.append(inDialog);
+    expect(clipKey({ ...plain, key: ' ', target: body })).toBe('toggle');
+    expect(clipKey({ ...plain, key: 'ArrowRight', target: body })).toBe('next');
+    expect(clipKey({ ...plain, key: 'L', target: body })).toBe('loop');
+    expect(clipKey({ ...plain, key: 's', target: body })).toBe('slow');
+    expect(clipKey({ ...plain, key: 't', target: body })).toBe('translation');
+    expect(clipKey({ ...plain, key: 'x', target: body })).toBeNull();
+    expect(clipKey({ ...plain, key: 'ArrowLeft', target: input })).toBeNull();
+    expect(clipKey({ ...plain, key: 'ArrowLeft', target: inDialog })).toBeNull();
+    expect(clipKey({ ...plain, key: ' ', target: button })).toBeNull();
+    expect(clipKey({ ...plain, key: 'ArrowLeft', target: button })).toBe('previous');
+    expect(clipKey({ ...plain, ctrlKey: true, key: 's', target: body })).toBeNull();
+  });
+
+  it('save a word with its reading, line and time', () => {
+    const line: ClipLine = { zh: '我们工作吧', en: "Let's work", start: 12.5 };
+    expect(
+      focusSave('file:abc:1', line, '工作', fixtureDictionary(), 'pinyin', 'zh-Hans'),
+    ).toMatchObject({
+      word: '工作',
+      romanisation: 'gōng zuò',
+      lang: 'zh-Hans',
+      sentence: '我们工作吧',
+      translation: "Let's work",
+      source: 'clip:file:abc:1',
+      time: 12.5,
+    });
+    expect(
+      focusSave('x', line, '工作', fixtureDictionary(), 'jyutping', 'zh-HK').romanisation,
+    ).toBe('gung1 zok3');
+  });
+});
+
+describe('the clip player', () => {
+  it('starts paused and plays line after line', async () => {
+    const { player, played } = fakePlayer();
+    renderPlayer(player);
+    expect(await screen.findByText('Line 1 of 7', { selector: '.mono-label' })).toBeTruthy();
+    expect(screen.getByText('stage 小王，早！今天忙吗？')).toBeTruthy();
+    expect(played).toHaveLength(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    expect(played.map((one) => one.index)).toEqual([0]);
+    act(() => {
+      played[0]?.onEnd();
+    });
+    expect(screen.getByText('Line 2 of 7', { selector: '.mono-label' })).toBeTruthy();
+    expect(played.map((one) => one.index)).toEqual([0, 1]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+    expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+  });
+
+  it('slows down, loops a line and replays it once', () => {
+    const { player, played } = fakePlayer();
+    renderPlayer(player);
+    fireEvent.click(screen.getByRole('button', { name: 'Speed 1×' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Loop line' }));
+    expect(screen.getByRole('button', { name: 'Loop line' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    expect(played.at(-1)).toMatchObject({ index: 0, rate: 0.75 });
+    act(() => {
+      played.at(-1)?.onEnd();
+    });
+    expect(played.map((one) => one.index)).toEqual([0, 0]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Loop line' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Replay line' }));
+    expect(played.at(-1)?.index).toBe(0);
+    act(() => {
+      played.at(-1)?.onEnd();
+    });
+    // Replay plays the one line, then stops.
+    expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+    expect(screen.getByText('Line 1 of 7', { selector: '.mono-label' })).toBeTruthy();
+  });
+
+  it('moves by keys and buttons, lists the lines and hides the translation', () => {
+    const { player, played } = fakePlayer();
+    renderPlayer(player);
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(screen.getByText('Line 2 of 7', { selector: '.mono-label' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Next line' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Previous line' }));
+    expect(screen.getByText('Line 2 of 7', { selector: '.mono-label' })).toBeTruthy();
+    expect(screen.getByText('Very busy. I have a meeting today.')).toBeTruthy();
+
+    fireEvent.keyDown(window, { key: 't' });
+    expect(screen.queryByText('Very busy. I have a meeting today.')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Hide translation' }));
+    expect(screen.getByText('Very busy. I have a meeting today.')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Lines' }));
+    const list = screen.getByRole('list', { name: '' });
+    expect(within(list).getAllByRole('button')).toHaveLength(7);
+    fireEvent.click(within(list).getByRole('button', { name: /十点，在办公室。/ }));
+    expect(screen.getByText('Line 4 of 7', { selector: '.mono-label' })).toBeTruthy();
+
+    fireEvent.keyDown(window, { key: ' ' });
+    expect(played.at(-1)?.index).toBe(3);
+  });
+
+  it('saves the word of a line with where it came from', async () => {
+    const { player } = fakePlayer();
+    renderPlayer(player);
+    fireEvent.click(await screen.findByRole('button', { name: 'Save 忙' }));
+    await waitFor(async () => {
+      const row = await fixtures.database.words.get('忙');
+      expect(row).toMatchObject({
+        source: 'clip:office',
+        sentence: '小王，早！今天忙吗？',
+        status: 'inbox',
+      });
+    });
+    const saved = await screen.findByRole('button', { name: '忙 saved' });
+    expect(saved.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(saved);
+    await waitFor(async () => {
+      expect((await fixtures.database.words.get('忙'))?.status).toBe('dismissed');
+    });
+  });
+
+  it('counts the clip once every line has been seen', async () => {
+    const { player } = fakePlayer();
+    renderPlayer(player);
+    for (let i = 0; i < 6; i++) {
+      expect(screen.queryByText('Clip finished.')).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: 'Next line' }));
+    }
+    expect(await screen.findByText('Clip finished.')).toBeTruthy();
+    await waitFor(async () => {
+      expect((await fixtures.database.progress.get('clip:office'))?.status).toBe('done');
+    });
+    const days = await fixtures.database.stats.toArray();
+    expect(days[0]?.xp).toBe(XP.clip);
+    expect(await screen.findByText(`+${String(XP.clip)} XP`)).toBeTruthy();
+  });
+
+  it('cannot play without a voice, but still steps through the lines', () => {
+    const { player } = fakePlayer(false);
+    renderPlayer(player);
+    expect(screen.getByRole('button', { name: 'Play' })).toHaveProperty('disabled', true);
+    expect(screen.getByRole('button', { name: 'Replay line' })).toHaveProperty('disabled', true);
+    fireEvent.click(screen.getByRole('button', { name: 'Next line' }));
+    expect(screen.getByText('Line 2 of 7', { selector: '.mono-label' })).toBeTruthy();
+  });
+});
+
+describe('the clip pages', () => {
+  it('list the scenes of the learner’s track', async () => {
+    renderApp('/clips');
+    expect(await screen.findByRole('heading', { name: 'Clips', level: 1 })).toBeTruthy();
+    const links = await screen.findAllByRole('link', { name: /lines/ });
+    expect(links).toHaveLength(scenesFor('mandarin').length);
+    expect(screen.queryByText(/Dim sum/)).toBeNull();
+
+    act(() => {
+      useSettings.getState().update({ track: 'cantonese' });
+    });
+    expect(await screen.findByRole('link', { name: /飲茶/ })).toBeTruthy();
+  });
+
+  it('play a scene, with a note when the device has no voice', async () => {
+    renderApp('/clips/office');
+    expect(await screen.findByRole('img', { name: 'At work: The boss is speaking' })).toBeTruthy();
+    expect(screen.getByText(/no voice for this language/)).toBeTruthy();
+    expect(screen.getByText('老板 · The boss')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Next line' }));
+    expect(screen.getByRole('img', { name: 'At work: Xiao Wang is speaking' })).toBeTruthy();
+  });
+
+  it('say when there is no such clip', async () => {
+    renderApp('/clips/nowhere');
+    expect(await screen.findByRole('heading', { name: 'There is no clip here.' })).toBeTruthy();
+  });
+});

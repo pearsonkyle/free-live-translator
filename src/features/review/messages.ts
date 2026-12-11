@@ -262,6 +262,10 @@ const EN: ReviewMessages = {
       dictionary: 'Dictionary',
       review: 'Review',
       import: 'Imported',
+      clip: 'Clip',
+      story: 'Story',
+      lesson: 'Lesson',
+      feed: 'For you',
     },
   },
   options: {
@@ -460,6 +464,10 @@ const ZH_HANS: ReviewMessages = {
       dictionary: '词典',
       review: '复习',
       import: '导入',
+      clip: '短片',
+      story: '故事',
+      lesson: '课',
+      feed: '推荐',
     },
   },
   options: {
@@ -650,6 +658,10 @@ const ZH_HANT: ReviewMessages = {
       dictionary: '詞典',
       review: '溫習',
       import: '匯入',
+      clip: '短片',
+      story: '故事',
+      lesson: '課',
+      feed: '推薦',
     },
   },
   options: {

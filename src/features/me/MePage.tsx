@@ -299,6 +299,14 @@ export default function MePage(): JSX.Element {
       </Section>
 
       <Section title={t.data} className="flush">
+        <Toggle
+          label={t.onlineVideo}
+          detail={t.onlineVideoDetail}
+          checked={settings.allowOnlineVideo}
+          onChange={(allowOnlineVideo) => {
+            update({ allowOnlineVideo });
+          }}
+        />
         <ul className="link-list">
           <DataLink to="/me/offline" title={t.offline} detail={t.offlineDetail} />
           <DataLink to="/me/transfer" title={t.transfer} detail={t.transferDetail} />

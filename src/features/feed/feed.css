@@ -1,0 +1,104 @@
+/* For you: one card at a time, snapping gently into place. */
+
+html:has(.feed-page) {
+  scroll-snap-type: y proximity;
+}
+
+/* The top of the page is a snap point too, so the title and tabs stay in view on load. */
+.feed-page > header {
+  scroll-snap-align: start;
+  scroll-margin-top: 40px;
+}
+
+.feed-tabs {
+  align-self: flex-start;
+}
+
+.feed-badge {
+  margin-left: 6px;
+}
+
+.feed-list {
+  display: grid;
+  gap: 18px;
+}
+
+.feed-card {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-height: min(56dvh, 520px);
+  scroll-snap-align: start;
+  scroll-margin-top: 12px;
+}
+
+.feed-card > .btn {
+  justify-self: start;
+}
+
+.feed-kind {
+  color: var(--c-soft);
+}
+
+.feed-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.feed-line {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 1.15rem;
+}
+
+.feed-card .word-card {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.feed-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.feed-option {
+  min-width: 64px;
+  min-height: 64px;
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--radius-s);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-family: var(--font-kai), serif;
+  font-size: calc(2rem * var(--hanzi-scale));
+  cursor: pointer;
+}
+
+.feed-option:focus-visible {
+  outline: 3px solid var(--c-link);
+  outline-offset: 2px;
+}
+
+.feed-option.right {
+  background: color-mix(in oklab, var(--c-mastered) 22%, var(--c-surface));
+  border-color: var(--c-mastered);
+}
+
+.feed-option.wrong {
+  background: color-mix(in oklab, var(--c-lapsed) 18%, var(--c-surface));
+  border-color: var(--c-lapsed);
+}
+
+.feed-option:disabled {
+  cursor: default;
+}
+
+.feed-result {
+  margin: 0;
+  min-height: 1.4em;
+  font-weight: 600;
+}

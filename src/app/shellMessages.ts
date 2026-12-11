@@ -20,7 +20,6 @@ export interface ShellMessages {
     tagline: string;
   };
   common: {
-    later: string;
     openTranslator: string;
     back: string;
     cancel: string;
@@ -31,7 +30,6 @@ export interface ShellMessages {
   learn: {
     title: string;
   };
-  feed: { title: string; lead: string; coming: string[] };
   review: { title: string; lead: string; empty: string };
   me: {
     title: string;
@@ -74,6 +72,8 @@ export interface ShellMessages {
     romanisationNever: string;
     toneColours: string;
     toneColoursDetail: string;
+    onlineVideo: string;
+    onlineVideoDetail: string;
     language: string;
     data: string;
     offline: string;
@@ -174,7 +174,6 @@ const en: ShellMessages = {
     tagline: 'Learn Chinese, offline',
   },
   common: {
-    later: 'Coming in a later version',
     openTranslator: 'Open the translator',
     back: 'Back',
     cancel: 'Cancel',
@@ -184,15 +183,6 @@ const en: ShellMessages = {
   },
   learn: {
     title: 'Learn',
-  },
-  feed: {
-    title: 'For you',
-    lead: 'A scroll of short scenes, picture cards and quick quizzes, for when you want something light.',
-    coming: [
-      'Scenes with lines you can loop and slow down',
-      'Picture cards for new words',
-      'Look-alike character quizzes',
-    ],
   },
   review: {
     title: 'Review',
@@ -247,6 +237,9 @@ const en: ShellMessages = {
     romanisationNever: 'Hidden',
     toneColours: 'Tone colours',
     toneColoursDetail: 'Colours each syllable by its tone. Tone marks always stay.',
+    onlineVideo: 'Allow online video',
+    onlineVideoDetail:
+      'Lets Clips load YouTube and Bilibili videos you choose. Only then does this app contact another site, after asking each time.',
     language: 'Interface language',
     data: 'Your data',
     offline: 'Offline library',
@@ -405,7 +398,6 @@ const zhHans: ShellMessages = {
     tagline: '离线学中文',
   },
   common: {
-    later: '将在之后的版本推出',
     openTranslator: '打开翻译',
     back: '返回',
     cancel: '取消',
@@ -415,11 +407,6 @@ const zhHans: ShellMessages = {
   },
   learn: {
     title: '学习',
-  },
-  feed: {
-    title: '推荐',
-    lead: '短场景、图片卡和小测验，想轻松一点的时候刷一刷。',
-    coming: ['可以循环和放慢的场景台词', '新词图片卡', '形近字小测验'],
   },
   review: {
     title: '复习',
@@ -474,6 +461,9 @@ const zhHans: ShellMessages = {
     romanisationNever: '隐藏',
     toneColours: '声调颜色',
     toneColoursDetail: '按声调给每个音节上色，声调符号始终保留。',
+    onlineVideo: '允许在线视频',
+    onlineVideoDetail:
+      '让短片加载你选择的 YouTube 和哔哩哔哩视频。只有这时本应用才会连接别的网站，而且每次都会先问你。',
     language: '界面语言',
     data: '你的数据',
     offline: '离线资料库',
@@ -597,7 +587,6 @@ const zhHant: ShellMessages = {
     tagline: '離線學中文',
   },
   common: {
-    later: '將在之後的版本推出',
     openTranslator: '打開翻譯',
     back: '返回',
     cancel: '取消',
@@ -607,11 +596,6 @@ const zhHant: ShellMessages = {
   },
   learn: {
     title: '學習',
-  },
-  feed: {
-    title: '推介',
-    lead: '短場景、圖片卡和小測驗，想輕鬆一點的時候掃一掃。',
-    coming: ['可以循環和放慢的場景對白', '新詞圖片卡', '形近字小測驗'],
   },
   review: {
     title: '溫習',
@@ -666,6 +650,9 @@ const zhHant: ShellMessages = {
     romanisationNever: '隱藏',
     toneColours: '聲調顏色',
     toneColoursDetail: '按聲調給每個音節上色，聲調符號始終保留。',
+    onlineVideo: '允許網上影片',
+    onlineVideoDetail:
+      '讓短片載入你選擇的 YouTube 和嗶哩嗶哩影片。只有這時本應用才會連接別的網站，而且每次都會先問你。',
     language: '介面語言',
     data: '你的資料',
     offline: '離線資料庫',

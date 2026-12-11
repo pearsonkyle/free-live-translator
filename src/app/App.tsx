@@ -28,6 +28,10 @@ const RecorderPage = lazy(() => import('../features/write/RecorderPage'));
 const DrillPage = lazy(() => import('../features/lookalikes/DrillPage'));
 const TonesPage = lazy(() => import('../features/speak/TonesPage'));
 const ShadowPage = lazy(() => import('../features/speak/ShadowPage'));
+const ClipsPage = lazy(() => import('../features/clips/ClipsPage'));
+const ScenePage = lazy(() => import('../features/clips/ScenePage'));
+const FilePage = lazy(() => import('../features/clips/media/FilePage'));
+const OnlinePage = lazy(() => import('../features/clips/online/OnlinePage'));
 
 /** The saved choice, else the browser's own language. */
 function initialLocale(): Locale {
@@ -186,6 +190,38 @@ export function App(): JSX.Element {
                 element={
                   <Lazy>
                     <ShadowPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="clips"
+                element={
+                  <Lazy>
+                    <ClipsPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="clips/:id"
+                element={
+                  <Lazy>
+                    <ScenePage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="clips/online"
+                element={
+                  <Lazy>
+                    <OnlinePage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="clips/file/:id"
+                element={
+                  <Lazy>
+                    <FilePage />
                   </Lazy>
                 }
               />

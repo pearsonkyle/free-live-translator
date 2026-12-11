@@ -29,6 +29,8 @@ export interface LearnMessages {
     tonesDetail: string;
     shadowing: string;
     shadowingDetail: string;
+    clips: string;
+    clipsDetail: string;
     stories: string;
     storiesDetail: string;
     placement: string;
@@ -185,6 +187,8 @@ const en: LearnMessages = {
     tonesDetail: 'Say a word and see your pitch drawn over the tone.',
     shadowing: 'Shadowing',
     shadowingDetail: 'Listen to a line, say it back, and see which sounds came through.',
+    clips: 'Clips',
+    clipsDetail: 'Short scenes line by line, and your own videos and recordings.',
     stories: 'Stories',
     storiesDetail: 'Short graded stories to read and listen to.',
     placement: 'Placement test',
@@ -395,6 +399,8 @@ const zhHans: LearnMessages = {
     tonesDetail: '说一个词，看你的音高和声调画在一起。',
     shadowing: '跟读',
     shadowingDetail: '听一句，跟着说，看看哪些音说对了。',
+    clips: '短片',
+    clipsDetail: '一句一句看的小场景，还有你自己的视频和录音。',
     stories: '故事',
     storiesDetail: '分级小故事，可读可听。',
     placement: '分级测试',
@@ -578,6 +584,8 @@ const zhHant: LearnMessages = {
     tonesDetail: '說一個詞，看你的音高和聲調畫在一起。',
     shadowing: '跟讀',
     shadowingDetail: '聽一句，跟著說，看看哪些音說對了。',
+    clips: '短片',
+    clipsDetail: '一句一句看的小場景，還有你自己的影片和錄音。',
     stories: '故事',
     storiesDetail: '分級小故事，可讀可聽。',
     placement: '分級測驗',
