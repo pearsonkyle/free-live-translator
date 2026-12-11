@@ -66,6 +66,12 @@ async function answerRight(user: UserEvent, question: Question): Promise<void> {
       }
       break;
     }
+    case 'speak':
+      // Speaking is practice: skipping it still counts as done.
+      await user.click(screen.getByRole('button', { name: 'I can’t speak now' }));
+      expect(await screen.findByRole('status')).toHaveTextContent('Skipped.');
+      await user.keyboard('{Enter}');
+      return;
   }
   expect(await screen.findByRole('status')).toHaveTextContent('Right!');
   const next = screen.getByRole('button', { name: 'Continue' });

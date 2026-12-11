@@ -707,6 +707,8 @@ export function Spike({
         case 'speech':
           dispatch(message);
           break;
+        case 'flushed':
+          break;
         case 'error':
           dispatch(message);
           break;

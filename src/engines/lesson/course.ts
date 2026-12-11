@@ -138,6 +138,7 @@ export function exerciseWords(exercise: Exercise): string[] {
     case 'reading':
     case 'listen':
     case 'type':
+    case 'speak':
       return [exercise.word];
     case 'match':
       return exercise.words;

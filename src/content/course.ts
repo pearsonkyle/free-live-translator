@@ -102,6 +102,11 @@ const fill = z.object({
   translation: text,
   ...explain,
 });
+/**
+ * Say the word aloud and see its tones. Practice only: the pitch check never
+ * marks it wrong, and it can be skipped.
+ */
+const speak = z.object({ type: z.literal('speak'), word: text, ...explain });
 /** Type the word's pinyin or Jyutping. */
 const typeIt = z.object({ type: z.literal('type'), word: text, ...explain });
 /** Any question with a few answers, for the ideas behind the language. */
@@ -126,6 +131,7 @@ export const exerciseSchema = z.discriminatedUnion('type', [
   fill,
   typeIt,
   choice,
+  speak,
 ]);
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseType = Exercise['type'];

@@ -11,6 +11,7 @@ import { hskWords } from '../review/decks';
 import { useReviewMessages } from '../review/messages';
 import { useCards } from '../words/saved';
 import { useDictionary, valueOf } from '../words/useContent';
+import { ToneConfusion } from '../speak/ToneConfusion';
 import { summarise } from './summary';
 import '../../design/review.css';
 
@@ -262,6 +263,11 @@ export function Dashboard(): JSX.Element {
             </ul>
           </div>
         )}
+
+        <ToneConfusion
+          showMandarin={settings.track !== 'cantonese'}
+          showCantonese={settings.track !== 'mandarin'}
+        />
       </div>
     </section>
   );

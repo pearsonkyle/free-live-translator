@@ -44,7 +44,15 @@ export interface TypeQuestion {
   system: 'pinyin' | 'jyutping';
 }
 
-export type Question = PickQuestion | MatchQuestion | OrderQuestion | TypeQuestion;
+export interface SpeakQuestion {
+  kind: 'speak';
+  word: string;
+  /** The word's reading, CEDICT or Jyutping style: "gong1 zuo4". */
+  reading: string;
+  system: 'pinyin' | 'jyutping';
+}
+
+export type Question = PickQuestion | MatchQuestion | OrderQuestion | TypeQuestion | SpeakQuestion;
 
 export interface QuestionContext {
   index: ReadonlyMap<string, WordRef>;
@@ -232,6 +240,15 @@ export function buildQuestion(exercise: Exercise, context: QuestionContext): Que
         ),
         answer: exercise.tiles,
       };
+    case 'speak': {
+      const word = lookupWord(context, exercise.word);
+      return {
+        kind: 'speak',
+        word: exercise.word,
+        reading: word ? readingOf(word, context.lang) : '',
+        system: context.lang === 'zh-HK' ? 'jyutping' : 'pinyin',
+      };
+    }
     case 'type': {
       const word = lookupWord(context, exercise.word);
       return {

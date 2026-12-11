@@ -1,0 +1,246 @@
+/* Speaking practice: the tone trainer and shadowing. */
+
+.notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--c-due);
+  background: var(--c-paper);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}
+
+.tone-word {
+  align-items: center;
+  text-align: center;
+}
+
+.tone-text {
+  font-size: calc(3.2rem * var(--hanzi-scale, 1));
+  line-height: 1.1;
+}
+
+.tone-readings {
+  display: inline-flex;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+}
+
+.pitch-chart {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.pitch-level line {
+  stroke: var(--c-line);
+  stroke-width: 1;
+}
+
+.pitch-level text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--c-soft);
+  text-anchor: end;
+  dominant-baseline: central;
+}
+
+.pitch-target {
+  fill: none;
+  stroke: var(--c-soft);
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.pitch-target.tone-line-1 {
+  stroke: var(--tone-1);
+}
+.pitch-target.tone-line-2 {
+  stroke: var(--tone-2);
+}
+.pitch-target.tone-line-3 {
+  stroke: var(--tone-3);
+}
+.pitch-target.tone-line-4 {
+  stroke: var(--tone-4);
+}
+.pitch-target.tone-line-5 {
+  stroke: var(--tone-5);
+}
+.pitch-target.tone-line-6 {
+  stroke: var(--tone-6);
+}
+
+.pitch-voice {
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pitch-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--c-soft);
+  text-anchor: middle;
+}
+
+.line-key {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  margin-right: 4px;
+  vertical-align: middle;
+  border-top: 3px solid var(--c-ink);
+}
+
+.line-key.dashed {
+  border-top-style: dashed;
+  border-top-color: var(--c-soft);
+}
+
+.level-meter {
+  display: inline-block;
+  width: 80px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--c-track);
+  overflow: hidden;
+}
+
+.level-meter span {
+  display: block;
+  height: 100%;
+  background: var(--c-mastered);
+  transition: width 80ms linear;
+}
+
+.tone-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.tone-results li::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  background: var(--c-mastered);
+}
+
+.tone-results li.wrong::before {
+  background: var(--c-lapsed);
+}
+
+/* Paragraphs inside cards are spaced by the card's own gap. */
+.speak-page .stack > p,
+.speak-page .panel > h2,
+.speak-answer > p {
+  margin: 0;
+}
+
+/* Shadowing. */
+
+.shadow-line {
+  font-size: calc(1.8rem * var(--hanzi-scale, 1));
+  line-height: 1.5;
+}
+
+.shadow-char {
+  display: inline-block;
+  padding: 0 1px;
+  border-bottom: 3px solid transparent;
+}
+
+.shadow-char.right {
+  border-bottom-color: var(--c-mastered);
+}
+
+.shadow-char.different {
+  border-bottom-color: var(--c-due);
+  background: var(--c-paper);
+}
+
+.shadow-char.missing {
+  border-bottom: 3px dashed var(--c-lapsed);
+  color: var(--c-soft);
+}
+
+.shadow-notes {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.waveform {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+
+.waveform rect {
+  fill: var(--c-soft);
+}
+
+/* The tone confusion grid on the progress page. */
+
+.confusion {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.confusion th {
+  font-weight: 600;
+  color: var(--c-soft);
+  padding: 2px 6px;
+}
+
+.confusion td {
+  min-width: 40px;
+  height: 32px;
+  text-align: center;
+  border-radius: 6px;
+  background: var(--c-track);
+}
+
+.confusion td.right {
+  outline: 2px solid var(--c-mastered);
+  outline-offset: -2px;
+}
+
+.confusion td.l1 {
+  background: color-mix(in oklab, var(--c-due) 25%, var(--c-surface));
+}
+
+.confusion td.l2 {
+  background: color-mix(in oklab, var(--c-due) 50%, var(--c-surface));
+}
+
+.confusion td.l3 {
+  background: color-mix(in oklab, var(--c-due) 80%, var(--c-surface));
+}
+
+.confusion td.right.l1 {
+  background: color-mix(in oklab, var(--c-mastered) 25%, var(--c-surface));
+}
+
+.confusion td.right.l2 {
+  background: color-mix(in oklab, var(--c-mastered) 50%, var(--c-surface));
+}
+
+.confusion td.right.l3 {
+  background: color-mix(in oklab, var(--c-mastered) 80%, var(--c-surface));
+}
+
+.confusion-scroll {
+  overflow-x: auto;
+}

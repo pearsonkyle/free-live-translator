@@ -88,6 +88,29 @@ export function markedWord(pinyin: string): string {
   return markedSyllables(pinyin).join('');
 }
 
+/**
+ * A syllable written either way: "hǎo" and "hao3" both → { base: "hao", tone: 3 };
+ * "lü4" and "lǜ" → "lü".
+ */
+export function readSyllable(text: string): Syllable {
+  const trimmed = text.trim();
+  if (/[1-5]$/.test(trimmed)) {
+    return parseSyllable(trimmed);
+  }
+  let tone: Tone = 5;
+  let base = '';
+  for (const char of trimmed) {
+    const unmarked = UNMARK.get(char);
+    if (unmarked) {
+      base += unmarked[0];
+      tone = unmarked[1];
+    } else {
+      base += char;
+    }
+  }
+  return parseSyllable(`${base.replace(/u:|v/g, 'ü')}${tone === 5 ? '' : String(tone)}`);
+}
+
 export function toneOf(text: string): Tone {
   return parseSyllable(text).tone;
 }

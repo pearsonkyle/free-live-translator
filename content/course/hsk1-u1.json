@@ -115,6 +115,10 @@
         {
           "type": "listen",
           "word": "谢谢"
+        },
+        {
+          "type": "speak",
+          "word": "谢谢"
         }
       ]
     },

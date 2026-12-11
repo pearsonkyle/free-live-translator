@@ -113,6 +113,22 @@ Since version 0.23 there is writing practice and look-alike characters:
 - **Draw to search** (Dictionary): draw a character you cannot type and pick
   it from the closest shapes.
 
+Since version 0.24 there is speaking practice, measured on the device:
+
+- **Tones** (Learn → Tools): say a syllable or a word and see your pitch drawn
+  over the tone, with which tone each syllable sounded like. Sets cover the
+  four Mandarin tones, tone pairs, tone changes such as 你好 _ní hǎo_, and
+  Cantonese's six tones. Measure your voice range once for steadier results;
+  **Me** shows a grid of the tones you mix up.
+- **Shadowing** (Learn → Tools): listen to a line from a story or a lesson,
+  say it, and see which characters the translator's speech recogniser
+  understood, and whether a miss was the tone, the first sound or the vowel.
+  The recogniser fills in from context, so it is kinder than a teacher.
+- **Speaking in lessons**: some lessons now ask you to say a word aloud. It is
+  practice: it is never marked wrong, and you can skip it.
+
+Recordings stay in the browser and are not kept.
+
 <p align="center">
   <img src="docs/images/learn.png" alt="Learn on a phone: the lesson up next, and the course path with two lessons done" width="300">
   &nbsp;
@@ -122,8 +138,8 @@ Since version 0.23 there is writing practice and look-alike characters:
 The everyday dictionary (about 51,000 words), stroke order and look-alikes
 for common characters come with the app. The full dictionary, and stroke order
 and look-alikes for every character, are downloads in **Me → Offline
-library**, with **Get ready for a trip** to fetch everything at once. Speaking
-practice and the study buddy follow in the next versions: see the
+library**, with **Get ready for a trip** to fetch everything at once. Clips
+and the study buddy follow in the next versions: see the
 [plan and designs](docs/learning/README.md).
 
 ## How to use it

@@ -212,6 +212,10 @@
           "type": "tone",
           "syllable": "si5",
           "char": "市"
+        },
+        {
+          "type": "speak",
+          "word": "詩"
         }
       ]
     }

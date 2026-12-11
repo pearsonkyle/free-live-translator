@@ -167,6 +167,7 @@ scope.onmessage = (event: MessageEvent<unknown>): void => {
         break;
       case 'flush':
         segmenter?.flush();
+        post({ type: 'flushed' });
         break;
       case 'reset':
         segmenter?.reset();

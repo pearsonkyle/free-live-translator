@@ -25,6 +25,10 @@ export interface LearnMessages {
     readerDetail: string;
     lookAlikes: string;
     lookAlikesDetail: string;
+    tones: string;
+    tonesDetail: string;
+    shadowing: string;
+    shadowingDetail: string;
     stories: string;
     storiesDetail: string;
     placement: string;
@@ -71,6 +75,9 @@ export interface LearnMessages {
     retry: string;
     right: string;
     nearly: string;
+    /** After a speaking exercise, which is practice and never wrong. */
+    spoken: string;
+    speakSkipped: string;
     addTones: string;
     checkTones: string;
     answerWas: string;
@@ -85,6 +92,7 @@ export interface LearnMessages {
       fill: string;
       typePinyin: string;
       typeJyutping: string;
+      speak: string;
     };
     typeHint: { pinyin: string; jyutping: string };
     typeLabel: string;
@@ -173,6 +181,10 @@ const en: LearnMessages = {
     readerDetail: 'Paste Chinese text or open subtitles, tap any word, and listen.',
     lookAlikes: 'Look-alikes',
     lookAlikesDetail: 'Tell apart characters that are easy to mix up, like 己 已 巳.',
+    tones: 'Tones',
+    tonesDetail: 'Say a word and see your pitch drawn over the tone.',
+    shadowing: 'Shadowing',
+    shadowingDetail: 'Listen to a line, say it back, and see which sounds came through.',
     stories: 'Stories',
     storiesDetail: 'Short graded stories to read and listen to.',
     placement: 'Placement test',
@@ -243,6 +255,8 @@ const en: LearnMessages = {
     retry: 'Once more',
     right: 'Right!',
     nearly: 'Nearly!',
+    spoken: 'Well said. Keep going!',
+    speakSkipped: 'Skipped. Practise tones any time on the Tones page.',
     addTones: 'Add the tones next time.',
     checkTones: 'The letters are right; check the tones.',
     answerWas: 'The answer:',
@@ -257,6 +271,7 @@ const en: LearnMessages = {
       fill: 'Fill the gap',
       typePinyin: 'Type the pinyin',
       typeJyutping: 'Type the Jyutping',
+      speak: 'Say it out loud',
     },
     typeHint: {
       pinyin: 'Tones as numbers or marks: dian4nao3 or diànnǎo.',
@@ -376,6 +391,10 @@ const zhHans: LearnMessages = {
     readerDetail: '粘贴中文或打开字幕，点任何词就能查，还能朗读。',
     lookAlikes: '形近字',
     lookAlikesDetail: '分清容易混淆的字，比如 己 已 巳。',
+    tones: '声调',
+    tonesDetail: '说一个词，看你的音高和声调画在一起。',
+    shadowing: '跟读',
+    shadowingDetail: '听一句，跟着说，看看哪些音说对了。',
     stories: '故事',
     storiesDetail: '分级小故事，可读可听。',
     placement: '分级测试',
@@ -434,6 +453,8 @@ const zhHans: LearnMessages = {
     retry: '再来一次',
     right: '对了！',
     nearly: '差一点！',
+    spoken: '说得好，继续！',
+    speakSkipped: '已跳过。随时可以在「声调」页练习。',
     addTones: '下次记得加上声调。',
     checkTones: '字母对了，再看看声调。',
     answerWas: '答案：',
@@ -448,6 +469,7 @@ const zhHans: LearnMessages = {
       fill: '填空',
       typePinyin: '输入拼音',
       typeJyutping: '输入粤拼',
+      speak: '大声说出来',
     },
     typeHint: {
       pinyin: '声调用数字或符号都行：dian4nao3 或 diànnǎo。',
@@ -552,6 +574,10 @@ const zhHant: LearnMessages = {
     readerDetail: '貼上中文或打開字幕，按任何詞就能查，還能朗讀。',
     lookAlikes: '形近字',
     lookAlikesDetail: '分清容易混淆的字，比如 己 已 巳。',
+    tones: '聲調',
+    tonesDetail: '說一個詞，看你的音高和聲調畫在一起。',
+    shadowing: '跟讀',
+    shadowingDetail: '聽一句，跟著說，看看哪些音說對了。',
     stories: '故事',
     storiesDetail: '分級小故事，可讀可聽。',
     placement: '分級測驗',
@@ -610,6 +636,8 @@ const zhHant: LearnMessages = {
     retry: '再來一次',
     right: '對了！',
     nearly: '差一點！',
+    spoken: '說得好，繼續！',
+    speakSkipped: '已跳過。隨時可以在「聲調」頁練習。',
     addTones: '下次記得加上聲調。',
     checkTones: '字母對了，再看看聲調。',
     answerWas: '答案：',
@@ -624,6 +652,7 @@ const zhHant: LearnMessages = {
       fill: '填充',
       typePinyin: '輸入拼音',
       typeJyutping: '輸入粵拼',
+      speak: '大聲說出來',
     },
     typeHint: {
       pinyin: '聲調用數字或符號都行：dian4nao3 或 diànnǎo。',

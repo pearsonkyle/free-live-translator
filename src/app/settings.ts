@@ -43,6 +43,11 @@ export const settingsSchema = z.object({
   faceRecall: z.boolean(),
   faceListen: z.boolean(),
   faceWrite: z.boolean(),
+  /** The learner's speaking range in Hz, measured on the Tones page; null until then. */
+  voiceRange: z
+    .object({ low: z.number().min(40).max(800), high: z.number().min(40).max(800) })
+    .refine((range) => range.high > range.low)
+    .nullable(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -69,6 +74,7 @@ export const DEFAULT_SETTINGS: Settings = {
   faceRecall: false,
   faceListen: false,
   faceWrite: false,
+  voiceRange: null,
 };
 
 const STORAGE_KEY = 'learn-settings';

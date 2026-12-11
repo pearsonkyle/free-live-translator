@@ -20,6 +20,7 @@ import {
   type Question,
 } from '../../engines/lesson/questions';
 import type { Outcome } from '../../engines/lesson/run';
+import { SpeakAnswer } from '../speak/SpeakAnswer';
 import { useVoice } from '../words/voiceContext';
 import { useLearnMessages, type LearnMessages } from './messages';
 import { SpeakButton, ToneContour, WordFace } from './parts';
@@ -107,6 +108,15 @@ function Prompt({
     case 'reading':
     case 'type':
       return word ? <WordFace word={word.word} lesson={lesson} reading="hide" /> : <span />;
+    case 'speak':
+      return word ? (
+        <div className="row prompt-word">
+          <WordFace word={word.word} lesson={lesson} reading="auto" />
+          <SpeakButton text={lesson.written(word.word)} lesson={lesson} />
+        </div>
+      ) : (
+        <span />
+      );
     case 'hanzi':
       // The title already asks for the meaning: "Which is “company”?"
       return <span />;
@@ -195,6 +205,8 @@ function promptTitle(
       return lesson.lang === 'zh-HK' ? t.prompts.typeJyutping : t.prompts.typePinyin;
     case 'choice':
       return lesson.display(exercise.prompt);
+    case 'speak':
+      return t.prompts.speak;
   }
 }
 
@@ -414,6 +426,8 @@ export function ExerciseView({
   const [typed, setTyped] = useState('');
   const [picked, setPicked] = useState<string[]>([]);
   const [result, setResult] = useState<Result | null>(null);
+  /** A speaking exercise left for later. */
+  const [skipped, setSkipped] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
   const inputId = useId();
@@ -570,6 +584,16 @@ export function ExerciseView({
           t={t}
         />
       )}
+      {question.kind === 'speak' && (
+        <SpeakAnswer
+          question={question}
+          done={result !== null}
+          onDone={(said, message) => {
+            setSkipped(!said);
+            finish({ outcome: 'right', message, answer: null });
+          }}
+        />
+      )}
       {question.kind === 'type' && (
         <form className="stack tight" onSubmit={submitTyped}>
           <label className="field-label" htmlFor={inputId}>
@@ -599,11 +623,15 @@ export function ExerciseView({
             aria-live="polite"
           >
             <strong>
-              {result.outcome === 'right'
-                ? t.right
-                : result.outcome === 'hinted'
-                  ? t.nearly
-                  : t.answerWas}
+              {question.kind === 'speak'
+                ? skipped
+                  ? t.speakSkipped
+                  : t.spoken
+                : result.outcome === 'right'
+                  ? t.right
+                  : result.outcome === 'hinted'
+                    ? t.nearly
+                    : t.answerWas}
               {result.outcome === 'wrong' && result.answer && (
                 <>
                   {' '}
@@ -627,7 +655,8 @@ export function ExerciseView({
             </button>
           </div>
         ) : (
-          question.kind !== 'match' && (
+          question.kind !== 'match' &&
+          question.kind !== 'speak' && (
             <button
               type="button"
               className="btn primary block"

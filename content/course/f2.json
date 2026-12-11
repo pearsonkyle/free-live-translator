@@ -201,6 +201,14 @@
           "type": "tone",
           "syllable": "shi4",
           "char": "是"
+        },
+        {
+          "type": "speak",
+          "word": "妈"
+        },
+        {
+          "type": "speak",
+          "word": "马"
         }
       ]
     },
@@ -318,6 +326,10 @@
           "type": "order",
           "tiles": ["我", "很", "好"],
           "translation": "I am very well."
+        },
+        {
+          "type": "speak",
+          "word": "你好"
         }
       ]
     }

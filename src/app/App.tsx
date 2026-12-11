@@ -26,6 +26,8 @@ const ReaderPage = lazy(() => import('../features/reader/ReaderPage'));
 const WritePage = lazy(() => import('../features/write/WritePage'));
 const RecorderPage = lazy(() => import('../features/write/RecorderPage'));
 const DrillPage = lazy(() => import('../features/lookalikes/DrillPage'));
+const TonesPage = lazy(() => import('../features/speak/TonesPage'));
+const ShadowPage = lazy(() => import('../features/speak/ShadowPage'));
 
 /** The saved choice, else the browser's own language. */
 function initialLocale(): Locale {
@@ -168,6 +170,22 @@ export function App(): JSX.Element {
                 element={
                   <Lazy>
                     <DrillPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="tones"
+                element={
+                  <Lazy>
+                    <TonesPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="speak"
+                element={
+                  <Lazy>
+                    <ShadowPage />
                   </Lazy>
                 }
               />

@@ -114,6 +114,10 @@
         {
           "type": "reading",
           "word": "早晨"
+        },
+        {
+          "type": "speak",
+          "word": "唔該"
         }
       ]
     },
@@ -358,6 +362,10 @@
         {
           "type": "listen",
           "word": "燒賣"
+        },
+        {
+          "type": "speak",
+          "word": "飲茶"
         }
       ],
       "story": "yue-dimsum"

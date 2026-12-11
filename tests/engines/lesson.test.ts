@@ -243,6 +243,8 @@ describe('the course', () => {
         expect(question.tiles.map((tile) => tile.label)).not.toEqual(question.answer);
       } else if (question.kind === 'match') {
         expect(Object.keys(question.pairs)).toHaveLength(question.left.length);
+      } else if (question.kind === 'speak') {
+        expect(question.reading).not.toBe('');
       } else {
         expect(question.expected).not.toBe('');
       }

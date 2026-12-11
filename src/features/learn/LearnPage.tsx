@@ -189,6 +189,8 @@ function Course(): JSX.Element {
             <LinkRow to="/dictionary" title={t.dictionary} detail={t.dictionaryDetail} />
             <LinkRow to="/read" title={t.reader} detail={t.readerDetail} />
             <LinkRow to="/practice/lookalikes" title={t.lookAlikes} detail={t.lookAlikesDetail} />
+            <LinkRow to="/tones" title={t.tones} detail={t.tonesDetail} />
+            <LinkRow to="/speak" title={t.shadowing} detail={t.shadowingDetail} />
           </ul>
         </section>
       </div>

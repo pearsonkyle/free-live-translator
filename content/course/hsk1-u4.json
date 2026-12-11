@@ -113,6 +113,10 @@
           "choices": ["在", "是", "有"],
           "answer": "在",
           "translation": "I work at a company."
+        },
+        {
+          "type": "speak",
+          "word": "工作"
         }
       ]
     },
