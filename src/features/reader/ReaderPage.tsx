@@ -7,7 +7,7 @@ import { safeLocalStorage } from '../../lib/sessionMarker';
 import { useWordsMessages } from '../words/messages';
 import { chineseLang, displayPinyin, writtenForm } from '../words/reading';
 import { RubyText } from '../words/RubyText';
-import { statusesOf, useSavedWords } from '../words/saved';
+import { useWordStatuses } from '../words/saved';
 import { useDictionary, valueOf } from '../words/useContent';
 import { useVoice, type ChineseVoice } from '../words/voiceContext';
 import { useWords } from '../words/wordsContext';
@@ -54,8 +54,7 @@ export default function ReaderPage(): JSX.Element {
   const [notice, setNotice] = useState('');
   const loaded = useDictionary();
   const dictionary = valueOf(loaded);
-  const saved = useSavedWords();
-  const statuses = useMemo(() => statusesOf(saved), [saved]);
+  const statuses = useWordStatuses();
   const words = useWords();
   const voice = useVoice();
   const fileId = useId();

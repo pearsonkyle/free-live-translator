@@ -10,7 +10,7 @@ export type CardFace = 'recognise' | 'recall' | 'listen' | 'write' | 'speak';
 
 /** An FSRS card for one word (or character) and one skill. */
 export interface CardRow {
-  /** `${word}|${face}`. */
+  /** `${word}|${face}|${lang}`, see cardId in engines/srs/srs.ts. */
   id: string;
   word: string;
   face: CardFace;
@@ -43,6 +43,8 @@ export interface ReviewLogRow {
   reviewedAt: number;
   /** Where the answer came from: review, lesson, writing, speaking, talk. */
   source: string;
+  /** The card's state before the answer (0 means a new word was introduced). */
+  state?: number;
   updatedAt: number;
 }
 
@@ -87,6 +89,8 @@ export interface DayStatsRow {
   reviews: number;
   lessons: number;
   seconds: number;
+  /** The daily goal in XP when the day was last updated; 0 or missing means no goal. */
+  goal?: number;
   updatedAt: number;
 }
 

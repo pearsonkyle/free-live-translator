@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 import { Link } from 'react-router';
+import { clock } from '../../lib/clock';
 import { useSettings } from '../../app/settings';
 import { segment } from '../../engines/dictionary/segment';
 import type { WordEntry } from '../../engines/dictionary/types';
@@ -13,7 +14,10 @@ import {
   readingsFor,
   writtenForm,
 } from './reading';
-import { isSaved, saveWord, unsaveWord, useSavedWords } from './saved';
+import { db } from '../../data/db';
+import { addToReview, suspendWord } from '../../data/review';
+import { cardId } from '../../engines/srs/cards';
+import { isSaved, saveWord, unsaveWord, useCards, useSavedWords } from './saved';
 import { useChars, useDictionary, usePictures, valueOf } from './useContent';
 import { useVoice } from './voiceContext';
 
@@ -85,6 +89,7 @@ export function WordDetails({
   const chars = valueOf(useChars());
   const pictures = valueOf(usePictures());
   const saved = useSavedWords();
+  const cards = useCards();
   const voice = useVoice();
   const lang = chineseLang(settings);
 
@@ -98,6 +103,9 @@ export function WordDetails({
   const pictureCode = pictures?.words[key];
   const shapes = pictureCode === undefined ? undefined : pictures?.shapes[pictureCode];
   const wantCantonese = settings.track !== 'mandarin';
+  const cardLang = settings.track === 'cantonese' ? 'zh-HK' : 'zh-Hans';
+  const readingCard = cards?.find((card) => card.id === cardId(key, 'recognise', cardLang));
+  const inReview = readingCard !== undefined && !readingCard.suspended;
 
   const seen = new Set<string>();
   const lineWords =
@@ -118,25 +126,39 @@ export function WordDetails({
     return <p className="muted">{loaded.status === 'missing' ? t.missing : t.loadFailed}</p>;
   }
 
+  const saveRequest = (): Parameters<typeof saveWord>[0] => ({
+    word: key,
+    romanisation: main
+      ? settings.track === 'cantonese' && main.jyutping !== ''
+        ? main.jyutping
+        : displayPinyin(main.pinyin)
+      : '',
+    gloss: main ? main.definitions.slice(0, 3).join('; ') : '',
+    lang: settings.track === 'cantonese' ? 'zh-HK' : 'zh-Hans',
+    sentence: request.sentence,
+    translation: request.translation,
+    source: request.source,
+    time: request.time,
+  });
+
   const toggleSave = (): void => {
     if (isWordSaved) {
       void unsaveWord(key);
       return;
     }
-    void saveWord({
-      word: key,
-      romanisation: main
-        ? settings.track === 'cantonese' && main.jyutping !== ''
-          ? main.jyutping
-          : displayPinyin(main.pinyin)
-        : '',
-      gloss: main ? main.definitions.slice(0, 3).join('; ') : '',
-      lang: settings.track === 'cantonese' ? 'zh-HK' : 'zh-Hans',
-      sentence: request.sentence,
-      translation: request.translation,
-      source: request.source,
-      time: request.time,
-    });
+    void saveWord(saveRequest());
+  };
+
+  const toggleReview = async (): Promise<void> => {
+    const now = clock.now();
+    if (inReview) {
+      await suspendWord(db(), key, cardLang, now);
+      return;
+    }
+    if (!isWordSaved) {
+      await saveWord(saveRequest(), now);
+    }
+    await addToReview(db(), [{ word: key, lang: cardLang, decks: ['saved'] }], now);
   };
 
   const simplifiedChars = main ? Array.from(main.simplified) : [];
@@ -236,6 +258,15 @@ export function WordDetails({
           onClick={toggleSave}
         >
           {isWordSaved ? t.saved : t.save}
+        </button>
+        <button
+          type="button"
+          className={inReview ? 'btn primary' : 'btn'}
+          aria-pressed={inReview}
+          disabled={cards === undefined}
+          onClick={() => void toggleReview()}
+        >
+          {inReview ? t.inReview : t.review}
         </button>
       </div>
       {!canMandarin && <p className="muted small">{t.noVoice}</p>}

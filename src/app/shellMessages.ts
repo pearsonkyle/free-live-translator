@@ -151,7 +151,6 @@ export interface ShellMessages {
     combine: string;
     combined: (count: number) => string;
     unreadable: string;
-    qr: string;
   };
   about: {
     title: string;
@@ -217,7 +216,7 @@ const en: ShellMessages = {
   },
   me: {
     title: 'Me',
-    lead: 'Make the app comfortable to look at, and choose how you want to learn.',
+    lead: 'Your progress, how the app looks, and how you want to learn.',
     appearance: 'Appearance',
     theme: 'Colour theme',
     auto: 'Auto',
@@ -348,7 +347,6 @@ const en: ShellMessages = {
         ? 'Done: 1 item added or updated.'
         : `Done: ${String(count)} items added or updated.`,
     unreadable: 'That file could not be read as a backup.',
-    qr: 'Moving from phone to laptop with a QR code comes in a later version.',
   },
   about: {
     title: 'About',
@@ -453,7 +451,7 @@ const zhHans: ShellMessages = {
   },
   me: {
     title: '我的',
-    lead: '把界面调到看着舒服，再选择你想要的学习方式。',
+    lead: '你的进度、界面外观，以及你想要的学习方式。',
     appearance: '外观',
     theme: '颜色主题',
     auto: '自动',
@@ -579,7 +577,6 @@ const zhHans: ShellMessages = {
     combine: '合并',
     combined: (count) => `完成：新增或更新了 ${String(count)} 项。`,
     unreadable: '无法将这个文件读取为备份。',
-    qr: '用二维码在手机和电脑之间转移，将在之后的版本推出。',
   },
   about: {
     title: '关于',
@@ -655,7 +652,7 @@ const zhHant: ShellMessages = {
   },
   me: {
     title: '我的',
-    lead: '把介面調到看著舒服，再選擇你想要的學習方式。',
+    lead: '你的進度、介面外觀，以及你想要的學習方式。',
     appearance: '外觀',
     theme: '顏色主題',
     auto: '自動',
@@ -781,7 +778,6 @@ const zhHant: ShellMessages = {
     combine: '合併',
     combined: (count) => `完成：新增或更新了 ${String(count)} 項。`,
     unreadable: '無法將這個檔案讀取為備份。',
-    qr: '用二維碼在手機和電腦之間轉移，將在之後的版本推出。',
   },
   about: {
     title: '關於',

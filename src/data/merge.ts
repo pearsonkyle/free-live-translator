@@ -31,7 +31,7 @@ function newer<R extends { updatedAt: number }>(a: R, b: R): R {
 }
 
 function mergeDay(a: TableRows['stats'], b: TableRows['stats']): TableRows['stats'] {
-  return {
+  const merged: TableRows['stats'] = {
     day: a.day,
     xp: Math.max(a.xp, b.xp),
     reviews: Math.max(a.reviews, b.reviews),
@@ -39,6 +39,12 @@ function mergeDay(a: TableRows['stats'], b: TableRows['stats']): TableRows['stat
     seconds: Math.max(a.seconds, b.seconds),
     updatedAt: Math.max(a.updatedAt, b.updatedAt),
   };
+  // The easier goal of the two counts, so combining devices never breaks a streak.
+  const goals = [a.goal, b.goal].filter((goal): goal is number => goal !== undefined);
+  if (goals.length > 0) {
+    merged.goal = Math.min(...goals);
+  }
+  return merged;
 }
 
 function mergeTable<T extends TableName>(

@@ -7,7 +7,7 @@ import { search, wordsContaining } from '../../engines/dictionary/search';
 import type { WordEntry } from '../../engines/dictionary/types';
 import { useWordsMessages } from '../words/messages';
 import { chineseLang, displayPinyin, writtenForm } from '../words/reading';
-import { statusesOf, useSavedWords } from '../words/saved';
+import { useWordStatuses } from '../words/saved';
 import { useDictionary, valueOf } from '../words/useContent';
 import { WordDetails } from '../words/WordDetails';
 import { useWords } from '../words/wordsContext';
@@ -130,7 +130,7 @@ function EntryView({ word }: { word: string }): JSX.Element {
   const settings = useSettings();
   const dictionary = valueOf(useDictionary());
   const words = useWords();
-  const statuses = statusesOf(useSavedWords());
+  const statuses = useWordStatuses();
   const lang = chineseLang(settings);
   const longer = useMemo(
     () => (dictionary ? wordsContaining(dictionary, word, 16) : []),
@@ -165,7 +165,7 @@ function EntryView({ word }: { word: string }): JSX.Element {
                 >
                   <span className="stack tight">
                     <span
-                      className={`hz result-word${statuses.has(entry.simplified) ? ' word s-learning' : ''}`}
+                      className={`hz result-word${statusClass(statuses.get(entry.simplified))}`}
                       lang={lang}
                     >
                       {writtenForm(entry, settings.script)}
@@ -183,6 +183,10 @@ function EntryView({ word }: { word: string }): JSX.Element {
       )}
     </main>
   );
+}
+
+function statusClass(status: string | undefined): string {
+  return status === undefined ? '' : ` word s-${status}`;
 }
 
 export default function DictionaryPage(): JSX.Element {

@@ -1,0 +1,751 @@
+{
+  "id": "cantonese",
+  "lang": "zh-HK",
+  "words": [
+    {
+      "word": "你好",
+      "jyutping": "nei5 hou2",
+      "gloss": "hello",
+      "group": "greetings"
+    },
+    {
+      "word": "早晨",
+      "jyutping": "zou2 san4",
+      "gloss": "good morning",
+      "group": "greetings"
+    },
+    {
+      "word": "唔該",
+      "jyutping": "m4 goi1",
+      "gloss": "thank you (for a service); please; excuse me",
+      "group": "greetings",
+      "simplified": "唔该"
+    },
+    {
+      "word": "多謝",
+      "jyutping": "do1 ze6",
+      "gloss": "thank you (for a gift or a kindness)",
+      "group": "greetings",
+      "simplified": "多谢"
+    },
+    {
+      "word": "唔好意思",
+      "jyutping": "m4 hou2 ji3 si1",
+      "gloss": "sorry; excuse me",
+      "group": "greetings"
+    },
+    {
+      "word": "對唔住",
+      "jyutping": "deoi3 m4 zyu6",
+      "gloss": "I'm sorry",
+      "group": "greetings",
+      "simplified": "对唔住"
+    },
+    {
+      "word": "唔緊要",
+      "jyutping": "m4 gan2 jiu3",
+      "gloss": "never mind; it doesn't matter",
+      "group": "greetings",
+      "simplified": "唔紧要"
+    },
+    {
+      "word": "冇問題",
+      "jyutping": "mou5 man6 tai4",
+      "gloss": "no problem",
+      "group": "greetings",
+      "simplified": "冇问题"
+    },
+    {
+      "word": "再見",
+      "jyutping": "zoi3 gin3",
+      "gloss": "goodbye",
+      "group": "greetings",
+      "simplified": "再见"
+    },
+    {
+      "word": "拜拜",
+      "jyutping": "baai1 baai3",
+      "gloss": "bye-bye",
+      "group": "greetings"
+    },
+    {
+      "word": "早唞",
+      "jyutping": "zou2 tau2",
+      "gloss": "good night",
+      "group": "greetings"
+    },
+    {
+      "word": "係",
+      "jyutping": "hai6",
+      "gloss": "yes; to be",
+      "group": "basics",
+      "simplified": "系"
+    },
+    {
+      "word": "唔係",
+      "jyutping": "m4 hai6",
+      "gloss": "no; not to be",
+      "group": "basics",
+      "simplified": "唔系"
+    },
+    {
+      "word": "好",
+      "jyutping": "hou2",
+      "gloss": "good; very",
+      "group": "basics"
+    },
+    {
+      "word": "唔好",
+      "jyutping": "m4 hou2",
+      "gloss": "don't; not good",
+      "group": "basics"
+    },
+    {
+      "word": "得",
+      "jyutping": "dak1",
+      "gloss": "OK; that works",
+      "group": "basics"
+    },
+    {
+      "word": "唔得",
+      "jyutping": "m4 dak1",
+      "gloss": "not OK; that won't work",
+      "group": "basics"
+    },
+    {
+      "word": "有",
+      "jyutping": "jau5",
+      "gloss": "to have; there is",
+      "group": "basics"
+    },
+    {
+      "word": "冇",
+      "jyutping": "mou5",
+      "gloss": "not to have; there isn't",
+      "group": "basics"
+    },
+    {
+      "word": "喺",
+      "jyutping": "hai2",
+      "gloss": "to be at; in",
+      "group": "basics"
+    },
+    {
+      "word": "我",
+      "jyutping": "ngo5",
+      "gloss": "I; me",
+      "group": "people"
+    },
+    {
+      "word": "你",
+      "jyutping": "nei5",
+      "gloss": "you",
+      "group": "people"
+    },
+    {
+      "word": "佢",
+      "jyutping": "keoi5",
+      "gloss": "he; she; it",
+      "group": "people"
+    },
+    {
+      "word": "我哋",
+      "jyutping": "ngo5 dei6",
+      "gloss": "we; us",
+      "group": "people"
+    },
+    {
+      "word": "你哋",
+      "jyutping": "nei5 dei6",
+      "gloss": "you (more than one)",
+      "group": "people"
+    },
+    {
+      "word": "佢哋",
+      "jyutping": "keoi5 dei6",
+      "gloss": "they; them",
+      "group": "people"
+    },
+    {
+      "word": "呢個",
+      "jyutping": "ni1 go3",
+      "gloss": "this one",
+      "group": "people",
+      "simplified": "呢个"
+    },
+    {
+      "word": "嗰個",
+      "jyutping": "go2 go3",
+      "gloss": "that one",
+      "group": "people",
+      "simplified": "嗰个"
+    },
+    {
+      "word": "呢度",
+      "jyutping": "ni1 dou6",
+      "gloss": "here",
+      "group": "people"
+    },
+    {
+      "word": "嗰度",
+      "jyutping": "go2 dou6",
+      "gloss": "there",
+      "group": "people"
+    },
+    {
+      "word": "乜嘢",
+      "jyutping": "mat1 je5",
+      "gloss": "what",
+      "group": "questions"
+    },
+    {
+      "word": "邊度",
+      "jyutping": "bin1 dou6",
+      "gloss": "where",
+      "group": "questions",
+      "simplified": "边度"
+    },
+    {
+      "word": "邊個",
+      "jyutping": "bin1 go3",
+      "gloss": "who; which one",
+      "group": "questions",
+      "simplified": "边个"
+    },
+    {
+      "word": "幾時",
+      "jyutping": "gei2 si4",
+      "gloss": "when",
+      "group": "questions",
+      "simplified": "几时"
+    },
+    {
+      "word": "點解",
+      "jyutping": "dim2 gaai2",
+      "gloss": "why",
+      "group": "questions",
+      "simplified": "点解"
+    },
+    {
+      "word": "點樣",
+      "jyutping": "dim2 joeng2",
+      "gloss": "how",
+      "group": "questions",
+      "simplified": "点样"
+    },
+    {
+      "word": "幾多",
+      "jyutping": "gei2 do1",
+      "gloss": "how many; how much",
+      "group": "questions",
+      "simplified": "几多"
+    },
+    {
+      "word": "幾多錢",
+      "jyutping": "gei2 do1 cin2",
+      "gloss": "how much does it cost?",
+      "group": "questions",
+      "simplified": "几多钱"
+    },
+    {
+      "word": "有冇",
+      "jyutping": "jau5 mou5",
+      "gloss": "is there…?; do you have…?",
+      "group": "questions"
+    },
+    {
+      "word": "幾點",
+      "jyutping": "gei2 dim2",
+      "gloss": "what time",
+      "group": "questions",
+      "simplified": "几点"
+    },
+    {
+      "word": "一",
+      "jyutping": "jat1",
+      "gloss": "one",
+      "group": "numbers"
+    },
+    {
+      "word": "二",
+      "jyutping": "ji6",
+      "gloss": "two",
+      "group": "numbers"
+    },
+    {
+      "word": "三",
+      "jyutping": "saam1",
+      "gloss": "three",
+      "group": "numbers"
+    },
+    {
+      "word": "四",
+      "jyutping": "sei3",
+      "gloss": "four",
+      "group": "numbers"
+    },
+    {
+      "word": "五",
+      "jyutping": "ng5",
+      "gloss": "five",
+      "group": "numbers"
+    },
+    {
+      "word": "六",
+      "jyutping": "luk6",
+      "gloss": "six",
+      "group": "numbers"
+    },
+    {
+      "word": "七",
+      "jyutping": "cat1",
+      "gloss": "seven",
+      "group": "numbers"
+    },
+    {
+      "word": "八",
+      "jyutping": "baat3",
+      "gloss": "eight",
+      "group": "numbers"
+    },
+    {
+      "word": "九",
+      "jyutping": "gau2",
+      "gloss": "nine",
+      "group": "numbers"
+    },
+    {
+      "word": "十",
+      "jyutping": "sap6",
+      "gloss": "ten",
+      "group": "numbers"
+    },
+    {
+      "word": "兩",
+      "jyutping": "loeng5",
+      "gloss": "two (of something)",
+      "group": "numbers",
+      "simplified": "两"
+    },
+    {
+      "word": "百",
+      "jyutping": "baak3",
+      "gloss": "hundred",
+      "group": "numbers"
+    },
+    {
+      "word": "千",
+      "jyutping": "cin1",
+      "gloss": "thousand",
+      "group": "numbers"
+    },
+    {
+      "word": "蚊",
+      "jyutping": "man1",
+      "gloss": "dollar (spoken)",
+      "group": "money"
+    },
+    {
+      "word": "毫子",
+      "jyutping": "hou4 zi2",
+      "gloss": "ten-cent coin",
+      "group": "money"
+    },
+    {
+      "word": "平",
+      "jyutping": "peng4",
+      "gloss": "cheap",
+      "group": "money"
+    },
+    {
+      "word": "貴",
+      "jyutping": "gwai3",
+      "gloss": "expensive",
+      "group": "money",
+      "simplified": "贵"
+    },
+    {
+      "word": "埋單",
+      "jyutping": "maai4 daan1",
+      "gloss": "the bill, please",
+      "group": "money",
+      "simplified": "埋单"
+    },
+    {
+      "word": "八達通",
+      "jyutping": "baat3 daat6 tung1",
+      "gloss": "Octopus card (for transport and shops)",
+      "group": "money",
+      "simplified": "八达通"
+    },
+    {
+      "word": "買",
+      "jyutping": "maai5",
+      "gloss": "to buy",
+      "group": "money",
+      "simplified": "买"
+    },
+    {
+      "word": "賣",
+      "jyutping": "maai6",
+      "gloss": "to sell",
+      "group": "money",
+      "simplified": "卖"
+    },
+    {
+      "word": "飲茶",
+      "jyutping": "jam2 caa4",
+      "gloss": "to have dim sum (literally \"drink tea\")",
+      "group": "food",
+      "simplified": "饮茶"
+    },
+    {
+      "word": "食",
+      "jyutping": "sik6",
+      "gloss": "to eat",
+      "group": "food"
+    },
+    {
+      "word": "飲",
+      "jyutping": "jam2",
+      "gloss": "to drink",
+      "group": "food",
+      "simplified": "饮"
+    },
+    {
+      "word": "茶",
+      "jyutping": "caa4",
+      "gloss": "tea",
+      "group": "food"
+    },
+    {
+      "word": "水",
+      "jyutping": "seoi2",
+      "gloss": "water",
+      "group": "food"
+    },
+    {
+      "word": "凍",
+      "jyutping": "dung3",
+      "gloss": "cold",
+      "group": "food",
+      "simplified": "冻"
+    },
+    {
+      "word": "熱",
+      "jyutping": "jit6",
+      "gloss": "hot",
+      "group": "food",
+      "simplified": "热"
+    },
+    {
+      "word": "點心",
+      "jyutping": "dim2 sam1",
+      "gloss": "dim sum",
+      "group": "food",
+      "simplified": "点心"
+    },
+    {
+      "word": "蝦餃",
+      "jyutping": "haa1 gaau2",
+      "gloss": "shrimp dumpling",
+      "group": "food",
+      "simplified": "虾饺"
+    },
+    {
+      "word": "燒賣",
+      "jyutping": "siu1 maai2",
+      "gloss": "siu mai (pork dumpling)",
+      "group": "food",
+      "simplified": "烧卖"
+    },
+    {
+      "word": "叉燒包",
+      "jyutping": "caa1 siu1 baau1",
+      "gloss": "barbecued pork bun",
+      "group": "food",
+      "simplified": "叉烧包"
+    },
+    {
+      "word": "奶茶",
+      "jyutping": "naai5 caa4",
+      "gloss": "milk tea",
+      "group": "food"
+    },
+    {
+      "word": "咖啡",
+      "jyutping": "gaa3 fe1",
+      "gloss": "coffee",
+      "group": "food"
+    },
+    {
+      "word": "好食",
+      "jyutping": "hou2 sik6",
+      "gloss": "tasty",
+      "group": "food"
+    },
+    {
+      "word": "走冰",
+      "jyutping": "zau2 bing1",
+      "gloss": "no ice",
+      "group": "food"
+    },
+    {
+      "word": "外賣",
+      "jyutping": "ngoi6 maai6",
+      "gloss": "takeaway",
+      "group": "food",
+      "simplified": "外卖"
+    },
+    {
+      "word": "堂食",
+      "jyutping": "tong4 sik6",
+      "gloss": "to eat in",
+      "group": "food"
+    },
+    {
+      "word": "去",
+      "jyutping": "heoi3",
+      "gloss": "to go",
+      "group": "around"
+    },
+    {
+      "word": "嚟",
+      "jyutping": "lei4",
+      "gloss": "to come",
+      "group": "around"
+    },
+    {
+      "word": "返",
+      "jyutping": "faan1",
+      "gloss": "to go back (home, to work)",
+      "group": "around"
+    },
+    {
+      "word": "屋企",
+      "jyutping": "uk1 kei2",
+      "gloss": "home",
+      "group": "around"
+    },
+    {
+      "word": "的士",
+      "jyutping": "dik1 si2",
+      "gloss": "taxi",
+      "group": "around"
+    },
+    {
+      "word": "巴士",
+      "jyutping": "baa1 si2",
+      "gloss": "bus",
+      "group": "around"
+    },
+    {
+      "word": "地鐵",
+      "jyutping": "dei6 tit3",
+      "gloss": "underground railway; the MTR",
+      "group": "around",
+      "simplified": "地铁"
+    },
+    {
+      "word": "落車",
+      "jyutping": "lok6 ce1",
+      "gloss": "to get off (a bus or car)",
+      "group": "around",
+      "simplified": "落车"
+    },
+    {
+      "word": "有落",
+      "jyutping": "jau5 lok6",
+      "gloss": "getting off here! (said to a minibus driver)",
+      "group": "around"
+    },
+    {
+      "word": "左邊",
+      "jyutping": "zo2 bin1",
+      "gloss": "the left",
+      "group": "around",
+      "simplified": "左边"
+    },
+    {
+      "word": "右邊",
+      "jyutping": "jau6 bin1",
+      "gloss": "the right",
+      "group": "around",
+      "simplified": "右边"
+    },
+    {
+      "word": "直行",
+      "jyutping": "zik6 haang4",
+      "gloss": "go straight on",
+      "group": "around"
+    },
+    {
+      "word": "廁所",
+      "jyutping": "ci3 so2",
+      "gloss": "toilet",
+      "group": "around",
+      "simplified": "厕所"
+    },
+    {
+      "word": "而家",
+      "jyutping": "ji4 gaa1",
+      "gloss": "now",
+      "group": "time"
+    },
+    {
+      "word": "今日",
+      "jyutping": "gam1 jat6",
+      "gloss": "today",
+      "group": "time"
+    },
+    {
+      "word": "聽日",
+      "jyutping": "ting1 jat6",
+      "gloss": "tomorrow",
+      "group": "time",
+      "simplified": "听日"
+    },
+    {
+      "word": "琴日",
+      "jyutping": "kam4 jat6",
+      "gloss": "yesterday",
+      "group": "time"
+    },
+    {
+      "word": "等陣",
+      "jyutping": "dang2 zan6",
+      "gloss": "wait a moment",
+      "group": "time",
+      "simplified": "等阵"
+    },
+    {
+      "word": "一陣",
+      "jyutping": "jat1 zan6",
+      "gloss": "in a moment; a while",
+      "group": "time",
+      "simplified": "一阵"
+    },
+    {
+      "word": "要",
+      "jyutping": "jiu3",
+      "gloss": "to want; to need",
+      "group": "doing"
+    },
+    {
+      "word": "唔要",
+      "jyutping": "m4 jiu3",
+      "gloss": "don't want",
+      "group": "doing"
+    },
+    {
+      "word": "鍾意",
+      "jyutping": "zung1 ji3",
+      "gloss": "to like",
+      "group": "doing",
+      "simplified": "钟意"
+    },
+    {
+      "word": "識",
+      "jyutping": "sik1",
+      "gloss": "to know how; can",
+      "group": "doing",
+      "simplified": "识"
+    },
+    {
+      "word": "唔識",
+      "jyutping": "m4 sik1",
+      "gloss": "don't know how; can't",
+      "group": "doing",
+      "simplified": "唔识"
+    },
+    {
+      "word": "知",
+      "jyutping": "zi1",
+      "gloss": "to know (a fact)",
+      "group": "doing"
+    },
+    {
+      "word": "唔知",
+      "jyutping": "m4 zi1",
+      "gloss": "don't know",
+      "group": "doing"
+    },
+    {
+      "word": "講",
+      "jyutping": "gong2",
+      "gloss": "to speak; to say",
+      "group": "doing",
+      "simplified": "讲"
+    },
+    {
+      "word": "睇",
+      "jyutping": "tai2",
+      "gloss": "to look; to watch",
+      "group": "doing"
+    },
+    {
+      "word": "畀",
+      "jyutping": "bei2",
+      "gloss": "to give",
+      "group": "doing"
+    },
+    {
+      "word": "幫",
+      "jyutping": "bong1",
+      "gloss": "to help",
+      "group": "doing",
+      "simplified": "帮"
+    },
+    {
+      "word": "慢慢",
+      "jyutping": "maan6 maan2",
+      "gloss": "slowly",
+      "group": "doing"
+    },
+    {
+      "word": "再講一次",
+      "jyutping": "zoi3 gong2 jat1 ci3",
+      "gloss": "say that again, please",
+      "group": "doing",
+      "simplified": "再讲一次"
+    },
+    {
+      "word": "做嘢",
+      "jyutping": "zou6 je5",
+      "gloss": "to work; to do things",
+      "group": "doing"
+    },
+    {
+      "word": "返工",
+      "jyutping": "faan1 gung1",
+      "gloss": "to go to work",
+      "group": "doing"
+    },
+    {
+      "word": "放工",
+      "jyutping": "fong3 gung1",
+      "gloss": "to finish work",
+      "group": "doing"
+    },
+    {
+      "word": "廣東話",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "Cantonese (the language)",
+      "group": "doing",
+      "simplified": "广东话"
+    },
+    {
+      "word": "普通話",
+      "jyutping": "pou2 tung1 waa2",
+      "gloss": "Mandarin (the language)",
+      "group": "doing",
+      "simplified": "普通话"
+    },
+    {
+      "word": "英文",
+      "jyutping": "jing1 man2",
+      "gloss": "English",
+      "group": "doing"
+    }
+  ]
+}

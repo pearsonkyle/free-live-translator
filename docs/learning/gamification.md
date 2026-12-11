@@ -31,6 +31,15 @@ hides them and keeps the same lessons, review and progress.
 - **Freezes**: one freeze is earned for every 7-day streak (up to 2 held). A missed day uses a
   freeze automatically. Without a freeze the streak simply restarts; nothing else is lost.
 
+### Built so far (0.21)
+
+Review answers earn 1 XP each, recorded in Classic too but shown only in Playful. The goal ring is
+on Review and Me. A day counts toward the streak when its goal was met (any XP when the goal is
+off); every 7 counted days in a row earn a freeze, up to 2 held; today never breaks the streak
+before it is over. The streak and freezes are worked out from the study days alone, so a combined
+backup gives the same answer on every device; when two devices had different goals on the same
+day, the smaller one counts.
+
 ## Rewards
 
 The study buddy's wardrobe is the reward system (see [talk-and-buddy.md](talk-and-buddy.md)).

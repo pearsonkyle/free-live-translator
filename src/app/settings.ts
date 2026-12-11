@@ -32,6 +32,16 @@ export const settingsSchema = z.object({
   persona: z.enum(PERSONAS).nullable(),
   onboarded: z.boolean(),
   buddy: z.enum(['3d', '2d', 'off']),
+  newPerDay: z.union([
+    z.literal(0),
+    z.literal(5),
+    z.literal(10),
+    z.literal(15),
+    z.literal(20),
+    z.literal(30),
+  ]),
+  faceRecall: z.boolean(),
+  faceListen: z.boolean(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -54,6 +64,9 @@ export const DEFAULT_SETTINGS: Settings = {
   persona: null,
   onboarded: false,
   buddy: '3d',
+  newPerDay: 10,
+  faceRecall: false,
+  faceListen: false,
 };
 
 const STORAGE_KEY = 'learn-settings';

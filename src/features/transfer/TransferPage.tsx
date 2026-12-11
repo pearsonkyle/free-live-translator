@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useId, useRef, useState, type JSX } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type JSX } from 'react';
 import { Link } from 'react-router';
 import { parseSettings, pickSettings, useSettings } from '../../app/settings';
 import { useShellMessages } from '../../app/shellMessages';
@@ -16,6 +16,10 @@ import { db, TABLES, type TableName } from '../../data/db';
 import { previewMerge, type MergePreview } from '../../data/merge';
 import { PageHeader, Section } from '../../design/controls';
 import { useLocale } from '../../i18n/context';
+import { download } from '../../lib/download';
+import { Flashcards } from './Flashcards';
+import { QrTransfer } from './QrTransfer';
+import '../../design/review.css';
 
 /** Tables shown as tiles on this page, in order. */
 const TILES: TableName[] = ['cards', 'words', 'progress', 'stats'];
@@ -29,17 +33,8 @@ async function backupFile(): Promise<File> {
   });
 }
 
-function download(file: File): void {
-  const url = URL.createObjectURL(file);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = file.name;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => {
-    URL.revokeObjectURL(url);
-  }, 0);
+async function backupBytes(): Promise<Uint8Array> {
+  return encodeBackup(await createBackup(db(), pickSettings(useSettings.getState())));
 }
 
 function canShareFiles(): boolean {
@@ -70,7 +65,16 @@ export default function TransferPage(): JSX.Element {
   const [pending, setPending] = useState<Pending | null>(null);
   const [useBackupSettings, setUseBackupSettings] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
+  const pendingPanel = useRef<HTMLDivElement>(null);
   const fileInputId = useId();
+
+  // A backup read from QR codes lands here, further up the page: bring it into view.
+  useEffect(() => {
+    const panel = pendingPanel.current;
+    if (panel && 'scrollIntoView' in panel) {
+      panel.scrollIntoView({ block: 'nearest' });
+    }
+  }, [pending]);
 
   const save = async (share: boolean): Promise<void> => {
     setBusy(true);
@@ -92,20 +96,30 @@ export default function TransferPage(): JSX.Element {
     }
   };
 
+  const openBytes = useCallback(
+    async (bytes: Uint8Array): Promise<void> => {
+      setBusy(true);
+      setStatus(t.transfer.reading);
+      setPending(null);
+      try {
+        const backup = await decodeBackup(bytes);
+        const preview = previewMerge(await readTables(db()), backup.tables);
+        setPending({ backup, preview });
+        setUseBackupSettings(false);
+        setStatus('');
+      } catch {
+        setStatus(t.transfer.unreadable);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [t],
+  );
+
   const open = async (file: File): Promise<void> => {
-    setBusy(true);
-    setStatus(t.transfer.reading);
-    setPending(null);
     try {
-      const backup = await decodeBackup(new Uint8Array(await file.arrayBuffer()));
-      const preview = previewMerge(await readTables(db()), backup.tables);
-      setPending({ backup, preview });
-      setUseBackupSettings(false);
-      setStatus('');
-    } catch {
-      setStatus(t.transfer.unreadable);
+      await openBytes(new Uint8Array(await file.arrayBuffer()));
     } finally {
-      setBusy(false);
       if (fileInput.current) {
         fileInput.current.value = '';
       }
@@ -197,7 +211,7 @@ export default function TransferPage(): JSX.Element {
           }}
         />
         {pending && (
-          <div className="panel flat highlight stack">
+          <div className="panel flat highlight stack" ref={pendingPanel}>
             {changes.length === 0 ? (
               <p>{t.transfer.nothingNew}</p>
             ) : (
@@ -259,7 +273,15 @@ export default function TransferPage(): JSX.Element {
       <p className="sr-status" role="status" aria-live="polite">
         {status}
       </p>
-      <p className="muted small">{t.transfer.qr}</p>
+
+      <QrTransfer
+        makeBytes={backupBytes}
+        onBytes={(bytes) => {
+          void openBytes(bytes);
+        }}
+      />
+
+      <Flashcards />
     </main>
   );
 }

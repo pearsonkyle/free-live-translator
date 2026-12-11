@@ -8,6 +8,7 @@ import { ChevronIcon } from '../../design/navIcons';
 import { THEME_IDS, THEMES, type ThemeChoice } from '../../design/themes';
 import { useLocale } from '../../i18n/context';
 import { LOCALES, type Locale } from '../../i18n/locale';
+import { Dashboard } from '../progress/Dashboard';
 
 const LOCALE_NAMES: Record<Locale, string> = {
   en: 'English',
@@ -162,6 +163,8 @@ export default function MePage(): JSX.Element {
   return (
     <main className="page narrow">
       <PageHeader title={t.title} lead={t.lead} />
+
+      <Dashboard />
 
       <Section title={t.appearance}>
         <ThemePicker

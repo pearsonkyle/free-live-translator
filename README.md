@@ -59,14 +59,28 @@ Since version 0.20 there is also a dictionary and a reader, offline:
 - **Translator**: tap a Chinese word in a heard line to look it up. With
   traditional characters chosen in Me, heard Chinese is shown in Hong Kong
   characters.
-- **Saved words** are kept on the device, with the sentence they came from,
-  ready for review in the next version.
+- **Saved words** are kept on the device, with the sentence they came from.
+
+Since version 0.21 there is spaced review and a progress page:
+
+- **Review**: cards come back just before you would forget them (FSRS). New
+  words come from HSK 1, HSK 2 and Cantonese survival decks, your saved words
+  and imported lists, up to a daily limit you choose. Cards can test reading,
+  recall from the meaning, or listening. On a computer, Space shows the answer,
+  1–4 grade it and Z takes an answer back.
+- **Progress** (Me): streak or study days, words and characters known,
+  minutes, a study calendar, cards coming up, deck health and the share of each
+  HSK level you know. Playful shows XP, a daily goal ring and streak freezes;
+  Classic leaves them out.
+- **Moving progress**: besides backup files, a phone can show a loop of QR
+  codes for a laptop's camera to read, with no cable or internet. Words in
+  review export to Anki or Pleco, and word lists import from them.
 
 The everyday dictionary (about 51,000 words) and stroke order for common
 characters come with the app. The full dictionary and stroke order for every
 character are downloads in **Me → Offline library**, with **Get ready for a
-trip** to fetch everything at once. Lessons, review, writing, speaking and the
-study buddy follow in the next versions: see the
+trip** to fetch everything at once. Lessons, writing, speaking and the study
+buddy follow in the next versions: see the
 [plan and designs](docs/learning/README.md).
 
 ## How to use it

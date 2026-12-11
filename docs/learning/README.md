@@ -12,6 +12,7 @@ Mandarin and Cantonese.
 - [Speaking](speaking.md): the tone trainer and shadowing
 - [Clips](clips.md): scenes, your own media, online embeds and the For-you feed
 - [Talk and the study buddy](talk-and-buddy.md): the 3D buddy, lip-sync, role-play and wardrobe
+- [Review](review.md): cards, decks, sessions and the progress dashboard
 - [Offline](offline.md): packs, trip downloads, backup and transfer
 - [Gamification](gamification.md): XP, goals, streaks and rewards without pressure
 

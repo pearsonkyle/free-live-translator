@@ -40,6 +40,7 @@ const rowSchemas = {
     rating: z.number(),
     reviewedAt: z.number(),
     source: z.string(),
+    state: z.number().optional(),
     ...updated,
   }),
   words: z.looseObject({
@@ -71,6 +72,7 @@ const rowSchemas = {
     reviews: z.number(),
     lessons: z.number(),
     seconds: z.number(),
+    goal: z.number().optional(),
     ...updated,
   }),
   meta: z.looseObject({ key: z.string(), value: z.unknown(), ...updated }),
