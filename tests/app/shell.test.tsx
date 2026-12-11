@@ -43,7 +43,12 @@ describe('app shell', () => {
       'aria-current',
       'page',
     );
-    expect(screen.getByText('Coming in a later version')).toBeInTheDocument();
+    // The first visit to Learn asks a few questions before the course.
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'What matters most to you?' }),
+    ).toBeInTheDocument();
+    await user.click(within(nav()).getByRole('link', { name: 'For you' }));
+    expect(await screen.findByText('Coming in a later version')).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: 'Open the translator' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Live Translator' })).toBeInTheDocument();
   });

@@ -22,7 +22,7 @@ export const DECK_LANG: Record<DeckId, CardLang> = {
 };
 
 /** Decks that hold words added by hand rather than from a list. */
-export const OWN_DECKS = ['saved', 'import'] as const;
+export const OWN_DECKS = ['lessons', 'saved', 'import', 'placement'] as const;
 
 /** Where the learner's choice of decks is kept (in the meta table, so it moves with backups). */
 export const DECKS_KEY = 'review.decks';

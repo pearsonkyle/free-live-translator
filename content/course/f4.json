@@ -1,0 +1,200 @@
+{
+  "id": "f4",
+  "label": "F4",
+  "title": "Strokes and radicals",
+  "zh": "部首",
+  "level": "foundations",
+  "tracks": ["mandarin", "cantonese"],
+  "summary": "The basic strokes, stroke order, and twenty radicals that are everywhere.",
+  "lessons": [
+    {
+      "id": "f4-l1",
+      "title": "Strokes and stroke order",
+      "lang": "zh-Hans",
+      "why": "Every character is written with a few kinds of stroke, in a set order. Following the order makes characters easier to write and to remember.",
+      "notes": [
+        {
+          "title": "The basic strokes",
+          "body": "Most strokes are one of a few kinds: across from left to right, down from top to bottom, falling to the left, falling to the right, a dot, a rising stroke, and hooks and turns. 永 'forever' is said to hold all eight basic strokes.",
+          "examples": [
+            {
+              "zh": "永",
+              "en": "forever: the eight basic strokes in one character"
+            }
+          ]
+        },
+        {
+          "title": "Order rules",
+          "body": "Top before bottom (三). Left before right (川). Across before down when they cross (十). Outside before inside, closing the frame last (国). The middle before the sides when they balance (小).",
+          "examples": [
+            {
+              "zh": "三",
+              "en": "three: top to bottom"
+            },
+            {
+              "zh": "十",
+              "en": "ten: across, then down"
+            },
+            {
+              "zh": "国",
+              "en": "country: frame, inside, then close"
+            }
+          ]
+        },
+        {
+          "title": "See it",
+          "body": "Hold your finger on any character in this app, or right-click it, to see it large with its stroke order."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Which stroke of 十 'ten' comes first?",
+          "zh": "十",
+          "choices": ["The stroke across", "The stroke down"],
+          "answer": "The stroke across"
+        },
+        {
+          "type": "choice",
+          "prompt": "In which order are the three strokes of 三 written?",
+          "zh": "三",
+          "choices": ["Top to bottom", "Bottom to top", "Middle first"],
+          "answer": "Top to bottom"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which part of 小 'small' is written first?",
+          "zh": "小",
+          "choices": ["The middle hook", "The left dot", "The right dot"],
+          "answer": "The middle hook"
+        },
+        {
+          "type": "choice",
+          "prompt": "When is the bottom of the frame of 国 'country' written?",
+          "zh": "国",
+          "choices": ["Last", "First", "Straight after the left side"],
+          "answer": "Last"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which character is said to hold the eight basic strokes?",
+          "choices": ["永", "一", "国"],
+          "answer": "永"
+        },
+        {
+          "type": "choice",
+          "prompt": "How is 川 'river' written?",
+          "zh": "川",
+          "choices": ["Left to right", "Right to left", "Middle first"],
+          "answer": "Left to right"
+        }
+      ]
+    },
+    {
+      "id": "f4-l2",
+      "title": "Twenty radicals",
+      "lang": "zh-Hans",
+      "why": "A few hundred parts make up most characters, and twenty of them are everywhere. Knowing them turns new characters into familiar pieces.",
+      "notes": [
+        {
+          "title": "What a radical is",
+          "body": "Dictionaries sort characters by a key part, the radical. It often shows what a character is about: characters with 氵 'water' are about liquids, like 河 'river', 洗 'wash' and 酒 'alcohol'.",
+          "examples": [
+            {
+              "zh": "河",
+              "en": "river"
+            },
+            {
+              "zh": "洗",
+              "en": "to wash"
+            },
+            {
+              "zh": "酒",
+              "en": "alcohol"
+            }
+          ]
+        },
+        {
+          "title": "Radicals change shape",
+          "body": "Some radicals squeeze when they sit on the left: 人 becomes 亻 (你 'you'), 水 becomes 氵 (河 'river'), 心 becomes 忄 (忙 'busy') and 手 becomes 扌 (打 'hit').",
+          "examples": [
+            {
+              "zh": "你",
+              "en": "you: 亻 person"
+            },
+            {
+              "zh": "忙",
+              "en": "busy: 忄 heart"
+            },
+            {
+              "zh": "打",
+              "en": "to hit: 扌 hand"
+            }
+          ]
+        },
+        {
+          "title": "Twenty to know",
+          "body": "人 亻 person · 口 mouth · 日 sun, day · 月 moon, month · 木 tree · 水 氵 water · 火 灬 fire · 山 mountain · 女 woman · 子 child · 心 忄 heart · 手 扌 hand · 土 earth · 目 eye · 田 field · 大 big · 力 strength · 刀 刂 knife · 石 stone · 雨 rain"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "What does 氵 on the left of 河 'river' mean?",
+          "zh": "河",
+          "choices": ["water", "fire", "person", "hand"],
+          "answer": "water"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which radical is on the left of 你 'you'?",
+          "zh": "你",
+          "choices": ["亻 person", "女 woman", "忄 heart"],
+          "answer": "亻 person"
+        },
+        {
+          "type": "choice",
+          "prompt": "木 is a tree. What is 林?",
+          "zh": "林",
+          "choices": ["woods: many trees", "a fire", "a field"],
+          "answer": "woods: many trees"
+        },
+        {
+          "type": "choice",
+          "prompt": "日 is the sun and 月 the moon. What does 明 mean?",
+          "zh": "明",
+          "choices": ["bright", "dark", "night"],
+          "answer": "bright"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which character has 心 'heart' in it?",
+          "choices": ["想", "河", "林", "打"],
+          "answer": "想",
+          "explain": "想 'think' has 心 at the bottom."
+        },
+        {
+          "type": "choice",
+          "prompt": "What does 扌 suggest in 打 'hit'?",
+          "zh": "打",
+          "choices": ["hand", "mouth", "eye"],
+          "answer": "hand"
+        },
+        {
+          "type": "choice",
+          "prompt": "雨 is rain. Which is the radical of 雪 'snow'?",
+          "zh": "雪",
+          "choices": ["雨", "山", "土"],
+          "answer": "雨"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which part of 妈 'mum' gives its meaning?",
+          "zh": "妈",
+          "choices": ["女 woman", "马 horse", "口 mouth"],
+          "answer": "女 woman"
+        }
+      ]
+    }
+  ]
+}

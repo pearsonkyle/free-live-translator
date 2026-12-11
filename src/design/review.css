@@ -1,19 +1,5 @@
 /* Review, the progress dashboard, flashcard files and QR transfer. */
 
-.spacer {
-  flex: 1;
-}
-
-.btn.small-btn {
-  min-height: 36px;
-  padding: 0 10px;
-  font-size: 0.9rem;
-}
-
-.row.wrap {
-  flex-wrap: wrap;
-}
-
 /* Today */
 
 .today-row {

@@ -2,7 +2,7 @@ import { useMemo, useRef, type JSX, type PointerEvent as ReactPointerEvent } fro
 import { useSettings } from '../../app/settings';
 import type { Dictionary } from '../../engines/dictionary/dictionary';
 import { segment, type Token } from '../../engines/dictionary/segment';
-import { displayPinyin, readingKind, readingsFor } from './reading';
+import { displayPinyin, readingKind, readingsFor, type ReadingKind } from './reading';
 import type { WordStatus } from './saved';
 import { useWords } from './wordsContext';
 
@@ -23,6 +23,7 @@ export function RubyText({
   translation,
   lang,
   onOpenWord,
+  kind: kindOverride,
 }: {
   text: string;
   dictionary: Dictionary;
@@ -34,12 +35,14 @@ export function RubyText({
   lang: string;
   /** Called before the sheet opens, e.g. to pause reading aloud. */
   onOpenWord?: (() => void) | undefined;
+  /** Pinyin or Jyutping regardless of the learner's track, e.g. in a Cantonese lesson. */
+  kind?: ReadingKind | undefined;
 }): JSX.Element {
   const settings = useSettings();
   const words = useWords();
   const tokens = useMemo(() => segment(text, dictionary), [text, dictionary]);
   const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
-  const kind = readingKind(settings.track);
+  const kind = kindOverride ?? readingKind(settings.track);
   const showReadings = settings.romanisation === 'always';
   const underline = settings.statusUnderlines;
 

@@ -6,7 +6,7 @@ Mandarin and Cantonese.
 - [Vision](vision.md): principles, modes, personas and the graduation ladder
 - [Research](research.md): what learners use, what to borrow, what to avoid
 - [Design system](design-system.md): Paper & Ink tokens, themes and comfort settings
-- [Curriculum](curriculum.md): the unit map and two sample lessons
+- [Curriculum](curriculum.md): the unit map, two sample lessons and the course as built
 - [Writing scorer](writing-scorer.md): scoring handwriting with geometry
 - [Look-alikes](look-alikes.md): finding similar characters by shape
 - [Speaking](speaking.md): the tone trainer and shadowing

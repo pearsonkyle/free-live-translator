@@ -383,6 +383,20 @@ h2.section,
   padding: 2px 0 2px 12px;
 }
 
+.spacer {
+  flex: 1;
+}
+
+.btn.small-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+
+.row.wrap {
+  flex-wrap: wrap;
+}
+
 /* Buttons */
 
 .btn {
@@ -809,9 +823,9 @@ rt {
   border-top: 1px solid var(--c-line);
 }
 
+/* Two classes, so this wins over the list's own padding reset. */
 .panel.flush {
-  padding-top: 4px;
-  padding-bottom: 4px;
+  padding: 4px 16px;
 }
 
 .link-row,
@@ -890,10 +904,4 @@ input:focus-visible + .file-button,
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.path-sketch {
-  width: 100%;
-  max-width: 520px;
-  height: auto;
 }

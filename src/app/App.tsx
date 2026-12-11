@@ -8,6 +8,10 @@ import { AppShell } from './AppShell';
 import { SetLocaleContext } from './localeControl';
 
 const LearnPage = lazy(() => import('../features/learn/LearnPage'));
+const LessonPage = lazy(() => import('../features/learn/LessonPage'));
+const StoryPage = lazy(() => import('../features/learn/StoryPage'));
+const TestPage = lazy(() => import('../features/learn/TestPage'));
+const PlacementPage = lazy(() => import('../features/learn/PlacementPage'));
 const FeedPage = lazy(() => import('../features/feed/FeedPage'));
 const ReviewPage = lazy(() => import('../features/review/ReviewPage'));
 const MePage = lazy(() => import('../features/me/MePage'));
@@ -65,6 +69,38 @@ export function App(): JSX.Element {
                 element={
                   <Lazy>
                     <LearnPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="learn/placement"
+                element={
+                  <Lazy>
+                    <PlacementPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="learn/test/:id"
+                element={
+                  <Lazy>
+                    <TestPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="learn/story/:id"
+                element={
+                  <Lazy>
+                    <StoryPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="learn/:lesson"
+                element={
+                  <Lazy>
+                    <LessonPage />
                   </Lazy>
                 }
               />

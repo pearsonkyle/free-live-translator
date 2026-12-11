@@ -224,6 +224,8 @@ const EN: ReviewMessages = {
       cantonese: 'Cantonese survival',
       saved: 'Saved words',
       import: 'Imported words',
+      lessons: 'From lessons',
+      placement: 'From the placement test',
     },
     details: {
       hsk1: 'Mandarin: the first level of the HSK 3.0 word list',
@@ -231,6 +233,8 @@ const EN: ReviewMessages = {
       cantonese: 'Hong Kong: greetings, numbers, food, getting around',
       saved: 'Words you sent to review from My words',
       import: 'Words from an Anki, Pleco or plain list file',
+      lessons: 'Words from the lessons you have done',
+      placement: 'Words you showed you already know',
     },
     notStarted: (count, total) => `${String(count)} of ${String(total)} not started`,
     stages: {
@@ -416,6 +420,8 @@ const ZH_HANS: ReviewMessages = {
       cantonese: '粤语生存词汇',
       saved: '收藏的单词',
       import: '导入的单词',
+      lessons: '来自课程',
+      placement: '来自分级测试',
     },
     details: {
       hsk1: '普通话：HSK 3.0 词汇表第一级',
@@ -423,6 +429,8 @@ const ZH_HANS: ReviewMessages = {
       cantonese: '香港：问候、数字、饮食、出行',
       saved: '从“我的单词”加入复习的词',
       import: '来自 Anki、Pleco 或单词列表文件',
+      lessons: '你学过的课程里的单词',
+      placement: '你已经会的单词',
     },
     notStarted: (count, total) => `${String(total)} 个中还有 ${String(count)} 个未开始`,
     stages: {
@@ -600,6 +608,8 @@ const ZH_HANT: ReviewMessages = {
       cantonese: '粵語生存詞彙',
       saved: '收藏的詞語',
       import: '匯入的詞語',
+      lessons: '來自課程',
+      placement: '來自分級測驗',
     },
     details: {
       hsk1: '普通話：HSK 3.0 詞彙表第一級',
@@ -607,6 +617,8 @@ const ZH_HANT: ReviewMessages = {
       cantonese: '香港：問候、數字、飲食、出行',
       saved: '從「我的詞語」加入溫習的詞',
       import: '來自 Anki、Pleco 或詞語列表檔案',
+      lessons: '你學過的課程裏的詞語',
+      placement: '你已經會的詞語',
     },
     notStarted: (count, total) => `${String(total)} 個中還有 ${String(count)} 個未開始`,
     stages: {

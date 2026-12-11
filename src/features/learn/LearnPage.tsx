@@ -1,53 +1,27 @@
-import type { JSX } from 'react';
+import { useMemo, type JSX } from 'react';
 import { Link } from 'react-router';
+import { useSettings } from '../../app/settings';
 import { useShellMessages } from '../../app/shellMessages';
+import type { LessonLang, Story } from '../../content/course';
+import type { ProgressRow } from '../../data/db';
+import { PageHeader } from '../../design/controls';
 import { ChevronIcon } from '../../design/navIcons';
-import { useWordsMessages } from '../words/messages';
-import { ComingSoon } from './ComingSoon';
+import {
+  nextLesson,
+  progressId,
+  testsAfter,
+  unitsFor,
+  type LearnTrack,
+} from '../../engines/lesson/course';
+import { COURSE } from './courseData';
+import { Contents, PathMap } from './CourseMap';
+import { useLearnMessages } from './messages';
+import { Onboarding } from './Onboarding';
+import { WordPicture } from './parts';
+import { learnTrack, useLearnProgress } from './useLearn';
+import '../../design/learn.css';
 
-/** A sketch of the course path: units as stops along a line. */
-function PathSketch(): JSX.Element {
-  const stops = [
-    { x: 40, y: 40, label: '拼音' },
-    { x: 130, y: 82, label: '你好' },
-    { x: 220, y: 40, label: '家' },
-    { x: 310, y: 82, label: '吃' },
-    { x: 400, y: 40, label: '工作' },
-  ];
-  return (
-    <svg className="path-sketch" viewBox="0 0 440 122" role="img" aria-hidden="true" lang="zh-Hans">
-      <polyline
-        points={stops.map((stop) => `${String(stop.x)},${String(stop.y)}`).join(' ')}
-        fill="none"
-        stroke="var(--c-line)"
-        strokeWidth="6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray="2 12"
-      />
-      {stops.map((stop, i) => (
-        <g key={stop.label} transform={`translate(${String(stop.x)} ${String(stop.y)})`}>
-          <circle
-            r="27"
-            fill={i === 0 ? 'var(--c-accent)' : 'var(--c-surface)'}
-            stroke="var(--c-border)"
-            strokeWidth="2"
-          />
-          <text
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontSize={stop.label.length > 1 ? 15 : 20}
-            fill={i === 0 ? 'var(--c-accent-ink)' : 'var(--c-ink)'}
-          >
-            {stop.label}
-          </text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-function ToolLink({
+function LinkRow({
   to,
   title,
   detail,
@@ -69,21 +43,160 @@ function ToolLink({
   );
 }
 
-export default function LearnPage(): JSX.Element {
-  const t = useShellMessages().learn;
-  const words = useWordsMessages();
+function trackLangs(track: LearnTrack): readonly LessonLang[] {
+  if (track === 'both') {
+    return ['zh-Hans', 'zh-HK'];
+  }
+  return track === 'cantonese' ? ['zh-HK'] : ['zh-Hans'];
+}
+
+function StoryRow({ story, done }: { story: Story; done: boolean }): JSX.Element {
+  const t = useLearnMessages().page;
   return (
-    <ComingSoon title={t.title} lead={t.lead} coming={t.coming} picture={<PathSketch />}>
-      <section className="stack tight" aria-labelledby="learn-ready">
-        <h2 className="section-title" id="learn-ready">
-          {t.readyNow}
+    <li>
+      <Link className="link-row story-row" to={`/learn/story/${story.id}`}>
+        <span className="story-thumb" aria-hidden="true">
+          <WordPicture word={{ word: story.picture, gloss: story.title }} size={40} />
+        </span>
+        <span className="stack tight">
+          <span className="field-label">
+            {story.title}{' '}
+            <span className="hz" lang={story.lang}>
+              {story.zh}
+            </span>
+          </span>
+          <span className="muted small">
+            {story.lang === 'zh-HK'
+              ? t.levels['cantonese']
+              : story.level === 0
+                ? t.levels['foundations']
+                : `HSK ${String(story.level)}`}
+            {done ? ` · ${t.done}` : ''}
+          </span>
+        </span>
+        <ChevronIcon />
+      </Link>
+    </li>
+  );
+}
+
+/** Learn: what to do next, the course, level checks and stories. */
+export default function LearnPage(): JSX.Element {
+  const settings = useSettings();
+  if (!settings.onboarded) {
+    return <Onboarding />;
+  }
+  return <Course />;
+}
+
+function Course(): JSX.Element {
+  const shell = useShellMessages().learn;
+  const t = useLearnMessages().page;
+  const settings = useSettings();
+  const track = learnTrack(settings.track);
+  const progress = useLearnProgress();
+  const units = useMemo(() => unitsFor(COURSE, track), [track]);
+  const next = progress.ready ? nextLesson(units, progress.done, progress.start) : null;
+  const langs = trackLangs(track);
+  const stories = COURSE.stories.filter((story) => langs.includes(story.lang));
+  const tests = units.flatMap((unit) => testsAfter(COURSE, unit.id));
+  const started = progress.done.size > 0;
+  const testDetail = (row: ProgressRow | undefined): string =>
+    row ? t.best(row.best ?? 0) : t.readinessDetail;
+  const CourseView = settings.experience === 'classic' ? Contents : PathMap;
+
+  return (
+    <main className="page learn-page">
+      <PageHeader title={shell.title} lead={t.lead} />
+
+      {progress.ready && (
+        <section className="panel highlight up-next stack tight" aria-labelledby="up-next">
+          <h2 className="mono-label" id="up-next">
+            {started ? t.continueTitle : t.startTitle}
+          </h2>
+          {next ? (
+            <div className="row up-next-row">
+              <span className="stack tight">
+                <span className="up-next-title">{next.lesson.title}</span>
+                <span className="muted small">
+                  {next.unit.label} · {next.unit.title} · {t.lessonNumber(next.index + 1)}
+                </span>
+              </span>
+              <span className="spacer" />
+              <Link className="btn primary big" to={`/learn/${next.lesson.id}`}>
+                {started ? t.resume : t.start}
+              </Link>
+            </div>
+          ) : (
+            <p>{t.allDone}</p>
+          )}
+        </section>
+      )}
+
+      <section className="stack" aria-labelledby="course-title">
+        <h2 className="section-title" id="course-title">
+          {t.courseTitle}
         </h2>
-        <ul className="link-list panel flush">
-          <ToolLink to="/dictionary" title={words.dictionary.title} detail={t.dictionaryDetail} />
-          <ToolLink to="/read" title={words.reader.title} detail={t.readerDetail} />
-        </ul>
+        <CourseView
+          units={units}
+          rows={progress.rows}
+          done={progress.done}
+          next={next?.lesson.id ?? null}
+          testsAfter={(unitId) => testsAfter(COURSE, unitId)}
+        />
       </section>
-      <p className="muted">{t.meanwhile}</p>
-    </ComingSoon>
+
+      <div className="grid-2 learn-more">
+        <section className="stack tight" aria-labelledby="learn-level">
+          <h2 className="section-title" id="learn-level">
+            {t.testTitle}
+          </h2>
+          <ul className="link-list panel flush">
+            {tests.map((test) => (
+              <LinkRow
+                key={test.id}
+                to={`/learn/test/${test.id}`}
+                title={test.title}
+                detail={testDetail(progress.rows.get(progressId.test(test.id)))}
+              />
+            ))}
+            <LinkRow to="/learn/placement" title={t.placement} detail={t.placementDetail} />
+          </ul>
+        </section>
+
+        {stories.length > 0 && (
+          <section className="stack tight" aria-labelledby="learn-stories">
+            <h2 className="section-title" id="learn-stories">
+              {t.stories}
+            </h2>
+            <ul className="link-list panel flush">
+              {stories.map((story) => (
+                <StoryRow
+                  key={story.id}
+                  story={story}
+                  done={progress.rows.get(progressId.story(story.id))?.status === 'done'}
+                />
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="stack tight" aria-labelledby="learn-tools">
+          <h2 className="section-title" id="learn-tools">
+            {t.tools}
+          </h2>
+          <ul className="link-list panel flush">
+            <LinkRow to="/dictionary" title={t.dictionary} detail={t.dictionaryDetail} />
+            <LinkRow to="/read" title={t.reader} detail={t.readerDetail} />
+          </ul>
+        </section>
+      </div>
+
+      <p>
+        <Link className="btn ghost" to="/me">
+          {t.changeAnswers}
+        </Link>
+      </p>
+    </main>
   );
 }

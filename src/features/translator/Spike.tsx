@@ -50,7 +50,7 @@ import { LanguageSwitch } from './LanguageSwitch';
 import { SettingsSection, SettingsSheet, ToggleSetting } from './SettingsSheet';
 import { buildReport } from './spikeReport';
 import { chineseTarget, textOffsetAt } from './lookup';
-import { useHongKong } from './useHongKong';
+import { useHongKong } from '../words/useHongKong';
 import { useOnlineStatus } from './useOnlineStatus';
 import { useSpeechOutput, type Reading, type SpeechDeps } from './useSpeechOutput';
 import { planRow } from './rowPlan';

@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { useSettings } from '../../../src/app/settings';
 import { renderApp } from '../../app/renderApp';
 import { learningFixtures } from './learningSetup';
 
@@ -172,6 +173,7 @@ describe('reader', () => {
 
 describe('learn page', () => {
   it('links to the tools that are ready', async () => {
+    useSettings.getState().update({ onboarded: true });
     renderApp('/learn');
     expect(await screen.findByRole('link', { name: /Dictionary/ })).toHaveAttribute(
       'href',

@@ -30,12 +30,6 @@ export interface ShellMessages {
   };
   learn: {
     title: string;
-    lead: string;
-    coming: string[];
-    meanwhile: string;
-    readyNow: string;
-    dictionaryDetail: string;
-    readerDetail: string;
   };
   feed: { title: string; lead: string; coming: string[] };
   review: { title: string; lead: string; empty: string };
@@ -188,17 +182,6 @@ const en: ShellMessages = {
   },
   learn: {
     title: 'Learn',
-    lead: 'Courses for Mandarin and Cantonese are on their way, built around reading, speaking and writing.',
-    coming: [
-      'Path: short lessons, one unit at a time',
-      'Study Hall: each lesson as one page, with grammar notes',
-      'Practice: review, writing, tones and speaking, for as long as you like',
-      'Talk: role-play out loud with your study buddy',
-    ],
-    meanwhile: 'The translator already works, on this device and offline.',
-    readyNow: 'Ready now',
-    dictionaryDetail: 'Look up any word by characters, pinyin or English, with stroke order.',
-    readerDetail: 'Paste Chinese text or open subtitles, tap any word, and listen.',
   },
   feed: {
     title: 'For you',
@@ -427,17 +410,6 @@ const zhHans: ShellMessages = {
   },
   learn: {
     title: '学习',
-    lead: '普通话和粤语课程即将推出，围绕读、说、写来设计。',
-    coming: [
-      '学习路径：短小的课，一次一个单元',
-      '课本模式：每课一页，附语法说明',
-      '自由练习：复习、书写、声调和口语，想练多久就练多久',
-      '对话：和你的学习伙伴开口练习情景对话',
-    ],
-    meanwhile: '翻译功能现在就能用，在你的设备上运行，也可离线使用。',
-    readyNow: '现在可用',
-    dictionaryDetail: '用汉字、拼音或英文查任何词，还能看笔顺。',
-    readerDetail: '粘贴中文或打开字幕，点任何词就能查，还能朗读。',
   },
   feed: {
     title: '推荐',
@@ -628,17 +600,6 @@ const zhHant: ShellMessages = {
   },
   learn: {
     title: '學習',
-    lead: '普通話和粵語課程即將推出，圍繞讀、說、寫來設計。',
-    coming: [
-      '學習路徑：短小的課，一次一個單元',
-      '課本模式：每課一頁，附語法說明',
-      '自由練習：溫習、書寫、聲調和口語，想練多久就練多久',
-      '對話：和你的學習夥伴開口練習情景對話',
-    ],
-    meanwhile: '翻譯功能現在就能用，在你的裝置上運行，也可離線使用。',
-    readyNow: '現在可用',
-    dictionaryDetail: '用漢字、拼音或英文查任何詞，還能看筆順。',
-    readerDetail: '貼上中文或打開字幕，按任何詞就能查，還能朗讀。',
   },
   feed: {
     title: '推介',

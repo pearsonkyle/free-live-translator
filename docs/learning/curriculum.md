@@ -1,7 +1,8 @@
 # Curriculum
 
-Content lives in `content/` as typed JSON, validated by zod schemas in `src/content/schemas.ts`.
-Every pack names its gloss language (`"gloss": "en"`) so other languages can be added later.
+Content lives in `content/course/` as typed JSON, validated by the zod schemas in
+`src/content/course.ts`. The course names its gloss language (`"gloss": "en"`) so other languages
+can be added later.
 
 ## Map
 
@@ -114,6 +115,34 @@ office backdrop, and opens the Talk scenario 第一天上班 (first day at work)
 Short HSK 1–2 stories (6–10 sentences), each with an illustration, narration by the on-device
 voice, sentence highlighting, speed control and two comprehension questions. Unknown words can be
 saved to review.
+
+## Built so far (0.22)
+
+- **Units**: F1–F5, HSK 1 U1–U4 and Cantonese survival Y1 (three lessons: greetings and 唔該 vs
+  多謝, 係/唔係, dim sum and prices). 22 lessons and 177 exercises. F1 and F4 explain concepts
+  only, so they add no cards; F2 and F5 are on the Mandarin track, F3 and Y1 on the Cantonese one.
+- **Exercises**: meaning, characters (wrong answers from the lesson, its unit, then the course),
+  reading (the same syllables in other tones), tone, listening (left out when no voice can read
+  the language), match, word order, fill the gap, type pinyin or Jyutping (numbers or marks;
+  missing tones count as nearly right), and multiple choice. Trace, write and speak come with the
+  writing and speaking versions.
+- **Grading**: the first try counts. Right is _Good_, nearly right is _Hard_, a miss is _Again_
+  and comes back once at the end of the lesson. Each word's card starts from its worst answer and
+  joins the _Lessons_ deck; cards already in review keep their schedule. Lesson answers do not use
+  up the day's new words for review.
+- **Pages**: `/learn` (path or contents, up next, level checks, stories), `/learn/:lesson`,
+  `/learn/story/:id`, `/learn/test/:id` and `/learn/placement`. The course is bundled with the
+  Learn pages, so it works offline from the first visit.
+- **Onboarding**: four kinds of learner (speaking and listening, reading and writing, heritage
+  speaker, traveller) set reading defaults and a starting unit; then track, style and daily goal.
+- **Placement**: word meanings in bands (the most common HSK 1 words, the rest of HSK 1, HSK 2;
+  for Cantonese, the survival deck), five words a band, with "I don't know". It stops at the
+  first band missed, starts the course at F1, U1 or U4 (F1 or Y1 for Cantonese), and puts the
+  words answered right into review as known.
+- **Readiness test**: HSK 1 after U4, in listening, reading and characters parts, ready at 80 %.
+- **Checks**: `scripts/check-course.mjs` runs with `npm run content` and compares every pinyin
+  reading with CC-CEDICT (whole words, or a split into dictionary words) and every Jyutping
+  reading with to-jyutping, with a short list of accepted exceptions.
 
 ## Roadmap
 

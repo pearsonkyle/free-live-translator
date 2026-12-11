@@ -156,7 +156,10 @@ export async function suspendWord(
   });
 }
 
-/** Words whose first answer was today: they count against the day's new-word limit. */
+/**
+ * Words whose first answer in Review was today: they count against the day's
+ * new-word limit. Words met in lessons or the placement test do not.
+ */
 export async function newToday(
   database: LearnDatabase,
   now: number,
@@ -165,5 +168,8 @@ export async function newToday(
   const today = dayKey(now, timeZone);
   const since = now - 36 * 3_600_000;
   const logs = await database.logs.where('reviewedAt').aboveOrEqual(since).toArray();
-  return logs.filter((log) => log.state === 0 && dayKey(log.reviewedAt, timeZone) === today).length;
+  return logs.filter(
+    (log) =>
+      log.state === 0 && log.source === 'review' && dayKey(log.reviewedAt, timeZone) === today,
+  ).length;
 }

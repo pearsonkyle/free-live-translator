@@ -23,6 +23,8 @@ export const XP = {
   toneDrill: 3,
   talk: 15,
   clip: 5,
+  story: 5,
+  test: 10,
 } as const;
 
 export interface DayRecord {

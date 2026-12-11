@@ -2,25 +2,11 @@ import type { JSX } from 'react';
 import { useSettings } from '../../app/settings';
 import type { CardFace } from '../../data/db';
 import type { Dictionary } from '../../engines/dictionary/dictionary';
+import { SpeakerGlyph } from '../../design/SpeakerGlyph';
 import { RubyText } from '../words/RubyText';
 import type { WordStatus } from '../words/saved';
 import type { CardInfo } from './cardInfo';
 import { useReviewMessages } from './messages';
-
-function SpeakerGlyph({ size = 18 }: { size?: number }): JSX.Element {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M4 9h4l5-4v14l-5-4H4z M16 8.5a5 5 0 0 1 0 7 M18.5 6a8.5 8.5 0 0 1 0 12"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /** The word in big characters, each over its tone-coloured reading when shown. */
 function BigWord({ info, showReading }: { info: CardInfo; showReading: boolean }): JSX.Element {

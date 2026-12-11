@@ -1,0 +1,242 @@
+{
+  "id": "f5",
+  "label": "F5",
+  "title": "Numbers and money",
+  "zh": "数字",
+  "level": "foundations",
+  "tracks": ["mandarin"],
+  "summary": "Counting to 99 and beyond, 两 or 二, and prices in 块.",
+  "lessons": [
+    {
+      "id": "f5-l1",
+      "title": "Numbers",
+      "lang": "zh-Hans",
+      "why": "Numbers are the most regular part of Chinese: learn ten characters and you can count to 99.",
+      "words": [
+        {
+          "word": "一",
+          "pinyin": "yi1",
+          "gloss": "one"
+        },
+        {
+          "word": "二",
+          "pinyin": "er4",
+          "gloss": "two"
+        },
+        {
+          "word": "三",
+          "pinyin": "san1",
+          "gloss": "three"
+        },
+        {
+          "word": "四",
+          "pinyin": "si4",
+          "gloss": "four"
+        },
+        {
+          "word": "五",
+          "pinyin": "wu3",
+          "gloss": "five"
+        },
+        {
+          "word": "六",
+          "pinyin": "liu4",
+          "gloss": "six"
+        },
+        {
+          "word": "七",
+          "pinyin": "qi1",
+          "gloss": "seven"
+        },
+        {
+          "word": "八",
+          "pinyin": "ba1",
+          "gloss": "eight"
+        },
+        {
+          "word": "九",
+          "pinyin": "jiu3",
+          "gloss": "nine"
+        },
+        {
+          "word": "十",
+          "pinyin": "shi2",
+          "gloss": "ten"
+        }
+      ],
+      "grammar": {
+        "title": "Counting past ten",
+        "pattern": "十一 11 · 二十 20 · 二十一 21",
+        "body": "Numbers are built the way they are said: 十一 is ten-one (11), 二十 is two-ten (20), 九十九 is 99. 百 is a hundred and 千 a thousand: 三百 is 300.",
+        "examples": [
+          {
+            "zh": "十一",
+            "en": "11"
+          },
+          {
+            "zh": "二十五",
+            "en": "25"
+          },
+          {
+            "zh": "九十九",
+            "en": "99"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "三"
+        },
+        {
+          "type": "meaning",
+          "word": "八"
+        },
+        {
+          "type": "hanzi",
+          "word": "六"
+        },
+        {
+          "type": "match",
+          "words": ["四", "五", "七", "九"]
+        },
+        {
+          "type": "choice",
+          "prompt": "What is 二十五?",
+          "zh": "二十五",
+          "choices": ["25", "205", "52", "7"],
+          "answer": "25"
+        },
+        {
+          "type": "choice",
+          "prompt": "How is 14 written?",
+          "choices": ["十四", "四十", "一四"],
+          "answer": "十四"
+        },
+        {
+          "type": "reading",
+          "word": "四"
+        },
+        {
+          "type": "type",
+          "word": "九"
+        },
+        {
+          "type": "listen",
+          "word": "七",
+          "distractors": ["一", "十", "八"]
+        }
+      ]
+    },
+    {
+      "id": "f5-l2",
+      "title": "Money and prices",
+      "lang": "zh-Hans",
+      "why": "Prices are everywhere: in shops, markets and taxis. 块 is what people say; 元 is what is printed.",
+      "words": [
+        {
+          "word": "钱",
+          "traditional": "錢",
+          "pinyin": "qian2",
+          "gloss": "money"
+        },
+        {
+          "word": "块",
+          "traditional": "塊",
+          "pinyin": "kuai4",
+          "gloss": "yuan (spoken)"
+        },
+        {
+          "word": "元",
+          "pinyin": "yuan2",
+          "gloss": "yuan (written)"
+        },
+        {
+          "word": "两",
+          "traditional": "兩",
+          "pinyin": "liang3",
+          "gloss": "two (of something)"
+        },
+        {
+          "word": "百",
+          "pinyin": "bai3",
+          "gloss": "hundred"
+        },
+        {
+          "word": "这个",
+          "traditional": "這個",
+          "pinyin": "zhe4 ge5",
+          "gloss": "this one"
+        },
+        {
+          "word": "多少",
+          "pinyin": "duo1 shao5",
+          "gloss": "how many; how much"
+        }
+      ],
+      "grammar": {
+        "title": "How much is it?",
+        "pattern": "这个多少钱？ — 二十块。",
+        "body": "Ask 多少钱, 'how much money'. Prices are said with 块, or 元 in writing; 五块五 is 5.50. Before 块 and other measure words, two is 两, not 二: 两块 is 2 yuan.",
+        "examples": [
+          {
+            "zh": "这个多少钱？",
+            "en": "How much is this?"
+          },
+          {
+            "zh": "两块。",
+            "en": "Two yuan."
+          },
+          {
+            "zh": "三十五块。",
+            "en": "35 yuan."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "钱"
+        },
+        {
+          "type": "meaning",
+          "word": "两"
+        },
+        {
+          "type": "fill",
+          "sentence": "这个多少__？",
+          "choices": ["钱", "两", "是"],
+          "answer": "钱",
+          "translation": "How much is this?"
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 2 yuan?",
+          "choices": ["两块", "二块", "二十块"],
+          "answer": "两块",
+          "explain": "Before 块, two is 两."
+        },
+        {
+          "type": "order",
+          "tiles": ["这个", "多少", "钱"],
+          "translation": "How much is this?"
+        },
+        {
+          "type": "choice",
+          "prompt": "What is 五块五?",
+          "zh": "五块五",
+          "choices": ["5.50 yuan", "5.05 yuan", "55 yuan"],
+          "answer": "5.50 yuan"
+        },
+        {
+          "type": "hanzi",
+          "word": "块"
+        },
+        {
+          "type": "type",
+          "word": "钱"
+        }
+      ]
+    }
+  ]
+}

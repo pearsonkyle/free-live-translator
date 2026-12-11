@@ -1,0 +1,257 @@
+import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
+import { Link, useParams } from 'react-router';
+import { useSettings } from '../../app/settings';
+import type { Exercise, Story } from '../../content/course';
+import { db } from '../../data/db';
+import { activitySeconds, finishActivity } from '../../data/lessons';
+import { PageHeader, Pills } from '../../design/controls';
+import { findStory, progressId, wordPool } from '../../engines/lesson/course';
+import { score as scoreOf, type Outcome } from '../../engines/lesson/run';
+import { XP } from '../../engines/progress/streak';
+import { clock } from '../../lib/clock';
+import { useVoice } from '../words/voiceContext';
+import { COURSE } from './courseData';
+import { useLearnMessages } from './messages';
+import { ChineseLine, SpeakButton, WordPicture, WordTable } from './parts';
+import { Practice } from './Practice';
+import { useLessonText } from './useLearn';
+import '../../design/learn.css';
+
+const SPEEDS = [0.75, 1, 1.25] as const;
+type Speed = (typeof SPEEDS)[number];
+
+type Stage = { kind: 'read' } | { kind: 'questions' } | { kind: 'done'; right: number };
+
+function StoryRun({ story }: { story: Story }): JSX.Element {
+  const messages = useLearnMessages();
+  const t = messages.story;
+  const lesson = useLessonText(story.lang);
+  const voice = useVoice();
+  const goal = useSettings((settings) => settings.dailyGoal);
+  const [stage, setStage] = useState<Stage>({ kind: 'read' });
+  const [translations, setTranslations] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const [speed, setSpeed] = useState<Speed>(1);
+  const startedAt = useRef(clock.now());
+  const canSpeak = voice.canSpeak(lesson.voice);
+  const source = `story:${story.id}`;
+
+  const exercises = useMemo<Exercise[]>(
+    () => story.questions.map((question) => ({ type: 'choice', ...question })),
+    [story],
+  );
+  const pool = useMemo(() => wordPool(COURSE, story.lang, story.words, null), [story]);
+
+  // While reading aloud, speak the current line; when it ends by itself, go on to the next.
+  const { speak, stop } = voice;
+  const lines = story.lines;
+  useEffect(() => {
+    if (!playing) {
+      return;
+    }
+    const line = lines[current];
+    if (!line) {
+      return;
+    }
+    speak(lesson.display(line.zh), lesson.voice, speed, () => {
+      if (current + 1 < lines.length) {
+        setCurrent(current + 1);
+      } else {
+        setPlaying(false);
+      }
+    });
+  }, [playing, current, lines, speed, speak, lesson]);
+
+  useEffect(
+    () => () => {
+      stop();
+    },
+    [stop],
+  );
+
+  const finish = (first: readonly (Outcome | null)[]): void => {
+    const right = first.filter((outcome) => outcome === 'right').length;
+    const now = clock.now();
+    setStage({ kind: 'done', right });
+    void finishActivity(db(), {
+      id: progressId.story(story.id),
+      kind: 'story',
+      score: scoreOf(first),
+      xp: XP.story,
+      seconds: activitySeconds(startedAt.current, now),
+      words: [],
+      deck: 'lessons',
+      source,
+      countsAsLesson: false,
+      goal,
+      now,
+    }).catch(() => undefined);
+  };
+
+  return (
+    <main className="page narrow story-page">
+      <PageHeader
+        title={
+          <>
+            {story.title}{' '}
+            <span className="hz" lang={lesson.markup}>
+              {lesson.display(story.zh)}
+            </span>
+          </>
+        }
+        tabTitle={story.title}
+        lead={t.lead}
+      >
+        <Link className="btn ghost small-btn" to="/learn">
+          {messages.lesson.backToLearn}
+        </Link>
+      </PageHeader>
+
+      <div className="story-hero" aria-hidden="true">
+        <WordPicture word={{ word: story.picture, gloss: story.title }} size={96} />
+      </div>
+
+      <div className="story-bar panel">
+        {playing ? (
+          <button
+            type="button"
+            className="btn primary"
+            onClick={() => {
+              setPlaying(false);
+              stop();
+            }}
+          >
+            {t.stop}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="btn primary"
+            disabled={!canSpeak}
+            onClick={() => {
+              setCurrent(0);
+              setPlaying(true);
+            }}
+          >
+            {t.readAll}
+          </button>
+        )}
+        <span className="row tight">
+          <span className="mono-label">{t.speed}</span>
+          <Pills
+            label={t.speed}
+            value={speed}
+            options={SPEEDS.map((value) => ({ value, label: `${String(value)}×` }))}
+            onChange={setSpeed}
+          />
+        </span>
+        <button
+          type="button"
+          className="pill"
+          aria-pressed={translations}
+          onClick={() => {
+            setTranslations(!translations);
+          }}
+        >
+          {t.translations}
+        </button>
+      </div>
+      {!canSpeak && <p className="muted small">{t.noVoice}</p>}
+
+      <ol className="story-lines panel">
+        {lines.map((line, i) => (
+          <li
+            key={`${String(i)}:${line.zh}`}
+            className={playing && i === current ? 'story-line reading' : 'story-line'}
+            aria-current={playing && i === current ? 'true' : undefined}
+          >
+            <SpeakButton text={lesson.display(line.zh)} lesson={lesson} label={t.playLine(i + 1)} />
+            <span className="stack tight">
+              <ChineseLine text={line.zh} lesson={lesson} source={source} translation={line.en} />
+              {translations && <span className="muted">{line.en}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      {story.words.length > 0 && (
+        <section className="stack tight" aria-labelledby="story-words">
+          <h2 className="section-title" id="story-words">
+            {t.newWords}
+          </h2>
+          <WordTable words={story.words} lesson={lesson} />
+        </section>
+      )}
+
+      <section className="stack" aria-labelledby="story-questions">
+        <h2 className="section-title" id="story-questions">
+          {t.questions}
+        </h2>
+        {stage.kind === 'read' && (
+          <button
+            type="button"
+            className="btn primary block"
+            onClick={() => {
+              setPlaying(false);
+              stop();
+              setStage({ kind: 'questions' });
+            }}
+          >
+            {messages.lesson.startPractice}
+          </button>
+        )}
+        {stage.kind === 'questions' && (
+          <Practice
+            exercises={exercises}
+            lesson={lesson}
+            pool={pool}
+            seed={story.id}
+            retryMissed={false}
+            onFinish={finish}
+          />
+        )}
+        {stage.kind === 'done' && (
+          <div className="panel stack recap">
+            <h3 className="display" tabIndex={-1}>
+              {t.doneTitle}
+            </h3>
+            <p>{t.doneDetail(stage.right, exercises.length)}</p>
+            <div className="row wrap">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  startedAt.current = clock.now();
+                  setStage({ kind: 'questions' });
+                }}
+              >
+                {messages.lesson.again}
+              </button>
+              <Link className="btn primary" to="/learn">
+                {messages.lesson.backToLearn}
+              </Link>
+            </div>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
+
+export default function StoryPage(): JSX.Element {
+  const messages = useLearnMessages();
+  const { id = '' } = useParams();
+  const story = findStory(COURSE, id);
+  if (!story) {
+    return (
+      <main className="page narrow">
+        <PageHeader title={messages.story.notFound} />
+        <Link className="btn" to="/learn">
+          {messages.lesson.backToLearn}
+        </Link>
+      </main>
+    );
+  }
+  return <StoryRun key={story.id} story={story} />;
+}

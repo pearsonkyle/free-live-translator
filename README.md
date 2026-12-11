@@ -76,12 +76,36 @@ Since version 0.21 there is spaced review and a progress page:
   codes for a laptop's camera to read, with no cable or internet. Words in
   review export to Anki or Pleco, and word lists import from them.
 
+Since version 0.22 there is a course:
+
+- **Lessons**: Foundations (how Chinese works, pinyin and the four tones,
+  Jyutping and the six tones, strokes and radicals, numbers and money), HSK 1
+  units 1–4 (the last one is _At work 工作_) and a Cantonese survival unit:
+  22 lessons with pictures, grammar cards and ten kinds of exercise (meaning,
+  characters, reading, tones, listening, matching, word order, gaps, typing
+  pinyin or Jyutping, and questions). A missed question comes back once at the
+  end; the words go into review. On a computer, number keys answer and Enter
+  checks.
+- **Playful or Classic**: Playful is a path of lessons taught one step at a
+  time, with XP. Classic is a table of contents, and each lesson is one page,
+  like a textbook. Nothing is locked.
+- **Stories**: five short graded stories, read aloud line by line at the speed
+  you choose, with translations on request and questions at the end.
+- **Where to start**: a few questions the first time you open Learn, an
+  optional placement test that puts the words you already know into review,
+  and an HSK 1 readiness test you can take whenever you like.
+
+<p align="center">
+  <img src="docs/images/learn.png" alt="Learn on a phone: the lesson up next, and the course path with two lessons done" width="300">
+  &nbsp;
+  <img src="docs/images/lesson.png" alt="A lesson question: which is company? 公司 is picked and marked right" width="300">
+</p>
+
 The everyday dictionary (about 51,000 words) and stroke order for common
 characters come with the app. The full dictionary and stroke order for every
 character are downloads in **Me → Offline library**, with **Get ready for a
-trip** to fetch everything at once. Lessons, writing, speaking and the study
-buddy follow in the next versions: see the
-[plan and designs](docs/learning/README.md).
+trip** to fetch everything at once. Writing, speaking and the study buddy
+follow in the next versions: see the [plan and designs](docs/learning/README.md).
 
 ## How to use it
 

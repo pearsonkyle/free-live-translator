@@ -1,0 +1,198 @@
+{
+  "id": "f1",
+  "label": "F1",
+  "title": "How Chinese works",
+  "zh": "汉字",
+  "level": "foundations",
+  "tracks": ["mandarin", "cantonese"],
+  "summary": "Characters, syllables and words; Mandarin and Cantonese; the two scripts.",
+  "lessons": [
+    {
+      "id": "f1-l1",
+      "title": "Characters, syllables and words",
+      "lang": "zh-Hans",
+      "why": "Chinese is written in characters, not letters. Knowing how characters, sounds and words fit together makes everything after this easier.",
+      "notes": [
+        {
+          "title": "One character, one syllable",
+          "body": "Each character is read as one syllable: 中 is zhōng and 国 is guó. There is no spelling to learn. A character is learnt as a whole, with its sound and its meaning.",
+          "examples": [
+            {
+              "zh": "中国",
+              "en": "China: 中 middle + 国 country"
+            }
+          ]
+        },
+        {
+          "title": "Most words have two characters",
+          "body": "A character usually means something on its own, and most everyday words join two of them. 电 is electricity and 脑 is brain, so 电脑 is a computer.",
+          "examples": [
+            {
+              "zh": "电脑",
+              "en": "computer: electric brain"
+            },
+            {
+              "zh": "火车",
+              "en": "train: fire vehicle"
+            }
+          ]
+        },
+        {
+          "title": "Characters are built from parts",
+          "body": "Many characters are made of smaller parts. Often one part hints at the meaning and another at the sound. 妈 'mum' has 女 'woman' on the left and 马 mǎ on the right for the sound.",
+          "examples": [
+            {
+              "zh": "妈",
+              "en": "mum: 女 woman + 马 mǎ for the sound"
+            }
+          ]
+        },
+        {
+          "title": "No spaces between words",
+          "body": "Chinese is written without spaces, so part of reading is seeing where one word ends and the next begins. Tap any Chinese in this app to see the words it is made of.",
+          "examples": [
+            {
+              "zh": "我在公司工作。",
+              "en": "I work at a company."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "How many syllables are in 中国人, 'Chinese person'?",
+          "zh": "中国人",
+          "choices": ["2", "3", "5"],
+          "answer": "3",
+          "explain": "One character, one syllable: zhōng guó rén."
+        },
+        {
+          "type": "choice",
+          "prompt": "电 means electricity and 脑 means brain. What is 电脑?",
+          "zh": "电脑",
+          "choices": ["a computer", "a lamp", "a doctor", "a telephone"],
+          "answer": "a computer"
+        },
+        {
+          "type": "choice",
+          "prompt": "妈 'mum' has 女 on the left. What does 女 hint at?",
+          "zh": "妈",
+          "choices": ["woman", "horse", "water", "the sound"],
+          "answer": "woman",
+          "explain": "女 is the meaning part; 马 mǎ on the right gives the sound."
+        },
+        {
+          "type": "choice",
+          "prompt": "How is Chinese written?",
+          "choices": [
+            "Without spaces between words",
+            "With a space after every word",
+            "With a space after every character"
+          ],
+          "answer": "Without spaces between words"
+        },
+        {
+          "type": "choice",
+          "prompt": "火 is fire and 车 is vehicle. What is 火车?",
+          "zh": "火车",
+          "choices": ["a train", "a fire engine", "a candle", "a bicycle"],
+          "answer": "a train",
+          "explain": "The first trains ran on fire and steam."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which is true?",
+          "choices": [
+            "Each character is read as one syllable",
+            "Each character is one letter",
+            "Characters are spelled out letter by letter"
+          ],
+          "answer": "Each character is read as one syllable"
+        }
+      ]
+    },
+    {
+      "id": "f1-l2",
+      "title": "Mandarin, Cantonese and the two scripts",
+      "lang": "zh-Hans",
+      "why": "Chinese has many spoken forms and two ways of writing its characters. Here is which is which, and what this app teaches.",
+      "notes": [
+        {
+          "title": "Mandarin and Cantonese",
+          "body": "Mandarin (普通话) is the standard language of mainland China and Taiwan, and the most widely spoken. Cantonese (广东话) is the everyday language of Hong Kong, Macau and Guangdong. They share most characters but sound very different: 你好 'hello' is nǐ hǎo in Mandarin and nei5 hou2 in Cantonese.",
+          "examples": [
+            {
+              "zh": "你好",
+              "en": "hello"
+            }
+          ]
+        },
+        {
+          "title": "Simplified and Traditional characters",
+          "body": "In the 1950s mainland China simplified many characters. Hong Kong, Macau and Taiwan still write the traditional forms. 学 and 學 are the same character, 'study'. Most characters did not change at all.",
+          "examples": [
+            {
+              "zh": "学习",
+              "en": "to study (Traditional: 學習)"
+            }
+          ]
+        },
+        {
+          "title": "Pinyin and Jyutping",
+          "body": "Romanisation writes the sounds in Latin letters. Pinyin is used for Mandarin and marks the tone with an accent: mā, má, mǎ, mà. Jyutping is used for Cantonese and writes the tone as a number: si1, si2, si3. Both are learning aids; Chinese readers do not need them."
+        },
+        {
+          "title": "What this app teaches",
+          "body": "Mandarin with Simplified characters and pinyin, and Cantonese with Hong Kong characters and Jyutping. You can change what you learn, and which characters you see, any time in Me."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Where is Cantonese the everyday language?",
+          "choices": ["Hong Kong", "Beijing", "Taiwan", "Shanghai"],
+          "answer": "Hong Kong"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which is the Traditional form of 学, 'study'?",
+          "choices": ["學", "字", "李"],
+          "answer": "學"
+        },
+        {
+          "type": "choice",
+          "prompt": "How does pinyin show the tone?",
+          "choices": [
+            "With accent marks: mā, má, mǎ, mà",
+            "With a number after the syllable: ma1",
+            "It does not show tones"
+          ],
+          "answer": "With accent marks: mā, má, mǎ, mà"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which of these is Jyutping?",
+          "choices": ["nei5 hou2", "nǐ hǎo", "ni hao"],
+          "answer": "nei5 hou2"
+        },
+        {
+          "type": "choice",
+          "prompt": "Mandarin and Cantonese…",
+          "choices": [
+            "share most characters but sound different",
+            "sound the same but use different characters",
+            "are the same language"
+          ],
+          "answer": "share most characters but sound different"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which characters does mainland China use?",
+          "choices": ["Simplified", "Traditional", "Both, equally"],
+          "answer": "Simplified"
+        }
+      ]
+    }
+  ]
+}

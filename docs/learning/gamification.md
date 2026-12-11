@@ -18,6 +18,8 @@ hides them and keeps the same lessons, review and progress.
 | Review card (any grade)    | 1   |
 | Lesson exercise, first try | 2   |
 | Lesson finished            | 10  |
+| Story finished             | 5   |
+| Readiness test taken       | 10  |
 | Writing score ≥ 70         | 3   |
 | Tone drill ≥ 90 %          | 3   |
 | Talk scenario finished     | 15  |
@@ -39,6 +41,12 @@ off); every 7 counted days in a row earn a freeze, up to 2 held; today never bre
 before it is over. The streak and freezes are worked out from the study days alone, so a combined
 backup gives the same answer on every device; when two devices had different goals on the same
 day, the smaller one counts.
+
+### Built so far (0.22)
+
+Lessons give 2 XP for each question right on the first try and 10 for finishing; a story gives 5
+and a readiness test 10. The placement test gives none. Classic records the same XP but does not
+show it, and the lesson recap there shows only the score and the words added to review.
 
 ## Rewards
 
