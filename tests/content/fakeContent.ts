@@ -2,11 +2,15 @@ import { createHash } from 'node:crypto';
 import type { ContentManifest } from '../../src/content/manifest';
 import { ContentStore } from '../../src/content/store';
 import { CHARS_JSON, WORDS_TSV } from '../engines/fixtures';
+import { fakeShapes } from './fakeShapes';
 
 const BASE = 'http://localhost/app/content/';
 
-function fileEntry(path: string, body: string): { path: string; size: number; sha256: string } {
-  const bytes = new TextEncoder().encode(body);
+function fileEntry(
+  path: string,
+  body: string | Uint8Array,
+): { path: string; size: number; sha256: string } {
+  const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
   return { path, size: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
 }
 
@@ -49,9 +53,10 @@ export function memoryCaches(): CacheStorage & { stores: Map<string, Map<string,
 
 /**
  * A content build in memory: the fixture words split between the core and
- * the dictionary pack, the fixture characters, a picture and stroke data.
+ * the dictionary pack, the fixture characters, a picture and stroke data;
+ * with `shapes`, a small look-alikes index in the core too.
  */
-export function fakeContent(): {
+export function fakeContent({ shapes = false }: { shapes?: boolean } = {}): {
   store: ContentStore;
   caches: ReturnType<typeof memoryCaches>;
   requests: string[];
@@ -89,7 +94,8 @@ export function fakeContent(): {
       ],
     },
   });
-  const files: Record<string, string> = {
+  const shapeFiles = fakeShapes();
+  const files: Record<string, string | Uint8Array> = {
     'core/words-0.tsv': coreWords,
     'core/chars.json': JSON.stringify(CHARS_JSON),
     'core/pictures.json': pictures,
@@ -98,6 +104,7 @@ export function fakeContent(): {
     'dictionary/words-0.tsv': packWords,
     'strokes/s0.json': packStrokes,
     'strokes/s1.json': emptyBucket,
+    ...(shapes ? { 'core/shapes.json': shapeFiles.json, 'core/shapes.bin': shapeFiles.bin } : {}),
   };
   const entry = (path: string): { path: string; size: number; sha256: string } =>
     fileEntry(path, files[path] ?? '');
@@ -112,6 +119,9 @@ export function fakeContent(): {
         buckets: 2,
         files: [entry('core/strokes/s0.json'), entry('core/strokes/s1.json')],
       },
+      ...(shapes
+        ? { shapes: { index: entry('core/shapes.json'), data: entry('core/shapes.bin') } }
+        : {}),
     },
     packs: {
       dictionary: {
@@ -137,7 +147,9 @@ export function fakeContent(): {
     }
     const body = files[path];
     return Promise.resolve(
-      body === undefined ? new Response('missing', { status: 404 }) : new Response(body),
+      body === undefined
+        ? new Response('missing', { status: 404 })
+        : new Response(typeof body === 'string' ? body : (body as BlobPart)),
     );
   };
   const caches = memoryCaches();

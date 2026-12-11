@@ -1,6 +1,7 @@
 import { parseChars, type CharTable } from '../engines/chars/chars';
 import { Dictionary } from '../engines/dictionary/dictionary';
 import { parseWords } from '../engines/dictionary/parse';
+import { ShapeIndex } from '../engines/shapes/lookalikes';
 import { parseContentManifest, type ContentFile, type ContentManifest } from './manifest';
 import { packStatus, readPackFile, type PackEnvironment } from './packs';
 
@@ -53,6 +54,7 @@ export class ContentStore {
   private dictionaryPromise: Promise<Dictionary> | null = null;
   private charsPromise: Promise<CharTable> | null = null;
   private picturesPromise: Promise<Pictures> | null = null;
+  private shapesPromise: Promise<ShapeIndex | null> | null = null;
   private readonly strokeBuckets = new Map<string, Promise<Record<string, StrokeData>>>();
   private readonly listeners = new Set<() => void>();
 
@@ -137,6 +139,40 @@ export class ContentStore {
     return this.picturesPromise;
   }
 
+  /**
+   * Look-alikes and search by drawing: every character when the look-alikes
+   * pack is stored, else the common ones; null in builds without them.
+   */
+  shapes(): Promise<ShapeIndex | null> {
+    this.shapesPromise ??= (async () => {
+      const manifest = await this.manifest();
+      const pack = manifest.packs.lookalikes;
+      if (pack && (await packStatus(manifest, 'lookalikes', this.environment)).ready) {
+        const [index, data] = pack.files;
+        const indexResponse = index && (await readPackFile(index, this.environment));
+        const dataResponse = data && (await readPackFile(data, this.environment));
+        if (indexResponse && dataResponse) {
+          return new ShapeIndex(await indexResponse.json(), await dataResponse.arrayBuffer(), {
+            complete: true,
+          });
+        }
+      }
+      const core = manifest.core.shapes;
+      if (!core) {
+        return null;
+      }
+      const [index, data] = await Promise.all([
+        this.coreFile(core.index),
+        this.coreFile(core.data),
+      ]);
+      return new ShapeIndex(await index.json(), await data.arrayBuffer());
+    })();
+    this.shapesPromise.catch(() => {
+      this.shapesPromise = null;
+    });
+    return this.shapesPromise;
+  }
+
   private bucket(entry: ContentFile, pack: boolean): Promise<Record<string, StrokeData>> {
     const key = entry.path;
     let promise = this.strokeBuckets.get(key);
@@ -176,6 +212,7 @@ export class ContentStore {
   /** After a pack is downloaded or removed: reload what depends on it. */
   packsChanged(): void {
     this.dictionaryPromise = null;
+    this.shapesPromise = null;
     this.strokeBuckets.clear();
     for (const listener of this.listeners) {
       listener();

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ContentMissingError, contentStore, type ContentStore } from '../../content/store';
 import type { CharTable } from '../../engines/chars/chars';
 import type { Dictionary } from '../../engines/dictionary/dictionary';
+import type { ShapeIndex } from '../../engines/shapes/lookalikes';
 import type { Pictures } from '../../content/store';
 
 export type Loaded<T> =
@@ -60,6 +61,11 @@ export function useChars(): Loaded<CharTable> {
 
 export function usePictures(): Loaded<Pictures> {
   return useContent((store) => store.pictures(), 'pictures');
+}
+
+/** Look-alikes and search by drawing; null in builds without them. */
+export function useShapes(): Loaded<ShapeIndex | null> {
+  return useContent((store) => store.shapes(), 'shapes');
 }
 
 export function valueOf<T>(loaded: Loaded<T>): T | null {

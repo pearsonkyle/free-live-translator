@@ -1,6 +1,8 @@
 import type { JSX } from 'react';
 import { useSettings } from '../../app/settings';
 import type { CardFace } from '../../data/db';
+import type { Rating } from '../../engines/srs/srs';
+import { WriteCard } from '../write/WriteCard';
 import type { Dictionary } from '../../engines/dictionary/dictionary';
 import { SpeakerGlyph } from '../../design/SpeakerGlyph';
 import { RubyText } from '../words/RubyText';
@@ -41,6 +43,7 @@ export function CardView({
   dictionary,
   statuses,
   onBeforeOpen,
+  onWritten,
 }: {
   info: CardInfo;
   face: CardFace;
@@ -52,6 +55,8 @@ export function CardView({
   statuses: ReadonlyMap<string, WordStatus>;
   /** Runs before a word sheet opens from the sentence, e.g. to stop audio. */
   onBeforeOpen: () => void;
+  /** A writing card was written: reveal it, with the rating its score suggests. */
+  onWritten?: (rating: Rating) => void;
 }): JSX.Element {
   const t = useReviewMessages().session;
   // The readings already sit over each character, so the line repeats them only when they are missing.
@@ -62,7 +67,7 @@ export function CardView({
         <SpeakerGlyph size={28} />
         {t.replay}
       </button>
-    ) : face === 'recall' ? (
+    ) : face === 'recall' || face === 'write' ? (
       <ul className="review-meanings big">
         {info.meanings.slice(0, 3).map((meaning) => (
           <li key={meaning}>{meaning}</li>
@@ -78,9 +83,20 @@ export function CardView({
         <span className="mono-label">{t.prompt[face]}</span>
         {isNew && <span className="chip new">{t.newWord}</span>}
       </div>
-      {!revealed ? (
-        <div className="review-front">{front}</div>
-      ) : (
+      {!revealed && <div className="review-front">{front}</div>}
+      {!revealed && face === 'write' && info.romanisation !== '' && (
+        <span className="pinyin review-romanisation">{info.romanisation}</span>
+      )}
+      {face === 'write' && (
+        <WriteCard
+          key={`${info.key}|${info.lang}`}
+          word={info.written}
+          onWritten={(rating) => {
+            onWritten?.(rating);
+          }}
+        />
+      )}
+      {revealed && (
         <div className="review-back stack">
           <div className="review-answer">
             <BigWord info={info} showReading />

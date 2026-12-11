@@ -208,6 +208,14 @@ export default function ReviewPage(): JSX.Element {
             settings.update({ faceListen });
           }}
         />
+        <Toggle
+          label={t.options.write}
+          detail={t.options.writeDetail}
+          checked={settings.faceWrite}
+          onChange={(faceWrite) => {
+            settings.update({ faceWrite });
+          }}
+        />
       </Section>
 
       <ul className="link-list panel flush">

@@ -6,10 +6,12 @@ import { parseIds, type CharTable, type IdsNode } from '../../engines/chars/char
 import { wordsContaining } from '../../engines/dictionary/search';
 import { useWordsMessages } from '../words/messages';
 import { chineseLang, displayPinyin, writtenForm } from '../words/reading';
+import { LookAlikes } from '../lookalikes/LookAlikes';
 import { NoStrokesNote } from '../words/CharSummary';
 import { StrokePlayer } from '../words/StrokePlayer';
 import { useChars, useDictionary, valueOf } from '../words/useContent';
 import { useWords } from '../words/wordsContext';
+import { useWriteMessages } from '../write/messages';
 
 const MAX_DEPTH = 2;
 
@@ -90,10 +92,14 @@ export default function CharPage(): JSX.Element {
     return dictionary ? wordsContaining(dictionary, char, 12) : [];
   }, [dictionaryLoaded, char]);
   const origins = t.char.origins;
+  const w = useWriteMessages();
 
   return (
     <main className="page narrow">
       <PageHeader title={<span lang={lang}>{char}</span>} tabTitle={`${char} · ${t.char.title}`}>
+        <Link className="btn" to={`/write/${encodeURIComponent(char)}`}>
+          {w.writeIt}
+        </Link>
         <Link className="btn ghost" to="/dictionary">
           {t.dictionary.title}
         </Link>
@@ -193,6 +199,8 @@ export default function CharPage(): JSX.Element {
           )}
         </Section>
       )}
+
+      <LookAlikes key={char} char={char} lang={lang} />
 
       {common.length > 0 && (
         <Section title={t.char.commonWords}>

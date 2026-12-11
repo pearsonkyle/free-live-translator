@@ -250,6 +250,48 @@ describe('the course', () => {
   });
 });
 
+describe('look-alike wrong answers', () => {
+  const shapes: Record<string, string> = { 他: '她也地', 妈: '吗马好', 好: '妈她' };
+  const context = (seed: string) => ({
+    index: WORDS,
+    lang: 'zh-Hans' as const,
+    pool: COURSE.units
+      .flatMap((unit) => unit.lessons)
+      .filter((lesson) => lesson.lang === 'zh-Hans')
+      .flatMap((lesson) => lesson.words),
+    seed,
+    shapes: (char: string) => Array.from(shapes[char] ?? ''),
+  });
+
+  it('puts course characters of nearly the same shape first', () => {
+    const question = buildQuestion({ type: 'hanzi', word: '妈' }, context('a'));
+    if (question.kind !== 'pick') {
+      throw new Error('not a pick question');
+    }
+    expect(question.options.map((option) => option.id).sort()).toEqual(['吗', '好', '妈', '马']);
+  });
+
+  it('leaves out characters that sound just the same when the question is heard', () => {
+    const read = buildQuestion({ type: 'hanzi', word: '他' }, context('b'));
+    const heard = buildQuestion({ type: 'listen', word: '他' }, context('b'));
+    if (read.kind !== 'pick' || heard.kind !== 'pick') {
+      throw new Error('not pick questions');
+    }
+    expect(read.options.map((option) => option.id)).toContain('她');
+    expect(heard.options.map((option) => option.id)).not.toContain('她');
+    // Not a course word: never offered, even though it looks alike.
+    expect(read.options.map((option) => option.id)).not.toContain('地');
+  });
+
+  it('keeps the old wrong answers for words of more than one character', () => {
+    const plain = buildQuestion(
+      { type: 'hanzi', word: '你好' },
+      { ...context('c'), shapes: undefined },
+    );
+    expect(buildQuestion({ type: 'hanzi', word: '你好' }, context('c'))).toEqual(plain);
+  });
+});
+
 describe('the overlay dictionary', () => {
   it('puts course words first and falls back to the base', () => {
     const base = fixtureDictionary();
@@ -363,7 +405,11 @@ describe('readiness tests', () => {
 describe('personas', () => {
   it('set reading defaults and a starting unit', () => {
     expect(personaDefaults('ear')).toEqual({ romanisation: 'always', faceListen: true });
-    expect(personaDefaults('eye')).toEqual({ romanisation: 'tap', faceRecall: true });
+    expect(personaDefaults('eye')).toEqual({
+      romanisation: 'tap',
+      faceRecall: true,
+      faceWrite: true,
+    });
     expect(personaStart('heritage', 'mandarin')).toBe('f4');
     expect(personaStart('traveller', 'cantonese')).toBe('yue-u1');
     expect(personaStart('traveller', 'both')).toBe('hsk1-u1');

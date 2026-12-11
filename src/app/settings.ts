@@ -42,6 +42,7 @@ export const settingsSchema = z.object({
   ]),
   faceRecall: z.boolean(),
   faceListen: z.boolean(),
+  faceWrite: z.boolean(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -67,6 +68,7 @@ export const DEFAULT_SETTINGS: Settings = {
   newPerDay: 10,
   faceRecall: false,
   faceListen: false,
+  faceWrite: false,
 };
 
 const STORAGE_KEY = 'learn-settings';

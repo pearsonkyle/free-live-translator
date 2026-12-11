@@ -4,20 +4,22 @@ import type { VoiceApi } from '../words/voiceContext';
 
 /** The skills the learner wants cards for that this device can practise now. */
 export function activeFaces(
-  settings: Pick<Settings, 'faceRecall' | 'faceListen'>,
+  settings: Pick<Settings, 'faceRecall' | 'faceListen' | 'faceWrite'>,
   voice: Pick<VoiceApi, 'canSpeak'>,
 ): { faces: CardFace[]; usable: (card: Pick<CardRow, 'face' | 'lang'>) => boolean } {
   const faces: CardFace[] = ['recognise'];
   if (settings.faceRecall) faces.push('recall');
   if (settings.faceListen) faces.push('listen');
+  if (settings.faceWrite) faces.push('write');
   const usable = (card: Pick<CardRow, 'face' | 'lang'>): boolean => {
-    if (card.face === 'recognise' || card.face === 'recall') {
+    // Writing cards are written on a pad, or on paper when a character has no stroke data.
+    if (card.face === 'recognise' || card.face === 'recall' || card.face === 'write') {
       return true;
     }
     if (card.face === 'listen') {
       return voice.canSpeak(card.lang === 'zh-HK' ? 'cantonese' : 'mandarin');
     }
-    // Writing and speaking cards are practised in their own exercises.
+    // Speaking cards are practised in their own exercises.
     return false;
   };
   return { faces, usable };

@@ -68,7 +68,7 @@ export default defineConfig({
           '**/*.{js,css,html,svg,png,webmanifest}',
           '**/*-latin-*.woff2',
           'content/manifest.json',
-          'content/core/**/*.{tsv,json}',
+          'content/core/**/*.{tsv,json,bin}',
           'content/licences/*.txt',
         ],
         // Model files are large and are cached by the model downloader instead.

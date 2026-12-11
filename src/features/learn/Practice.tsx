@@ -11,6 +11,7 @@ import {
   type Outcome,
   type Run,
 } from '../../engines/lesson/run';
+import { useShapes, valueOf } from '../words/useContent';
 import { WORDS } from './courseData';
 import { ExerciseView } from './ExerciseView';
 import { useLearnMessages } from './messages';
@@ -40,18 +41,27 @@ export function Practice({
 }): JSX.Element | null {
   const t = useLearnMessages().lesson;
   const [run, setRun] = useState<Run>(() => startRun(exercises.length));
-  const questions = useMemo(
-    () =>
-      exercises.map((exercise, i) =>
-        buildQuestion(exercise, {
-          index: WORDS,
-          lang: lesson.lang,
-          pool,
-          seed: `${seed}#${String(i)}`,
-        }),
-      ),
-    [exercises, lesson.lang, pool, seed],
-  );
+  // Look-alikes make better wrong answers; they are taken up only until the
+  // first answer, so the choices never change under the learner's eyes.
+  const loadedShapes = valueOf(useShapes());
+  const [shapeIndex, setShapeIndex] = useState(loadedShapes);
+  if (loadedShapes !== shapeIndex && run.at === 0 && run.first.every((first) => first === null)) {
+    setShapeIndex(loadedShapes);
+  }
+  const questions = useMemo(() => {
+    const shapes = shapeIndex
+      ? (char: string) => shapeIndex.lookAlikes(char).map((near) => near.char)
+      : undefined;
+    return exercises.map((exercise, i) =>
+      buildQuestion(exercise, {
+        index: WORDS,
+        lang: lesson.lang,
+        pool,
+        seed: `${seed}#${String(i)}`,
+        shapes,
+      }),
+    );
+  }, [exercises, lesson.lang, pool, seed, shapeIndex]);
   const index = current(run);
   const exercise = index === null ? undefined : exercises[index];
   const question = index === null ? undefined : questions[index];

@@ -95,17 +95,36 @@ Since version 0.22 there is a course:
   optional placement test that puts the words you already know into review,
   and an HSK 1 readiness test you can take whenever you like.
 
+Since version 0.23 there is writing practice and look-alike characters:
+
+- **Writing** (**Write it** on any character page): write with a finger, pen
+  or mouse on a 米字格 grid. _Trace_ shows the character under the grid,
+  _Guided_ checks each stroke as you draw and shows the next one after two
+  misses, and _Free write_ scores the whole character at the end. The score
+  (out of 100) comes from geometry, not a downloaded model: stroke shape,
+  order, direction, position and overlap, with each stroke coloured and a
+  plain tip such as "Stroke 2 goes top to bottom".
+- **Writing in review**: turn on _Writing_ in Review's options, and cards ask
+  you to write the word from its meaning; the score suggests the grade.
+- **Look-alikes**: every character page lists the characters of nearly the
+  same shape (己 已 巳, 人 入), with a little map of how alike they are. The
+  _Look-alikes_ drill (Learn → Tools) asks which one has a meaning, and lesson
+  questions now offer look-alikes as wrong answers.
+- **Draw to search** (Dictionary): draw a character you cannot type and pick
+  it from the closest shapes.
+
 <p align="center">
   <img src="docs/images/learn.png" alt="Learn on a phone: the lesson up next, and the course path with two lessons done" width="300">
   &nbsp;
   <img src="docs/images/lesson.png" alt="A lesson question: which is company? 公司 is picked and marked right" width="300">
 </p>
 
-The everyday dictionary (about 51,000 words) and stroke order for common
-characters come with the app. The full dictionary and stroke order for every
-character are downloads in **Me → Offline library**, with **Get ready for a
-trip** to fetch everything at once. Writing, speaking and the study buddy
-follow in the next versions: see the [plan and designs](docs/learning/README.md).
+The everyday dictionary (about 51,000 words), stroke order and look-alikes
+for common characters come with the app. The full dictionary, and stroke order
+and look-alikes for every character, are downloads in **Me → Offline
+library**, with **Get ready for a trip** to fetch everything at once. Speaking
+practice and the study buddy follow in the next versions: see the
+[plan and designs](docs/learning/README.md).
 
 ## How to use it
 
@@ -198,7 +217,7 @@ Learning data, built by `scripts/build-content.mjs` from pinned sources (see
 [jieba](https://github.com/fxsjy/jieba) word frequencies (MIT),
 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL-3.0+),
 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) stroke order
-(Arphic PL), [OpenMoji](https://openmoji.org) pictures (CC BY-SA 4.0) and
+and the look-alike shapes computed from it (Arphic PL), [OpenMoji](https://openmoji.org) pictures (CC BY-SA 4.0) and
 [to-jyutping](https://github.com/CanCLID/to-jyutping) (BSD-2-Clause).
 
 ## For developers
@@ -206,7 +225,7 @@ Learning data, built by `scripts/build-content.mjs` from pinned sources (see
 ```sh
 npm ci
 npm run models   # one-time: download the speech, translation and voice models
-npm run content  # one-time: build the dictionary, characters and stroke order into public/content
+npm run content  # one-time: build the dictionary, characters, stroke order and look-alikes into public/content
 npm run dev      # http://localhost:5173/free-live-translator/
 npm run test     # unit tests
 npm run lint     # ESLint + Prettier

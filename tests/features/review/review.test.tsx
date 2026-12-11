@@ -1,6 +1,6 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { useSettings } from '../../../src/app/settings';
 import { addDays, dayKey } from '../../../src/engines/progress/days';
 import { newCardRow, rateCard } from '../../../src/engines/srs/srs';
@@ -200,5 +200,56 @@ describe('progress dashboard', () => {
     expect(within(progress).queryByText('Streak')).toBeNull();
     expect(within(progress).queryByRole('img', { name: /Daily goal/ })).toBeNull();
     expect(within(progress).getByText(/once you start reviewing/)).toBeInTheDocument();
+  });
+
+  it('reviews writing on a pad and suggests a rating from the score', async () => {
+    const user = userEvent.setup();
+    useSettings.getState().update({ faceWrite: true, newPerDay: 0 });
+    const now = Date.now();
+    const written = rateCard(
+      newCardRow({ word: '好', face: 'write', lang: 'zh-Hans', decks: ['saved'] }, now - 3e8),
+      3,
+      now - 3e8,
+      'review',
+    ).card;
+    await fixtures.database.cards.put({ ...written, due: now - 1000 });
+    vi.spyOn(SVGElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 100,
+      height: 100,
+      right: 100,
+      bottom: 100,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+    try {
+      renderApp('/review');
+      await user.click(await screen.findByRole('button', { name: /^Review 1 card/ }));
+      const session = await screen.findByRole('region', { name: 'Review session' });
+      expect(within(session).getByText('Write it')).toBeInTheDocument();
+      const pad = await within(session).findByRole('img', { name: 'Writing square for 好' });
+      // The fixture's one stroke: (0, 0) to (1, 1) in Hanzi Writer units.
+      const at = (x: number, y: number) => ({
+        clientX: x,
+        clientY: y,
+        pointerId: 1,
+        isPrimary: true,
+        button: 0,
+      });
+      fireEvent.pointerDown(pad, at(0, 87.9));
+      fireEvent.pointerMove(pad, at(0.1, 87.8));
+      fireEvent.pointerUp(pad, at(0.1, 87.8));
+      await user.click(within(session).getByRole('button', { name: 'Check' }));
+      expect(await within(session).findByText(/^Suggested rating: /)).toBeInTheDocument();
+      expect(session.querySelector('.btn.rating.suggested')).not.toBeNull();
+      await user.keyboard('{Enter}');
+      await waitFor(async () => {
+        expect((await fixtures.database.cards.get('好|write|zh-Hans'))?.reps).toBe(2);
+      });
+    } finally {
+      vi.restoreAllMocks();
+    }
   });
 });

@@ -23,6 +23,7 @@ import { useWords } from '../words/wordsContext';
 import { cardInfo } from './cardInfo';
 import { CardView } from './CardView';
 import { useReviewMessages } from './messages';
+import { useWriteMessages } from '../write/messages';
 
 /** What a session starts from: a snapshot of the cards, so answers show at once. */
 export interface SessionStart {
@@ -46,6 +47,8 @@ interface State {
   newLeft: number;
   current: QueueItem | null;
   revealed: boolean;
+  /** A writing card's rating suggested by its score. */
+  suggested: Rating | null;
   shownAt: number;
   answered: number;
   xp: number;
@@ -98,6 +101,7 @@ export function Session({
   onExit: () => void;
 }): JSX.Element {
   const t = useReviewMessages();
+  const w = useWriteMessages();
   const locale = useLocale();
   const settings = useSettings();
   const voice = useVoice();
@@ -110,6 +114,7 @@ export function Session({
     newLeft: start.newLeft,
     current: nextItem({ ...start, now: startedAt }),
     revealed: false,
+    suggested: null,
     shownAt: startedAt,
     answered: 0,
     xp: 0,
@@ -150,6 +155,10 @@ export function Session({
     setState((now) => ({ ...now, revealed: true }));
   };
 
+  const written = (rating: Rating): void => {
+    setState((now) => ({ ...now, revealed: true, suggested: rating }));
+  };
+
   const rate = async (rating: Rating): Promise<void> => {
     if (!current || !state.revealed || busy.current) {
       return;
@@ -176,6 +185,7 @@ export function Session({
           newLeft,
           current: nextItem({ cards, fresh: previous.fresh, newLeft, now }),
           revealed: false,
+          suggested: null,
           shownAt: now,
           answered: previous.answered + 1,
           xp: previous.xp + record.xp,
@@ -206,6 +216,7 @@ export function Session({
           newLeft: previous.newLeft + (last.wasNew ? 1 : 0),
           current: last.item,
           revealed: true,
+          suggested: null,
           shownAt: now,
           answered: Math.max(0, previous.answered - 1),
           xp: Math.max(0, previous.xp - last.record.xp),
@@ -239,6 +250,7 @@ export function Session({
           fresh,
           current: nextItem({ cards, fresh, newLeft: previous.newLeft, now }),
           revealed: false,
+          suggested: null,
           shownAt: now,
           last: null,
           notice: t.session.stopped,
@@ -258,6 +270,7 @@ export function Session({
         newLeft,
         current: nextItem({ cards: previous.cards, fresh: previous.fresh, newLeft, now }),
         revealed: false,
+        suggested: null,
         shownAt: now,
       };
     });
@@ -283,7 +296,7 @@ export function Session({
       }
       event.preventDefault();
       if (state.revealed) {
-        void rate(3);
+        void rate(state.suggested ?? 3);
       } else {
         reveal();
       }
@@ -401,6 +414,7 @@ export function Session({
           dictionary={dictionary}
           statuses={statuses}
           onBeforeOpen={voice.stop}
+          onWritten={written}
         />
         {state.revealed && (
           <div className="row tight wrap review-card-actions">
@@ -434,13 +448,18 @@ export function Session({
           </button>
         ) : (
           <div className="rating-row" role="group" aria-label={t.session.label}>
+            {state.suggested !== null && (
+              <p className="small rating-suggestion" role="status">
+                {w.suggests(t.session.ratings[state.suggested])}
+              </p>
+            )}
             {RATINGS.map((rating) => {
               const interval = formatInterval(intervals[rating], locale);
               return (
                 <button
                   key={rating}
                   type="button"
-                  className={`btn rating r${String(rating)}`}
+                  className={`btn rating r${String(rating)}${state.suggested === rating ? ' suggested' : ''}`}
                   aria-label={t.session.rateWith(t.session.ratings[rating], interval)}
                   onClick={() => void rate(rating)}
                 >

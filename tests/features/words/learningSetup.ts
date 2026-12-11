@@ -8,15 +8,15 @@ import { fakeContent } from '../../content/fakeContent';
  * Fixture content, a fresh database and default settings for each test of
  * the learning pages.
  */
-export function learningFixtures(): {
+export function learningFixtures(options: Parameters<typeof fakeContent>[0] = {}): {
   readonly content: ReturnType<typeof fakeContent>;
   readonly database: LearnDatabase;
 } {
-  let content = fakeContent();
+  let content = fakeContent(options);
   let database = new LearnDatabase('unused');
   beforeEach(() => {
     localStorage.clear();
-    content = fakeContent();
+    content = fakeContent(options);
     setContentStore(content.store);
     database = new LearnDatabase(`learn-test-${String(Math.random())}`);
     setDatabase(database);

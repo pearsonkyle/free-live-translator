@@ -2,7 +2,12 @@ import { useCallback, useEffect, useState, type JSX } from 'react';
 import { useShellMessages } from '../../app/shellMessages';
 import { Section } from '../../design/controls';
 import { useLocale } from '../../i18n/context';
-import { PACK_IDS, type ContentManifest, type PackId } from '../../content/manifest';
+import {
+  availablePacks,
+  PACK_IDS,
+  type ContentManifest,
+  type PackId,
+} from '../../content/manifest';
 import { downloadPack, packStatus, removePack, type PackStatus } from '../../content/packs';
 import { ContentMissingError, contentStore } from '../../content/store';
 import { formatBytes, type StorageUse } from './library';
@@ -118,7 +123,8 @@ export function PackSection({
   const { manifest, statuses } = packs;
   const store = contentStore();
   const remaining = (id: PackId): number => statuses[id].size - statuses[id].stored;
-  const missing = PACK_IDS.filter((id) => !statuses[id].ready);
+  const offered = availablePacks(manifest);
+  const missing = offered.filter((id) => !statuses[id].ready);
   const need = missing.reduce((sum, id) => sum + remaining(id), 0);
   const free = use ? Math.max(0, use.quota - use.used) : null;
 
@@ -166,6 +172,7 @@ export function PackSection({
       ),
     ],
     strokes: [o.strokesPack, o.strokesPackDetail],
+    lookalikes: [o.lookalikesPack, o.lookalikesPackDetail],
   };
 
   return (
@@ -196,7 +203,7 @@ export function PackSection({
       <Section title={o.packs} className="flush">
         <p className="muted small">{o.packsDetail}</p>
         <ul className="link-list">
-          {PACK_IDS.map((id) => {
+          {offered.map((id) => {
             const status = statuses[id];
             const [title, detail] = names[id];
             const running = active?.id === id ? active : null;

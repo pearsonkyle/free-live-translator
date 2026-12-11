@@ -5,6 +5,7 @@ import { PageHeader } from '../../design/controls';
 import { ChevronIcon } from '../../design/navIcons';
 import { search, wordsContaining } from '../../engines/dictionary/search';
 import type { WordEntry } from '../../engines/dictionary/types';
+import { DrawSearch } from '../lookalikes/DrawSearch';
 import { useWordsMessages } from '../words/messages';
 import { chineseLang, displayPinyin, writtenForm } from '../words/reading';
 import { useWordStatuses } from '../words/saved';
@@ -41,6 +42,7 @@ function ResultRow({ entry, onOpen }: { entry: WordEntry; onOpen: () => void }):
 function SearchView(): JSX.Element {
   const t = useWordsMessages().dictionary;
   const common = useWordsMessages();
+  const settings = useSettings();
   const loaded = useDictionary();
   const dictionary = valueOf(loaded);
   const [params, setParams] = useSearchParams();
@@ -120,6 +122,7 @@ function SearchView(): JSX.Element {
           <p className="muted small">{t.fullPackHint}</p>
         </section>
       )}
+      {query.trim() === '' && <DrawSearch lang={chineseLang(settings)} />}
     </main>
   );
 }

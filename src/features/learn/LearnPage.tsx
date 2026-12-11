@@ -188,6 +188,7 @@ function Course(): JSX.Element {
           <ul className="link-list panel flush">
             <LinkRow to="/dictionary" title={t.dictionary} detail={t.dictionaryDetail} />
             <LinkRow to="/read" title={t.reader} detail={t.readerDetail} />
+            <LinkRow to="/practice/lookalikes" title={t.lookAlikes} detail={t.lookAlikesDetail} />
           </ul>
         </section>
       </div>

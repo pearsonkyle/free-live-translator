@@ -140,12 +140,13 @@ describe('cardInfo', () => {
 describe('activeFaces', () => {
   it('keeps listening cards to languages a voice can read', () => {
     const { faces, usable } = activeFaces(
-      { faceRecall: true, faceListen: true },
+      { faceRecall: true, faceListen: true, faceWrite: true },
       { canSpeak: (language) => language === 'mandarin' },
     );
-    expect(faces).toEqual(['recognise', 'recall', 'listen']);
+    expect(faces).toEqual(['recognise', 'recall', 'listen', 'write']);
     expect(usable({ face: 'listen', lang: 'zh-Hans' })).toBe(true);
     expect(usable({ face: 'listen', lang: 'zh-HK' })).toBe(false);
-    expect(usable({ face: 'write', lang: 'zh-Hans' })).toBe(false);
+    expect(usable({ face: 'write', lang: 'zh-Hans' })).toBe(true);
+    expect(usable({ face: 'speak', lang: 'zh-Hans' })).toBe(false);
   });
 });

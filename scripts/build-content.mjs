@@ -6,6 +6,8 @@
 //                                       for the HSK 1-4 characters
 //   public/content/dictionary/...       optional pack: the rest of CC-CEDICT
 //   public/content/strokes/...          optional pack: stroke order for every character
+//   public/content/core/shapes.*        look-alikes and shape search, common characters
+//   public/content/lookalikes/...       optional pack: the same for every character
 //   public/content/licences/...         licence texts of the data sources
 //
 // Sources are pinned (commit or version + SHA-256) and cached in .cache/content.
@@ -17,6 +19,7 @@ import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildShapes, CONFUSABLES } from './shapes.mjs';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -90,6 +93,8 @@ const CORE_STROKE_BUCKETS = 16;
 const PACK_STROKE_BUCKETS = 64;
 /** HSK character levels whose stroke order is in the core. */
 const CORE_STROKE_LEVEL = 4;
+/** Look-alikes in the core: this many of the most frequent characters, plus HSK ones. */
+const CORE_SHAPE_CHARS = 3500;
 
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -565,12 +570,14 @@ async function main() {
   const coreBuckets = Array.from({ length: CORE_STROKE_BUCKETS }, () => ({}));
   const packBuckets = Array.from({ length: PACK_STROKE_BUCKETS }, () => ({}));
   let strokeChars = 0;
+  const shapeEntries = [];
   for (const char of Object.keys(chars)) {
     const path = join(strokeDir, `${char}.json`);
     if (!existsSync(path)) {
       continue;
     }
     const data = JSON.parse(await readFile(path, 'utf8'));
+    shapeEntries.push([char, data.medians]);
     const value = { strokes: data.strokes, medians: data.medians };
     if (data.radStrokes) {
       value.radStrokes = data.radStrokes;
@@ -590,6 +597,35 @@ async function main() {
   for (const [i, bucket] of packBuckets.entries()) {
     packStrokes.push(await emit('strokes', `s${i}`, 'json', JSON.stringify(bucket)));
   }
+
+  // Look-alikes: shape features, PCA embeddings and neighbours (scripts/shapes.mjs).
+  console.log('Finding look-alikes...');
+  const frequent = new Set(
+    Object.entries(chars)
+      .sort((a, b) => b[1][11] - a[1][11])
+      .slice(0, CORE_SHAPE_CHARS)
+      .map(([char]) => char),
+  );
+  const coreShapes = new Set([
+    ...frequent,
+    ...coreChars,
+    ...Object.keys(chars).filter((char) => chars[char][8] > 0),
+    ...CONFUSABLES.join(''),
+  ]);
+  const shapes = buildShapes(
+    shapeEntries,
+    (char) => coreShapes.has(char),
+    (char) => chars[char]?.[2],
+    (line) => console.log(line),
+  );
+  const coreShapeFiles = {
+    index: await emit('core', 'shapes', 'json', shapes.core.json),
+    data: await emit('core', 'shapes', 'bin', shapes.core.bin),
+  };
+  const packShapeFiles = [
+    await emit('lookalikes', 'shapes', 'json', shapes.all.json),
+    await emit('lookalikes', 'shapes', 'bin', shapes.all.bin),
+  ];
 
   // Licence texts travel with the data.
   const licenceDir = join(outDir, 'licences');
@@ -613,7 +649,8 @@ async function main() {
       'Make Me a Hanzi dictionary.txt (core/chars.*): GNU LGPL 3.0 or later,',
       '  https://github.com/skishore/makemeahanzi; this file is derived from it and may be',
       '  replaced or modified under the same licence.',
-      'hanzi-writer-data stroke order (core/strokes/, strokes/): Arphic Public License,',
+      'hanzi-writer-data stroke order (core/strokes/, strokes/, and the look-alikes in',
+      '  core/shapes.*, lookalikes/, computed from it): Arphic Public License,',
       '  https://github.com/chanind/hanzi-writer-data',
       'OpenMoji pictures (core/pictures.*): Creative Commons Attribution-ShareAlike 4.0,',
       '  https://openmoji.org',
@@ -630,10 +667,12 @@ async function main() {
       chars: charsFile,
       pictures: picturesFile,
       strokes: { buckets: CORE_STROKE_BUCKETS, files: coreStrokes },
+      shapes: coreShapeFiles,
     },
     packs: {
       dictionary: { size: total(packWords), words: packWords },
       strokes: { size: total(packStrokes), buckets: PACK_STROKE_BUCKETS, files: packStrokes },
+      lookalikes: { size: total(packShapeFiles), files: packShapeFiles },
     },
   };
   await writeFile(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 1));
@@ -642,10 +681,20 @@ async function main() {
   console.log(
     `Core: ${coreEntries.length} words, ${Object.keys(chars).length} characters, ` +
       `${coreChars.size} with stroke order, ${Object.keys(pictures.words).length} pictures: ` +
-      mb(total([...coreWords, charsFile, picturesFile, ...coreStrokes])),
+      mb(
+        total([
+          ...coreWords,
+          charsFile,
+          picturesFile,
+          ...coreStrokes,
+          coreShapeFiles.index,
+          coreShapeFiles.data,
+        ]),
+      ),
   );
   console.log(`Dictionary pack: ${packEntries.length} words, ${mb(total(packWords))}`);
   console.log(`Stroke pack: ${strokeChars} characters, ${mb(total(packStrokes))}`);
+  console.log(`Look-alikes pack: ${shapeEntries.length} characters, ${mb(total(packShapeFiles))}`);
 }
 
 // Run when called as a script; tests import the helpers above without building.

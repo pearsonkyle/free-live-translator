@@ -55,7 +55,7 @@ const CREDITS: { name: string; use: string; licence: string | null; url: string 
   },
   {
     name: 'Hanzi Writer and hanzi-writer-data',
-    use: 'stroke order (MIT; stroke data under the Arphic Public License)',
+    use: 'stroke order, and the look-alike shapes computed from it (MIT; stroke data under the Arphic Public License)',
     licence: 'Arphic PL',
     url: 'https://github.com/chanind/hanzi-writer',
   },

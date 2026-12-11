@@ -3,6 +3,49 @@
 The scorer compares a learner's handwriting with reference stroke data using geometry. It needs no
 model download and runs in a few milliseconds per character. Code: `src/engines/writing/`.
 
+## Built so far (0.23)
+
+The scorer, the writing pad and writing review cards are in the app:
+
+- **Writing page** (`/write/:char`, from the **Write it** button on a character page): Trace,
+  Guided and Free write, a score out of 100 with five part meters, coloured strokes, numbered
+  model strokes and up to five tips. Results are saved under `write:<char>` with XP.
+- **Writing cards in review** (turn on **Writing** in Review's options; on by default for the
+  "eye-first" persona): the meaning and reading are shown, each character is written from memory,
+  and the score suggests a grade. Enter takes the suggestion; any grade can still be picked.
+- **Recorder** (`/dev/writing-recorder`, not linked from the app): saves drawings as JSON
+  fixtures for tuning.
+
+What changed from the design below while calibrating:
+
+- **One frame for the whole character.** The drawing is moved and scaled onto the reference by
+  its length-weighted centroid and RMS spread (scale clamped to ⅓–3×), so small or off-centre
+  writing is not punished stroke by stroke. Size and place are judged once, in _balance_, with a
+  "write it bigger/smaller" tip when the spread is under 0.6× or over 1.5× the reference. When
+  there are extra strokes the frame is measured again from the matched strokes only.
+- **Per stroke**: shape is `exp(-(F/0.3)²)` of the Fréchet distance relative to the reference
+  stroke's length; position is `exp(-(gap/0.07)²)` of the mean start, end and centroid gap in the
+  unit box; length is `exp(-(ln r/0.4)²)` and multiplies shape.
+- **Combining strokes**: 0.75 × mean + 0.25 × worst, scaled by `count / (count + extra strokes)`,
+  so one bad stroke or a scribble on top cannot hide behind good ones.
+- **Position** = 0.6 × the strokes' positions + 0.4 × balance. **Overlap** = 0.5 × IoU (full marks
+  at 0.5) + 0.5 × a Chamfer term, on 64 × 64 rasters of the normalised drawing and the reference
+  medians.
+- **Grades**: a missing, extra, reversed or out-of-order stroke caps the grade at Good, whatever
+  the score.
+- **Guided mode is our own** rather than hanzi-writer's quiz: a stroke passes with shape ≥ 0.45,
+  direction > 0.3 and position ≥ 0.3; after two misses the next stroke is highlighted with its
+  starting dot. The grade it suggests is capped (Good with up to two misses, lower with hints).
+
+Calibration results (unit tests in `tests/engines/writing.test.ts`): careful copies of the
+reference medians (永 王 工 人 口, with jitter) score 85 or more with no tips; a copy at 80 % size,
+moved off centre, still scores 90 or more; the score falls step by step as the jitter grows;
+reversed strokes, swapped order, missing and extra strokes are flagged; 士 written for 土 scores
+under 75 with tips on strokes 1 and 3; and a different character (木 for 永, 王 or 人) scores
+under 55. **Known tolerance:**
+己 and 已 differ only by where one stroke starts (about 5 % of the box), so writing one for the
+other still scores in the high 90s. The look-alikes drill covers that pair instead.
+
 ## Reference data
 
 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) (Arphic Public Licence) gives,
@@ -64,7 +107,7 @@ order", "Start stroke 1 further left".
 ## Modes
 
 - **Trace**: the outline is shown under the pad.
-- **Guided**: hanzi-writer's quiz checks each stroke as it is drawn and shows a hint after two
+- **Guided**: each stroke is checked as it is drawn, and the next stroke is shown after two
   misses.
 - **Free write**: a blank 米字格 grid, scored when the learner taps Check.
 

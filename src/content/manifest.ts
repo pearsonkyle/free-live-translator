@@ -16,6 +16,8 @@ export const contentManifestSchema = z.object({
     chars: file,
     pictures: file,
     strokes: z.object({ buckets: z.number().int().positive(), files: z.array(file) }),
+    /** Look-alikes for common characters (absent in builds before 0.23). */
+    shapes: z.object({ index: file, data: file }).optional(),
   }),
   packs: z.object({
     dictionary: z.object({ size: z.number(), words: z.array(wordFile) }),
@@ -24,16 +26,29 @@ export const contentManifestSchema = z.object({
       buckets: z.number().int().positive(),
       files: z.array(file),
     }),
+    lookalikes: z.object({ size: z.number(), files: z.array(file) }).optional(),
   }),
 });
 
 export type ContentManifest = z.infer<typeof contentManifestSchema>;
 export type ContentFile = z.infer<typeof file>;
 export type PackId = keyof ContentManifest['packs'];
-export const PACK_IDS: readonly PackId[] = ['dictionary', 'strokes'];
+export const PACK_IDS: readonly PackId[] = ['dictionary', 'strokes', 'lookalikes'];
 
 export function packFiles(manifest: ContentManifest, id: PackId): ContentFile[] {
-  return id === 'dictionary' ? manifest.packs.dictionary.words : manifest.packs.strokes.files;
+  switch (id) {
+    case 'dictionary':
+      return manifest.packs.dictionary.words;
+    case 'strokes':
+      return manifest.packs.strokes.files;
+    case 'lookalikes':
+      return manifest.packs.lookalikes?.files ?? [];
+  }
+}
+
+/** The packs this build offers (older builds have no look-alikes pack). */
+export function availablePacks(manifest: ContentManifest): PackId[] {
+  return PACK_IDS.filter((id) => packFiles(manifest, id).length > 0);
 }
 
 export function parseContentManifest(value: unknown): ContentManifest {

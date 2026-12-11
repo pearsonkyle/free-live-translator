@@ -111,6 +111,8 @@ export interface ShellMessages {
     dictionaryPackDetail: (words: string) => string;
     strokesPack: string;
     strokesPackDetail: string;
+    lookalikesPack: string;
+    lookalikesPackDetail: string;
     download: string;
     downloading: (done: string, total: string) => string;
     partial: (stored: string, total: string) => string;
@@ -284,6 +286,9 @@ const en: ShellMessages = {
     dictionaryPackDetail: (words) => `${words} more words from CC-CEDICT, for any text you read.`,
     strokesPack: 'Stroke order for every character',
     strokesPackDetail: 'Animated stroke order for about 9,500 characters, rare ones included.',
+    lookalikesPack: 'Look-alikes for every character',
+    lookalikesPackDetail:
+      'Characters that look alike, and search by drawing, for rare characters too. Common ones work without it.',
     download: 'Download',
     downloading: (done, total) => `Downloading: ${done} of ${total}`,
     partial: (stored, total) => `${stored} of ${total} stored`,
@@ -506,6 +511,8 @@ const zhHans: ShellMessages = {
     dictionaryPackDetail: (words) => `来自 CC-CEDICT 的另外 ${words} 个词，读什么都能查。`,
     strokesPack: '所有汉字的笔顺',
     strokesPackDetail: '约 9,500 个汉字的笔顺动画，包括生僻字。',
+    lookalikesPack: '所有汉字的形近字',
+    lookalikesPackDetail: '形近字和手写查字，也包括生僻字。常用字不需要下载。',
     download: '下载',
     downloading: (done, total) => `正在下载：${done} / ${total}`,
     partial: (stored, total) => `已保存 ${stored} / ${total}`,
@@ -696,6 +703,8 @@ const zhHant: ShellMessages = {
     dictionaryPackDetail: (words) => `來自 CC-CEDICT 的另外 ${words} 個詞，讀甚麼都能查。`,
     strokesPack: '所有漢字的筆順',
     strokesPackDetail: '約 9,500 個漢字的筆順動畫，包括罕用字。',
+    lookalikesPack: '所有漢字的形近字',
+    lookalikesPackDetail: '形近字和手寫查字，也包括罕用字。常用字不需要下載。',
     download: '下載',
     downloading: (done, total) => `正在下載：${done} / ${total}`,
     partial: (stored, total) => `已儲存 ${stored} / ${total}`,

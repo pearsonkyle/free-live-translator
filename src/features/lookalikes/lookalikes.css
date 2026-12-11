@@ -1,0 +1,106 @@
+/* Look-alikes: the row and graph on a character page, the drill and draw-to-search. */
+
+/* Look-alikes on the character page. */
+
+.lookalike-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lookalike {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 64px;
+  padding: 8px 10px;
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-s, 10px);
+  background: var(--c-surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.lookalike .hz {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.lookalike:focus-visible {
+  outline: 3px solid var(--c-learning);
+  outline-offset: 2px;
+}
+
+.neighbour-graph {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.neighbour-graph .edge {
+  stroke: var(--c-soft);
+  stroke-linecap: round;
+}
+
+.neighbour-graph .node circle {
+  fill: var(--c-surface);
+  stroke: var(--c-border);
+  stroke-width: 2;
+}
+
+.neighbour-graph .node.centre circle {
+  fill: var(--c-paper);
+}
+
+.neighbour-graph .node text {
+  font-size: 22px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--c-ink);
+}
+
+.neighbour-graph a:focus-visible circle {
+  stroke: var(--c-learning);
+  stroke-width: 4;
+}
+
+/* Draw to search. */
+
+.search-pad {
+  max-width: 260px;
+}
+
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+}
+
+.search-results .char-cell {
+  font-size: 1.6rem;
+}
+
+.drill-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.drill-choices .answer {
+  font-size: 2.4rem;
+  min-height: 88px;
+}
+
+.drill-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.drill-key .hz {
+  font-size: 1.4rem;
+}

@@ -52,6 +52,8 @@ export interface QuestionContext {
   /** Words to draw wrong answers from, nearest first: this lesson, its unit, then the course. */
   pool: readonly CourseWord[];
   seed: string;
+  /** Characters shaped like a character, most alike first, when the look-alikes index is loaded. */
+  shapes?: ((char: string) => readonly string[]) | undefined;
 }
 
 export function lookupWord(context: QuestionContext, word: string): CourseWord | null {
@@ -113,6 +115,34 @@ function lookAlikes(target: string, pool: readonly CourseWord[], seed: string): 
   return [...words].sort((a, b) => score(b) - score(a));
 }
 
+/** A reading to compare: "Ta1 " → "ta1". */
+function soundOf(reading: string): string {
+  return reading.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * For a single character: the course's characters that look like it, most
+ * alike first (己 for 已, 人 for 入). Only course words, so every choice is
+ * one the learner meets, and never a variant of the same character. When the
+ * question is heard, not read, characters that sound just the same, tone and
+ * all, are left out (她 for 他; 马 stays for 妈).
+ */
+function shapeAlikes(target: string, context: QuestionContext, heard: boolean): string[] {
+  if (!context.shapes || Array.from(target).length !== 1) {
+    return [];
+  }
+  const inCourse = new Map(context.pool.map((word) => [word.word, word]));
+  const self = lookupWord(context, target);
+  const sound = self ? soundOf(readingOf(self, context.lang)) : '';
+  return context.shapes(target).filter((char) => {
+    const word = inCourse.get(char);
+    if (char === target || !word) {
+      return false;
+    }
+    return !heard || sound === '' || soundOf(readingOf(word, context.lang)) !== sound;
+  });
+}
+
 export function buildQuestion(exercise: Exercise, context: QuestionContext): Question {
   const seed = `${context.seed}:${exercise.type}`;
   switch (exercise.type) {
@@ -132,7 +162,11 @@ export function buildQuestion(exercise: Exercise, context: QuestionContext): Que
     case 'hanzi':
     case 'listen': {
       const wrong = distinct(
-        [...(exercise.distractors ?? []), ...lookAlikes(exercise.word, context.pool, seed)],
+        [
+          ...(exercise.distractors ?? []),
+          ...shapeAlikes(exercise.word, context, exercise.type === 'listen'),
+          ...lookAlikes(exercise.word, context.pool, seed),
+        ],
         new Set([exercise.word]),
         3,
       );

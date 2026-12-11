@@ -6,7 +6,7 @@ export function personaDefaults(persona: Persona): Partial<Settings> {
     case 'ear':
       return { romanisation: 'always', faceListen: true };
     case 'eye':
-      return { romanisation: 'tap', faceRecall: true };
+      return { romanisation: 'tap', faceRecall: true, faceWrite: true };
     case 'heritage':
       return { romanisation: 'tap' };
     case 'traveller':

@@ -23,6 +23,8 @@ export interface LearnMessages {
     dictionaryDetail: string;
     reader: string;
     readerDetail: string;
+    lookAlikes: string;
+    lookAlikesDetail: string;
     stories: string;
     storiesDetail: string;
     placement: string;
@@ -169,6 +171,8 @@ const en: LearnMessages = {
     dictionaryDetail: 'Look up any word by characters, pinyin or English, with stroke order.',
     reader: 'Reader',
     readerDetail: 'Paste Chinese text or open subtitles, tap any word, and listen.',
+    lookAlikes: 'Look-alikes',
+    lookAlikesDetail: 'Tell apart characters that are easy to mix up, like 己 已 巳.',
     stories: 'Stories',
     storiesDetail: 'Short graded stories to read and listen to.',
     placement: 'Placement test',
@@ -370,6 +374,8 @@ const zhHans: LearnMessages = {
     dictionaryDetail: '用汉字、拼音或英文查任何词，还能看笔顺。',
     reader: '阅读器',
     readerDetail: '粘贴中文或打开字幕，点任何词就能查，还能朗读。',
+    lookAlikes: '形近字',
+    lookAlikesDetail: '分清容易混淆的字，比如 己 已 巳。',
     stories: '故事',
     storiesDetail: '分级小故事，可读可听。',
     placement: '分级测试',
@@ -544,6 +550,8 @@ const zhHant: LearnMessages = {
     dictionaryDetail: '用漢字、拼音或英文查任何詞，還能看筆順。',
     reader: '閱讀器',
     readerDetail: '貼上中文或打開字幕，按任何詞就能查，還能朗讀。',
+    lookAlikes: '形近字',
+    lookAlikesDetail: '分清容易混淆的字，比如 己 已 巳。',
     stories: '故事',
     storiesDetail: '分級小故事，可讀可聽。',
     placement: '分級測驗',

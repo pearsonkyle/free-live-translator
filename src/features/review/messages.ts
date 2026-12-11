@@ -80,6 +80,8 @@ export interface ReviewMessages {
     listen: string;
     listenDetail: string;
     listenNoVoice: string;
+    write: string;
+    writeDetail: string;
     takeAway: string;
     takeAwayDetail: string;
   };
@@ -273,6 +275,8 @@ const EN: ReviewMessages = {
     listen: 'Listening',
     listenDetail: 'Sound to meaning and characters',
     listenNoVoice: 'Needs a voice: download one on the Translate tab, or use a system voice.',
+    write: 'Writing',
+    writeDetail: 'Meaning and sound to characters, written on a pad and scored',
     takeAway: 'Anki, Pleco and other devices',
     takeAwayDetail: 'Export your words, import a list, or move everything with a QR code',
   },
@@ -469,6 +473,8 @@ const ZH_HANS: ReviewMessages = {
     listen: '听力',
     listenDetail: '听读音，想意思和汉字',
     listenNoVoice: '需要语音：在“翻译”页下载，或使用系统语音。',
+    write: '书写',
+    writeDetail: '看意思和读音，在格子里写出汉字并打分',
     takeAway: 'Anki、Pleco 和其他设备',
     takeAwayDetail: '导出单词、导入列表，或用二维码转移全部数据',
   },
@@ -657,6 +663,8 @@ const ZH_HANT: ReviewMessages = {
     listen: '聆聽',
     listenDetail: '聽讀音，想意思和漢字',
     listenNoVoice: '需要語音：在「翻譯」頁下載，或使用系統語音。',
+    write: '書寫',
+    writeDetail: '看意思和讀音，在格子裏寫出漢字並評分',
     takeAway: 'Anki、Pleco 和其他裝置',
     takeAwayDetail: '匯出詞語、匯入列表，或用二維碼轉移全部資料',
   },

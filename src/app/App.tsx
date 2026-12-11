@@ -23,6 +23,9 @@ const WordsLayout = lazy(() => import('../features/words/WordsLayout'));
 const DictionaryPage = lazy(() => import('../features/dictionary/DictionaryPage'));
 const CharPage = lazy(() => import('../features/char/CharPage'));
 const ReaderPage = lazy(() => import('../features/reader/ReaderPage'));
+const WritePage = lazy(() => import('../features/write/WritePage'));
+const RecorderPage = lazy(() => import('../features/write/RecorderPage'));
+const DrillPage = lazy(() => import('../features/lookalikes/DrillPage'));
 
 /** The saved choice, else the browser's own language. */
 function initialLocale(): Locale {
@@ -145,10 +148,26 @@ export function App(): JSX.Element {
                 }
               />
               <Route
+                path="write/:char"
+                element={
+                  <Lazy>
+                    <WritePage />
+                  </Lazy>
+                }
+              />
+              <Route
                 path="read"
                 element={
                   <Lazy>
                     <ReaderPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="practice/lookalikes"
+                element={
+                  <Lazy>
+                    <DrillPage />
                   </Lazy>
                 }
               />
@@ -174,6 +193,14 @@ export function App(): JSX.Element {
               element={
                 <Lazy>
                   <TransferPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="dev/writing-recorder"
+              element={
+                <Lazy>
+                  <RecorderPage />
                 </Lazy>
               }
             />
