@@ -9,40 +9,83 @@
       "scene": "cafe",
       "unit": "hsk1-u3",
       "speakers": [
-        { "id": "waiter", "name": "Waiter", "zh": "服务员", "spot": "right" },
-        { "id": "ming", "name": "Xiaoming", "zh": "小明", "spot": "left" }
+        {
+          "id": "waiter",
+          "name": "Waiter",
+          "zh": "服务员",
+          "spot": "right",
+          "look": {
+            "hair": "cap",
+            "top": 4
+          }
+        },
+        {
+          "id": "ming",
+          "name": "Xiaoming",
+          "zh": "小明",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 1
+          }
+        }
       ],
       "lines": [
         {
           "speaker": "waiter",
           "zh": "你好！你想喝什么？",
           "en": "Hello! What would you like to drink?",
-          "focus": "想"
+          "focus": "想",
+          "face": "happy",
+          "beat": {
+            "word": "你好",
+            "gesture": "wave"
+          }
         },
         {
           "speaker": "ming",
           "zh": "我要一杯咖啡。",
           "en": "I'd like a cup of coffee.",
-          "focus": "杯"
+          "focus": "杯",
+          "beat": {
+            "word": "咖啡",
+            "prop": "coffee"
+          }
         },
         {
           "speaker": "waiter",
           "zh": "好的。你要吃什么吗？",
           "en": "OK. Would you like something to eat?",
-          "focus": "吃"
+          "focus": "吃",
+          "face": "asking"
         },
         {
           "speaker": "ming",
           "zh": "不要，谢谢。多少钱？",
           "en": "No, thank you. How much is it?",
-          "focus": "多少钱"
+          "focus": "多少钱",
+          "face": "asking",
+          "beat": {
+            "word": "多少钱",
+            "prop": "money"
+          }
         },
-        { "speaker": "waiter", "zh": "二十块。", "en": "Twenty kuai.", "focus": "块" },
+        {
+          "speaker": "waiter",
+          "zh": "二十块。",
+          "en": "Twenty kuai.",
+          "focus": "块",
+          "beat": {
+            "word": "二十",
+            "gesture": "hold"
+          }
+        },
         {
           "speaker": "ming",
           "zh": "给你。谢谢！",
           "en": "Here you are. Thank you!",
-          "focus": "谢谢"
+          "focus": "谢谢",
+          "face": "happy"
         }
       ]
     },
@@ -55,15 +98,39 @@
       "scene": "office",
       "unit": "hsk1-u4",
       "speakers": [
-        { "id": "boss", "name": "The boss", "zh": "老板", "spot": "left" },
-        { "id": "wang", "name": "Xiao Wang", "zh": "小王", "spot": "right" }
+        {
+          "id": "boss",
+          "name": "The boss",
+          "zh": "老板",
+          "spot": "left",
+          "look": {
+            "hair": "side",
+            "top": 6,
+            "glasses": true
+          }
+        },
+        {
+          "id": "wang",
+          "name": "Xiao Wang",
+          "zh": "小王",
+          "spot": "right",
+          "look": {
+            "hair": "bob",
+            "top": 2
+          }
+        }
       ],
       "lines": [
         {
           "speaker": "boss",
           "zh": "小王，早！今天忙吗？",
           "en": "Morning, Xiao Wang! Are you busy today?",
-          "focus": "忙"
+          "focus": "忙",
+          "face": "happy",
+          "beat": {
+            "word": "早",
+            "gesture": "wave"
+          }
         },
         {
           "speaker": "wang",
@@ -71,25 +138,50 @@
           "en": "Very busy. I have a meeting today.",
           "focus": "开会"
         },
-        { "speaker": "boss", "zh": "几点开会？", "en": "What time is the meeting?", "focus": "点" },
+        {
+          "speaker": "boss",
+          "zh": "几点开会？",
+          "en": "What time is the meeting?",
+          "focus": "点",
+          "face": "asking",
+          "beat": {
+            "word": "几点",
+            "prop": "clock"
+          }
+        },
         {
           "speaker": "wang",
           "zh": "十点，在办公室。",
           "en": "At ten, in the office.",
           "focus": "办公室"
         },
-        { "speaker": "boss", "zh": "你的电脑呢？", "en": "And your computer?", "focus": "电脑" },
+        {
+          "speaker": "boss",
+          "zh": "你的电脑呢？",
+          "en": "And your computer?",
+          "focus": "电脑",
+          "face": "asking",
+          "beat": {
+            "word": "电脑",
+            "prop": "computer"
+          }
+        },
         {
           "speaker": "wang",
           "zh": "在这儿。同事们也来了。",
           "en": "Here it is. The colleagues are here too.",
-          "focus": "同事"
+          "focus": "同事",
+          "beat": {
+            "word": "这儿",
+            "gesture": "point"
+          }
         },
         {
           "speaker": "boss",
           "zh": "好，我们工作吧！",
           "en": "Good, let's get to work!",
-          "focus": "工作"
+          "focus": "工作",
+          "face": "happy"
         }
       ]
     },
@@ -102,23 +194,66 @@
       "scene": "family",
       "unit": "hsk1-u2",
       "speakers": [
-        { "id": "ming", "name": "Xiaoming", "zh": "小明", "spot": "left" },
-        { "id": "mum", "name": "Xiaoming's mum", "zh": "妈妈", "spot": "middle" },
-        { "id": "li", "name": "Li Hua", "zh": "李华", "spot": "right" }
+        {
+          "id": "ming",
+          "name": "Xiaoming",
+          "zh": "小明",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 1
+          }
+        },
+        {
+          "id": "mum",
+          "name": "Xiaoming's mum",
+          "zh": "妈妈",
+          "spot": "middle",
+          "look": {
+            "hair": "bun",
+            "top": 5,
+            "age": "adult"
+          }
+        },
+        {
+          "id": "li",
+          "name": "Li Hua",
+          "zh": "李华",
+          "spot": "right",
+          "look": {
+            "hair": "long",
+            "top": 3
+          }
+        }
       ],
       "lines": [
         {
           "speaker": "ming",
           "zh": "这是我妈妈。这是我的朋友李华。",
           "en": "This is my mum. This is my friend Li Hua.",
-          "focus": "朋友"
+          "focus": "朋友",
+          "face": "happy",
+          "beat": {
+            "word": "朋友",
+            "gesture": "point"
+          }
         },
-        { "speaker": "li", "zh": "阿姨好！", "en": "Hello, auntie!" },
+        {
+          "speaker": "li",
+          "zh": "阿姨好！",
+          "en": "Hello, auntie!",
+          "face": "happy",
+          "beat": {
+            "word": "阿姨",
+            "gesture": "wave"
+          }
+        },
         {
           "speaker": "mum",
           "zh": "你好！你家有几口人？",
           "en": "Hello! How many people are in your family?",
-          "focus": "几"
+          "focus": "几",
+          "face": "asking"
         },
         {
           "speaker": "li",
@@ -130,13 +265,19 @@
           "speaker": "mum",
           "zh": "来，我们吃饭吧！",
           "en": "Come on, let's eat!",
-          "focus": "吃饭"
+          "focus": "吃饭",
+          "face": "happy",
+          "beat": {
+            "word": "吃饭",
+            "prop": "rice"
+          }
         },
         {
           "speaker": "li",
           "zh": "谢谢阿姨！很好吃！",
           "en": "Thank you, auntie! It's delicious!",
-          "focus": "好吃"
+          "focus": "好吃",
+          "face": "happy"
         }
       ]
     },
@@ -149,21 +290,84 @@
       "scene": "taxi",
       "unit": "hsk1-u1",
       "speakers": [
-        { "id": "driver", "name": "The driver", "zh": "司机", "spot": "left" },
-        { "id": "li", "name": "Wang Li", "zh": "王丽", "spot": "right" }
+        {
+          "id": "driver",
+          "name": "The driver",
+          "zh": "司机",
+          "spot": "left",
+          "look": {
+            "hair": "cap",
+            "top": 6,
+            "skin": 3
+          }
+        },
+        {
+          "id": "li",
+          "name": "Wang Li",
+          "zh": "王丽",
+          "spot": "right",
+          "look": {
+            "hair": "bob",
+            "top": 2
+          }
+        }
       ],
       "lines": [
-        { "speaker": "driver", "zh": "你好！去哪儿？", "en": "Hello! Where to?", "focus": "去" },
-        { "speaker": "li", "zh": "我去学校。", "en": "To the school, please.", "focus": "学校" },
-        { "speaker": "driver", "zh": "你是老师吗？", "en": "Are you a teacher?", "focus": "老师" },
-        { "speaker": "li", "zh": "不是，我是学生。", "en": "No, I'm a student.", "focus": "学生" },
+        {
+          "speaker": "driver",
+          "zh": "你好！去哪儿？",
+          "en": "Hello! Where to?",
+          "focus": "去",
+          "face": "asking"
+        },
+        {
+          "speaker": "li",
+          "zh": "我去学校。",
+          "en": "To the school, please.",
+          "focus": "学校",
+          "beat": {
+            "word": "学校",
+            "prop": "book"
+          }
+        },
+        {
+          "speaker": "driver",
+          "zh": "你是老师吗？",
+          "en": "Are you a teacher?",
+          "focus": "老师",
+          "face": "asking"
+        },
+        {
+          "speaker": "li",
+          "zh": "不是，我是学生。",
+          "en": "No, I'm a student.",
+          "focus": "学生",
+          "beat": {
+            "word": "不是",
+            "gesture": "shrug"
+          }
+        },
         {
           "speaker": "driver",
           "zh": "到了。三十块。",
           "en": "Here we are. Thirty kuai.",
-          "focus": "块"
+          "focus": "块",
+          "beat": {
+            "word": "三十块",
+            "prop": "money"
+          }
         },
-        { "speaker": "li", "zh": "谢谢，再见！", "en": "Thanks, goodbye!", "focus": "再见" }
+        {
+          "speaker": "li",
+          "zh": "谢谢，再见！",
+          "en": "Thanks, goodbye!",
+          "focus": "再见",
+          "face": "happy",
+          "beat": {
+            "word": "再见",
+            "gesture": "wave"
+          }
+        }
       ]
     },
     {
@@ -175,38 +379,102 @@
       "scene": "dimsum",
       "unit": "yue-u1",
       "speakers": [
-        { "id": "waiter", "name": "Waiter", "zh": "伙記", "spot": "right" },
-        { "id": "ming", "name": "Ah Ming", "zh": "阿明", "spot": "left" }
+        {
+          "id": "waiter",
+          "name": "Waiter",
+          "zh": "伙記",
+          "spot": "right",
+          "look": {
+            "hair": "side",
+            "top": 1,
+            "skin": 2
+          }
+        },
+        {
+          "id": "ming",
+          "name": "Ah Ming",
+          "zh": "阿明",
+          "spot": "left",
+          "look": {
+            "hair": "curly",
+            "top": 4
+          }
+        }
       ],
       "lines": [
         {
           "speaker": "waiter",
           "zh": "早晨！幾位呀？",
           "en": "Good morning! How many of you?",
-          "focus": "早晨"
+          "focus": "早晨",
+          "face": "happy",
+          "beat": {
+            "word": "早晨",
+            "gesture": "wave"
+          }
         },
-        { "speaker": "ming", "zh": "兩位，唔該。", "en": "Two, please.", "focus": "唔該" },
+        {
+          "speaker": "ming",
+          "zh": "兩位，唔該。",
+          "en": "Two, please.",
+          "focus": "唔該"
+        },
         {
           "speaker": "waiter",
           "zh": "飲咩茶呀？",
           "en": "What tea would you like?",
-          "focus": "茶"
+          "focus": "茶",
+          "face": "asking",
+          "beat": {
+            "word": "茶",
+            "prop": "tea"
+          }
         },
         {
           "speaker": "ming",
           "zh": "普洱，唔該。仲要一籠蝦餃、一籠燒賣。",
           "en": "Pu'er, please. And a basket of har gow and a basket of siu mai.",
-          "focus": "蝦餃"
+          "focus": "蝦餃",
+          "beat": {
+            "word": "蝦餃",
+            "prop": "dumplings"
+          }
         },
-        { "speaker": "waiter", "zh": "冇問題。", "en": "No problem.", "focus": "冇問題" },
+        {
+          "speaker": "waiter",
+          "zh": "冇問題。",
+          "en": "No problem.",
+          "focus": "冇問題",
+          "face": "happy",
+          "beat": {
+            "word": "冇問題",
+            "gesture": "nod"
+          }
+        },
         {
           "speaker": "ming",
           "zh": "唔該，埋單！幾多錢呀？",
           "en": "Excuse me, the bill please! How much is it?",
-          "focus": "埋單"
+          "focus": "埋單",
+          "face": "asking",
+          "beat": {
+            "word": "幾多錢",
+            "prop": "money"
+          }
         },
-        { "speaker": "waiter", "zh": "八十蚊。", "en": "Eighty dollars.", "focus": "蚊" },
-        { "speaker": "ming", "zh": "多謝！", "en": "Thank you!", "focus": "多謝" }
+        {
+          "speaker": "waiter",
+          "zh": "八十蚊。",
+          "en": "Eighty dollars.",
+          "focus": "蚊"
+        },
+        {
+          "speaker": "ming",
+          "zh": "多謝！",
+          "en": "Thank you!",
+          "focus": "多謝",
+          "face": "happy"
+        }
       ]
     }
   ]

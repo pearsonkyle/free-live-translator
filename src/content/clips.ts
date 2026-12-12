@@ -10,12 +10,84 @@ import { LESSON_LANGS, type LessonLang } from './course';
 
 const text = z.string().trim().min(1);
 
-export const SCENES = ['cafe', 'office', 'family', 'taxi', 'dimsum'] as const;
+export const SCENES = [
+  'cafe',
+  'office',
+  'family',
+  'taxi',
+  'dimsum',
+  'home',
+  'street',
+  'metro',
+  'classroom',
+  'shop',
+  'clinic',
+  'park',
+  'restaurant',
+] as const;
 export type SceneId = (typeof SCENES)[number];
+
+/** Things a line can cut in to when its word is said (咖啡 shows the cup). */
+export const PROPS = [
+  'coffee',
+  'tea',
+  'phone',
+  'menu',
+  'ticket',
+  'bag',
+  'book',
+  'clock',
+  'calendar',
+  'map',
+  'medicine',
+  'money',
+  'rice',
+  'noodles',
+  'dumplings',
+  'umbrella',
+  'ball',
+  'cake',
+  'gift',
+  'computer',
+  'key',
+  'train',
+  'car',
+  'water',
+  'fruit',
+  'clothes',
+  'pen',
+  'thermometer',
+  'bike',
+  'letter',
+] as const;
+export type PropId = (typeof PROPS)[number];
+
+/** What a speaker does with their arms as a word is said. */
+export const GESTURES = ['wave', 'point', 'hold', 'shrug', 'nod'] as const;
+export type Gesture = (typeof GESTURES)[number];
+
+/** A speaker's face for a whole line. */
+export const FACES = ['neutral', 'happy', 'asking', 'surprised', 'sad'] as const;
+export type Face = (typeof FACES)[number];
+
+export const HAIR = ['short', 'side', 'bob', 'bun', 'long', 'curly', 'cap', 'none'] as const;
+export type Hair = (typeof HAIR)[number];
 
 /** Where a speaker stands in the scene. */
 export const SPOTS = ['left', 'middle', 'right'] as const;
 export type Spot = (typeof SPOTS)[number];
+
+/** How a speaker looks; anything left out is picked from their id, the same every time. */
+const look = z.object({
+  hair: z.enum(HAIR).optional(),
+  /** 1 (lightest) to 4. */
+  skin: z.number().int().min(1).max(4).optional(),
+  /** Clothes in one of the six tone colours. */
+  top: z.number().int().min(1).max(6).optional(),
+  age: z.enum(['child', 'adult', 'older']).optional(),
+  glasses: z.boolean().optional(),
+});
+export type Look = z.infer<typeof look>;
 
 const speaker = z.object({
   id: text,
@@ -23,6 +95,7 @@ const speaker = z.object({
   name: text,
   zh: text,
   spot: z.enum(SPOTS),
+  look: look.optional(),
 });
 export type Speaker = z.infer<typeof speaker>;
 
@@ -32,8 +105,25 @@ const line = z.object({
   en: text,
   /** A word in the line worth saving, shown as a chip. */
   focus: text.optional(),
+  /** The speaker's face while they say the line. */
+  face: z.enum(FACES).optional(),
+  /**
+   * What happens as a word of the line is said: the picture cuts in to a
+   * thing, or the speaker gestures. One per line, so only one thing moves.
+   */
+  beat: z
+    .object({
+      word: text,
+      prop: z.enum(PROPS).optional(),
+      gesture: z.enum(GESTURES).optional(),
+    })
+    .refine((one) => one.prop !== undefined || one.gesture !== undefined, {
+      error: 'a beat needs a prop or a gesture',
+    })
+    .optional(),
 });
 export type SceneLine = z.infer<typeof line>;
+export type Beat = NonNullable<SceneLine['beat']>;
 
 export const sceneClipSchema = z
   .object({
@@ -58,6 +148,9 @@ export const sceneClipSchema = z
       if (one.focus && !one.zh.includes(one.focus)) {
         context.addIssue({ code: 'custom', message: `focus not in line`, path: ['lines', i] });
       }
+      if (one.beat && !one.zh.includes(one.beat.word)) {
+        context.addIssue({ code: 'custom', message: `beat word not in line`, path: ['lines', i] });
+      }
     });
   });
 export type SceneClip = z.infer<typeof sceneClipSchema>;
@@ -70,6 +163,8 @@ export interface ClipLine {
   en: string;
   speaker?: string | undefined;
   focus?: string | undefined;
+  face?: Face | undefined;
+  beat?: Beat | undefined;
   start?: number | undefined;
   end?: number | undefined;
 }

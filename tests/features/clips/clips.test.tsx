@@ -19,7 +19,7 @@ import {
   type LinePlayer,
   type Rate,
 } from '../../../src/features/clips/player';
-import { SceneArt } from '../../../src/features/clips/SceneArt';
+import { SceneArt } from '../../../src/features/clips/scene/SceneArt';
 import { renderApp } from '../../app/renderApp';
 import { fixtureDictionary } from '../../engines/fixtures';
 import { learningFixtures } from '../words/learningSetup';
@@ -126,9 +126,9 @@ describe('scene clips', () => {
       />,
     );
     expect(screen.getByRole('img', { name: 'At work: Xiao Wang is speaking' })).toBeTruthy();
-    expect(container.querySelectorAll('.scene-figure')).toHaveLength(2);
-    expect(container.querySelectorAll('.scene-figure.speaking')).toHaveLength(1);
-    expect(container.querySelectorAll('.scene-bubble')).toHaveLength(1);
+    expect(container.querySelectorAll('.scene-person')).toHaveLength(2);
+    expect(container.querySelectorAll('.scene-person.speaking')).toHaveLength(1);
+    expect(container.querySelectorAll('.scene-spot')).toHaveLength(1);
   });
 
   it('are only decoration without a label', () => {

@@ -8,7 +8,7 @@ import { scenesFor } from './clipData';
 import { FileImport, MyMedia } from './media/FileImport';
 import { useClipMessages } from './messages';
 import { clipProgressId } from './player';
-import { SceneArt } from './SceneArt';
+import { SceneArt } from './scene/SceneArt';
 import './clips.css';
 
 function SceneCard({ clip, done }: { clip: SceneClip; done: boolean }): JSX.Element {

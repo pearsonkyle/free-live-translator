@@ -1,0 +1,782 @@
+/* Scenes: flat shapes with ink outlines, in the theme's colours. Far things
+   have softer, thinner lines than near ones, which gives the picture depth. */
+
+.scene-art {
+  --ink-far: color-mix(in oklab, var(--c-ink) 45%, var(--c-surface));
+  --ink-mid: color-mix(in oklab, var(--c-ink) 70%, var(--c-surface));
+  --wall-top: color-mix(in oklab, var(--c-paper) 60%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-paper) 30%, var(--c-surface));
+  --floor-back: color-mix(in oklab, var(--c-due) 26%, var(--c-surface));
+  --floor-front: color-mix(in oklab, var(--c-due) 40%, var(--c-track));
+  --wood: color-mix(in oklab, var(--c-due) 38%, var(--c-surface));
+  --glass: color-mix(in oklab, var(--c-learning) 26%, var(--c-surface));
+
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Each place has its own light. */
+.scene-cafe {
+  --wall-top: color-mix(in oklab, var(--c-due) 16%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-due) 8%, var(--c-surface));
+}
+
+.scene-office {
+  --wall-top: color-mix(in oklab, var(--c-learning) 10%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-learning) 4%, var(--c-surface));
+  --floor-back: color-mix(in oklab, var(--c-soft) 18%, var(--c-surface));
+  --floor-front: color-mix(in oklab, var(--c-soft) 28%, var(--c-track));
+}
+
+.scene-family {
+  --wall-top: color-mix(in oklab, var(--c-lapsed) 10%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-paper) 40%, var(--c-surface));
+}
+
+.scene-dimsum,
+.scene-restaurant {
+  --wall-top: color-mix(in oklab, var(--c-lapsed) 22%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-lapsed) 10%, var(--c-surface));
+  --floor-back: color-mix(in oklab, var(--c-due) 34%, var(--c-surface));
+  --floor-front: color-mix(in oklab, var(--c-lapsed) 26%, var(--c-track));
+}
+
+.scene-home {
+  --wall-top: color-mix(in oklab, var(--c-mastered) 12%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-mastered) 5%, var(--c-surface));
+}
+
+.scene-street,
+.scene-park {
+  --wall-top: color-mix(in oklab, var(--c-learning) 34%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-learning) 10%, var(--c-surface));
+  --floor-back: color-mix(in oklab, var(--c-soft) 24%, var(--c-surface));
+  --floor-front: color-mix(in oklab, var(--c-soft) 34%, var(--c-track));
+}
+
+.scene-park {
+  --floor-back: color-mix(in oklab, var(--c-mastered) 34%, var(--c-surface));
+  --floor-front: color-mix(in oklab, var(--c-mastered) 50%, var(--c-track));
+}
+
+.scene-metro {
+  --wall-top: color-mix(in oklab, var(--c-learning) 6%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-learning) 12%, var(--c-surface));
+  --floor-back: color-mix(in oklab, var(--c-soft) 30%, var(--c-surface));
+  --floor-front: color-mix(in oklab, var(--c-soft) 40%, var(--c-track));
+}
+
+.scene-classroom {
+  --wall-top: color-mix(in oklab, var(--c-due) 10%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-paper) 40%, var(--c-surface));
+}
+
+.scene-shop {
+  --wall-top: color-mix(in oklab, var(--tone-5) 10%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--tone-5) 4%, var(--c-surface));
+  --floor-back: color-mix(in oklab, var(--c-soft) 14%, var(--c-surface));
+  --floor-front: color-mix(in oklab, var(--c-soft) 22%, var(--c-track));
+}
+
+.scene-clinic {
+  --wall-top: color-mix(in oklab, var(--c-mastered) 14%, var(--c-surface));
+  --wall-bottom: color-mix(in oklab, var(--c-mastered) 6%, var(--c-surface));
+  --floor-back: color-mix(in oklab, var(--c-learning) 10%, var(--c-surface));
+  --floor-front: color-mix(in oklab, var(--c-learning) 16%, var(--c-track));
+}
+
+.scene-wall-top {
+  stop-color: var(--wall-top);
+}
+
+.scene-wall-bottom {
+  stop-color: var(--wall-bottom);
+}
+
+.scene-floor-back {
+  stop-color: var(--floor-back);
+}
+
+.scene-floor-front {
+  stop-color: var(--floor-front);
+}
+
+.scene-glow-in {
+  stop-color: var(--c-accent);
+  stop-opacity: 0.28;
+}
+
+.scene-glow-out {
+  stop-color: var(--c-accent);
+  stop-opacity: 0;
+}
+
+/* Lines: far, middle and near. */
+.scene-far,
+.scene-far-line {
+  stroke: var(--ink-far);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.scene-mid,
+.scene-mid-line {
+  stroke: var(--ink-mid);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.scene-near,
+.scene-near-line {
+  stroke: var(--c-ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.scene-far-line,
+.scene-mid-line,
+.scene-near-line {
+  fill: none;
+}
+
+.scene-mid-line.thick,
+.scene-near-line.thick {
+  stroke-width: 3.2;
+}
+
+.scene-near-line.red {
+  stroke: var(--c-lapsed);
+}
+
+.scene-near-line.wheel {
+  stroke-width: 6;
+}
+
+.scene-floor-line {
+  fill: none;
+  stroke: color-mix(in oklab, var(--c-ink) 14%, transparent);
+  stroke-width: 1;
+}
+
+.scene-skirting {
+  fill: color-mix(in oklab, var(--c-ink) 12%, var(--wall-bottom));
+}
+
+.scene-horizon {
+  fill: color-mix(in oklab, var(--c-ink) 18%, transparent);
+}
+
+/* Materials */
+.scene-paper,
+.scene-frame {
+  fill: var(--c-surface);
+}
+
+.scene-wood,
+.scene-pot {
+  fill: var(--wood);
+}
+
+.scene-wood.top {
+  fill: color-mix(in oklab, var(--c-due) 26%, var(--c-surface));
+}
+
+.scene-desk {
+  fill: color-mix(in oklab, var(--c-soft) 22%, var(--c-surface));
+}
+
+.scene-desk.top {
+  fill: color-mix(in oklab, var(--c-soft) 10%, var(--c-surface));
+}
+
+.scene-metal {
+  fill: color-mix(in oklab, var(--c-soft) 34%, var(--c-surface));
+}
+
+.scene-ink {
+  fill: var(--c-ink);
+}
+
+.scene-glass,
+.scene-sky-fill {
+  fill: var(--glass);
+}
+
+.scene-glare {
+  fill: var(--c-surface);
+  opacity: 0.35;
+}
+
+.scene-screen {
+  fill: color-mix(in oklab, var(--c-learning) 45%, var(--c-surface));
+}
+
+.scene-curtain {
+  fill: color-mix(in oklab, var(--tone-6) 30%, var(--c-surface));
+}
+
+.scene-leaf,
+.scene-canopy,
+.scene-bush {
+  fill: color-mix(in oklab, var(--c-mastered) 55%, var(--c-surface));
+}
+
+.scene-mid.scene-canopy,
+.scene-far.scene-canopy {
+  fill: color-mix(in oklab, var(--c-mastered) 40%, var(--c-surface));
+}
+
+.scene-trunk {
+  fill: color-mix(in oklab, var(--c-due) 45%, var(--c-ink) 25%);
+}
+
+.scene-lamp {
+  fill: color-mix(in oklab, var(--c-accent) 70%, var(--c-surface));
+}
+
+.scene-bulb,
+.scene-sun {
+  fill: var(--c-accent);
+}
+
+.scene-cloud {
+  fill: var(--c-surface);
+  opacity: 0.85;
+}
+
+.scene-hill {
+  fill: color-mix(in oklab, var(--c-mastered) 30%, var(--c-surface));
+  stroke: var(--ink-far);
+  stroke-width: 1.5;
+}
+
+.scene-hill.far {
+  fill: color-mix(in oklab, var(--c-mastered) 16%, var(--wall-bottom));
+  stroke: none;
+}
+
+.scene-far.scene-hill {
+  fill: color-mix(in oklab, var(--c-mastered) 40%, var(--c-surface));
+}
+
+.scene-path {
+  fill: color-mix(in oklab, var(--c-due) 20%, var(--c-surface));
+}
+
+.scene-flower {
+  fill: var(--c-lapsed);
+}
+
+.scene-item.t1 {
+  fill: color-mix(in oklab, var(--tone-1) 55%, var(--c-surface));
+}
+
+.scene-item.t2 {
+  fill: color-mix(in oklab, var(--tone-2) 50%, var(--c-surface));
+}
+
+.scene-item.t3 {
+  fill: color-mix(in oklab, var(--tone-3) 50%, var(--c-surface));
+}
+
+.scene-item.t4 {
+  fill: color-mix(in oklab, var(--tone-4) 50%, var(--c-surface));
+}
+
+.scene-item.t5 {
+  fill: color-mix(in oklab, var(--tone-5) 50%, var(--c-surface));
+}
+
+.scene-item.t6 {
+  fill: color-mix(in oklab, var(--tone-6) 50%, var(--c-surface));
+}
+
+.scene-steam {
+  fill: none;
+  stroke: var(--c-soft);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.scene-food {
+  fill: var(--c-surface);
+}
+
+.scene-bowl-red,
+.scene-lantern,
+.scene-menu-card {
+  fill: color-mix(in oklab, var(--c-lapsed) 72%, var(--c-surface));
+}
+
+.scene-noren {
+  fill: color-mix(in oklab, var(--tone-4) 60%, var(--c-surface));
+}
+
+.scene-cloth {
+  fill: color-mix(in oklab, var(--c-paper) 50%, var(--c-surface));
+}
+
+.scene-cloth.top {
+  fill: var(--c-surface);
+}
+
+.scene-fish {
+  fill: color-mix(in oklab, var(--c-due) 40%, var(--c-surface));
+}
+
+.scene-basket {
+  fill: color-mix(in oklab, var(--c-due) 35%, var(--c-surface));
+}
+
+.scene-tea {
+  fill: color-mix(in oklab, var(--c-mastered) 30%, var(--c-surface));
+}
+
+.scene-sofa {
+  fill: color-mix(in oklab, var(--tone-4) 32%, var(--c-surface));
+}
+
+.scene-seat {
+  fill: color-mix(in oklab, var(--c-soft) 40%, var(--c-surface));
+  stroke: var(--ink-far);
+  stroke-width: 1.5;
+}
+
+.scene-cabin {
+  fill: color-mix(in oklab, var(--c-soft) 28%, var(--c-surface));
+}
+
+.scene-dash {
+  fill: #3a3633;
+}
+
+.scene-road {
+  fill: color-mix(in oklab, var(--c-soft) 45%, var(--c-surface));
+}
+
+.scene-road-line {
+  fill: none;
+  stroke: var(--c-surface);
+  stroke-width: 2;
+}
+
+.scene-skyline,
+.scene-far-city {
+  fill: color-mix(in oklab, var(--c-learning) 22%, var(--wall-bottom));
+}
+
+.scene-building {
+  fill: color-mix(in oklab, var(--c-paper) 40%, var(--c-surface));
+}
+
+.scene-lampshade {
+  fill: var(--c-ink);
+}
+
+.scene-kerb {
+  fill: none;
+  stroke: var(--ink-mid);
+  stroke-width: 3;
+}
+
+.scene-pave-line,
+.scene-tile-line {
+  fill: none;
+  stroke: color-mix(in oklab, var(--c-ink) 12%, transparent);
+  stroke-width: 1;
+}
+
+.scene-route {
+  fill: none;
+  stroke: var(--c-learning);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.scene-stop {
+  fill: var(--c-surface);
+}
+
+.scene-stop.here {
+  fill: var(--c-accent);
+}
+
+.scene-safety {
+  fill: var(--c-accent);
+}
+
+.scene-blackboard,
+.scene-chalk {
+  fill: #2f4a3b;
+}
+
+.scene-chalk-text {
+  fill: #f6f3ea;
+  font-weight: 700;
+}
+
+.scene-chalk-text.small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.scene-chalk-line {
+  fill: none;
+  stroke: #f6f3ea;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.scene-chart-a {
+  fill: none;
+  stroke: var(--c-learning);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene-cross {
+  fill: var(--c-lapsed);
+}
+
+.scene-far-ink {
+  fill: var(--ink-far);
+}
+
+.scene-board {
+  fill: var(--c-surface);
+}
+
+.scene-board.blue,
+.scene-awning.blue {
+  fill: color-mix(in oklab, var(--c-learning) 30%, var(--c-surface));
+}
+
+.scene-awning {
+  fill: color-mix(in oklab, var(--c-lapsed) 26%, var(--c-surface));
+}
+
+.scene-sign {
+  fill: var(--c-ink);
+  font-weight: 700;
+}
+
+.scene-sign.small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.scene-sign.light {
+  fill: #fff8ec;
+}
+
+/* People */
+.scene-shadow {
+  fill: color-mix(in oklab, var(--c-ink) 14%, transparent);
+}
+
+.scene-spot {
+  fill: color-mix(in oklab, var(--c-accent) 70%, transparent);
+  stroke: var(--c-ink);
+  stroke-width: 1.5;
+}
+
+.scene-person path,
+.scene-person circle,
+.scene-person ellipse,
+.scene-person rect {
+  stroke: var(--c-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.scene-person .scene-shadow,
+.scene-person .scene-cheek,
+.scene-person .scene-glint,
+.scene-person .scene-hair-fill,
+.scene-person .scene-tongue,
+.scene-person .scene-eye {
+  stroke: none;
+}
+
+.scene-skin {
+  fill: var(--skin);
+}
+
+.scene-top {
+  fill: color-mix(in oklab, var(--top) 52%, var(--c-surface));
+}
+
+.scene-legs {
+  fill: #4a4c5c;
+}
+
+.scene-shoe {
+  fill: #2a2523;
+}
+
+.scene-person .scene-sleeve-outline {
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 15;
+}
+
+.scene-person .scene-sleeve {
+  fill: none;
+  stroke: color-mix(in oklab, var(--top) 52%, var(--c-surface));
+  stroke-width: 11;
+}
+
+.scene-hair,
+.scene-hair-fill {
+  fill: var(--hair);
+}
+
+.scene-person .scene-hair-outline {
+  fill: none;
+  stroke-width: 4;
+}
+
+.scene-cap {
+  fill: color-mix(in oklab, var(--top) 70%, var(--c-surface));
+}
+
+.scene-eye,
+.scene-person .scene-mouth {
+  fill: #2a2523;
+}
+
+.scene-glint {
+  fill: #fff;
+}
+
+.scene-tongue {
+  fill: #e07a78;
+}
+
+.scene-cheek {
+  fill: #ef7f7a;
+  opacity: 0.32;
+}
+
+.scene-person .scene-nose,
+.scene-person .scene-lip,
+.scene-person .scene-brow path {
+  fill: none;
+  stroke: #2a2523;
+  stroke-width: 1.6;
+}
+
+.scene-person .scene-glasses circle,
+.scene-person .scene-glasses path {
+  fill: none;
+  stroke: #2a2523;
+  stroke-width: 1.5;
+}
+
+/* Gestures and nods ease in; nothing else moves on its own. */
+.scene-arm,
+.scene-head-group {
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The cut-in to the thing being talked about. */
+.scene-closeup {
+  animation: scene-cut 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.scene-closeup-card {
+  fill: var(--c-surface);
+  stroke: var(--c-ink);
+  stroke-width: 2;
+}
+
+.scene-closeup-word {
+  fill: var(--c-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.scene-closeup-reading {
+  fill: var(--c-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+@keyframes scene-cut {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.scene-art.still .scene-arm,
+.scene-art.still .scene-head-group,
+.scene-art.still .scene-closeup {
+  transition: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-arm,
+  .scene-head-group,
+  .scene-closeup {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Things drawn in a close-up (pa paper, pk ink, pr red, pg green, pb blue, py yellow, pw wood, pl line). */
+.scene-closeup .pa,
+.scene-closeup .pk,
+.scene-closeup .pr,
+.scene-closeup .pg,
+.scene-closeup .pb,
+.scene-closeup .py,
+.scene-closeup .pw,
+.scene-closeup .pl {
+  stroke: var(--c-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.pa {
+  fill: var(--c-surface);
+}
+
+.pk {
+  fill: var(--c-ink);
+}
+
+.pr {
+  fill: color-mix(in oklab, var(--c-lapsed) 65%, var(--c-surface));
+}
+
+.pg {
+  fill: color-mix(in oklab, var(--c-mastered) 50%, var(--c-surface));
+}
+
+.pb {
+  fill: color-mix(in oklab, var(--c-learning) 40%, var(--c-surface));
+}
+
+.pb.dark {
+  fill: color-mix(in oklab, var(--c-learning) 75%, var(--c-ink));
+}
+
+.py {
+  fill: color-mix(in oklab, var(--c-accent) 80%, var(--c-surface));
+}
+
+.pw {
+  fill: color-mix(in oklab, var(--c-due) 55%, var(--c-ink) 20%);
+}
+
+.scene-closeup .pl {
+  fill: none;
+}
+
+.scene-closeup .pl.soft {
+  stroke: var(--c-soft);
+  stroke-width: 1.6;
+}
+
+.scene-closeup .pl.thick {
+  stroke-width: 3.2;
+}
+
+.scene-closeup .pl.dash {
+  stroke-dasharray: 3 3;
+}
+
+.scene-closeup .pl.red {
+  stroke: var(--c-lapsed);
+}
+
+.scene-closeup .pl.blue {
+  stroke: var(--c-learning);
+}
+
+/* The karaoke caption under the picture. */
+.scene-stage {
+  display: grid;
+  gap: 8px;
+}
+
+.scene-caption {
+  margin: 0;
+  min-height: 2.2em;
+  text-align: center;
+  font-size: clamp(1.15rem, 1rem + 1vw, 1.5rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.scene-caption.with-readings {
+  min-height: 3.1em;
+  line-height: 2;
+}
+
+.scene-caption rt {
+  font-family: var(--font-mono);
+  font-size: 0.5em;
+  color: var(--c-soft);
+}
+
+.cap-char {
+  color: color-mix(in oklab, var(--c-ink) 38%, var(--c-surface));
+}
+
+.cap-char.said,
+.cap-char.now {
+  color: var(--c-ink);
+}
+
+.cap-char.now {
+  text-decoration: underline 3px;
+  text-underline-offset: 6px;
+}
+
+.cap-char.t1 {
+  color: var(--tone-1);
+}
+
+.cap-char.t2 {
+  color: var(--tone-2);
+}
+
+.cap-char.t3 {
+  color: var(--tone-3);
+}
+
+.cap-char.t4 {
+  color: var(--tone-4);
+}
+
+.cap-char.t5 {
+  color: var(--tone-5);
+}
+
+.cap-char.t6 {
+  color: var(--tone-6);
+}
+
+.cap-mark {
+  color: var(--c-soft);
+}
