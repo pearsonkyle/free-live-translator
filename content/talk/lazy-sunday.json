@@ -1,0 +1,161 @@
+{
+  "id": "lazy-sunday",
+  "title": {
+    "en": "A lazy Sunday",
+    "zh": "轻松的星期天"
+  },
+  "partner": {
+    "en": "Friend",
+    "zh": "朋友"
+  },
+  "goal": "Plan a relaxed Sunday with a friend, with doubled verbs like 休息休息 and 散散步.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u11",
+  "order": 41,
+  "start": "start",
+  "nodes": {
+    "start": {
+      "buddy": {
+        "text": "今天天气真好！你想做什么？",
+        "translation": "The weather's lovely today! What do you feel like doing?",
+        "expression": "smile"
+      },
+      "hint": "Take it easy: 我想在家休息休息 (wǒ xiǎng zài jiā xiūxi xiūxi). Or a walk: 我们去公园散散步吧 (wǒmen qù gōngyuán sàn sàn bù ba).",
+      "intents": [
+        {
+          "id": "rest",
+          "accept": [
+            "我想在家休息休息",
+            "在家休息休息",
+            "休息休息",
+            "我想休息一下",
+            "在家休息",
+            "我想在家躺着"
+          ],
+          "next": "rest",
+          "model": "我想在家休息休息。",
+          "modelTranslation": "I'd like to rest a bit at home."
+        },
+        {
+          "id": "walk",
+          "accept": [
+            "我们去公园散散步吧",
+            "去公园散散步吧",
+            "去散散步吧",
+            "散散步",
+            "我们去散步吧",
+            "去公园走走"
+          ],
+          "next": "walk",
+          "model": "我们去公园散散步吧。",
+          "modelTranslation": "Let's go for a little walk in the park."
+        }
+      ]
+    },
+    "rest": {
+      "buddy": {
+        "text": "在家做什么？看看书，听听音乐？",
+        "translation": "Doing what at home? Reading a bit, listening to some music?",
+        "expression": "curious"
+      },
+      "hint": "Say what you'll do: 看看杂志，听听音乐 (kànkan zázhì, tīngting yīnyuè).",
+      "intents": [
+        {
+          "id": "home-plans",
+          "accept": [
+            "看看杂志，听听音乐",
+            "看看书，听听音乐",
+            "看看杂志",
+            "听听音乐",
+            "看看电视",
+            "躺着看看书"
+          ],
+          "next": "later",
+          "model": "看看杂志，听听音乐。",
+          "modelTranslation": "Flick through a magazine, listen to some music."
+        }
+      ]
+    },
+    "later": {
+      "buddy": {
+        "text": "听起来不错！那下午我们去市场逛逛，好不好？",
+        "translation": "Sounds good! Then shall we have a wander round the market this afternoon?",
+        "expression": "curious"
+      },
+      "hint": "Sure: 好啊，去逛逛 (hǎo a, qù guàngguang).",
+      "intents": [
+        {
+          "id": "ok",
+          "accept": ["好啊，去逛逛", "去逛逛吧", "好啊", "好的", "行", "没问题"],
+          "next": "bye-market",
+          "model": "好啊，去逛逛。",
+          "modelTranslation": "Sure, let's have a wander."
+        }
+      ]
+    },
+    "walk": {
+      "buddy": {
+        "text": "好主意！散步以后，我们去哪儿吃饭？",
+        "translation": "Good idea! After our walk, where shall we eat?",
+        "expression": "curious"
+      },
+      "hint": "Suggest trying somewhere: 去那家新饭馆尝尝吧 (qù nà jiā xīn fànguǎn chángchang ba).",
+      "intents": [
+        {
+          "id": "new-place",
+          "accept": [
+            "去那家新饭馆尝尝吧",
+            "去新饭馆尝尝吧",
+            "去那家新饭馆",
+            "我们去尝尝那家新饭馆",
+            "去吃饺子吧",
+            "随便"
+          ],
+          "next": "food",
+          "model": "去那家新饭馆尝尝吧。",
+          "modelTranslation": "Let's go and try that new restaurant."
+        }
+      ]
+    },
+    "food": {
+      "buddy": {
+        "text": "听说那家的菜个个都好吃！你想吃什么？",
+        "translation": "I hear every dish there is good! What do you feel like?",
+        "expression": "smile"
+      },
+      "hint": "Anything: 我什么都想尝尝 (wǒ shénme dōu xiǎng chángchang).",
+      "intents": [
+        {
+          "id": "anything",
+          "accept": [
+            "我什么都想尝尝",
+            "什么都想尝尝",
+            "我什么都吃",
+            "都可以",
+            "我想吃饺子",
+            "我想吃鱼"
+          ],
+          "next": "bye-food",
+          "model": "我什么都想尝尝。",
+          "modelTranslation": "I want to try a bit of everything."
+        }
+      ]
+    },
+    "bye-market": {
+      "buddy": {
+        "text": "好，那下午见！今天好好放松放松。",
+        "translation": "OK, see you this afternoon! Have a really relaxing day.",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "bye-food": {
+      "buddy": {
+        "text": "那我们慢慢走过去吧！",
+        "translation": "Then let's stroll over there!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "intro",
+  "title": { "en": "Introductions", "zh": "自我介绍" },
+  "partner": { "en": "Classmate", "zh": "同学" },
+  "goal": "Say hello, give your name and say whether you are a student.",
+  "lang": "zh-Hans",
+  "unit": "hsk1-u1",
+  "order": 1,
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "buddy": { "text": "你好！", "translation": "Hello!", "expression": "smile" },
+      "hint": "Say hello back: 你好 nǐ hǎo.",
+      "intents": [
+        {
+          "id": "hello",
+          "accept": ["你好", "您好", "你好你好", "嗨"],
+          "next": "name",
+          "model": "你好！",
+          "modelTranslation": "Hello!"
+        }
+      ]
+    },
+    "name": {
+      "buddy": {
+        "text": "我叫小林。你叫什么名字？",
+        "translation": "I'm Xiaolin. What's your name?"
+      },
+      "hint": "Give your name: 我叫… wǒ jiào… (I'm called…).",
+      "intents": [
+        {
+          "id": "name",
+          "accept": ["我叫{name}", "我是{name}", "我的名字是{name}", "我的名字叫{name}"],
+          "next": "student",
+          "model": "我叫大卫。",
+          "modelTranslation": "I'm called David."
+        }
+      ]
+    },
+    "student": {
+      "buddy": {
+        "text": "你好，{name}！你是学生吗？",
+        "translation": "Hi, {name}! Are you a student?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 是 shì. No: 不是 bú shì.",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": ["是", "是的", "我是学生", "是，我是学生", "对"],
+          "next": "teacher",
+          "model": "是，我是学生。",
+          "modelTranslation": "Yes, I'm a student."
+        },
+        {
+          "id": "no",
+          "accept": ["不是", "我不是学生", "我是老师", "不是，我是老师", "不是，我不是学生"],
+          "next": "notstudent",
+          "model": "不是，我不是学生。",
+          "modelTranslation": "No, I'm not a student."
+        }
+      ]
+    },
+    "teacher": {
+      "buddy": {
+        "text": "我也是学生。她是我的老师，王老师。",
+        "translation": "I'm a student too. She is my teacher, Teacher Wang.",
+        "expression": "smile"
+      },
+      "hint": "Greet the teacher: 王老师好 Wáng lǎoshī hǎo.",
+      "intents": [
+        {
+          "id": "greet-teacher",
+          "accept": ["王老师好", "老师好", "王老师，你好", "你好", "您好"],
+          "next": "thanks",
+          "model": "王老师好！",
+          "modelTranslation": "Hello, Teacher Wang!"
+        }
+      ]
+    },
+    "notstudent": {
+      "buddy": {
+        "text": "是吗？你是老师吗？",
+        "translation": "Really? Are you a teacher?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 是 shì. No: 不是 bú shì.",
+      "intents": [
+        {
+          "id": "teacher-yes",
+          "accept": ["是", "是的", "我是老师", "是，我是老师", "对"],
+          "next": "thanks",
+          "model": "是，我是老师。",
+          "modelTranslation": "Yes, I'm a teacher."
+        },
+        {
+          "id": "teacher-no",
+          "accept": ["不是", "我不是老师", "不是，我不是老师"],
+          "next": "thanks",
+          "model": "不是。",
+          "modelTranslation": "No."
+        }
+      ]
+    },
+    "thanks": {
+      "buddy": {
+        "text": "谢谢你！再见！",
+        "translation": "Thank you! Goodbye!",
+        "expression": "smile"
+      },
+      "hint": "Say goodbye: 再见 zàijiàn, or answer the thanks: 不客气 bú kèqi.",
+      "intents": [
+        {
+          "id": "bye",
+          "accept": ["再见", "谢谢，再见", "不客气，再见", "不客气", "拜拜"],
+          "next": "end",
+          "model": "不客气，再见！",
+          "modelTranslation": "You're welcome, goodbye!"
+        }
+      ]
+    },
+    "end": {
+      "buddy": { "text": "再见，{name}！", "translation": "Bye, {name}!", "expression": "smile" },
+      "end": true
+    }
+  }
+}

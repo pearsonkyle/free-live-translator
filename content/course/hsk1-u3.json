@@ -1,0 +1,232 @@
+{
+  "id": "hsk1-u3",
+  "label": "U3",
+  "title": "Food and drink",
+  "zh": "吃",
+  "level": "hsk1",
+  "tracks": ["mandarin"],
+  "summary": "Eating and drinking, 想 and 要, ordering, and cups of tea.",
+  "lessons": [
+    {
+      "id": "hsk1-u3-l1",
+      "title": "Eating and drinking",
+      "lang": "zh-Hans",
+      "why": "Food is at the heart of Chinese life. 吃 and 喝 will get you fed.",
+      "words": [
+        {
+          "word": "吃",
+          "pinyin": "chi1",
+          "gloss": "to eat"
+        },
+        {
+          "word": "喝",
+          "pinyin": "he1",
+          "gloss": "to drink"
+        },
+        {
+          "word": "茶",
+          "pinyin": "cha2",
+          "gloss": "tea"
+        },
+        {
+          "word": "咖啡",
+          "pinyin": "ka1 fei1",
+          "gloss": "coffee"
+        },
+        {
+          "word": "水",
+          "pinyin": "shui3",
+          "gloss": "water"
+        },
+        {
+          "word": "米饭",
+          "traditional": "米飯",
+          "pinyin": "mi3 fan4",
+          "gloss": "cooked rice"
+        },
+        {
+          "word": "想",
+          "pinyin": "xiang3",
+          "gloss": "would like to; to think"
+        },
+        {
+          "word": "要",
+          "pinyin": "yao4",
+          "gloss": "to want"
+        }
+      ],
+      "grammar": {
+        "title": "想 and 要",
+        "pattern": "我想喝茶 · 我要米饭",
+        "body": "想 before a verb is 'would like to', soft and polite: 我想喝茶 'I'd like some tea'. 要 is 'want', more direct and common when ordering: 我要米饭 'I'll have rice'.",
+        "examples": [
+          {
+            "zh": "我想喝咖啡。",
+            "en": "I'd like a coffee."
+          },
+          {
+            "zh": "你要吃什么？",
+            "en": "What will you have to eat?"
+          },
+          {
+            "zh": "我要米饭。",
+            "en": "I'll have rice."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "吃"
+        },
+        {
+          "type": "meaning",
+          "word": "喝"
+        },
+        {
+          "type": "hanzi",
+          "word": "咖啡"
+        },
+        {
+          "type": "match",
+          "words": ["茶", "水", "米饭", "咖啡"]
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "想", "喝", "茶"],
+          "translation": "I'd like some tea."
+        },
+        {
+          "type": "fill",
+          "sentence": "你要__什么？",
+          "choices": ["吃", "茶", "米饭"],
+          "answer": "吃",
+          "translation": "What will you have to eat?"
+        },
+        {
+          "type": "listen",
+          "word": "水"
+        },
+        {
+          "type": "type",
+          "word": "茶"
+        },
+        {
+          "type": "reading",
+          "word": "米饭"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u3-l2",
+      "title": "Ordering",
+      "lang": "zh-Hans",
+      "why": "Ordering in a café or a restaurant: asking for something, asking the price, and saying it was good.",
+      "words": [
+        {
+          "word": "杯",
+          "pinyin": "bei1",
+          "gloss": "cup (measure word)"
+        },
+        {
+          "word": "那",
+          "pinyin": "na4",
+          "gloss": "that"
+        },
+        {
+          "word": "请",
+          "traditional": "請",
+          "pinyin": "qing3",
+          "gloss": "please"
+        },
+        {
+          "word": "苹果",
+          "traditional": "蘋果",
+          "pinyin": "ping2 guo3",
+          "gloss": "apple"
+        },
+        {
+          "word": "好吃",
+          "pinyin": "hao3 chi1",
+          "gloss": "tasty"
+        },
+        {
+          "word": "服务员",
+          "traditional": "服務員",
+          "pinyin": "fu2 wu4 yuan2",
+          "gloss": "waiter; waitress"
+        },
+        {
+          "word": "多少钱",
+          "traditional": "多少錢",
+          "pinyin": "duo1 shao5 qian2",
+          "gloss": "how much (money)"
+        }
+      ],
+      "grammar": {
+        "title": "Cups of tea",
+        "pattern": "一杯茶 · 两杯咖啡",
+        "body": "Drinks are counted in cups: 一杯茶 'a cup of tea', 两杯咖啡 'two coffees'. To order, 我要… is enough. Ask the price with 多少钱.",
+        "examples": [
+          {
+            "zh": "服务员，我要两杯咖啡。",
+            "en": "Two coffees, please."
+          },
+          {
+            "zh": "一杯茶多少钱？",
+            "en": "How much is a cup of tea?"
+          },
+          {
+            "zh": "这个很好吃！",
+            "en": "This is delicious!"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "杯"
+        },
+        {
+          "type": "meaning",
+          "word": "好吃"
+        },
+        {
+          "type": "hanzi",
+          "word": "服务员"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "要", "两", "杯", "咖啡"],
+          "translation": "I'd like two coffees."
+        },
+        {
+          "type": "fill",
+          "sentence": "一__茶多少钱？",
+          "choices": ["杯", "个", "口"],
+          "answer": "杯",
+          "translation": "How much is a cup of tea?"
+        },
+        {
+          "type": "choice",
+          "prompt": "Who do you call to order in a restaurant?",
+          "choices": ["服务员", "老师", "朋友"],
+          "answer": "服务员"
+        },
+        {
+          "type": "match",
+          "words": ["这", "那", "请", "苹果"]
+        },
+        {
+          "type": "type",
+          "word": "杯"
+        },
+        {
+          "type": "listen",
+          "word": "苹果"
+        }
+      ],
+      "story": "hsk1-cafe"
+    }
+  ]
+}

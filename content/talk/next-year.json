@@ -1,0 +1,170 @@
+{
+  "id": "next-year",
+  "title": { "en": "Next year's plans", "zh": "明年的打算" },
+  "partner": { "en": "Friend", "zh": "朋友" },
+  "goal": "Talk about your plans and hopes for next year, give your opinion, and wish each other luck.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u12",
+  "order": 42,
+  "start": "start",
+  "nodes": {
+    "start": {
+      "buddy": {
+        "text": "快到年底了！明年你有什么打算？",
+        "translation": "It's nearly the end of the year! What are your plans for next year?",
+        "expression": "curious"
+      },
+      "hint": "A plan: 我打算继续学汉语 (wǒ dǎsuan jìxù xué Hànyǔ). A hope: 我希望去中国旅行 (wǒ xīwàng qù Zhōngguó lǚxíng).",
+      "intents": [
+        {
+          "id": "study",
+          "accept": [
+            "我打算继续学汉语",
+            "继续学汉语",
+            "我想继续学汉语",
+            "我决定继续学汉语",
+            "学汉语"
+          ],
+          "next": "study",
+          "model": "我打算继续学汉语。",
+          "modelTranslation": "I'm planning to keep learning Chinese."
+        },
+        {
+          "id": "travel",
+          "accept": [
+            "我希望去中国旅行",
+            "我想去中国旅行",
+            "去中国旅行",
+            "我打算去中国",
+            "我希望能去中国"
+          ],
+          "next": "travel",
+          "model": "我希望去中国旅行。",
+          "modelTranslation": "I hope to travel to China."
+        }
+      ]
+    },
+    "study": {
+      "buddy": {
+        "text": "真不错！你觉得学汉语难吗？",
+        "translation": "That's great! Do you think learning Chinese is hard?",
+        "expression": "curious"
+      },
+      "hint": "Your view: 我觉得不太难 (wǒ juéde bú tài nán), or 我觉得有点儿难 (wǒ juéde yǒudiǎnr nán).",
+      "intents": [
+        {
+          "id": "easy",
+          "accept": ["我觉得不太难", "不太难", "我觉得不难", "不难", "我并不觉得难", "还可以"],
+          "next": "goal",
+          "model": "我觉得不太难。",
+          "modelTranslation": "I don't think it's too hard."
+        },
+        {
+          "id": "hard",
+          "accept": ["我觉得有点儿难", "有点儿难", "我觉得很难", "很难", "汉字很难"],
+          "next": "hard",
+          "model": "我觉得有点儿难。",
+          "modelTranslation": "I think it's a bit hard."
+        }
+      ]
+    },
+    "hard": {
+      "buddy": {
+        "text": "我认为只要坚持，就会越来越好的。",
+        "translation": "I believe that as long as you keep at it, it'll get better and better.",
+        "expression": "smile"
+      },
+      "hint": "Agree: 我同意 (wǒ tóngyì), or 你说得对 (nǐ shuō de duì).",
+      "intents": [
+        {
+          "id": "agree",
+          "accept": ["我同意", "同意", "你说得对", "你说得确实对", "我也这么认为", "对"],
+          "next": "goal",
+          "model": "我同意。",
+          "modelTranslation": "I agree."
+        }
+      ]
+    },
+    "goal": {
+      "buddy": {
+        "text": "那你明年的目标是什么？",
+        "translation": "So what's your goal for next year?",
+        "expression": "curious"
+      },
+      "hint": "我的目标是通过HSK四级 (wǒ de mùbiāo shì tōngguò HSK sì jí).",
+      "intents": [
+        {
+          "id": "goal",
+          "accept": [
+            "我的目标是通过HSK四级",
+            "通过HSK四级",
+            "我想通过HSK四级",
+            "我的目标是说好汉语",
+            "说好汉语",
+            "通过考试"
+          ],
+          "next": "bye-study",
+          "model": "我的目标是通过HSK四级。",
+          "modelTranslation": "My goal is to pass HSK 4."
+        }
+      ]
+    },
+    "travel": {
+      "buddy": {
+        "text": "去中国？你打算什么时候去？",
+        "translation": "To China? When are you planning to go?",
+        "expression": "curious"
+      },
+      "hint": "A time: 我打算夏天去 (wǒ dǎsuan xiàtiān qù). With a condition: 要是有时间，我就夏天去 (yàoshi yǒu shíjiān, wǒ jiù xiàtiān qù).",
+      "intents": [
+        {
+          "id": "when",
+          "accept": [
+            "我打算夏天去",
+            "夏天去",
+            "要是有时间，我就夏天去",
+            "要是有时间就夏天去",
+            "我打算年底去",
+            "年底去"
+          ],
+          "next": "where",
+          "model": "要是有时间，我就夏天去。",
+          "modelTranslation": "If I have time, I'll go in the summer."
+        }
+      ]
+    },
+    "where": {
+      "buddy": {
+        "text": "夏天会很热，你要多带点儿水！你想去哪儿？",
+        "translation": "It'll be hot in summer, so take plenty of water! Where do you want to go?",
+        "expression": "concern"
+      },
+      "hint": "A place: 我想去北京看看 (wǒ xiǎng qù Běijīng kànkan).",
+      "intents": [
+        {
+          "id": "place",
+          "accept": ["我想去北京看看", "我想去北京", "去北京", "北京", "我想去长城看看", "去长城"],
+          "next": "bye-travel",
+          "model": "我想去北京看看。",
+          "modelTranslation": "I'd like to go and see Beijing."
+        }
+      ]
+    },
+    "bye-study": {
+      "buddy": {
+        "text": "你肯定会成功的！祝你明年考试顺利！",
+        "translation": "You'll definitely make it! Good luck with your exam next year!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "bye-travel": {
+      "buddy": {
+        "text": "太好了！祝你一路平安！",
+        "translation": "Great! Have a safe trip!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

@@ -1,13 +1,14 @@
+import { deviceOffline } from '../lib/online';
 import { parseMtRequest } from '../lib/validate';
 import type { CacheLike } from '../models/downloader';
 import { modelBytes, parseMtManifest, type MtManifest } from '../models/mtManifest';
+import { MT_CACHE_NAME as CACHE_NAME } from './cache';
 import { createManifestFetch } from './modelFetch';
 import { createOfflineTranslator, type Translate } from './offline';
 import { TranslationQueue } from './queue';
 import type { ChineseTarget } from './target';
 import type { Direction, MtResponse } from './types';
 
-const CACHE_NAME = 'mt-models-v1';
 const MANIFEST_NAME = 'manifest.json';
 const PROGRESS_INTERVAL_MS = 100;
 
@@ -54,6 +55,12 @@ async function openCache(): Promise<Cache | null> {
 /** Network first so new deployments are picked up; cached copy when offline. */
 async function loadManifest(baseUrl: string, cache: Cache | null): Promise<MtManifest> {
   const url = baseUrl + MANIFEST_NAME;
+  if (deviceOffline()) {
+    const cached = await cache?.match(url);
+    if (cached) {
+      return parseMtManifest(await cached.json());
+    }
+  }
   try {
     const response = await fetch(url, { cache: 'no-cache' });
     if (!response.ok) {

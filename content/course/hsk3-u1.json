@@ -1,0 +1,245 @@
+{
+  "id": "hsk3-u1",
+  "label": "U1",
+  "title": "At home",
+  "zh": "搬家",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "The 把 sentence: doing something to a definite thing, for moving house, tidying up and chores.",
+  "lessons": [
+    {
+      "id": "hsk3-u1-l1",
+      "title": "Put it there",
+      "lang": "zh-Hans",
+      "why": "Moving in, you tell friends where every box goes: 'put it on the shelf', 'hang it here'. Chinese says that with 把.",
+      "words": [
+        { "word": "把", "pinyin": "ba3", "gloss": "(puts a definite object before the verb)" },
+        { "word": "搬", "pinyin": "ban1", "gloss": "to move (something heavy); to carry" },
+        { "word": "搬家", "pinyin": "ban1 jia1", "gloss": "to move house" },
+        { "word": "箱子", "pinyin": "xiang1 zi5", "gloss": "box; suitcase" },
+        { "word": "沙发", "traditional": "沙發", "pinyin": "sha1 fa1", "gloss": "sofa" },
+        { "word": "书架", "traditional": "書架", "pinyin": "shu1 jia4", "gloss": "bookshelf" },
+        { "word": "家具", "pinyin": "jia1 ju4", "gloss": "furniture" },
+        { "word": "上面", "pinyin": "shang4 mian4", "gloss": "on top; above" },
+        { "word": "里面", "traditional": "裡面", "pinyin": "li3 mian4", "gloss": "inside" },
+        { "word": "放到", "pinyin": "fang4 dao4", "gloss": "to put (in or on)" },
+        { "word": "挂", "traditional": "掛", "pinyin": "gua4", "gloss": "to hang" }
+      ],
+      "grammar": {
+        "title": "Doing something to a thing: 把",
+        "pattern": "Subject + 把 + object + verb + 在/到 + place",
+        "body": "把 brings the object in front of the verb, so the sentence says what you do to that thing and where it ends up: 我把书放在桌子上 'I put the book on the table'. The object is a particular thing both speakers know about: this box, my coat. When a verb like 放 or 挂 is followed by 在 or 到 and a place, the object can't come after the verb, so 把 is the normal way to say it: not ✗我放书在桌子上.",
+        "examples": [
+          { "zh": "我把书放在桌子上了。", "en": "I put the book on the table." },
+          { "zh": "请把衣服挂在这儿。", "en": "Please hang the clothes here." },
+          { "zh": "你把箱子放到哪儿了？", "en": "Where did you put the box?" }
+        ]
+      },
+      "exercises": [
+        { "type": "meaning", "word": "搬家" },
+        { "type": "hanzi", "word": "沙发", "distractors": ["头发", "出发", "发现"] },
+        { "type": "tone", "syllable": "ba3", "char": "把" },
+        {
+          "type": "order",
+          "tiles": ["我", "把", "书", "放在", "书架", "上"],
+          "translation": "I put the books on the bookshelf."
+        },
+        { "type": "listen", "word": "书架", "distractors": ["书包", "书店", "读书"] },
+        { "type": "type", "word": "箱子" },
+        {
+          "type": "fill",
+          "sentence": "请__箱子放在门口。",
+          "choices": ["把", "在", "给"],
+          "answer": "把",
+          "translation": "Please put the box by the door."
+        },
+        { "type": "match", "words": ["沙发", "书架", "箱子", "家具"] },
+        { "type": "reading", "word": "上面" },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is correct?",
+          "choices": ["我把书放在桌子上。", "我放书在桌子上。", "我书把放在桌子上。"],
+          "answer": "我把书放在桌子上。",
+          "explain": "With 放在 + place, the object can't follow the verb. 把 brings it in front: 把书放在桌子上."
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "把", "大衣", "挂在", "哪儿", "了"],
+          "translation": "Where did you hang your coat?"
+        },
+        { "type": "speak", "word": "搬家" }
+      ]
+    },
+    {
+      "id": "hsk3-u1-l2",
+      "title": "Tidy up",
+      "lang": "zh-Hans",
+      "why": "Chores are things you do to things: clean the room, shut the window, throw out the rubbish. Shared flats run on these sentences.",
+      "words": [
+        { "word": "整理", "pinyin": "zheng3 li3", "gloss": "to tidy up; to sort out" },
+        {
+          "word": "打扫",
+          "traditional": "打掃",
+          "pinyin": "da3 sao3",
+          "gloss": "to clean; to sweep"
+        },
+        { "word": "乱", "traditional": "亂", "pinyin": "luan4", "gloss": "messy; in a mess" },
+        { "word": "整齐", "traditional": "整齊", "pinyin": "zheng3 qi2", "gloss": "neat; tidy" },
+        { "word": "垃圾", "pinyin": "la1 ji1", "gloss": "rubbish; trash" },
+        { "word": "扔", "pinyin": "reng1", "gloss": "to throw; to throw away" },
+        { "word": "窗户", "traditional": "窗戶", "pinyin": "chuang1 hu5", "gloss": "window" },
+        { "word": "厨房", "traditional": "廚房", "pinyin": "chu2 fang2", "gloss": "kitchen" },
+        {
+          "word": "卫生间",
+          "traditional": "衛生間",
+          "pinyin": "wei4 sheng1 jian1",
+          "gloss": "bathroom; toilet"
+        },
+        { "word": "冰箱", "pinyin": "bing1 xiang1", "gloss": "fridge" }
+      ],
+      "grammar": {
+        "title": "把 needs something after the verb",
+        "pattern": "把 + object + verb + result / direction / place / 了",
+        "body": "The verb in a 把 sentence can't stand alone: something must follow it to say what happened to the thing, such as a result (干净, 完, 上), a direction, a place, or at least 了. 我把饭吃了 'I ate the food (it's gone)' is fine, but ✗我把饭吃 is not a sentence. That is why 把 fits chores so well: the room ends up clean, the door ends up shut.",
+        "examples": [
+          { "zh": "我把房间打扫干净了。", "en": "I've cleaned the room." },
+          { "zh": "请把门关上。", "en": "Please shut the door." },
+          { "zh": "他把作业写完了。", "en": "He's finished his homework." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "When to use 把",
+          "body": "Use 把 when you do something to a particular thing and it changes or moves: it gets cleaned, finished, thrown away or put somewhere.\n\nVerbs that don't act on a thing, like 喜欢, 知道, 觉得, 是 and 有, never take 把: say 我喜欢这个沙发, not ✗我把这个沙发喜欢.",
+          "examples": [
+            { "zh": "我把垃圾扔了。", "en": "I threw the rubbish out." },
+            { "zh": "我喜欢这个沙发。", "en": "I like this sofa." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "乱" },
+        { "type": "hanzi", "word": "窗户", "distractors": ["床", "房间", "门口"] },
+        {
+          "type": "order",
+          "tiles": ["请", "把", "门", "关上"],
+          "translation": "Please shut the door."
+        },
+        { "type": "listen", "word": "打扫", "distractors": ["打算", "打开", "打车"] },
+        { "type": "type", "word": "冰箱" },
+        {
+          "type": "fill",
+          "sentence": "我把房间打扫__了。",
+          "choices": ["干净", "脏", "乱"],
+          "answer": "干净",
+          "translation": "I've cleaned the room."
+        },
+        { "type": "tone", "syllable": "luan4", "char": "乱" },
+        { "type": "match", "words": ["厨房", "卫生间", "冰箱", "垃圾"] },
+        { "type": "reading", "word": "整理" },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is wrong?",
+          "choices": ["我把饭吃了。", "我把饭吃。", "我把饭吃完了。"],
+          "answer": "我把饭吃。",
+          "explain": "The verb after 把 needs something more: 了, a result like 完, a place or a direction."
+        },
+        {
+          "type": "fill",
+          "sentence": "你的房间太__了，快整理一下！",
+          "choices": ["乱", "整齐", "干净"],
+          "answer": "乱",
+          "translation": "Your room is so messy, tidy it up!"
+        },
+        { "type": "speak", "word": "整齐" }
+      ]
+    },
+    {
+      "id": "hsk3-u1-l3",
+      "title": "Moving day",
+      "lang": "zh-Hans",
+      "why": "Moving in means boxes up the stairs, a landlord, keys and things that don't work yet: 'don't put it there', 'I didn't bring the key'.",
+      "words": [
+        { "word": "上去", "pinyin": "shang4 qu4", "gloss": "to go up; up (away from the speaker)" },
+        {
+          "word": "下来",
+          "traditional": "下來",
+          "pinyin": "xia4 lai5",
+          "gloss": "to come down; down (towards the speaker)"
+        },
+        { "word": "房东", "traditional": "房東", "pinyin": "fang2 dong1", "gloss": "landlord" },
+        { "word": "房租", "pinyin": "fang2 zu1", "gloss": "rent" },
+        { "word": "钥匙", "traditional": "鑰匙", "pinyin": "yao4 shi5", "gloss": "key" },
+        { "word": "电梯", "traditional": "電梯", "pinyin": "dian4 ti1", "gloss": "lift; elevator" },
+        {
+          "word": "空调",
+          "traditional": "空調",
+          "pinyin": "kong1 tiao2",
+          "gloss": "air conditioner"
+        },
+        { "word": "修", "pinyin": "xiu1", "gloss": "to repair; to fix" },
+        {
+          "word": "安装",
+          "traditional": "安裝",
+          "pinyin": "an1 zhuang1",
+          "gloss": "to install; to put in"
+        }
+      ],
+      "grammar": {
+        "title": "没把, 别把, 要把",
+        "pattern": "Subject + 没 / 别 / 要 / 能 + 把 + object + verb + …",
+        "body": "Negatives and helping verbs such as 没, 别, 不要, 要, 能 and 应该 go before 把, not before the verb: 我没把钥匙带来 'I didn't bring the key', 别把箱子放在这儿 'don't put the box here'. Use 没 for something that didn't happen, and 别 or 不要 to tell someone not to do it. With 没, leave out the 了 but keep the result: 我没把空调关掉.",
+        "examples": [
+          { "zh": "我没把空调关掉。", "en": "I didn't switch off the air conditioner." },
+          { "zh": "别把箱子放在电梯里。", "en": "Don't leave the boxes in the lift." },
+          { "zh": "房东要把空调修好。", "en": "The landlord is going to fix the air conditioner." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Up and down: 上去, 下来",
+          "body": "上去 and 下来 after a verb show which way something moves: 搬上去 'carry up', 拿下来 'bring down'. 来 means towards the speaker and 去 away from them.\n\nIn a 把 sentence they are the 'something more' after the verb.",
+          "examples": [
+            { "zh": "我们把沙发搬上去吧。", "en": "Let's carry the sofa up." },
+            { "zh": "你把衣服拿下来吧。", "en": "Bring the clothes down." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "安装" },
+        { "type": "hanzi", "word": "钥匙", "distractors": ["药水", "问题", "要求"] },
+        { "type": "listen", "word": "房租", "distractors": ["房东", "房子", "出租"] },
+        {
+          "type": "order",
+          "tiles": ["我", "没", "把", "钥匙", "带来"],
+          "translation": "I didn't bring the key."
+        },
+        { "type": "tone", "syllable": "xiu1", "char": "修" },
+        { "type": "type", "word": "空调" },
+        {
+          "type": "fill",
+          "sentence": "别__门关上，太热了。",
+          "choices": ["把", "给", "在"],
+          "answer": "把",
+          "translation": "Don't shut the door, it's too hot."
+        },
+        { "type": "match", "words": ["房东", "房租", "电梯", "钥匙"] },
+        { "type": "reading", "word": "电梯" },
+        {
+          "type": "choice",
+          "prompt": "Where does 没 go in a 把 sentence?",
+          "zh": "我没把作业带来。",
+          "choices": ["Before 把", "Right before the verb", "At the end"],
+          "answer": "Before 把"
+        },
+        {
+          "type": "order",
+          "tiles": ["我们", "把", "箱子", "搬", "上去", "吧"],
+          "translation": "Let's carry the boxes up."
+        },
+        { "type": "speak", "word": "钥匙" }
+      ],
+      "story": "hsk3-moving"
+    }
+  ]
+}

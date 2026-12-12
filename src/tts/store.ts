@@ -1,3 +1,4 @@
+import { deviceOffline } from '../lib/online';
 import type { CacheLike } from '../models/downloader';
 import { parseTtsManifest, TTS_MANIFEST_NAME, type TtsManifest } from './manifest';
 
@@ -29,6 +30,12 @@ export async function loadTtsManifest(
   fetchFn: typeof fetch = fetch,
 ): Promise<TtsManifest> {
   const url = baseUrl + TTS_MANIFEST_NAME;
+  if (deviceOffline()) {
+    const cached = await cache?.match(url);
+    if (cached) {
+      return parseTtsManifest(await cached.json());
+    }
+  }
   try {
     const response = await fetchFn(url, { cache: 'no-cache' });
     if (!response.ok) {

@@ -1,0 +1,230 @@
+{
+  "id": "hsk1-u4",
+  "label": "U4",
+  "title": "At work",
+  "zh": "工作",
+  "level": "hsk1",
+  "tracks": ["mandarin"],
+  "summary": "Work words, where you work with 在, clock times, and a busy day.",
+  "lessons": [
+    {
+      "id": "hsk1-u4-l1",
+      "title": "At work",
+      "lang": "zh-Hans",
+      "why": "'What do you do?' is the second question after your name. These words let you answer it.",
+      "words": [
+        {
+          "word": "工作",
+          "pinyin": "gong1 zuo4",
+          "gloss": "to work; job"
+        },
+        {
+          "word": "公司",
+          "pinyin": "gong1 si1",
+          "gloss": "company"
+        },
+        {
+          "word": "老板",
+          "traditional": "老闆",
+          "pinyin": "lao3 ban3",
+          "gloss": "boss"
+        },
+        {
+          "word": "同事",
+          "pinyin": "tong2 shi4",
+          "gloss": "colleague"
+        },
+        {
+          "word": "上班",
+          "pinyin": "shang4 ban1",
+          "gloss": "to go to work"
+        },
+        {
+          "word": "下班",
+          "pinyin": "xia4 ban1",
+          "gloss": "to finish work"
+        },
+        {
+          "word": "忙",
+          "pinyin": "mang2",
+          "gloss": "busy"
+        },
+        {
+          "word": "电脑",
+          "traditional": "電腦",
+          "pinyin": "dian4 nao3",
+          "gloss": "computer"
+        }
+      ],
+      "grammar": {
+        "title": "Where you work: 在 + place + 工作",
+        "pattern": "我在公司工作。",
+        "body": "在 'at' comes before the place, and the place comes before the verb: 我在公司工作 'I work at a company'. Ask with 哪儿 'where': 你在哪儿工作？",
+        "examples": [
+          {
+            "zh": "我在公司工作。",
+            "en": "I work at a company."
+          },
+          {
+            "zh": "你在哪儿工作？",
+            "en": "Where do you work?"
+          },
+          {
+            "zh": "我很忙。",
+            "en": "I'm very busy."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "工作"
+        },
+        {
+          "type": "hanzi",
+          "word": "公司",
+          "distractors": ["工作", "同事", "上班"]
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "在", "公司", "工作"],
+          "translation": "I work at a company."
+        },
+        {
+          "type": "listen",
+          "word": "上班",
+          "distractors": ["下班", "同事", "公司"]
+        },
+        {
+          "type": "type",
+          "word": "电脑"
+        },
+        {
+          "type": "match",
+          "words": ["老板", "同事", "忙", "电脑"]
+        },
+        {
+          "type": "reading",
+          "word": "上班"
+        },
+        {
+          "type": "fill",
+          "sentence": "我__公司工作。",
+          "choices": ["在", "是", "有"],
+          "answer": "在",
+          "translation": "I work at a company."
+        },
+        {
+          "type": "speak",
+          "word": "工作"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u4-l2",
+      "title": "A busy day",
+      "lang": "zh-Hans",
+      "why": "Talk about your working day: when you start, when you finish, and how busy you are.",
+      "words": [
+        {
+          "word": "开会",
+          "traditional": "開會",
+          "pinyin": "kai1 hui4",
+          "gloss": "to have a meeting"
+        },
+        {
+          "word": "点",
+          "traditional": "點",
+          "pinyin": "dian3",
+          "gloss": "o'clock"
+        },
+        {
+          "word": "今天",
+          "pinyin": "jin1 tian1",
+          "gloss": "today"
+        },
+        {
+          "word": "明天",
+          "pinyin": "ming2 tian1",
+          "gloss": "tomorrow"
+        },
+        {
+          "word": "累",
+          "pinyin": "lei4",
+          "gloss": "tired"
+        },
+        {
+          "word": "办公室",
+          "traditional": "辦公室",
+          "pinyin": "ban4 gong1 shi4",
+          "gloss": "office"
+        }
+      ],
+      "grammar": {
+        "title": "What time? 几点",
+        "pattern": "你几点上班？ — 九点。",
+        "body": "Clock times use 点: 九点 'nine o'clock', 五点半 'half past five'. The time comes before the verb: 我九点上班 'I start work at nine'. 今天 and 明天 go near the front too.",
+        "examples": [
+          {
+            "zh": "你几点上班？",
+            "en": "What time do you start work?"
+          },
+          {
+            "zh": "我九点上班，五点下班。",
+            "en": "I start at nine and finish at five."
+          },
+          {
+            "zh": "明天我要开会。",
+            "en": "Tomorrow I have a meeting."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "开会"
+        },
+        {
+          "type": "meaning",
+          "word": "累"
+        },
+        {
+          "type": "hanzi",
+          "word": "办公室"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "九", "点", "上班"],
+          "translation": "I start work at nine."
+        },
+        {
+          "type": "fill",
+          "sentence": "你__点下班？",
+          "choices": ["几", "什么", "多少"],
+          "answer": "几",
+          "translation": "What time do you finish work?"
+        },
+        {
+          "type": "match",
+          "words": ["今天", "明天", "累", "开会"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Where does the time go in 我九点上班?",
+          "zh": "我九点上班",
+          "choices": ["Before the verb", "After the verb", "At the end"],
+          "answer": "Before the verb"
+        },
+        {
+          "type": "type",
+          "word": "今天"
+        },
+        {
+          "type": "listen",
+          "word": "开会"
+        }
+      ],
+      "story": "hsk1-work"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "homework-done",
+  "title": { "en": "Finished the homework?", "zh": "作业写完了吗" },
+  "partner": { "en": "Classmate", "zh": "同学" },
+  "goal": "Tell a classmate whether you've finished the homework and understood it, with 完 and 懂.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u3",
+  "order": 33,
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "buddy": {
+        "text": "{name}，你的作业写完了吗？",
+        "translation": "{name}, have you finished your homework?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 写完了 (xiě wán le). Not yet: 还没写完 (hái méi xiě wán).",
+      "intents": [
+        {
+          "id": "done",
+          "accept": ["写完了", "我写完了", "已经写完了", "我已经写完了", "完了", "做完了"],
+          "next": "last",
+          "model": "我已经写完了。",
+          "modelTranslation": "I've already finished it."
+        },
+        {
+          "id": "notyet",
+          "accept": ["还没写完", "没写完", "我还没写完", "还没有", "还没", "没有"],
+          "next": "howmuch",
+          "model": "我还没写完。",
+          "modelTranslation": "I haven't finished it yet."
+        }
+      ]
+    },
+    "last": {
+      "buddy": {
+        "text": "太好了！最后一道题你看懂了吗？",
+        "translation": "Great! Did you understand the last question?"
+      },
+      "hint": "Yes: 看懂了 (kàn dǒng le). No: 没看懂 (méi kàn dǒng).",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": ["看懂了", "我看懂了", "懂了", "我懂了", "看懂了，不难"],
+          "next": "explain",
+          "model": "看懂了。",
+          "modelTranslation": "Yes, I understood it."
+        },
+        {
+          "id": "no",
+          "accept": ["没看懂", "我没看懂", "没懂", "我也没看懂", "不懂"],
+          "next": "teacher",
+          "model": "没看懂。",
+          "modelTranslation": "No, I didn't understand it."
+        }
+      ]
+    },
+    "explain": {
+      "buddy": {
+        "text": "你能给我说说吗？我听了老师的话，可是没听懂。",
+        "translation": "Can you explain it to me? I listened to the teacher, but I didn't understand."
+      },
+      "hint": "Sure: 好，我给你说说 (hǎo, wǒ gěi nǐ shuōshuo).",
+      "intents": [
+        {
+          "id": "sure",
+          "accept": ["好", "好的", "好，我给你说说", "没问题", "可以", "我给你说说"],
+          "next": "thanks",
+          "model": "好，我给你说说。",
+          "modelTranslation": "OK, I'll talk you through it."
+        }
+      ]
+    },
+    "teacher": {
+      "buddy": {
+        "text": "我也没看懂。我们明天问问老师吧。",
+        "translation": "I didn't either. Let's ask the teacher tomorrow.",
+        "expression": "concern"
+      },
+      "hint": "Agree: 好，明天问老师 (hǎo, míngtiān wèn lǎoshī).",
+      "intents": [
+        {
+          "id": "ok",
+          "accept": ["好", "好的", "好，明天问老师", "好吧", "我们明天问老师"],
+          "next": "tomorrow",
+          "model": "好，明天问老师。",
+          "modelTranslation": "OK, let's ask the teacher tomorrow."
+        }
+      ]
+    },
+    "howmuch": {
+      "buddy": {
+        "text": "还有多少没写完？",
+        "translation": "How much is left?"
+      },
+      "hint": "Say how many questions: 还有两道题 (hái yǒu liǎng dào tí).",
+      "intents": [
+        {
+          "id": "left",
+          "accept": [
+            "还有两道题",
+            "还有{number}道题",
+            "两道题",
+            "还有一道题",
+            "还有很多",
+            "还有一点儿"
+          ],
+          "next": "help",
+          "model": "还有两道题。",
+          "modelTranslation": "Two more questions."
+        }
+      ]
+    },
+    "help": {
+      "buddy": {
+        "text": "我已经写完了，我可以帮你。你哪道题没看懂？",
+        "translation": "I've finished, so I can help you. Which question didn't you understand?",
+        "expression": "smile"
+      },
+      "hint": "Say which: 最后一道题 (zuìhòu yí dào tí).",
+      "intents": [
+        {
+          "id": "which",
+          "accept": ["最后一道题", "最后那道题", "第{number}道题", "最后一道", "都没看懂"],
+          "next": "easy",
+          "model": "最后一道题。",
+          "modelTranslation": "The last one."
+        }
+      ]
+    },
+    "thanks": {
+      "buddy": {
+        "text": "谢谢你！现在我听懂了。",
+        "translation": "Thank you! Now I get it.",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "tomorrow": {
+      "buddy": {
+        "text": "好，那我们明天见！",
+        "translation": "OK, see you tomorrow then!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "easy": {
+      "buddy": {
+        "text": "没问题，那道题不难。来，我给你说说！",
+        "translation": "No problem, that one isn't hard. Come on, I'll talk you through it!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

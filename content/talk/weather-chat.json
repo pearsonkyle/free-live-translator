@@ -1,0 +1,130 @@
+{
+  "id": "weather-chat",
+  "title": {
+    "en": "Cold today, isn't it?",
+    "zh": "今天真冷"
+  },
+  "partner": {
+    "en": "Neighbour",
+    "zh": "邻居"
+  },
+  "goal": "Make small talk about the cold, the snow that's coming, and the seasons you like.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u3",
+  "order": 23,
+  "start": "cold",
+  "nodes": {
+    "cold": {
+      "buddy": {
+        "text": "早上好！今天真冷！你冷吗？",
+        "translation": "Good morning! It's really cold today! Are you cold?",
+        "expression": "curious"
+      },
+      "hint": "Cold: 我很冷 wǒ hěn lěng. Not cold: 我不冷 wǒ bù lěng.",
+      "intents": [
+        {
+          "id": "cold",
+          "accept": ["我很冷", "很冷", "冷", "太冷了", "我冷", "是，我很冷", "有点儿冷"],
+          "next": "dress",
+          "model": "我很冷！",
+          "modelTranslation": "I'm very cold!"
+        },
+        {
+          "id": "not-cold",
+          "accept": ["我不冷", "不冷", "还好", "不太冷", "我不太冷"],
+          "next": "north",
+          "model": "我不冷。",
+          "modelTranslation": "I'm not cold."
+        }
+      ]
+    },
+    "dress": {
+      "buddy": {
+        "text": "外边零下五度，出门要多穿衣服。",
+        "translation": "It's minus five outside. Wear lots of layers when you go out.",
+        "expression": "concern"
+      },
+      "hint": "Thank them: 好的，谢谢 hǎo de, xièxie.",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": ["好的，谢谢", "谢谢", "好的", "好", "谢谢你", "知道了"],
+          "next": "snow",
+          "model": "好的，谢谢！",
+          "modelTranslation": "OK, thanks!"
+        }
+      ]
+    },
+    "north": {
+      "buddy": {
+        "text": "你不冷？你是北方人吧？",
+        "translation": "You're not cold? You must be from the north!",
+        "expression": "curious"
+      },
+      "hint": "I'm used to it: 我习惯了 wǒ xíguàn le.",
+      "intents": [
+        {
+          "id": "used",
+          "accept": [
+            "我习惯了",
+            "习惯了",
+            "我是北方人",
+            "是，我是北方人",
+            "对",
+            "对，我习惯了",
+            "我是北方人，我习惯了"
+          ],
+          "next": "snow",
+          "model": "我是北方人，我习惯了。",
+          "modelTranslation": "I'm from the north. I'm used to it."
+        }
+      ]
+    },
+    "snow": {
+      "buddy": {
+        "text": "听说明天要下雪了。你喜欢冬天吗？",
+        "translation": "I hear it's going to snow tomorrow. Do you like winter?"
+      },
+      "hint": "I like winter: 我喜欢冬天. I don't: 我不喜欢冬天，我喜欢夏天.",
+      "intents": [
+        {
+          "id": "like",
+          "accept": ["我喜欢冬天", "喜欢", "我喜欢", "很喜欢", "我很喜欢冬天", "我喜欢下雪"],
+          "next": "play",
+          "model": "我很喜欢冬天！",
+          "modelTranslation": "I love winter!"
+        },
+        {
+          "id": "dislike",
+          "accept": [
+            "我不喜欢冬天",
+            "不喜欢",
+            "我不喜欢",
+            "我喜欢夏天",
+            "我不喜欢冬天，我喜欢夏天",
+            "我喜欢春天"
+          ],
+          "next": "spring",
+          "model": "我不喜欢冬天，我喜欢夏天。",
+          "modelTranslation": "I don't like winter. I like summer."
+        }
+      ]
+    },
+    "play": {
+      "buddy": {
+        "text": "我也喜欢！下雪了我们一起出去玩儿吧！",
+        "translation": "Me too! When it snows, let's go out and play!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "spring": {
+      "buddy": {
+        "text": "没关系，春天快到了，天快暖和了！",
+        "translation": "Never mind, spring is nearly here. It'll soon be warm!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

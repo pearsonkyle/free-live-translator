@@ -11,9 +11,19 @@ const PORT = 4173;
 const URL = `http://localhost:${String(PORT)}/free-live-translator/`;
 const SENTENCE = 'Hello, where is the train station?';
 
+// Its own process group, so stopping it also stops the server npx started.
 const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
   stdio: 'ignore',
+  detached: true,
 });
+
+function stopPreview() {
+  try {
+    process.kill(-preview.pid, 'SIGTERM');
+  } catch {
+    // already gone
+  }
+}
 
 async function waitForServer() {
   for (let attempt = 0; attempt < 50; attempt++) {
@@ -175,6 +185,6 @@ try {
   console.error(error);
 } finally {
   await browser?.close();
-  preview.kill();
+  stopPreview();
 }
 process.exit(failed ? 1 : 0);

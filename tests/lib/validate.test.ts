@@ -119,6 +119,7 @@ describe('parseWorkerResponse', () => {
       type: 'speech',
       active: true,
     });
+    expect(parseWorkerResponse({ type: 'flushed' })).toEqual({ type: 'flushed' });
     expect(parseWorkerResponse({ type: 'error', message: 'boom' })).toEqual({
       type: 'error',
       message: 'boom',

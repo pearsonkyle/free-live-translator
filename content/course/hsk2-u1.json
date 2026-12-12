@@ -1,0 +1,475 @@
+{
+  "id": "hsk2-u1",
+  "label": "U1",
+  "title": "Have you been?",
+  "zh": "去过",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Travel and places you have been: V + 过 for experiences, 没 + V + 过, 过 or 了, and counting times with 次.",
+  "lessons": [
+    {
+      "id": "hsk2-u1-l1",
+      "title": "Places you've been",
+      "lang": "zh-Hans",
+      "why": "'Have you been to…?' is one of the first questions people ask a visitor. V + 过 lets you ask it and answer it.",
+      "words": [
+        {
+          "word": "旅游",
+          "traditional": "旅遊",
+          "pinyin": "lv3 you2",
+          "gloss": "to travel; tourism"
+        },
+        {
+          "word": "出国",
+          "traditional": "出國",
+          "pinyin": "chu1 guo2",
+          "gloss": "to go abroad"
+        },
+        {
+          "word": "海",
+          "pinyin": "hai3",
+          "gloss": "sea"
+        },
+        {
+          "word": "海边",
+          "traditional": "海邊",
+          "pinyin": "hai3 bian1",
+          "gloss": "seaside; beach"
+        },
+        {
+          "word": "南方",
+          "pinyin": "nan2 fang1",
+          "gloss": "the south (of China)"
+        },
+        {
+          "word": "北方",
+          "pinyin": "bei3 fang1",
+          "gloss": "the north (of China)"
+        },
+        {
+          "word": "听说",
+          "traditional": "聽說",
+          "pinyin": "ting1 shuo1",
+          "gloss": "to hear (that); people say"
+        },
+        {
+          "word": "有意思",
+          "pinyin": "you3 yi4 si5",
+          "gloss": "interesting; fun"
+        },
+        {
+          "word": "船",
+          "pinyin": "chuan2",
+          "gloss": "boat; ship"
+        }
+      ],
+      "grammar": {
+        "title": "Have you ever? V + 过",
+        "pattern": "我去过北京。 · 你去过海边吗？",
+        "body": "过 right after a verb says you have done something at least once, some time before now: 我去过北京 'I've been to Beijing'. It is about experience, not about one particular trip, so you often hear it with 以前 'before'. Ask with 吗 at the end: 你去过海边吗？ In this use 过 is said lightly, in the neutral tone: qùguo.",
+        "examples": [
+          {
+            "zh": "我去过北京。",
+            "en": "I've been to Beijing."
+          },
+          {
+            "zh": "你去过海边吗？",
+            "en": "Have you ever been to the seaside?"
+          },
+          {
+            "zh": "我以前坐过船。",
+            "en": "I've been on a boat before."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Going travelling: 去 + place + 旅游",
+          "body": "To say where you travel, put the place between 去 and 旅游: 我想去南方旅游 'I'd like to travel in the south'.\n\n听说 'I hear' starts a sentence with news from someone else: 听说海边很有意思 'I hear the seaside is fun'.",
+          "examples": [
+            {
+              "zh": "我想去南方旅游。",
+              "en": "I'd like to travel in the south."
+            },
+            {
+              "zh": "听说海边很有意思。",
+              "en": "I hear the seaside is fun."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "旅游"
+        },
+        {
+          "type": "hanzi",
+          "word": "海边",
+          "distractors": ["旁边", "那边", "南方"]
+        },
+        {
+          "type": "choice",
+          "prompt": "What does 过 add in this sentence?",
+          "zh": "我去过北京。",
+          "choices": ["I have been there at least once", "I am there now", "I will go there soon"],
+          "answer": "I have been there at least once"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "以前", "去过", "南方"],
+          "translation": "I've been to the south before."
+        },
+        {
+          "type": "listen",
+          "word": "旅游",
+          "distractors": ["有用", "路口", "有意思"]
+        },
+        {
+          "type": "tone",
+          "syllable": "hai3",
+          "char": "海"
+        },
+        {
+          "type": "fill",
+          "sentence": "我以前坐__船。",
+          "choices": ["过", "着", "在"],
+          "answer": "过",
+          "translation": "I've been on a boat before."
+        },
+        {
+          "type": "match",
+          "words": ["海", "南方", "北方", "听说"]
+        },
+        {
+          "type": "reading",
+          "word": "海边"
+        },
+        {
+          "type": "fill",
+          "sentence": "听说那个地方很__。",
+          "choices": ["有意思", "以前", "旅游"],
+          "answer": "有意思",
+          "translation": "I hear that place is interesting."
+        },
+        {
+          "type": "type",
+          "word": "出国"
+        },
+        {
+          "type": "speak",
+          "word": "有意思"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u1-l2",
+      "title": "Never been",
+      "lang": "zh-Hans",
+      "why": "Half the answers to 'Have you ever…?' are 'not yet'. Here you say it, and see how 过 differs from 了.",
+      "words": [
+        {
+          "word": "饺子",
+          "traditional": "餃子",
+          "pinyin": "jiao3 zi5",
+          "gloss": "dumplings"
+        },
+        {
+          "word": "中餐",
+          "pinyin": "zhong1 can1",
+          "gloss": "Chinese food"
+        },
+        {
+          "word": "西餐",
+          "pinyin": "xi1 can1",
+          "gloss": "Western food"
+        },
+        {
+          "word": "鱼",
+          "traditional": "魚",
+          "pinyin": "yu2",
+          "gloss": "fish"
+        },
+        {
+          "word": "动物",
+          "traditional": "動物",
+          "pinyin": "dong4 wu4",
+          "gloss": "animal"
+        },
+        {
+          "word": "动物园",
+          "traditional": "動物園",
+          "pinyin": "dong4 wu4 yuan2",
+          "gloss": "zoo"
+        },
+        {
+          "word": "游客",
+          "traditional": "遊客",
+          "pinyin": "you2 ke4",
+          "gloss": "tourist"
+        },
+        {
+          "word": "机会",
+          "traditional": "機會",
+          "pinyin": "ji1 hui4",
+          "gloss": "chance; opportunity"
+        },
+        {
+          "word": "一定",
+          "pinyin": "yi1 ding4",
+          "gloss": "certainly; definitely"
+        }
+      ],
+      "grammar": {
+        "title": "Never: 没 + V + 过, and 过 or 了",
+        "pattern": "我没吃过饺子。 · 我昨天吃了饺子。",
+        "body": "To say you have never done something, put 没 (or 没有) before the verb and keep 过: 我没吃过饺子 'I've never had dumplings'. Never use 不 here. 了 is different: it reports that something happened, often at a known time: 我昨天吃了饺子 'I had dumplings yesterday'. The negative of 了 drops it (我昨天没吃饺子), but the negative of 过 keeps 过.",
+        "examples": [
+          {
+            "zh": "我没吃过饺子。",
+            "en": "I've never had dumplings."
+          },
+          {
+            "zh": "他昨天去了动物园。",
+            "en": "He went to the zoo yesterday."
+          },
+          {
+            "zh": "以后有机会，我一定去。",
+            "en": "When I get the chance, I'll definitely go."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "机会"
+        },
+        {
+          "type": "hanzi",
+          "word": "饺子",
+          "distractors": ["包子", "桌子", "孩子"]
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "没", "吃过", "西餐"],
+          "translation": "I've never had Western food."
+        },
+        {
+          "type": "fill",
+          "sentence": "我__吃过中餐。",
+          "choices": ["没", "不", "别"],
+          "answer": "没",
+          "translation": "I've never had Chinese food."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which one says 'I've never eaten fish'?",
+          "choices": ["我没吃过鱼。", "我不吃过鱼。", "我没吃了鱼。"],
+          "answer": "我没吃过鱼。"
+        },
+        {
+          "type": "listen",
+          "word": "动物园",
+          "distractors": ["动物", "动作", "公司"]
+        },
+        {
+          "type": "fill",
+          "sentence": "我还没去__动物园。",
+          "choices": ["过", "了", "着"],
+          "answer": "过",
+          "translation": "I haven't been to the zoo yet."
+        },
+        {
+          "type": "match",
+          "words": ["中餐", "西餐", "游客", "动物"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence tells you when it happened?",
+          "choices": ["他昨天去了动物园。", "他去过动物园。"],
+          "answer": "他昨天去了动物园。",
+          "explain": "了 reports one event, here yesterday. 过 only says he has been there at some time."
+        },
+        {
+          "type": "reading",
+          "word": "一定"
+        },
+        {
+          "type": "type",
+          "word": "动物"
+        },
+        {
+          "type": "order",
+          "tiles": ["以后", "有", "机会", "我", "一定", "去"],
+          "translation": "When I get the chance, I'll definitely go."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u1-l3",
+      "title": "How many times?",
+      "lang": "zh-Hans",
+      "why": "Count your trips: 'I've been twice', 'I've seen it three times'. 次 and 遍 count actions, not things.",
+      "words": [
+        {
+          "word": "长城",
+          "traditional": "長城",
+          "pinyin": "chang2 cheng2",
+          "gloss": "the Great Wall"
+        },
+        {
+          "word": "爬",
+          "pinyin": "pa2",
+          "gloss": "to climb"
+        },
+        {
+          "word": "爬山",
+          "pinyin": "pa2 shan1",
+          "gloss": "to climb a mountain; to go hiking"
+        },
+        {
+          "word": "公园",
+          "traditional": "公園",
+          "pinyin": "gong1 yuan2",
+          "gloss": "park"
+        },
+        {
+          "word": "照相",
+          "pinyin": "zhao4 xiang4",
+          "gloss": "to take photos"
+        },
+        {
+          "word": "照片",
+          "pinyin": "zhao4 pian4",
+          "gloss": "photo"
+        },
+        {
+          "word": "酒店",
+          "pinyin": "jiu3 dian4",
+          "gloss": "hotel"
+        },
+        {
+          "word": "护照",
+          "traditional": "護照",
+          "pinyin": "hu4 zhao4",
+          "gloss": "passport"
+        },
+        {
+          "word": "回国",
+          "traditional": "回國",
+          "pinyin": "hui2 guo2",
+          "gloss": "to go back to one's country"
+        },
+        {
+          "word": "遍",
+          "pinyin": "bian4",
+          "gloss": "time (once through, start to finish)"
+        }
+      ],
+      "grammar": {
+        "title": "How many times: 次 and 遍",
+        "pattern": "我去过两次长城。 · 我见过他一次。",
+        "body": "次 counts how many times something happens. It comes after the verb and 过 (or 了): 我去过两次 'I've been twice'. With a thing as the object, the count goes before it: 我吃过三次饺子. With a person (他, 你) it goes after: 我见过他一次. With a place either order works: 去过两次北京 or 去过北京两次. Ask with 几次. 遍 is like 次 but means once through, from start to finish: 这个电影我看过三遍.",
+        "examples": [
+          {
+            "zh": "我去过两次长城。",
+            "en": "I've been to the Great Wall twice."
+          },
+          {
+            "zh": "你去过几次北京？",
+            "en": "How many times have you been to Beijing?"
+          },
+          {
+            "zh": "这个电影我看过三遍。",
+            "en": "I've seen this film three times."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "过 inside 爬山 and 照相",
+          "body": "Some verbs are a verb and its object together: 爬山 'climb + mountain', 照相 'take + picture', 出国 'leave + country'. 过 and the count go after the verb part, in the middle: 我爬过两次山, not 我爬山过两次.",
+          "examples": [
+            {
+              "zh": "我爬过两次山。",
+              "en": "I've been hiking twice."
+            },
+            {
+              "zh": "你出过国吗？",
+              "en": "Have you ever been abroad?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "护照"
+        },
+        {
+          "type": "hanzi",
+          "word": "照片",
+          "distractors": ["照相", "护照", "门票"]
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "爬过", "三次", "长城"],
+          "translation": "I've climbed the Great Wall three times."
+        },
+        {
+          "type": "fill",
+          "sentence": "你去过__次海边？",
+          "choices": ["几", "什么", "哪"],
+          "answer": "几",
+          "translation": "How many times have you been to the seaside?"
+        },
+        {
+          "type": "fill",
+          "sentence": "这本书我看过两__。",
+          "choices": ["遍", "个", "本"],
+          "answer": "遍",
+          "translation": "I've read this book twice."
+        },
+        {
+          "type": "choice",
+          "prompt": "Where does 一次 go with a person?",
+          "zh": "我见过他一次。",
+          "choices": [
+            "After the person: 见过他一次",
+            "Before the person: 见过一次他",
+            "Before the verb: 一次见过他"
+          ],
+          "answer": "After the person: 见过他一次"
+        },
+        {
+          "type": "listen",
+          "word": "公园",
+          "distractors": ["公司", "动物园", "工作"]
+        },
+        {
+          "type": "tone",
+          "syllable": "bian4",
+          "char": "遍"
+        },
+        {
+          "type": "match",
+          "words": ["长城", "公园", "酒店", "回国", "照相"]
+        },
+        {
+          "type": "type",
+          "word": "照片"
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "出过", "国", "吗"],
+          "translation": "Have you ever been abroad?"
+        },
+        {
+          "type": "speak",
+          "word": "长城"
+        }
+      ],
+      "story": "hsk2-travel"
+    }
+  ]
+}

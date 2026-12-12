@@ -1,0 +1,280 @@
+{
+  "id": "hsk2-u3",
+  "label": "U3",
+  "title": "Weather and change",
+  "zh": "天气",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Weather and seasons: 了 for a new situation, 要…了 and 快…了 for what's about to happen, and 不…了 for 'not any more'.",
+  "lessons": [
+    {
+      "id": "hsk2-u3-l1",
+      "title": "What's the weather like?",
+      "lang": "zh-Hans",
+      "why": "Weather is the easiest small talk there is. 了 at the end of a sentence tells people what has just changed: it's raining, it's cleared up.",
+      "words": [
+        {
+          "word": "怎么样",
+          "traditional": "怎麼樣",
+          "pinyin": "zen3 me5 yang4",
+          "gloss": "how (is it)?; how about?"
+        },
+        { "word": "晴", "pinyin": "qing2", "gloss": "sunny; clear" },
+        { "word": "阴", "traditional": "陰", "pinyin": "yin1", "gloss": "overcast; cloudy" },
+        {
+          "word": "多云",
+          "traditional": "多雲",
+          "pinyin": "duo1 yun2",
+          "gloss": "cloudy (in forecasts)"
+        },
+        { "word": "太阳", "traditional": "太陽", "pinyin": "tai4 yang5", "gloss": "sun" },
+        { "word": "雪", "pinyin": "xue3", "gloss": "snow" },
+        { "word": "下雪", "pinyin": "xia4 xue3", "gloss": "to snow" },
+        { "word": "变", "traditional": "變", "pinyin": "bian4", "gloss": "to change; to become" },
+        { "word": "空气", "traditional": "空氣", "pinyin": "kong1 qi4", "gloss": "air" },
+        { "word": "出门", "traditional": "出門", "pinyin": "chu1 men2", "gloss": "to go out" }
+      ],
+      "grammar": {
+        "title": "了 at the end: something has changed",
+        "pattern": "下雨了。 · 天冷了。 · 我不去了。",
+        "body": "了 at the end of a sentence can mark a new situation, something that is true now and wasn't before: 下雨了 'it's (started) raining', 天冷了 'it's got cold'. After an adjective it means 'has become': 天晴了 'it's cleared up'. After a plan it means you've changed your mind: 我不去了 'I'm not going after all'.",
+        "examples": [
+          { "zh": "下雪了！", "en": "It's snowing!" },
+          { "zh": "天晴了，我们出门吧。", "en": "It's cleared up. Let's go out." },
+          { "zh": "下雨了，我不去了。", "en": "It's raining, so I'm not going after all." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Asking about the weather",
+          "body": "天气怎么样？ asks 'what's the weather like?'. 怎么样 also asks for an opinion: 这个怎么样？ 'how about this one?'. Weather forecasts say 晴 'sunny', 阴 'overcast' and 多云 'cloudy'.",
+          "examples": [
+            { "zh": "今天天气怎么样？", "en": "What's the weather like today?" },
+            { "zh": "今天多云，没有太阳。", "en": "It's cloudy today, there's no sun." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "晴" },
+        { "type": "hanzi", "word": "晴", "distractors": ["请", "明", "晚"] },
+        {
+          "type": "choice",
+          "prompt": "What does 了 say here?",
+          "zh": "天冷了。",
+          "choices": [
+            "It has got cold: a change",
+            "It was cold yesterday",
+            "It will be cold tomorrow"
+          ],
+          "answer": "It has got cold: a change"
+        },
+        {
+          "type": "order",
+          "tiles": ["下雨", "了", "我", "不", "去", "了"],
+          "translation": "It's raining, so I'm not going after all."
+        },
+        {
+          "type": "fill",
+          "sentence": "__雪了！",
+          "choices": ["下", "上", "开"],
+          "answer": "下",
+          "translation": "It's snowing!"
+        },
+        {
+          "type": "fill",
+          "sentence": "北京的空气变好__。",
+          "choices": ["了", "过", "着"],
+          "answer": "了",
+          "translation": "Beijing's air has got better."
+        },
+        { "type": "listen", "word": "下雪", "distractors": ["下午", "下车", "上学"] },
+        { "type": "tone", "syllable": "xue3", "char": "雪" },
+        { "type": "match", "words": ["晴", "阴", "太阳", "空气"] },
+        { "type": "reading", "word": "多云" },
+        { "type": "type", "word": "出门" },
+        { "type": "speak", "word": "怎么样" }
+      ]
+    },
+    {
+      "id": "hsk2-u3-l2",
+      "title": "The seasons",
+      "lang": "zh-Hans",
+      "why": "Spring is coming, the train is about to leave, it's nearly New Year: 要…了 and 快…了 talk about what's just ahead.",
+      "words": [
+        { "word": "春天", "pinyin": "chun1 tian1", "gloss": "spring" },
+        { "word": "夏天", "pinyin": "xia4 tian1", "gloss": "summer" },
+        { "word": "秋天", "pinyin": "qiu1 tian1", "gloss": "autumn" },
+        { "word": "冬天", "pinyin": "dong1 tian1", "gloss": "winter" },
+        { "word": "暖和", "pinyin": "nuan3 huo5", "gloss": "warm (pleasantly)" },
+        {
+          "word": "凉快",
+          "traditional": "涼快",
+          "pinyin": "liang2 kuai5",
+          "gloss": "cool (pleasantly)"
+        },
+        {
+          "word": "春节",
+          "traditional": "春節",
+          "pinyin": "chun1 jie2",
+          "gloss": "Spring Festival (Chinese New Year)"
+        },
+        {
+          "word": "过年",
+          "traditional": "過年",
+          "pinyin": "guo4 nian2",
+          "gloss": "to celebrate the New Year"
+        },
+        { "word": "快要", "pinyin": "kuai4 yao4", "gloss": "about to; soon" },
+        { "word": "就要", "pinyin": "jiu4 yao4", "gloss": "about to (with a time)" }
+      ],
+      "grammar": {
+        "title": "About to happen: 要…了, 快…了",
+        "pattern": "要下雨了。 · 快到春节了。 · 火车就要开了。",
+        "body": "要…了, 快…了 and 快要…了 say something is about to happen: 要下雨了 'it's going to rain', 快到春节了 'it'll soon be Spring Festival'. 快…了 can also take a time or an age: 快十二点了 'it's nearly twelve'. When you give a time, such as 明天, use 就要…了, not 快要…了: 我们明天就要放假了 'our holidays start tomorrow'.",
+        "examples": [
+          { "zh": "要下雨了。", "en": "It's going to rain." },
+          { "zh": "快到春节了！", "en": "It's nearly Spring Festival!" },
+          { "zh": "火车就要开了。", "en": "The train is about to leave." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Spring Festival",
+          "body": "春节 'Spring Festival' is Chinese New Year, in January or February. Celebrating it is 过年, and in the weeks before it everyone says 快过年了! Most people go home to their families.",
+          "examples": [
+            { "zh": "快过年了！", "en": "It's nearly New Year!" },
+            { "zh": "北京的秋天很凉快。", "en": "Autumn in Beijing is nice and cool." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "凉快" },
+        { "type": "hanzi", "word": "冬天", "distractors": ["东边", "今天", "明天"] },
+        {
+          "type": "order",
+          "tiles": ["春天", "快", "到", "了"],
+          "translation": "Spring is almost here."
+        },
+        {
+          "type": "fill",
+          "sentence": "火车__开了。",
+          "choices": ["就要", "正在", "过"],
+          "answer": "就要",
+          "translation": "The train is about to leave."
+        },
+        {
+          "type": "fill",
+          "sentence": "我们明天__放假了。",
+          "choices": ["就要", "快要"],
+          "answer": "就要",
+          "translation": "Our holidays start tomorrow.",
+          "explain": "With a time like 明天, use 就要…了. 快要…了 doesn't take a time."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which one means 'it's going to rain'?",
+          "choices": ["要下雨了。", "下雨了。", "下过雨。"],
+          "answer": "要下雨了。"
+        },
+        { "type": "listen", "word": "春节", "distractors": ["春天", "新年", "生日"] },
+        { "type": "tone", "syllable": "nuan3", "char": "暖" },
+        { "type": "match", "words": ["春天", "夏天", "秋天", "冬天"] },
+        { "type": "reading", "word": "暖和" },
+        { "type": "type", "word": "夏天" },
+        { "type": "speak", "word": "过年" }
+      ]
+    },
+    {
+      "id": "hsk2-u3-l3",
+      "title": "Not any more",
+      "lang": "zh-Hans",
+      "why": "Temperatures, rain that stops, plans you drop: 不…了 says 'not any more', and 越来越 says things keep changing.",
+      "words": [
+        {
+          "word": "气温",
+          "traditional": "氣溫",
+          "pinyin": "qi4 wen1",
+          "gloss": "(air) temperature"
+        },
+        { "word": "温度", "traditional": "溫度", "pinyin": "wen1 du4", "gloss": "temperature" },
+        { "word": "度", "pinyin": "du4", "gloss": "degree (of temperature)" },
+        { "word": "零下", "pinyin": "ling2 xia4", "gloss": "below zero" },
+        { "word": "低", "pinyin": "di1", "gloss": "low" },
+        { "word": "停", "pinyin": "ting2", "gloss": "to stop" },
+        { "word": "带", "traditional": "帶", "pinyin": "dai4", "gloss": "to bring; to take along" },
+        {
+          "word": "习惯",
+          "traditional": "習慣",
+          "pinyin": "xi2 guan4",
+          "gloss": "to be used to; habit"
+        },
+        {
+          "word": "越来越",
+          "traditional": "越來越",
+          "pinyin": "yue4 lai2 yue4",
+          "gloss": "more and more"
+        }
+      ],
+      "grammar": {
+        "title": "Not any more: 不…了, 没有…了",
+        "pattern": "我不冷了。 · 雨停了。 · 没有票了。",
+        "body": "了 at the end also marks a change in a negative sentence. 不…了 means 'not any more': 我不冷了 'I'm not cold any more', 我不出门了 'I'm not going out after all'. 没有…了 means there's none left: 没有票了 'there are no tickets left'. Compare 我不冷, a plain fact, with 我不冷了, a change.",
+        "examples": [
+          { "zh": "我不冷了。", "en": "I'm not cold any more." },
+          { "zh": "太冷了，我不出门了。", "en": "It's too cold. I'm not going out after all." },
+          { "zh": "没有票了。", "en": "There are no tickets left." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "越来越 and temperatures",
+          "body": "越来越 + adjective says something keeps changing: 天越来越冷了 'it's getting colder and colder'. It often ends with 了.\n\nTemperatures are in 度 'degrees': 零下五度 is minus five. 习惯 is 'to be used to': 我习惯了 'I've got used to it'.",
+          "examples": [
+            { "zh": "天越来越冷了。", "en": "It's getting colder and colder." },
+            { "zh": "今天零下五度。", "en": "It's minus five today." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "习惯" },
+        { "type": "hanzi", "word": "低", "distractors": ["你", "他", "住"] },
+        {
+          "type": "order",
+          "tiles": ["我", "不", "冷", "了"],
+          "translation": "I'm not cold any more."
+        },
+        {
+          "type": "fill",
+          "sentence": "外边零下五__。",
+          "choices": ["度", "点", "块"],
+          "answer": "度",
+          "translation": "It's minus five outside."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which one says 'I'm not hungry any more'?",
+          "choices": ["我不饿了。", "我不饿。", "我没饿过。"],
+          "answer": "我不饿了。"
+        },
+        {
+          "type": "fill",
+          "sentence": "雨__了，我们出门吧。",
+          "choices": ["停", "开", "带"],
+          "answer": "停",
+          "translation": "The rain has stopped. Let's go out."
+        },
+        {
+          "type": "order",
+          "tiles": ["天", "越来越", "冷", "了"],
+          "translation": "It's getting colder and colder."
+        },
+        { "type": "listen", "word": "气温", "distractors": ["汽车", "起床", "温度"] },
+        { "type": "tone", "syllable": "ting2", "char": "停" },
+        { "type": "match", "words": ["低", "带", "零下", "习惯"] },
+        { "type": "reading", "word": "温度" },
+        { "type": "type", "word": "气温" }
+      ],
+      "story": "hsk2-snow"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "hsk3-u6",
+  "label": "U6",
+  "title": "Changes over time",
+  "zh": "变化",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "越来越 and 越…越… for things that keep changing, and 变, 变化 and 习惯 for a changing city and getting used to a new life.",
+  "lessons": [
+    {
+      "id": "hsk3-u6-l1",
+      "title": "More and more",
+      "lang": "zh-Hans",
+      "why": "Chinese cities change fast, and people love to talk about it: more tall buildings, more cars, cleaner air. 越来越 is how they say it.",
+      "words": [
+        {
+          "word": "变化",
+          "traditional": "變化",
+          "pinyin": "bian4 hua4",
+          "gloss": "change; to change"
+        },
+        {
+          "word": "发展",
+          "traditional": "發展",
+          "pinyin": "fa1 zhan3",
+          "gloss": "to develop; development"
+        },
+        { "word": "现代", "traditional": "現代", "pinyin": "xian4 dai4", "gloss": "modern" },
+        {
+          "word": "高楼",
+          "traditional": "高樓",
+          "pinyin": "gao1 lou2",
+          "gloss": "tall building; high-rise"
+        },
+        {
+          "word": "环境",
+          "traditional": "環境",
+          "pinyin": "huan2 jing4",
+          "gloss": "environment; surroundings"
+        },
+        { "word": "污染", "pinyin": "wu1 ran3", "gloss": "pollution; to pollute" },
+        { "word": "增加", "pinyin": "zeng1 jia1", "gloss": "to increase; to go up" },
+        {
+          "word": "减少",
+          "traditional": "減少",
+          "pinyin": "jian3 shao3",
+          "gloss": "to decrease; to go down"
+        },
+        { "word": "胖", "pinyin": "pang4", "gloss": "fat; plump" },
+        { "word": "瘦", "pinyin": "shou4", "gloss": "thin" }
+      ],
+      "grammar": {
+        "title": "More and more: 越来越",
+        "pattern": "Subject + 越来越 + adjective / verb of feeling",
+        "body": "越来越 says something keeps changing in one direction over time: 天气越来越冷 'it's getting colder and colder'. It goes straight before an adjective, or a verb of feeling such as 喜欢 or 习惯, and takes the place of 很: say 越来越冷, not ✗越来越很冷. 了 is often added at the end to show it's a change: 他越来越胖了.",
+        "examples": [
+          { "zh": "天气越来越冷了。", "en": "It's getting colder and colder." },
+          {
+            "zh": "这个城市的高楼越来越多。",
+            "en": "There are more and more tall buildings in this city."
+          },
+          { "zh": "我越来越喜欢北京了。", "en": "I like Beijing more and more." }
+        ]
+      },
+      "exercises": [
+        { "type": "meaning", "word": "环境" },
+        { "type": "hanzi", "word": "胖", "distractors": ["半", "旁边", "朋友"] },
+        { "type": "tone", "syllable": "zeng1", "char": "增" },
+        {
+          "type": "order",
+          "tiles": ["天气", "越来越", "冷", "了"],
+          "translation": "It's getting colder and colder."
+        },
+        { "type": "listen", "word": "现代", "distractors": ["现在", "现金", "见到"] },
+        { "type": "type", "word": "变化" },
+        {
+          "type": "fill",
+          "sentence": "我们这儿的高楼越来越__了。",
+          "choices": ["多", "很多", "非常多"],
+          "answer": "多",
+          "translation": "There are more and more tall buildings around here."
+        },
+        { "type": "match", "words": ["高楼", "污染", "环境", "现代"] },
+        { "type": "reading", "word": "发展" },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is NOT correct?",
+          "choices": ["他越来越胖了。", "他越来越很胖了。", "他越来越瘦了。"],
+          "answer": "他越来越很胖了。",
+          "explain": "越来越 takes the place of 很: 越来越胖."
+        },
+        {
+          "type": "fill",
+          "sentence": "这几年，城市人口__了很多。",
+          "choices": ["增加", "污染", "胖"],
+          "answer": "增加",
+          "translation": "In the last few years, the city's population has grown a lot."
+        },
+        { "type": "speak", "word": "变化" }
+      ]
+    },
+    {
+      "id": "hsk3-u6-l2",
+      "title": "The more, the more",
+      "lang": "zh-Hans",
+      "why": "Settling into a new country, everything starts strange and grows familiar. 越…越… says how one thing grows with another.",
+      "words": [
+        {
+          "word": "适应",
+          "traditional": "適應",
+          "pinyin": "shi4 ying4",
+          "gloss": "to adapt; to get used to"
+        },
+        { "word": "气候", "traditional": "氣候", "pinyin": "qi4 hou4", "gloss": "climate" },
+        { "word": "方式", "pinyin": "fang1 shi4", "gloss": "way; manner" },
+        { "word": "区别", "traditional": "區別", "pinyin": "qu1 bie2", "gloss": "difference" },
+        { "word": "感受", "pinyin": "gan3 shou4", "gloss": "feeling; impression; to feel" },
+        { "word": "熟悉", "pinyin": "shu2 xi1", "gloss": "familiar; to know well" },
+        { "word": "想家", "pinyin": "xiang3 jia1", "gloss": "homesick; to miss home" },
+        { "word": "渐渐", "traditional": "漸漸", "pinyin": "jian4 jian4", "gloss": "gradually" },
+        {
+          "word": "进步",
+          "traditional": "進步",
+          "pinyin": "jin4 bu4",
+          "gloss": "progress; to improve"
+        }
+      ],
+      "grammar": {
+        "title": "The more…, the more…: 越…越…",
+        "pattern": "越 + A + 越 + B",
+        "body": "越 A 越 B says that as A goes on or grows, so does B: 汉语越学越有意思 'the more you study Chinese, the more interesting it gets'. With one subject, both 越 come after it: 雨越下越大 'the rain is getting heavier and heavier'. With two subjects, each 越 comes after its own subject: 你越说，我越不明白 'the more you explain, the less I understand'. Like 越来越, 越 takes the place of 很.",
+        "examples": [
+          {
+            "zh": "汉语越学越有意思。",
+            "en": "The more you study Chinese, the more interesting it gets."
+          },
+          { "zh": "雨越下越大。", "en": "The rain is getting heavier and heavier." },
+          { "zh": "你越说，我越不明白。", "en": "The more you explain, the less I understand." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Getting used to it",
+          "body": "适应 is to adapt to something new: a climate, a way of life. 熟悉 is to know something well, and 对…熟悉 says what you know: 我对这儿很熟悉. 渐渐 'gradually' goes before the verb.",
+          "examples": [
+            {
+              "zh": "我渐渐适应了这里的气候。",
+              "en": "I've gradually got used to the climate here."
+            },
+            {
+              "zh": "我对这儿越来越熟悉了。",
+              "en": "I'm getting to know this place better and better."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "适应" },
+        { "type": "hanzi", "word": "熟悉", "distractors": ["熟", "数字", "西方"] },
+        { "type": "listen", "word": "气候", "distractors": ["汽车", "时候", "起来"] },
+        {
+          "type": "order",
+          "tiles": ["汉语", "越", "学", "越", "有意思"],
+          "translation": "The more you study Chinese, the more interesting it gets."
+        },
+        { "type": "tone", "syllable": "shi4", "char": "适" },
+        { "type": "type", "word": "想家" },
+        {
+          "type": "fill",
+          "sentence": "雨越下越__。",
+          "choices": ["大", "很大", "多大"],
+          "answer": "大",
+          "translation": "The rain is getting heavier and heavier."
+        },
+        { "type": "match", "words": ["气候", "方式", "区别", "进步"] },
+        { "type": "reading", "word": "感受" },
+        {
+          "type": "choice",
+          "prompt": "With two subjects, where does each 越 go?",
+          "zh": "你越说，我越不明白。",
+          "choices": ["After its own subject", "Both at the start", "Both at the end"],
+          "answer": "After its own subject"
+        },
+        {
+          "type": "fill",
+          "sentence": "我在这儿住了三年，对这儿很__。",
+          "choices": ["熟悉", "想家", "进步"],
+          "answer": "熟悉",
+          "translation": "I've lived here for three years. I know this place well."
+        },
+        { "type": "speak", "word": "熟悉" }
+      ]
+    },
+    {
+      "id": "hsk3-u6-l3",
+      "title": "Then and now",
+      "lang": "zh-Hans",
+      "why": "Going back to a hometown, people compare then and now: what changed, what became of a place, what they've got used to.",
+      "words": [
+        {
+          "word": "从前",
+          "traditional": "從前",
+          "pinyin": "cong2 qian2",
+          "gloss": "in the past; before"
+        },
+        { "word": "年代", "pinyin": "nian2 dai4", "gloss": "decade (the eighties…); era" },
+        { "word": "以来", "traditional": "以來", "pinyin": "yi3 lai2", "gloss": "since (a time)" },
+        {
+          "word": "农村",
+          "traditional": "農村",
+          "pinyin": "nong2 cun1",
+          "gloss": "the countryside; rural area"
+        },
+        { "word": "村", "pinyin": "cun1", "gloss": "village" },
+        { "word": "老家", "pinyin": "lao3 jia1", "gloss": "hometown; family home" },
+        { "word": "建", "pinyin": "jian4", "gloss": "to build" },
+        {
+          "word": "发达",
+          "traditional": "發達",
+          "pinyin": "fa1 da2",
+          "gloss": "developed; advanced"
+        },
+        {
+          "word": "互联网",
+          "traditional": "互聯網",
+          "pinyin": "hu4 lian2 wang3",
+          "gloss": "the internet"
+        },
+        { "word": "普遍", "pinyin": "pu3 bian4", "gloss": "common; widespread" }
+      ],
+      "grammar": {
+        "title": "Talking about change: 变, 变化, 习惯",
+        "pattern": "变 + 得 + adjective · 变成 + noun · 变化 (a change) · 习惯 + verb / noun",
+        "body": "变 is a verb: 他变了 'he's changed', 变得很漂亮 'became very pretty', 变成一个大城市 'turned into a big city'. 变化 is most often a noun, 'a change': 这儿的变化很大 'this place has changed a lot'; as a verb it never takes an object. 习惯 is both 'a habit' and 'to be used to': 我习惯了 'I've got used to it', 我不习惯用筷子 'I'm not used to using chopsticks'.",
+        "examples": [
+          { "zh": "我的家乡变化很大。", "en": "My hometown has changed a lot." },
+          { "zh": "北京变得越来越现代了。", "en": "Beijing has become more and more modern." },
+          { "zh": "我已经习惯了这里的生活。", "en": "I've got used to life here." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Then: 从前, 年代, 以来",
+          "body": "从前 is 'in the past', often set against 现在. 八十年代 is 'the eighties'. 以来 means 'since' and comes after the starting point, often with 自从 in front: 自从…以来.",
+          "examples": [
+            {
+              "zh": "在八十年代，这里还是农村。",
+              "en": "In the eighties, this was still countryside."
+            },
+            {
+              "zh": "自从搬到城市以来，他越来越忙了。",
+              "en": "Since he moved to the city, he's got busier and busier."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "从前" },
+        { "type": "hanzi", "word": "农村", "distractors": ["衣服", "村", "树"] },
+        { "type": "listen", "word": "互联网", "distractors": ["网友", "网站", "上网"] },
+        {
+          "type": "order",
+          "tiles": ["我的", "家乡", "变化", "很", "大"],
+          "translation": "My hometown has changed a lot."
+        },
+        { "type": "tone", "syllable": "jian4", "char": "建" },
+        { "type": "type", "word": "老家" },
+        {
+          "type": "fill",
+          "sentence": "他__得越来越胖了。",
+          "choices": ["变", "变化", "改变"],
+          "answer": "变",
+          "translation": "He's getting fatter and fatter."
+        },
+        { "type": "match", "words": ["农村", "老家", "年代", "互联网"] },
+        { "type": "reading", "word": "普遍" },
+        {
+          "type": "choice",
+          "prompt": "Which sentence uses 变化 correctly?",
+          "choices": ["这儿的变化很大。", "这儿变化了很多人。", "他变化得很胖。"],
+          "answer": "这儿的变化很大。",
+          "explain": "变化 is mostly a noun, 'a change', and never takes an object. 'Got fat' is 变胖了 or 变得很胖."
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "已经", "习惯", "了", "这里", "的", "生活"],
+          "translation": "I've got used to life here."
+        },
+        { "type": "speak", "word": "互联网" }
+      ],
+      "story": "hsk3-hometown"
+    }
+  ]
+}

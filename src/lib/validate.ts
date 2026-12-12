@@ -133,6 +133,8 @@ export function parseWorkerResponse(msg: unknown): WorkerResponse | null {
     }
     case 'speech':
       return typeof msg['active'] === 'boolean' ? { type: 'speech', active: msg['active'] } : null;
+    case 'flushed':
+      return { type: 'flushed' };
     case 'error':
       return isText(msg['message']) ? { type: 'error', message: msg['message'] } : null;
     default:

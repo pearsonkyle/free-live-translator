@@ -1,0 +1,209 @@
+{
+  "id": "train-tickets",
+  "title": {
+    "en": "Train tickets",
+    "zh": "买火车票"
+  },
+  "partner": {
+    "en": "Ticket seller",
+    "zh": "售票员"
+  },
+  "goal": "Buy train tickets when the train you want is sold out: 买不到, 买得到, 来得及.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u4",
+  "order": 34,
+  "slots": {
+    "city": ["上海", "西安", "广州"]
+  },
+  "start": "where",
+  "nodes": {
+    "where": {
+      "buddy": {
+        "text": "你好，你要去哪儿？",
+        "translation": "Hello, where are you going?"
+      },
+      "hint": "Name the city: 我要去上海 (wǒ yào qù Shànghǎi).",
+      "intents": [
+        {
+          "id": "city",
+          "accept": [
+            "我要去{city}",
+            "去{city}",
+            "{city}",
+            "我想去{city}",
+            "一张去{city}的票",
+            "我要一张去{city}的票",
+            "我要去上海"
+          ],
+          "next": "when",
+          "model": "我要去上海。",
+          "modelTranslation": "I'm going to Shanghai."
+        }
+      ]
+    },
+    "when": {
+      "buddy": {
+        "text": "你想几点走？",
+        "translation": "What time do you want to leave?",
+        "expression": "curious"
+      },
+      "hint": "Give a time: 下午三点 (xiàwǔ sān diǎn), 今天下午 (this afternoon).",
+      "intents": [
+        {
+          "id": "time",
+          "accept": [
+            "{time}",
+            "我想{time}走",
+            "{time}的",
+            "今天下午",
+            "今天下午的",
+            "下午三点",
+            "越早越好",
+            "今天下午三点"
+          ],
+          "next": "soldout",
+          "model": "今天下午三点。",
+          "modelTranslation": "Three o'clock this afternoon."
+        }
+      ]
+    },
+    "soldout": {
+      "buddy": {
+        "text": "对不起，那个时间的票已经卖完了。",
+        "translation": "Sorry, tickets for that time are sold out.",
+        "expression": "concern"
+      },
+      "hint": "Ask for other tickets: 还有别的票吗？(hái yǒu biéde piào ma?) Or ask about tomorrow: 明天的呢？",
+      "intents": [
+        {
+          "id": "other",
+          "accept": [
+            "还有别的票吗",
+            "还有票吗",
+            "今天还有吗",
+            "晚上的呢",
+            "别的时间呢",
+            "今天还买得到吗"
+          ],
+          "next": "standing",
+          "model": "还有别的票吗？",
+          "modelTranslation": "Are there any other tickets?"
+        },
+        {
+          "id": "tomorrow",
+          "accept": ["明天的呢", "明天的票呢", "明天还有吗", "明天的票还买得到吗", "那明天呢"],
+          "next": "tomorrow",
+          "model": "明天的呢？",
+          "modelTranslation": "What about tomorrow?"
+        }
+      ]
+    },
+    "standing": {
+      "buddy": {
+        "text": "晚上八点还有，可是没有座位了，只有站票。",
+        "translation": "There's one at eight tonight, but there are no seats left, only standing tickets."
+      },
+      "hint": "Take it: 好，我要一张 (hǎo, wǒ yào yì zhāng). Or not: 站着太累了，明天的呢？",
+      "intents": [
+        {
+          "id": "take",
+          "accept": [
+            "好，我要一张",
+            "我要一张",
+            "好吧",
+            "站票也可以",
+            "好，就要站票",
+            "没关系，我要"
+          ],
+          "next": "id",
+          "model": "好，我要一张。",
+          "modelTranslation": "OK, I'll take one."
+        },
+        {
+          "id": "tomorrow",
+          "accept": [
+            "站着太累了",
+            "站着太累了，明天的呢",
+            "明天的呢",
+            "我不要站票",
+            "那明天呢",
+            "站着太累了。明天的呢"
+          ],
+          "next": "tomorrow",
+          "model": "站着太累了。明天的呢？",
+          "modelTranslation": "Standing is too tiring. What about tomorrow?"
+        }
+      ]
+    },
+    "tomorrow": {
+      "buddy": {
+        "text": "明天上午的票还买得到。你要几张？",
+        "translation": "You can still get tickets for tomorrow morning. How many do you want?",
+        "expression": "smile"
+      },
+      "hint": "Say how many: 我要两张 (wǒ yào liǎng zhāng).",
+      "intents": [
+        {
+          "id": "how-many",
+          "accept": [
+            "我要{number}张",
+            "{number}张",
+            "要{number}张",
+            "一张",
+            "两张",
+            "我要一张",
+            "我要两张"
+          ],
+          "next": "id",
+          "model": "我要两张。",
+          "modelTranslation": "Two, please."
+        }
+      ]
+    },
+    "id": {
+      "buddy": {
+        "text": "好的。请给我看一下你的身份证。",
+        "translation": "All right. Please show me your ID."
+      },
+      "hint": "Hand it over: 给你 (gěi nǐ). Or: 对不起，我忘带了 (sorry, I forgot to bring it).",
+      "intents": [
+        {
+          "id": "here",
+          "accept": ["给你", "好的，给你", "在这儿", "这是我的身份证", "这是我的护照", "好"],
+          "next": "done",
+          "model": "给你。",
+          "modelTranslation": "Here you are."
+        },
+        {
+          "id": "forgot",
+          "accept": [
+            "对不起，我忘带了",
+            "我忘带了",
+            "我没带身份证",
+            "我没带",
+            "我把身份证忘在家里了"
+          ],
+          "next": "noid",
+          "model": "对不起，我忘带了。",
+          "modelTranslation": "Sorry, I forgot to bring it."
+        }
+      ]
+    },
+    "done": {
+      "buddy": {
+        "text": "好了，这是你的票。别迟到！",
+        "translation": "Here are your tickets. Don't be late!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "noid": {
+      "buddy": {
+        "text": "没有身份证不能买票。你回去拿吧，还来得及。",
+        "translation": "You can't buy a ticket without ID. Go back and get it, there's still time.",
+        "expression": "concern"
+      },
+      "end": true
+    }
+  }
+}

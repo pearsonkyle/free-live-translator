@@ -1,0 +1,2111 @@
+{
+  "clips": [
+    {
+      "id": "taxi",
+      "title": "In a taxi",
+      "zh": "出租车",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "taxi",
+      "unit": "hsk1-u1",
+      "speakers": [
+        {
+          "id": "driver",
+          "name": "The driver",
+          "zh": "司机",
+          "spot": "left",
+          "look": {
+            "hair": "cap",
+            "top": 6,
+            "skin": 3
+          }
+        },
+        {
+          "id": "li",
+          "name": "Wang Li",
+          "zh": "王丽",
+          "spot": "right",
+          "look": {
+            "hair": "bob",
+            "top": 2
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "driver",
+          "zh": "你好！去哪儿？",
+          "en": "Hello! Where to?",
+          "focus": "去",
+          "face": "asking"
+        },
+        {
+          "speaker": "li",
+          "zh": "我去学校。",
+          "en": "To the school, please.",
+          "focus": "学校",
+          "beat": {
+            "word": "学校",
+            "prop": "book"
+          }
+        },
+        {
+          "speaker": "driver",
+          "zh": "你是老师吗？",
+          "en": "Are you a teacher?",
+          "focus": "老师",
+          "face": "asking"
+        },
+        {
+          "speaker": "li",
+          "zh": "不是，我是学生。",
+          "en": "No, I'm a student.",
+          "focus": "学生",
+          "beat": {
+            "word": "不是",
+            "gesture": "shrug"
+          }
+        },
+        {
+          "speaker": "driver",
+          "zh": "到了。三十块。",
+          "en": "Here we are. Thirty kuai.",
+          "focus": "块",
+          "beat": {
+            "word": "块",
+            "prop": "money"
+          }
+        },
+        {
+          "speaker": "li",
+          "zh": "谢谢，再见！",
+          "en": "Thanks, goodbye!",
+          "focus": "再见",
+          "face": "happy",
+          "beat": {
+            "word": "再见",
+            "gesture": "wave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Dinner with a friend's family",
+      "zh": "在朋友家",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "family",
+      "unit": "hsk1-u2",
+      "speakers": [
+        {
+          "id": "ming",
+          "name": "Xiaoming",
+          "zh": "小明",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 1
+          }
+        },
+        {
+          "id": "mum",
+          "name": "Xiaoming's mum",
+          "zh": "妈妈",
+          "spot": "middle",
+          "look": {
+            "hair": "bun",
+            "top": 5,
+            "age": "adult"
+          }
+        },
+        {
+          "id": "li",
+          "name": "Li Hua",
+          "zh": "李华",
+          "spot": "right",
+          "look": {
+            "hair": "long",
+            "top": 3
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ming",
+          "zh": "这是我妈妈。这是我的朋友李华。",
+          "en": "This is my mum. This is my friend Li Hua.",
+          "focus": "朋友",
+          "face": "happy",
+          "beat": {
+            "word": "朋友",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "li",
+          "zh": "阿姨好！",
+          "en": "Hello, auntie!",
+          "face": "happy",
+          "beat": {
+            "word": "阿姨",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "mum",
+          "zh": "你好！你家有几口人？",
+          "en": "Hello! How many people are in your family?",
+          "focus": "几",
+          "face": "asking"
+        },
+        {
+          "speaker": "li",
+          "zh": "我家有四口人：爸爸、妈妈、姐姐和我。",
+          "en": "There are four of us: my dad, my mum, my older sister and me.",
+          "focus": "口"
+        },
+        {
+          "speaker": "mum",
+          "zh": "来，我们吃饭吧！",
+          "en": "Come on, let's eat!",
+          "focus": "吃饭",
+          "face": "happy",
+          "beat": {
+            "word": "吃饭",
+            "prop": "rice"
+          }
+        },
+        {
+          "speaker": "li",
+          "zh": "谢谢阿姨！很好吃！",
+          "en": "Thank you, auntie! It's delicious!",
+          "focus": "好吃",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "At the café",
+      "zh": "咖啡馆",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "cafe",
+      "unit": "hsk1-u3",
+      "speakers": [
+        {
+          "id": "waiter",
+          "name": "Waiter",
+          "zh": "服务员",
+          "spot": "right",
+          "look": {
+            "hair": "cap",
+            "top": 4
+          }
+        },
+        {
+          "id": "ming",
+          "name": "Xiaoming",
+          "zh": "小明",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "waiter",
+          "zh": "你好！你想喝什么？",
+          "en": "Hello! What would you like to drink?",
+          "focus": "想",
+          "face": "happy",
+          "beat": {
+            "word": "你好",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "ming",
+          "zh": "我要一杯咖啡。",
+          "en": "I'd like a cup of coffee.",
+          "focus": "杯",
+          "beat": {
+            "word": "咖啡",
+            "prop": "coffee"
+          }
+        },
+        {
+          "speaker": "waiter",
+          "zh": "好的。你要吃什么吗？",
+          "en": "OK. Would you like something to eat?",
+          "focus": "吃",
+          "face": "asking"
+        },
+        {
+          "speaker": "ming",
+          "zh": "不要，谢谢。多少钱？",
+          "en": "No, thank you. How much is it?",
+          "focus": "多少钱",
+          "face": "asking",
+          "beat": {
+            "word": "钱",
+            "prop": "money"
+          }
+        },
+        {
+          "speaker": "waiter",
+          "zh": "二十块。",
+          "en": "Twenty kuai.",
+          "focus": "块",
+          "beat": {
+            "word": "二十",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "ming",
+          "zh": "给你。谢谢！",
+          "en": "Here you are. Thank you!",
+          "focus": "谢谢",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "At work",
+      "zh": "工作",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "office",
+      "unit": "hsk1-u4",
+      "speakers": [
+        {
+          "id": "boss",
+          "name": "The boss",
+          "zh": "老板",
+          "spot": "left",
+          "look": {
+            "hair": "side",
+            "top": 6,
+            "glasses": true
+          }
+        },
+        {
+          "id": "wang",
+          "name": "Xiao Wang",
+          "zh": "小王",
+          "spot": "right",
+          "look": {
+            "hair": "bob",
+            "top": 2
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "boss",
+          "zh": "小王，早！今天忙吗？",
+          "en": "Morning, Xiao Wang! Are you busy today?",
+          "focus": "忙",
+          "face": "happy",
+          "beat": {
+            "word": "早",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "wang",
+          "zh": "很忙。我今天要开会。",
+          "en": "Very busy. I have a meeting today.",
+          "focus": "开会"
+        },
+        {
+          "speaker": "boss",
+          "zh": "几点开会？",
+          "en": "What time is the meeting?",
+          "focus": "点",
+          "face": "asking",
+          "beat": {
+            "word": "几点",
+            "prop": "clock"
+          }
+        },
+        {
+          "speaker": "wang",
+          "zh": "十点，在办公室。",
+          "en": "At ten, in the office.",
+          "focus": "办公室"
+        },
+        {
+          "speaker": "boss",
+          "zh": "你的电脑呢？",
+          "en": "And your computer?",
+          "focus": "电脑",
+          "face": "asking",
+          "beat": {
+            "word": "电脑",
+            "prop": "computer"
+          }
+        },
+        {
+          "speaker": "wang",
+          "zh": "在这儿。同事们也在。",
+          "en": "Here it is. The colleagues are here too.",
+          "focus": "同事",
+          "beat": {
+            "word": "这儿",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "boss",
+          "zh": "好，我们工作吧！",
+          "en": "Good, let's get to work!",
+          "focus": "工作",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "birthday",
+      "title": "A birthday tomorrow",
+      "zh": "生日",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "cafe",
+      "unit": "hsk1-u5",
+      "speakers": [
+        {
+          "id": "anna",
+          "name": "Anna",
+          "zh": "安娜",
+          "spot": "left",
+          "look": {
+            "hair": "bob",
+            "top": 2,
+            "skin": 1
+          }
+        },
+        {
+          "id": "ming",
+          "name": "Xiaoming",
+          "zh": "小明",
+          "spot": "right",
+          "look": {
+            "hair": "short",
+            "top": 5
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ming",
+          "zh": "安娜，今天几月几号？",
+          "en": "Anna, what's the date today?",
+          "focus": "号",
+          "face": "asking",
+          "beat": {
+            "word": "今天",
+            "prop": "calendar"
+          }
+        },
+        {
+          "speaker": "anna",
+          "zh": "今天九月八号，星期五。",
+          "en": "Today is September 8th, a Friday.",
+          "focus": "星期"
+        },
+        {
+          "speaker": "ming",
+          "zh": "明天是我的生日！",
+          "en": "Tomorrow is my birthday!",
+          "focus": "生日",
+          "face": "happy"
+        },
+        {
+          "speaker": "anna",
+          "zh": "真的吗？你今年多大？",
+          "en": "Really? How old are you this year?",
+          "focus": "今年",
+          "face": "surprised"
+        },
+        {
+          "speaker": "ming",
+          "zh": "我今年二十岁。",
+          "en": "I'm twenty this year.",
+          "focus": "岁"
+        },
+        {
+          "speaker": "anna",
+          "zh": "明天晚上我们去吃饭吧！",
+          "en": "Let's go out to eat tomorrow evening!",
+          "focus": "晚上",
+          "face": "happy"
+        },
+        {
+          "speaker": "ming",
+          "zh": "好！几点？",
+          "en": "Great! What time?",
+          "focus": "几点",
+          "face": "asking"
+        },
+        {
+          "speaker": "anna",
+          "zh": "七点半。我给你买蛋糕！",
+          "en": "Half past seven. I'll buy you a cake!",
+          "focus": "半",
+          "face": "happy",
+          "beat": {
+            "word": "蛋糕",
+            "prop": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "Where is the hospital?",
+      "zh": "在哪儿",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "street",
+      "unit": "hsk1-u6",
+      "speakers": [
+        {
+          "id": "david",
+          "name": "David",
+          "zh": "大卫",
+          "spot": "left",
+          "look": {
+            "hair": "curly",
+            "top": 3,
+            "skin": 3
+          }
+        },
+        {
+          "id": "auntie",
+          "name": "Passer-by",
+          "zh": "阿姨",
+          "spot": "right",
+          "look": {
+            "hair": "bun",
+            "top": 6,
+            "age": "older"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "david",
+          "zh": "你好！医院在哪儿？",
+          "en": "Hello! Where is the hospital?",
+          "focus": "医院",
+          "face": "asking",
+          "beat": {
+            "word": "医院",
+            "prop": "map"
+          }
+        },
+        {
+          "speaker": "auntie",
+          "zh": "医院？在银行旁边。",
+          "en": "The hospital? Next to the bank.",
+          "focus": "旁边",
+          "beat": {
+            "word": "旁边",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "david",
+          "zh": "银行在哪儿？",
+          "en": "Where is the bank?",
+          "focus": "银行",
+          "face": "asking"
+        },
+        {
+          "speaker": "auntie",
+          "zh": "你看，那儿有一个商店。",
+          "en": "Look, there's a shop over there.",
+          "focus": "那儿",
+          "beat": {
+            "word": "那儿",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "auntie",
+          "zh": "银行在商店后边。",
+          "en": "The bank is behind the shop.",
+          "focus": "后边"
+        },
+        {
+          "speaker": "david",
+          "zh": "远吗？",
+          "en": "Is it far?",
+          "focus": "远",
+          "face": "asking"
+        },
+        {
+          "speaker": "auntie",
+          "zh": "不远。医院前边有一个超市。",
+          "en": "Not far. There's a supermarket in front of the hospital.",
+          "focus": "前边"
+        },
+        {
+          "speaker": "david",
+          "zh": "谢谢阿姨！",
+          "en": "Thank you!",
+          "focus": "谢谢",
+          "face": "happy",
+          "beat": {
+            "word": "谢谢",
+            "gesture": "wave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "title": "Up yet?",
+      "zh": "起床了吗",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "home",
+      "unit": "hsk1-u7",
+      "speakers": [
+        {
+          "id": "lin",
+          "name": "Xiaolin",
+          "zh": "小林",
+          "spot": "left",
+          "look": {
+            "hair": "side",
+            "top": 2,
+            "age": "child"
+          }
+        },
+        {
+          "id": "mum",
+          "name": "Mum",
+          "zh": "妈妈",
+          "spot": "right",
+          "look": {
+            "hair": "bun",
+            "top": 5
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mum",
+          "zh": "小林，七点了！你起床了吗？",
+          "en": "Xiaolin, it's seven o'clock! Are you up?",
+          "focus": "起床",
+          "face": "asking",
+          "beat": {
+            "word": "点",
+            "prop": "clock"
+          }
+        },
+        {
+          "speaker": "lin",
+          "zh": "起床了，起床了！",
+          "en": "I'm up, I'm up!",
+          "face": "surprised"
+        },
+        {
+          "speaker": "mum",
+          "zh": "你吃早饭了吗？",
+          "en": "Have you had breakfast?",
+          "focus": "早饭",
+          "face": "asking",
+          "beat": {
+            "word": "早饭",
+            "prop": "rice"
+          }
+        },
+        {
+          "speaker": "lin",
+          "zh": "还没吃。我先去洗手间。",
+          "en": "Not yet. I'm going to the bathroom first.",
+          "focus": "先"
+        },
+        {
+          "speaker": "mum",
+          "zh": "八点上课！快吃早饭。",
+          "en": "Class is at eight! Eat your breakfast, quick.",
+          "focus": "上课"
+        },
+        {
+          "speaker": "lin",
+          "zh": "妈妈，我昨天的作业还没做。",
+          "en": "Mum, I haven't done yesterday's homework yet.",
+          "focus": "作业",
+          "face": "sad"
+        },
+        {
+          "speaker": "mum",
+          "zh": "以后先做作业，然后看电视！",
+          "en": "From now on, homework first, then TV!",
+          "focus": "以后"
+        },
+        {
+          "speaker": "lin",
+          "zh": "好的。我去上学了！再见！",
+          "en": "OK. I'm off to school! Bye!",
+          "focus": "上学",
+          "face": "happy",
+          "beat": {
+            "word": "再见",
+            "gesture": "wave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "canyou",
+      "title": "Can you write it?",
+      "zh": "你会写吗",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "classroom",
+      "unit": "hsk1-u8",
+      "speakers": [
+        {
+          "id": "mark",
+          "name": "Mark",
+          "zh": "马克",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 4,
+            "skin": 2
+          }
+        },
+        {
+          "id": "teacher",
+          "name": "Teacher Wang",
+          "zh": "王老师",
+          "spot": "right",
+          "look": {
+            "hair": "side",
+            "top": 1,
+            "glasses": true,
+            "age": "older"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "teacher",
+          "zh": "马克，你会说汉语吗？",
+          "en": "Mark, can you speak Chinese?",
+          "focus": "会",
+          "face": "asking"
+        },
+        {
+          "speaker": "mark",
+          "zh": "会一点儿。",
+          "en": "A little.",
+          "focus": "一点儿",
+          "beat": {
+            "word": "一点儿",
+            "gesture": "shrug"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "zh": "你会写汉字吗？",
+          "en": "Can you write characters?",
+          "focus": "汉字",
+          "face": "asking",
+          "beat": {
+            "word": "汉字",
+            "prop": "pen"
+          }
+        },
+        {
+          "speaker": "mark",
+          "zh": "我会写我的名字。",
+          "en": "I can write my name.",
+          "focus": "写"
+        },
+        {
+          "speaker": "teacher",
+          "zh": "现在能写吗？",
+          "en": "Can you write it now?",
+          "focus": "能",
+          "face": "asking"
+        },
+        {
+          "speaker": "mark",
+          "zh": "能。老师，我可以用这个吗？",
+          "en": "Yes. Teacher, may I use this?",
+          "focus": "可以",
+          "beat": {
+            "word": "这个",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "teacher",
+          "zh": "可以，请写。",
+          "en": "Yes, go ahead.",
+          "focus": "请"
+        },
+        {
+          "speaker": "mark",
+          "zh": "马克！这是我的名字！",
+          "en": "Mark! That's my name!",
+          "focus": "名字",
+          "face": "happy",
+          "beat": {
+            "word": "名字",
+            "gesture": "hold"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dumplings",
+      "title": "Have you tried dumplings?",
+      "zh": "吃过饺子吗",
+      "lang": "zh-Hans",
+      "level": 2,
+      "scene": "restaurant",
+      "unit": "hsk2-u1",
+      "speakers": [
+        {
+          "id": "hong",
+          "name": "Xiaohong",
+          "zh": "小红",
+          "spot": "left",
+          "look": {
+            "hair": "long",
+            "top": 1
+          }
+        },
+        {
+          "id": "david",
+          "name": "David",
+          "zh": "大卫",
+          "spot": "right",
+          "look": {
+            "hair": "curly",
+            "top": 4,
+            "skin": 3
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hong",
+          "zh": "大卫，你吃过饺子吗？",
+          "en": "David, have you ever had dumplings?",
+          "focus": "过",
+          "face": "asking",
+          "beat": {
+            "word": "饺子",
+            "prop": "dumplings"
+          }
+        },
+        {
+          "speaker": "david",
+          "zh": "没吃过。好吃吗？",
+          "en": "Never. Are they good?",
+          "focus": "没",
+          "face": "asking"
+        },
+        {
+          "speaker": "hong",
+          "zh": "很好吃！我们要一盘吧。",
+          "en": "Very good! Let's get a plate.",
+          "focus": "盘",
+          "face": "happy"
+        },
+        {
+          "speaker": "david",
+          "zh": "好！你去过长城吗？",
+          "en": "OK! Have you been to the Great Wall?",
+          "focus": "长城",
+          "face": "asking"
+        },
+        {
+          "speaker": "hong",
+          "zh": "去过两次，很有意思！",
+          "en": "Twice. It's really interesting!",
+          "focus": "次"
+        },
+        {
+          "speaker": "david",
+          "zh": "我还没去过。",
+          "en": "I haven't been yet.",
+          "focus": "还",
+          "face": "sad"
+        },
+        {
+          "speaker": "hong",
+          "zh": "下个月我们一起去爬长城吧！",
+          "en": "Let's go and climb the Great Wall next month!",
+          "focus": "爬",
+          "face": "happy",
+          "beat": {
+            "word": "一起",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "david",
+          "zh": "太好了！一定去！",
+          "en": "Great! We'll definitely go!",
+          "focus": "一定",
+          "face": "happy",
+          "beat": {
+            "word": "一定",
+            "gesture": "nod"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "title": "Is it going to rain?",
+      "zh": "要下雨了",
+      "lang": "zh-Hans",
+      "level": 2,
+      "scene": "park",
+      "unit": "hsk2-u3",
+      "speakers": [
+        {
+          "id": "mary",
+          "name": "Mary",
+          "zh": "玛丽",
+          "spot": "left",
+          "look": {
+            "hair": "bob",
+            "top": 3,
+            "skin": 1
+          }
+        },
+        {
+          "id": "zhang",
+          "name": "Xiaozhang",
+          "zh": "小张",
+          "spot": "right",
+          "look": {
+            "hair": "short",
+            "top": 6,
+            "glasses": true
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mary",
+          "zh": "今天天气怎么样？",
+          "en": "What's the weather like today?",
+          "focus": "怎么样",
+          "face": "asking"
+        },
+        {
+          "speaker": "zhang",
+          "zh": "你看，天阴了。",
+          "en": "Look, the sky's clouded over.",
+          "focus": "阴",
+          "beat": {
+            "word": "天",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "zhang",
+          "zh": "要下雨了。",
+          "en": "It's going to rain.",
+          "focus": "下雨"
+        },
+        {
+          "speaker": "mary",
+          "zh": "我没带雨伞！",
+          "en": "I didn't bring an umbrella!",
+          "focus": "带",
+          "face": "surprised",
+          "beat": {
+            "word": "雨伞",
+            "prop": "umbrella"
+          }
+        },
+        {
+          "speaker": "zhang",
+          "zh": "没关系，我带了。",
+          "en": "Never mind, I brought one.",
+          "focus": "没关系",
+          "beat": {
+            "word": "带",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "mary",
+          "zh": "天气越来越冷了。",
+          "en": "It's getting colder and colder.",
+          "focus": "越来越"
+        },
+        {
+          "speaker": "zhang",
+          "zh": "是啊，快要冬天了。",
+          "en": "Yes, it'll be winter soon.",
+          "focus": "冬天"
+        },
+        {
+          "speaker": "mary",
+          "zh": "下雨了！我们走吧！",
+          "en": "It's raining! Let's go!",
+          "focus": "走",
+          "face": "surprised"
+        }
+      ]
+    },
+    {
+      "id": "basketball",
+      "title": "How well do you play?",
+      "zh": "打得怎么样",
+      "lang": "zh-Hans",
+      "level": 2,
+      "scene": "park",
+      "unit": "hsk2-u4",
+      "speakers": [
+        {
+          "id": "wang",
+          "name": "Xiaowang",
+          "zh": "小王",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 2
+          }
+        },
+        {
+          "id": "mary",
+          "name": "Mary",
+          "zh": "玛丽",
+          "spot": "right",
+          "look": {
+            "hair": "bob",
+            "top": 3,
+            "skin": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mary",
+          "zh": "小王，你喜欢什么运动？",
+          "en": "Xiaowang, what sport do you like?",
+          "focus": "运动",
+          "face": "asking"
+        },
+        {
+          "speaker": "wang",
+          "zh": "我喜欢打篮球。",
+          "en": "I like playing basketball.",
+          "focus": "篮球",
+          "beat": {
+            "word": "篮球",
+            "prop": "ball"
+          }
+        },
+        {
+          "speaker": "mary",
+          "zh": "你打得怎么样？",
+          "en": "How well do you play?",
+          "focus": "得",
+          "face": "asking"
+        },
+        {
+          "speaker": "wang",
+          "zh": "打得不错。我每天都练习。",
+          "en": "Not bad. I practise every day.",
+          "focus": "练习",
+          "face": "happy"
+        },
+        {
+          "speaker": "mary",
+          "zh": "我打得很一般。",
+          "en": "I'm only so-so.",
+          "focus": "一般",
+          "face": "sad",
+          "beat": {
+            "word": "一般",
+            "gesture": "shrug"
+          }
+        },
+        {
+          "speaker": "wang",
+          "zh": "没关系，周末我们一起去球场练习吧！",
+          "en": "Never mind: let's go and practise at the court at the weekend!",
+          "focus": "球场",
+          "beat": {
+            "word": "球场",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "mary",
+          "zh": "好啊！我一定努力！",
+          "en": "Great! I'll really try hard!",
+          "focus": "努力",
+          "face": "happy"
+        },
+        {
+          "speaker": "wang",
+          "zh": "加油！",
+          "en": "You can do it!",
+          "focus": "加油",
+          "face": "happy",
+          "beat": {
+            "word": "加油",
+            "gesture": "wave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "title": "At the doctor's",
+      "zh": "看病",
+      "lang": "zh-Hans",
+      "level": 2,
+      "scene": "clinic",
+      "unit": "hsk2-u5",
+      "speakers": [
+        {
+          "id": "wang",
+          "name": "Xiaowang",
+          "zh": "小王",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 2
+          }
+        },
+        {
+          "id": "doctor",
+          "name": "Doctor",
+          "zh": "医生",
+          "spot": "right",
+          "look": {
+            "hair": "side",
+            "top": 6,
+            "glasses": true,
+            "age": "older",
+            "skin": 2
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "doctor",
+          "zh": "你哪儿不舒服？",
+          "en": "What's the matter?",
+          "focus": "舒服",
+          "face": "asking"
+        },
+        {
+          "speaker": "wang",
+          "zh": "我头疼，也不想吃饭。",
+          "en": "I've got a headache, and I don't feel like eating.",
+          "focus": "疼",
+          "face": "sad"
+        },
+        {
+          "speaker": "doctor",
+          "zh": "我检查一下。",
+          "en": "Let me examine you.",
+          "focus": "检查",
+          "beat": {
+            "word": "检查",
+            "prop": "thermometer"
+          }
+        },
+        {
+          "speaker": "doctor",
+          "zh": "你发烧了，三十八度。",
+          "en": "You have a fever: thirty-eight degrees.",
+          "focus": "发烧"
+        },
+        {
+          "speaker": "wang",
+          "zh": "为什么会发烧呢？",
+          "en": "Why have I got a fever?",
+          "focus": "为什么",
+          "face": "asking"
+        },
+        {
+          "speaker": "doctor",
+          "zh": "因为你最近太累了。",
+          "en": "Because you've been too tired lately.",
+          "focus": "因为"
+        },
+        {
+          "speaker": "doctor",
+          "zh": "你应该多喝水，多休息。",
+          "en": "You should drink lots of water and rest.",
+          "focus": "应该",
+          "beat": {
+            "word": "水",
+            "prop": "water"
+          }
+        },
+        {
+          "speaker": "doctor",
+          "zh": "这是药，一天吃三次。",
+          "en": "Here's the medicine: three times a day.",
+          "focus": "药",
+          "beat": {
+            "word": "药",
+            "prop": "medicine"
+          }
+        },
+        {
+          "speaker": "wang",
+          "zh": "谢谢医生！",
+          "en": "Thank you, doctor!",
+          "focus": "医生",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "coat",
+      "title": "Trying on a coat",
+      "zh": "试试",
+      "lang": "zh-Hans",
+      "level": 2,
+      "scene": "shop",
+      "unit": "hsk2-u6",
+      "speakers": [
+        {
+          "id": "anna",
+          "name": "Anna",
+          "zh": "安娜",
+          "spot": "left",
+          "look": {
+            "hair": "long",
+            "top": 2,
+            "skin": 1
+          }
+        },
+        {
+          "id": "clerk",
+          "name": "Shop assistant",
+          "zh": "服务员",
+          "spot": "right",
+          "look": {
+            "hair": "bun",
+            "top": 4
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "clerk",
+          "zh": "你好！你想买什么？",
+          "en": "Hello! What would you like to buy?",
+          "focus": "买",
+          "face": "happy"
+        },
+        {
+          "speaker": "anna",
+          "zh": "我想买一件大衣。",
+          "en": "I'd like to buy a coat.",
+          "focus": "件",
+          "beat": {
+            "word": "大衣",
+            "prop": "clothes"
+          }
+        },
+        {
+          "speaker": "clerk",
+          "zh": "这件红色的怎么样？",
+          "en": "How about this red one?",
+          "focus": "红色",
+          "face": "asking",
+          "beat": {
+            "word": "红色",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "anna",
+          "zh": "很漂亮！我可以试试吗？",
+          "en": "It's lovely! May I try it on?",
+          "focus": "试试",
+          "face": "happy"
+        },
+        {
+          "speaker": "anna",
+          "zh": "有点儿大。有小一点儿的吗？",
+          "en": "It's a bit big. Do you have a smaller one?",
+          "focus": "有点儿",
+          "face": "asking"
+        },
+        {
+          "speaker": "clerk",
+          "zh": "有，你试试这件。",
+          "en": "Yes, try this one.",
+          "beat": {
+            "word": "这件",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "anna",
+          "zh": "这件很合适。多少钱？",
+          "en": "This one fits well. How much is it?",
+          "focus": "合适"
+        },
+        {
+          "speaker": "clerk",
+          "zh": "三百块。",
+          "en": "Three hundred yuan.",
+          "focus": "块",
+          "beat": {
+            "word": "块",
+            "prop": "money"
+          }
+        },
+        {
+          "speaker": "anna",
+          "zh": "好，我买了！",
+          "en": "OK, I'll take it!",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "metro",
+      "title": "Taking the metro",
+      "zh": "坐地铁",
+      "lang": "zh-Hans",
+      "level": 2,
+      "scene": "metro",
+      "unit": "hsk2-u7",
+      "speakers": [
+        {
+          "id": "mark",
+          "name": "Mark",
+          "zh": "马克",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 4,
+            "skin": 2
+          }
+        },
+        {
+          "id": "li",
+          "name": "Xiaoli",
+          "zh": "小李",
+          "spot": "right",
+          "look": {
+            "hair": "bob",
+            "top": 3
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mark",
+          "zh": "你好！去动物园怎么走？",
+          "en": "Hi! How do I get to the zoo?",
+          "focus": "动物园",
+          "face": "asking"
+        },
+        {
+          "speaker": "li",
+          "zh": "坐地铁很方便。",
+          "en": "The metro is easiest.",
+          "focus": "地铁",
+          "beat": {
+            "word": "地铁",
+            "prop": "train"
+          }
+        },
+        {
+          "speaker": "li",
+          "zh": "往前走，地铁站在对面。",
+          "en": "Go straight on; the station is across the road.",
+          "focus": "对面",
+          "beat": {
+            "word": "对面",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "mark",
+          "zh": "要买票吗？",
+          "en": "Do I need a ticket?",
+          "focus": "票",
+          "face": "asking",
+          "beat": {
+            "word": "票",
+            "prop": "ticket"
+          }
+        },
+        {
+          "speaker": "li",
+          "zh": "要，在入口买。",
+          "en": "Yes, buy one at the entrance.",
+          "focus": "入口"
+        },
+        {
+          "speaker": "mark",
+          "zh": "到了以后，从哪个出口出去？",
+          "en": "When I get there, which exit do I take?",
+          "focus": "出口",
+          "face": "asking"
+        },
+        {
+          "speaker": "li",
+          "zh": "从二号出口出去，动物园就在路边。",
+          "en": "Go out of exit 2; the zoo is right by the road.",
+          "focus": "出去",
+          "beat": {
+            "word": "出口",
+            "prop": "map"
+          }
+        },
+        {
+          "speaker": "mark",
+          "zh": "谢谢你！",
+          "en": "Thank you!",
+          "face": "happy",
+          "beat": {
+            "word": "谢谢",
+            "gesture": "wave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moving",
+      "title": "Moving day",
+      "zh": "搬家",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "home",
+      "unit": "hsk3-u1",
+      "speakers": [
+        {
+          "id": "ming",
+          "name": "Xiaoming",
+          "zh": "小明",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 5
+          }
+        },
+        {
+          "id": "hong",
+          "name": "Xiaohong",
+          "zh": "小红",
+          "spot": "right",
+          "look": {
+            "hair": "long",
+            "top": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hong",
+          "zh": "小明，这个箱子放到哪儿？",
+          "en": "Xiaoming, where does this box go?",
+          "focus": "箱子",
+          "face": "asking",
+          "beat": {
+            "word": "箱子",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "ming",
+          "zh": "把它放到厨房里吧。",
+          "en": "Put it in the kitchen.",
+          "focus": "把",
+          "beat": {
+            "word": "厨房",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "hong",
+          "zh": "这些书呢？",
+          "en": "What about these books?",
+          "face": "asking",
+          "beat": {
+            "word": "书",
+            "prop": "book"
+          }
+        },
+        {
+          "speaker": "ming",
+          "zh": "把书放在书架上。",
+          "en": "Put the books on the bookshelf.",
+          "focus": "书架"
+        },
+        {
+          "speaker": "hong",
+          "zh": "冰箱太重了！",
+          "en": "The fridge is too heavy!",
+          "focus": "冰箱",
+          "face": "surprised"
+        },
+        {
+          "speaker": "ming",
+          "zh": "别搬，等一下房东来帮我们。",
+          "en": "Leave it: the landlord will come and help us in a bit.",
+          "focus": "房东"
+        },
+        {
+          "speaker": "hong",
+          "zh": "好。你把钥匙给我吧。",
+          "en": "OK. Give me the keys.",
+          "focus": "钥匙",
+          "beat": {
+            "word": "钥匙",
+            "prop": "key"
+          }
+        },
+        {
+          "speaker": "ming",
+          "zh": "给你。我们先把房间打扫干净。",
+          "en": "Here. Let's clean the room first.",
+          "focus": "打扫",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "badday",
+      "title": "What a day",
+      "zh": "倒霉",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "street",
+      "unit": "hsk3-u2",
+      "speakers": [
+        {
+          "id": "zhang",
+          "name": "Xiaozhang",
+          "zh": "小张",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 6,
+            "glasses": true
+          }
+        },
+        {
+          "id": "mary",
+          "name": "Mary",
+          "zh": "玛丽",
+          "spot": "right",
+          "look": {
+            "hair": "bob",
+            "top": 3,
+            "skin": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mary",
+          "zh": "小张，你怎么了？",
+          "en": "Xiaozhang, what's wrong?",
+          "face": "asking"
+        },
+        {
+          "speaker": "zhang",
+          "zh": "今天真倒霉！",
+          "en": "What an unlucky day!",
+          "focus": "倒霉",
+          "face": "sad"
+        },
+        {
+          "speaker": "zhang",
+          "zh": "我的手机被偷了。",
+          "en": "My phone was stolen.",
+          "focus": "被",
+          "face": "sad",
+          "beat": {
+            "word": "手机",
+            "prop": "phone"
+          }
+        },
+        {
+          "speaker": "mary",
+          "zh": "啊？你告诉警察了吗？",
+          "en": "What? Did you tell the police?",
+          "focus": "警察",
+          "face": "surprised"
+        },
+        {
+          "speaker": "zhang",
+          "zh": "告诉了。我的雨伞也丢了。",
+          "en": "I did. And I lost my umbrella too.",
+          "focus": "丢",
+          "face": "sad",
+          "beat": {
+            "word": "雨伞",
+            "prop": "umbrella"
+          }
+        },
+        {
+          "speaker": "zhang",
+          "zh": "衣服都被雨淋湿了。",
+          "en": "My clothes got soaked in the rain.",
+          "focus": "湿",
+          "face": "sad"
+        },
+        {
+          "speaker": "mary",
+          "zh": "别伤心。我请你喝咖啡吧！",
+          "en": "Don't be sad. Let me buy you a coffee!",
+          "focus": "伤心",
+          "face": "happy",
+          "beat": {
+            "word": "咖啡",
+            "prop": "coffee"
+          }
+        },
+        {
+          "speaker": "zhang",
+          "zh": "谢谢你！",
+          "en": "Thank you!",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "train",
+      "title": "Will we make it?",
+      "zh": "来得及吗",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "taxi",
+      "unit": "hsk3-u4",
+      "speakers": [
+        {
+          "id": "driver",
+          "name": "Driver",
+          "zh": "司机",
+          "spot": "left",
+          "look": {
+            "hair": "cap",
+            "top": 4,
+            "age": "older"
+          }
+        },
+        {
+          "id": "lin",
+          "name": "Xiaolin",
+          "zh": "小林",
+          "spot": "right",
+          "look": {
+            "hair": "side",
+            "top": 2
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lin",
+          "zh": "你好，我要去火车站。",
+          "en": "Hello, I need to go to the railway station.",
+          "focus": "火车站"
+        },
+        {
+          "speaker": "driver",
+          "zh": "好的。几点的车？",
+          "en": "Sure. What time is your train?",
+          "face": "asking"
+        },
+        {
+          "speaker": "lin",
+          "zh": "八点的高铁。来得及吗？",
+          "en": "The eight o'clock high-speed train. Will we make it?",
+          "focus": "来得及",
+          "face": "asking",
+          "beat": {
+            "word": "高铁",
+            "prop": "train"
+          }
+        },
+        {
+          "speaker": "driver",
+          "zh": "现在堵车，可能来不及。",
+          "en": "There's a traffic jam right now; we might not make it.",
+          "focus": "堵车"
+        },
+        {
+          "speaker": "lin",
+          "zh": "啊，我真着急！",
+          "en": "Oh no, I'm so worried!",
+          "focus": "着急",
+          "face": "sad"
+        },
+        {
+          "speaker": "driver",
+          "zh": "别着急，我走小路。",
+          "en": "Don't worry, I'll take the back streets.",
+          "focus": "小路"
+        },
+        {
+          "speaker": "driver",
+          "zh": "到了！七点五十。",
+          "en": "Here we are! Seven fifty.",
+          "face": "happy",
+          "beat": {
+            "word": "点",
+            "prop": "clock"
+          }
+        },
+        {
+          "speaker": "lin",
+          "zh": "太好了，来得及！谢谢！",
+          "en": "Great, we made it! Thanks!",
+          "face": "happy",
+          "beat": {
+            "word": "谢谢",
+            "gesture": "wave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "visit",
+      "title": "How did you get here?",
+      "zh": "怎么来的",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "family",
+      "unit": "hsk3-u5",
+      "speakers": [
+        {
+          "id": "hong",
+          "name": "Xiaohong",
+          "zh": "小红",
+          "spot": "left",
+          "look": {
+            "hair": "long",
+            "top": 1
+          }
+        },
+        {
+          "id": "david",
+          "name": "David",
+          "zh": "大卫",
+          "spot": "middle",
+          "look": {
+            "hair": "curly",
+            "top": 4,
+            "skin": 3
+          }
+        },
+        {
+          "id": "mum",
+          "name": "Mum",
+          "zh": "妈妈",
+          "spot": "right",
+          "look": {
+            "hair": "bun",
+            "top": 5,
+            "age": "older"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mum",
+          "zh": "大卫，欢迎欢迎！你是怎么来的？",
+          "en": "David, welcome! How did you get here?",
+          "focus": "怎么",
+          "face": "happy",
+          "beat": {
+            "word": "欢迎",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "david",
+          "zh": "阿姨好！我是坐地铁来的。",
+          "en": "Hello! I came by metro.",
+          "focus": "地铁",
+          "beat": {
+            "word": "地铁",
+            "prop": "train"
+          }
+        },
+        {
+          "speaker": "mum",
+          "zh": "你是什么时候来中国的？",
+          "en": "When did you come to China?",
+          "focus": "什么时候",
+          "face": "asking"
+        },
+        {
+          "speaker": "david",
+          "zh": "我是去年九月来的，来中国留学。",
+          "en": "I came last September, to study in China.",
+          "focus": "留学"
+        },
+        {
+          "speaker": "hong",
+          "zh": "我们是在大学认识的。",
+          "en": "We met at university.",
+          "focus": "认识",
+          "beat": {
+            "word": "我们",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "mum",
+          "zh": "你的家乡在哪儿？",
+          "en": "Where is your home town?",
+          "focus": "家乡",
+          "face": "asking"
+        },
+        {
+          "speaker": "david",
+          "zh": "在美国。我父母都在那儿。",
+          "en": "In America. My parents are both there.",
+          "focus": "父母"
+        },
+        {
+          "speaker": "hong",
+          "zh": "妈妈，大卫是专门来看你的！",
+          "en": "Mum, David came specially to see you!",
+          "focus": "专门",
+          "face": "happy"
+        },
+        {
+          "speaker": "mum",
+          "zh": "谢谢你！以后常来玩儿！",
+          "en": "Thank you! Come and visit often!",
+          "focus": "常",
+          "face": "happy",
+          "beat": {
+            "word": "谢谢",
+            "gesture": "nod"
+          }
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "title": "Only just here",
+      "zh": "怎么才来",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "office",
+      "unit": "hsk3-u7",
+      "speakers": [
+        {
+          "id": "wang",
+          "name": "Xiaowang",
+          "zh": "小王",
+          "spot": "left",
+          "look": {
+            "hair": "short",
+            "top": 2
+          }
+        },
+        {
+          "id": "boss",
+          "name": "Manager",
+          "zh": "经理",
+          "spot": "right",
+          "look": {
+            "hair": "side",
+            "top": 6,
+            "age": "older",
+            "glasses": true
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "boss",
+          "zh": "小王，你怎么十点才来？",
+          "en": "Xiaowang, why are you only getting here at ten?",
+          "focus": "才",
+          "face": "asking",
+          "beat": {
+            "word": "点",
+            "prop": "clock"
+          }
+        },
+        {
+          "speaker": "wang",
+          "zh": "对不起！我七点就出门了。",
+          "en": "Sorry! I left home at seven.",
+          "focus": "就",
+          "face": "sad"
+        },
+        {
+          "speaker": "wang",
+          "zh": "可是路上一直堵车。",
+          "en": "But the traffic was jammed the whole way.",
+          "focus": "一直"
+        },
+        {
+          "speaker": "boss",
+          "zh": "你应该提前出发。",
+          "en": "You should set off earlier.",
+          "focus": "提前"
+        },
+        {
+          "speaker": "wang",
+          "zh": "我一到公司就开始工作。",
+          "en": "I started work the moment I got to the office.",
+          "focus": "开始",
+          "beat": {
+            "word": "工作",
+            "prop": "computer"
+          }
+        },
+        {
+          "speaker": "boss",
+          "zh": "好。十点半开会，别迟到！",
+          "en": "All right. The meeting is at half past ten: don't be late!",
+          "focus": "迟到"
+        },
+        {
+          "speaker": "wang",
+          "zh": "放心！我马上就去。",
+          "en": "Don't worry! I'll go right away.",
+          "focus": "马上",
+          "face": "happy",
+          "beat": {
+            "word": "马上",
+            "gesture": "nod"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Plans after school",
+      "zh": "打算",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "classroom",
+      "unit": "hsk3-u12",
+      "speakers": [
+        {
+          "id": "hong",
+          "name": "Xiaohong",
+          "zh": "小红",
+          "spot": "left",
+          "look": {
+            "hair": "long",
+            "top": 1
+          }
+        },
+        {
+          "id": "david",
+          "name": "David",
+          "zh": "大卫",
+          "spot": "right",
+          "look": {
+            "hair": "curly",
+            "top": 4,
+            "skin": 3
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hong",
+          "zh": "大卫，毕业以后你有什么打算？",
+          "en": "David, what are your plans after you graduate?",
+          "focus": "打算",
+          "face": "asking"
+        },
+        {
+          "speaker": "david",
+          "zh": "我希望去中国工作。",
+          "en": "I hope to work in China.",
+          "focus": "希望",
+          "face": "happy"
+        },
+        {
+          "speaker": "hong",
+          "zh": "你家人同意吗？",
+          "en": "Does your family agree?",
+          "focus": "同意",
+          "face": "asking"
+        },
+        {
+          "speaker": "david",
+          "zh": "我爸爸妈妈都支持我。",
+          "en": "My mum and dad both support me.",
+          "focus": "支持",
+          "beat": {
+            "word": "支持",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "david",
+          "zh": "你呢？你决定了吗？",
+          "en": "And you? Have you decided?",
+          "focus": "决定",
+          "face": "asking"
+        },
+        {
+          "speaker": "hong",
+          "zh": "我觉得我会继续学习。",
+          "en": "I think I'll keep studying.",
+          "focus": "继续",
+          "beat": {
+            "word": "学习",
+            "prop": "book"
+          }
+        },
+        {
+          "speaker": "hong",
+          "zh": "我的目标是当老师。",
+          "en": "My goal is to become a teacher.",
+          "focus": "目标"
+        },
+        {
+          "speaker": "david",
+          "zh": "好啊！祝你成功！",
+          "en": "Great! I wish you success!",
+          "focus": "祝",
+          "face": "happy",
+          "beat": {
+            "word": "祝",
+            "gesture": "wave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dimsum",
+      "title": "Dim sum on a Sunday",
+      "zh": "飲茶",
+      "lang": "zh-HK",
+      "level": 0,
+      "scene": "dimsum",
+      "unit": "yue-u1",
+      "speakers": [
+        {
+          "id": "waiter",
+          "name": "Waiter",
+          "zh": "伙記",
+          "spot": "right",
+          "look": {
+            "hair": "side",
+            "top": 1,
+            "skin": 2
+          }
+        },
+        {
+          "id": "ming",
+          "name": "Ah Ming",
+          "zh": "阿明",
+          "spot": "left",
+          "look": {
+            "hair": "curly",
+            "top": 4
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "waiter",
+          "zh": "早晨！幾位呀？",
+          "en": "Good morning! How many of you?",
+          "focus": "早晨",
+          "face": "happy",
+          "beat": {
+            "word": "早晨",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "ming",
+          "zh": "兩位，唔該。",
+          "en": "Two, please.",
+          "focus": "唔該"
+        },
+        {
+          "speaker": "waiter",
+          "zh": "飲咩茶呀？",
+          "en": "What tea would you like?",
+          "focus": "茶",
+          "face": "asking",
+          "beat": {
+            "word": "茶",
+            "prop": "tea"
+          }
+        },
+        {
+          "speaker": "ming",
+          "zh": "普洱，唔該。仲要一籠蝦餃、一籠燒賣。",
+          "en": "Pu'er, please. And a basket of har gow and a basket of siu mai.",
+          "focus": "蝦餃",
+          "beat": {
+            "word": "蝦餃",
+            "prop": "dumplings"
+          }
+        },
+        {
+          "speaker": "waiter",
+          "zh": "冇問題。",
+          "en": "No problem.",
+          "focus": "冇問題",
+          "face": "happy",
+          "beat": {
+            "word": "冇問題",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "ming",
+          "zh": "唔該，埋單！幾多錢呀？",
+          "en": "Excuse me, the bill please! How much is it?",
+          "focus": "埋單",
+          "face": "asking",
+          "beat": {
+            "word": "錢",
+            "prop": "money"
+          }
+        },
+        {
+          "speaker": "waiter",
+          "zh": "八十蚊。",
+          "en": "Eighty dollars.",
+          "focus": "蚊"
+        },
+        {
+          "speaker": "ming",
+          "zh": "多謝！",
+          "en": "Thank you!",
+          "focus": "多謝",
+          "face": "happy"
+        }
+      ]
+    }
+  ]
+}

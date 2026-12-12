@@ -31,9 +31,18 @@ jobs:
           path: .cache
           key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs', 'scripts/fetch-tts.mjs', 'scripts/tts-config.mjs') }}
       - run: npm run models
+      # Dictionary, characters, pictures and stroke order (pinned sources, checked by hash).
+      - uses: actions/cache@v4
+        with:
+          path: .cache/content
+          key: content-${{ hashFiles('scripts/build-content.mjs', 'content/**') }}
+      - run: npm run content
       - run: npm run build
       # Loads both models in headless Chrome and translates a sentence.
       - run: npm run e2e
+      # Saves everything for offline on a fresh profile, turns the network off and
+      # opens every page, then translates and reads aloud with no connection.
+      - run: npm run e2e:offline
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
@@ -81,6 +90,13 @@ jobs:
           key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs', 'scripts/fetch-tts.mjs', 'scripts/tts-config.mjs') }}
       - if: env.HAS_CLOUDFLARE == 'true'
         run: npm run models
+      - if: env.HAS_CLOUDFLARE == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .cache/content
+          key: content-${{ hashFiles('scripts/build-content.mjs', 'content/**') }}
+      - if: env.HAS_CLOUDFLARE == 'true'
+        run: npm run content
       # Cloudflare serves the site from the domain root.
       - if: env.HAS_CLOUDFLARE == 'true'
         run: npm run build

@@ -1,0 +1,468 @@
+{
+  "id": "hsk2-u6",
+  "label": "U6",
+  "title": "Shopping for clothes",
+  "zh": "买衣服",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Buying clothes: measure words (件, 条, 双, 张, 辆), colours, trying things on, and 有点儿 versus 一点儿.",
+  "lessons": [
+    {
+      "id": "hsk2-u6-l1",
+      "title": "A coat, two pairs of shoes",
+      "lang": "zh-Hans",
+      "why": "Every noun you count needs the right measure word. Clothes use several: 件 for tops, 条 for trousers, 双 for shoes.",
+      "words": [
+        {
+          "word": "件",
+          "pinyin": "jian4",
+          "gloss": "measure word for tops, coats and matters"
+        },
+        {
+          "word": "条",
+          "traditional": "條",
+          "pinyin": "tiao2",
+          "gloss": "measure word for long thin things (trousers, skirts, fish, roads)"
+        },
+        {
+          "word": "双",
+          "traditional": "雙",
+          "pinyin": "shuang1",
+          "gloss": "pair; measure word for pairs"
+        },
+        {
+          "word": "辆",
+          "traditional": "輛",
+          "pinyin": "liang4",
+          "gloss": "measure word for vehicles"
+        },
+        {
+          "word": "大衣",
+          "pinyin": "da4 yi1",
+          "gloss": "coat; overcoat"
+        },
+        {
+          "word": "裤子",
+          "traditional": "褲子",
+          "pinyin": "ku4 zi5",
+          "gloss": "trousers"
+        },
+        {
+          "word": "裙子",
+          "pinyin": "qun2 zi5",
+          "gloss": "skirt; dress"
+        },
+        {
+          "word": "鞋",
+          "pinyin": "xie2",
+          "gloss": "shoe"
+        },
+        {
+          "word": "球鞋",
+          "pinyin": "qiu2 xie2",
+          "gloss": "trainers; sports shoes"
+        }
+      ],
+      "grammar": {
+        "title": "Measure words: 件, 条, 双, 张, 辆",
+        "pattern": "一件大衣 · 两条裤子 · 一双鞋 · 一张票 · 一辆车",
+        "body": "Between a number (or 这, 那, 几) and a noun comes a measure word that suits the noun. 件 is for tops and coats (and matters: 一件事); 条 for long, thin things: trousers, skirts, fish, roads; 双 for pairs: shoes, chopsticks; 张 for flat things: tickets, tables, photos; 辆 for vehicles; 本 for books. 个 is the general one, but nouns like these take their own.",
+        "examples": [
+          {
+            "zh": "我想买一件大衣。",
+            "en": "I'd like to buy a coat."
+          },
+          {
+            "zh": "这条裤子多少钱？",
+            "en": "How much are these trousers?"
+          },
+          {
+            "zh": "我有两双球鞋。",
+            "en": "I have two pairs of trainers."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "裤子"
+        },
+        {
+          "type": "hanzi",
+          "word": "鞋",
+          "distractors": ["写", "谢谢", "学"]
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "想", "买", "一", "件", "大衣"],
+          "translation": "I'd like to buy a coat."
+        },
+        {
+          "type": "fill",
+          "sentence": "这__裤子多少钱？",
+          "choices": ["条", "件", "张"],
+          "answer": "条",
+          "translation": "How much are these trousers?"
+        },
+        {
+          "type": "fill",
+          "sentence": "我有两__球鞋。",
+          "choices": ["双", "辆", "本"],
+          "answer": "双",
+          "translation": "I have two pairs of trainers."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which measure word goes with 自行车?",
+          "choices": ["辆", "条", "件"],
+          "answer": "辆"
+        },
+        {
+          "type": "listen",
+          "word": "裙子",
+          "distractors": ["裤子", "孩子", "桌子"]
+        },
+        {
+          "type": "tone",
+          "syllable": "jian4",
+          "char": "件"
+        },
+        {
+          "type": "match",
+          "words": ["鞋", "大衣", "裙子", "球鞋"]
+        },
+        {
+          "type": "reading",
+          "word": "裤子"
+        },
+        {
+          "type": "type",
+          "word": "大衣"
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "有", "一", "辆", "自行车"],
+          "translation": "He has a bike."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u6-l2",
+      "title": "What colour?",
+      "lang": "zh-Hans",
+      "why": "In a clothes shop you'll be asked what colour and what size you want, and whether you'd like to try it on.",
+      "words": [
+        {
+          "word": "颜色",
+          "traditional": "顏色",
+          "pinyin": "yan2 se4",
+          "gloss": "colour"
+        },
+        {
+          "word": "红色",
+          "traditional": "紅色",
+          "pinyin": "hong2 se4",
+          "gloss": "red"
+        },
+        {
+          "word": "黑色",
+          "pinyin": "hei1 se4",
+          "gloss": "black"
+        },
+        {
+          "word": "白色",
+          "pinyin": "bai2 se4",
+          "gloss": "white"
+        },
+        {
+          "word": "蓝色",
+          "traditional": "藍色",
+          "pinyin": "lan2 se4",
+          "gloss": "blue"
+        },
+        {
+          "word": "绿色",
+          "traditional": "綠色",
+          "pinyin": "lv4 se4",
+          "gloss": "green"
+        },
+        {
+          "word": "黄色",
+          "traditional": "黃色",
+          "pinyin": "huang2 se4",
+          "gloss": "yellow"
+        },
+        {
+          "word": "大小",
+          "pinyin": "da4 xiao3",
+          "gloss": "size"
+        },
+        {
+          "word": "合适",
+          "traditional": "合適",
+          "pinyin": "he2 shi4",
+          "gloss": "to fit; suitable"
+        },
+        {
+          "word": "换",
+          "traditional": "換",
+          "pinyin": "huan4",
+          "gloss": "to change; to exchange"
+        }
+      ],
+      "grammar": {
+        "title": "Trying and choosing: 试试, and 红色的 'the red one'",
+        "pattern": "我可以试试吗？ · 我要红色的。",
+        "body": "Saying a verb twice makes it light and casual: 试试 'have a try', 看看 'have a look'. 试一下 means the same. To say 'the red one', put 的 after the colour and leave out the noun: 我要红色的 'I'll have the red one'. This works with other words too: 大的 'the big one', 便宜的 'the cheap one'.",
+        "examples": [
+          {
+            "zh": "我可以试试吗？",
+            "en": "Can I try it on?"
+          },
+          {
+            "zh": "我要红色的。",
+            "en": "I'll have the red one."
+          },
+          {
+            "zh": "这双鞋大小很合适。",
+            "en": "These shoes are just the right size."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Colours",
+          "body": "Colour words end in 色 'colour': 红色, 黑色, 白色, 蓝色, 绿色, 黄色. Red is the colour of luck and celebration in China: weddings, Spring Festival decorations and the red envelopes of money given at New Year.",
+          "examples": [
+            {
+              "zh": "你喜欢什么颜色？",
+              "en": "What colour do you like?"
+            },
+            {
+              "zh": "这件太大了，我想换一件。",
+              "en": "This one's too big. I'd like to change it."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "颜色"
+        },
+        {
+          "type": "hanzi",
+          "word": "绿色",
+          "distractors": ["红色", "黑色", "黄色"]
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "要", "红色", "的"],
+          "translation": "I'll have the red one."
+        },
+        {
+          "type": "fill",
+          "sentence": "你喜欢什么__？",
+          "choices": ["颜色", "红色", "黑色"],
+          "answer": "颜色",
+          "translation": "What colour do you like?"
+        },
+        {
+          "type": "fill",
+          "sentence": "这件太大了，我想__一件。",
+          "choices": ["换", "卖", "收"],
+          "answer": "换",
+          "translation": "This one's too big. I'd like to change it."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'the black one'?",
+          "choices": ["黑色的", "的黑色", "黑色个"],
+          "answer": "黑色的"
+        },
+        {
+          "type": "listen",
+          "word": "合适",
+          "distractors": ["和", "是", "喝水"]
+        },
+        {
+          "type": "tone",
+          "syllable": "lan2",
+          "char": "蓝"
+        },
+        {
+          "type": "match",
+          "words": ["红色", "黑色", "白色", "蓝色", "黄色"]
+        },
+        {
+          "type": "reading",
+          "word": "合适"
+        },
+        {
+          "type": "type",
+          "word": "颜色"
+        },
+        {
+          "type": "speak",
+          "word": "绿色"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u6-l3",
+      "title": "A bit too big",
+      "lang": "zh-Hans",
+      "why": "Too big, a bit dear, can you make it cheaper? 有点儿 and 一点儿 look alike but do different jobs.",
+      "words": [
+        {
+          "word": "有点儿",
+          "traditional": "有點兒",
+          "pinyin": "you3 dian3 r5",
+          "gloss": "a bit (too); rather"
+        },
+        {
+          "word": "一共",
+          "pinyin": "yi1 gong4",
+          "gloss": "altogether; in total"
+        },
+        {
+          "word": "卡",
+          "pinyin": "ka3",
+          "gloss": "card"
+        },
+        {
+          "word": "信用卡",
+          "pinyin": "xin4 yong4 ka3",
+          "gloss": "credit card"
+        },
+        {
+          "word": "收",
+          "pinyin": "shou1",
+          "gloss": "to accept; to receive"
+        },
+        {
+          "word": "店",
+          "pinyin": "dian4",
+          "gloss": "shop"
+        },
+        {
+          "word": "顾客",
+          "traditional": "顧客",
+          "pinyin": "gu4 ke4",
+          "gloss": "customer"
+        },
+        {
+          "word": "满意",
+          "traditional": "滿意",
+          "pinyin": "man3 yi4",
+          "gloss": "satisfied; pleased"
+        },
+        {
+          "word": "礼物",
+          "traditional": "禮物",
+          "pinyin": "li3 wu4",
+          "gloss": "present; gift"
+        }
+      ],
+      "grammar": {
+        "title": "有点儿 + adjective, adjective + 一点儿",
+        "pattern": "这件有点儿大。 · 有小一点儿的吗？",
+        "body": "有点儿 before an adjective means 'a bit (too)', and is used for something you don't like: 这件有点儿大 'this one's a bit big', 有点儿贵 'a bit expensive'. 一点儿 after an adjective compares, or asks for a bit more or less: 有小一点儿的吗？ 'do you have a slightly smaller one?', 便宜一点儿吧 'make it a bit cheaper'. So 这件大一点儿 means 'this one is a bit bigger' (than another one), not a complaint.",
+        "examples": [
+          {
+            "zh": "这件有点儿大。",
+            "en": "This one's a bit big."
+          },
+          {
+            "zh": "有小一点儿的吗？",
+            "en": "Do you have a slightly smaller one?"
+          },
+          {
+            "zh": "太贵了，便宜一点儿吧！",
+            "en": "That's too expensive. Could you make it a bit cheaper?"
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Paying",
+          "body": "一共多少钱？ asks 'how much altogether?'. Most shops in China expect payment by phone; 你们收信用卡吗？ asks whether they take credit cards. In markets people bargain: 便宜一点儿吧！",
+          "examples": [
+            {
+              "zh": "一共多少钱？",
+              "en": "How much is it altogether?"
+            },
+            {
+              "zh": "你们收信用卡吗？",
+              "en": "Do you take credit cards?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "一共"
+        },
+        {
+          "type": "hanzi",
+          "word": "卡",
+          "distractors": ["上", "下", "外"]
+        },
+        {
+          "type": "order",
+          "tiles": ["这", "件", "有点儿", "大"],
+          "translation": "This one's a bit big."
+        },
+        {
+          "type": "order",
+          "tiles": ["有", "小", "一点儿", "的", "吗"],
+          "translation": "Do you have a slightly smaller one?"
+        },
+        {
+          "type": "fill",
+          "sentence": "这件衣服__贵。",
+          "choices": ["有点儿", "一点儿"],
+          "answer": "有点儿",
+          "translation": "This piece of clothing is a bit expensive."
+        },
+        {
+          "type": "fill",
+          "sentence": "太贵了，便宜__吧！",
+          "choices": ["一点儿", "有点儿"],
+          "answer": "一点儿",
+          "translation": "That's too expensive. Make it a bit cheaper!"
+        },
+        {
+          "type": "choice",
+          "prompt": "You think the shoes are a bit too expensive. What do you say?",
+          "choices": ["这双鞋有点儿贵。", "这双鞋贵一点儿。", "这双鞋有点儿便宜。"],
+          "answer": "这双鞋有点儿贵。",
+          "explain": "有点儿 goes before an adjective for something you don't like. 贵一点儿 only compares: 'a bit more expensive'."
+        },
+        {
+          "type": "listen",
+          "word": "礼物",
+          "distractors": ["里边", "你们", "五"]
+        },
+        {
+          "type": "match",
+          "words": ["卡", "收", "店", "顾客"]
+        },
+        {
+          "type": "reading",
+          "word": "满意"
+        },
+        {
+          "type": "type",
+          "word": "礼物"
+        },
+        {
+          "type": "speak",
+          "word": "信用卡"
+        }
+      ],
+      "story": "hsk2-coat"
+    }
+  ]
+}

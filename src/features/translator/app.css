@@ -1,0 +1,756 @@
+/*
+ * The translator screen. Its colours are the shared theme variables (see
+ * src/design/design.css), so it follows the chosen theme like every screen.
+ */
+.translator {
+  --bg: var(--c-bg);
+  --surface: var(--c-surface);
+  --surface-2: var(--c-track);
+  --line: var(--c-line);
+  --text: var(--c-ink);
+  --muted: var(--c-soft);
+  --accent: var(--c-accent);
+  --accent-ink: var(--c-accent-ink);
+  --translation: var(--c-link);
+  --shown: var(--c-shown);
+  --danger: var(--c-danger);
+  --radius: 14px;
+  color: var(--text);
+}
+
+html {
+  /* Stop iOS Safari enlarging text when the phone turns to landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--c-bg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The whole screen: a bar on top, the transcript in the middle, controls at the bottom. */
+.translator {
+  box-sizing: border-box;
+  height: calc(100vh - var(--tabbar-h)); /* fallback for browsers without dvh (iOS < 15.4) */
+  height: calc(100dvh - var(--tabbar-h));
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.topbar,
+.spike-feed > *,
+.dock > * {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.chip {
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.chip.offline {
+  color: var(--c-ink);
+  background: var(--c-paper);
+  border: 1px solid var(--c-border);
+}
+
+/* Buttons */
+
+.translator button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  min-height: 44px;
+  cursor: pointer;
+  /* No double-tap zoom delay on the main controls. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.translator button:focus-visible,
+.translator input:focus-visible,
+.translator select:focus-visible,
+.translator textarea:focus-visible {
+  outline: 3px solid var(--translation);
+  outline-offset: 2px;
+}
+
+.translator button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.translator .icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--text);
+  background: transparent;
+}
+
+.icon-button:active:not(:disabled) {
+  background: var(--surface-2);
+}
+
+/* The clear button's second step: a labelled pill, so the second tap is deliberate. */
+button.confirm-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.9rem 0 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: #fff;
+  background: #b91c1c;
+}
+
+button.confirm-clear .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.icon {
+  flex: none;
+}
+
+.translator button.secondary {
+  color: var(--text);
+  background: var(--surface);
+  border: var(--bw) solid var(--c-border);
+  box-shadow: var(--shadow-s);
+}
+
+button.small {
+  flex: none;
+  padding: 0.5rem 1rem;
+}
+
+.translator button.link {
+  background: none;
+  color: var(--translation);
+  padding: 0;
+  min-height: 0;
+  text-decoration: underline;
+}
+
+/* Transcript and status cards */
+
+.spike-feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.25rem 1rem 1rem;
+}
+
+.card,
+.notice {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: var(--bw) solid var(--c-border);
+  box-shadow: var(--shadow-m);
+}
+
+.card p {
+  margin: 0.5rem 0;
+}
+
+.card .primary {
+  width: 100%;
+  margin-top: 0.5rem;
+  border: var(--bw) solid var(--c-border);
+  box-shadow: var(--shadow-s);
+}
+
+.card.setup {
+  padding: 1.25rem;
+}
+
+.card.setup h2 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.card-hint,
+.empty {
+  color: var(--muted);
+}
+
+.empty {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+}
+
+.notice {
+  box-shadow: none;
+}
+
+.notice.warning {
+  background: var(--c-paper);
+  border-color: var(--c-due);
+}
+
+.notice.error {
+  background: color-mix(in srgb, var(--c-lapsed) 14%, var(--c-surface));
+  border-color: var(--c-lapsed);
+}
+
+.bar {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.transcript {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.transcript li,
+.partial {
+  display: grid;
+  overflow-wrap: anywhere;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.partial {
+  margin-top: 0.5rem;
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+
+/* A line's language badge, with its read-aloud button at the far end. */
+.row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+}
+
+.row-actions {
+  display: flex;
+  /* Full-size tap targets that do not make the line taller. */
+  margin: -0.75rem -0.6rem;
+}
+
+.icon-button.row-action {
+  color: var(--muted);
+}
+
+.icon-button.row-action.active,
+.icon-button.row-action.done {
+  color: var(--translation);
+}
+
+.badge {
+  justify-self: start;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: #475569;
+}
+
+.badge.lang-zh {
+  background: #9f1239;
+}
+
+.badge.lang-yue {
+  background: #6b21a8;
+}
+
+.badge.lang-en {
+  background: #1e40af;
+}
+
+.badge.lang-typed {
+  background: #0f766e;
+}
+
+.transcript .text,
+.partial .text {
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+}
+
+.transcript .english,
+.partial .english {
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--translation);
+}
+
+.transcript .english.note {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Chinese produced from English: large enough to hold up to someone. */
+.transcript .text.shown {
+  font-size: clamp(2rem, 1.4rem + 3.5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--shown);
+}
+
+.transcript .source {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.timing {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Bottom controls */
+
+.dock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.try {
+  display: flex;
+  gap: 0.5rem;
+  /* Only the vertical margins: the side margins centre it with the rest of the dock. */
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.try input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  font: inherit;
+  /* Below 16px iOS zooms the page on focus and does not zoom back. */
+  font-size: max(16px, 1em);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+}
+
+.try input::placeholder {
+  color: var(--muted);
+}
+
+.icon-button.send {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.dock-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.dock-hint.live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--muted);
+}
+
+.speaking .dot {
+  background: var(--c-mastered);
+}
+
+button.mic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  border: var(--bw) solid var(--c-border);
+  box-shadow: var(--shadow-s);
+}
+
+.translator button.mic.stop {
+  color: #fff;
+  background: var(--danger);
+}
+
+/* Settings sheet */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(0 0 0 / 45%);
+}
+
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  /* Stops below the top bar, so the dimmed title shows whole rather than cut in half. */
+  max-height: calc(100dvh - env(safe-area-inset-top) - 4rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--c-bg);
+  border: var(--bw) solid var(--c-border);
+  border-bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: sheet-in 0.2s ease-out;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(2rem);
+    opacity: 0;
+  }
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.5rem 0.25rem 1.25rem;
+}
+
+.sheet-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+}
+
+.sheet-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem 1.25rem;
+}
+
+.settings-section h3 {
+  margin: 1.25rem 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-group {
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.setting-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+}
+
+.setting-row.column {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.setting-row + .setting-row,
+.setting-row + .version {
+  border-top: 1px solid var(--line);
+}
+
+.setting-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.setting-note {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--c-warn-ink);
+}
+
+.setting-label {
+  font-weight: 600;
+}
+
+.setting-detail {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.setting-row select {
+  flex: none;
+  max-width: 100%;
+  min-height: 44px;
+  font: inherit;
+  /* Below 16px iOS zooms the page on focus and does not zoom back. */
+  font-size: max(16px, 1em);
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: inherit;
+}
+
+/* An iOS-style switch drawn on a real checkbox, so it keeps its keyboard and screen reader behaviour. */
+.switch {
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--c-track);
+  box-shadow: inset 0 0 0 var(--bw) var(--c-border);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--c-border);
+  transition: transform 0.2s;
+}
+
+.switch:checked {
+  background: var(--c-mastered);
+}
+
+.switch:checked::after {
+  transform: translateX(20px);
+}
+
+.switch:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Interface language: three equal segments, each written in its own language. */
+.language-switch {
+  display: flex;
+  flex: 1;
+  padding: 2px;
+  border-radius: 0.75rem;
+  background: var(--surface-2);
+}
+
+.language-switch button {
+  flex: 1;
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: transparent;
+}
+
+.language-switch button[aria-pressed='true'] {
+  color: var(--c-surface);
+  background: var(--c-ink);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+.stats dt {
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+}
+
+.report {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: inherit;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.version {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Wide screens: the settings sheet becomes a centred panel. */
+@media (min-width: 40rem) {
+  .sheet-backdrop {
+    align-items: center;
+  }
+
+  .sheet {
+    border-radius: 1.25rem;
+    border-bottom: var(--bw) solid var(--c-border);
+    max-height: min(46rem, calc(100dvh - 4rem));
+  }
+}
+
+/* Short screens (phones in landscape): the controls share one row. */
+@media (max-height: 32rem) and (min-width: 36rem) {
+  .topbar {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .dock {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    /* Line the row up with the transcript's column above it. */
+    padding-left: max(1rem, calc((100% - 44rem) / 2));
+    padding-right: max(1rem, calc((100% - 44rem) / 2));
+  }
+
+  .dock .try {
+    flex: 1;
+  }
+
+  .dock > * {
+    width: auto;
+    margin: 0;
+  }
+
+  button.mic {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* On phones the tab bar sits under the dock and takes the bottom safe area. */
+@media (max-width: 899px) {
+  .shell .translator {
+    padding-bottom: 0;
+  }
+}

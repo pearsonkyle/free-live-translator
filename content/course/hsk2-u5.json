@@ -1,0 +1,494 @@
+{
+  "id": "hsk2-u5",
+  "label": "U5",
+  "title": "Health and reasons",
+  "zh": "看病",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Feeling ill and seeing a doctor: 为什么 and 因为, 因为…所以…, and advice with 应该, 最好 and 别.",
+  "lessons": [
+    {
+      "id": "hsk2-u5-l1",
+      "title": "I don't feel well",
+      "lang": "zh-Hans",
+      "why": "Say what hurts, and explain why you can't come: 为什么 and 因为 ask for reasons and give them.",
+      "words": [
+        {
+          "word": "舒服",
+          "pinyin": "shu1 fu5",
+          "gloss": "comfortable; feeling well"
+        },
+        {
+          "word": "难受",
+          "traditional": "難受",
+          "pinyin": "nan2 shou4",
+          "gloss": "unwell; feeling awful"
+        },
+        {
+          "word": "疼",
+          "pinyin": "teng2",
+          "gloss": "to hurt; sore"
+        },
+        {
+          "word": "头",
+          "traditional": "頭",
+          "pinyin": "tou2",
+          "gloss": "head"
+        },
+        {
+          "word": "眼睛",
+          "pinyin": "yan3 jing5",
+          "gloss": "eye"
+        },
+        {
+          "word": "脸",
+          "traditional": "臉",
+          "pinyin": "lian3",
+          "gloss": "face"
+        },
+        {
+          "word": "腿",
+          "pinyin": "tui3",
+          "gloss": "leg"
+        },
+        {
+          "word": "脚",
+          "traditional": "腳",
+          "pinyin": "jiao3",
+          "gloss": "foot"
+        },
+        {
+          "word": "为什么",
+          "traditional": "為什麼",
+          "pinyin": "wei4 shen2 me5",
+          "gloss": "why"
+        },
+        {
+          "word": "因为",
+          "traditional": "因為",
+          "pinyin": "yin1 wei4",
+          "gloss": "because"
+        }
+      ],
+      "grammar": {
+        "title": "Why? Because: 为什么, 因为",
+        "pattern": "你为什么没来？ — 因为我不舒服。",
+        "body": "为什么 'why' usually goes after the subject, before the verb: 你为什么没来上课？ 'why didn't you come to class?'. The answer starts with 因为 'because': 因为我不舒服 'because I wasn't feeling well'. In conversation the 因为 answer can stand on its own, just as 'because…' does in English.",
+        "examples": [
+          {
+            "zh": "你为什么没来上课？",
+            "en": "Why didn't you come to class?"
+          },
+          {
+            "zh": "因为我不舒服。",
+            "en": "Because I wasn't feeling well."
+          },
+          {
+            "zh": "我头疼，腿也疼。",
+            "en": "My head hurts, and my legs too."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Saying what hurts",
+          "body": "Body part + 疼: 头疼 'I've got a headache', 脚疼 'my foot hurts'. 不舒服 'not feeling well' is the usual way to say you're ill; 难受 is stronger: you feel awful. The doctor asks 你哪儿不舒服？ 'what's the matter?'.",
+          "examples": [
+            {
+              "zh": "你哪儿不舒服？",
+              "en": "What's the matter? (Where don't you feel well?)"
+            },
+            {
+              "zh": "我眼睛疼。",
+              "en": "My eyes hurt."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "舒服"
+        },
+        {
+          "type": "hanzi",
+          "word": "腿",
+          "distractors": ["很", "脚", "脸"]
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "为什么", "没", "来", "上课"],
+          "translation": "Why didn't you come to class?"
+        },
+        {
+          "type": "fill",
+          "sentence": "你为什么不去？——__我头疼。",
+          "choices": ["因为", "为什么", "怎么"],
+          "answer": "因为",
+          "translation": "Why aren't you going? — Because I've got a headache."
+        },
+        {
+          "type": "choice",
+          "prompt": "A friend asks 你为什么不吃？ Which is a good answer?",
+          "choices": ["因为我不饿。", "因为我不饿吗？", "为什么我不饿。"],
+          "answer": "因为我不饿。"
+        },
+        {
+          "type": "listen",
+          "word": "难受",
+          "distractors": ["男生", "难", "手"]
+        },
+        {
+          "type": "tone",
+          "syllable": "teng2",
+          "char": "疼"
+        },
+        {
+          "type": "match",
+          "words": ["头", "眼睛", "腿", "脚", "脸"]
+        },
+        {
+          "type": "reading",
+          "word": "舒服"
+        },
+        {
+          "type": "type",
+          "word": "为什么"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "头", "疼", "腿", "也", "疼"],
+          "translation": "My head hurts, and my legs too."
+        },
+        {
+          "type": "speak",
+          "word": "难受"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u5-l2",
+      "title": "At the doctor's",
+      "lang": "zh-Hans",
+      "why": "Hospitals, check-ups and pharmacies. 因为…所以… joins a reason to what happened because of it.",
+      "words": [
+        {
+          "word": "所以",
+          "pinyin": "suo3 yi3",
+          "gloss": "so; therefore"
+        },
+        {
+          "word": "原因",
+          "pinyin": "yuan2 yin1",
+          "gloss": "reason; cause"
+        },
+        {
+          "word": "检查",
+          "traditional": "檢查",
+          "pinyin": "jian3 cha2",
+          "gloss": "to examine; check-up"
+        },
+        {
+          "word": "药",
+          "traditional": "藥",
+          "pinyin": "yao4",
+          "gloss": "medicine"
+        },
+        {
+          "word": "药店",
+          "traditional": "藥店",
+          "pinyin": "yao4 dian4",
+          "gloss": "pharmacy"
+        },
+        {
+          "word": "住院",
+          "pinyin": "zhu4 yuan4",
+          "gloss": "to be in hospital"
+        },
+        {
+          "word": "出院",
+          "pinyin": "chu1 yuan4",
+          "gloss": "to leave hospital"
+        },
+        {
+          "word": "中医",
+          "traditional": "中醫",
+          "pinyin": "zhong1 yi1",
+          "gloss": "Chinese medicine; a doctor of Chinese medicine"
+        },
+        {
+          "word": "西医",
+          "traditional": "西醫",
+          "pinyin": "xi1 yi1",
+          "gloss": "Western medicine; a doctor of Western medicine"
+        },
+        {
+          "word": "健康",
+          "pinyin": "jian4 kang1",
+          "gloss": "healthy; health"
+        }
+      ],
+      "grammar": {
+        "title": "Reason and result: 因为…所以…",
+        "pattern": "因为我病了，所以没去上班。",
+        "body": "因为 gives the reason and 所以 the result: 因为我病了，所以没去上班 'I was ill, so I didn't go to work'. Unlike English, Chinese happily uses both words in one sentence. You can also use just one: 我病了，所以没去上班. The reason usually comes first.",
+        "examples": [
+          {
+            "zh": "因为我病了，所以没去上班。",
+            "en": "I was ill, so I didn't go to work."
+          },
+          {
+            "zh": "因为他住院了，所以我们去医院看他。",
+            "en": "He's in hospital, so we're going to visit him."
+          },
+          {
+            "zh": "我头疼，所以去药店买药。",
+            "en": "I've got a headache, so I'm going to the pharmacy for some medicine."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "中医 and 西医",
+          "body": "Chinese hospitals have both: 西医 'Western medicine' and 中医 'traditional Chinese medicine', with herbs and acupuncture. Many people see a 中医 for long-term problems and a 西医 when they need something quick. Medicine is taken by 'eating' it: 吃药.",
+          "examples": [
+            {
+              "zh": "我想去看中医。",
+              "en": "I'd like to see a doctor of Chinese medicine."
+            },
+            {
+              "zh": "这个药一天吃三次。",
+              "en": "Take this medicine three times a day."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "检查"
+        },
+        {
+          "type": "hanzi",
+          "word": "药",
+          "distractors": ["要", "花", "菜"]
+        },
+        {
+          "type": "order",
+          "tiles": ["因为", "我", "病", "了", "所以", "没", "去", "上班"],
+          "translation": "I was ill, so I didn't go to work."
+        },
+        {
+          "type": "fill",
+          "sentence": "因为下雨了，__我们不出门了。",
+          "choices": ["所以", "因为", "为什么"],
+          "answer": "所以",
+          "translation": "It's raining, so we're not going out."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is right?",
+          "choices": ["因为我头疼，所以去药店买药。", "所以我头疼，因为去药店买药。"],
+          "answer": "因为我头疼，所以去药店买药。",
+          "explain": "因为 goes with the reason, 所以 with the result."
+        },
+        {
+          "type": "listen",
+          "word": "住院",
+          "distractors": ["出院", "医院", "学院"]
+        },
+        {
+          "type": "tone",
+          "syllable": "yao4",
+          "char": "药"
+        },
+        {
+          "type": "match",
+          "words": ["中医", "西医", "药店", "原因"]
+        },
+        {
+          "type": "reading",
+          "word": "健康"
+        },
+        {
+          "type": "type",
+          "word": "检查"
+        },
+        {
+          "type": "fill",
+          "sentence": "他病得很重，现在__了。",
+          "choices": ["住院", "出院", "上班"],
+          "answer": "住院",
+          "translation": "He's very ill. He's in hospital now."
+        },
+        {
+          "type": "speak",
+          "word": "健康"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u5-l3",
+      "title": "What should I do?",
+      "lang": "zh-Hans",
+      "why": "Doctors, friends and mothers all give advice. 应该, 最好 and 别 are how they say it.",
+      "words": [
+        {
+          "word": "应该",
+          "traditional": "應該",
+          "pinyin": "ying1 gai1",
+          "gloss": "should; ought to"
+        },
+        {
+          "word": "必须",
+          "traditional": "必須",
+          "pinyin": "bi4 xu1",
+          "gloss": "must; to have to"
+        },
+        {
+          "word": "小心",
+          "pinyin": "xiao3 xin1",
+          "gloss": "careful; to be careful"
+        },
+        {
+          "word": "放心",
+          "pinyin": "fang4 xin1",
+          "gloss": "to stop worrying; to relax"
+        },
+        {
+          "word": "关心",
+          "traditional": "關心",
+          "pinyin": "guan1 xin1",
+          "gloss": "to care about"
+        },
+        {
+          "word": "照顾",
+          "traditional": "照顧",
+          "pinyin": "zhao4 gu5",
+          "gloss": "to look after"
+        },
+        {
+          "word": "感觉",
+          "traditional": "感覺",
+          "pinyin": "gan3 jue2",
+          "gloss": "to feel; feeling"
+        },
+        {
+          "word": "饱",
+          "traditional": "飽",
+          "pinyin": "bao3",
+          "gloss": "full (after eating)"
+        },
+        {
+          "word": "生活",
+          "pinyin": "sheng1 huo2",
+          "gloss": "life; to live"
+        }
+      ],
+      "grammar": {
+        "title": "Giving advice: 应该, 最好, 别",
+        "pattern": "你应该多休息。 · 你最好去医院看看。 · 别喝咖啡。",
+        "body": "应该 'should' goes before the verb: 你应该多休息 'you should rest more'. 最好 'you'd better' is softer and friendlier: 你最好去医院看看. 别 + verb means 'don't': 别喝咖啡. 必须 'must' is much stronger, almost an order. 多 and 少 before a verb mean 'more' and 'less': 多喝水 'drink more water'.",
+        "examples": [
+          {
+            "zh": "你应该多休息。",
+            "en": "You should rest more."
+          },
+          {
+            "zh": "你最好去医院看看。",
+            "en": "You'd better go and see a doctor."
+          },
+          {
+            "zh": "晚上别喝咖啡。",
+            "en": "Don't drink coffee in the evening."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "How do you feel?",
+          "body": "A doctor or friend asks 你感觉怎么样？ 'how do you feel?'. Answers: 好多了 'much better', 还是不舒服 'still not well'. 放心 'don't worry' reassures someone, and 好好休息 'get some good rest' is what everyone says to someone who's ill.",
+          "examples": [
+            {
+              "zh": "你感觉怎么样？ — 好多了。",
+              "en": "How do you feel? — Much better."
+            },
+            {
+              "zh": "放心吧，我没事儿。",
+              "en": "Don't worry, I'm fine."
+            },
+            {
+              "zh": "你病了，我来照顾你。",
+              "en": "You're ill. I'll look after you."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "应该"
+        },
+        {
+          "type": "hanzi",
+          "word": "饱",
+          "distractors": ["包", "跑", "饭"]
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "应该", "多", "喝", "水"],
+          "translation": "You should drink more water."
+        },
+        {
+          "type": "fill",
+          "sentence": "你病了，应该多__。",
+          "choices": ["休息", "上班", "开会"],
+          "answer": "休息",
+          "translation": "You're ill. You should rest more."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which is the gentler advice?",
+          "choices": ["你最好去医院看看。", "你必须去医院。"],
+          "answer": "你最好去医院看看。",
+          "explain": "最好 'you'd better' is friendly advice; 必须 'must' is close to an order."
+        },
+        {
+          "type": "fill",
+          "sentence": "路上车很多，你要__！",
+          "choices": ["小心", "放心", "关心"],
+          "answer": "小心",
+          "translation": "There's a lot of traffic. Be careful!"
+        },
+        {
+          "type": "listen",
+          "word": "放心",
+          "distractors": ["关心", "小心", "放学"]
+        },
+        {
+          "type": "tone",
+          "syllable": "bao3",
+          "char": "饱"
+        },
+        {
+          "type": "match",
+          "words": ["必须", "照顾", "感觉", "生活"]
+        },
+        {
+          "type": "reading",
+          "word": "小心"
+        },
+        {
+          "type": "type",
+          "word": "应该"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "吃", "饱", "了"],
+          "translation": "I'm full."
+        }
+      ],
+      "story": "hsk2-doctor"
+    }
+  ]
+}

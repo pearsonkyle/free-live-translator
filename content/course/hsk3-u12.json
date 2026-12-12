@@ -1,0 +1,517 @@
+{
+  "id": "hsk3-u12",
+  "label": "U12",
+  "title": "Opinions and plans",
+  "zh": "打算",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "觉得 and 认为 for opinions; 希望, 打算, 计划 and 决定 for plans; 会 for what is likely, and 要是…就… for plans that depend on something.",
+  "lessons": [
+    {
+      "id": "hsk3-u12-l1",
+      "title": "What do you think?",
+      "lang": "zh-Hans",
+      "why": "Agreeing, disagreeing and giving your view: you need it at work, with friends and in every discussion class.",
+      "words": [
+        {
+          "word": "同意",
+          "pinyin": "tong2 yi4",
+          "gloss": "to agree"
+        },
+        {
+          "word": "反对",
+          "traditional": "反對",
+          "pinyin": "fan3 dui4",
+          "gloss": "to be against; to oppose"
+        },
+        {
+          "word": "支持",
+          "pinyin": "zhi1 chi2",
+          "gloss": "to support; to back"
+        },
+        {
+          "word": "确实",
+          "traditional": "確實",
+          "pinyin": "que4 shi2",
+          "gloss": "really; indeed"
+        },
+        {
+          "word": "当然",
+          "traditional": "當然",
+          "pinyin": "dang1 ran2",
+          "gloss": "of course"
+        },
+        {
+          "word": "并",
+          "traditional": "並",
+          "pinyin": "bing4",
+          "gloss": "(not) actually, (not) at all (before 不 or 没)"
+        },
+        {
+          "word": "根本",
+          "pinyin": "gen1 ben3",
+          "gloss": "(not) at all; basic"
+        },
+        {
+          "word": "印象",
+          "pinyin": "yin4 xiang4",
+          "gloss": "impression"
+        },
+        {
+          "word": "话题",
+          "traditional": "話題",
+          "pinyin": "hua4 ti2",
+          "gloss": "topic (of conversation)"
+        }
+      ],
+      "grammar": {
+        "title": "I think: 觉得 and 认为",
+        "pattern": "Subject + 觉得 / 认为 + opinion",
+        "body": "Both introduce an opinion. 觉得 is the everyday word, softer, and also means 'to feel': 我觉得有点儿冷 'I feel a bit cold'. 认为 is firmer and more formal: a considered view, common in discussions, the news and writing. Only 觉得 works for feelings. To disagree politely, say 我不这么认为 'I don't see it that way'.",
+        "examples": [
+          {
+            "zh": "我觉得这个电影很有意思。",
+            "en": "I think this film is really interesting."
+          },
+          {
+            "zh": "我认为学汉语最重要的是坚持。",
+            "en": "I believe the most important thing in learning Chinese is to keep at it."
+          },
+          {
+            "zh": "我不这么认为。",
+            "en": "I don't see it that way."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "同意, 反对, 支持",
+          "body": "我同意 'I agree', often with 你的看法 'your view'. 我反对 'I'm against it'. 支持 is 'to back someone or something up'.",
+          "examples": [
+            {
+              "zh": "我同意你的看法。",
+              "en": "I agree with you."
+            },
+            {
+              "zh": "我们都支持你！",
+              "en": "We're all behind you!"
+            }
+          ]
+        },
+        {
+          "title": "Stronger 'not': 并 and 根本",
+          "body": "并 before 不 or 没 corrects what someone assumed: 'actually, not'. 根本 before 不 or 没 means 'not at all'.",
+          "examples": [
+            {
+              "zh": "我并不觉得难。",
+              "en": "Actually, I don't find it hard."
+            },
+            {
+              "zh": "我根本不知道这件事。",
+              "en": "I had no idea about this at all."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "同意"
+        },
+        {
+          "type": "hanzi",
+          "word": "反对",
+          "distractors": ["对面", "反正", "不对"]
+        },
+        {
+          "type": "listen",
+          "word": "确实",
+          "distractors": ["缺点", "实在", "实际"]
+        },
+        {
+          "type": "tone",
+          "syllable": "yin4",
+          "char": "印"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "同意", "你", "的", "看法"],
+          "translation": "I agree with you."
+        },
+        {
+          "type": "fill",
+          "sentence": "我__有点儿冷。",
+          "choices": ["觉得", "认为", "同意"],
+          "answer": "觉得",
+          "translation": "I feel a bit cold.",
+          "explain": "Only 觉得 can mean 'to feel'."
+        },
+        {
+          "type": "fill",
+          "sentence": "你说得__对。",
+          "choices": ["确实", "印象", "话题"],
+          "answer": "确实",
+          "translation": "You're quite right."
+        },
+        {
+          "type": "match",
+          "words": ["同意", "反对", "支持", "印象"]
+        },
+        {
+          "type": "type",
+          "word": "当然"
+        },
+        {
+          "type": "reading",
+          "word": "根本"
+        },
+        {
+          "type": "speak",
+          "word": "话题"
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'I feel tired'?",
+          "choices": ["我觉得很累。", "我认为很累。"],
+          "answer": "我觉得很累。",
+          "explain": "For feelings, only 觉得 works."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u12-l2",
+      "title": "Hopes and plans",
+      "lang": "zh-Hans",
+      "why": "New Year, a birthday, the end of a course: people ask what you hope for and what you've decided to do next.",
+      "words": [
+        {
+          "word": "希望",
+          "pinyin": "xi1 wang4",
+          "gloss": "to hope; hope"
+        },
+        {
+          "word": "决定",
+          "traditional": "決定",
+          "pinyin": "jue2 ding4",
+          "gloss": "to decide; decision"
+        },
+        {
+          "word": "将来",
+          "traditional": "將來",
+          "pinyin": "jiang1 lai2",
+          "gloss": "in the future; the future"
+        },
+        {
+          "word": "人生",
+          "pinyin": "ren2 sheng1",
+          "gloss": "life (a person's)"
+        },
+        {
+          "word": "愿望",
+          "traditional": "願望",
+          "pinyin": "yuan4 wang4",
+          "gloss": "wish; dream"
+        },
+        {
+          "word": "目标",
+          "traditional": "目標",
+          "pinyin": "mu4 biao1",
+          "gloss": "goal; target"
+        },
+        {
+          "word": "继续",
+          "traditional": "繼續",
+          "pinyin": "ji4 xu4",
+          "gloss": "to continue; to go on"
+        },
+        {
+          "word": "争取",
+          "traditional": "爭取",
+          "pinyin": "zheng1 qu3",
+          "gloss": "to strive for; to try hard to"
+        },
+        {
+          "word": "存",
+          "pinyin": "cun2",
+          "gloss": "to save (money); to store"
+        },
+        {
+          "word": "学费",
+          "traditional": "學費",
+          "pinyin": "xue2 fei4",
+          "gloss": "tuition fees"
+        }
+      ],
+      "grammar": {
+        "title": "Hopes and plans: 希望, 打算, 计划, 决定",
+        "pattern": "Subject + 希望 / 打算 / 计划 / 决定 + what you'll do",
+        "body": "All four come before what you want to do. 希望 'to hope' can take a whole clause: 我希望你… 'I hope you…'. 打算 'to plan, intend' is the everyday word; 计划 is a more formal or detailed plan and is also a noun, 'a plan'. 决定 'to decide' says the choice is made; 我决定了 is 'I've decided'.",
+        "examples": [
+          {
+            "zh": "我希望明年能去中国。",
+            "en": "I hope I can go to China next year."
+          },
+          {
+            "zh": "我打算明年换个工作。",
+            "en": "I'm planning to change jobs next year."
+          },
+          {
+            "zh": "他决定继续学汉语。",
+            "en": "He's decided to keep learning Chinese."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "目标 and 愿望",
+          "body": "A 目标 is a goal you work towards; a 愿望 is a wish or a dream. Both often come in the shape …是…: 我的目标是….",
+          "examples": [
+            {
+              "zh": "我明年的目标是通过HSK四级。",
+              "en": "My goal for next year is to pass HSK 4."
+            },
+            {
+              "zh": "她的愿望是去很多国家旅行。",
+              "en": "Her dream is to travel to lots of countries."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "希望"
+        },
+        {
+          "type": "hanzi",
+          "word": "决定",
+          "distractors": ["一定", "规定", "快"]
+        },
+        {
+          "type": "listen",
+          "word": "继续",
+          "distractors": ["记住", "机会", "技术"]
+        },
+        {
+          "type": "tone",
+          "syllable": "cun2",
+          "char": "存"
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "决定", "继续", "学", "汉语"],
+          "translation": "He's decided to keep learning Chinese."
+        },
+        {
+          "type": "fill",
+          "sentence": "我__明年能去中国。",
+          "choices": ["希望", "决定", "目标"],
+          "answer": "希望",
+          "translation": "I hope I can go to China next year."
+        },
+        {
+          "type": "fill",
+          "sentence": "这个大学的__很贵。",
+          "choices": ["学费", "愿望", "目标"],
+          "answer": "学费",
+          "translation": "This university's tuition fees are expensive."
+        },
+        {
+          "type": "match",
+          "words": ["希望", "将来", "愿望", "目标"]
+        },
+        {
+          "type": "type",
+          "word": "争取"
+        },
+        {
+          "type": "reading",
+          "word": "继续"
+        },
+        {
+          "type": "speak",
+          "word": "决定"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which word says the choice has already been made?",
+          "choices": ["决定", "希望", "打算"],
+          "answer": "决定"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u12-l3",
+      "title": "The year ahead",
+      "lang": "zh-Hans",
+      "why": "At the end of HSK 3, look ahead: what will probably happen, what you'll do if all goes well, and how to wish someone luck.",
+      "words": [
+        {
+          "word": "年底",
+          "pinyin": "nian2 di3",
+          "gloss": "end of the year"
+        },
+        {
+          "word": "年初",
+          "pinyin": "nian2 chu1",
+          "gloss": "beginning of the year"
+        },
+        {
+          "word": "预计",
+          "traditional": "預計",
+          "pinyin": "yu4 ji4",
+          "gloss": "to expect; to forecast"
+        },
+        {
+          "word": "肯定",
+          "pinyin": "ken3 ding4",
+          "gloss": "definitely; sure"
+        },
+        {
+          "word": "难度",
+          "traditional": "難度",
+          "pinyin": "nan2 du4",
+          "gloss": "difficulty (level)"
+        },
+        {
+          "word": "期待",
+          "pinyin": "qi1 dai4",
+          "gloss": "to look forward to"
+        },
+        {
+          "word": "世界",
+          "pinyin": "shi4 jie4",
+          "gloss": "world"
+        },
+        {
+          "word": "祝",
+          "pinyin": "zhu4",
+          "gloss": "to wish (someone something)"
+        },
+        {
+          "word": "庆祝",
+          "traditional": "慶祝",
+          "pinyin": "qing4 zhu4",
+          "gloss": "to celebrate"
+        }
+      ],
+      "grammar": {
+        "title": "Will probably: 会 for what is likely",
+        "pattern": "Subject + (可能 / 肯定) + 会 + verb (+ 的)",
+        "body": "Besides 'can (a learned skill)', 会 says what is likely to happen: 明天会下雨 'it'll rain tomorrow'. Add 可能 for 'might' or 肯定 for 'definitely': 他肯定会来. A 的 at the end sounds sure and reassuring: 你会成功的 'you'll succeed, I'm sure'. The negative is 不会: 他不会来 'he won't come'.",
+        "examples": [
+          {
+            "zh": "天气预报说明天会下雨。",
+            "en": "The forecast says it'll rain tomorrow."
+          },
+          {
+            "zh": "别急，你会成功的。",
+            "en": "Don't worry, you'll succeed."
+          },
+          {
+            "zh": "他今天可能不会来了。",
+            "en": "He probably won't come today."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Plans with a condition: 要是…就…",
+          "body": "Plans for the year often hang on something: 要是 + condition, 就 + what you'll do.",
+          "examples": [
+            {
+              "zh": "要是我通过了考试，我就去中国旅行。",
+              "en": "If I pass the exam, I'll travel to China."
+            },
+            {
+              "zh": "要是年底有时间，我就去看你。",
+              "en": "If I have time at the end of the year, I'll come and see you."
+            }
+          ]
+        },
+        {
+          "title": "祝你… 'I wish you…'",
+          "body": "祝 + person + wish is how you wish someone well, at birthdays, before exams or trips, and at New Year.",
+          "examples": [
+            {
+              "zh": "祝你生日快乐！",
+              "en": "Happy birthday!"
+            },
+            {
+              "zh": "祝你考试顺利！",
+              "en": "Good luck in your exam!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "预计"
+        },
+        {
+          "type": "hanzi",
+          "word": "庆祝",
+          "distractors": ["床", "电视", "礼物"]
+        },
+        {
+          "type": "listen",
+          "word": "期待",
+          "distractors": ["其他", "七", "起来"]
+        },
+        {
+          "type": "tone",
+          "syllable": "zhu4",
+          "char": "祝"
+        },
+        {
+          "type": "order",
+          "tiles": ["天气预报", "说", "明天", "会", "下雨"],
+          "translation": "The forecast says it'll rain tomorrow."
+        },
+        {
+          "type": "fill",
+          "sentence": "别急，你__成功的。",
+          "choices": ["会", "能", "要"],
+          "answer": "会",
+          "translation": "Don't worry, you'll succeed."
+        },
+        {
+          "type": "fill",
+          "sentence": "__你考试顺利！",
+          "choices": ["祝", "庆祝", "预计"],
+          "answer": "祝",
+          "translation": "Good luck in your exam!"
+        },
+        {
+          "type": "match",
+          "words": ["年底", "年初", "期待", "难度"]
+        },
+        {
+          "type": "type",
+          "word": "肯定"
+        },
+        {
+          "type": "reading",
+          "word": "世界"
+        },
+        {
+          "type": "speak",
+          "word": "庆祝"
+        },
+        {
+          "type": "choice",
+          "prompt": "What does 会 mean here?",
+          "zh": "明天会下雨。",
+          "choices": [
+            "It's likely to rain tomorrow",
+            "It knows how to rain",
+            "It must rain tomorrow"
+          ],
+          "answer": "It's likely to rain tomorrow"
+        }
+      ],
+      "story": "hsk3-next-year"
+    }
+  ]
+}

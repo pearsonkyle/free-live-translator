@@ -1,0 +1,271 @@
+{
+  "id": "hsk3-u11",
+  "label": "U11",
+  "title": "Doubling up",
+  "zh": "看看",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "Doubled words: verbs for 'a little, have a go' (看看, 休息休息), adjectives for vivid description (慢慢, 高高兴兴), and measure words for 'every' (天天, 人人).",
+  "lessons": [
+    {
+      "id": "hsk3-u11-l1",
+      "title": "Have a look: doubled verbs",
+      "lang": "zh-Hans",
+      "why": "A relaxed weekend is full of small, easy actions: a little walk, a little chat, a taste of something. Doubling the verb makes it sound light and friendly.",
+      "words": [
+        { "word": "散步", "pinyin": "san4 bu4", "gloss": "to go for a walk" },
+        { "word": "聊天", "pinyin": "liao2 tian1", "gloss": "to chat" },
+        { "word": "逛", "pinyin": "guang4", "gloss": "to stroll; to browse (shops)" },
+        {
+          "word": "尝",
+          "traditional": "嘗",
+          "pinyin": "chang2",
+          "gloss": "to taste; to try (food)"
+        },
+        {
+          "word": "锻炼",
+          "traditional": "鍛鍊",
+          "pinyin": "duan4 lian4",
+          "gloss": "to exercise; to work out"
+        },
+        { "word": "放松", "traditional": "放鬆", "pinyin": "fang4 song1", "gloss": "to relax" },
+        { "word": "躺", "pinyin": "tang3", "gloss": "to lie down" },
+        {
+          "word": "晒",
+          "traditional": "曬",
+          "pinyin": "shai4",
+          "gloss": "to bask (in the sun); to dry in the sun"
+        },
+        { "word": "杂志", "traditional": "雜誌", "pinyin": "za2 zhi4", "gloss": "magazine" }
+      ],
+      "grammar": {
+        "title": "Have a go: doubled verbs",
+        "pattern": "看看 ／ 看一看 ／ 休息休息 ／ 想了想",
+        "body": "Doubling a verb makes the action light: 'a little, for a moment, have a go'. It softens requests and suggestions: 你看看 'have a look', 我试试 'let me try'. A one-syllable verb doubles as AA or A一A (看一看); a two-syllable verb doubles as ABAB (休息休息, not 休休息息). For a short action that already happened, put 了 in the middle: 他想了想 'he thought for a moment'.",
+        "examples": [
+          { "zh": "你尝尝，很好吃！", "en": "Have a taste, it's delicious!" },
+          { "zh": "周末我想在家休息休息。", "en": "This weekend I want to rest a bit at home." },
+          {
+            "zh": "他想了想，说：“好吧。”",
+            "en": "He thought for a moment and said: \"All right.\""
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "散散步, 聊聊天: only the verb doubles",
+          "body": "Words like 散步 'take a walk' and 聊天 'chat' are a verb plus an object. Only the verb part doubles: 散散步, 聊聊天, 晒晒太阳.",
+          "examples": [
+            { "zh": "吃完饭，我们去散散步吧。", "en": "After dinner, let's go for a little walk." },
+            {
+              "zh": "周末我喜欢跟朋友聊聊天。",
+              "en": "At weekends I like having a chat with friends."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "散步" },
+        { "type": "hanzi", "word": "杂志", "distractors": ["报纸", "小说", "字典"] },
+        { "type": "listen", "word": "尝", "distractors": ["常", "长", "唱"] },
+        { "type": "tone", "syllable": "tang3", "char": "躺" },
+        {
+          "type": "order",
+          "tiles": ["你", "尝尝", "这个", "菜", "吧"],
+          "translation": "Have a taste of this dish."
+        },
+        {
+          "type": "fill",
+          "sentence": "吃完饭，我们去散__步吧。",
+          "choices": ["散", "了", "一"],
+          "answer": "散",
+          "translation": "After dinner, let's go for a little walk."
+        },
+        { "type": "match", "words": ["散步", "聊天", "锻炼", "放松"] },
+        { "type": "type", "word": "杂志" },
+        { "type": "reading", "word": "放松" },
+        { "type": "speak", "word": "聊天" },
+        {
+          "type": "choice",
+          "prompt": "What does doubling the verb do here?",
+          "zh": "你看看这本杂志。",
+          "choices": [
+            "Makes it light: just have a look",
+            "Means look many times",
+            "Means look for a long time"
+          ],
+          "answer": "Makes it light: just have a look"
+        },
+        {
+          "type": "order",
+          "tiles": ["我们", "应该", "锻炼锻炼", "身体"],
+          "translation": "We ought to get a bit of exercise."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u11-l2",
+      "title": "Slowly, happily: doubled adjectives",
+      "lang": "zh-Hans",
+      "why": "Stories, songs and parents talking to children are full of doubled adjectives: blue blue skies, slowly slowly. They paint a picture.",
+      "words": [
+        { "word": "慢慢", "pinyin": "man4 man4", "gloss": "slowly; little by little" },
+        { "word": "好好", "pinyin": "hao3 hao3", "gloss": "properly; to your heart's content" },
+        { "word": "静", "traditional": "靜", "pinyin": "jing4", "gloss": "quiet; still" },
+        { "word": "天空", "pinyin": "tian1 kong1", "gloss": "sky" },
+        { "word": "圆", "traditional": "圓", "pinyin": "yuan2", "gloss": "round" },
+        { "word": "温暖", "traditional": "溫暖", "pinyin": "wen1 nuan3", "gloss": "warm" },
+        {
+          "word": "热闹",
+          "traditional": "熱鬧",
+          "pinyin": "re4 nao5",
+          "gloss": "lively; bustling"
+        },
+        { "word": "美好", "pinyin": "mei3 hao3", "gloss": "lovely; wonderful" },
+        { "word": "幸福", "pinyin": "xing4 fu2", "gloss": "happy (in life); happiness" }
+      ],
+      "grammar": {
+        "title": "Vivid: doubled adjectives",
+        "pattern": "AA (慢慢) ／ AABB (高高兴兴) + 的 or 地",
+        "body": "Doubling an adjective makes a description more vivid. One syllable doubles as AA (慢慢, 好好); two syllables double as AABB (高兴 → 高高兴兴, 干净 → 干干净净). A doubled adjective already says 'very', so don't put 很 before it. Add 的 when it describes a noun or ends the sentence (她的房间干干净净的), and 地 before a verb (高高兴兴地回家); after AA, 地 is often left out (慢慢走).",
+        "examples": [
+          { "zh": "你慢慢吃，别急。", "en": "Eat slowly, there's no hurry." },
+          { "zh": "孩子们高高兴兴地回家了。", "en": "The children went home happily." },
+          { "zh": "她的房间总是干干净净的。", "en": "Her room is always spotless." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "好好 'properly, to your heart's content'",
+          "body": "好好 before a verb means doing it properly or fully: 好好休息 'get a good rest', 好好学习 'study hard'. Parents and friends say it all the time.",
+          "examples": [
+            { "zh": "这个周末你好好休息吧。", "en": "Get a really good rest this weekend." },
+            {
+              "zh": "我们静静地坐着，看着蓝蓝的天空。",
+              "en": "We sat quietly, looking at the blue sky."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "幸福" },
+        { "type": "hanzi", "word": "温暖", "distractors": ["温度", "气温", "晚"] },
+        { "type": "listen", "word": "热闹", "distractors": ["热情", "热", "老"] },
+        { "type": "tone", "syllable": "yuan2", "char": "圆" },
+        {
+          "type": "order",
+          "tiles": ["孩子们", "高高兴兴", "地", "回家", "了"],
+          "translation": "The children went home happily."
+        },
+        {
+          "type": "fill",
+          "sentence": "你__吃，别急。",
+          "choices": ["慢慢", "很慢", "慢了"],
+          "answer": "慢慢",
+          "translation": "Eat slowly, there's no hurry."
+        },
+        {
+          "type": "fill",
+          "sentence": "她的房间总是__的。",
+          "choices": ["干干净净", "很干干净净", "干净干净"],
+          "answer": "干干净净",
+          "translation": "Her room is always spotless."
+        },
+        { "type": "match", "words": ["慢慢", "好好", "幸福", "天空"] },
+        { "type": "type", "word": "温暖" },
+        { "type": "reading", "word": "美好" },
+        { "type": "speak", "word": "热闹" },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is wrong?",
+          "choices": ["他很高高兴兴。", "他高高兴兴的。", "他很高兴。"],
+          "answer": "他很高高兴兴。",
+          "explain": "A doubled adjective already says 'very', so it doesn't take 很."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u11-l3",
+      "title": "Every day at the market",
+      "lang": "zh-Hans",
+      "why": "Markets are where you hear 天天 and 个个: the stallholder is there every day, and every one of the peaches is sweet.",
+      "words": [
+        { "word": "天天", "pinyin": "tian1 tian1", "gloss": "every day" },
+        { "word": "人人", "pinyin": "ren2 ren2", "gloss": "everyone" },
+        {
+          "word": "个个",
+          "traditional": "個個",
+          "pinyin": "ge4 ge4",
+          "gloss": "every one (of them)"
+        },
+        { "word": "市场", "traditional": "市場", "pinyin": "shi4 chang3", "gloss": "market" },
+        { "word": "新鲜", "traditional": "新鮮", "pinyin": "xin1 xian1", "gloss": "fresh" },
+        { "word": "白菜", "pinyin": "bai2 cai4", "gloss": "Chinese cabbage" },
+        { "word": "香蕉", "pinyin": "xiang1 jiao1", "gloss": "banana" },
+        { "word": "价钱", "traditional": "價錢", "pinyin": "jia4 qian5", "gloss": "price" },
+        { "word": "挑", "pinyin": "tiao1", "gloss": "to pick; to choose" },
+        { "word": "老百姓", "pinyin": "lao3 bai3 xing4", "gloss": "ordinary people" }
+      ],
+      "grammar": {
+        "title": "Every: 天天, 人人, 个个",
+        "pattern": "Doubled measure word or noun (+ 都) + verb",
+        "body": "Doubling a measure word, or one of a few one-syllable nouns like 天, 人 and 年, means 'every': 天天 'every day', 人人 'everyone', 个个 'every one of them'. It means the same as 每 + measure word (每天, 每个人) but sounds livelier, and it is usually followed by 都. These words come before the verb, not after it as an object: say 人人都认识他, not 他认识人人.",
+        "examples": [
+          { "zh": "他天天都去市场买菜。", "en": "He goes to the market for groceries every day." },
+          { "zh": "这些苹果个个都很新鲜。", "en": "Every one of these apples is fresh." },
+          { "zh": "人人都喜欢这个市场。", "en": "Everyone likes this market." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "How much a jin? 多少钱一斤",
+          "body": "At Chinese markets fruit and vegetables are sold by the 斤 (half a kilo). Ask 多少钱一斤？ and the answer comes per jin.",
+          "examples": [
+            { "zh": "白菜多少钱一斤？", "en": "How much is the cabbage a jin?" },
+            {
+              "zh": "这儿的价钱很便宜，老百姓都喜欢来。",
+              "en": "The prices here are cheap, so ordinary people love coming."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "市场" },
+        { "type": "hanzi", "word": "新鲜", "distractors": ["新年", "新闻", "新"] },
+        { "type": "listen", "word": "香蕉", "distractors": ["相信", "想", "香"] },
+        { "type": "tone", "syllable": "tiao1", "char": "挑" },
+        {
+          "type": "order",
+          "tiles": ["他", "天天", "都", "去", "市场", "买菜"],
+          "translation": "He goes to the market for groceries every day."
+        },
+        {
+          "type": "fill",
+          "sentence": "这些苹果__都很新鲜。",
+          "choices": ["个个", "人人", "天天"],
+          "answer": "个个",
+          "translation": "Every one of these apples is fresh."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is right?",
+          "choices": ["人人都认识他。", "他认识人人。"],
+          "answer": "人人都认识他。",
+          "explain": "Doubled 'every' words come before the verb, not after it."
+        },
+        { "type": "match", "words": ["市场", "白菜", "香蕉", "价钱"] },
+        { "type": "type", "word": "老百姓" },
+        { "type": "reading", "word": "新鲜" },
+        { "type": "speak", "word": "天天" },
+        {
+          "type": "choice",
+          "prompt": "What does 个个 mean here?",
+          "zh": "这儿的菜个个都好吃。",
+          "choices": ["Every one of the dishes", "A few of the dishes", "Only one dish"],
+          "answer": "Every one of the dishes"
+        }
+      ],
+      "story": "hsk3-market"
+    }
+  ]
+}

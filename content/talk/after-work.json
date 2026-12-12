@@ -1,0 +1,219 @@
+{
+  "id": "after-work",
+  "title": {
+    "en": "After work",
+    "zh": "下班以后"
+  },
+  "partner": {
+    "en": "Friend",
+    "zh": "朋友"
+  },
+  "goal": "Say what you do as soon as you finish work, and when you go to bed.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u7",
+  "order": 37,
+  "start": "ask",
+  "nodes": {
+    "ask": {
+      "buddy": {
+        "text": "你下班以后通常做什么？",
+        "translation": "What do you usually do after work?",
+        "expression": "curious"
+      },
+      "hint": "Say what you do right after work: 我一下班就回家 (wǒ yí xiàbān jiù huí jiā), or 我一下班就去跑步 (… jiù qù pǎobù).",
+      "intents": [
+        {
+          "id": "home",
+          "accept": [
+            "我一下班就回家",
+            "一下班就回家",
+            "下班就回家",
+            "我通常回家",
+            "回家",
+            "我回家"
+          ],
+          "next": "home",
+          "model": "我一下班就回家。",
+          "modelTranslation": "I go home as soon as I finish work."
+        },
+        {
+          "id": "run",
+          "accept": [
+            "我一下班就去跑步",
+            "一下班就去跑步",
+            "下班就去跑步",
+            "我通常去跑步",
+            "去跑步",
+            "跑步"
+          ],
+          "next": "run",
+          "model": "我一下班就去跑步。",
+          "modelTranslation": "I go for a run as soon as I finish work."
+        }
+      ]
+    },
+    "home": {
+      "buddy": {
+        "text": "回家以后呢？你通常几点睡觉？",
+        "translation": "And after you get home? What time do you usually go to bed?",
+        "expression": "curious"
+      },
+      "hint": "Late: 我十二点才睡 (wǒ shí'èr diǎn cái shuì). Early: 我九点就睡了 (wǒ jiǔ diǎn jiù shuì le).",
+      "intents": [
+        {
+          "id": "late",
+          "accept": [
+            "我十二点才睡",
+            "我{time}才睡",
+            "{time}才睡",
+            "我{time}才睡觉",
+            "我很晚才睡",
+            "很晚才睡",
+            "我总是很晚才睡"
+          ],
+          "next": "late",
+          "model": "我十二点才睡。",
+          "modelTranslation": "I don't go to bed until twelve."
+        },
+        {
+          "id": "early",
+          "accept": [
+            "我九点就睡了",
+            "我{time}就睡了",
+            "{time}就睡了",
+            "我{time}就睡觉了",
+            "我很早就睡了",
+            "很早就睡了",
+            "我一回家就睡觉"
+          ],
+          "next": "early",
+          "model": "我九点就睡了。",
+          "modelTranslation": "I'm in bed by nine."
+        }
+      ]
+    },
+    "run": {
+      "buddy": {
+        "text": "你每天都跑步吗？跑多长时间？",
+        "translation": "Do you run every day? For how long?",
+        "expression": "curious"
+      },
+      "hint": "Say how long: 至少半个小时 (zhìshǎo bàn ge xiǎoshí), 'at least half an hour'.",
+      "intents": [
+        {
+          "id": "how-long",
+          "accept": [
+            "我每天至少跑半个小时",
+            "至少半个小时",
+            "半个小时",
+            "至少一个小时",
+            "一个小时",
+            "{number}分钟",
+            "我每天跑{number}分钟"
+          ],
+          "next": "tired",
+          "model": "我每天至少跑半个小时。",
+          "modelTranslation": "I run at least half an hour every day."
+        }
+      ]
+    },
+    "tired": {
+      "buddy": {
+        "text": "真不错！我一下班就困，什么都不想做。",
+        "translation": "Great! As soon as I finish work I get sleepy and don't feel like doing anything.",
+        "expression": "concern"
+      },
+      "hint": "Suggest running together: 我们一起跑步吧 (wǒmen yìqǐ pǎobù ba).",
+      "intents": [
+        {
+          "id": "together",
+          "accept": [
+            "我们一起跑步吧",
+            "一起跑步吧",
+            "一起去跑步吧",
+            "我们一起去吧",
+            "你跟我一起跑步吧",
+            "明天一起跑步吧"
+          ],
+          "next": "bye-run",
+          "model": "我们一起跑步吧！",
+          "modelTranslation": "Let's go running together!"
+        }
+      ]
+    },
+    "late": {
+      "buddy": {
+        "text": "{time}才睡？太晚了！你早上不困吗？",
+        "translation": "Not until {time}? That's too late! Aren't you sleepy in the morning?",
+        "expression": "concern"
+      },
+      "hint": "Say how you feel: 很困 (hěn kùn), or 我一喝咖啡就不困了 (as soon as I drink coffee I'm not sleepy).",
+      "intents": [
+        {
+          "id": "sleepy",
+          "accept": [
+            "很困",
+            "我很困",
+            "有点儿困",
+            "我总是很困",
+            "我一喝咖啡就不困了",
+            "喝了咖啡就不困了",
+            "不困"
+          ],
+          "next": "bye-late",
+          "model": "我一喝咖啡就不困了。",
+          "modelTranslation": "As soon as I drink a coffee, I'm not sleepy any more."
+        }
+      ]
+    },
+    "early": {
+      "buddy": {
+        "text": "那么早！那你早上几点起床？",
+        "translation": "That early! So what time do you get up?",
+        "expression": "smile"
+      },
+      "hint": "Early: 我六点就起床了 (wǒ liù diǎn jiù qǐchuáng le).",
+      "intents": [
+        {
+          "id": "get-up",
+          "accept": [
+            "我六点就起床了",
+            "我{time}就起床了",
+            "{time}就起床了",
+            "我{time}起床",
+            "{time}起床",
+            "我很早就起床了",
+            "很早"
+          ],
+          "next": "bye-early",
+          "model": "我六点就起床了。",
+          "modelTranslation": "I'm up by six."
+        }
+      ]
+    },
+    "bye-run": {
+      "buddy": {
+        "text": "好啊！明天一下班我们就去跑步！",
+        "translation": "OK! Tomorrow we go running as soon as we finish work!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "bye-late": {
+      "buddy": {
+        "text": "别喝太多咖啡！今天早点儿睡吧。",
+        "translation": "Don't drink too much coffee! Go to bed a bit earlier tonight.",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "bye-early": {
+      "buddy": {
+        "text": "你的习惯真好！我也想早点儿睡。",
+        "translation": "You have such good habits! I'd like to go to bed earlier too.",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

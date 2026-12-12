@@ -1,0 +1,148 @@
+{
+  "id": "morning-chat",
+  "title": {
+    "en": "Good morning!",
+    "zh": "早上好"
+  },
+  "partner": {
+    "en": "Flatmate",
+    "zh": "室友"
+  },
+  "goal": "Chat with your flatmate in the morning: breakfast, when you finish work, and whether you'll be home for dinner.",
+  "lang": "zh-Hans",
+  "unit": "hsk1-u7",
+  "order": 13,
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "buddy": {
+        "text": "早上好！你吃早饭了吗？",
+        "translation": "Good morning! Have you had breakfast?",
+        "expression": "smile"
+      },
+      "hint": "Yes: 吃了 chī le. Not yet: 还没吃 hái méi chī.",
+      "intents": [
+        {
+          "id": "ate",
+          "accept": [
+            "吃了",
+            "我吃了",
+            "我已经吃了",
+            "已经吃了",
+            "吃了，你呢",
+            "我吃早饭了",
+            "吃了。你呢"
+          ],
+          "next": "ate",
+          "model": "吃了。你呢？",
+          "modelTranslation": "Yes, I have. And you?"
+        },
+        {
+          "id": "not-yet",
+          "accept": [
+            "没吃",
+            "还没吃",
+            "我还没吃",
+            "还没有",
+            "没有",
+            "我没吃早饭",
+            "还没呢",
+            "还没吃呢"
+          ],
+          "next": "not-yet",
+          "model": "还没吃呢。",
+          "modelTranslation": "Not yet."
+        }
+      ]
+    },
+    "ate": {
+      "buddy": {
+        "text": "我也吃了。你今天几点下班？",
+        "translation": "I have too. What time do you finish work today?",
+        "expression": "curious"
+      },
+      "hint": "Give a time: 六点下班 liù diǎn xiàbān.",
+      "intents": [
+        {
+          "id": "time",
+          "accept": [
+            "{time}",
+            "{time}下班",
+            "我{time}下班",
+            "今天{time}下班",
+            "下午{time}",
+            "我六点下班"
+          ],
+          "next": "dinner",
+          "model": "我六点下班。",
+          "modelTranslation": "I finish at six."
+        }
+      ]
+    },
+    "not-yet": {
+      "buddy": {
+        "text": "这儿有面包和牛奶，你吃吧！",
+        "translation": "There's bread and milk here. Have some!",
+        "expression": "smile"
+      },
+      "hint": "Say thank you: 谢谢 xièxie!",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": ["谢谢", "谢谢你", "好的，谢谢", "太好了", "好，谢谢", "太好了，谢谢"],
+          "next": "dinner",
+          "model": "太好了，谢谢！",
+          "modelTranslation": "Great, thanks!"
+        }
+      ]
+    },
+    "dinner": {
+      "buddy": {
+        "text": "你今天晚上回家吃饭吗？",
+        "translation": "Are you coming home for dinner tonight?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 回家吃 huí jiā chī. No: 不回家吃，下班以后我去超市 (after work I'm going to the supermarket).",
+      "intents": [
+        {
+          "id": "home",
+          "accept": ["回家", "回家吃", "我回家吃饭", "我回家吃", "回", "回来吃", "回家吃饭"],
+          "next": "cook",
+          "model": "回家吃。",
+          "modelTranslation": "Yes, I'll eat at home."
+        },
+        {
+          "id": "out",
+          "accept": [
+            "不回家",
+            "不回家吃",
+            "我不回家吃饭",
+            "不回",
+            "下班以后我去超市",
+            "不回家吃，下班以后我去超市",
+            "不回家吃。下班以后我去超市"
+          ],
+          "next": "out",
+          "model": "不回家吃。下班以后我去超市。",
+          "modelTranslation": "No, I won't. After work I'm going to the supermarket."
+        }
+      ]
+    },
+    "cook": {
+      "buddy": {
+        "text": "好，今天我做饭！晚上见！",
+        "translation": "Good, I'll cook today! See you tonight!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "out": {
+      "buddy": {
+        "text": "好的。你去超市买一些水果吧！",
+        "translation": "OK. Get some fruit at the supermarket!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "cafe",
+  "title": { "en": "Ordering coffee", "zh": "咖啡馆" },
+  "partner": { "en": "Barista", "zh": "服务员" },
+  "goal": "Order a drink, say how many, and pay.",
+  "lang": "zh-Hans",
+  "unit": "hsk1-u3",
+  "order": 2,
+  "slots": { "drink": ["咖啡", "茶", "水"], "food": ["米饭", "苹果"] },
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "buddy": {
+        "text": "你好！你想喝什么？",
+        "translation": "Hi! What would you like to drink?",
+        "expression": "smile"
+      },
+      "hint": "Say what you'd like: 我想喝… wǒ xiǎng hē… (I'd like to drink…).",
+      "intents": [
+        {
+          "id": "order",
+          "accept": ["我想喝{drink}", "我要{drink}", "我想要{drink}", "请给我{drink}", "{drink}"],
+          "next": "howmany",
+          "model": "我想喝咖啡。",
+          "modelTranslation": "I'd like a coffee."
+        }
+      ]
+    },
+    "howmany": {
+      "buddy": {
+        "text": "好的，{drink}。你要几杯？",
+        "translation": "OK, {drink}. How many cups?"
+      },
+      "hint": "Say a number and 杯 bēi (cup): 两杯 liǎng bēi.",
+      "intents": [
+        {
+          "id": "cups",
+          "accept": ["{number}杯", "我要{number}杯", "要{number}杯", "{number}个"],
+          "next": "eat",
+          "model": "两杯。",
+          "modelTranslation": "Two cups."
+        }
+      ]
+    },
+    "eat": {
+      "buddy": {
+        "text": "好。你想吃什么吗？我们有米饭和苹果。",
+        "translation": "OK. Would you like something to eat? We have rice and apples.",
+        "expression": "curious"
+      },
+      "hint": "Say 我想吃… (I'd like to eat…), or 不要，谢谢 (no, thanks).",
+      "intents": [
+        {
+          "id": "food",
+          "accept": ["我想吃{food}", "我要{food}", "我想要{food}", "{food}"],
+          "next": "price",
+          "model": "我想吃米饭。",
+          "modelTranslation": "I'd like some rice."
+        },
+        {
+          "id": "nofood",
+          "accept": ["不要", "不要，谢谢", "不吃", "不用", "不用了，谢谢", "没有"],
+          "next": "price",
+          "model": "不要，谢谢。",
+          "modelTranslation": "No, thanks."
+        }
+      ]
+    },
+    "price": {
+      "buddy": {
+        "text": "好的。一共二十块。",
+        "translation": "OK. That's twenty kuai altogether."
+      },
+      "hint": "Pay: 好的，给你 hǎo de, gěi nǐ (OK, here you are). Or ask again: 多少钱？",
+      "intents": [
+        {
+          "id": "pay",
+          "accept": ["好的", "好", "给你", "好的，给你", "谢谢"],
+          "next": "end",
+          "model": "好的，给你。",
+          "modelTranslation": "OK, here you are."
+        },
+        {
+          "id": "again",
+          "accept": ["多少钱", "一共多少钱", "对不起，多少钱"],
+          "next": "price-again",
+          "model": "对不起，多少钱？",
+          "modelTranslation": "Sorry, how much?"
+        }
+      ]
+    },
+    "price-again": {
+      "buddy": { "text": "二十块。", "translation": "Twenty kuai." },
+      "hint": "Pay: 好的，给你 (OK, here you are).",
+      "intents": [
+        {
+          "id": "pay",
+          "accept": ["好的", "好", "给你", "好的，给你", "谢谢"],
+          "next": "end",
+          "model": "好的，给你。",
+          "modelTranslation": "OK, here you are."
+        }
+      ]
+    },
+    "end": {
+      "buddy": {
+        "text": "谢谢！再见！",
+        "translation": "Thank you! Goodbye!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

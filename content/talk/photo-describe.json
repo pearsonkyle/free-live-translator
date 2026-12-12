@@ -1,0 +1,147 @@
+{
+  "id": "photo-describe",
+  "title": {
+    "en": "A family photo",
+    "zh": "看照片"
+  },
+  "partner": {
+    "en": "Friend",
+    "zh": "朋友"
+  },
+  "goal": "Show a photo of home and say who is in it, what they're wearing and what they're holding.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u9",
+  "order": 29,
+  "start": "photo",
+  "nodes": {
+    "photo": {
+      "buddy": {
+        "text": "这张照片真好看！这是你家吗？",
+        "translation": "What a nice photo! Is this your home?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 是，这是我家 shì, zhè shì wǒ jiā.",
+      "intents": [
+        {
+          "id": "home",
+          "accept": ["是，这是我家", "是", "对", "这是我家", "是我家", "对，这是我家"],
+          "next": "who",
+          "model": "是，这是我家。",
+          "modelTranslation": "Yes, this is my home."
+        }
+      ]
+    },
+    "who": {
+      "buddy": {
+        "text": "门口站着一个人，他是谁？",
+        "translation": "There's someone standing at the door. Who's that?",
+        "expression": "curious"
+      },
+      "hint": "My dad: 他是我爸爸 tā shì wǒ bàba. My older brother: 他是我哥哥.",
+      "intents": [
+        {
+          "id": "dad",
+          "accept": ["他是我爸爸", "我爸爸", "是我爸爸", "爸爸", "那是我爸爸"],
+          "next": "dad",
+          "model": "他是我爸爸。",
+          "modelTranslation": "That's my dad."
+        },
+        {
+          "id": "brother",
+          "accept": ["他是我哥哥", "我哥哥", "是我哥哥", "哥哥", "那是我哥哥", "他是我弟弟"],
+          "next": "brother",
+          "model": "他是我哥哥。",
+          "modelTranslation": "That's my older brother."
+        }
+      ]
+    },
+    "dad": {
+      "buddy": {
+        "text": "你爸爸笑着呢！他手里拿着什么？",
+        "translation": "Your dad's smiling! What's he holding?",
+        "expression": "smile"
+      },
+      "hint": "He's holding a cup of tea: 他手里拿着一杯茶 tā shǒu li ná zhe yì bēi chá.",
+      "intents": [
+        {
+          "id": "holding",
+          "accept": [
+            "他手里拿着一杯茶",
+            "一杯茶",
+            "拿着一杯茶",
+            "他拿着一杯茶",
+            "茶",
+            "一本书",
+            "他拿着一本书"
+          ],
+          "next": "garden",
+          "model": "他手里拿着一杯茶。",
+          "modelTranslation": "He's holding a cup of tea."
+        }
+      ]
+    },
+    "brother": {
+      "buddy": {
+        "text": "你哥哥穿着什么颜色的衣服？",
+        "translation": "What colour is your brother wearing?",
+        "expression": "curious"
+      },
+      "hint": "He's wearing a blue coat: 他穿着一件蓝色的大衣.",
+      "intents": [
+        {
+          "id": "wearing",
+          "accept": [
+            "他穿着一件蓝色的大衣",
+            "蓝色的",
+            "蓝色",
+            "他穿着蓝色的衣服",
+            "一件蓝色的大衣",
+            "他穿着红色的衣服"
+          ],
+          "next": "garden",
+          "model": "他穿着一件蓝色的大衣。",
+          "modelTranslation": "He's wearing a blue coat."
+        }
+      ]
+    },
+    "garden": {
+      "buddy": {
+        "text": "院子里有很多花，真漂亮！你经常回家吗？",
+        "translation": "There are so many flowers in the courtyard, it's lovely! Do you often go home?"
+      },
+      "hint": "Often: 我经常回家. Not often: 我不常回家.",
+      "intents": [
+        {
+          "id": "often",
+          "accept": ["我经常回家", "经常", "常常回家", "我常常回家", "经常回家"],
+          "next": "visit",
+          "model": "我经常回家。",
+          "modelTranslation": "I go home often."
+        },
+        {
+          "id": "rarely",
+          "accept": ["我不常回家", "不常", "不常回家", "很少回家", "我很少回家"],
+          "next": "miss",
+          "model": "我不常回家。",
+          "modelTranslation": "I don't go home very often."
+        }
+      ]
+    },
+    "visit": {
+      "buddy": {
+        "text": "真好！下次回家的时候，带我一起去吧！",
+        "translation": "Lovely! Next time you go home, take me with you!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "miss": {
+      "buddy": {
+        "text": "你应该多回家看看。你家真漂亮！",
+        "translation": "You should go home more often. Your home is beautiful!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

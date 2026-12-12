@@ -1,0 +1,491 @@
+{
+  "id": "hsk2-u4",
+  "label": "U4",
+  "title": "Sports and how well",
+  "zh": "运动",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Sport and exercise, and saying how well something is done with 得: 他跑得很快, 他汉语说得很好, 跑得快不快？",
+  "lessons": [
+    {
+      "id": "hsk2-u4-l1",
+      "title": "How fast?",
+      "lang": "zh-Hans",
+      "why": "Running, cycling, training: 得 after a verb lets you say how fast, how well or how hard someone does it.",
+      "words": [
+        {
+          "word": "得",
+          "pinyin": "de5",
+          "gloss": "(after a verb) links it to how well it's done"
+        },
+        {
+          "word": "运动",
+          "traditional": "運動",
+          "pinyin": "yun4 dong4",
+          "gloss": "sport; to exercise"
+        },
+        {
+          "word": "体育",
+          "traditional": "體育",
+          "pinyin": "ti3 yu4",
+          "gloss": "sports; PE"
+        },
+        {
+          "word": "体育馆",
+          "traditional": "體育館",
+          "pinyin": "ti3 yu4 guan3",
+          "gloss": "gym; sports hall"
+        },
+        {
+          "word": "骑",
+          "traditional": "騎",
+          "pinyin": "qi2",
+          "gloss": "to ride (a bike, a horse)"
+        },
+        {
+          "word": "自行车",
+          "traditional": "自行車",
+          "pinyin": "zi4 xing2 che1",
+          "gloss": "bicycle"
+        },
+        {
+          "word": "练习",
+          "traditional": "練習",
+          "pinyin": "lian4 xi2",
+          "gloss": "to practise; exercise"
+        },
+        {
+          "word": "练",
+          "traditional": "練",
+          "pinyin": "lian4",
+          "gloss": "to practise; to train"
+        },
+        {
+          "word": "努力",
+          "pinyin": "nu3 li4",
+          "gloss": "hard-working; to try hard"
+        },
+        {
+          "word": "每",
+          "pinyin": "mei3",
+          "gloss": "every; each"
+        }
+      ],
+      "grammar": {
+        "title": "How well: V + 得 + adjective",
+        "pattern": "他跑得很快。 · 他跑得不快。",
+        "body": "To say how fast, how well or how hard someone does something, put 得 right after the verb and then the adjective: 他跑得很快 'he runs fast'. Like any adjective in a statement, it usually takes 很 or 非常. For 'not', put 不 before the adjective, not before the verb: 他跑得不快 'he doesn't run fast'. 得 is said lightly: de.",
+        "examples": [
+          {
+            "zh": "他跑得很快。",
+            "en": "He runs fast."
+          },
+          {
+            "zh": "她跑得不快。",
+            "en": "She doesn't run fast."
+          },
+          {
+            "zh": "你今天来得很早！",
+            "en": "You're early today!"
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "每: every",
+          "body": "每 goes before a measure word and a noun: 每个星期 'every week'. 天 and 年 need no measure word: 每天 'every day', 每年 'every year'. 都 often follows: 我每天都练习 'I practise every day'.",
+          "examples": [
+            {
+              "zh": "我每天骑自行车上班。",
+              "en": "I cycle to work every day."
+            },
+            {
+              "zh": "他每天去体育馆运动。",
+              "en": "He goes to the gym to exercise every day."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "运动"
+        },
+        {
+          "type": "hanzi",
+          "word": "骑",
+          "distractors": ["起", "七", "去"]
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "跑", "得", "很", "快"],
+          "translation": "He runs fast."
+        },
+        {
+          "type": "fill",
+          "sentence": "她跑__不快。",
+          "choices": ["得", "的", "地"],
+          "answer": "得",
+          "translation": "She doesn't run fast."
+        },
+        {
+          "type": "choice",
+          "prompt": "Where does 不 go?",
+          "choices": ["他跑得不快。", "他不跑得快。", "他跑不得快。"],
+          "answer": "他跑得不快。",
+          "explain": "The 'not' belongs to how he runs, so it goes before the adjective after 得."
+        },
+        {
+          "type": "listen",
+          "word": "自行车",
+          "distractors": ["汽车", "火车", "开车"]
+        },
+        {
+          "type": "tone",
+          "syllable": "qi2",
+          "char": "骑"
+        },
+        {
+          "type": "match",
+          "words": ["运动", "练习", "努力", "每"]
+        },
+        {
+          "type": "reading",
+          "word": "体育"
+        },
+        {
+          "type": "type",
+          "word": "自行车"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "每天", "骑", "自行车", "上班"],
+          "translation": "I cycle to work every day."
+        },
+        {
+          "type": "fill",
+          "sentence": "他练__很努力。",
+          "choices": ["得", "了", "过"],
+          "answer": "得",
+          "translation": "He trains very hard."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u4-l2",
+      "title": "Ball games",
+      "lang": "zh-Hans",
+      "why": "Basketball courts are everywhere in China. Ask how a game went and how well someone plays.",
+      "words": [
+        {
+          "word": "篮球",
+          "traditional": "籃球",
+          "pinyin": "lan2 qiu2",
+          "gloss": "basketball"
+        },
+        {
+          "word": "网球",
+          "traditional": "網球",
+          "pinyin": "wang3 qiu2",
+          "gloss": "tennis"
+        },
+        {
+          "word": "排球",
+          "pinyin": "pai2 qiu2",
+          "gloss": "volleyball"
+        },
+        {
+          "word": "球场",
+          "traditional": "球場",
+          "pinyin": "qiu2 chang3",
+          "gloss": "court; pitch"
+        },
+        {
+          "word": "球队",
+          "traditional": "球隊",
+          "pinyin": "qiu2 dui4",
+          "gloss": "team (in a ball game)"
+        },
+        {
+          "word": "队",
+          "traditional": "隊",
+          "pinyin": "dui4",
+          "gloss": "team"
+        },
+        {
+          "word": "场",
+          "traditional": "場",
+          "pinyin": "chang3",
+          "gloss": "measure word for games and shows"
+        },
+        {
+          "word": "加油",
+          "pinyin": "jia1 you2",
+          "gloss": "come on!; go for it!"
+        },
+        {
+          "word": "不错",
+          "traditional": "不錯",
+          "pinyin": "bu4 cuo4",
+          "gloss": "not bad; pretty good"
+        },
+        {
+          "word": "一般",
+          "pinyin": "yi1 ban1",
+          "gloss": "so-so; ordinary"
+        }
+      ],
+      "grammar": {
+        "title": "Asking how well: 得怎么样？ 得…不…？",
+        "pattern": "他们打得怎么样？ · 他跑得快不快？",
+        "body": "To ask how well, put 怎么样 after 得: 他们打得怎么样？ 'how did they play?'. For a yes-or-no question, ask about the adjective after 得, either with 吗 or as 'adjective + 不 + adjective': 他跑得快吗？ or 他跑得快不快？ 'does he run fast?'. Typical answers: 很好, 不错 'pretty good', 一般 'so-so', 不太好 'not very well'.",
+        "examples": [
+          {
+            "zh": "他们打得怎么样？",
+            "en": "How did they play?"
+          },
+          {
+            "zh": "他跑得快不快？",
+            "en": "Does he run fast?"
+          },
+          {
+            "zh": "我们队打得不错。",
+            "en": "Our team played pretty well."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "加油!",
+          "body": "加油 is literally 'add fuel'. It's what you shout to cheer someone on: 'come on!', 'go for it!'. You also say it to a friend before an exam or an interview. Ball games are played: 打篮球, 打网球, 打排球.",
+          "examples": [
+            {
+              "zh": "加油！加油！",
+              "en": "Come on! Come on!"
+            },
+            {
+              "zh": "我们去球场打网球吧。",
+              "en": "Let's go to the court and play tennis."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "不错"
+        },
+        {
+          "type": "hanzi",
+          "word": "篮球",
+          "distractors": ["网球", "排球", "打球"]
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "跑", "得", "快", "不", "快"],
+          "translation": "Does he run fast?"
+        },
+        {
+          "type": "fill",
+          "sentence": "他们打得__？",
+          "choices": ["怎么样", "什么", "哪儿"],
+          "answer": "怎么样",
+          "translation": "How did they play?"
+        },
+        {
+          "type": "choice",
+          "prompt": "You're asked how well you play. You play so-so. What do you say?",
+          "choices": ["我打得一般。", "我一般得打。", "我得打一般。"],
+          "answer": "我打得一般。"
+        },
+        {
+          "type": "listen",
+          "word": "加油",
+          "distractors": ["家里", "有用", "旅游"]
+        },
+        {
+          "type": "tone",
+          "syllable": "pai2",
+          "char": "排"
+        },
+        {
+          "type": "match",
+          "words": ["篮球", "网球", "排球", "球场"]
+        },
+        {
+          "type": "reading",
+          "word": "球队"
+        },
+        {
+          "type": "type",
+          "word": "网球"
+        },
+        {
+          "type": "fill",
+          "sentence": "我们去__打网球吧。",
+          "choices": ["球场", "球队", "体育"],
+          "answer": "球场",
+          "translation": "Let's go to the court and play tennis."
+        },
+        {
+          "type": "speak",
+          "word": "加油"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u4-l3",
+      "title": "Your Chinese is good!",
+      "lang": "zh-Hans",
+      "why": "You will hear 你汉语说得真好！ often. Learn to say it about others, and to answer it modestly.",
+      "words": [
+        {
+          "word": "普通话",
+          "traditional": "普通話",
+          "pinyin": "pu3 tong1 hua4",
+          "gloss": "Mandarin (standard Chinese)"
+        },
+        {
+          "word": "流利",
+          "pinyin": "liu2 li4",
+          "gloss": "fluent"
+        },
+        {
+          "word": "清楚",
+          "pinyin": "qing1 chu5",
+          "gloss": "clear"
+        },
+        {
+          "word": "水平",
+          "pinyin": "shui3 ping2",
+          "gloss": "level; standard"
+        },
+        {
+          "word": "声音",
+          "traditional": "聲音",
+          "pinyin": "sheng1 yin1",
+          "gloss": "voice; sound"
+        },
+        {
+          "word": "句子",
+          "pinyin": "ju4 zi5",
+          "gloss": "sentence"
+        },
+        {
+          "word": "意思",
+          "pinyin": "yi4 si5",
+          "gloss": "meaning"
+        },
+        {
+          "word": "做饭",
+          "traditional": "做飯",
+          "pinyin": "zuo4 fan4",
+          "gloss": "to cook"
+        },
+        {
+          "word": "懂",
+          "pinyin": "dong3",
+          "gloss": "to understand"
+        }
+      ],
+      "grammar": {
+        "title": "With an object: 说汉语说得很好",
+        "pattern": "他说汉语说得很好。 · 他汉语说得很好。",
+        "body": "得 must come straight after the verb, so an object can't stand between them: never 他说汉语得很好. Either say the verb twice, first with its object and then with 得: 他说汉语说得很好; or put the object first and use the verb once: 他汉语说得很好. The second is more common in everyday speech.",
+        "examples": [
+          {
+            "zh": "他汉语说得很好。",
+            "en": "He speaks Chinese well."
+          },
+          {
+            "zh": "她唱歌唱得很好听。",
+            "en": "She sings beautifully."
+          },
+          {
+            "zh": "他做饭做得很好吃。",
+            "en": "He's a good cook."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Taking a compliment",
+          "body": "A compliment such as 你普通话说得真流利！ is usually answered modestly: 哪里哪里 'oh, not really' or 我说得不太好. A simple 谢谢 is fine too.",
+          "examples": [
+            {
+              "zh": "你普通话说得真流利！",
+              "en": "Your Mandarin is really fluent!"
+            },
+            {
+              "zh": "哪里哪里。",
+              "en": "Oh, not really."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "流利"
+        },
+        {
+          "type": "hanzi",
+          "word": "清楚",
+          "distractors": ["请问", "晴", "一起"]
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "汉语", "说", "得", "很", "好"],
+          "translation": "He speaks Chinese well."
+        },
+        {
+          "type": "fill",
+          "sentence": "他说汉语__得很流利。",
+          "choices": ["说", "是", "得"],
+          "answer": "说",
+          "translation": "He speaks Chinese fluently."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is correct?",
+          "choices": ["他说汉语说得很好。", "他说汉语得很好。", "他说得汉语很好。"],
+          "answer": "他说汉语说得很好。",
+          "explain": "得 comes straight after the verb, so the verb is said again after its object."
+        },
+        {
+          "type": "choice",
+          "prompt": "Someone says 你普通话说得真好！ What is a modest answer?",
+          "choices": ["哪里哪里。", "是，我说得很好。", "不客气。"],
+          "answer": "哪里哪里。"
+        },
+        {
+          "type": "listen",
+          "word": "普通话",
+          "distractors": ["说话", "电话", "汉语"]
+        },
+        {
+          "type": "match",
+          "words": ["懂", "水平", "声音", "句子"]
+        },
+        {
+          "type": "reading",
+          "word": "清楚"
+        },
+        {
+          "type": "type",
+          "word": "做饭"
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "说", "得", "很", "清楚", "我", "懂", "了"],
+          "translation": "You explained it clearly. Now I understand."
+        },
+        {
+          "type": "speak",
+          "word": "普通话"
+        }
+      ],
+      "story": "hsk2-team"
+    }
+  ]
+}

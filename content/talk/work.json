@@ -1,0 +1,115 @@
+{
+  "id": "work",
+  "title": { "en": "First day at work", "zh": "第一天上班" },
+  "partner": { "en": "Manager", "zh": "经理" },
+  "goal": "Meet your boss, see your office and ask about the meeting.",
+  "lang": "zh-Hans",
+  "unit": "hsk1-u4",
+  "order": 4,
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "buddy": {
+        "text": "你好！你是新同事吗？",
+        "translation": "Hello! Are you the new colleague?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 是，我是新同事 (yes, I'm the new colleague).",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": ["是", "是的", "对", "我是新同事", "是，我是新同事", "你好，我是新同事"],
+          "next": "name",
+          "model": "是，我是新同事。",
+          "modelTranslation": "Yes, I'm the new colleague."
+        }
+      ]
+    },
+    "name": {
+      "buddy": {
+        "text": "欢迎！我是你的老板。你叫什么名字？",
+        "translation": "Welcome! I'm your boss. What's your name?",
+        "expression": "smile"
+      },
+      "hint": "Give your name: 我叫… wǒ jiào…",
+      "intents": [
+        {
+          "id": "name",
+          "accept": ["我叫{name}", "我是{name}", "我的名字是{name}", "我的名字叫{name}"],
+          "next": "office",
+          "model": "我叫大卫。",
+          "modelTranslation": "I'm called David."
+        }
+      ]
+    },
+    "office": {
+      "buddy": {
+        "text": "{name}，这是你的办公室。这是你的电脑。",
+        "translation": "{name}, this is your office. This is your computer."
+      },
+      "hint": "Say thank you: 谢谢 xièxie.",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": ["谢谢", "谢谢老板", "好的，谢谢", "谢谢你", "太好了"],
+          "next": "meeting",
+          "model": "好的，谢谢！",
+          "modelTranslation": "OK, thanks!"
+        }
+      ]
+    },
+    "meeting": {
+      "buddy": { "text": "今天我们开会。", "translation": "We have a meeting today." },
+      "hint": "Ask what time: 几点开会？ jǐ diǎn kāihuì?",
+      "intents": [
+        {
+          "id": "when",
+          "accept": ["几点开会", "几点", "我们几点开会", "今天几点开会", "什么时候开会"],
+          "next": "time",
+          "model": "几点开会？",
+          "modelTranslation": "What time is the meeting?"
+        }
+      ]
+    },
+    "time": {
+      "buddy": {
+        "text": "三点。你今天忙吗？",
+        "translation": "At three. Are you busy today?",
+        "expression": "curious"
+      },
+      "hint": "Busy: 我很忙 wǒ hěn máng. Not busy: 我不忙 wǒ bù máng.",
+      "intents": [
+        {
+          "id": "busy",
+          "accept": ["我很忙", "很忙", "忙", "我今天很忙", "有点忙"],
+          "next": "busy",
+          "model": "我很忙。",
+          "modelTranslation": "I'm very busy."
+        },
+        {
+          "id": "free",
+          "accept": ["不忙", "我不忙", "我今天不忙", "不太忙"],
+          "next": "free",
+          "model": "我不忙。",
+          "modelTranslation": "I'm not busy."
+        }
+      ]
+    },
+    "busy": {
+      "buddy": {
+        "text": "没关系。下班休息吧！明天见！",
+        "translation": "No problem. Get some rest after work! See you tomorrow!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "free": {
+      "buddy": {
+        "text": "太好了！三点见！",
+        "translation": "Great! See you at three!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

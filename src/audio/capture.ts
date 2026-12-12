@@ -27,6 +27,8 @@ export interface CaptureOptions {
    * taken by another app, or the browser closed the audio. Not called after stop().
    */
   onEnded?: (reason: string) => void;
+  /** Where the sound comes from; the microphone unless given (e.g. a browser tab's sound). */
+  getStream?: () => Promise<MediaStream>;
 }
 
 /**
@@ -43,7 +45,8 @@ export async function startCapture(
   let stopped = false;
   let stream: MediaStream | null = null;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: MIC_CONSTRAINTS });
+    stream = await (options.getStream?.() ??
+      navigator.mediaDevices.getUserMedia({ audio: MIC_CONSTRAINTS }));
     await context.audioWorklet.addModule(workletUrl);
     await context.resume();
 

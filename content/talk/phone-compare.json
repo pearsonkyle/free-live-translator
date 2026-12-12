@@ -1,0 +1,158 @@
+{
+  "id": "phone-compare",
+  "title": {
+    "en": "Choosing a phone",
+    "zh": "买手机"
+  },
+  "partner": {
+    "en": "Shop assistant",
+    "zh": "店员"
+  },
+  "goal": "Compare two phones, ask which is better, and choose one.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u2",
+  "order": 22,
+  "start": "welcome",
+  "nodes": {
+    "welcome": {
+      "buddy": {
+        "text": "你好！你想买手机吗？",
+        "translation": "Hello! Are you looking for a phone?",
+        "expression": "smile"
+      },
+      "hint": "Yes: 是，我想买手机 shì, wǒ xiǎng mǎi shǒujī.",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": [
+            "是",
+            "对",
+            "我想买手机",
+            "是，我想买手机",
+            "想买手机",
+            "我要买手机",
+            "对，我想买一个手机"
+          ],
+          "next": "two",
+          "model": "是，我想买手机。",
+          "modelTranslation": "Yes, I'd like to buy a phone."
+        }
+      ]
+    },
+    "two": {
+      "buddy": {
+        "text": "这两个手机都很好。这个三千块，那个两千块。",
+        "translation": "These two phones are both good. This one is 3,000 yuan, that one is 2,000."
+      },
+      "hint": "Ask which is better: 哪个更好？ nǎge gèng hǎo? Or ask for the cheaper one: 我要便宜的 wǒ yào piányi de.",
+      "intents": [
+        {
+          "id": "better",
+          "accept": ["哪个更好", "哪个好", "哪个最好", "这两个哪个更好", "哪个手机更好"],
+          "next": "compare",
+          "model": "哪个更好？",
+          "modelTranslation": "Which one is better?"
+        },
+        {
+          "id": "cheap",
+          "accept": [
+            "我要便宜的",
+            "便宜的",
+            "我想要便宜的",
+            "我要两千的",
+            "两千的",
+            "我要便宜一点儿的"
+          ],
+          "next": "cheap",
+          "model": "我要便宜的。",
+          "modelTranslation": "I'll have the cheaper one."
+        }
+      ]
+    },
+    "compare": {
+      "buddy": {
+        "text": "这个比那个轻，也比那个快。",
+        "translation": "This one is lighter than that one, and faster too.",
+        "expression": "smile"
+      },
+      "hint": "Ask if the cheaper one is just as good: 那个跟这个一样好吗？ nàge gēn zhège yíyàng hǎo ma? Or take it: 我选这个 wǒ xuǎn zhège.",
+      "intents": [
+        {
+          "id": "same",
+          "accept": [
+            "那个跟这个一样好吗",
+            "一样好吗",
+            "那个跟这个一样吗",
+            "那个怎么样",
+            "便宜的怎么样"
+          ],
+          "next": "not-as",
+          "model": "那个跟这个一样好吗？",
+          "modelTranslation": "Is that one as good as this one?"
+        },
+        {
+          "id": "take",
+          "accept": ["我选这个", "我要这个", "就这个", "好，我要这个", "我买这个", "这个"],
+          "next": "pay",
+          "model": "我选这个。",
+          "modelTranslation": "I'll take this one."
+        }
+      ]
+    },
+    "not-as": {
+      "buddy": {
+        "text": "那个没有这个那么快，可是便宜一千块。",
+        "translation": "That one isn't as fast as this one, but it's a thousand yuan cheaper."
+      },
+      "hint": "Choose: 我选这个 wǒ xuǎn zhège (this one) or 我要那个 wǒ yào nàge (that one).",
+      "intents": [
+        {
+          "id": "this",
+          "accept": ["我选这个", "我要这个", "这个", "我买这个", "还是这个吧", "我还是要这个"],
+          "next": "pay",
+          "model": "我还是要这个。",
+          "modelTranslation": "I'll still go for this one."
+        },
+        {
+          "id": "that",
+          "accept": ["我要那个", "我选那个", "那个", "我买那个", "我要便宜的", "便宜的"],
+          "next": "pay-cheap",
+          "model": "我要那个。",
+          "modelTranslation": "I'll have that one."
+        }
+      ]
+    },
+    "cheap": {
+      "buddy": {
+        "text": "好的。那个没有这个那么快，可是很方便。",
+        "translation": "Sure. That one isn't as fast as this one, but it's very handy."
+      },
+      "hint": "Fine, I'll take it: 好，我要那个 hǎo, wǒ yào nàge.",
+      "intents": [
+        {
+          "id": "ok",
+          "accept": ["好", "好的", "好，我要那个", "我要那个", "没关系", "就那个", "我买那个"],
+          "next": "pay-cheap",
+          "model": "好，我要那个。",
+          "modelTranslation": "OK, I'll take that one."
+        }
+      ]
+    },
+    "pay": {
+      "buddy": {
+        "text": "好的，三千块。这是我们这儿最好的手机！",
+        "translation": "Sure, 3,000 yuan. It's the best phone we have!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "pay-cheap": {
+      "buddy": {
+        "text": "好的，两千块。这个手机很便宜，也很好用！",
+        "translation": "Sure, 2,000 yuan. This phone is cheap, and easy to use too!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

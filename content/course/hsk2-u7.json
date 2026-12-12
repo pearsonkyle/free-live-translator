@@ -1,0 +1,294 @@
+{
+  "id": "hsk2-u7",
+  "label": "U7",
+  "title": "Getting around",
+  "zh": "坐地铁",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Buses, taxis, the metro and asking the way, with directions after a verb: 上来, 下去, 走进来, 进教室来.",
+  "lessons": [
+    {
+      "id": "hsk2-u7-l1",
+      "title": "Come down! Taxis and buses",
+      "lang": "zh-Hans",
+      "why": "'Come down, the taxi's here', 'he's not back yet': 来 and 去 after a verb say which way someone moves.",
+      "words": [
+        { "word": "公交车", "traditional": "公交車", "pinyin": "gong1 jiao1 che1", "gloss": "bus" },
+        { "word": "出租车", "traditional": "出租車", "pinyin": "chu1 zu1 che1", "gloss": "taxi" },
+        { "word": "司机", "traditional": "司機", "pinyin": "si1 ji1", "gloss": "driver" },
+        {
+          "word": "停车",
+          "traditional": "停車",
+          "pinyin": "ting2 che1",
+          "gloss": "to stop (a vehicle); to park"
+        },
+        { "word": "路边", "traditional": "路邊", "pinyin": "lu4 bian1", "gloss": "roadside" },
+        { "word": "接", "pinyin": "jie1", "gloss": "to pick up; to meet" },
+        { "word": "出发", "traditional": "出發", "pinyin": "chu1 fa1", "gloss": "to set off" },
+        { "word": "离开", "traditional": "離開", "pinyin": "li2 kai1", "gloss": "to leave" },
+        {
+          "word": "过来",
+          "traditional": "過來",
+          "pinyin": "guo4 lai2",
+          "gloss": "to come over (here)"
+        },
+        {
+          "word": "过去",
+          "traditional": "過去",
+          "pinyin": "guo4 qu4",
+          "gloss": "to go over (there)"
+        }
+      ],
+      "grammar": {
+        "title": "Towards you or away: V + 来/去",
+        "pattern": "你下来吧！ · 我上去。 · 他回来了。",
+        "body": "来 after a verb of movement shows the movement comes towards the speaker, and 去 that it goes away: 进来 'come in', 出去 'go out', 回来 'come back', 过去 'go over there'. Which one you use depends on where the speaker is: someone downstairs says 你下来吧 'come down', someone upstairs says 你上来吧 'come up'. So a 来 or 去 tells you where the speaker is.",
+        "examples": [
+          { "zh": "我在楼下等你，你下来吧！", "en": "I'm waiting downstairs. Come down!" },
+          { "zh": "出租车过来了。", "en": "The taxi's coming over." },
+          { "zh": "他还没回来。", "en": "He isn't back yet." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "In a taxi",
+          "body": "Address a driver as 司机 or 师傅 (shīfu). To get out, ask him to pull over: 在路边停车吧. 接 is 'to pick someone up' or 'to meet someone off a train'; 送 is 'to take someone somewhere'.",
+          "examples": [
+            { "zh": "司机，在路边停车吧。", "en": "Driver, please pull over here." },
+            {
+              "zh": "我明天早上八点出发，你来接我吧。",
+              "en": "I'm setting off at eight tomorrow morning. Come and pick me up."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "司机" },
+        { "type": "hanzi", "word": "接", "distractors": ["找", "打", "拿"] },
+        {
+          "type": "order",
+          "tiles": ["我", "在", "楼下", "你", "下来", "吧"],
+          "translation": "I'm downstairs. Come down!"
+        },
+        {
+          "type": "fill",
+          "sentence": "我在楼下，你__吧！",
+          "choices": ["下来", "下去", "上来"],
+          "answer": "下来",
+          "translation": "I'm downstairs. Come down!",
+          "explain": "The speaker is downstairs, so the movement is down and towards them: 下来."
+        },
+        {
+          "type": "fill",
+          "sentence": "我在楼上，你__吧！",
+          "choices": ["上来", "上去", "下来"],
+          "answer": "上来",
+          "translation": "I'm upstairs. Come up!"
+        },
+        {
+          "type": "choice",
+          "prompt": "You're in your room and a friend knocks. What do you say?",
+          "choices": ["请进来！", "请进去！", "请出来！"],
+          "answer": "请进来！"
+        },
+        { "type": "listen", "word": "出发", "distractors": ["出去", "出来", "头发"] },
+        { "type": "tone", "syllable": "jie1", "char": "接" },
+        { "type": "match", "words": ["公交车", "出租车", "离开", "路边"] },
+        { "type": "reading", "word": "司机" },
+        { "type": "type", "word": "出发" },
+        {
+          "type": "order",
+          "tiles": ["司机", "在", "路边", "停车", "吧"],
+          "translation": "Driver, please pull over here."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u7-l2",
+      "title": "On the metro",
+      "lang": "zh-Hans",
+      "why": "Doors open, people walk out, you squeeze in and sit down. Two-part directions describe it all.",
+      "words": [
+        {
+          "word": "地铁",
+          "traditional": "地鐵",
+          "pinyin": "di4 tie3",
+          "gloss": "metro; underground"
+        },
+        {
+          "word": "地铁站",
+          "traditional": "地鐵站",
+          "pinyin": "di4 tie3 zhan4",
+          "gloss": "metro station"
+        },
+        { "word": "入口", "pinyin": "ru4 kou3", "gloss": "entrance" },
+        { "word": "出口", "pinyin": "chu1 kou3", "gloss": "exit" },
+        { "word": "排队", "traditional": "排隊", "pinyin": "pai2 dui4", "gloss": "to queue" },
+        { "word": "座位", "pinyin": "zuo4 wei4", "gloss": "seat" },
+        { "word": "刚", "traditional": "剛", "pinyin": "gang1", "gloss": "just (a moment ago)" },
+        { "word": "拿出", "pinyin": "na2 chu1", "gloss": "to take out" },
+        {
+          "word": "带来",
+          "traditional": "帶來",
+          "pinyin": "dai4 lai2",
+          "gloss": "to bring (here)"
+        },
+        { "word": "放下", "pinyin": "fang4 xia4", "gloss": "to put down" }
+      ],
+      "grammar": {
+        "title": "Two-part directions: 走进来, 跑出去, 站起来",
+        "pattern": "他走进来了。 · 她跑出去了。 · 大家站起来吧。",
+        "body": "A verb that says how something moves (走, 跑, 拿, 站, 坐 …) can take a two-part direction: first 上, 下, 进, 出, 回, 过 or 起, then 来 or 去 for towards or away from the speaker: 走进来 'walk in (here)', 跑出去 'run out (there)', 坐下来 'sit down'. 起 only takes 来: 站起来 'stand up'. A thing you move can come after the whole verb or before 来: 拿出来一张卡 or 拿出一张卡来.",
+        "examples": [
+          { "zh": "车门开了，人们走出来了。", "en": "The doors opened and people came out." },
+          { "zh": "他从包里拿出来一张地铁卡。", "en": "He took a metro card out of his bag." },
+          { "zh": "我坐下来休息一会儿。", "en": "I'll sit down and rest for a bit." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Taking the metro",
+          "body": "Signs in the station show 入口 'entrance' and 出口 'exit'. At busy times everyone queues on the platform: let people out first, then get on. 刚 'just' says something happened a moment ago: 车刚开走 'the train has just left'.",
+          "examples": [
+            {
+              "zh": "地铁站里人很多，大家都在排队。",
+              "en": "The station is crowded, and everyone is queueing."
+            },
+            { "zh": "车刚开走。", "en": "The train has just left." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "座位" },
+        { "type": "hanzi", "word": "排队", "distractors": ["排球", "球队", "队"] },
+        { "type": "order", "tiles": ["他", "走", "进来", "了"], "translation": "He walked in." },
+        {
+          "type": "order",
+          "tiles": ["他", "从", "包里", "拿出来", "一张", "卡"],
+          "translation": "He took a card out of his bag."
+        },
+        {
+          "type": "fill",
+          "sentence": "大家站__来吧！",
+          "choices": ["起", "去", "到"],
+          "answer": "起",
+          "translation": "Everyone, please stand up!"
+        },
+        {
+          "type": "fill",
+          "sentence": "车门开了，人们走__来了。",
+          "choices": ["出", "到", "在"],
+          "answer": "出",
+          "translation": "The doors opened and people came out."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which one is never said?",
+          "choices": ["站起去", "站起来", "走出去"],
+          "answer": "站起去",
+          "explain": "起 'up' only goes with 来: 站起来."
+        },
+        { "type": "listen", "word": "地铁", "distractors": ["地图", "地点", "地方"] },
+        { "type": "tone", "syllable": "zuo4", "char": "座" },
+        { "type": "match", "words": ["入口", "出口", "刚", "放下"] },
+        { "type": "reading", "word": "地铁站" },
+        { "type": "type", "word": "排队" }
+      ]
+    },
+    {
+      "id": "hsk2-u7-l3",
+      "title": "Asking the way",
+      "lang": "zh-Hans",
+      "why": "Find the metro, cross the road, walk into the right building. Places with directions need the right word order.",
+      "words": [
+        { "word": "问路", "traditional": "問路", "pinyin": "wen4 lu4", "gloss": "to ask the way" },
+        { "word": "往", "pinyin": "wang3", "gloss": "towards; in the direction of" },
+        { "word": "方向", "pinyin": "fang1 xiang4", "gloss": "direction" },
+        {
+          "word": "对面",
+          "traditional": "對面",
+          "pinyin": "dui4 mian4",
+          "gloss": "opposite; across the road"
+        },
+        { "word": "街", "pinyin": "jie1", "gloss": "street" },
+        {
+          "word": "经过",
+          "traditional": "經過",
+          "pinyin": "jing1 guo4",
+          "gloss": "to pass (by); to go through"
+        },
+        { "word": "交通", "pinyin": "jiao1 tong1", "gloss": "traffic; transport" },
+        { "word": "公里", "pinyin": "gong1 li3", "gloss": "kilometre" },
+        { "word": "教室", "pinyin": "jiao4 shi4", "gloss": "classroom" },
+        { "word": "走进", "traditional": "走進", "pinyin": "zou3 jin4", "gloss": "to walk into" }
+      ],
+      "grammar": {
+        "title": "With a place: 进教室来, 走进教室",
+        "pattern": "他进教室来了。 · 老师走进教室来了。 · 他回家去了。",
+        "body": "A place always goes before 来 or 去, never after: 进教室来 'come into the classroom', 回家去 'go home', not 进来教室. With a two-part direction the place goes between the parts: 走进教室来. You can also leave out 来 or 去: 他走进地铁站 'he walks into the metro station'. For directions, use 往 + direction + verb: 往前走 'go straight ahead', 往左走 'go left'.",
+        "examples": [
+          { "zh": "老师走进教室来了。", "en": "The teacher came into the classroom." },
+          { "zh": "他回家去了。", "en": "He's gone home." },
+          {
+            "zh": "往前走，地铁站在对面。",
+            "en": "Go straight ahead. The metro station is across the road."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Asking the way",
+          "body": "请问，地铁站怎么走？ 'excuse me, how do I get to the metro station?'. Answers use 往 and 经过: 往前走，经过一个路口 'go straight ahead, past one crossing'. 过马路 is 'to cross the road'. Distances are in 公里.",
+          "examples": [
+            { "zh": "请问，地铁站怎么走？", "en": "Excuse me, how do I get to the metro station?" },
+            {
+              "zh": "这儿离机场二十公里。",
+              "en": "It's twenty kilometres from here to the airport."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "对面" },
+        { "type": "hanzi", "word": "街", "distractors": ["往", "行", "很"] },
+        {
+          "type": "order",
+          "tiles": ["老师", "走进", "教室", "来", "了"],
+          "translation": "The teacher came into the classroom."
+        },
+        {
+          "type": "fill",
+          "sentence": "他回__去了。",
+          "choices": ["家", "来", "到"],
+          "answer": "家",
+          "translation": "He's gone home."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is correct?",
+          "choices": ["他进教室来了。", "他进来教室了。"],
+          "answer": "他进教室来了。",
+          "explain": "The place goes before 来 or 去."
+        },
+        {
+          "type": "fill",
+          "sentence": "__前走，地铁站在对面。",
+          "choices": ["往", "在", "离"],
+          "answer": "往",
+          "translation": "Go straight ahead. The metro station is across the road."
+        },
+        {
+          "type": "order",
+          "tiles": ["往", "前", "走", "经过", "一个", "路口"],
+          "translation": "Go straight ahead, past one crossing."
+        },
+        { "type": "listen", "word": "问路", "distractors": ["马路", "路口", "请问"] },
+        { "type": "match", "words": ["方向", "交通", "经过", "公里"] },
+        { "type": "reading", "word": "教室" },
+        { "type": "type", "word": "对面" },
+        { "type": "speak", "word": "地铁站" }
+      ],
+      "story": "hsk2-metro"
+    }
+  ]
+}

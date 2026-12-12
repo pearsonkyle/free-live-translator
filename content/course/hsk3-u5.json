@@ -1,0 +1,253 @@
+{
+  "id": "hsk3-u5",
+  "label": "U5",
+  "title": "Telling the past",
+  "zh": "怎么来的",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "是…的 for the details of something that already happened: when, where, how and with whom, for arrival stories and how people met.",
+  "lessons": [
+    {
+      "id": "hsk3-u5-l1",
+      "title": "When did you come?",
+      "lang": "zh-Hans",
+      "why": "'When did you come to China?' is one of the first things people ask a foreigner. The answer uses 是…的.",
+      "words": [
+        {
+          "word": "留学",
+          "traditional": "留學",
+          "pinyin": "liu2 xue2",
+          "gloss": "to study abroad"
+        },
+        {
+          "word": "当初",
+          "traditional": "當初",
+          "pinyin": "dang1 chu1",
+          "gloss": "at first; back then"
+        },
+        { "word": "首都", "pinyin": "shou3 du1", "gloss": "capital (city)" },
+        {
+          "word": "国内",
+          "traditional": "國內",
+          "pinyin": "guo2 nei4",
+          "gloss": "in the country; back home"
+        },
+        { "word": "签证", "traditional": "簽證", "pinyin": "qian1 zheng4", "gloss": "visa" },
+        {
+          "word": "大使馆",
+          "traditional": "大使館",
+          "pinyin": "da4 shi3 guan3",
+          "gloss": "embassy"
+        },
+        {
+          "word": "海关",
+          "traditional": "海關",
+          "pinyin": "hai3 guan1",
+          "gloss": "customs (at the border)"
+        },
+        { "word": "行李", "pinyin": "xing2 li5", "gloss": "luggage" },
+        { "word": "毕业", "traditional": "畢業", "pinyin": "bi4 ye4", "gloss": "to graduate" }
+      ],
+      "grammar": {
+        "title": "Focus on the details: 是…的",
+        "pattern": "Subject + 是 + when / where + verb + 的",
+        "body": "When both speakers already know something happened, 是…的 asks or tells a detail about it, such as when or where. 是 goes right before the detail and 的 at the end: 你是什么时候来的？ 'When did you come?' — 我是去年来的 'I came last year.' It is only for things that have already happened, and the event itself isn't the news. To say that something happened, use 了: 他来中国了 'he's come to China'.",
+        "examples": [
+          { "zh": "你是什么时候来的？", "en": "When did you get here?" },
+          { "zh": "我是去年九月来的。", "en": "I came last September." },
+          { "zh": "我们是在机场见面的。", "en": "We met at the airport." }
+        ]
+      },
+      "exercises": [
+        { "type": "meaning", "word": "当初" },
+        { "type": "hanzi", "word": "签证", "distractors": ["身份证", "千", "正在"] },
+        { "type": "tone", "syllable": "liu2", "char": "留" },
+        {
+          "type": "order",
+          "tiles": ["你", "是", "什么时候", "来", "的"],
+          "translation": "When did you come?"
+        },
+        { "type": "listen", "word": "行李", "distractors": ["旅行", "星期", "姓名"] },
+        { "type": "type", "word": "首都" },
+        {
+          "type": "fill",
+          "sentence": "我是去年九月来__。",
+          "choices": ["的", "了", "过"],
+          "answer": "的",
+          "translation": "I came last September."
+        },
+        { "type": "match", "words": ["海关", "行李", "签证", "大使馆"] },
+        { "type": "reading", "word": "毕业" },
+        {
+          "type": "choice",
+          "prompt": "You know your friend has come to China, and you want to know when. Which question fits?",
+          "choices": ["你是什么时候来的？", "你什么时候来？", "你来了吗？"],
+          "answer": "你是什么时候来的？",
+          "explain": "你什么时候来？ asks about a visit still to come, and 你来了吗？ asks whether they have come at all."
+        },
+        {
+          "type": "order",
+          "tiles": ["她", "是", "在", "北京", "留学", "的"],
+          "translation": "She studied abroad in Beijing."
+        },
+        { "type": "speak", "word": "留学" }
+      ]
+    },
+    {
+      "id": "hsk3-u5-l2",
+      "title": "How did you get here?",
+      "lang": "zh-Hans",
+      "why": "The next questions are how you came and who with: by plane or train, alone or with family.",
+      "words": [
+        { "word": "父母", "pinyin": "fu4 mu3", "gloss": "parents" },
+        {
+          "word": "亲人",
+          "traditional": "親人",
+          "pinyin": "qin1 ren2",
+          "gloss": "close family; relatives"
+        },
+        { "word": "陪", "pinyin": "pei2", "gloss": "to go with; to keep (someone) company" },
+        { "word": "家乡", "traditional": "家鄉", "pinyin": "jia1 xiang1", "gloss": "hometown" },
+        {
+          "word": "华人",
+          "traditional": "華人",
+          "pinyin": "hua2 ren2",
+          "gloss": "ethnic Chinese person"
+        },
+        { "word": "熟人", "pinyin": "shu2 ren2", "gloss": "acquaintance; someone you know" },
+        { "word": "出差", "pinyin": "chu1 chai1", "gloss": "to go on a business trip" },
+        { "word": "交流", "pinyin": "jiao1 liu2", "gloss": "exchange; to communicate" },
+        {
+          "word": "专门",
+          "traditional": "專門",
+          "pinyin": "zhuan1 men2",
+          "gloss": "specially; for that purpose"
+        }
+      ],
+      "grammar": {
+        "title": "How, who with, and dropping 是",
+        "pattern": "(是) + 坐飞机 / 跟谁 / 一个人 + verb + 的",
+        "body": "The detail can also be how you came (坐飞机, 坐高铁), who with (跟父母), or what for (来留学, 来出差). In everyday speech 是 is often left out, but 的 stays: 你怎么来的？ — 坐飞机来的. Without 的 the meaning changes: 你怎么来？ asks how you will come.",
+        "examples": [
+          { "zh": "你是怎么来的？", "en": "How did you get here?" },
+          { "zh": "我是跟父母一起来的。", "en": "I came with my parents." },
+          { "zh": "他是专门来看你的。", "en": "He came specially to see you." }
+        ]
+      },
+      "exercises": [
+        { "type": "meaning", "word": "熟人" },
+        { "type": "hanzi", "word": "家乡", "distractors": ["家里", "箱子", "想"] },
+        { "type": "listen", "word": "父母", "distractors": ["服务", "不错", "马路"] },
+        {
+          "type": "order",
+          "tiles": ["我", "是", "坐", "高铁", "来", "的"],
+          "translation": "I came by high-speed train."
+        },
+        { "type": "tone", "syllable": "pei2", "char": "陪" },
+        { "type": "type", "word": "出差" },
+        {
+          "type": "fill",
+          "sentence": "你是跟谁一起来__？",
+          "choices": ["的", "了", "过"],
+          "answer": "的",
+          "translation": "Who did you come with?"
+        },
+        { "type": "match", "words": ["父母", "亲人", "家乡", "华人"] },
+        { "type": "reading", "word": "交流" },
+        {
+          "type": "choice",
+          "prompt": "Which answer fits?",
+          "zh": "你怎么来的？",
+          "choices": ["坐飞机来的。", "明天来。", "我来了。"],
+          "answer": "坐飞机来的。"
+        },
+        {
+          "type": "fill",
+          "sentence": "他是__来看你的。",
+          "choices": ["专门", "出差", "交流"],
+          "answer": "专门",
+          "translation": "He came specially to see you."
+        },
+        { "type": "speak", "word": "出差" }
+      ]
+    },
+    {
+      "id": "hsk3-u5-l3",
+      "title": "How we met",
+      "lang": "zh-Hans",
+      "why": "'How did you two meet?' Every couple gets asked, and every answer is a 是…的 story.",
+      "words": [
+        { "word": "结婚", "traditional": "結婚", "pinyin": "jie2 hun1", "gloss": "to get married" },
+        {
+          "word": "约会",
+          "traditional": "約會",
+          "pinyin": "yue1 hui4",
+          "gloss": "date; to go on a date"
+        },
+        {
+          "word": "聚会",
+          "traditional": "聚會",
+          "pinyin": "ju4 hui4",
+          "gloss": "party; get-together"
+        },
+        { "word": "姑娘", "pinyin": "gu1 niang5", "gloss": "girl; young woman" },
+        { "word": "邻居", "traditional": "鄰居", "pinyin": "lin2 ju1", "gloss": "neighbour" },
+        { "word": "遇到", "pinyin": "yu4 dao4", "gloss": "to run into; to meet" },
+        {
+          "word": "联系",
+          "traditional": "聯繫",
+          "pinyin": "lian2 xi4",
+          "gloss": "to contact; to get in touch"
+        },
+        { "word": "自从", "traditional": "自從", "pinyin": "zi4 cong2", "gloss": "ever since" },
+        { "word": "年纪", "traditional": "年紀", "pinyin": "nian2 ji4", "gloss": "age" }
+      ],
+      "grammar": {
+        "title": "不是…的, and where the object goes",
+        "pattern": "不是 + detail + verb + 的 · verb + 的 + object",
+        "body": "To say the detail is wrong, use 不是…的; here 是 can't be left out: 我们不是在网上认识的 'we didn't meet online'. When the verb has an object, it often comes after 的: 我是在国内学的汉语 'I learned Chinese back home'. Putting it before 的 is also correct: 我是在国内学汉语的. A pronoun object such as 他 or 她 usually goes before 的: 我是在聚会上认识她的.",
+        "examples": [
+          { "zh": "我们不是在网上认识的。", "en": "We didn't meet online." },
+          { "zh": "我是在国内学的汉语。", "en": "I learned Chinese back home." },
+          { "zh": "我是在朋友的聚会上认识她的。", "en": "I met her at a friend's party." }
+        ]
+      },
+      "exercises": [
+        { "type": "meaning", "word": "自从" },
+        { "type": "hanzi", "word": "邻居", "distractors": ["零", "句子", "有名"] },
+        { "type": "listen", "word": "结婚", "distractors": ["结果", "节日", "接到"] },
+        {
+          "type": "order",
+          "tiles": ["我们", "不是", "在", "网上", "认识", "的"],
+          "translation": "We didn't meet online."
+        },
+        { "type": "tone", "syllable": "yu4", "char": "遇" },
+        { "type": "type", "word": "联系" },
+        {
+          "type": "fill",
+          "sentence": "我__一个人来的，是跟朋友一起来的。",
+          "choices": ["不是", "没", "不"],
+          "answer": "不是",
+          "translation": "I didn't come alone. I came with a friend."
+        },
+        { "type": "match", "words": ["约会", "聚会", "邻居", "姑娘"] },
+        { "type": "reading", "word": "年纪" },
+        {
+          "type": "choice",
+          "prompt": "Where can the object 汉语 go in a 是…的 sentence?",
+          "zh": "我是在北京学的汉语。",
+          "choices": ["After 的 or before 的", "Only before 是", "Only at the very start"],
+          "answer": "After 的 or before 的",
+          "explain": "我是在北京学的汉语 and 我是在北京学汉语的 are both correct."
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "是", "在", "聚会", "上", "认识", "她", "的"],
+          "translation": "I met her at a party."
+        },
+        { "type": "speak", "word": "结婚" }
+      ],
+      "story": "hsk3-how-we-met"
+    }
+  ]
+}

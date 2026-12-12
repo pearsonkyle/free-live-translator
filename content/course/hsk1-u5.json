@@ -1,0 +1,500 @@
+{
+  "id": "hsk1-u5",
+  "label": "U5",
+  "title": "Time and dates",
+  "zh": "时间",
+  "level": "hsk1",
+  "tracks": ["mandarin"],
+  "summary": "Dates and weekdays, the parts of the day, and where time words go in a sentence.",
+  "lessons": [
+    {
+      "id": "hsk1-u5-l1",
+      "title": "What's the date?",
+      "lang": "zh-Hans",
+      "why": "Birthdays, appointments and tickets all need a date. Chinese says it from the biggest unit to the smallest.",
+      "words": [
+        {
+          "word": "年",
+          "pinyin": "nian2",
+          "gloss": "year"
+        },
+        {
+          "word": "月",
+          "pinyin": "yue4",
+          "gloss": "month; moon"
+        },
+        {
+          "word": "号",
+          "traditional": "號",
+          "pinyin": "hao4",
+          "gloss": "day of the month (spoken); number"
+        },
+        {
+          "word": "日",
+          "pinyin": "ri4",
+          "gloss": "day of the month (written); day; sun"
+        },
+        {
+          "word": "零",
+          "pinyin": "ling2",
+          "gloss": "zero"
+        },
+        {
+          "word": "今年",
+          "pinyin": "jin1 nian2",
+          "gloss": "this year"
+        },
+        {
+          "word": "去年",
+          "pinyin": "qu4 nian2",
+          "gloss": "last year"
+        },
+        {
+          "word": "明年",
+          "pinyin": "ming2 nian2",
+          "gloss": "next year"
+        },
+        {
+          "word": "生日",
+          "pinyin": "sheng1 ri4",
+          "gloss": "birthday"
+        },
+        {
+          "word": "日期",
+          "pinyin": "ri4 qi1",
+          "gloss": "date"
+        }
+      ],
+      "grammar": {
+        "title": "Dates go from big to small",
+        "pattern": "2025年3月8号 · 今天几月几号？",
+        "body": "A Chinese date starts with the biggest unit: year, then month, then day. 2025年3月8号 is 8 March 2025. Months are just numbers with 月: 一月 is January, 十二月 December. To ask the date, put 几 'which number' where the numbers go: 几月几号？",
+        "examples": [
+          {
+            "zh": "今天几月几号？",
+            "en": "What's the date today?"
+          },
+          {
+            "zh": "今天三月八号。",
+            "en": "Today is 8 March."
+          },
+          {
+            "zh": "我的生日是五月十号。",
+            "en": "My birthday is 10 May."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Saying years, 号 and 日",
+          "body": "Years are read digit by digit: 2025年 is èr líng èr wǔ nián, with 零 for zero. 去年, 今年 and 明年 are last year, this year and next year.\n\nIn speech the day of the month is 号. 日 means the same and is what you see written on forms, tickets and calendars: 3月8日.",
+          "examples": [
+            {
+              "zh": "去年我在北京。",
+              "en": "Last year I was in Beijing."
+            },
+            {
+              "zh": "明年我想去中国。",
+              "en": "Next year I'd like to go to China."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "月"
+        },
+        {
+          "type": "hanzi",
+          "word": "生日",
+          "distractors": ["日期", "学生", "明天"]
+        },
+        {
+          "type": "tone",
+          "syllable": "nian2",
+          "char": "年"
+        },
+        {
+          "type": "order",
+          "tiles": ["我的", "生日", "是", "十月", "八号"],
+          "translation": "My birthday is 8 October."
+        },
+        {
+          "type": "listen",
+          "word": "去年",
+          "distractors": ["今年", "明年", "今天"]
+        },
+        {
+          "type": "fill",
+          "sentence": "今天几月几__？",
+          "choices": ["号", "年", "点"],
+          "answer": "号",
+          "translation": "What's the date today?"
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you write 8 March 2025 in Chinese?",
+          "choices": ["2025年3月8号", "8号3月2025年", "3月8号2025年"],
+          "answer": "2025年3月8号",
+          "explain": "Biggest unit first: year, month, day."
+        },
+        {
+          "type": "type",
+          "word": "生日"
+        },
+        {
+          "type": "match",
+          "words": ["年", "月", "去年", "明年", "日期"]
+        },
+        {
+          "type": "reading",
+          "word": "今年"
+        },
+        {
+          "type": "fill",
+          "sentence": "你的__是几月几号？",
+          "choices": ["生日", "日期", "今年"],
+          "answer": "生日",
+          "translation": "When is your birthday?"
+        },
+        {
+          "type": "speak",
+          "word": "生日"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u5-l2",
+      "title": "Days of the week",
+      "lang": "zh-Hans",
+      "why": "Plans are made by the day: 'see you Saturday', 'I'm off on Sunday'. Chinese weekdays are just numbers.",
+      "words": [
+        {
+          "word": "星期",
+          "pinyin": "xing1 qi1",
+          "gloss": "week; day of the week"
+        },
+        {
+          "word": "星期天",
+          "pinyin": "xing1 qi1 tian1",
+          "gloss": "Sunday"
+        },
+        {
+          "word": "星期日",
+          "pinyin": "xing1 qi1 ri4",
+          "gloss": "Sunday (written)"
+        },
+        {
+          "word": "周末",
+          "traditional": "週末",
+          "pinyin": "zhou1 mo4",
+          "gloss": "weekend"
+        },
+        {
+          "word": "昨天",
+          "pinyin": "zuo2 tian1",
+          "gloss": "yesterday"
+        },
+        {
+          "word": "前天",
+          "pinyin": "qian2 tian1",
+          "gloss": "the day before yesterday"
+        },
+        {
+          "word": "后天",
+          "traditional": "後天",
+          "pinyin": "hou4 tian1",
+          "gloss": "the day after tomorrow"
+        },
+        {
+          "word": "休息",
+          "pinyin": "xiu1 xi5",
+          "gloss": "to rest; to have time off"
+        },
+        {
+          "word": "放假",
+          "pinyin": "fang4 jia4",
+          "gloss": "to have a holiday; to be off school or work"
+        }
+      ],
+      "grammar": {
+        "title": "Weekdays, with no 是",
+        "pattern": "今天星期几？ — 今天星期六。",
+        "body": "Monday to Saturday are 星期 plus a number: 星期一 Monday, 星期二 Tuesday … 星期六 Saturday. Sunday is 星期天, or 星期日 in writing, and you ask with 几: 今天星期几？ When you give a date, a weekday, an age or a price, you can leave 是 out: 今天星期六. A negative needs it, though: 今天不是星期六.",
+        "examples": [
+          {
+            "zh": "今天星期几？",
+            "en": "What day is it today?"
+          },
+          {
+            "zh": "明天星期六。",
+            "en": "Tomorrow is Saturday."
+          },
+          {
+            "zh": "今天不是星期天。",
+            "en": "Today isn't Sunday."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Five days in a row",
+          "body": "前天 the day before yesterday, 昨天 yesterday, 今天 today, 明天 tomorrow, 后天 the day after tomorrow.\n\nChinese verbs don't change for the past: a time word like 昨天 tells you when.",
+          "examples": [
+            {
+              "zh": "昨天星期五。",
+              "en": "Yesterday was Friday."
+            },
+            {
+              "zh": "周末我休息。",
+              "en": "I'm off at the weekend."
+            },
+            {
+              "zh": "后天我们放假。",
+              "en": "We're off the day after tomorrow."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "昨天"
+        },
+        {
+          "type": "hanzi",
+          "word": "后天",
+          "distractors": ["前天", "明天", "今天"]
+        },
+        {
+          "type": "listen",
+          "word": "昨天",
+          "distractors": ["今天", "前天", "明天"]
+        },
+        {
+          "type": "tone",
+          "syllable": "xiu1",
+          "char": "休"
+        },
+        {
+          "type": "fill",
+          "sentence": "今天星期__？",
+          "choices": ["几", "什么", "多少"],
+          "answer": "几",
+          "translation": "What day is it today?"
+        },
+        {
+          "type": "order",
+          "tiles": ["今天", "不", "是", "星期六"],
+          "translation": "Today isn't Saturday."
+        },
+        {
+          "type": "fill",
+          "sentence": "今天__星期天。",
+          "choices": ["不是", "不", "没有"],
+          "answer": "不是",
+          "translation": "Today isn't Sunday.",
+          "explain": "You can drop 是 in 今天星期天, but not in the negative."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which one is Wednesday?",
+          "choices": ["星期三", "星期四", "三月"],
+          "answer": "星期三"
+        },
+        {
+          "type": "type",
+          "word": "周末"
+        },
+        {
+          "type": "match",
+          "words": ["昨天", "前天", "后天", "周末", "休息"]
+        },
+        {
+          "type": "reading",
+          "word": "休息"
+        },
+        {
+          "type": "speak",
+          "word": "星期天"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u5-l3",
+      "title": "Morning, noon and night",
+      "lang": "zh-Hans",
+      "why": "To make plans you need 'now', 'in the afternoon' and 'when?'. In Chinese the time comes before the verb.",
+      "words": [
+        {
+          "word": "现在",
+          "traditional": "現在",
+          "pinyin": "xian4 zai4",
+          "gloss": "now"
+        },
+        {
+          "word": "早上",
+          "pinyin": "zao3 shang5",
+          "gloss": "(early) morning"
+        },
+        {
+          "word": "上午",
+          "pinyin": "shang4 wu3",
+          "gloss": "morning (until noon)"
+        },
+        {
+          "word": "中午",
+          "pinyin": "zhong1 wu3",
+          "gloss": "noon; midday"
+        },
+        {
+          "word": "下午",
+          "pinyin": "xia4 wu3",
+          "gloss": "afternoon"
+        },
+        {
+          "word": "晚上",
+          "pinyin": "wan3 shang5",
+          "gloss": "evening; night"
+        },
+        {
+          "word": "分",
+          "pinyin": "fen1",
+          "gloss": "minute (of clock time)"
+        },
+        {
+          "word": "半",
+          "pinyin": "ban4",
+          "gloss": "half; half past (the hour)"
+        },
+        {
+          "word": "时候",
+          "traditional": "時候",
+          "pinyin": "shi2 hou5",
+          "gloss": "time; moment (什么时候: when?)"
+        },
+        {
+          "word": "时间",
+          "traditional": "時間",
+          "pinyin": "shi2 jian1",
+          "gloss": "time; free time"
+        }
+      ],
+      "grammar": {
+        "title": "Time comes before the verb",
+        "pattern": "我明天上午去。 · 你什么时候去？",
+        "body": "Time words go before the verb, not after it as in English: 我明天上午去 'I'm going tomorrow morning'. They can also open the sentence: 明天上午我去. Several time words go from big to small, like a date: 明天 + 上午 + 九点. 'When?' is 什么时候, and it sits in the same place: 你什么时候去？",
+        "examples": [
+          {
+            "zh": "我明天上午去。",
+            "en": "I'm going tomorrow morning."
+          },
+          {
+            "zh": "你什么时候去北京？",
+            "en": "When are you going to Beijing?"
+          },
+          {
+            "zh": "星期六晚上我休息。",
+            "en": "I'm off on Saturday evening."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Clock times with 分 and 半",
+          "body": "U4 gave you 点 for o'clock. Minutes are 分: 八点十分 is 8:10. Half past is 半: 八点半 is 8:30. The part of the day goes first: 下午三点 3 p.m., 晚上八点半 8:30 p.m.\n\n早上 is the early morning, until about nine; 上午 is the whole morning until noon.",
+          "examples": [
+            {
+              "zh": "现在几点？",
+              "en": "What time is it now?"
+            },
+            {
+              "zh": "现在下午三点半。",
+              "en": "It's half past three in the afternoon."
+            },
+            {
+              "zh": "早上好！",
+              "en": "Good morning!"
+            }
+          ]
+        },
+        {
+          "title": "时间 or 时候?",
+          "body": "时间 is time you have or need: 你有时间吗？ 'Are you free?' 时候 is a point in time, and you meet it most in 什么时候 'when?'.",
+          "examples": [
+            {
+              "zh": "你明天有时间吗？",
+              "en": "Are you free tomorrow?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "下午"
+        },
+        {
+          "type": "hanzi",
+          "word": "晚上",
+          "distractors": ["早上", "上午", "下午"]
+        },
+        {
+          "type": "tone",
+          "syllable": "wu3",
+          "char": "午"
+        },
+        {
+          "type": "listen",
+          "word": "现在",
+          "distractors": ["先生", "时间", "中午"]
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "明天", "中午", "来"],
+          "translation": "He's coming tomorrow at noon."
+        },
+        {
+          "type": "fill",
+          "sentence": "你明天有__吗？",
+          "choices": ["时间", "时候", "现在"],
+          "answer": "时间",
+          "translation": "Are you free tomorrow?"
+        },
+        {
+          "type": "fill",
+          "sentence": "你什么__去北京？",
+          "choices": ["时候", "时间", "日期"],
+          "answer": "时候",
+          "translation": "When are you going to Beijing?"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is right?",
+          "choices": ["我明天上午去。", "我去明天上午。", "我去上午明天。"],
+          "answer": "我明天上午去。",
+          "explain": "Time words go before the verb, the bigger one first."
+        },
+        {
+          "type": "order",
+          "tiles": ["现在", "晚上", "八点", "十分"],
+          "translation": "It's ten past eight in the evening."
+        },
+        {
+          "type": "type",
+          "word": "中午"
+        },
+        {
+          "type": "match",
+          "words": ["早上", "上午", "中午", "下午", "晚上"]
+        },
+        {
+          "type": "speak",
+          "word": "现在"
+        }
+      ],
+      "story": "hsk1-dates"
+    }
+  ]
+}

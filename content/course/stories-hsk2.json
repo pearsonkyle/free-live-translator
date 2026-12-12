@@ -1,0 +1,679 @@
+{
+  "stories": [
+    {
+      "id": "hsk2-travel",
+      "title": "The Great Wall",
+      "zh": "爬长城",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "山",
+      "words": [],
+      "lines": [
+        {
+          "zh": "安娜很喜欢旅游。",
+          "en": "Anna loves travelling."
+        },
+        {
+          "zh": "她去过很多地方，但她没去过长城。",
+          "en": "She has been to lots of places, but she has never been to the Great Wall."
+        },
+        {
+          "zh": "小明说：“我去过三次长城，长城很有意思。”",
+          "en": "Xiaoming says: \"I've been to the Great Wall three times. It's really interesting.\""
+        },
+        {
+          "zh": "“这个星期六我们一起去吧！”",
+          "en": "\"Let's go together this Saturday!\""
+        },
+        {
+          "zh": "星期六早上，他们坐车去长城。",
+          "en": "On Saturday morning they go to the Great Wall by car."
+        },
+        {
+          "zh": "长城上有很多游客。",
+          "en": "There are lots of tourists on the Great Wall."
+        },
+        {
+          "zh": "安娜在长城上照相。",
+          "en": "Anna takes photos on the Wall."
+        },
+        {
+          "zh": "她说：“爬长城很累，也很有意思！”",
+          "en": "She says: \"Climbing the Great Wall is tiring, and it's great fun too!\""
+        },
+        {
+          "zh": "小明笑了：“这是我第四次来长城。”",
+          "en": "Xiaoming laughs: \"This is my fourth time at the Great Wall.\""
+        },
+        {
+          "zh": "安娜说：“以后有机会，我还想再来！”",
+          "en": "Anna says: \"If I get the chance, I want to come again!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How many times had Xiaoming been to the Great Wall before this trip?",
+          "choices": ["Three times", "Once", "Never"],
+          "answer": "Three times"
+        },
+        {
+          "prompt": "What does Anna think of climbing the Wall?",
+          "choices": ["Tiring but fun", "Boring", "Too far"],
+          "answer": "Tiring but fun"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-flats",
+      "title": "Two flats",
+      "zh": "两个房子",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "房子",
+      "words": [],
+      "lines": [
+        {
+          "zh": "大卫要找新房子。",
+          "en": "David is looking for a new flat."
+        },
+        {
+          "zh": "他看了两个房子。",
+          "en": "He looked at two flats."
+        },
+        {
+          "zh": "第一个房子很大，也很便宜。",
+          "en": "The first flat is big, and cheap too."
+        },
+        {
+          "zh": "可是那儿离公司很远。",
+          "en": "But it's far from his office."
+        },
+        {
+          "zh": "第二个房子没有第一个那么大。",
+          "en": "The second flat isn't as big as the first."
+        },
+        {
+          "zh": "也比第一个贵五百块。",
+          "en": "And it's five hundred yuan more expensive."
+        },
+        {
+          "zh": "可是第二个房子离公司很近。",
+          "en": "But the second flat is close to his office."
+        },
+        {
+          "zh": "那儿也比第一个安静。",
+          "en": "And it's quieter than the first one."
+        },
+        {
+          "zh": "大卫想：“哪个更好呢？”",
+          "en": "David wonders: \"Which one is better?\""
+        },
+        {
+          "zh": "最后，他选了第二个。",
+          "en": "In the end, he chose the second one."
+        },
+        {
+          "zh": "他说：“贵一点儿没关系，我早上能多睡一会儿！”",
+          "en": "He says: \"It doesn't matter that it's a bit more expensive. I can sleep a little longer in the morning!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the problem with the first flat?",
+          "choices": ["It's far from David's office", "It's too small", "It's too expensive"],
+          "answer": "It's far from David's office"
+        },
+        {
+          "prompt": "Which flat does David choose, and why?",
+          "choices": [
+            "The second: it's close to work",
+            "The first: it's cheaper",
+            "The first: it's bigger"
+          ],
+          "answer": "The second: it's close to work"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-snow",
+      "title": "The first snow",
+      "zh": "下雪了",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "雪",
+      "words": [],
+      "lines": [
+        {
+          "zh": "小林是南方人。",
+          "en": "Xiaolin is from the south."
+        },
+        {
+          "zh": "他以前没见过雪。",
+          "en": "He had never seen snow."
+        },
+        {
+          "zh": "今年冬天，他来北京工作了。",
+          "en": "This winter he came to Beijing to work."
+        },
+        {
+          "zh": "十二月了，天越来越冷。",
+          "en": "It's December now, and it's getting colder and colder."
+        },
+        {
+          "zh": "早上气温零下五度。",
+          "en": "In the morning it's minus five."
+        },
+        {
+          "zh": "同事说：“快下雪了。”",
+          "en": "A colleague says: \"It's going to snow soon.\""
+        },
+        {
+          "zh": "晚上，小林看外边：下雪了！",
+          "en": "In the evening Xiaolin looks outside: it's snowing!"
+        },
+        {
+          "zh": "他马上出门，在雪里照相。",
+          "en": "He goes straight out and takes photos in the snow."
+        },
+        {
+          "zh": "他给妈妈打电话：“妈妈，下雪了！北京太漂亮了！”",
+          "en": "He calls his mum: \"Mum, it's snowing! Beijing is so beautiful!\""
+        },
+        {
+          "zh": "妈妈说：“多穿一点儿衣服，别生病了！”",
+          "en": "His mum says: \"Put on more clothes, don't get ill!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is the snow special for Xiaolin?",
+          "choices": [
+            "He had never seen snow before",
+            "It's his birthday",
+            "His mother is visiting"
+          ],
+          "answer": "He had never seen snow before"
+        },
+        {
+          "prompt": "What does his mother tell him?",
+          "choices": ["To put on more clothes", "To come home", "To take more photos"],
+          "answer": "To put on more clothes"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-team",
+      "title": "Mark joins the team",
+      "zh": "马克打篮球",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "篮球",
+      "words": [
+        { "word": "队长", "traditional": "隊長", "pinyin": "dui4 zhang3", "gloss": "team captain" }
+      ],
+      "lines": [
+        {
+          "zh": "马克个子很高，他很喜欢打篮球。",
+          "en": "Mark is tall, and he loves playing basketball."
+        },
+        {
+          "zh": "可是他打得不太好。",
+          "en": "But he doesn't play very well."
+        },
+        {
+          "zh": "他跑得很慢，也跳得不高。",
+          "en": "He runs slowly, and he doesn't jump high."
+        },
+        {
+          "zh": "他想参加学校的球队。",
+          "en": "He wants to join the school team."
+        },
+        {
+          "zh": "队长说：“你个子很高，可是水平一般。”",
+          "en": "The captain says: \"You're tall, but you're only an average player.\""
+        },
+        {
+          "zh": "马克每天下课以后去球场练习。",
+          "en": "Every day after class, Mark goes to the court to practise."
+        },
+        {
+          "zh": "他练得很努力。",
+          "en": "He trains very hard."
+        },
+        {
+          "zh": "三个月以后，他跑得快了，也打得好多了。",
+          "en": "Three months later he runs faster, and plays much better."
+        },
+        {
+          "zh": "这个星期六，他们队有一场比赛。",
+          "en": "This Saturday the team has a match."
+        },
+        {
+          "zh": "马克打得非常好，大家都说：“马克，加油！”",
+          "en": "Mark plays really well, and everyone shouts: \"Come on, Mark!\""
+        },
+        {
+          "zh": "他们赢了！",
+          "en": "They win!"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What was Mark's problem at first?",
+          "choices": [
+            "He was tall but didn't play well",
+            "He was too short",
+            "He didn't like basketball"
+          ],
+          "answer": "He was tall but didn't play well"
+        },
+        {
+          "prompt": "How did he get better?",
+          "choices": [
+            "He practised every day after class",
+            "He bought new shoes",
+            "He watched games on TV"
+          ],
+          "answer": "He practised every day after class"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-doctor",
+      "title": "Why the headache?",
+      "zh": "头疼",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "医院",
+      "words": [],
+      "lines": [
+        {
+          "zh": "小王今天很不舒服。",
+          "en": "Xiao Wang doesn't feel well today."
+        },
+        {
+          "zh": "他头疼，眼睛也疼。",
+          "en": "His head hurts, and so do his eyes."
+        },
+        {
+          "zh": "他去医院看病。",
+          "en": "He goes to the hospital to see a doctor."
+        },
+        {
+          "zh": "医生问：“你昨天晚上几点睡觉？”",
+          "en": "The doctor asks: \"What time did you go to bed last night?\""
+        },
+        {
+          "zh": "小王说：“两点。因为我晚上玩儿手机，所以睡得很晚。”",
+          "en": "Xiao Wang says: \"At two. I was on my phone, so I went to bed very late.\""
+        },
+        {
+          "zh": "医生给他检查了一下。",
+          "en": "The doctor examines him."
+        },
+        {
+          "zh": "医生说：“你没病。你应该早一点儿睡觉。”",
+          "en": "The doctor says: \"You're not ill. You should go to bed earlier.\""
+        },
+        {
+          "zh": "“晚上最好别玩儿手机。”",
+          "en": "\"And you'd better not use your phone at night.\""
+        },
+        {
+          "zh": "小王说：“好的，我不玩儿了。”",
+          "en": "Xiao Wang says: \"OK, I'll stop.\""
+        },
+        {
+          "zh": "可是那天晚上，他又玩儿到一点。",
+          "en": "But that night, he was on his phone until one again."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does Xiao Wang have a headache?",
+          "choices": ["He went to bed very late", "He has a cold", "He worked too much"],
+          "answer": "He went to bed very late"
+        },
+        {
+          "prompt": "What does the doctor tell him to do?",
+          "choices": ["Go to bed earlier", "Take medicine three times a day", "Stay in hospital"],
+          "answer": "Go to bed earlier"
+        },
+        {
+          "prompt": "Does Xiao Wang take the advice?",
+          "choices": ["No, he stays up late again", "Yes, he sleeps at ten", "He doesn't say"],
+          "answer": "No, he stays up late again"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-coat",
+      "title": "A coat for winter",
+      "zh": "买大衣",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "衣服",
+      "words": [],
+      "lines": [
+        {
+          "zh": "冬天快到了，安娜想买一件大衣。",
+          "en": "Winter is nearly here, and Anna wants to buy a coat."
+        },
+        {
+          "zh": "她和小红一起去商店。",
+          "en": "She goes to the shops with Xiaohong."
+        },
+        {
+          "zh": "安娜很喜欢一件红色的大衣。",
+          "en": "Anna really likes a red coat."
+        },
+        {
+          "zh": "她试了一下，有点儿大。",
+          "en": "She tries it on. It's a bit big."
+        },
+        {
+          "zh": "服务员说：“这件小一点儿，你试试。”",
+          "en": "The assistant says: \"This one is a bit smaller. Try it.\""
+        },
+        {
+          "zh": "这件很合适，可是有点儿贵。",
+          "en": "This one fits well, but it's a bit expensive."
+        },
+        {
+          "zh": "小红说：“便宜一点儿吧！”",
+          "en": "Xiaohong says: \"Make it a bit cheaper!\""
+        },
+        {
+          "zh": "服务员说：“好吧，一共九百块。”",
+          "en": "The assistant says: \"All right, nine hundred yuan altogether.\""
+        },
+        {
+          "zh": "安娜很满意，她用信用卡买了大衣。",
+          "en": "Anna is pleased, and she pays for the coat by credit card."
+        },
+        {
+          "zh": "她还给妈妈买了一条黑色的裙子。",
+          "en": "She also buys a black skirt for her mother."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What was wrong with the first coat?",
+          "choices": ["It was a bit big", "It was the wrong colour", "It was too cheap"],
+          "answer": "It was a bit big"
+        },
+        {
+          "prompt": "How does Anna pay?",
+          "choices": ["By credit card", "In cash", "Xiaohong pays"],
+          "answer": "By credit card"
+        },
+        {
+          "prompt": "What does she buy for her mother?",
+          "choices": ["A black skirt", "A red coat", "A pair of shoes"],
+          "answer": "A black skirt"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-metro",
+      "title": "Come on up!",
+      "zh": "你上来吧",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "地铁",
+      "words": [],
+      "lines": [
+        {
+          "zh": "马克第一次坐北京的地铁。",
+          "en": "Mark is taking the Beijing metro for the first time."
+        },
+        {
+          "zh": "地铁站里人很多，大家都在排队。",
+          "en": "The station is crowded, and everyone is queueing."
+        },
+        {
+          "zh": "车门开了，人们走出来，马克走进去。",
+          "en": "The doors open, people come out, and Mark goes in."
+        },
+        {
+          "zh": "车上没有座位，他站了半个小时。",
+          "en": "There are no seats, so he stands for half an hour."
+        },
+        {
+          "zh": "他从出口走出来，可是不知道朋友家在哪儿。",
+          "en": "He comes out of the exit, but he doesn't know where his friend lives."
+        },
+        {
+          "zh": "他问路：“请问，学院街怎么走？”",
+          "en": "He asks the way: \"Excuse me, how do I get to Xueyuan Street?\""
+        },
+        {
+          "zh": "一个老人说：“往前走，过马路，就在对面。”",
+          "en": "An old man says: \"Go straight ahead and cross the road. It's on the other side.\""
+        },
+        {
+          "zh": "马克走过马路，给朋友打电话。",
+          "en": "Mark crosses the road and calls his friend."
+        },
+        {
+          "zh": "朋友说：“我在楼上，你上来吧！我家在八楼。”",
+          "en": "His friend says: \"I'm upstairs. Come on up! I'm on the eighth floor.\""
+        },
+        {
+          "zh": "马克说：“好，我马上上去！”",
+          "en": "Mark says: \"OK, I'm coming up right now!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does Mark stand on the metro?",
+          "choices": ["There are no seats", "He wants to see the city", "He's getting off soon"],
+          "answer": "There are no seats"
+        },
+        {
+          "prompt": "Why does the friend say 上来 but Mark say 上去?",
+          "choices": [
+            "The friend is upstairs and Mark is downstairs",
+            "The friend is downstairs and Mark is upstairs",
+            "They mean different floors"
+          ],
+          "answer": "The friend is upstairs and Mark is downstairs"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-painter",
+      "title": "Grandpa's paintings",
+      "zh": "爷爷画画儿",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "笔",
+      "words": [],
+      "lines": [
+        {
+          "zh": "小红的爷爷今年七十岁了。",
+          "en": "Xiaohong's grandpa is seventy this year."
+        },
+        {
+          "zh": "他从小就喜欢画画儿。",
+          "en": "He has loved painting since he was a little boy."
+        },
+        {
+          "zh": "可是他年轻的时候工作很忙，没有时间画。",
+          "en": "But when he was young he was busy with work and had no time to paint."
+        },
+        {
+          "zh": "五年前，他开始学画画儿。",
+          "en": "Five years ago, he started learning to paint."
+        },
+        {
+          "zh": "他每天画两个小时。",
+          "en": "He paints for two hours every day."
+        },
+        {
+          "zh": "他已经画了五年了。",
+          "en": "He has been painting for five years now."
+        },
+        {
+          "zh": "他一直很努力，画得越来越好。",
+          "en": "He has always worked hard, and he paints better and better."
+        },
+        {
+          "zh": "很多人去看他的画儿。",
+          "en": "Lots of people go to see his paintings."
+        },
+        {
+          "zh": "有人问他：“您画了多长时间了？”",
+          "en": "Someone asks him: \"How long have you been painting?\""
+        },
+        {
+          "zh": "爷爷笑着说：“五年。可是我想画画儿，已经想了六十年了！”",
+          "en": "Grandpa smiles and says: \"Five years. But I've wanted to paint for sixty years!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How long has Grandpa been painting?",
+          "choices": ["Five years", "Sixty years", "Two years"],
+          "answer": "Five years"
+        },
+        {
+          "prompt": "Why didn't he paint when he was young?",
+          "choices": ["He was busy with work", "He didn't like painting", "He had no paper"],
+          "answer": "He was busy with work"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-old-photo",
+      "title": "An old photo",
+      "zh": "老照片",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "照片",
+      "words": [],
+      "lines": [
+        {
+          "zh": "小明在奶奶家看到一张老照片。",
+          "en": "At his grandma's, Xiaoming finds an old photo."
+        },
+        {
+          "zh": "照片上有一个小院子，院子里有很多花。",
+          "en": "In the photo there's a little courtyard full of flowers."
+        },
+        {
+          "zh": "门口停着一辆自行车。",
+          "en": "A bike is parked by the door."
+        },
+        {
+          "zh": "一个年轻的女孩儿坐在树下，笑着看书。",
+          "en": "A young girl is sitting under a tree, smiling as she reads."
+        },
+        {
+          "zh": "她穿着一条白色的裙子。",
+          "en": "She's wearing a white dress."
+        },
+        {
+          "zh": "她身边站着一个男孩儿，手里提着一个包。",
+          "en": "Beside her stands a boy with a bag in his hand."
+        },
+        {
+          "zh": "小明问：“奶奶，这个女孩儿是谁？”",
+          "en": "Xiaoming asks: \"Grandma, who's this girl?\""
+        },
+        {
+          "zh": "奶奶笑着说：“是我啊！那个男孩儿是你爷爷。”",
+          "en": "Grandma smiles: \"It's me! And that boy is your grandpa.\""
+        },
+        {
+          "zh": "“那时候我们十八岁。他每天骑着自行车来看我。”",
+          "en": "\"We were eighteen then. He came to see me on his bike every day.\""
+        },
+        {
+          "zh": "小明说：“爷爷那时候真年轻！”",
+          "en": "Xiaoming says: \"Grandpa looked so young then!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Who is the girl in the photo?",
+          "choices": ["Xiaoming's grandma", "Xiaoming's mother", "A friend of Xiaoming"],
+          "answer": "Xiaoming's grandma"
+        },
+        {
+          "prompt": "How did Grandpa come to see her?",
+          "choices": ["By bike", "On foot", "By bus"],
+          "answer": "By bike"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-weekend",
+      "title": "Plans for the weekend",
+      "zh": "周末的计划",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "下雨",
+      "words": [],
+      "lines": [
+        {
+          "zh": "星期五晚上，小林和朋友们商量周末的计划。",
+          "en": "On Friday evening, Xiaolin and his friends talk over their weekend plans."
+        },
+        {
+          "zh": "小林说：“咱们去爬山还是去公园？”",
+          "en": "Xiaolin says: \"Shall we go hiking, or to the park?\""
+        },
+        {
+          "zh": "玛丽说：“爬山虽然很累，但是很有意思。”",
+          "en": "Mary says: \"Hiking is tiring, but it's fun.\""
+        },
+        {
+          "zh": "大卫说：“山离这儿太远了，不过我也想去。”",
+          "en": "David says: \"The mountain is a long way from here, but I want to go too.\""
+        },
+        {
+          "zh": "大家都想去爬山。",
+          "en": "Everyone wants to go hiking."
+        },
+        {
+          "zh": "星期六早上，下雨了。",
+          "en": "On Saturday morning, it starts to rain."
+        },
+        {
+          "zh": "他们不能去爬山了，所以在家里一起做饭。",
+          "en": "They can't go hiking any more, so they cook together at home."
+        },
+        {
+          "zh": "大卫做饭做得很好吃，玛丽开心地唱歌。",
+          "en": "David's cooking is delicious, and Mary sings happily."
+        },
+        {
+          "zh": "虽然没去爬山，但是大家玩儿得很开心。",
+          "en": "They didn't go hiking, but everyone had a great time."
+        },
+        {
+          "zh": "小林说：“下个星期，咱们再去爬山吧！”",
+          "en": "Xiaolin says: \"Let's go hiking next week instead!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What did they plan to do at the weekend?",
+          "choices": ["Go hiking", "Go to the park", "See a film"],
+          "answer": "Go hiking"
+        },
+        {
+          "prompt": "Why didn't they go?",
+          "choices": ["It rained", "David was ill", "The mountain was closed"],
+          "answer": "It rained"
+        },
+        {
+          "prompt": "What did they do instead?",
+          "choices": ["Cooked at home together", "Went to the cinema", "Did their homework"],
+          "answer": "Cooked at home together"
+        }
+      ]
+    }
+  ]
+}

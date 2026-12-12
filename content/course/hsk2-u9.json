@@ -1,0 +1,255 @@
+{
+  "id": "hsk2-u9",
+  "label": "U9",
+  "title": "Describing a scene",
+  "zh": "照片",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Rooms, photos and what people are wearing, with 着: 门开着, 桌子上放着一本书, 他坐着看书.",
+  "lessons": [
+    {
+      "id": "hsk2-u9-l1",
+      "title": "The door is open",
+      "lang": "zh-Hans",
+      "why": "The lights are on, the door is open, he's wearing a red coat: 着 describes how things are, not what happens.",
+      "words": [
+        { "word": "墙", "traditional": "牆", "pinyin": "qiang2", "gloss": "wall" },
+        { "word": "灯", "traditional": "燈", "pinyin": "deng1", "gloss": "light; lamp" },
+        { "word": "亮", "pinyin": "liang4", "gloss": "bright; (of a light) on" },
+        { "word": "黑板", "pinyin": "hei1 ban3", "gloss": "blackboard" },
+        { "word": "纸", "traditional": "紙", "pinyin": "zhi3", "gloss": "paper" },
+        { "word": "笔", "traditional": "筆", "pinyin": "bi3", "gloss": "pen" },
+        {
+          "word": "笔记本",
+          "traditional": "筆記本",
+          "pinyin": "bi3 ji4 ben3",
+          "gloss": "notebook; laptop"
+        },
+        { "word": "瓶", "pinyin": "ping2", "gloss": "bottle; measure word for bottles" },
+        { "word": "手表", "traditional": "手錶", "pinyin": "shou3 biao3", "gloss": "watch" },
+        { "word": "图片", "traditional": "圖片", "pinyin": "tu2 pian4", "gloss": "picture; image" }
+      ],
+      "grammar": {
+        "title": "A lasting state: V + 着",
+        "pattern": "门开着。 · 灯亮着。 · 他穿着一件红色的大衣。",
+        "body": "着 after a verb shows a state that lasts: 门开着 'the door is open', 灯亮着 'the light is on'. With clothes it says what someone has on: 他穿着一件红色的大衣 'he's wearing a red coat'. The negative uses 没: 门没开着 'the door isn't open'. 着 is said lightly: zhe.",
+        "examples": [
+          { "zh": "门开着。", "en": "The door is open." },
+          { "zh": "教室的灯还亮着。", "en": "The classroom lights are still on." },
+          { "zh": "他穿着一件红色的大衣。", "en": "He's wearing a red coat." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Wearing",
+          "body": "穿 is for clothes and shoes: 他穿着一双白色的球鞋. A watch, glasses or a hat take another verb, 戴 dài: 他戴着一块手表 'he's wearing a watch'.",
+          "examples": [
+            { "zh": "他穿着一双白色的球鞋。", "en": "He's wearing white trainers." },
+            { "zh": "他手上戴着一块手表。", "en": "He's wearing a watch." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "墙" },
+        { "type": "hanzi", "word": "灯", "distractors": ["火车", "打", "等"] },
+        {
+          "type": "order",
+          "tiles": ["教室", "的", "灯", "还", "亮", "着"],
+          "translation": "The classroom lights are still on."
+        },
+        {
+          "type": "fill",
+          "sentence": "门开__。",
+          "choices": ["着", "得", "地"],
+          "answer": "着",
+          "translation": "The door is open."
+        },
+        {
+          "type": "fill",
+          "sentence": "他穿__一件红色的大衣。",
+          "choices": ["着", "得", "在"],
+          "answer": "着",
+          "translation": "He's wearing a red coat."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'The door isn't open'?",
+          "choices": ["门没开着。", "门不开着。", "门开不着。"],
+          "answer": "门没开着。"
+        },
+        { "type": "listen", "word": "黑板", "distractors": ["黑色", "老板", "白天"] },
+        { "type": "tone", "syllable": "liang4", "char": "亮" },
+        { "type": "match", "words": ["纸", "笔", "笔记本", "手表"] },
+        { "type": "reading", "word": "图片" },
+        { "type": "type", "word": "黑板" },
+        {
+          "type": "order",
+          "tiles": ["他", "穿", "着", "一", "件", "白色", "的", "大衣"],
+          "translation": "He's wearing a white coat."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u9-l2",
+      "title": "In the photo",
+      "lang": "zh-Hans",
+      "why": "Describe a photo or a view: where things are, and how they are there.",
+      "words": [
+        { "word": "院子", "pinyin": "yuan4 zi5", "gloss": "courtyard; yard" },
+        { "word": "花园", "traditional": "花園", "pinyin": "hua1 yuan2", "gloss": "garden" },
+        { "word": "草地", "pinyin": "cao3 di4", "gloss": "lawn; grass" },
+        { "word": "湖", "pinyin": "hu2", "gloss": "lake" },
+        { "word": "河", "pinyin": "he2", "gloss": "river" },
+        { "word": "天上", "pinyin": "tian1 shang4", "gloss": "in the sky" },
+        { "word": "云", "traditional": "雲", "pinyin": "yun2", "gloss": "cloud" },
+        { "word": "星星", "pinyin": "xing1 xing5", "gloss": "star (in the sky)" },
+        { "word": "月亮", "pinyin": "yue4 liang5", "gloss": "the moon" }
+      ],
+      "grammar": {
+        "title": "What's where: place + V着 + thing",
+        "pattern": "桌子上放着一本书。 · 门口停着一辆车。",
+        "body": "To describe a scene, start with the place, then a verb with 着, then what is there: 桌子上放着一本书 'there's a book (lying) on the table'. It's like 桌子上有一本书, but the verb also says how it is there: 放着 'placed', 挂着 'hanging', 站着 'standing', 停着 'parked'. What is there is new information, so it usually has a number: 一本书, 两个人.",
+        "examples": [
+          { "zh": "桌子上放着一瓶水。", "en": "There's a bottle of water on the table." },
+          { "zh": "门口停着一辆车。", "en": "There's a car parked by the door." },
+          { "zh": "墙上挂着一张地图。", "en": "There's a map hanging on the wall." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "On, in and by",
+          "body": "Places in a scene are a noun with a position word: 桌子上 'on the table', 院子里 'in the courtyard', 门口 'at the door', 湖上 'on the lake'. 天上 is 'in the sky'.",
+          "examples": [
+            { "zh": "天上有很多星星。", "en": "There are lots of stars in the sky." },
+            { "zh": "湖上有一条船。", "en": "There's a boat on the lake." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "院子" },
+        { "type": "hanzi", "word": "湖", "distractors": ["河", "海", "喝"] },
+        {
+          "type": "order",
+          "tiles": ["桌子", "上", "放", "着", "一", "本", "书"],
+          "translation": "There's a book on the table."
+        },
+        {
+          "type": "fill",
+          "sentence": "草地上__着很多人。",
+          "choices": ["坐", "在", "是"],
+          "answer": "坐",
+          "translation": "Lots of people are sitting on the grass."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence describes a map on the wall? (挂 'to hang')",
+          "choices": ["墙上挂着一张地图。", "一张地图挂着墙上。", "墙上一张地图挂着。"],
+          "answer": "墙上挂着一张地图。",
+          "explain": "Place first, then the verb with 着, then the thing."
+        },
+        { "type": "listen", "word": "星星", "distractors": ["新年", "星期", "行"] },
+        { "type": "tone", "syllable": "yun2", "char": "云" },
+        { "type": "match", "words": ["花园", "草地", "河", "月亮"] },
+        { "type": "reading", "word": "天上" },
+        { "type": "type", "word": "花园" },
+        {
+          "type": "order",
+          "tiles": ["门口", "停", "着", "一", "辆", "车"],
+          "translation": "There's a car parked by the door."
+        },
+        { "type": "speak", "word": "月亮" }
+      ]
+    },
+    {
+      "id": "hsk2-u9-l3",
+      "title": "Sitting and reading",
+      "lang": "zh-Hans",
+      "why": "People in photos and on the street are doing two things at once: walking with a bag, talking with a smile.",
+      "words": [
+        { "word": "哭", "pinyin": "ku1", "gloss": "to cry" },
+        { "word": "背", "pinyin": "bei1", "gloss": "to carry on one's back" },
+        { "word": "提", "pinyin": "ti2", "gloss": "to carry (in one's hand)" },
+        { "word": "拉", "pinyin": "la1", "gloss": "to pull; to hold (someone's hand)" },
+        { "word": "推", "pinyin": "tui1", "gloss": "to push" },
+        { "word": "靠", "pinyin": "kao4", "gloss": "to lean on" },
+        {
+          "word": "身边",
+          "traditional": "身邊",
+          "pinyin": "shen1 bian1",
+          "gloss": "beside (someone)"
+        },
+        { "word": "面前", "pinyin": "mian4 qian2", "gloss": "in front of (someone)" },
+        { "word": "人们", "traditional": "人們", "pinyin": "ren2 men5", "gloss": "people" },
+        { "word": "啊", "pinyin": "a5", "gloss": "(at the end: makes a sentence warmer)" }
+      ],
+      "grammar": {
+        "title": "Two things at once: V着 + V",
+        "pattern": "他坐着看书。 · 她笑着说。 · 他背着书包去上学。",
+        "body": "Two verbs in a row, the first with 着, say how the second action is done: 坐着看书 'read sitting down', 笑着说 'say with a smile', 走着去 'go on foot'. The first verb is the background and the second is the main action: 他背着书包去上学 'he goes to school with his schoolbag on his back'.",
+        "examples": [
+          { "zh": "他坐着看书。", "en": "He's sitting reading." },
+          {
+            "zh": "孩子哭着说：“妈妈，我饿了。”",
+            "en": "The child says, crying: \"Mum, I'm hungry.\""
+          },
+          { "zh": "他推着自行车走。", "en": "He walks along pushing his bike." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "啊",
+          "body": "啊 at the end of a sentence makes it warmer or livelier: 好啊！ 'sure!', 是我啊！ 'it's me!'. It has no meaning of its own.",
+          "examples": [
+            { "zh": "好啊！我们走着去吧。", "en": "Sure! Let's walk there." },
+            { "zh": "她拉着我的手说：“是我啊！”", "en": "She takes my hand and says: \"It's me!\"" }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "推" },
+        { "type": "hanzi", "word": "哭", "distractors": ["笑", "听", "呢"] },
+        {
+          "type": "order",
+          "tiles": ["他", "坐", "着", "看", "书"],
+          "translation": "He's sitting reading."
+        },
+        {
+          "type": "fill",
+          "sentence": "她笑__说：“你好！”",
+          "choices": ["着", "得", "地"],
+          "answer": "着",
+          "translation": "She says with a smile: \"Hello!\""
+        },
+        {
+          "type": "choice",
+          "prompt": "What does this mean?",
+          "zh": "他推着自行车走。",
+          "choices": [
+            "He walks along pushing his bike.",
+            "He rides his bike.",
+            "He pushed his bike yesterday."
+          ],
+          "answer": "He walks along pushing his bike."
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "背", "着", "书包", "去", "上学"],
+          "translation": "He goes to school with his schoolbag on his back."
+        },
+        { "type": "listen", "word": "拉", "distractors": ["那", "了", "来"] },
+        { "type": "tone", "syllable": "kao4", "char": "靠" },
+        { "type": "match", "words": ["背", "提", "拉", "推"] },
+        { "type": "reading", "word": "身边" },
+        { "type": "type", "word": "面前" },
+        {
+          "type": "fill",
+          "sentence": "他__着墙站着。",
+          "choices": ["靠", "推", "哭"],
+          "answer": "靠",
+          "translation": "He's standing leaning against the wall."
+        }
+      ],
+      "story": "hsk2-old-photo"
+    }
+  ]
+}

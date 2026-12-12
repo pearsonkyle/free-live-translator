@@ -1,0 +1,117 @@
+/* The year plan (/plan). */
+
+.plan-now {
+  gap: 6px;
+}
+
+.plan-week {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Pace is said in words; the colour only repeats it. */
+.plan-pace {
+  margin: 0;
+  font-weight: 600;
+}
+
+.plan-pace.ahead {
+  color: var(--c-mastered);
+}
+
+.plan-pace.behind {
+  color: var(--c-ink);
+}
+
+.plan-lesson {
+  gap: 10px;
+}
+
+/* The title and unit sit beside the mark, not centred between it and the chevron. */
+.plan-lesson > .stack {
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: var(--bw) solid var(--c-border);
+  font-size: 0.9rem;
+}
+
+.plan-lesson.done .plan-mark {
+  background: var(--c-mastered);
+  border-color: var(--c-mastered);
+  color: #fff;
+}
+
+.plan-lesson.next .plan-mark {
+  border-color: var(--c-accent);
+  box-shadow: inset 0 0 0 3px var(--c-accent);
+}
+
+.plan-lesson.next .field-label {
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-underline-offset: 4px;
+}
+
+.plan-phases {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: none;
+}
+
+.plan-phase.current {
+  border-color: var(--c-accent);
+  box-shadow: var(--shadow-s);
+}
+
+.plan-phase-head {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plan-start {
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.plan-start .field {
+  min-width: min(100%, 12rem);
+}
+
+/* The year plan's line under Up next on Learn and on Your habits: a quiet link, never a nag. */
+.plan-line {
+  align-self: flex-start;
+  color: var(--c-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--c-border);
+  text-underline-offset: 3px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* "15 min" stays on one line in a phone's narrow tile. */
+.plan-daily .tile-value {
+  white-space: nowrap;
+}

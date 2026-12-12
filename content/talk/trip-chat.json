@@ -1,0 +1,174 @@
+{
+  "id": "trip-chat",
+  "title": {
+    "en": "Have you been to China?",
+    "zh": "你去过中国吗"
+  },
+  "partner": {
+    "en": "Friend",
+    "zh": "朋友"
+  },
+  "goal": "Talk about places you have been, how many times, and where you would like to go.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u1",
+  "order": 21,
+  "slots": {
+    "place": ["北京", "上海", "长城", "南方", "北方", "海边"]
+  },
+  "start": "china",
+  "nodes": {
+    "china": {
+      "buddy": {
+        "text": "你去过中国吗？",
+        "translation": "Have you ever been to China?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 去过 qùguo. No: 没去过 méi qùguo.",
+      "intents": [
+        {
+          "id": "been",
+          "accept": [
+            "去过",
+            "我去过",
+            "我去过中国",
+            "去过，我去过中国",
+            "我以前去过",
+            "我去过一次"
+          ],
+          "next": "where",
+          "model": "去过，我去过中国。",
+          "modelTranslation": "Yes, I've been to China."
+        },
+        {
+          "id": "never",
+          "accept": ["没去过", "我没去过", "没有", "我没去过中国", "还没去过", "我还没去过中国"],
+          "next": "never",
+          "model": "我没去过中国。",
+          "modelTranslation": "I've never been to China."
+        }
+      ]
+    },
+    "where": {
+      "buddy": {
+        "text": "太好了！你去过哪儿？",
+        "translation": "Great! Where have you been?",
+        "expression": "smile"
+      },
+      "hint": "Name a place: 我去过北京 wǒ qùguo Běijīng.",
+      "intents": [
+        {
+          "id": "place",
+          "accept": ["我去过{place}", "{place}", "去过{place}", "我以前去过{place}", "我去过北京"],
+          "next": "times",
+          "model": "我去过北京。",
+          "modelTranslation": "I've been to Beijing."
+        }
+      ]
+    },
+    "times": {
+      "buddy": {
+        "text": "你去过几次？",
+        "translation": "How many times have you been?",
+        "expression": "curious"
+      },
+      "hint": "Count with 次: 一次 yí cì, 两次 liǎng cì.",
+      "intents": [
+        {
+          "id": "count",
+          "accept": [
+            "{number}次",
+            "去过{number}次",
+            "我去过{number}次",
+            "一次",
+            "两次",
+            "我去过两次",
+            "就一次"
+          ],
+          "next": "photos",
+          "model": "我去过两次。",
+          "modelTranslation": "I've been twice."
+        }
+      ]
+    },
+    "photos": {
+      "buddy": {
+        "text": "你照相了吗？我想看看你的照片！",
+        "translation": "Did you take photos? I'd love to see them!"
+      },
+      "hint": "Yes, lots: 我照了很多照片 wǒ zhào le hěn duō zhàopiàn.",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": [
+            "照了",
+            "我照了很多照片",
+            "照了很多",
+            "有",
+            "我有很多照片",
+            "好的",
+            "好啊",
+            "我照了很多照片，你看"
+          ],
+          "next": "show",
+          "model": "我照了很多照片，你看！",
+          "modelTranslation": "I took lots of photos. Have a look!"
+        },
+        {
+          "id": "no",
+          "accept": ["没照", "我没照相", "没有", "没有照片", "我没有照片"],
+          "next": "next-time",
+          "model": "我没照相。",
+          "modelTranslation": "I didn't take any photos."
+        }
+      ]
+    },
+    "never": {
+      "buddy": {
+        "text": "没关系！以后有机会，你一定要去。你想去哪儿？",
+        "translation": "Never mind! When you get the chance, you must go. Where would you like to go?",
+        "expression": "smile"
+      },
+      "hint": "I'd like to go to…: 我想去… wǒ xiǎng qù…",
+      "intents": [
+        {
+          "id": "want",
+          "accept": [
+            "我想去{place}",
+            "{place}",
+            "想去{place}",
+            "我想去{place}旅游",
+            "去{place}",
+            "我想去北京旅游"
+          ],
+          "next": "plan",
+          "model": "我想去北京旅游。",
+          "modelTranslation": "I'd like to travel to Beijing."
+        }
+      ]
+    },
+    "show": {
+      "buddy": {
+        "text": "这张照片真好看！以后我们一起去旅游吧！",
+        "translation": "This photo is really nice! Let's travel together some time!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "next-time": {
+      "buddy": {
+        "text": "没关系，下次一定要照相！",
+        "translation": "Never mind, next time you must take photos!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "plan": {
+      "buddy": {
+        "text": "听说那儿很有意思！以后我们一起去吧！",
+        "translation": "I hear it's really interesting there! Let's go together some time!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

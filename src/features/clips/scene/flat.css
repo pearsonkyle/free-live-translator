@@ -1,0 +1,670 @@
+/* Flat: the same scenes drawn as solid shapes, with no outlines, gradients
+   or glow. Shapes are told apart by colour and value, and flat shade shapes
+   give them form. Flat has its own palette: day on light themes, dusk on
+   dark ones, so it looks the same whichever light theme is chosen. */
+
+.scene-art.flat {
+  /* The base colours, which the shared scene rules mix from. */
+  --c-surface: #fffaf0;
+  --c-paper: #fde9c0;
+  --c-ink: #2b2838;
+  --c-soft: #7a7f8f;
+  --c-track: #e8e0cf;
+  --c-due: #e8953a;
+  --c-learning: #3d7fd1;
+  --c-mastered: #3f9a62;
+  --c-lapsed: #e0553f;
+  --c-accent: #ffc93c;
+  /* Clothes and things on shelves. */
+  --tone-1: #e0553f;
+  --tone-2: #f0a830;
+  --tone-3: #3f9a62;
+  --tone-4: #3d72c4;
+  --tone-5: #8a5cc2;
+  --tone-6: #2a9d9a;
+
+  --wall: #f3dcae;
+  --floor: #c99366;
+  --wall-top: var(--wall);
+  --wall-bottom: var(--wall);
+  --floor-back: var(--floor);
+  --floor-front: var(--floor);
+  /* Lines that are things themselves (cords, handles, tile joints): a darker
+     tone of the place, never a black outline. */
+  --f-line: color-mix(in oklab, var(--wall) 45%, #2a2235);
+  --f-floor-line: color-mix(in oklab, var(--floor) 82%, #2a2235);
+  --f-paper: #fffaf0;
+  --f-wood: #8e5a3a;
+  --f-wood-top: #b9774b;
+  --f-desk: #c9d3de;
+  --f-desk-top: #eef2f6;
+  --f-metal: #a9b2bc;
+  --f-dark: #2f3442;
+  --f-glass: #a9d6ee;
+  --f-screen: #5aa0d8;
+  --f-leaf: #3f8f52;
+  --f-leaf-far: #5ea56a;
+  --f-trunk: #7a5036;
+  --f-lamp: #f2b544;
+  --f-bulb: #fff3c4;
+  --f-sun: #ffcf4a;
+  --f-cloud: #ffffff;
+  --f-hill: #6faa5c;
+  --f-hill-far: #a9d48f;
+  --f-path: #ead6aa;
+  --f-city: #bcd5e8;
+  --f-building: #f1e1cb;
+  --f-card: #a9cdea;
+  --f-card-shadow: #5d7ea0;
+  --f-text: #232030;
+}
+
+/* Each place has its own colour. */
+.scene-art.flat.scene-cafe {
+  --wall: #78b09f;
+  --floor: #d1a074;
+}
+
+.scene-art.flat.scene-office {
+  --wall: #9dbbdc;
+  --floor: #6f8399;
+}
+
+.scene-art.flat.scene-family {
+  --wall: #efb766;
+  --floor: #a8714d;
+}
+
+.scene-art.flat.scene-dimsum {
+  --wall: #c9473c;
+  --floor: #8a4a32;
+}
+
+.scene-art.flat.scene-restaurant {
+  --wall: #ef9f58;
+  --floor: #86563a;
+}
+
+.scene-art.flat.scene-home {
+  --wall: #a9c98f;
+  --floor: #c49a6c;
+}
+
+.scene-art.flat.scene-street {
+  --wall: #9fd3f0;
+  --floor: #c9c2b4;
+}
+
+.scene-art.flat.scene-park {
+  --wall: #9fd3f0;
+  --floor: #7fb86a;
+}
+
+.scene-art.flat.scene-metro {
+  --wall: #7cc4bd;
+  --floor: #9aa3ad;
+  --f-metal: #c3cad1;
+}
+
+.scene-art.flat.scene-classroom {
+  --wall: #f3d98c;
+  --floor: #b98a5c;
+}
+
+.scene-art.flat.scene-shop {
+  --wall: #f2b7ae;
+  --floor: #d8cfc0;
+  --f-wood: #b98256;
+}
+
+.scene-art.flat.scene-clinic {
+  --wall: #aee0d6;
+  --floor: #9fbfd0;
+}
+
+.scene-art.flat.scene-taxi {
+  --wall: #4a5060;
+  --floor: #4a5060;
+}
+
+.scene-art.flat.scene-office,
+.scene-art.flat.scene-classroom,
+.scene-art.flat.scene-clinic {
+  --f-desk: #b3c0cf;
+  --f-desk-top: #e3e9ef;
+}
+
+/* Dusk on dark themes: deep blue rooms and warm lamps, still with no glow. */
+[data-scheme='dark'] .scene-art.flat {
+  --c-surface: #232b4d;
+  --c-paper: #2f3561;
+  --c-ink: #f3ecdc;
+  --c-soft: #8d93b8;
+  --c-track: #161c36;
+  --c-due: #d98a45;
+  --c-learning: #5b8fe0;
+  --c-mastered: #4fae77;
+  --c-lapsed: #e0604f;
+  --c-accent: #ffcf5a;
+
+  --wall: #2a3460;
+  --floor: #1d2442;
+  --f-line: color-mix(in oklab, var(--wall) 55%, #0b0d1c);
+  --f-floor-line: color-mix(in oklab, var(--floor) 75%, #05060f);
+  --f-paper: #d9d3e4;
+  --f-wood: #5a3a34;
+  --f-wood-top: #7a5040;
+  --f-desk: #4a557a;
+  --f-desk-top: #6a7698;
+  --f-metal: #5a6386;
+  --f-dark: #11152a;
+  --f-glass: #34477d;
+  --f-screen: #6fb0e8;
+  --f-leaf: #2c6a4a;
+  --f-leaf-far: #2f5a52;
+  --f-trunk: #3e2c2e;
+  --f-lamp: #f2b544;
+  --f-bulb: #fff0b0;
+  --f-sun: #f4ecd0;
+  --f-cloud: #46507e;
+  --f-hill: #2f5440;
+  --f-hill-far: #34456c;
+  --f-path: #57527a;
+  --f-city: #36427a;
+  --f-building: #4e5486;
+  --f-card: #8fb3d6;
+  --f-card-shadow: #0e1428;
+  --f-text: #1d1b28;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-cafe {
+  --wall: #234a48;
+  --floor: #4a3a3c;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-office {
+  --wall: #26345e;
+  --floor: #1c2440;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-family {
+  --wall: #4a2f55;
+  --floor: #33243a;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-home {
+  --wall: #2c4038;
+  --floor: #3a3030;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-dimsum,
+[data-scheme='dark'] .scene-art.flat.scene-restaurant {
+  --wall: #5a1f2e;
+  --floor: #2e1a22;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-street,
+[data-scheme='dark'] .scene-art.flat.scene-park {
+  --wall: #2a3566;
+  --floor: #3b3d52;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-park {
+  --floor: #2c4a3c;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-metro {
+  --wall: #1f4a4c;
+  --floor: #2a2f40;
+  --f-metal: #4a5270;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-classroom {
+  --wall: #3a3560;
+  --floor: #2e2a40;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-shop {
+  --wall: #4a2c4e;
+  --floor: #2e2c3c;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-clinic {
+  --wall: #1f3f48;
+  --floor: #1c2c3a;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-taxi {
+  --wall: #232838;
+  --floor: #232838;
+}
+
+[data-scheme='dark'] .scene-art.flat.scene-office,
+[data-scheme='dark'] .scene-art.flat.scene-classroom,
+[data-scheme='dark'] .scene-art.flat.scene-clinic {
+  --f-desk: #4a557a;
+  --f-desk-top: #6a7698;
+}
+
+/* Flat light: no spotlight, light shafts or darkened edges. */
+.scene-art.flat [fill*='-spot'],
+.scene-art.flat [fill*='-ray'],
+.scene-art.flat [fill*='-vignette'] {
+  display: none;
+}
+
+/* No outlines on shapes. */
+.scene-art.flat .scene-far,
+.scene-art.flat .scene-mid,
+.scene-art.flat .scene-near,
+.scene-art.flat .scene-hill,
+.scene-art.flat .scene-seat {
+  stroke: none;
+}
+
+/* Lines that are things stay, in a darker tone of the place. */
+.scene-art.flat .scene-far-line,
+.scene-art.flat .scene-mid-line,
+.scene-art.flat .scene-near-line {
+  stroke: var(--f-line);
+}
+
+.scene-art.flat .scene-near-line {
+  stroke: color-mix(in oklab, var(--f-line) 70%, #14101e);
+}
+
+.scene-art.flat .scene-near-line.red {
+  stroke: var(--c-lapsed);
+}
+
+.scene-art.flat .scene-floor-line,
+.scene-art.flat .scene-pave-line {
+  stroke: var(--f-floor-line);
+  stroke-width: 1.4;
+}
+
+.scene-art.flat .scene-tile-line {
+  stroke: color-mix(in oklab, var(--wall) 82%, #14101e);
+  stroke-width: 1.4;
+}
+
+.scene-art.flat .scene-skirting {
+  fill: color-mix(in oklab, var(--wall) 72%, #14101e);
+}
+
+.scene-art.flat .scene-horizon {
+  fill: color-mix(in oklab, var(--floor) 80%, #14101e);
+}
+
+.scene-art.flat .scene-kerb {
+  stroke: color-mix(in oklab, var(--floor) 70%, #14101e);
+}
+
+/* Materials */
+.scene-art.flat .scene-paper,
+.scene-art.flat .scene-frame,
+.scene-art.flat .scene-stop,
+.scene-art.flat .scene-board,
+.scene-art.flat .scene-food,
+.scene-art.flat .scene-cloth.top {
+  fill: var(--f-paper);
+}
+
+.scene-art.flat .scene-wood,
+.scene-art.flat .scene-pot {
+  fill: var(--f-wood);
+}
+
+.scene-art.flat .scene-wood.top {
+  fill: var(--f-wood-top);
+}
+
+.scene-art.flat .scene-desk {
+  fill: var(--f-desk);
+}
+
+.scene-art.flat .scene-desk.top {
+  fill: var(--f-desk-top);
+}
+
+.scene-art.flat .scene-metal {
+  fill: var(--f-metal);
+}
+
+.scene-art.flat .scene-ink,
+.scene-art.flat .scene-lampshade {
+  fill: var(--f-dark);
+}
+
+.scene-art.flat .scene-glass,
+.scene-art.flat .scene-sky-fill {
+  fill: var(--f-glass);
+}
+
+.scene-art.flat .scene-glare {
+  fill: #ffffff;
+  opacity: 0.3;
+}
+
+.scene-art.flat .scene-screen {
+  fill: var(--f-screen);
+}
+
+.scene-art.flat .scene-leaf,
+.scene-art.flat .scene-canopy,
+.scene-art.flat .scene-bush {
+  fill: var(--f-leaf);
+}
+
+.scene-art.flat .scene-far.scene-canopy,
+.scene-art.flat .scene-far.scene-leaf {
+  fill: var(--f-leaf-far);
+}
+
+.scene-art.flat .scene-trunk {
+  fill: var(--f-trunk);
+}
+
+.scene-art.flat .scene-lamp {
+  fill: var(--f-lamp);
+}
+
+.scene-art.flat .scene-bulb {
+  fill: var(--f-bulb);
+}
+
+.scene-art.flat .scene-sun {
+  fill: var(--f-sun);
+}
+
+.scene-art.flat .scene-cloud {
+  fill: var(--f-cloud);
+  opacity: 1;
+}
+
+.scene-art.flat .scene-hill,
+.scene-art.flat .scene-far.scene-hill {
+  fill: var(--f-hill);
+}
+
+.scene-art.flat .scene-hill.far {
+  fill: var(--f-hill-far);
+}
+
+.scene-art.flat .scene-path {
+  fill: var(--f-path);
+}
+
+.scene-art.flat .scene-steam {
+  stroke: color-mix(in oklab, var(--wall) 55%, #ffffff);
+  stroke-width: 2;
+}
+
+.scene-art.flat .scene-cloth {
+  fill: color-mix(in oklab, var(--f-paper) 80%, var(--c-due));
+}
+
+.scene-art.flat .scene-bowl-red,
+.scene-art.flat .scene-menu-card {
+  fill: #c8382f;
+}
+
+.scene-art.flat .scene-lantern {
+  fill: #f2b544;
+}
+
+.scene-art.flat .scene-noren {
+  fill: #2f4f7f;
+}
+
+.scene-art.flat .scene-fish {
+  fill: #f0a35a;
+}
+
+.scene-art.flat .scene-basket {
+  fill: #d6a35c;
+}
+
+.scene-art.flat .scene-tea {
+  fill: #5f9e7a;
+}
+
+.scene-art.flat .scene-sofa {
+  fill: #3d72c4;
+}
+
+.scene-art.flat .scene-seat {
+  fill: color-mix(in oklab, var(--wall) 70%, #ffffff);
+}
+
+.scene-art.flat .scene-cabin {
+  fill: var(--wall);
+}
+
+.scene-art.flat .scene-dash {
+  fill: color-mix(in oklab, var(--wall) 40%, #0c0d14);
+}
+
+.scene-art.flat .scene-road {
+  fill: #8b8f99;
+}
+
+.scene-art.flat .scene-road-line {
+  stroke: #ffffff;
+}
+
+.scene-art.flat .scene-skyline,
+.scene-art.flat .scene-far-city {
+  fill: var(--f-city);
+}
+
+.scene-art.flat .scene-building {
+  fill: var(--f-building);
+}
+
+.scene-art.flat .scene-route,
+.scene-art.flat .scene-chart-a {
+  stroke: #3d7fd1;
+}
+
+.scene-art.flat .scene-stop.here,
+.scene-art.flat .scene-safety {
+  fill: #ffc93c;
+}
+
+.scene-art.flat .scene-blackboard,
+.scene-art.flat .scene-chalk {
+  fill: #2a4437;
+}
+
+.scene-art.flat .scene-cross {
+  fill: #e0553f;
+}
+
+.scene-art.flat .scene-far-ink {
+  fill: #6b6f7a;
+}
+
+.scene-art.flat .scene-board.blue,
+.scene-art.flat .scene-awning.blue {
+  fill: #9cc3ea;
+}
+
+.scene-art.flat .scene-awning {
+  fill: #f4a08f;
+}
+
+.scene-art.flat .scene-sign {
+  fill: var(--f-text);
+}
+
+.scene-art.flat .scene-sign.light {
+  fill: #fff8ec;
+}
+
+/* At dusk the shop windows are lit and colours are softer. */
+[data-scheme='dark'] .scene-art.flat.scene-street .scene-glass {
+  fill: #f5c35e;
+}
+
+[data-scheme='dark'] .scene-art.flat .scene-glare {
+  opacity: 0.12;
+}
+
+[data-scheme='dark'] .scene-art.flat .scene-blackboard,
+[data-scheme='dark'] .scene-art.flat .scene-chalk {
+  fill: #13221d;
+}
+
+[data-scheme='dark'] .scene-art.flat .scene-awning {
+  fill: #d4806f;
+}
+
+[data-scheme='dark'] .scene-art.flat .scene-board.blue,
+[data-scheme='dark'] .scene-art.flat .scene-awning.blue {
+  fill: #7ea3d0;
+}
+
+/* People: solid shapes, no outlines; the face's lines (lids, brows, lips,
+   glasses) stay as drawn lines. */
+.scene-art.flat .scene-person {
+  --cloth: color-mix(in oklab, var(--top) 86%, #fff8ef);
+}
+
+.scene-art.flat .scene-person path,
+.scene-art.flat .scene-person circle,
+.scene-art.flat .scene-person ellipse,
+.scene-art.flat .scene-person rect {
+  stroke: none;
+}
+
+.scene-art.flat .scene-person .scene-sleeve {
+  stroke: var(--cloth);
+  stroke-width: 11;
+}
+
+.scene-art.flat .scene-person .scene-sleeve-outline,
+.scene-art.flat .scene-person .scene-hair-outline,
+.scene-art.flat .scene-person .scene-hair-shine {
+  display: none;
+}
+
+.scene-art.flat .scene-person .scene-lid {
+  stroke: #2a1c17;
+}
+
+.scene-art.flat .scene-person .scene-brow path {
+  stroke: color-mix(in oklab, var(--hair) 55%, #2a1c17);
+}
+
+.scene-art.flat .scene-person .scene-lip {
+  stroke: #4a2a24;
+}
+
+.scene-art.flat .scene-person .scene-glasses circle,
+.scene-art.flat .scene-person .scene-glasses path {
+  stroke: #2a1c17;
+}
+
+.scene-art.flat .scene-shade {
+  fill: #1d1530;
+  opacity: 0.16;
+}
+
+.scene-art.flat .scene-collar {
+  fill: #fffaf3;
+}
+
+.scene-art.flat .scene-legs {
+  fill: #3b4160;
+}
+
+.scene-art.flat .scene-shoe {
+  fill: #2a2430;
+}
+
+.scene-art.flat .scene-shadow {
+  fill: #14101e;
+  opacity: 0.18;
+}
+
+/* The speaker stands on a lighter patch of floor. */
+.scene-art.flat .scene-spot {
+  fill: #ffffff;
+  opacity: 0.32;
+}
+
+.scene-art.flat .scene-cheeks ellipse {
+  opacity: 0.3;
+}
+
+/* The close-up: a flat coloured card with a solid offset shadow. */
+.scene-art.flat .scene-closeup-card {
+  fill: var(--f-card);
+  stroke: none;
+}
+
+.scene-art.flat .scene-closeup-shadow {
+  fill: var(--f-card-shadow);
+  opacity: 1;
+}
+
+.scene-art.flat .scene-closeup-word {
+  fill: #1d1b28;
+}
+
+.scene-art.flat .scene-closeup-reading {
+  fill: #2f3f55;
+}
+
+.scene-art.flat .scene-closeup :is(.pa, .pk, .pr, .pg, .pb, .py, .pw) {
+  stroke: none;
+}
+
+.scene-art.flat .scene-closeup .pl {
+  stroke: #2f3442;
+}
+
+.scene-art.flat .scene-closeup .pl.soft {
+  stroke: #5d6b80;
+}
+
+.scene-art.flat .scene-closeup .pl.red {
+  stroke: #e0553f;
+}
+
+.scene-art.flat .scene-closeup .pl.blue {
+  stroke: #3d7fd1;
+}
+
+.scene-art.flat .pa {
+  fill: #ffffff;
+}
+
+.scene-art.flat .pk {
+  fill: #2f3442;
+}
+
+.scene-art.flat .pr {
+  fill: #e0553f;
+}
+
+.scene-art.flat .pg {
+  fill: #4fae77;
+}
+
+.scene-art.flat .pb {
+  fill: #3d72c4;
+}
+
+.scene-art.flat .pb.dark {
+  fill: #23467f;
+}
+
+.scene-art.flat .py {
+  fill: #ffc93c;
+}
+
+.scene-art.flat .pw {
+  fill: #8e5a3a;
+}

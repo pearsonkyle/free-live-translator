@@ -1,0 +1,35 @@
+/* The helper's button, on every page once a model is set up. */
+
+.assistant-launch {
+  position: fixed;
+  z-index: 6;
+  right: 16px;
+  bottom: calc(var(--tabbar-h) + 16px);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: var(--bw) solid var(--c-border);
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  box-shadow: var(--shadow-s);
+  cursor: pointer;
+}
+
+.assistant-launch:focus-visible {
+  outline: 3px solid var(--c-link);
+  outline-offset: 2px;
+}
+
+.assistant-busy-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-learning);
+  border: 2px solid var(--c-surface);
+}

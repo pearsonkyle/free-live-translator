@@ -1,0 +1,145 @@
+{
+  "id": "new-flat",
+  "title": {
+    "en": "Your new flat",
+    "zh": "新房间"
+  },
+  "partner": {
+    "en": "Flatmate",
+    "zh": "室友"
+  },
+  "goal": "Look round your new room, ask where things are, and find out where to shop or eat.",
+  "lang": "zh-Hans",
+  "unit": "hsk1-u6",
+  "order": 12,
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "buddy": {
+        "text": "你好！这是你的房间。",
+        "translation": "Hi! This is your room.",
+        "expression": "smile"
+      },
+      "hint": "Say thank you: 谢谢 xièxie!",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": ["谢谢", "谢谢你", "好的，谢谢", "太好了", "很好", "我很喜欢", "很好，谢谢"],
+          "next": "room",
+          "model": "很好，谢谢！",
+          "modelTranslation": "It's great, thank you!"
+        }
+      ]
+    },
+    "room": {
+      "buddy": {
+        "text": "房间里有一张床，一张桌子。",
+        "translation": "There's a bed and a table in the room."
+      },
+      "hint": "Ask where the toilet is: 洗手间在哪儿？ xǐshǒujiān zài nǎr? Or ask about a TV: 有电视吗？ yǒu diànshì ma?",
+      "intents": [
+        {
+          "id": "toilet",
+          "accept": ["洗手间在哪儿", "洗手间在哪里", "请问洗手间在哪儿", "洗手间呢", "厕所在哪儿"],
+          "next": "toilet",
+          "model": "洗手间在哪儿？",
+          "modelTranslation": "Where's the toilet?"
+        },
+        {
+          "id": "tv",
+          "accept": ["有电视吗", "房间里有电视吗", "电视在哪儿", "这儿有电视吗", "电视呢"],
+          "next": "tv",
+          "model": "房间里有电视吗？",
+          "modelTranslation": "Is there a TV in the room?"
+        }
+      ]
+    },
+    "toilet": {
+      "buddy": {
+        "text": "洗手间在门旁边。",
+        "translation": "The toilet is next to the door."
+      },
+      "hint": "Ask if there's a supermarket: 这儿有超市吗？ zhèr yǒu chāoshì ma?",
+      "intents": [
+        {
+          "id": "shop",
+          "accept": ["这儿有超市吗", "有超市吗", "超市在哪儿", "超市在哪里", "哪儿有超市"],
+          "next": "shop",
+          "model": "这儿有超市吗？",
+          "modelTranslation": "Is there a supermarket around here?"
+        }
+      ]
+    },
+    "tv": {
+      "buddy": {
+        "text": "房间里没有电视。电视在外边。",
+        "translation": "There's no TV in the room. The TV is outside.",
+        "expression": "concern"
+      },
+      "hint": "That's fine: 没关系 méi guānxi. Then ask about a supermarket: 这儿有超市吗？",
+      "intents": [
+        {
+          "id": "shop",
+          "accept": [
+            "没关系，这儿有超市吗",
+            "这儿有超市吗",
+            "有超市吗",
+            "超市在哪儿",
+            "哪儿有超市",
+            "没关系。这儿有超市吗"
+          ],
+          "next": "shop",
+          "model": "没关系。这儿有超市吗？",
+          "modelTranslation": "That's fine. Is there a supermarket around here?"
+        }
+      ]
+    },
+    "shop": {
+      "buddy": {
+        "text": "有，超市在学校旁边。你想去买东西吗？",
+        "translation": "Yes, the supermarket is next to the school. Do you want to go shopping?",
+        "expression": "curious"
+      },
+      "hint": "Shopping: 我想去买东西 wǒ xiǎng qù mǎi dōngxi. Or eat out: 我想去饭馆吃饭 wǒ xiǎng qù fànguǎn chī fàn.",
+      "intents": [
+        {
+          "id": "buy",
+          "accept": [
+            "想",
+            "我想去买东西",
+            "想去买东西",
+            "好，我们去买东西",
+            "我去超市买东西",
+            "我想去超市"
+          ],
+          "next": "go-shop",
+          "model": "我想去买东西。",
+          "modelTranslation": "I'd like to go shopping."
+        },
+        {
+          "id": "eat",
+          "accept": ["我想去饭馆吃饭", "我想吃饭", "去饭馆吃饭", "我想去饭馆", "不想，我想吃饭"],
+          "next": "go-eat",
+          "model": "我想去饭馆吃饭。",
+          "modelTranslation": "I'd like to go to a restaurant to eat."
+        }
+      ]
+    },
+    "go-shop": {
+      "buddy": {
+        "text": "好，我们一起去吧！",
+        "translation": "OK, let's go together!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "go-eat": {
+      "buddy": {
+        "text": "好！学校前边有一个饭馆，很好吃。",
+        "translation": "OK! There's a restaurant in front of the school. The food is really good.",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "id": "hsk1-u8",
+  "label": "U8",
+  "title": "Can do: 会, 能, 可以",
+  "zh": "我会",
+  "level": "hsk1",
+  "tracks": ["mandarin"],
+  "summary": "Three words for 'can': 会 for skills, 能 for what the moment allows, and 可以 for permission.",
+  "lessons": [
+    {
+      "id": "hsk1-u8-l1",
+      "title": "Skills: 会",
+      "lang": "zh-Hans",
+      "why": "'Do you speak Chinese?' is the first thing people will ask you. 会 lets you answer, and talk about what else you can do.",
+      "words": [
+        {
+          "word": "会",
+          "traditional": "會",
+          "pinyin": "hui4",
+          "gloss": "can (a learned skill); to know how to"
+        },
+        {
+          "word": "汉语",
+          "traditional": "漢語",
+          "pinyin": "Han4 yu3",
+          "gloss": "Chinese (the language)"
+        },
+        {
+          "word": "中文",
+          "pinyin": "Zhong1 wen2",
+          "gloss": "Chinese (the language, especially written)"
+        },
+        {
+          "word": "英语",
+          "traditional": "英語",
+          "pinyin": "Ying1 yu3",
+          "gloss": "English (the language)"
+        },
+        {
+          "word": "一点儿",
+          "traditional": "一點兒",
+          "pinyin": "yi1 dian3 r5",
+          "gloss": "a little; a bit"
+        },
+        { "word": "写", "traditional": "寫", "pinyin": "xie3", "gloss": "to write" },
+        { "word": "字", "pinyin": "zi4", "gloss": "character; written word" },
+        {
+          "word": "汉字",
+          "traditional": "漢字",
+          "pinyin": "han4 zi4",
+          "gloss": "Chinese character"
+        },
+        { "word": "读", "traditional": "讀", "pinyin": "du2", "gloss": "to read (aloud); to study" }
+      ],
+      "grammar": {
+        "title": "会: skills you have learned",
+        "pattern": "我会说一点儿汉语。 · 我不会开车。",
+        "body": "会 before a verb says you know how to do something because you learned it: a language, driving, swimming. The negative is 不会: 我不会写汉字 'I can't write Chinese characters'. 一点儿 'a little' goes before the noun: 说一点儿汉语 'speak a little Chinese'.",
+        "examples": [
+          { "zh": "我会说一点儿汉语。", "en": "I can speak a little Chinese." },
+          { "zh": "你会写汉字吗？", "en": "Can you write Chinese characters?" },
+          { "zh": "他不会说英语。", "en": "He can't speak English." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "汉语 or 中文? 读 or 看?",
+          "body": "Both 汉语 and 中文 mean the Chinese language, and you can say 你会说汉语吗？ or 你会说中文吗？. 中文 is the usual word for written Chinese: a 中文名字 is a Chinese name, a 中文书 a book in Chinese.\n\n读 is to read aloud, or to study. Reading to yourself is usually 看: 看书 'to read a book'.",
+          "examples": [
+            { "zh": "我有一个中文名字。", "en": "I have a Chinese name." },
+            { "zh": "老师读，我们听。", "en": "The teacher reads aloud and we listen." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "汉字" },
+        { "type": "hanzi", "word": "汉语", "distractors": ["汉字", "英语", "外语"] },
+        { "type": "listen", "word": "中文", "distractors": ["中午", "中间", "中国"] },
+        { "type": "tone", "syllable": "xie3", "char": "写" },
+        {
+          "type": "order",
+          "tiles": ["我", "会", "说", "一点儿", "汉语"],
+          "translation": "I can speak a little Chinese."
+        },
+        {
+          "type": "fill",
+          "sentence": "你__说英语吗？",
+          "choices": ["会", "是", "有"],
+          "answer": "会",
+          "translation": "Can you speak English?"
+        },
+        {
+          "type": "fill",
+          "sentence": "我会说__汉语。",
+          "choices": ["一点儿", "很", "太"],
+          "answer": "一点儿",
+          "translation": "I can speak a little Chinese."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'I can't write Chinese characters'?",
+          "choices": ["我不会写汉字。", "我没会写汉字。", "我会不写汉字。"],
+          "answer": "我不会写汉字。",
+          "explain": "The negative of 会 is 不会, before the verb phrase."
+        },
+        { "type": "type", "word": "汉语" },
+        { "type": "match", "words": ["汉语", "英语", "汉字", "写", "读"] },
+        { "type": "reading", "word": "中文" },
+        { "type": "speak", "word": "一点儿" }
+      ]
+    },
+    {
+      "id": "hsk1-u8-l2",
+      "title": "Able to: 能",
+      "lang": "zh-Hans",
+      "why": "'Can you come tomorrow?' 'I can't, I'm ill.' Invitations and excuses need 能.",
+      "words": [
+        {
+          "word": "能",
+          "pinyin": "neng2",
+          "gloss": "can; to be able to (when circumstances allow)"
+        },
+        {
+          "word": "开车",
+          "traditional": "開車",
+          "pinyin": "kai1 che1",
+          "gloss": "to drive (a car)"
+        },
+        { "word": "游泳", "pinyin": "you2 yong3", "gloss": "to swim" },
+        { "word": "唱歌", "pinyin": "chang4 ge1", "gloss": "to sing" },
+        { "word": "跳舞", "pinyin": "tiao4 wu3", "gloss": "to dance" },
+        { "word": "打球", "pinyin": "da3 qiu2", "gloss": "to play ball (basketball, football …)" },
+        { "word": "酒", "pinyin": "jiu3", "gloss": "alcohol; wine, beer or spirits" },
+        { "word": "生病", "pinyin": "sheng1 bing4", "gloss": "to get ill; to be ill" },
+        { "word": "下雨", "pinyin": "xia4 yu3", "gloss": "to rain" }
+      ],
+      "grammar": {
+        "title": "能: when the situation allows",
+        "pattern": "今天我不能去。 · 你明天能来吗？",
+        "body": "能 says whether you are able to do something here and now: whether time, health or the situation allow it. 会 is about having the skill, 能 about the circumstances: someone who 会开车 'knows how to drive' 不能开车 'can't drive' after a drink. The negative is 不能, and 你能…吗？ is a common way to ask someone to do something.",
+        "examples": [
+          { "zh": "今天我不能去。", "en": "I can't go today." },
+          { "zh": "你明天能来吗？", "en": "Can you come tomorrow?" },
+          { "zh": "我喝了酒，不能开车。", "en": "I've had a drink, so I can't drive." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "会 or 能?",
+          "body": "Ask yourself why. If it is about learning, use 会: he knows how to swim. If it is about today, his health or the weather, use 能: he can't swim today.",
+          "examples": [
+            { "zh": "他会游泳。", "en": "He can swim." },
+            { "zh": "他生病了，今天不能游泳。", "en": "He's ill, so he can't swim today." },
+            { "zh": "下雨了，我们不能打球。", "en": "It's raining, so we can't play ball." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "酒" },
+        { "type": "hanzi", "word": "唱歌", "distractors": ["常常", "唱", "跳舞"] },
+        { "type": "listen", "word": "游泳", "distractors": ["有用", "有名", "唱歌"] },
+        { "type": "tone", "syllable": "neng2", "char": "能" },
+        {
+          "type": "order",
+          "tiles": ["今天", "我", "不", "能", "去"],
+          "translation": "I can't go today."
+        },
+        {
+          "type": "fill",
+          "sentence": "我喝了酒，不__开车。",
+          "choices": ["能", "会", "是"],
+          "answer": "能",
+          "translation": "I've had a drink, so I can't drive.",
+          "explain": "You know how to drive, but the situation doesn't allow it: 不能."
+        },
+        {
+          "type": "fill",
+          "sentence": "下雨了，我们不__打球。",
+          "choices": ["能", "会"],
+          "answer": "能",
+          "translation": "It's raining, so we can't play ball."
+        },
+        {
+          "type": "choice",
+          "prompt": "He knows how to swim, but he's ill today. What do you say about today?",
+          "choices": ["他今天不能游泳。", "他今天不会游泳。", "他今天没游泳了。"],
+          "answer": "他今天不能游泳。",
+          "explain": "He has the skill (会), but today his health doesn't allow it: 不能."
+        },
+        { "type": "type", "word": "开车" },
+        { "type": "match", "words": ["开车", "游泳", "唱歌", "跳舞", "打球"] },
+        { "type": "speak", "word": "唱歌" }
+      ]
+    },
+    {
+      "id": "hsk1-u8-l3",
+      "title": "May I? 可以",
+      "lang": "zh-Hans",
+      "why": "May I sit here? Can I have a look? Asking for permission politely is something you'll do every day.",
+      "words": [
+        { "word": "可以", "pinyin": "ke3 yi3", "gloss": "may; can (be allowed to)" },
+        { "word": "不行", "pinyin": "bu4 xing2", "gloss": "no, that won't do; not allowed" },
+        { "word": "行", "pinyin": "xing2", "gloss": "OK; all right" },
+        {
+          "word": "请问",
+          "traditional": "請問",
+          "pinyin": "qing3 wen4",
+          "gloss": "excuse me, may I ask …"
+        },
+        {
+          "word": "请进",
+          "traditional": "請進",
+          "pinyin": "qing3 jin4",
+          "gloss": "please come in"
+        },
+        {
+          "word": "请坐",
+          "traditional": "請坐",
+          "pinyin": "qing3 zuo4",
+          "gloss": "please sit down"
+        },
+        { "word": "试", "traditional": "試", "pinyin": "shi4", "gloss": "to try" },
+        { "word": "一下", "pinyin": "yi1 xia4", "gloss": "(after a verb) briefly, for a moment" },
+        {
+          "word": "玩儿",
+          "traditional": "玩兒",
+          "pinyin": "wan2 r5",
+          "gloss": "to play; to have fun"
+        }
+      ],
+      "grammar": {
+        "title": "可以: may I?",
+        "pattern": "我可以坐这儿吗？ — 可以。 / 不行。",
+        "body": "可以 asks for and gives permission: 我可以坐这儿吗？ 'May I sit here?' Say yes with 可以 or 行; the usual spoken no is 不行, and 不可以 is a firmer 'you may not'. 一下 after a verb makes a request shorter and softer: 我可以看一下吗？ 'Can I have a quick look?'",
+        "examples": [
+          { "zh": "我可以坐这儿吗？", "en": "May I sit here?" },
+          { "zh": "可以，请坐！", "en": "Sure, please sit down!" },
+          { "zh": "这儿不可以玩儿。", "en": "You can't play here." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "会, 能 or 可以?",
+          "body": "会: you have learned how. 能: you are able to, here and now. 可以: you are allowed to, or it's fine to.\n\nIn requests, 能 and 可以 overlap, much like English 'can' and 'could': 你能帮我一下吗？ and 你可以帮我一下吗？ both mean 'Could you help me?'.",
+          "examples": [
+            { "zh": "我会开车。", "en": "I can drive." },
+            { "zh": "你可以用我的手机。", "en": "You can use my phone." },
+            { "zh": "你能帮我一下吗？", "en": "Could you give me a hand?" }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "可以" },
+        { "type": "hanzi", "word": "请进", "distractors": ["请坐", "请问", "进来"] },
+        { "type": "listen", "word": "不行", "distractors": ["不用", "不对", "不是"] },
+        { "type": "tone", "syllable": "ke3", "char": "可" },
+        {
+          "type": "order",
+          "tiles": ["我", "可以", "坐", "这儿", "吗"],
+          "translation": "May I sit here?"
+        },
+        {
+          "type": "fill",
+          "sentence": "我__坐这儿吗？",
+          "choices": ["可以", "会", "是"],
+          "answer": "可以",
+          "translation": "May I sit here?"
+        },
+        {
+          "type": "fill",
+          "sentence": "我可以看__吗？",
+          "choices": ["一下", "一点儿", "一些"],
+          "answer": "一下",
+          "translation": "Can I have a quick look?"
+        },
+        {
+          "type": "choice",
+          "prompt": "Mum says you're allowed to go out and play. What do you tell your friend?",
+          "choices": ["我可以出去玩儿。", "我会出去玩儿。", "我是出去玩儿。"],
+          "answer": "我可以出去玩儿。",
+          "explain": "Being allowed is 可以. 会 is for skills you have learned."
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "能", "用", "一下", "你的", "手机", "吗"],
+          "translation": "Could I use your phone for a moment?"
+        },
+        { "type": "type", "word": "请问" },
+        { "type": "match", "words": ["可以", "不行", "请进", "请坐", "玩儿"] },
+        { "type": "speak", "word": "可以" }
+      ],
+      "story": "hsk1-talent"
+    }
+  ]
+}

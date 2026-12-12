@@ -1,0 +1,474 @@
+import { useEffect, useEffectEvent, useRef, useState, type JSX, type ReactNode } from 'react';
+import { Link } from 'react-router';
+import { useSettings } from '../../app/settings';
+import type { Clip, ClipLine } from '../../content/clips';
+import { db } from '../../data/db';
+import { activitySeconds, finishActivity } from '../../data/lessons';
+import { useActivity } from '../activity/useActivity';
+import { XP } from '../../engines/progress/streak';
+import { clock } from '../../lib/clock';
+import { ChineseLine } from '../learn/parts';
+import { useLessonText } from '../learn/useLearn';
+import { isSaved, saveWord, unsaveWord, useSavedWords } from '../words/saved';
+import {
+  CheckIcon,
+  LinesIcon,
+  LoopIcon,
+  NextIcon,
+  PauseIcon,
+  PlayIcon,
+  PlusIcon,
+  PreviousIcon,
+  ReplayIcon,
+  SlowIcon,
+  TranslationIcon,
+} from './icons';
+import { useClipMessages } from './messages';
+import {
+  chipGloss,
+  chipReading,
+  clipKey,
+  clipProgressId,
+  focusSave,
+  nextRate,
+  type LinePlayer,
+  type Rate,
+} from './player';
+import './clips.css';
+
+/** Playing on until the end, or one line only (Replay). */
+type Playing = false | 'run' | 'once';
+
+export interface StageProps {
+  index: number;
+  /** None while a clip has no lines yet (online video before its subtitles). */
+  line: ClipLine | undefined;
+  playing: boolean;
+}
+
+function RailButton({
+  label,
+  onClick,
+  pressed,
+  expanded,
+  disabled = false,
+  children,
+  caption,
+}: {
+  label: string;
+  onClick: () => void;
+  pressed?: boolean;
+  expanded?: boolean;
+  disabled?: boolean;
+  children: ReactNode;
+  /** Short text under the icon, e.g. the speed. */
+  caption?: string;
+}): JSX.Element {
+  return (
+    <button
+      type="button"
+      className="rail-btn"
+      aria-label={label}
+      aria-pressed={pressed}
+      aria-expanded={expanded}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      {children}
+      {caption !== undefined && (
+        <span className="rail-caption" aria-hidden="true">
+          {caption}
+        </span>
+      )}
+    </button>
+  );
+}
+
+/**
+ * The clip player: the picture or video on top with the lines played as
+ * segments and an action rail beside it, then the current line with its
+ * reading, a word worth saving and the translation. It always starts paused.
+ */
+export function ClipPlayer({
+  clip,
+  player,
+  stage,
+  speakerName,
+  note,
+  empty,
+  next,
+}: {
+  clip: Clip;
+  player: LinePlayer;
+  stage: (props: StageProps) => ReactNode;
+  /** Who says a line, for the line card. */
+  speakerName?: ((line: ClipLine) => string | null) | undefined;
+  /** Shown under the player, e.g. why lines cannot be played. */
+  note?: ReactNode;
+  /** Shown in place of the line while there are none. */
+  empty?: string | undefined;
+  next?: { to: string; title: string } | null;
+}): JSX.Element {
+  const t = useClipMessages().player;
+  const lesson = useLessonText(clip.lang);
+  const settings = useSettings();
+  const saved = useSavedWords();
+  const lines = clip.lines;
+  const [current, setCurrent] = useState(0);
+  const [visited, setVisited] = useState<ReadonlySet<number>>(() => new Set([0]));
+  const [playing, setPlaying] = useState<Playing>(false);
+  const [rate, setRate] = useState<Rate>(1);
+  const [loop, setLoop] = useState(false);
+  const [hideTranslation, setHideTranslation] = useState(false);
+  const [showLines, setShowLines] = useState(false);
+  /** Bumped to play the current line again. */
+  const [cycle, setCycle] = useState(0);
+  const [earned, setEarned] = useState<number | null>(null);
+  const startedAt = useRef(clock.now());
+  const savedProgress = useRef(false);
+  const source = `clip:${clip.id}`;
+  const activity = useActivity('clip', clip.id);
+  const line: ClipLine | undefined = lines[current];
+  /** Set by the first play or move, so a clip is not finished just by opening it. */
+  const [touched, setTouched] = useState(false);
+  const finished = touched && lines.length > 0 && visited.size >= lines.length && playing === false;
+
+  const go = (index: number): void => {
+    setTouched(true);
+    const target = Math.max(0, Math.min(lines.length - 1, index));
+    setCurrent(target);
+    setVisited((before) => (before.has(target) ? before : new Set([...before, target])));
+  };
+
+  const lineEnded = useEffectEvent((index: number) => {
+    if (loop) {
+      setCycle((count) => count + 1);
+      return;
+    }
+    if (playing === 'once' || index + 1 >= lines.length) {
+      setPlaying(false);
+      return;
+    }
+    go(index + 1);
+  });
+
+  const { play, stop } = player;
+  useEffect(() => {
+    if (playing === false) {
+      return;
+    }
+    const playingLine = lines[current];
+    if (!playingLine) {
+      return;
+    }
+    play(playingLine, current, rate, () => {
+      lineEnded(current);
+    });
+  }, [playing, current, rate, cycle, lines, play]);
+
+  useEffect(
+    () => () => {
+      stop();
+    },
+    [stop],
+  );
+
+  const pause = (): void => {
+    setPlaying(false);
+    stop();
+  };
+
+  const toggle = (): void => {
+    if (playing === false) {
+      if (player.ready && lines.length > 0) {
+        setTouched(true);
+        setPlaying('run');
+      }
+    } else {
+      pause();
+    }
+  };
+
+  const replay = (): void => {
+    if (!player.ready || !line) {
+      return;
+    }
+    setTouched(true);
+    setPlaying('once');
+    setCycle((count) => count + 1);
+  };
+
+  const onKey = useEffectEvent((event: KeyboardEvent) => {
+    const action = clipKey(event);
+    if (!action) {
+      return;
+    }
+    event.preventDefault();
+    switch (action) {
+      case 'toggle':
+        toggle();
+        break;
+      case 'previous':
+        go(current - 1);
+        break;
+      case 'next':
+        go(current + 1);
+        break;
+      case 'loop':
+        setLoop((value) => !value);
+        break;
+      case 'slow':
+        setRate(nextRate);
+        break;
+      case 'translation':
+        setHideTranslation((value) => !value);
+        break;
+    }
+  });
+
+  useEffect(() => {
+    const listener = (event: KeyboardEvent): void => {
+      onKey(event);
+    };
+    window.addEventListener('keydown', listener);
+    return () => {
+      window.removeEventListener('keydown', listener);
+    };
+  }, []);
+
+  // A clip counts once per visit, when every line has been seen and playing has stopped.
+  useEffect(() => {
+    if (!finished || savedProgress.current) {
+      return;
+    }
+    savedProgress.current = true;
+    activity.finish();
+    const now = clock.now();
+    void finishActivity(db(), {
+      id: clipProgressId(clip.id),
+      kind: 'clip',
+      score: 100,
+      xp: XP.clip,
+      seconds: activitySeconds(startedAt.current, now),
+      words: [],
+      deck: 'clips',
+      source,
+      countsAsLesson: false,
+      goal: settings.dailyGoal,
+      now,
+    }).then(
+      () => {
+        setEarned(XP.clip);
+      },
+      () => undefined,
+    );
+  }, [finished, clip.id, source, settings.dailyGoal, activity]);
+
+  const focus = line?.focus;
+  const focusRequest =
+    line && focus
+      ? focusSave(clip.id, line, focus, lesson.dictionary, lesson.kind, clip.lang)
+      : null;
+  const focusSaved = focusRequest ? isSaved(saved?.get(focusRequest.word)) : false;
+  const speaker = line ? (speakerName?.(line) ?? null) : null;
+
+  return (
+    <div className="clip-player">
+      <div className="clip-stage">
+        <ol className="clip-segments" aria-label={t.progress}>
+          {lines.map((one, i) => (
+            <li
+              key={`${String(i)}:${one.zh}`}
+              className={
+                i === current
+                  ? 'clip-segment current'
+                  : visited.has(i)
+                    ? 'clip-segment seen'
+                    : 'clip-segment'
+              }
+            >
+              <span className="visually-hidden">{t.line(i + 1, lines.length)}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="clip-media">
+          {stage({ index: current, line, playing: playing !== false })}
+        </div>
+        <div className="clip-rail" role="toolbar" aria-label={t.controls}>
+          <RailButton
+            label={playing === false ? t.play : t.pause}
+            onClick={toggle}
+            disabled={(!player.ready || lines.length === 0) && playing === false}
+          >
+            {playing === false ? <PlayIcon /> : <PauseIcon />}
+          </RailButton>
+          <RailButton
+            label={t.lines}
+            expanded={showLines}
+            onClick={() => {
+              setShowLines(!showLines);
+            }}
+          >
+            <LinesIcon />
+          </RailButton>
+          <RailButton
+            label={t.slow(rate)}
+            caption={`${String(rate)}×`}
+            onClick={() => {
+              setRate(nextRate(rate));
+            }}
+          >
+            <SlowIcon />
+          </RailButton>
+          <RailButton
+            label={t.loop}
+            pressed={loop}
+            onClick={() => {
+              setLoop(!loop);
+            }}
+          >
+            <LoopIcon />
+          </RailButton>
+          <RailButton
+            label={t.translation}
+            pressed={hideTranslation}
+            onClick={() => {
+              setHideTranslation(!hideTranslation);
+            }}
+          >
+            <TranslationIcon />
+          </RailButton>
+        </div>
+      </div>
+
+      {line ? (
+        <section className="clip-card panel" aria-label={t.line(current + 1, lines.length)}>
+          <div className="clip-card-top">
+            <span className="mono-label">{t.line(current + 1, lines.length)}</span>
+            {speaker && <span className="muted small">{speaker}</span>}
+          </div>
+          <p className="clip-line">
+            <ChineseLine
+              text={line.zh}
+              lesson={lesson}
+              source={source}
+              translation={line.en}
+              onOpenWord={pause}
+            />
+          </p>
+          {focus && focusRequest && (
+            <div className="clip-focus">
+              <span className="hz" lang={lesson.markup}>
+                {lesson.display(focus)}
+              </span>
+              <span className="mono-label">
+                {chipReading(lesson.dictionary, focus, lesson.kind)}
+              </span>
+              <span className="muted small">{chipGloss(lesson.dictionary, focus)}</span>
+              <button
+                type="button"
+                className="focus-save"
+                aria-pressed={focusSaved}
+                aria-label={focusSaved ? t.saved(focus) : t.save(focus)}
+                onClick={() => {
+                  if (focusSaved) {
+                    void unsaveWord(focusRequest.word);
+                  } else {
+                    void saveWord(focusRequest);
+                  }
+                }}
+              >
+                {focusSaved ? <CheckIcon /> : <PlusIcon />}
+              </button>
+            </div>
+          )}
+          {!hideTranslation && line.en !== '' && <p className="clip-translation">{line.en}</p>}
+          <div className="clip-steps">
+            <button
+              type="button"
+              className="btn ghost"
+              aria-label={t.previous}
+              disabled={current === 0}
+              onClick={() => {
+                go(current - 1);
+              }}
+            >
+              <PreviousIcon />
+            </button>
+            <button type="button" className="btn" disabled={!player.ready} onClick={replay}>
+              <ReplayIcon />
+              {t.replay}
+            </button>
+            <button
+              type="button"
+              className="btn ghost"
+              aria-label={t.next}
+              disabled={current === lines.length - 1}
+              onClick={() => {
+                go(current + 1);
+              }}
+            >
+              <NextIcon />
+            </button>
+          </div>
+        </section>
+      ) : (
+        <section className="clip-card panel">
+          <p className="muted">{empty ?? t.notFound}</p>
+        </section>
+      )}
+
+      {showLines && (
+        <ol className="clip-lines panel flush">
+          {lines.map((one, i) => (
+            <li key={`${String(i)}:${one.zh}`}>
+              <button
+                type="button"
+                className="clip-line-row"
+                aria-current={i === current ? 'true' : undefined}
+                onClick={() => {
+                  go(i);
+                }}
+              >
+                <span className="mono-label">{String(i + 1)}</span>
+                <span className="stack tight">
+                  <span className="hz" lang={lesson.markup}>
+                    {lesson.display(one.zh)}
+                  </span>
+                  {!hideTranslation && one.en !== '' && (
+                    <span className="muted small">{one.en}</span>
+                  )}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {note}
+
+      {finished && (
+        <section className="clip-done panel" aria-live="polite">
+          <p className="clip-done-title">
+            {t.finished}
+            {earned !== null && settings.experience === 'playful' && (
+              <span className="chip accent">{t.xp(earned)}</span>
+            )}
+          </p>
+          <div className="row">
+            {next && (
+              <Link className="btn primary" to={next.to}>
+                {t.nextClip}: {next.title}
+              </Link>
+            )}
+            <Link className="btn ghost" to="/clips">
+              {t.allClips}
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <p className="muted small clip-keys">{t.keys}</p>
+    </div>
+  );
+}

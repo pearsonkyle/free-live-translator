@@ -1,0 +1,223 @@
+{
+  "id": "f3",
+  "label": "F3",
+  "title": "Jyutping and the six tones",
+  "zh": "粵拼",
+  "level": "foundations",
+  "tracks": ["cantonese"],
+  "summary": "The sounds of Jyutping and the six tones of Cantonese.",
+  "lessons": [
+    {
+      "id": "f3-l1",
+      "title": "The sounds of Jyutping",
+      "lang": "zh-HK",
+      "why": "Jyutping is the standard way to write Cantonese sounds. Most letters sound as an English reader expects; a few need care.",
+      "words": [
+        {
+          "word": "人",
+          "jyutping": "jan4",
+          "gloss": "person"
+        },
+        {
+          "word": "早",
+          "jyutping": "zou2",
+          "gloss": "early"
+        },
+        {
+          "word": "茶",
+          "jyutping": "caa4",
+          "gloss": "tea"
+        },
+        {
+          "word": "三",
+          "jyutping": "saam1",
+          "gloss": "three"
+        },
+        {
+          "word": "心",
+          "jyutping": "sam1",
+          "gloss": "heart"
+        },
+        {
+          "word": "去",
+          "jyutping": "heoi3",
+          "gloss": "to go"
+        },
+        {
+          "word": "我",
+          "jyutping": "ngo5",
+          "gloss": "I; me"
+        },
+        {
+          "word": "食",
+          "jyutping": "sik6",
+          "gloss": "to eat"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Syllables",
+          "body": "A Cantonese syllable is an initial, a final and a tone number: s + i + 1 = si1. Some syllables end in p, t or k, said without letting the sound go: 食 sik6 'eat'.",
+          "examples": [
+            {
+              "zh": "食",
+              "en": "to eat: sik6"
+            }
+          ]
+        },
+        {
+          "title": "Letters to watch",
+          "body": "j is like the y in yes (人 jan4). z is like the j in jam or the ds in kids (早 zou2). c is like ch or ts (茶 caa4). aa is a long 'ah' and a a short one (三 saam1, 心 sam1). eo and oe are rounded vowels (去 heoi3).",
+          "examples": [
+            {
+              "zh": "人",
+              "en": "person: jan4"
+            },
+            {
+              "zh": "茶",
+              "en": "tea: caa4"
+            }
+          ]
+        },
+        {
+          "title": "ng",
+          "body": "ng can start a syllable, like the ng in singing: 我 ngo5 'I'. Many younger speakers leave it out and say o5."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "How is Jyutping j said, as in 人 jan4?",
+          "choices": ["like y in yes", "like j in jam", "like h in hat"],
+          "answer": "like y in yes"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which has the long aa sound?",
+          "choices": ["三 saam1", "心 sam1"],
+          "answer": "三 saam1"
+        },
+        {
+          "type": "meaning",
+          "word": "食"
+        },
+        {
+          "type": "meaning",
+          "word": "去"
+        },
+        {
+          "type": "hanzi",
+          "word": "人",
+          "distractors": ["入", "八"]
+        },
+        {
+          "type": "type",
+          "word": "茶"
+        },
+        {
+          "type": "choice",
+          "prompt": "What is special about the end of 食 sik6?",
+          "zh": "食",
+          "choices": ["The k is not released", "It has no tone", "It is two syllables"],
+          "answer": "The k is not released"
+        }
+      ]
+    },
+    {
+      "id": "f3-l2",
+      "title": "The six tones",
+      "lang": "zh-HK",
+      "why": "Cantonese has six tones. 詩 si1 'poem' and 試 si3 'try' differ only in pitch.",
+      "words": [
+        {
+          "word": "詩",
+          "simplified": "诗",
+          "jyutping": "si1",
+          "gloss": "poem"
+        },
+        {
+          "word": "史",
+          "jyutping": "si2",
+          "gloss": "history"
+        },
+        {
+          "word": "試",
+          "simplified": "试",
+          "jyutping": "si3",
+          "gloss": "to try"
+        },
+        {
+          "word": "時",
+          "simplified": "时",
+          "jyutping": "si4",
+          "gloss": "time"
+        },
+        {
+          "word": "市",
+          "jyutping": "si5",
+          "gloss": "market; city"
+        },
+        {
+          "word": "事",
+          "jyutping": "si6",
+          "gloss": "matter; thing"
+        }
+      ],
+      "grammar": {
+        "title": "Tone shapes",
+        "pattern": "1 high · 2 rising · 3 mid · 4 low falling · 5 low rising · 6 low",
+        "body": "Tone 1 is high and level. Tone 2 rises from mid to high. Tone 3 is mid and level. Tone 4 falls low. Tone 5 rises a little from low. Tone 6 is low and level. Syllables ending in p, t or k are short, in tone 1, 3 or 6.",
+        "examples": [
+          {
+            "zh": "詩史試時市事",
+            "en": "si1 si2 si3 si4 si5 si6: poem, history, try, time, market, matter"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "tone",
+          "syllable": "si1",
+          "char": "詩"
+        },
+        {
+          "type": "tone",
+          "syllable": "si2",
+          "char": "史"
+        },
+        {
+          "type": "tone",
+          "syllable": "si4",
+          "char": "時"
+        },
+        {
+          "type": "tone",
+          "syllable": "si6",
+          "char": "事"
+        },
+        {
+          "type": "match",
+          "words": ["詩", "試", "時", "事"]
+        },
+        {
+          "type": "reading",
+          "word": "市"
+        },
+        {
+          "type": "listen",
+          "word": "時",
+          "distractors": ["詩", "史", "試"]
+        },
+        {
+          "type": "tone",
+          "syllable": "si5",
+          "char": "市"
+        },
+        {
+          "type": "speak",
+          "word": "詩"
+        }
+      ]
+    }
+  ]
+}

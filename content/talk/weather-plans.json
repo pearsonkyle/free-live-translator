@@ -1,0 +1,168 @@
+{
+  "id": "weather-plans",
+  "title": {
+    "en": "If it rains",
+    "zh": "要是下雨"
+  },
+  "partner": {
+    "en": "Friend",
+    "zh": "朋友"
+  },
+  "goal": "Make weekend plans that depend on the weather, with 要是 and 只要.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u8",
+  "order": 38,
+  "start": "plan",
+  "nodes": {
+    "plan": {
+      "buddy": {
+        "text": "这个周末你想做什么？",
+        "translation": "What do you want to do this weekend?",
+        "expression": "curious"
+      },
+      "hint": "Suggest hiking: 我们去爬山吧 (wǒmen qù páshān ba), or a film: 去看电影吧 (qù kàn diànyǐng ba).",
+      "intents": [
+        {
+          "id": "hike",
+          "accept": [
+            "我们去爬山吧",
+            "去爬山吧",
+            "我想去爬山",
+            "我们一起去爬山吧",
+            "去爬山",
+            "爬山"
+          ],
+          "next": "rain",
+          "model": "我们去爬山吧！",
+          "modelTranslation": "Let's go hiking!"
+        },
+        {
+          "id": "film",
+          "accept": ["我们去看电影吧", "去看电影吧", "我想看电影", "看电影", "在家看电影"],
+          "next": "film",
+          "model": "我们去看电影吧。",
+          "modelTranslation": "Let's go and see a film."
+        }
+      ]
+    },
+    "film": {
+      "buddy": {
+        "text": "看电影？要是天气好，在电影院里多没意思！",
+        "translation": "A film? If the weather's nice, sitting in a cinema is so boring!",
+        "expression": "concern"
+      },
+      "hint": "Agree to go out if it's nice: 要是天气好，我们就去爬山 (yàoshi tiānqì hǎo, wǒmen jiù qù páshān).",
+      "intents": [
+        {
+          "id": "ok-hike",
+          "accept": [
+            "要是天气好，我们就去爬山",
+            "要是天气好就去爬山",
+            "那去爬山吧",
+            "好吧，去爬山",
+            "那我们去爬山吧",
+            "好吧"
+          ],
+          "next": "rain",
+          "model": "要是天气好，我们就去爬山。",
+          "modelTranslation": "If the weather's nice, we'll go hiking."
+        }
+      ]
+    },
+    "rain": {
+      "buddy": {
+        "text": "好主意！可是天气预报说星期六可能下雨。",
+        "translation": "Good idea! But the forecast says it might rain on Saturday.",
+        "expression": "concern"
+      },
+      "hint": "Go anyway: 只要不下大雨，我们就去 (zhǐyào bú xià dàyǔ, wǒmen jiù qù). Or move it: 要是下雨，我们就星期天去 (yàoshi xià yǔ, wǒmen jiù xīngqītiān qù).",
+      "intents": [
+        {
+          "id": "go-anyway",
+          "accept": [
+            "只要不下大雨，我们就去",
+            "只要不下大雨就去",
+            "只要不下雨就去",
+            "没关系，我们带伞",
+            "我们带伞去",
+            "带伞吧"
+          ],
+          "next": "umbrella",
+          "model": "只要不下大雨，我们就去。",
+          "modelTranslation": "As long as it doesn't pour, we'll go."
+        },
+        {
+          "id": "sunday",
+          "accept": [
+            "要是下雨，我们就星期天去",
+            "要是下雨就星期天去",
+            "那我们星期天去吧",
+            "星期天去吧",
+            "星期天去"
+          ],
+          "next": "sunday",
+          "model": "要是下雨，我们就星期天去。",
+          "modelTranslation": "If it rains, we'll go on Sunday."
+        }
+      ]
+    },
+    "umbrella": {
+      "buddy": {
+        "text": "好，我带伞。要是下大雨呢？",
+        "translation": "OK, I'll bring an umbrella. What if it pours?",
+        "expression": "curious"
+      },
+      "hint": "Then cancel: 要是下大雨，就取消吧 (yàoshi xià dàyǔ, jiù qǔxiāo ba). Or: 看情况吧 (kàn qíngkuàng ba), 'we'll see'.",
+      "intents": [
+        {
+          "id": "cancel",
+          "accept": [
+            "要是下大雨，就取消吧",
+            "下大雨就取消吧",
+            "那就取消吧",
+            "就取消吧",
+            "取消吧",
+            "看情况吧",
+            "看情况"
+          ],
+          "next": "bye-saturday",
+          "model": "要是下大雨，就取消吧。",
+          "modelTranslation": "If it pours, let's cancel."
+        }
+      ]
+    },
+    "sunday": {
+      "buddy": {
+        "text": "星期天我上午有事，只有下午才有空儿。",
+        "translation": "On Sunday I'm busy in the morning; I'm only free in the afternoon.",
+        "expression": "neutral"
+      },
+      "hint": "The afternoon is fine: 下午也可以 (xiàwǔ yě kěyǐ).",
+      "intents": [
+        {
+          "id": "afternoon",
+          "accept": ["下午也可以", "下午也行", "那就下午去", "下午去吧", "好的，下午去", "没问题"],
+          "next": "bye-sunday",
+          "model": "下午也可以。",
+          "modelTranslation": "The afternoon is fine too."
+        }
+      ]
+    },
+    "bye-saturday": {
+      "buddy": {
+        "text": "好，就这样！星期六早上八点见，千万别忘了带伞！",
+        "translation": "OK, it's settled! See you at eight on Saturday morning, and whatever you do, don't forget your umbrella!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "bye-sunday": {
+      "buddy": {
+        "text": "太好了！星期天下午见！",
+        "translation": "Great! See you Sunday afternoon!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

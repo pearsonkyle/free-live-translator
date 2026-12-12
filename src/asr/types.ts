@@ -62,4 +62,6 @@ export type WorkerResponse =
   | UtteranceMessage
   | PartialMessage
   | { type: 'speech'; active: boolean }
+  /** Sent after a flush, once every utterance it closed has been sent. */
+  | { type: 'flushed' }
   | { type: 'error'; message: string };

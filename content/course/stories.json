@@ -1,0 +1,487 @@
+{
+  "stories": [
+    {
+      "id": "hsk1-hello",
+      "title": "Hello, I'm Xiaoming",
+      "zh": "你好，我叫小明",
+      "lang": "zh-Hans",
+      "level": 1,
+      "picture": "你好",
+      "words": [
+        {
+          "word": "小明",
+          "pinyin": "Xiao3 Ming2",
+          "gloss": "Xiaoming (a name)"
+        },
+        {
+          "word": "王丽",
+          "traditional": "王麗",
+          "pinyin": "Wang2 Li4",
+          "gloss": "Wang Li (a name)"
+        },
+        {
+          "word": "也",
+          "pinyin": "ye3",
+          "gloss": "also; too"
+        },
+        {
+          "word": "我们",
+          "traditional": "我們",
+          "pinyin": "wo3 men5",
+          "gloss": "we; us"
+        }
+      ],
+      "lines": [
+        {
+          "zh": "你好！我叫小明。",
+          "en": "Hello! My name is Xiaoming."
+        },
+        {
+          "zh": "我是学生。",
+          "en": "I am a student."
+        },
+        {
+          "zh": "她叫王丽。",
+          "en": "Her name is Wang Li."
+        },
+        {
+          "zh": "她是老师吗？",
+          "en": "Is she a teacher?"
+        },
+        {
+          "zh": "不是，她也是学生。",
+          "en": "No, she is a student too."
+        },
+        {
+          "zh": "我们是朋友。",
+          "en": "We are friends."
+        },
+        {
+          "zh": "你呢？你叫什么名字？",
+          "en": "And you? What is your name?"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does Xiaoming do?",
+          "choices": ["He is a student", "He is a teacher", "He works at a company"],
+          "answer": "He is a student"
+        },
+        {
+          "prompt": "Who is Wang Li?",
+          "choices": ["His friend, a student", "His teacher", "His mum"],
+          "answer": "His friend, a student"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-family",
+      "title": "My family",
+      "zh": "我的家",
+      "lang": "zh-Hans",
+      "level": 1,
+      "picture": "家",
+      "words": [
+        {
+          "word": "医生",
+          "traditional": "醫生",
+          "pinyin": "yi1 sheng1",
+          "gloss": "doctor"
+        },
+        {
+          "word": "只",
+          "traditional": "隻",
+          "pinyin": "zhi1",
+          "gloss": "(measure word for animals)"
+        },
+        {
+          "word": "猫",
+          "traditional": "貓",
+          "pinyin": "mao1",
+          "gloss": "cat"
+        }
+      ],
+      "lines": [
+        {
+          "zh": "这是我的家。",
+          "en": "This is my home."
+        },
+        {
+          "zh": "我家有四口人：爸爸、妈妈、姐姐和我。",
+          "en": "There are four of us: Dad, Mum, my older sister and me."
+        },
+        {
+          "zh": "爸爸是老师。",
+          "en": "Dad is a teacher."
+        },
+        {
+          "zh": "妈妈是医生。",
+          "en": "Mum is a doctor."
+        },
+        {
+          "zh": "姐姐是学生。",
+          "en": "My sister is a student."
+        },
+        {
+          "zh": "我没有哥哥。",
+          "en": "I don't have an older brother."
+        },
+        {
+          "zh": "我们有一只猫。",
+          "en": "We have a cat."
+        },
+        {
+          "zh": "你家有几口人？",
+          "en": "How many people are in your family?"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How many people are in the family?",
+          "choices": ["Four", "Three", "Five"],
+          "answer": "Four"
+        },
+        {
+          "prompt": "What does Mum do?",
+          "choices": ["She is a doctor", "She is a teacher", "She is a student"],
+          "answer": "She is a doctor"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-cafe",
+      "title": "At the café",
+      "zh": "在咖啡馆",
+      "lang": "zh-Hans",
+      "level": 1,
+      "picture": "咖啡",
+      "words": [
+        {
+          "word": "咖啡馆",
+          "traditional": "咖啡館",
+          "pinyin": "ka1 fei1 guan3",
+          "gloss": "café"
+        },
+        {
+          "word": "你们",
+          "traditional": "你們",
+          "pinyin": "ni3 men5",
+          "gloss": "you (plural)"
+        },
+        {
+          "word": "好的",
+          "pinyin": "hao3 de5",
+          "gloss": "OK"
+        },
+        {
+          "word": "包子",
+          "pinyin": "bao1 zi5",
+          "gloss": "steamed bun"
+        },
+        {
+          "word": "一共",
+          "pinyin": "yi1 gong4",
+          "gloss": "altogether"
+        }
+      ],
+      "lines": [
+        {
+          "zh": "今天我和朋友去咖啡馆。",
+          "en": "Today my friend and I go to a café."
+        },
+        {
+          "zh": "服务员：你们好！你们要喝什么？",
+          "en": "Waiter: Hello! What would you like to drink?"
+        },
+        {
+          "zh": "我想喝茶。",
+          "en": "I'd like some tea."
+        },
+        {
+          "zh": "我朋友要一杯咖啡。",
+          "en": "My friend wants a cup of coffee."
+        },
+        {
+          "zh": "服务员：好的。你们吃什么？",
+          "en": "Waiter: OK. What will you eat?"
+        },
+        {
+          "zh": "我们要两个包子。",
+          "en": "We'll have two steamed buns."
+        },
+        {
+          "zh": "一共多少钱？",
+          "en": "How much is it altogether?"
+        },
+        {
+          "zh": "服务员：四十块。",
+          "en": "Waiter: Forty yuan."
+        },
+        {
+          "zh": "谢谢！",
+          "en": "Thank you!"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does the narrator drink?",
+          "choices": ["Tea", "Coffee", "Water"],
+          "answer": "Tea"
+        },
+        {
+          "prompt": "How much do they pay?",
+          "choices": ["40 yuan", "14 yuan", "4 yuan"],
+          "answer": "40 yuan"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-work",
+      "title": "A new colleague",
+      "zh": "新同事",
+      "lang": "zh-Hans",
+      "level": 1,
+      "picture": "同事",
+      "words": [
+        {
+          "word": "来",
+          "traditional": "來",
+          "pinyin": "lai2",
+          "gloss": "to come"
+        },
+        {
+          "word": "新",
+          "pinyin": "xin1",
+          "gloss": "new"
+        },
+        {
+          "word": "李明",
+          "pinyin": "Li3 Ming2",
+          "gloss": "Li Ming (a name)"
+        },
+        {
+          "word": "中国人",
+          "traditional": "中國人",
+          "pinyin": "Zhong1 guo2 ren2",
+          "gloss": "Chinese person"
+        },
+        {
+          "word": "说",
+          "traditional": "說",
+          "pinyin": "shuo1",
+          "gloss": "to say"
+        },
+        {
+          "word": "中午",
+          "pinyin": "zhong1 wu3",
+          "gloss": "noon"
+        },
+        {
+          "word": "一起",
+          "pinyin": "yi1 qi3",
+          "gloss": "together"
+        },
+        {
+          "word": "吃饭",
+          "traditional": "吃飯",
+          "pinyin": "chi1 fan4",
+          "gloss": "to eat a meal"
+        },
+        {
+          "word": "可是",
+          "pinyin": "ke3 shi4",
+          "gloss": "but"
+        },
+        {
+          "word": "高兴",
+          "traditional": "高興",
+          "pinyin": "gao1 xing4",
+          "gloss": "happy"
+        }
+      ],
+      "lines": [
+        {
+          "zh": "今天公司来了一个新同事。",
+          "en": "A new colleague came to the company today."
+        },
+        {
+          "zh": "他叫李明，是中国人。",
+          "en": "His name is Li Ming. He is Chinese."
+        },
+        {
+          "zh": "老板说：“李明，这是你的电脑。”",
+          "en": "The boss says: \"Li Ming, this is your computer.\""
+        },
+        {
+          "zh": "我们九点开会。",
+          "en": "We have a meeting at nine."
+        },
+        {
+          "zh": "中午我们一起吃饭。",
+          "en": "At noon we eat together."
+        },
+        {
+          "zh": "李明很忙，可是他很高兴。",
+          "en": "Li Ming is busy, but he is happy."
+        },
+        {
+          "zh": "五点，我们下班了。",
+          "en": "At five, we finish work."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Who is Li Ming?",
+          "choices": ["A new colleague", "The boss", "A teacher"],
+          "answer": "A new colleague"
+        },
+        {
+          "prompt": "When is the meeting?",
+          "choices": ["At nine", "At noon", "At five"],
+          "answer": "At nine"
+        }
+      ]
+    },
+    {
+      "id": "yue-dimsum",
+      "title": "Dim sum on Sunday",
+      "zh": "飲茶",
+      "lang": "zh-HK",
+      "level": 0,
+      "picture": "饮茶",
+      "words": [
+        {
+          "word": "星期日",
+          "jyutping": "sing1 kei4 jat6",
+          "gloss": "Sunday"
+        },
+        {
+          "word": "同",
+          "jyutping": "tung4",
+          "gloss": "with; and"
+        },
+        {
+          "word": "屋企人",
+          "jyutping": "uk1 kei2 jan4",
+          "gloss": "family"
+        },
+        {
+          "word": "茶樓",
+          "simplified": "茶楼",
+          "jyutping": "caa4 lau4",
+          "gloss": "tea house"
+        },
+        {
+          "word": "好多",
+          "jyutping": "hou2 do1",
+          "gloss": "a lot of"
+        },
+        {
+          "word": "媽媽",
+          "simplified": "妈妈",
+          "jyutping": "maa4 maa1",
+          "gloss": "mum"
+        },
+        {
+          "word": "話",
+          "simplified": "话",
+          "jyutping": "waa6",
+          "gloss": "to say"
+        },
+        {
+          "word": "壺",
+          "simplified": "壶",
+          "jyutping": "wu4",
+          "gloss": "pot (measure word)"
+        },
+        {
+          "word": "普洱",
+          "jyutping": "pou2 lei2",
+          "gloss": "pu'er tea"
+        },
+        {
+          "word": "我哋",
+          "jyutping": "ngo5 dei6",
+          "gloss": "we; us"
+        },
+        {
+          "word": "叫",
+          "jyutping": "giu3",
+          "gloss": "to order; to call"
+        },
+        {
+          "word": "咗",
+          "jyutping": "zo2",
+          "gloss": "(completed action)"
+        },
+        {
+          "word": "好食",
+          "jyutping": "hou2 sik6",
+          "gloss": "tasty"
+        },
+        {
+          "word": "食完",
+          "jyutping": "sik6 jyun4",
+          "gloss": "to finish eating"
+        },
+        {
+          "word": "爸爸",
+          "jyutping": "baa4 baa1",
+          "gloss": "dad"
+        },
+        {
+          "word": "一共",
+          "jyutping": "jat1 gung6",
+          "gloss": "altogether"
+        },
+        {
+          "word": "百",
+          "jyutping": "baak3",
+          "gloss": "hundred"
+        }
+      ],
+      "lines": [
+        {
+          "zh": "星期日，我同屋企人去飲茶。",
+          "en": "On Sunday I go for dim sum with my family."
+        },
+        {
+          "zh": "茶樓好多人。",
+          "en": "The tea house is full of people."
+        },
+        {
+          "zh": "媽媽話：「唔該，一壺普洱。」",
+          "en": "Mum says: \"A pot of pu'er, please.\""
+        },
+        {
+          "zh": "我哋叫咗蝦餃同燒賣。",
+          "en": "We order shrimp dumplings and siu mai."
+        },
+        {
+          "zh": "蝦餃好好食！",
+          "en": "The shrimp dumplings are delicious!"
+        },
+        {
+          "zh": "食完，爸爸話：「唔該埋單！」",
+          "en": "After eating, Dad says: \"The bill, please!\""
+        },
+        {
+          "zh": "一共兩百蚊。",
+          "en": "Altogether, two hundred dollars."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What tea does Mum order?",
+          "choices": ["Pu'er", "Jasmine", "Coffee"],
+          "answer": "Pu'er"
+        },
+        {
+          "prompt": "How much is the bill?",
+          "choices": ["200 dollars", "20 dollars", "100 dollars"],
+          "answer": "200 dollars"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "id": "clothes-shop",
+  "title": {
+    "en": "Buying clothes",
+    "zh": "买衣服"
+  },
+  "partner": {
+    "en": "Shop assistant",
+    "zh": "服务员"
+  },
+  "goal": "Say what you want and what colour, try it on, ask for another size, and pay.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u6",
+  "order": 26,
+  "slots": {
+    "item": ["大衣", "裤子", "裙子", "鞋", "球鞋", "衣服"],
+    "colour": ["红色", "黑色", "白色", "蓝色", "绿色", "黄色"]
+  },
+  "start": "welcome",
+  "nodes": {
+    "welcome": {
+      "buddy": {
+        "text": "你好！你想买什么？",
+        "translation": "Hello! What are you looking for?",
+        "expression": "smile"
+      },
+      "hint": "I'd like a coat: 我想买一件大衣 wǒ xiǎng mǎi yí jiàn dàyī.",
+      "intents": [
+        {
+          "id": "want",
+          "accept": [
+            "我想买{item}",
+            "我要买{item}",
+            "我想买一件{item}",
+            "我想买一条{item}",
+            "我想买一双{item}",
+            "{item}",
+            "我想买一件大衣"
+          ],
+          "next": "colour",
+          "model": "我想买一件大衣。",
+          "modelTranslation": "I'd like to buy a coat."
+        }
+      ]
+    },
+    "colour": {
+      "buddy": {
+        "text": "你喜欢什么颜色？",
+        "translation": "What colour do you like?",
+        "expression": "curious"
+      },
+      "hint": "Name a colour: 我喜欢红色的 wǒ xǐhuan hóngsè de.",
+      "intents": [
+        {
+          "id": "colour",
+          "accept": [
+            "我喜欢{colour}的",
+            "{colour}的",
+            "{colour}",
+            "我要{colour}的",
+            "我想要{colour}的",
+            "我喜欢红色的"
+          ],
+          "next": "try",
+          "model": "我喜欢红色的。",
+          "modelTranslation": "I like red ones."
+        }
+      ]
+    },
+    "try": {
+      "buddy": {
+        "text": "这个怎么样？你可以试试。",
+        "translation": "How about this one? You can try it on."
+      },
+      "hint": "Try it: 好，我试一下 hǎo, wǒ shì yíxià.",
+      "intents": [
+        {
+          "id": "try",
+          "accept": ["好，我试一下", "好的", "我试试", "我试一下", "好", "可以"],
+          "next": "fit",
+          "model": "好，我试一下。",
+          "modelTranslation": "OK, I'll try it on."
+        }
+      ]
+    },
+    "fit": {
+      "buddy": {
+        "text": "怎么样？合适吗？",
+        "translation": "How is it? Does it fit?",
+        "expression": "curious"
+      },
+      "hint": "A bit big: 有点儿大 yǒudiǎnr dà. It fits: 很合适 hěn héshì.",
+      "intents": [
+        {
+          "id": "big",
+          "accept": [
+            "有点儿大",
+            "这个有点儿大",
+            "太大了",
+            "大了",
+            "有小一点儿的吗",
+            "有点儿小",
+            "太小了",
+            "有点儿大。有小一点儿的吗"
+          ],
+          "next": "other",
+          "model": "有点儿大。有小一点儿的吗？",
+          "modelTranslation": "It's a bit big. Do you have a smaller one?"
+        },
+        {
+          "id": "fits",
+          "accept": ["很合适", "合适", "挺合适的", "很好", "我很喜欢", "不错", "很合适，我很喜欢"],
+          "next": "price",
+          "model": "很合适，我很喜欢。",
+          "modelTranslation": "It fits well. I like it."
+        }
+      ]
+    },
+    "other": {
+      "buddy": {
+        "text": "这个小一点儿，你再试试。",
+        "translation": "This one is a bit smaller. Try it on."
+      },
+      "hint": "This one fits: 这个很合适 zhège hěn héshì.",
+      "intents": [
+        {
+          "id": "fits",
+          "accept": ["这个很合适", "很合适", "合适", "好", "这个好", "这个不错"],
+          "next": "price",
+          "model": "这个很合适。",
+          "modelTranslation": "This one fits well."
+        }
+      ]
+    },
+    "price": {
+      "buddy": {
+        "text": "一共五百块。",
+        "translation": "That's five hundred yuan altogether."
+      },
+      "hint": "Bargain: 便宜一点儿吧 piányi yìdiǎnr ba! Or pay by card: 我用信用卡 wǒ yòng xìnyòngkǎ.",
+      "intents": [
+        {
+          "id": "cheaper",
+          "accept": [
+            "便宜一点儿吧",
+            "太贵了",
+            "有点儿贵",
+            "能便宜一点儿吗",
+            "太贵了，便宜一点儿吧",
+            "便宜点儿吧",
+            "有点儿贵，便宜一点儿吧"
+          ],
+          "next": "discount",
+          "model": "有点儿贵，便宜一点儿吧！",
+          "modelTranslation": "That's a bit expensive. Could you make it a bit cheaper?"
+        },
+        {
+          "id": "pay",
+          "accept": [
+            "我用信用卡",
+            "好",
+            "好的",
+            "你们收信用卡吗",
+            "可以用信用卡吗",
+            "我要了",
+            "好，我用信用卡"
+          ],
+          "next": "card",
+          "model": "好，我用信用卡。",
+          "modelTranslation": "OK, I'll pay by credit card."
+        }
+      ]
+    },
+    "discount": {
+      "buddy": {
+        "text": "好吧，四百五十块。你很会买东西！",
+        "translation": "All right, four hundred and fifty. You know how to shop!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "card": {
+      "buddy": {
+        "text": "好的。谢谢，欢迎再来！",
+        "translation": "Sure. Thank you, come again!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

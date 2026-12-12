@@ -1,0 +1,337 @@
+{
+  "id": "f2",
+  "label": "F2",
+  "title": "Pinyin and the four tones",
+  "zh": "拼音",
+  "level": "foundations",
+  "tracks": ["mandarin"],
+  "summary": "The sounds of pinyin, the four tones and the neutral tone, and the tone changes.",
+  "lessons": [
+    {
+      "id": "f2-l1",
+      "title": "The sounds of pinyin",
+      "lang": "zh-Hans",
+      "why": "Pinyin is your map to Mandarin pronunciation. Most letters sound as an English reader expects; a few do not.",
+      "words": [
+        {
+          "word": "去",
+          "pinyin": "qu4",
+          "gloss": "to go"
+        },
+        {
+          "word": "小",
+          "pinyin": "xiao3",
+          "gloss": "small"
+        },
+        {
+          "word": "在",
+          "pinyin": "zai4",
+          "gloss": "at; in"
+        },
+        {
+          "word": "菜",
+          "pinyin": "cai4",
+          "gloss": "dish; vegetables"
+        },
+        {
+          "word": "家",
+          "pinyin": "jia1",
+          "gloss": "home; family"
+        },
+        {
+          "word": "人",
+          "pinyin": "ren2",
+          "gloss": "person"
+        },
+        {
+          "word": "中",
+          "pinyin": "zhong1",
+          "gloss": "middle"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Initials and finals",
+          "body": "A Mandarin syllable is a starting consonant, the initial, and the rest, the final: m + a = ma, zh + ong = zhong. Mandarin has only about 400 syllables before tones."
+        },
+        {
+          "title": "Letters to watch",
+          "body": "q is like the ch in cheap (去 qù). x is like the sh in sheep (小 xiǎo). zh, ch and sh are said with the tongue curled back (中 zhōng). z is like the ds in kids (在 zài), and c like the ts in cats (菜 cài). j is like the j in jeep (家 jiā). r is between the r in run and the s in pleasure (人 rén).",
+          "examples": [
+            {
+              "zh": "去",
+              "en": "to go: qù"
+            },
+            {
+              "zh": "小",
+              "en": "small: xiǎo"
+            },
+            {
+              "zh": "菜",
+              "en": "dish: cài"
+            }
+          ]
+        },
+        {
+          "title": "ü",
+          "body": "ü is said like 'ee' with rounded lips. After j, q, x and y the dots are left off, so 去 qù has the ü sound."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Which English sound is closest to pinyin q, as in 去 qù?",
+          "choices": ["ch in cheap", "k in kite", "qu in queen"],
+          "answer": "ch in cheap"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which English sound is closest to pinyin x, as in 小 xiǎo?",
+          "choices": ["sh in sheep", "x in box", "z in zoo"],
+          "answer": "sh in sheep"
+        },
+        {
+          "type": "choice",
+          "prompt": "How is the c in 菜 cài said?",
+          "choices": ["like ts in cats", "like k in cat", "like s in sea"],
+          "answer": "like ts in cats"
+        },
+        {
+          "type": "meaning",
+          "word": "小"
+        },
+        {
+          "type": "meaning",
+          "word": "家"
+        },
+        {
+          "type": "hanzi",
+          "word": "人",
+          "distractors": ["入", "八"],
+          "explain": "人 (person) has a short left stroke; 入 (enter) has a short right stroke."
+        },
+        {
+          "type": "type",
+          "word": "小"
+        }
+      ]
+    },
+    {
+      "id": "f2-l2",
+      "title": "The four tones",
+      "lang": "zh-Hans",
+      "why": "妈 mā 'mum' and 马 mǎ 'horse' differ only by their tone. Tones are part of the word, not decoration.",
+      "words": [
+        {
+          "word": "妈",
+          "traditional": "媽",
+          "pinyin": "ma1",
+          "gloss": "mum"
+        },
+        {
+          "word": "麻",
+          "pinyin": "ma2",
+          "gloss": "numb; hemp"
+        },
+        {
+          "word": "马",
+          "traditional": "馬",
+          "pinyin": "ma3",
+          "gloss": "horse"
+        },
+        {
+          "word": "骂",
+          "traditional": "罵",
+          "pinyin": "ma4",
+          "gloss": "to scold"
+        },
+        {
+          "word": "吗",
+          "traditional": "嗎",
+          "pinyin": "ma5",
+          "gloss": "(question particle)"
+        }
+      ],
+      "grammar": {
+        "title": "Tone shapes",
+        "pattern": "1 high · 2 rising · 3 low, dipping · 4 falling",
+        "body": "Tone 1 stays high and level, like singing a note. Tone 2 rises, like asking 'what?'. Tone 3 dips low; before another syllable it usually stays low. Tone 4 falls sharply, like a firm 'no!'. The neutral tone is short and light, and has no mark.",
+        "examples": [
+          {
+            "zh": "妈妈骂马吗？",
+            "en": "Is mum scolding the horse?"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "tone",
+          "syllable": "ma1",
+          "char": "妈"
+        },
+        {
+          "type": "tone",
+          "syllable": "ma3",
+          "char": "马"
+        },
+        {
+          "type": "tone",
+          "syllable": "ma4",
+          "char": "骂"
+        },
+        {
+          "type": "tone",
+          "syllable": "ma2",
+          "char": "麻"
+        },
+        {
+          "type": "match",
+          "words": ["妈", "马", "骂", "吗"]
+        },
+        {
+          "type": "reading",
+          "word": "马"
+        },
+        {
+          "type": "listen",
+          "word": "马",
+          "distractors": ["妈", "骂", "麻"]
+        },
+        {
+          "type": "tone",
+          "syllable": "shi4",
+          "char": "是"
+        },
+        {
+          "type": "speak",
+          "word": "妈"
+        },
+        {
+          "type": "speak",
+          "word": "马"
+        }
+      ]
+    },
+    {
+      "id": "f2-l3",
+      "title": "Tone changes",
+      "lang": "zh-Hans",
+      "why": "A few common words change their tone next to others. Knowing the rules keeps your Mandarin from sounding stiff.",
+      "words": [
+        {
+          "word": "你好",
+          "pinyin": "ni3 hao3",
+          "gloss": "hello"
+        },
+        {
+          "word": "很",
+          "pinyin": "hen3",
+          "gloss": "very"
+        },
+        {
+          "word": "好",
+          "pinyin": "hao3",
+          "gloss": "good; well"
+        },
+        {
+          "word": "不",
+          "pinyin": "bu4",
+          "gloss": "not; no"
+        },
+        {
+          "word": "是",
+          "pinyin": "shi4",
+          "gloss": "to be; yes"
+        },
+        {
+          "word": "一",
+          "pinyin": "yi1",
+          "gloss": "one"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Two third tones",
+          "body": "When two third tones meet, the first becomes a second tone. 你好 is written nǐ hǎo but said ní hǎo.",
+          "examples": [
+            {
+              "zh": "你好",
+              "en": "hello: said ní hǎo"
+            },
+            {
+              "zh": "很好",
+              "en": "very good: said hén hǎo"
+            }
+          ]
+        },
+        {
+          "title": "不 bù",
+          "body": "不 'not' is fourth tone, but before another fourth tone it becomes second: 不是 'is not' is said bú shì. Dictionaries, and this app, still write bù.",
+          "examples": [
+            {
+              "zh": "不是",
+              "en": "is not: said bú shì"
+            }
+          ]
+        },
+        {
+          "title": "一 yī",
+          "body": "一 'one' is first tone when counting or at the end of a word. Before a fourth tone it becomes second (一个 yí gè), and before the other tones fourth (一天 yì tiān)."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "How is 你好 said?",
+          "zh": "你好",
+          "choices": ["ní hǎo", "nǐ háo", "nī hǎo"],
+          "answer": "ní hǎo",
+          "explain": "Two third tones: the first becomes a second tone."
+        },
+        {
+          "type": "choice",
+          "prompt": "How is 不是 'is not' said?",
+          "zh": "不是",
+          "choices": ["bú shì", "bù shì", "bǔ shì"],
+          "answer": "bú shì",
+          "explain": "不 becomes second tone before a fourth tone."
+        },
+        {
+          "type": "choice",
+          "prompt": "How is 一个 'one (of something)' said?",
+          "zh": "一个",
+          "choices": ["yí gè", "yī gè", "yì gè"],
+          "answer": "yí gè"
+        },
+        {
+          "type": "choice",
+          "prompt": "How is 一天 'one day' said?",
+          "zh": "一天",
+          "choices": ["yì tiān", "yí tiān", "yī tiān"],
+          "answer": "yì tiān"
+        },
+        {
+          "type": "meaning",
+          "word": "不"
+        },
+        {
+          "type": "meaning",
+          "word": "很"
+        },
+        {
+          "type": "reading",
+          "word": "好"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "很", "好"],
+          "translation": "I am very well."
+        },
+        {
+          "type": "speak",
+          "word": "你好"
+        }
+      ]
+    }
+  ]
+}

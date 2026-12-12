@@ -1,0 +1,508 @@
+{
+  "id": "hsk1-u6",
+  "label": "U6",
+  "title": "Places and 在",
+  "zh": "在哪儿",
+  "level": "hsk1",
+  "tracks": ["mandarin"],
+  "summary": "Where things and people are with 在, what is somewhere with 有, and going to a place to do something.",
+  "lessons": [
+    {
+      "id": "hsk1-u6-l1",
+      "title": "Where is it?",
+      "lang": "zh-Hans",
+      "why": "Lost phones, keys and friends: 'where is it?' is one of the questions you will ask most.",
+      "words": [
+        {
+          "word": "在",
+          "pinyin": "zai4",
+          "gloss": "to be (at a place); at, in"
+        },
+        {
+          "word": "哪儿",
+          "traditional": "哪兒",
+          "pinyin": "na3 r5",
+          "gloss": "where"
+        },
+        {
+          "word": "这儿",
+          "traditional": "這兒",
+          "pinyin": "zhe4 r5",
+          "gloss": "here"
+        },
+        {
+          "word": "那儿",
+          "traditional": "那兒",
+          "pinyin": "na4 r5",
+          "gloss": "there"
+        },
+        {
+          "word": "上",
+          "pinyin": "shang4",
+          "gloss": "on; above (after a noun)"
+        },
+        {
+          "word": "下",
+          "pinyin": "xia4",
+          "gloss": "under; below (after a noun)"
+        },
+        {
+          "word": "里",
+          "traditional": "裡",
+          "pinyin": "li3",
+          "gloss": "in; inside (after a noun)"
+        },
+        {
+          "word": "桌子",
+          "pinyin": "zhuo1 zi5",
+          "gloss": "table; desk"
+        },
+        {
+          "word": "椅子",
+          "pinyin": "yi3 zi5",
+          "gloss": "chair"
+        },
+        {
+          "word": "手机",
+          "traditional": "手機",
+          "pinyin": "shou3 ji1",
+          "gloss": "mobile phone"
+        }
+      ],
+      "grammar": {
+        "title": "Thing + 在 + place",
+        "pattern": "书在桌子上。 · 我的手机在哪儿？",
+        "body": "在 is also a verb, 'to be (somewhere)': the thing or person comes first, then 在, then the place: 书在桌子上 'The book is on the table'. To ask, put 哪儿 'where' in the place of the answer: 我的手机在哪儿？ A thing like 桌子 or 包 needs a location word after it to become a place (桌子上 'on the table', 包里 'in the bag'), but words that already name a place, such as 北京, 家 and 这儿, don't: 他在家.",
+        "examples": [
+          {
+            "zh": "书在桌子上。",
+            "en": "The book is on the table."
+          },
+          {
+            "zh": "我的手机在哪儿？",
+            "en": "Where's my phone?"
+          },
+          {
+            "zh": "你的手机在包里。",
+            "en": "Your phone is in your bag."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "这儿, 那儿, 哪儿",
+          "body": "这儿 'here', 那儿 'there' and 哪儿 'where' end in the northern -r sound. You will also see 这里, 那里 and 哪里, which mean the same and are more common in the south and in writing.\n\n哪儿 nǎr 'where' and 那儿 nàr 'there' differ only in the tone: listen for the dip.",
+          "examples": [
+            {
+              "zh": "我在这儿！",
+              "en": "I'm here!"
+            },
+            {
+              "zh": "老师在那儿。",
+              "en": "The teacher is over there."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "桌子"
+        },
+        {
+          "type": "hanzi",
+          "word": "椅子",
+          "distractors": ["桌子", "孩子", "儿子"]
+        },
+        {
+          "type": "tone",
+          "syllable": "zhuo1",
+          "char": "桌"
+        },
+        {
+          "type": "order",
+          "tiles": ["书", "在", "桌子", "上"],
+          "translation": "The book is on the table."
+        },
+        {
+          "type": "listen",
+          "word": "哪儿",
+          "distractors": ["那儿", "这儿", "那里"]
+        },
+        {
+          "type": "fill",
+          "sentence": "我的手机__哪儿？",
+          "choices": ["在", "是", "有"],
+          "answer": "在",
+          "translation": "Where's my phone?"
+        },
+        {
+          "type": "fill",
+          "sentence": "你的手机在包__。",
+          "choices": ["里", "上", "下"],
+          "answer": "里",
+          "translation": "Your phone is in your bag."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence means 'The phone is on the chair'?",
+          "choices": ["手机在椅子上。", "手机在上椅子。", "在椅子上手机。"],
+          "answer": "手机在椅子上。",
+          "explain": "Thing + 在 + place, and the location word 上 comes after the noun."
+        },
+        {
+          "type": "type",
+          "word": "手机"
+        },
+        {
+          "type": "match",
+          "words": ["这儿", "那儿", "哪儿", "桌子", "椅子"]
+        },
+        {
+          "type": "reading",
+          "word": "椅子"
+        },
+        {
+          "type": "speak",
+          "word": "哪儿"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u6-l2",
+      "title": "What's in the room?",
+      "lang": "zh-Hans",
+      "why": "Showing someone round a flat, or finding the toilet in a restaurant: you say what is where.",
+      "words": [
+        {
+          "word": "前边",
+          "traditional": "前邊",
+          "pinyin": "qian2 bian5",
+          "gloss": "in front; the front"
+        },
+        {
+          "word": "后边",
+          "traditional": "後邊",
+          "pinyin": "hou4 bian5",
+          "gloss": "behind; the back"
+        },
+        {
+          "word": "旁边",
+          "traditional": "旁邊",
+          "pinyin": "pang2 bian1",
+          "gloss": "beside; next to"
+        },
+        {
+          "word": "里边",
+          "traditional": "裡邊",
+          "pinyin": "li3 bian5",
+          "gloss": "inside"
+        },
+        {
+          "word": "外边",
+          "traditional": "外邊",
+          "pinyin": "wai4 bian5",
+          "gloss": "outside"
+        },
+        {
+          "word": "房间",
+          "traditional": "房間",
+          "pinyin": "fang2 jian1",
+          "gloss": "room"
+        },
+        {
+          "word": "床",
+          "pinyin": "chuang2",
+          "gloss": "bed"
+        },
+        {
+          "word": "门",
+          "traditional": "門",
+          "pinyin": "men2",
+          "gloss": "door"
+        },
+        {
+          "word": "洗手间",
+          "traditional": "洗手間",
+          "pinyin": "xi3 shou3 jian1",
+          "gloss": "toilet; washroom"
+        },
+        {
+          "word": "电视",
+          "traditional": "電視",
+          "pinyin": "dian4 shi4",
+          "gloss": "television; TV"
+        },
+        {
+          "word": "张",
+          "traditional": "張",
+          "pinyin": "zhang1",
+          "gloss": "measure word for flat things (beds, tables, paper)"
+        }
+      ],
+      "grammar": {
+        "title": "Place + 有 + thing",
+        "pattern": "桌子上有一本书。 · 书在桌子上。",
+        "body": "To say what there is somewhere, start with the place and use 有 'there is': 桌子上有一本书 'There's a book on the table'. 在 works the other way round: it starts with a thing you both have in mind and says where it is: 书在桌子上 'The book is on the table'. So the thing after 有 is usually new (一本书, 'a book'), and the thing before 在 is usually known ('the book'). The negative of 有 is 没有: 房间里没有电视.",
+        "examples": [
+          {
+            "zh": "桌子上有一本书。",
+            "en": "There's a book on the table."
+          },
+          {
+            "zh": "房间里没有电视。",
+            "en": "There's no TV in the room."
+          },
+          {
+            "zh": "我的房间里有一张床。",
+            "en": "There's a bed in my room."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "前边, 后边, 旁边",
+          "body": "The -边 words can follow a noun, as 上 and 里 do: 门旁边 'next to the door', 学校后边 'behind the school'. They can also stand alone: 旁边 'next to it', 外边 'outside'. You will also hear 前面 and 后面: they mean the same as 前边 and 后边.\n\nBeds and tables are counted with 张, the measure word for flat things: 一张床, 两张桌子.",
+          "examples": [
+            {
+              "zh": "洗手间在门旁边。",
+              "en": "The toilet is next to the door."
+            },
+            {
+              "zh": "我在外边。",
+              "en": "I'm outside."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "房间"
+        },
+        {
+          "type": "hanzi",
+          "word": "洗手间",
+          "distractors": ["房间", "时间", "中间"]
+        },
+        {
+          "type": "listen",
+          "word": "前边",
+          "distractors": ["后边", "旁边", "里边"]
+        },
+        {
+          "type": "tone",
+          "syllable": "chuang2",
+          "char": "床"
+        },
+        {
+          "type": "order",
+          "tiles": ["房间", "里", "有", "两张", "床"],
+          "translation": "There are two beds in the room."
+        },
+        {
+          "type": "fill",
+          "sentence": "桌子上__一本书。",
+          "choices": ["有", "在", "是"],
+          "answer": "有",
+          "translation": "There's a book on the table."
+        },
+        {
+          "type": "fill",
+          "sentence": "书__桌子上。",
+          "choices": ["在", "有", "是"],
+          "answer": "在",
+          "translation": "The book is on the table."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence means 'There's a TV in the room'?",
+          "choices": ["房间里有电视。", "电视在房间里。", "房间在电视里。"],
+          "answer": "房间里有电视。",
+          "explain": "Place + 有 + thing says what is there. 电视在房间里 is 'The TV is in the room': you already know which TV."
+        },
+        {
+          "type": "type",
+          "word": "旁边"
+        },
+        {
+          "type": "match",
+          "words": ["前边", "后边", "里边", "外边", "旁边"]
+        },
+        {
+          "type": "reading",
+          "word": "房间"
+        },
+        {
+          "type": "speak",
+          "word": "洗手间"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u6-l3",
+      "title": "Going places",
+      "lang": "zh-Hans",
+      "why": "Where are you going, and what for? Shops, banks and the doctor's are part of every week.",
+      "words": [
+        {
+          "word": "学校",
+          "traditional": "學校",
+          "pinyin": "xue2 xiao4",
+          "gloss": "school"
+        },
+        {
+          "word": "医院",
+          "traditional": "醫院",
+          "pinyin": "yi1 yuan4",
+          "gloss": "hospital"
+        },
+        {
+          "word": "医生",
+          "traditional": "醫生",
+          "pinyin": "yi1 sheng1",
+          "gloss": "doctor"
+        },
+        {
+          "word": "看病",
+          "pinyin": "kan4 bing4",
+          "gloss": "to see a doctor"
+        },
+        {
+          "word": "商店",
+          "pinyin": "shang1 dian4",
+          "gloss": "shop"
+        },
+        {
+          "word": "超市",
+          "pinyin": "chao1 shi4",
+          "gloss": "supermarket"
+        },
+        {
+          "word": "饭馆",
+          "traditional": "飯館",
+          "pinyin": "fan4 guan3",
+          "gloss": "restaurant"
+        },
+        {
+          "word": "书店",
+          "traditional": "書店",
+          "pinyin": "shu1 dian4",
+          "gloss": "bookshop"
+        },
+        {
+          "word": "图书馆",
+          "traditional": "圖書館",
+          "pinyin": "tu2 shu1 guan3",
+          "gloss": "library"
+        },
+        {
+          "word": "银行",
+          "traditional": "銀行",
+          "pinyin": "yin2 hang2",
+          "gloss": "bank"
+        }
+      ],
+      "grammar": {
+        "title": "Go somewhere to do something",
+        "pattern": "我去商店买东西。",
+        "body": "To say where you go and what for, put the place right after 去 or 来, then the verb for what you do there: 我去商店买东西 'I'm going to the shop to buy some things'. 去 takes the place directly, with no word for 'to'. The order follows the events: first you go, then you do.",
+        "examples": [
+          {
+            "zh": "我去商店买东西。",
+            "en": "I'm going to the shop to buy some things."
+          },
+          {
+            "zh": "明天我去医院看病。",
+            "en": "Tomorrow I'm going to the hospital to see a doctor."
+          },
+          {
+            "zh": "你来我家吃饭吧！",
+            "en": "Come to my place for a meal!"
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "你去哪儿？",
+          "body": "'Where are you off to?' is also a friendly greeting when you meet someone in the street. A short answer is fine.",
+          "examples": [
+            {
+              "zh": "你去哪儿？",
+              "en": "Where are you going?"
+            },
+            {
+              "zh": "我去图书馆。",
+              "en": "I'm going to the library."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "医院"
+        },
+        {
+          "type": "hanzi",
+          "word": "图书馆",
+          "distractors": ["书店", "饭馆", "学校"]
+        },
+        {
+          "type": "listen",
+          "word": "商店",
+          "distractors": ["书店", "上班", "医院"]
+        },
+        {
+          "type": "tone",
+          "syllable": "yuan4",
+          "char": "院"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "去", "超市", "买", "东西"],
+          "translation": "I'm going to the supermarket to buy some things."
+        },
+        {
+          "type": "fill",
+          "sentence": "我去图书馆__书。",
+          "choices": ["看", "吃", "喝"],
+          "answer": "看",
+          "translation": "I'm going to the library to read."
+        },
+        {
+          "type": "fill",
+          "sentence": "你去__？",
+          "choices": ["哪儿", "什么", "谁"],
+          "answer": "哪儿",
+          "translation": "Where are you going?"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence means 'I'm going to a restaurant to eat'?",
+          "choices": ["我去饭馆吃饭。", "我吃饭去饭馆。", "我去吃饭饭馆。"],
+          "answer": "我去饭馆吃饭。",
+          "explain": "去 + place first, then what you do there."
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "去", "医院", "看病"],
+          "translation": "He's going to the hospital to see a doctor."
+        },
+        {
+          "type": "type",
+          "word": "医生"
+        },
+        {
+          "type": "match",
+          "words": ["学校", "医院", "超市", "银行", "书店"]
+        },
+        {
+          "type": "speak",
+          "word": "图书馆"
+        }
+      ],
+      "story": "hsk1-phone"
+    }
+  ]
+}

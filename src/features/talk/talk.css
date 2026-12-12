@@ -1,0 +1,322 @@
+/* Talk: the scenario list, and a conversation drawn as a voice waveform. */
+.talk-intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.talk-intro p {
+  margin: 0;
+}
+
+.talk-cards {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1200px) {
+  .page.talk-list-page {
+    max-width: 1040px;
+  }
+
+  .talk-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.talk-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 14px;
+  color: var(--c-ink);
+  text-decoration: none;
+  background: var(--c-surface);
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-s);
+}
+
+.talk-card:focus-visible {
+  outline: 3px solid var(--c-link);
+  outline-offset: 2px;
+}
+
+.talk-card-zh {
+  flex: none;
+  min-width: 4.5em;
+  font-size: calc(1.4rem * var(--hanzi-scale, 1));
+}
+
+.talk-card-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The waveform stays in view above the conversation, and takes little room. */
+.talk-stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 0 4px;
+  background: var(--c-bg);
+  border-bottom: var(--bw) solid var(--c-line);
+}
+
+.voice-wave {
+  margin: 0 auto;
+  max-width: 560px;
+  color: var(--c-soft);
+}
+
+.voice-wave svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 96px;
+  overflow: visible;
+}
+
+.wave-mid {
+  stroke: var(--c-line);
+  stroke-width: 1;
+}
+
+.wave-echo {
+  opacity: 0.42;
+}
+
+.wave-rest {
+  fill: var(--c-line);
+}
+
+.wave-live {
+  fill: var(--c-ink);
+}
+
+/* Not yet said: faint; said: full colour. */
+.wave-ahead {
+  opacity: 0.28;
+}
+
+.wave-readings {
+  position: relative;
+  height: 1.5em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.wave-readings span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  opacity: 0.55;
+  transition: opacity 120ms ease-out;
+}
+
+.wave-readings span.now {
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* Too many syllables to label at once: show the one being said. */
+.wave-readings.crowded span {
+  visibility: hidden;
+}
+
+.wave-readings.crowded span.now {
+  visibility: visible;
+}
+
+.wave-readings.crowded.still {
+  display: none;
+}
+
+.wave-readings.still span {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-readings span {
+    transition: none;
+  }
+}
+
+.talk-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 88%;
+}
+
+.talk-turn.from-buddy {
+  align-self: flex-start;
+}
+
+.talk-turn.from-learner {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.talk-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border: var(--bw) solid var(--c-border);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--c-surface);
+}
+
+.talk-bubble p {
+  margin: 0;
+}
+
+.talk-turn.from-learner .talk-bubble {
+  border-radius: 16px 16px 4px;
+  background: var(--c-paper);
+}
+
+.talk-turn.from-learner.unsure .talk-bubble {
+  border-style: dashed;
+}
+
+.talk-zh {
+  font-size: calc(1.15rem * var(--hanzi-scale, 1));
+}
+
+.talk-translation summary {
+  padding-block: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--c-soft);
+}
+
+.talk-meta:empty {
+  display: none;
+}
+
+.talk-suggestions {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk-type {
+  align-items: flex-end;
+}
+
+.talk-type-field {
+  flex: 1;
+  min-width: 12em;
+}
+
+.talk-xp {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+/* Cards under the chat: their own spacing, not the paragraph margins. */
+.talk-didyoumean > :is(h2, p),
+.talk-controls > p,
+.talk-help p {
+  margin: 0;
+}
+
+/* Chat freely: an open conversation with the learner's own model. */
+
+.talk-free-card {
+  margin-bottom: 8px;
+}
+
+.free-turns {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.free-turn.you {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: var(--radius-s) var(--radius-s) 4px var(--radius-s);
+  background: var(--c-ink);
+  color: var(--c-surface);
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.free-turn.them {
+  padding: 12px;
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.free-line {
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: calc(1.35rem * var(--hanzi-scale));
+}
+
+.free-line .speak-btn {
+  flex: none;
+}
+
+.free-fix {
+  padding: 8px 10px;
+  border-left: 4px solid var(--c-learning);
+  background: var(--c-bg);
+  border-radius: 4px;
+}
+
+.free-new-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.free-new-list .hz {
+  font-size: 1.2rem;
+}
+
+.free-form {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + 8px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.free-form .input {
+  flex: 1 1 220px;
+  min-width: 0;
+}

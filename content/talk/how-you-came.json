@@ -1,0 +1,184 @@
+{
+  "id": "how-you-came",
+  "title": { "en": "How did you come to China?", "zh": "你是怎么来中国的" },
+  "partner": { "en": "New colleague", "zh": "新同事" },
+  "goal": "Tell a new colleague when, how and with whom you came to China, with 是…的.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u5",
+  "order": 35,
+  "start": "when",
+  "nodes": {
+    "when": {
+      "buddy": {
+        "text": "你好！听说你是外国人。你是什么时候来中国的？",
+        "translation": "Hi! I hear you're from abroad. When did you come to China?",
+        "expression": "curious"
+      },
+      "hint": "Say when: 我是去年来的 (wǒ shì qùnián lái de).",
+      "intents": [
+        {
+          "id": "when",
+          "accept": [
+            "我是去年来的",
+            "去年来的",
+            "我是今年来的",
+            "今年来的",
+            "我是前年来的",
+            "我是{number}年前来的",
+            "{number}年前来的"
+          ],
+          "next": "how",
+          "model": "我是去年来的。",
+          "modelTranslation": "I came last year."
+        }
+      ]
+    },
+    "how": {
+      "buddy": {
+        "text": "你是怎么来的？坐飞机来的吗？",
+        "translation": "How did you come? By plane?"
+      },
+      "hint": "By plane: 是，坐飞机来的 (shì, zuò fēijī lái de). By train: 不是，我是坐火车来的.",
+      "intents": [
+        {
+          "id": "plane",
+          "accept": ["是，坐飞机来的", "坐飞机来的", "是的", "对，坐飞机", "我是坐飞机来的", "是"],
+          "next": "alone",
+          "model": "是，坐飞机来的。",
+          "modelTranslation": "Yes, by plane."
+        },
+        {
+          "id": "train",
+          "accept": [
+            "不是，我是坐火车来的",
+            "坐火车来的",
+            "我是坐火车来的",
+            "不是，坐火车",
+            "火车"
+          ],
+          "next": "train",
+          "model": "不是，我是坐火车来的。",
+          "modelTranslation": "No, I came by train."
+        }
+      ]
+    },
+    "train": {
+      "buddy": {
+        "text": "坐火车来的？真的吗？坐了多长时间？",
+        "translation": "By train? Really? How long did it take?",
+        "expression": "curious"
+      },
+      "hint": "Say how long: 坐了一个星期 (zuò le yí ge xīngqī).",
+      "intents": [
+        {
+          "id": "long",
+          "accept": [
+            "坐了一个星期",
+            "一个星期",
+            "坐了{number}天",
+            "{number}天",
+            "很长时间",
+            "坐了很长时间"
+          ],
+          "next": "alone",
+          "model": "坐了一个星期。",
+          "modelTranslation": "It took a week."
+        }
+      ]
+    },
+    "alone": {
+      "buddy": {
+        "text": "你是一个人来的吗？",
+        "translation": "Did you come on your own?"
+      },
+      "hint": "Alone: 是，我是一个人来的. With family: 不是，我是跟家人一起来的 (bú shì, wǒ shì gēn jiārén yìqǐ lái de).",
+      "intents": [
+        {
+          "id": "alone",
+          "accept": [
+            "是，我是一个人来的",
+            "一个人来的",
+            "我是一个人来的",
+            "是的",
+            "是",
+            "对，一个人"
+          ],
+          "next": "chinese",
+          "model": "是，我是一个人来的。",
+          "modelTranslation": "Yes, I came on my own."
+        },
+        {
+          "id": "family",
+          "accept": [
+            "不是，我是跟家人一起来的",
+            "跟家人一起来的",
+            "我是跟家人一起来的",
+            "跟我爱人一起来的",
+            "不是，跟朋友一起来的",
+            "我是跟父母一起来的"
+          ],
+          "next": "family",
+          "model": "不是，我是跟家人一起来的。",
+          "modelTranslation": "No, I came with my family."
+        }
+      ]
+    },
+    "family": {
+      "buddy": {
+        "text": "跟家人一起来，真好。他们也习惯这里的生活吗？",
+        "translation": "Coming with your family, that's nice. Are they used to life here too?",
+        "expression": "smile"
+      },
+      "hint": "They like it here: 他们很喜欢这里 (tāmen hěn xǐhuan zhèlǐ).",
+      "intents": [
+        {
+          "id": "like",
+          "accept": [
+            "他们很喜欢这里",
+            "很喜欢",
+            "习惯了",
+            "他们习惯了",
+            "还不太习惯",
+            "他们很喜欢"
+          ],
+          "next": "chinese",
+          "model": "他们很喜欢这里。",
+          "modelTranslation": "They really like it here."
+        }
+      ]
+    },
+    "chinese": {
+      "buddy": {
+        "text": "你的汉语很好！你是在哪儿学的汉语？",
+        "translation": "Your Chinese is very good! Where did you learn it?",
+        "expression": "smile"
+      },
+      "hint": "Say where: 我是在大学学的 (wǒ shì zài dàxué xué de), or 我是在网上学的 (online).",
+      "intents": [
+        {
+          "id": "where",
+          "accept": [
+            "我是在大学学的",
+            "在大学学的",
+            "我是在网上学的",
+            "在网上学的",
+            "我是在中国学的",
+            "我是在国内学的",
+            "在这儿学的"
+          ],
+          "next": "welcome",
+          "model": "我是在大学学的。",
+          "modelTranslation": "I learned it at university."
+        }
+      ]
+    },
+    "welcome": {
+      "buddy": {
+        "text": "真不错！欢迎你来我们公司！以后有问题就问我。",
+        "translation": "Great! Welcome to the company! If you have any questions, just ask me.",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

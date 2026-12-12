@@ -1,0 +1,169 @@
+{
+  "id": "hobby-chat",
+  "title": {
+    "en": "What do you do for fun?",
+    "zh": "你的爱好"
+  },
+  "partner": {
+    "en": "New friend",
+    "zh": "新朋友"
+  },
+  "goal": "Talk about your hobby, how long you've done it, how much you practise, and make a plan.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u8",
+  "order": 28,
+  "start": "free",
+  "nodes": {
+    "free": {
+      "buddy": {
+        "text": "你有空儿的时候喜欢做什么？",
+        "translation": "What do you like doing in your free time?",
+        "expression": "curious"
+      },
+      "hint": "I like listening to music: 我喜欢听音乐. I like drawing: 我喜欢画画儿.",
+      "intents": [
+        {
+          "id": "music",
+          "accept": [
+            "我喜欢听音乐",
+            "听音乐",
+            "音乐",
+            "我喜欢唱歌",
+            "唱歌",
+            "我很喜欢音乐",
+            "我喜欢听音乐，也喜欢唱歌"
+          ],
+          "next": "music",
+          "model": "我喜欢听音乐，也喜欢唱歌。",
+          "modelTranslation": "I like listening to music, and singing too."
+        },
+        {
+          "id": "draw",
+          "accept": ["我喜欢画画儿", "画画儿", "画画", "我喜欢画画", "我很喜欢画画儿", "画儿"],
+          "next": "draw",
+          "model": "我喜欢画画儿。",
+          "modelTranslation": "I like drawing."
+        }
+      ]
+    },
+    "music": {
+      "buddy": {
+        "text": "真的？你学唱歌学了多长时间了？",
+        "translation": "Really? How long have you been learning to sing?",
+        "expression": "smile"
+      },
+      "hint": "Say how long: 我学了两年了 wǒ xué le liǎng nián le.",
+      "intents": [
+        {
+          "id": "long",
+          "accept": [
+            "我学了{number}年了",
+            "{number}年",
+            "{number}年了",
+            "已经{number}年了",
+            "{number}个月",
+            "我学了两年了"
+          ],
+          "next": "practise",
+          "model": "我学了两年了。",
+          "modelTranslation": "I've been learning for two years."
+        }
+      ]
+    },
+    "draw": {
+      "buddy": {
+        "text": "真的？你画画儿画了多长时间了？",
+        "translation": "Really? How long have you been drawing?",
+        "expression": "smile"
+      },
+      "hint": "Say how long: 我画了三年了 wǒ huà le sān nián le. Since childhood: 我从小就画.",
+      "intents": [
+        {
+          "id": "long",
+          "accept": [
+            "我画了{number}年了",
+            "{number}年",
+            "{number}年了",
+            "已经{number}年了",
+            "我从小就画",
+            "我画了三年了"
+          ],
+          "next": "practise",
+          "model": "我画了三年了。",
+          "modelTranslation": "I've been drawing for three years."
+        }
+      ]
+    },
+    "practise": {
+      "buddy": {
+        "text": "你每天练习多长时间？",
+        "translation": "How long do you practise every day?",
+        "expression": "curious"
+      },
+      "hint": "An hour: 一个小时 yí ge xiǎoshí. Half an hour: 半个小时. Twenty minutes: 二十分钟.",
+      "intents": [
+        {
+          "id": "time",
+          "accept": [
+            "{number}个小时",
+            "半个小时",
+            "{number}分钟",
+            "每天一个小时",
+            "我每天练习一个小时",
+            "一个小时"
+          ],
+          "next": "concert",
+          "model": "我每天练习一个小时。",
+          "modelTranslation": "I practise for an hour a day."
+        }
+      ]
+    },
+    "concert": {
+      "buddy": {
+        "text": "这个星期六有一个音乐会，你想一起去吗？",
+        "translation": "There's a concert this Saturday. Would you like to come along?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 好啊，我很想去. No: 对不起，我没有空儿.",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": ["好啊", "好", "我很想去", "好啊，我很想去", "想去", "太好了"],
+          "next": "see-you",
+          "model": "好啊，我很想去！",
+          "modelTranslation": "Sure, I'd love to go!"
+        },
+        {
+          "id": "no",
+          "accept": [
+            "对不起，我没有空儿",
+            "我没有空儿",
+            "没空儿",
+            "我星期六很忙",
+            "不去了",
+            "下次吧"
+          ],
+          "next": "next-time",
+          "model": "对不起，我没有空儿。",
+          "modelTranslation": "Sorry, I'm not free."
+        }
+      ]
+    },
+    "see-you": {
+      "buddy": {
+        "text": "太好了！我们星期六见！",
+        "translation": "Great! See you on Saturday!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "next-time": {
+      "buddy": {
+        "text": "没关系，下次吧！",
+        "translation": "Never mind, next time!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

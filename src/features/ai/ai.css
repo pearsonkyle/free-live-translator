@@ -1,0 +1,77 @@
+/* Settings → AI */
+
+.ai-error {
+  margin: 0;
+  color: var(--c-warn-ink);
+  font-weight: 600;
+}
+
+.ai-ok {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ai-ok::before {
+  content: '✓ ';
+  color: var(--c-mastered);
+}
+
+.ai-sample {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--c-accent);
+  background: var(--c-surface);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.ai-help summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.ai-models {
+  padding-left: 0;
+  list-style: none;
+  gap: 12px;
+}
+
+.ai-model {
+  margin: 0;
+}
+
+.ai-model-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-confirm {
+  padding: 10px 12px;
+  border: 1px solid var(--c-line);
+  border-radius: 8px;
+  background: var(--c-paper);
+}
+
+.ai-confirm p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.ai-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 4px 16px;
+}
+
+@media (min-width: 1100px) {
+  .ai-models {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

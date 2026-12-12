@@ -1,0 +1,199 @@
+{
+  "id": "birthday-dinner",
+  "title": {
+    "en": "A birthday dinner",
+    "zh": "过生日"
+  },
+  "partner": {
+    "en": "Friend",
+    "zh": "朋友"
+  },
+  "goal": "Find out the date of your friend's birthday and agree on a day and time for dinner.",
+  "lang": "zh-Hans",
+  "unit": "hsk1-u5",
+  "order": 11,
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "buddy": {
+        "text": "这个星期六是我的生日！",
+        "translation": "This Saturday is my birthday!",
+        "expression": "smile"
+      },
+      "hint": "Ask the date: 星期六几号？ xīngqīliù jǐ hào?",
+      "intents": [
+        {
+          "id": "date",
+          "accept": [
+            "几号",
+            "几月几号",
+            "星期六几号",
+            "星期六是几号",
+            "你的生日几月几号",
+            "你的生日是几号"
+          ],
+          "next": "date",
+          "model": "星期六几号？",
+          "modelTranslation": "What's the date on Saturday?"
+        }
+      ]
+    },
+    "date": {
+      "buddy": {
+        "text": "十月十八号。你星期六晚上有时间吗？",
+        "translation": "18 October. Are you free on Saturday evening?",
+        "expression": "curious"
+      },
+      "hint": "Free: 有时间 yǒu shíjiān. Not free: 没有时间 méiyǒu shíjiān.",
+      "intents": [
+        {
+          "id": "free",
+          "accept": [
+            "有",
+            "有时间",
+            "我有时间",
+            "有，我有时间",
+            "星期六晚上我有时间",
+            "晚上有时间"
+          ],
+          "next": "saturday",
+          "model": "有，我有时间。",
+          "modelTranslation": "Yes, I'm free."
+        },
+        {
+          "id": "busy",
+          "accept": [
+            "没有",
+            "没有时间",
+            "我没有时间",
+            "晚上我没有时间",
+            "星期六晚上我没有时间",
+            "我很忙",
+            "对不起，我没有时间",
+            "对不起，晚上我没有时间"
+          ],
+          "next": "sunday",
+          "model": "对不起，晚上我没有时间。",
+          "modelTranslation": "Sorry, I'm not free in the evening."
+        }
+      ]
+    },
+    "saturday": {
+      "buddy": {
+        "text": "好！那我们星期六晚上一起吃饭吧。",
+        "translation": "Great! Then let's have dinner together on Saturday evening.",
+        "expression": "smile"
+      },
+      "hint": "Ask what time: 几点？ jǐ diǎn?",
+      "intents": [
+        {
+          "id": "when",
+          "accept": [
+            "几点",
+            "几点吃饭",
+            "我们几点吃饭",
+            "晚上几点",
+            "什么时候",
+            "什么时候吃饭",
+            "好！几点"
+          ],
+          "next": "saturday-time",
+          "model": "好！几点？",
+          "modelTranslation": "Great! What time?"
+        }
+      ]
+    },
+    "sunday": {
+      "buddy": {
+        "text": "没关系。星期天中午你有时间吗？",
+        "translation": "That's OK. Are you free on Sunday at noon?",
+        "expression": "concern"
+      },
+      "hint": "Say yes: 有时间 yǒu shíjiān, then ask the time: 几点？ jǐ diǎn?",
+      "intents": [
+        {
+          "id": "when",
+          "accept": [
+            "有",
+            "有时间",
+            "星期天中午有时间",
+            "中午我有时间",
+            "有时间，几点",
+            "几点",
+            "好，几点",
+            "有时间。几点"
+          ],
+          "next": "sunday-time",
+          "model": "有时间。几点？",
+          "modelTranslation": "Yes, I'm free. What time?"
+        }
+      ]
+    },
+    "saturday-time": {
+      "buddy": {
+        "text": "晚上七点半，好吗？",
+        "translation": "Half past seven in the evening, OK?",
+        "expression": "curious"
+      },
+      "hint": "Agree and say goodbye: 好，星期六见！ hǎo, xīngqīliù jiàn!",
+      "intents": [
+        {
+          "id": "ok",
+          "accept": [
+            "好",
+            "好的",
+            "好，七点半",
+            "七点半好",
+            "好，星期六见",
+            "星期六见",
+            "好，七点半见"
+          ],
+          "next": "bye-saturday",
+          "model": "好，七点半见！",
+          "modelTranslation": "OK, see you at half past seven!"
+        }
+      ]
+    },
+    "sunday-time": {
+      "buddy": {
+        "text": "中午十二点，好吗？",
+        "translation": "Twelve noon, OK?",
+        "expression": "curious"
+      },
+      "hint": "Agree and say goodbye: 好，星期天见！ hǎo, xīngqītiān jiàn!",
+      "intents": [
+        {
+          "id": "ok",
+          "accept": [
+            "好",
+            "好的",
+            "好，十二点",
+            "十二点好",
+            "好，星期天见",
+            "星期天见",
+            "好，十二点见"
+          ],
+          "next": "bye-sunday",
+          "model": "好，星期天见！",
+          "modelTranslation": "OK, see you on Sunday!"
+        }
+      ]
+    },
+    "bye-saturday": {
+      "buddy": {
+        "text": "好！星期六晚上见！",
+        "translation": "Great! See you on Saturday evening!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "bye-sunday": {
+      "buddy": {
+        "text": "好！星期天中午见！",
+        "translation": "Great! See you on Sunday at noon!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

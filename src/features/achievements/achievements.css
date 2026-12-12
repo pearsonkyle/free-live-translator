@@ -1,0 +1,121 @@
+/* Achievements: badges, the shelf on Me, and the note on finish screens. */
+
+.badge {
+  flex: none;
+  color: var(--c-soft);
+}
+
+.badge-track {
+  fill: none;
+  stroke: var(--c-line);
+  stroke-width: 3;
+}
+
+.badge-ring {
+  fill: none;
+  stroke: var(--c-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.badge-disc {
+  fill: var(--c-paper);
+  stroke: var(--c-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.badge.earned {
+  color: var(--c-ink);
+}
+
+.badge.earned .badge-ring {
+  stroke: #2e6e48;
+}
+
+.badge.earned .badge-disc {
+  fill: color-mix(in srgb, var(--c-accent) 22%, var(--c-surface));
+  stroke: var(--c-ink);
+  stroke-dasharray: none;
+}
+
+.achievement-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Three across on wide screens; a last tile on its own sits in the middle. */
+@media (min-width: 1200px) {
+  .achievement-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .achievement-grid > li:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+.achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-s);
+  background: var(--c-surface);
+  min-width: 0;
+}
+
+.achievement.earned {
+  border-color: var(--c-ink);
+}
+
+.achievement-text {
+  min-width: 0;
+}
+
+.achievement-name {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.achievement .chip {
+  align-self: flex-start;
+}
+
+.new-achievements {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.new-achievements.panel {
+  padding: 12px 14px;
+}
+
+.new-achievements-text {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.new-badges {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.me-achievements .badges {
+  display: inline-flex;
+  gap: 2px;
+  flex: none;
+}

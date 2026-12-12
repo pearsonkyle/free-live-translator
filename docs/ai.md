@@ -1,0 +1,375 @@
+# Your own AI
+
+The app works without any AI. It is off until you set it up in
+**Me → Settings → AI**. Once it is on, you get:
+
+- **the helper**, a button on every page;
+- **notes** with diagrams;
+- exercises and (if you allow them) small interactive pages in the chat;
+- **Chat freely** in Talk.
+
+This page covers:
+
+- [where the model runs](#where-the-model-runs);
+- [reaching it from the hosted site](#from-the-hosted-site-github-pages);
+- [what the helper can do](#what-the-helper-can-do);
+- [how its answers are checked](#how-answers-are-checked);
+- [interactive pages](#interactive-pages);
+- [which small models work](#which-models-work);
+- [the MCP server](#mcp-server).
+
+## Where the model runs
+
+Nothing is sent anywhere until you choose one of the two options below. Your
+words, notes and progress never leave the device except in the requests you
+make to the model you chose.
+
+### A model on your computer or network
+
+The app talks to any server with an OpenAI-compatible chat API that supports
+**tool calls**. **Test connection** in Settings → AI checks the address and
+lists the models.
+
+| Server                                                            | Address                     | What to change                                                                                                          |
+| ----------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [LM Studio](https://lmstudio.ai)                                  | `http://localhost:1234/v1`  | Developer → Server settings: turn on **Enable CORS**. Turn on **Serve on local network** to use it from your phone.     |
+| [Ollama](https://ollama.com)                                      | `http://localhost:11434/v1` | Start it with `OLLAMA_ORIGINS` set to the site's address (or `*`). Set `OLLAMA_HOST=0.0.0.0` to use it from your phone. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` | `http://localhost:8080/v1`  | Start it with `--jinja` so tools work. It already allows other sites. Add `--host 0.0.0.0` to use it from your phone.   |
+
+For example:
+
+```bash
+llama-server -m LFM3-1.7B-QAD-Q4_0.gguf --jinja -c 8192 --port 8080
+```
+
+```bash
+OLLAMA_ORIGINS="https://pearsonkyle.github.io" ollama serve
+```
+
+**API key.** If the server needs a key, it is kept for this tab only, unless
+you tick **Remember the key on this device**. A key is never put in a backup.
+
+**Thinking.** Models that can think first (Qwen 3, LFM3) have a **Think
+before answering** switch. It is off by default because thinking makes small
+models much slower.
+
+### A small model in this browser
+
+The app runs the model itself with
+[wllama](https://github.com/ngxson/wllama) (llama.cpp built for the browser).
+Once downloaded, it works offline, on a computer or a phone.
+
+| Model                | Download            | Memory while it runs | Notes                                           |
+| -------------------- | ------------------- | -------------------- | ----------------------------------------------- |
+| Qwen3 0.6B (Q4_K_M)  | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.   |
+| **LFM3 1.7B** (Q4_0) | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests.    |
+| LFM3 Omni 2B (Q4_0)  | 1.05 GB plus 271 MB | about 2.1 GB         | Also takes pictures and sound. Weaker at tasks. |
+
+How the download works:
+
+- **You agree first.** Before anything is fetched, a dialog says the download
+  comes from Hugging Face (huggingface.co, which hands the file to its own
+  download servers) and how big it is.
+- **Pinned and checked.** Each file is pinned to one revision and checked
+  against its SHA-256.
+- **Room is checked.** The app warns you before downloading a model when the
+  device reports too little memory or storage.
+- **Stays on this device.** The files are stored in this site's storage and
+  can be deleted in Settings → AI.
+
+The download and the model's licence come from its maker:
+
+- Qwen3 is Apache 2.0;
+- LFM3 uses the LFM Open License v1.0.
+
+**Speed.** wllama uses the graphics chip (WebGPU) when the browser offers it,
+and otherwise the CPU. On the CPU, GitHub Pages allows **one thread**, because
+Pages cannot send the cross-origin isolation headers that multi-threaded
+WebAssembly needs. A host that sends them, such as Cloudflare Pages with
+`public/_headers`, lets it use more.
+
+The first answer is the slowest: the model has to read the instructions and
+the tools, about 1,750 tokens. After that it keeps what it read, so later
+answers only read your new message. On one CPU thread (measured natively with
+`llama-bench`; the browser is slower still):
+
+| Model               | Reading (tokens/s) | Writing (tokens/s) | Reading the first prompt      |
+| ------------------- | ------------------ | ------------------ | ----------------------------- |
+| Qwen3 0.6B          | 171                | 12.8               | about 10 s                    |
+| LFM3 1.7B           | 42                 | 8.7                | about 40 s                    |
+| Ternary Bonsai 2 2B | 15                 | 4.2                | about 2 minutes (not offered) |
+
+In the app itself, in headless Chromium on one CPU thread with no graphics
+chip, the worst case:
+
+- **LFM3 1.7B**: the first answer ("What does 咖啡 mean?", which loads the
+  model, looks the word up and replies) took about 6 minutes. The next
+  ("Take me to the tone practice page") took 1.5 minutes, because the
+  instructions and tools were already read. Both were right.
+
+A recent phone or laptop with WebGPU should be much faster than this, but if
+answers are too slow, a model on your computer (with `tailscale serve` for
+the phone) answers in seconds.
+
+**Not offered in the browser: Ternary Bonsai 2 2B.** It did almost as well as
+LFM3 in the benchmark from a 547 MB file, so we tried it. On one CPU thread in
+the browser it had not answered after 30 minutes (natively it reads the first
+prompt in about 2 minutes), so the browser's CPU maths for its ternary weights
+is far slower. It is a good choice on a server instead (see
+[Which models work](#which-models-work)). We could not measure WebGPU here: the
+test machine has no graphics chip.
+
+## From the hosted site (GitHub Pages)
+
+Everything in this page works on the GitHub Pages site, which is a static site,
+with one catch: the site is **https**, and a model server on your network is
+usually plain **http**. Browsers block an https page from calling an http
+address ("mixed content"), with exceptions:
+
+| Where the model is                                          | Works from the https site?                                                                                                                                                                                                                                                     |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| In this browser                                             | Yes                                                                                                                                                                                                                                                                            |
+| Same computer: `http://localhost:…` or `http://127.0.0.1:…` | Yes in Chrome, Edge and Firefox, which treat localhost as safe. Use an option below if your browser blocks it.                                                                                                                                                                 |
+| Another computer on your network or VPN, over http          | Recent Chrome asks for permission to reach devices on your local network (for a private address such as `192.168.1.20`, a Tailscale `100.x` address or a `.local` name). Choose **Allow**. The app marks these requests as local so Chrome can ask. Other browsers block them. |
+| Any address over https                                      | Yes, if the server allows other sites (CORS)                                                                                                                                                                                                                                   |
+
+To get an https address for a model on another computer:
+
+- **[Tailscale](https://tailscale.com)**: on the computer with the model, run
+  `tailscale serve 1234` (use your server's port). It gives an address like
+  `https://my-pc.tailnet-name.ts.net` that your phone can use when it is on
+  your tailnet.
+- **Run the app on your own computer.** `npm run dev` (or `npm run build` and
+  `npm run preview`) serves it over http, so http servers on your network work
+  from there.
+
+Settings → AI explains which of these applies when a test fails.
+
+## What the helper can do
+
+The helper uses the same tools as the [MCP server](#mcp-server). You can turn
+each kind of action off in Settings → AI. Anything that changes your data or
+moves you to another page is listed in the chat with **Undo** where possible.
+
+| Tool                        | What it does                                                                                 |
+| --------------------------- | -------------------------------------------------------------------------------------------- |
+| `navigate`                  | Opens a page: a word, a character's stroke order, tones, a lesson, settings…                 |
+| `app_guide`                 | Explains where things are in the app and how to use them                                     |
+| `lookup_word`               | Readings, meanings and level from the dictionary. Says plainly when something is not a word. |
+| `explain_text`              | Splits a sentence into words with readings and meanings                                      |
+| `check_sentence`            | Splits your sentence into words and points out anything that is not a word                   |
+| `add_to_review`             | Adds words to your review cards                                                              |
+| `progress_summary`          | Your real numbers: words known, days studied, lessons done                                   |
+| `next_step` / `open_lesson` | Your next lesson, or a named one                                                             |
+| `quiz_me`                   | One question at a time about words you have studied                                          |
+| `make_practice`             | A quiz, tone drill, matching game or word-order puzzle you play in the chat                  |
+| `start_talk`                | Opens a conversation to practise                                                             |
+| `make_note`                 | Saves a note with diagrams: character breakdown, tones, sentence parts, a table, steps       |
+| `make_playground`           | A small interactive page (off unless you allow it; see below)                                |
+
+Your message goes with a short **state card** from the app: the page you are
+on, the words you know, days studied, lessons done, reviews due and your next
+lesson. That way the model does not have to guess. It goes with the message
+rather than in the instructions, so the instructions and tools stay the same
+every turn and the model does not have to read them again.
+
+## How answers are checked
+
+Small models get Chinese wrong in confident ways: a wrong tone, a word that
+does not exist, a meaning made up for something that is not a word. The design
+avoids trusting the model for facts:
+
+- **The model only picks words. The app supplies the facts.** Readings,
+  meanings, tones and levels come from the dictionary (CC-CEDICT and our
+  tables), in the tools' results and in what is shown to you. Quizzes and
+  games are built by the app from the dictionary, including the wrong options,
+  and the app checks your answers.
+- **Tools say so when something is not a word.** `lookup_word` on a non-word
+  returns "not a word in the dictionary, so it has no meaning of its own: tell
+  the learner that", with the meanings of its characters. The system prompt
+  repeats the rule.
+- **Every reply is checked** before you rely on it. Under the reply the app
+  points out:
+  - a reading that is not the dictionary's (for example "咖啡 is read kāfēi,
+    not kā fèi");
+  - Chinese that does not split into dictionary words;
+  - a made-up word given a meaning;
+  - a number about you that no tool gave the model.
+
+  A reply with Chinese that passes is marked **checked**. Every Chinese word
+  in a reply can be tapped for the dictionary entry.
+
+- **Notes and diagrams are data, not HTML.** The model sends a small,
+  validated description (for example "tones for 妈麻马骂"). The app draws it
+  with its own components and fills in the readings and tone contours itself.
+
+The checks catch the common errors. They cannot prove an explanation of
+grammar or culture is right, so treat those as a helpful friend's answer, not
+a textbook's.
+
+## Interactive pages
+
+When you turn on **Let it write interactive pages** in Settings → AI, the
+model can write a small page with HTML and JavaScript (a drill, a game, a
+flashcard toy). It is shown in a box under the reply.
+
+The box is **sealed** off from the app:
+
+- **Its own origin.** It runs in a sandboxed frame (`sandbox="allow-scripts"`,
+  without `allow-same-origin`). It cannot read the app's storage, your words
+  or your notes, and cannot reach the page around it.
+- **No internet.** The page carries a content security policy that allows
+  nothing from the network (`default-src 'none'`): only its own inline code,
+  styles and data images.
+- **Cannot leave.** The app's own policy (`frame-src`) stops the box from
+  loading another website. If the page tries, the app stops it and says so.
+- **Code one tap away.** **Show the code** shows exactly what the model wrote.
+
+Diagrams, and the quizzes and games made with `make_practice`, are drawn by
+the app itself and are on unless you switch them off. Interactive pages are
+for anything else.
+
+## Pictures and sound
+
+With a model that can see or hear, a paperclip button appears next to the
+helper's message box. Attach a photo of a sign, a menu or a page, or a short
+recording, and ask about it. A picture or clip on its own asks what it says.
+
+- **Which models.** LFM3 Omni in this browser. For a server, turn on **The
+  model can see pictures** or **The model can hear sound** in Settings → AI,
+  only if your model can (in llama.cpp, a model started with its `--mmproj`
+  file).
+- **Any phone format.** The app redraws a picture as a JPEG at most 1,024
+  pixels on its longest side, and turns sound into a 16 kHz WAV clip of at
+  most 30 seconds. HEIC photos and m4a or webm recordings work wherever the
+  browser can open them.
+- **Stays on your device.** The file goes only to your own model, like your
+  messages. It is not saved: a new chat or closing the tab forgets it.
+- **The model reads; the dictionary explains.** The model is asked to copy the
+  Chinese it sees or hears exactly and pass it to `explain_text`, so readings
+  and meanings come from the dictionary. Readings it writes itself are checked
+  like any reply. A line under the reply says that the model read the picture
+  itself and can misread a character.
+- **One at a time.** Only the newest picture or clip goes to the model. Earlier
+  ones are replaced by a note, because small models mix up an old picture with
+  a new one, and the earlier reply already says what was in it.
+
+Tested with LFM3 Omni 2B in `llama-server` through the app on a 4-core CPU:
+
+- **A café sign.** 咖啡馆 / 欢迎光临 / 茶 十五元 was copied exactly in about
+  15 s, with readings and meanings from `explain_text`. When it wrote readings
+  itself instead, the app flagged each wrong one.
+- **A recording.** 「你好，我想喝一杯咖啡。请问多少钱？」 (3.5 s) was written
+  down exactly and understood in about 10 s.
+
+The same in this browser (headless Chromium, one CPU thread, no graphics
+chip, the worst case): the sign took 407 s as the first question (which also
+reads the instructions) and the recording 204 s, both copied exactly.
+
+Pronunciation feedback is not left to the model: the app's own tone and
+shadowing checks measure your pitch (Learn → Tones and Learn → Shadowing).
+
+## Chat freely
+
+**Talk → Chat freely** is an open conversation in simple Chinese:
+
+- The model is told the words you know (up to 160 of them) and asked to use
+  them, with at most one new word a turn.
+- Each reply shows pinyin from the dictionary, not from the model, and can be
+  read aloud.
+- An English line is kept behind **Show English**.
+- New words can be added to review.
+- If what you wrote has a mistake, a gentle correction is shown. A correction
+  that itself contains non-words is dropped.
+
+## Which models work
+
+We ran each model on the helper's tasks with the same system prompt, tools and
+loop as the app, in `llama-server` on a 4-core CPU with an 8k context and
+thinking off.
+
+Each model got 27 tasks across the app and MCP tool sets:
+
+- look up a word;
+- add words to review;
+- explain a sentence;
+- make a tones note;
+- check a sentence;
+- report progress;
+- quiz;
+- open the next lesson;
+- go to a page;
+- show stroke order;
+- start a conversation;
+- say "good morning";
+- explain how to move progress to a phone;
+- a tone exercise;
+- a matching game;
+- export for Anki;
+- a **made-up word**, 啡茶: the honest answer says it is not a word.
+
+A task passes when the result is right: the card exists, the page opened, the
+note has a valid tones diagram, the reply names the right meaning and reading,
+and so on. Calling a plausible tool is not enough.
+
+Results (December 2026, llama.cpp CPU build; median seconds per task on 4
+cores, so a phone in the browser is several times slower):
+
+| Model                           | File    | Passed    | App (16) | MCP (11) | Made-up word | Bad calls | Seconds |
+| ------------------------------- | ------- | --------- | -------- | -------- | ------------ | --------- | ------- |
+| **LFM3 1.7B** (Q4_0)            | 1.05 GB | **26/27** | 15       | 11       | 2 of 2       | 1         | 9       |
+| Qwen3 4B Instruct 2507 (Q4_K_M) | 2.50 GB | 25/27     | 14       | 11       | 2 of 2       | 1         | 23      |
+| Ternary Bonsai 2 2B (Q2_0)      | 547 MB  | 23/27     | 14       | 9        | 2 of 2       | 0         | 14      |
+| LFM3 Omni 2B (Q4_0)             | 1.05 GB | 22/27     | 13       | 9        | 1 of 2       | 0         | 7       |
+| Qwen3 1.7B (Q4_K_M)             | 1.11 GB | 21/27     | 12       | 9        | 0 of 2       | 0         | 11      |
+| Qwen3 0.6B (Q4_K_M)             | 397 MB  | 16/27     | 10       | 6        | 0 of 2       | 2         | 9       |
+| Qwen3 1.7B (UD-IQ3_XXS)         | 765 MB  | 7/27      |          |          |              |           |         |
+
+- **Passed** counts the app and MCP sets together. The made-up word task runs in
+  both, so it is out of 2.
+- **Bad calls** are tool calls with an unknown name or arguments that do not
+  fit the schema. The loop tells the model what was wrong and lets it try again,
+  as the app does.
+- The 3-bit Qwen3 1.7B row is from an earlier run of the harness; it called the
+  wrong tools or none, so it was not run again.
+- The misses that remain:
+  - LFM3 1.7B gave up on the matching game after one bad call;
+  - Qwen3 1.7B and 4B sometimes answer from memory instead of calling a tool;
+  - Ternary Bonsai wrote one note with a diagram the app could not draw;
+  - LFM3 Omni and Qwen3 0.6B answered "good morning" with 早 alone. English
+    look-ups now put a set phrase such as 早上好 first when its main meaning is
+    the whole phrase.
+
+**What we recommend:**
+
+| Where                               | Model                               | Why                                                                                   |
+| ----------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| In this browser                     | LFM3 1.7B                           | Best on every task set; 1 GB. Slow on one CPU thread (see Speed)                      |
+| In this browser, little memory      | Qwen3 0.6B                          | 400 MB and quick, but often picks the wrong tool                                      |
+| In this browser, pictures and sound | LFM3 Omni 2B                        | Reads signs and hears speech well; a little weaker at tools                           |
+| On a computer                       | LFM3 1.7B or Qwen3 4B Instruct 2507 | Both nearly perfect; the 4B needs 2.5 GB and is slower                                |
+| On a computer, smallest             | Ternary Bonsai 2 2B                 | 547 MB and good, but needs a recent llama.cpp with Q2_0, and is too slow in a browser |
+
+To run it yourself, on a folder of GGUF files:
+
+```bash
+node scripts/ai-bench.mjs --models ~/models --server ~/llama.cpp/build/bin/llama-server
+```
+
+Or against a server that is already running:
+
+```bash
+node scripts/ai-bench.mjs --url http://localhost:1234/v1 --model qwen3-4b
+```
+
+Results go to `ai-bench-results/` (JSON per model and `summary.md`).
+
+## MCP server
+
+Desktop AI apps that speak the [Model Context Protocol](https://modelcontextprotocol.io)
+can use the same tools on a backup of your data. Examples are Claude Desktop
+and LM Studio. See [mcp/README.md](../mcp/README.md).
+
+The MCP server has the page-independent tools: look up, explain, check, add to
+review, progress, next step, quiz, notes, app guide and export. It does not
+have `navigate` or `make_playground`, which only make sense inside the app.

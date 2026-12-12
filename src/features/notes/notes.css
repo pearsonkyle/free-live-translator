@@ -1,0 +1,142 @@
+/* Notes and the diagrams the helper asks for, drawn by the app. */
+
+.note-title {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.note-view {
+  padding: 16px;
+}
+
+.note-snippet {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.notes-list .link-row[aria-current='page'] {
+  background: var(--c-paper);
+}
+
+.diagram {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-s);
+  background: var(--c-bg);
+}
+
+.diagram figcaption {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.diagram-structure figcaption {
+  margin: 10px 0 0;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.diagram-chars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr));
+  gap: 10px;
+}
+
+.diagram-char,
+.diagram-tone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: var(--radius-s);
+  background: var(--c-surface);
+  text-align: center;
+}
+
+.diagram-big {
+  font-size: calc(2.6rem * var(--hanzi-scale));
+  line-height: 1.2;
+  color: inherit;
+  text-decoration: none;
+}
+
+.diagram-mid {
+  font-size: 1.3rem;
+}
+
+.diagram-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diagram-part {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 10px 8px;
+  border: 1px solid var(--c-line);
+  border-top: 4px solid var(--c-soft);
+  border-radius: 6px;
+  background: var(--c-surface);
+}
+
+/* The role is always written out; the stripe colour is only a second cue. */
+.diagram-part[data-role='subject'] {
+  border-top-color: var(--c-learning);
+}
+
+.diagram-part[data-role='verb'] {
+  border-top-color: var(--c-lapsed);
+}
+
+.diagram-part[data-role='object'] {
+  border-top-color: var(--c-mastered);
+}
+
+.diagram-part[data-role='time'],
+.diagram-part[data-role='place'] {
+  border-top-color: var(--c-due);
+}
+
+.diagram-table {
+  overflow-x: auto;
+}
+
+.diagram-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.diagram-table th,
+.diagram-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--c-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.diagram-table th {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.diagram-steps {
+  padding-left: 2em;
+}
+
+.diagram-steps li + li {
+  margin-top: 6px;
+}

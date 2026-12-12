@@ -1,0 +1,462 @@
+{
+  "id": "hsk3-u4",
+  "label": "U4",
+  "title": "Can or can't",
+  "zh": "来得及",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "Potential complements like 听得懂, 看不见, 买不到 and 来不及: whether you can get the result, at a show, at the ticket office and when you're running late.",
+  "lessons": [
+    {
+      "id": "hsk3-u4-l1",
+      "title": "Can you hear it?",
+      "lang": "zh-Hans",
+      "why": "At a concert, in a noisy street or in class, you'll want to say you can't hear, can't see or can't understand. Chinese builds that right into the verb.",
+      "words": [
+        {
+          "word": "广播",
+          "traditional": "廣播",
+          "pinyin": "guang3 bo1",
+          "gloss": "announcement; broadcast"
+        },
+        {
+          "word": "收音机",
+          "traditional": "收音機",
+          "pinyin": "shou1 yin1 ji1",
+          "gloss": "radio"
+        },
+        {
+          "word": "吵",
+          "pinyin": "chao3",
+          "gloss": "noisy"
+        },
+        {
+          "word": "演唱会",
+          "traditional": "演唱會",
+          "pinyin": "yan3 chang4 hui4",
+          "gloss": "concert"
+        },
+        {
+          "word": "歌手",
+          "pinyin": "ge1 shou3",
+          "gloss": "singer"
+        },
+        {
+          "word": "话剧",
+          "traditional": "話劇",
+          "pinyin": "hua4 ju4",
+          "gloss": "play (in a theatre)"
+        },
+        {
+          "word": "演员",
+          "traditional": "演員",
+          "pinyin": "yan3 yuan2",
+          "gloss": "actor; actress"
+        },
+        {
+          "word": "舞台",
+          "traditional": "舞臺",
+          "pinyin": "wu3 tai2",
+          "gloss": "stage"
+        },
+        {
+          "word": "观众",
+          "traditional": "觀眾",
+          "pinyin": "guan1 zhong4",
+          "gloss": "audience"
+        },
+        {
+          "word": "大概",
+          "pinyin": "da4 gai4",
+          "gloss": "probably; about"
+        }
+      ],
+      "grammar": {
+        "title": "Can or can't: 听得懂, 听不懂",
+        "pattern": "Verb + 得 / 不 + result: 听得懂, 看不见",
+        "body": "Put 得 between a verb and its result to say the result is possible, and 不 to say it isn't: 听得懂 'can understand (what you hear)', 听不懂 'can't understand', 看不见 'can't see'. These say whether you are able to get the result, often because of the situation: too far, too fast, too noisy. To ask, add 吗 (你听得懂吗？) or put both forms together (你听得懂听不懂？).",
+        "examples": [
+          {
+            "zh": "老师说的话你听得懂吗？",
+            "en": "Can you understand what the teacher says?"
+          },
+          {
+            "zh": "我坐在后面，看不清楚。",
+            "en": "I'm sitting at the back. I can't see clearly."
+          },
+          {
+            "zh": "广播的声音太小，我听不见。",
+            "en": "The announcement is too quiet. I can't hear it."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "观众"
+        },
+        {
+          "type": "hanzi",
+          "word": "舞台",
+          "distractors": ["跳舞", "午饭", "五"]
+        },
+        {
+          "type": "tone",
+          "syllable": "chao3",
+          "char": "吵"
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "听得懂", "他", "的", "话", "吗"],
+          "translation": "Can you understand what he says?"
+        },
+        {
+          "type": "listen",
+          "word": "歌手",
+          "distractors": ["歌", "手机", "个子"]
+        },
+        {
+          "type": "type",
+          "word": "广播"
+        },
+        {
+          "type": "fill",
+          "sentence": "太远了，我看__清楚。",
+          "choices": ["不", "没", "很"],
+          "answer": "不",
+          "translation": "It's too far. I can't see clearly."
+        },
+        {
+          "type": "match",
+          "words": ["演员", "歌手", "观众", "舞台"]
+        },
+        {
+          "type": "reading",
+          "word": "大概"
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'I can't understand' (what I'm hearing)?",
+          "choices": ["我听不懂。", "我不听懂。", "我没听得懂。"],
+          "answer": "我听不懂。",
+          "explain": "不 goes between the verb and the result: 听不懂."
+        },
+        {
+          "type": "fill",
+          "sentence": "这儿太__了，我听不见你说话。",
+          "choices": ["吵", "安静", "干净"],
+          "answer": "吵",
+          "translation": "It's too noisy here. I can't hear what you're saying."
+        },
+        {
+          "type": "speak",
+          "word": "演唱会"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u4-l2",
+      "title": "Sold out",
+      "lang": "zh-Hans",
+      "why": "Around Spring Festival, train tickets sell out in minutes. You'll need to say you can't get a ticket, can't get home, or that there's still time.",
+      "words": [
+        {
+          "word": "来得及",
+          "traditional": "來得及",
+          "pinyin": "lai2 de5 ji2",
+          "gloss": "there's still time; can make it"
+        },
+        {
+          "word": "来不及",
+          "traditional": "來不及",
+          "pinyin": "lai2 bu5 ji2",
+          "gloss": "there isn't time; too late"
+        },
+        {
+          "word": "订",
+          "traditional": "訂",
+          "pinyin": "ding4",
+          "gloss": "to book; to order"
+        },
+        {
+          "word": "退",
+          "pinyin": "tui4",
+          "gloss": "to return (a ticket); to give back"
+        },
+        {
+          "word": "票价",
+          "traditional": "票價",
+          "pinyin": "piao4 jia4",
+          "gloss": "ticket price; fare"
+        },
+        {
+          "word": "高铁",
+          "traditional": "高鐵",
+          "pinyin": "gao1 tie3",
+          "gloss": "high-speed train"
+        },
+        {
+          "word": "晚点",
+          "traditional": "晚點",
+          "pinyin": "wan3 dian3",
+          "gloss": "(of a train or plane) late; delayed"
+        },
+        {
+          "word": "窗口",
+          "pinyin": "chuang1 kou3",
+          "gloss": "(ticket) window; counter"
+        },
+        {
+          "word": "等待",
+          "pinyin": "deng3 dai4",
+          "gloss": "to wait (for)"
+        },
+        {
+          "word": "着急",
+          "traditional": "著急",
+          "pinyin": "zhao2 ji2",
+          "gloss": "worried; anxious; in a hurry"
+        }
+      ],
+      "grammar": {
+        "title": "Can't get it: 买不到, 回不去",
+        "pattern": "Verb + 得 / 不 + 到 / 来 / 去 ; 来得及 / 来不及",
+        "body": "Results and directions both work this way: 买不到 'can't get (any to buy)', 回不去 'can't get back', 进不去 'can't get in', and with 得: 买得到 'can get'. 来得及 means there is still time, and 来不及 that there isn't. There's no 了 inside these phrases; a 了 at the end says the situation has changed: 票买不到了 'there are no tickets left now'.",
+        "examples": [
+          {
+            "zh": "票都卖完了，我买不到票。",
+            "en": "The tickets are all sold out. I can't get one."
+          },
+          {
+            "zh": "高铁票还买得到吗？",
+            "en": "Can you still get high-speed train tickets?"
+          },
+          {
+            "zh": "还有十分钟，来得及。",
+            "en": "There are ten minutes left. We'll make it."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "来不及"
+        },
+        {
+          "type": "hanzi",
+          "word": "票价",
+          "distractors": ["车票", "门票", "机票"]
+        },
+        {
+          "type": "listen",
+          "word": "高铁",
+          "distractors": ["高兴", "高级", "地铁"]
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "买", "不到", "去", "北京", "的", "票"],
+          "translation": "I can't get a ticket to Beijing."
+        },
+        {
+          "type": "tone",
+          "syllable": "ding4",
+          "char": "订"
+        },
+        {
+          "type": "type",
+          "word": "退"
+        },
+        {
+          "type": "fill",
+          "sentence": "春节的火车票很难买，最好早__。",
+          "choices": ["订", "退", "等"],
+          "answer": "订",
+          "translation": "Train tickets for Spring Festival are hard to get. Best to book early."
+        },
+        {
+          "type": "match",
+          "words": ["票价", "高铁", "窗口", "晚点"]
+        },
+        {
+          "type": "reading",
+          "word": "等待"
+        },
+        {
+          "type": "choice",
+          "prompt": "The train leaves in an hour, and the station is five minutes away. What do you say?",
+          "choices": ["来得及。", "来不及了。", "买不到了。"],
+          "answer": "来得及。"
+        },
+        {
+          "type": "fill",
+          "sentence": "别__，还有时间。",
+          "choices": ["着急", "高兴", "快乐"],
+          "answer": "着急",
+          "translation": "Don't worry, there's still time."
+        },
+        {
+          "type": "speak",
+          "word": "来得及"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u4-l3",
+      "title": "Too late, too full",
+      "lang": "zh-Hans",
+      "why": "Running late, can't get up, can't sleep, can't eat another bite: and the difference between 'not allowed' and 'can't manage'.",
+      "words": [
+        {
+          "word": "迟到",
+          "traditional": "遲到",
+          "pinyin": "chi2 dao4",
+          "gloss": "to be late"
+        },
+        {
+          "word": "堵车",
+          "traditional": "堵車",
+          "pinyin": "du3 che1",
+          "gloss": "traffic jam; to be stuck in traffic"
+        },
+        {
+          "word": "闹钟",
+          "traditional": "鬧鐘",
+          "pinyin": "nao4 zhong1",
+          "gloss": "alarm clock"
+        },
+        {
+          "word": "叫醒",
+          "pinyin": "jiao4 xing3",
+          "gloss": "to wake (someone) up"
+        },
+        {
+          "word": "睡着",
+          "traditional": "睡著",
+          "pinyin": "shui4 zhao2",
+          "gloss": "to fall asleep"
+        },
+        {
+          "word": "楼梯",
+          "traditional": "樓梯",
+          "pinyin": "lou2 ti1",
+          "gloss": "stairs"
+        },
+        {
+          "word": "力气",
+          "traditional": "力氣",
+          "pinyin": "li4 qi5",
+          "gloss": "strength"
+        },
+        {
+          "word": "死",
+          "pinyin": "si3",
+          "gloss": "to die; (after an adjective) extremely"
+        },
+        {
+          "word": "抽烟",
+          "traditional": "抽菸",
+          "pinyin": "chou1 yan1",
+          "gloss": "to smoke"
+        }
+      ],
+      "grammar": {
+        "title": "不能 or verb + 不 + result?",
+        "pattern": "不能 + verb (not allowed) · verb + 不 + result (can't manage)",
+        "body": "不能 says something is not allowed, or not possible for some outside reason: 这儿不能抽烟 'you can't smoke here'. Verb + 不 + result says you try but can't get the result: 我吃不下了 'I can't eat any more', 我起不来 'I can't get up'. So 我不能吃 means 'I mustn't eat it', while 我吃不下 means 'I'm too full to eat it'.",
+        "examples": [
+          {
+            "zh": "这儿不能抽烟。",
+            "en": "You can't smoke here."
+          },
+          {
+            "zh": "我太饱了，吃不下了。",
+            "en": "I'm too full. I can't eat any more."
+          },
+          {
+            "zh": "闹钟响了，可是我起不来。",
+            "en": "The alarm went off, but I couldn't get up."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "睡不着, 走不动",
+          "body": "着 after 睡 is read zháo: 睡着 'fall asleep', 睡不着 'can't get to sleep'. 动 after a verb means 'moving': 走不动 'too tired to walk any further', 拿不动 'too heavy to lift'.\n\n死了 after an adjective means 'extremely', in casual speech: 累死了 'exhausted'.",
+          "examples": [
+            {
+              "zh": "昨天晚上我睡不着。",
+              "en": "I couldn't get to sleep last night."
+            },
+            {
+              "zh": "我累死了，走不动了。",
+              "en": "I'm exhausted. I can't walk any further."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "堵车"
+        },
+        {
+          "type": "hanzi",
+          "word": "闹钟",
+          "distractors": ["电脑", "中间", "门口"]
+        },
+        {
+          "type": "listen",
+          "word": "迟到",
+          "distractors": ["知道", "来到", "吃饭"]
+        },
+        {
+          "type": "order",
+          "tiles": ["这儿", "不能", "抽烟"],
+          "translation": "You can't smoke here."
+        },
+        {
+          "type": "tone",
+          "syllable": "zhao2",
+          "char": "着",
+          "explain": "In 睡着 'fall asleep', 着 is read zháo."
+        },
+        {
+          "type": "type",
+          "word": "楼梯"
+        },
+        {
+          "type": "fill",
+          "sentence": "我太饱了，吃__了。",
+          "choices": ["不下", "不能", "没有"],
+          "answer": "不下",
+          "translation": "I'm too full. I can't eat any more."
+        },
+        {
+          "type": "match",
+          "words": ["迟到", "堵车", "闹钟", "力气"]
+        },
+        {
+          "type": "reading",
+          "word": "叫醒"
+        },
+        {
+          "type": "choice",
+          "prompt": "The doctor has told you no alcohol. Which do you say?",
+          "choices": ["我不能喝酒。", "我喝不下酒。"],
+          "answer": "我不能喝酒。",
+          "explain": "不能: not allowed. 喝不下 would mean you're too full to drink any more."
+        },
+        {
+          "type": "order",
+          "tiles": ["箱子", "太", "重", "了", "我", "拿", "不动"],
+          "translation": "The box is too heavy. I can't lift it."
+        },
+        {
+          "type": "speak",
+          "word": "迟到"
+        }
+      ],
+      "story": "hsk3-train-home"
+    }
+  ]
+}

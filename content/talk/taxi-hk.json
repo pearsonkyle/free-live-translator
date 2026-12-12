@@ -1,0 +1,99 @@
+{
+  "id": "taxi-hk",
+  "title": { "en": "Taking a taxi", "zh": "搭的士" },
+  "partner": { "en": "Taxi driver", "zh": "的士司機" },
+  "goal": "Say where you are going, chat a little and pay, in Cantonese.",
+  "lang": "zh-HK",
+  "unit": "yue-u1",
+  "order": 102,
+  "slots": { "place": ["中環", "旺角", "機場", "尖沙咀"] },
+  "start": "where",
+  "nodes": {
+    "where": {
+      "buddy": {
+        "text": "你好！去邊度呀？",
+        "translation": "Hi! Where to?",
+        "expression": "smile"
+      },
+      "hint": "Say where: 唔該去中環 m4 goi1 heoi3 Zung1 Waan4 (to Central, please).",
+      "intents": [
+        {
+          "id": "go",
+          "accept": ["去{place}", "我去{place}", "唔該去{place}", "{place}唔該", "{place}"],
+          "next": "chat",
+          "model": "唔該去中環。",
+          "modelTranslation": "To Central, please."
+        }
+      ]
+    },
+    "chat": {
+      "buddy": {
+        "text": "好，去{place}。你係唔係學生呀？",
+        "translation": "OK, to {place}. Are you a student?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 係 hai6. No: 唔係 m4 hai6.",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": ["係", "係呀", "我係學生", "係，我係學生"],
+          "next": "arrive",
+          "model": "係，我係學生。",
+          "modelTranslation": "Yes, I'm a student."
+        },
+        {
+          "id": "no",
+          "accept": ["唔係", "唔係呀", "我唔係學生", "我係老師", "唔係，我係老師"],
+          "next": "arrive",
+          "model": "唔係，我係老師。",
+          "modelTranslation": "No, I'm a teacher."
+        }
+      ]
+    },
+    "arrive": {
+      "buddy": {
+        "text": "好呀！到喇，八十蚊。",
+        "translation": "Nice! We're here, eighty dollars.",
+        "expression": "smile"
+      },
+      "hint": "Pay and thank: 唔該 m4 goi1. Ask again: 幾多錢？",
+      "intents": [
+        {
+          "id": "pay",
+          "accept": ["唔該", "多謝", "好", "唔該晒", "俾你"],
+          "next": "end",
+          "model": "唔該晒！",
+          "modelTranslation": "Thanks a lot!"
+        },
+        {
+          "id": "again",
+          "accept": ["幾多錢", "幾多錢呀", "對唔住，幾多錢"],
+          "next": "again",
+          "model": "對唔住，幾多錢？",
+          "modelTranslation": "Sorry, how much?"
+        }
+      ]
+    },
+    "again": {
+      "buddy": { "text": "八十蚊。", "translation": "Eighty dollars." },
+      "hint": "Pay and thank: 唔該 m4 goi1.",
+      "intents": [
+        {
+          "id": "pay",
+          "accept": ["唔該", "多謝", "好", "唔該晒", "俾你"],
+          "next": "end",
+          "model": "唔該晒！",
+          "modelTranslation": "Thanks a lot!"
+        }
+      ]
+    },
+    "end": {
+      "buddy": {
+        "text": "多謝！拜拜！",
+        "translation": "Thank you! Bye-bye!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

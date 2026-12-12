@@ -1,0 +1,494 @@
+{
+  "id": "hsk3-u8",
+  "label": "U8",
+  "title": "If and only if",
+  "zh": "条件",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "只要…就… 'as long as', 如果 and 要是 'if', and 只有…才… 'only if': plans that depend on things, and advice.",
+  "lessons": [
+    {
+      "id": "hsk3-u8-l1",
+      "title": "As long as",
+      "lang": "zh-Hans",
+      "why": "Weekend plans hang on the weather and on other people. 只要…就… says what is enough for the plan to go ahead.",
+      "words": [
+        {
+          "word": "预报",
+          "traditional": "預報",
+          "pinyin": "yu4 bao4",
+          "gloss": "forecast"
+        },
+        {
+          "word": "伞",
+          "traditional": "傘",
+          "pinyin": "san3",
+          "gloss": "umbrella"
+        },
+        {
+          "word": "比赛",
+          "traditional": "比賽",
+          "pinyin": "bi3 sai4",
+          "gloss": "match; competition"
+        },
+        {
+          "word": "取消",
+          "pinyin": "qu3 xiao1",
+          "gloss": "to cancel"
+        },
+        {
+          "word": "确定",
+          "traditional": "確定",
+          "pinyin": "que4 ding4",
+          "gloss": "to be sure; to confirm"
+        },
+        {
+          "word": "情况",
+          "traditional": "情況",
+          "pinyin": "qing2 kuang4",
+          "gloss": "situation; how things are"
+        },
+        {
+          "word": "反正",
+          "pinyin": "fan3 zheng4",
+          "gloss": "anyway; in any case"
+        },
+        {
+          "word": "主意",
+          "pinyin": "zhu3 yi5",
+          "gloss": "idea; plan"
+        },
+        {
+          "word": "阳光",
+          "traditional": "陽光",
+          "pinyin": "yang2 guang1",
+          "gloss": "sunshine"
+        }
+      ],
+      "grammar": {
+        "title": "As long as: 只要…就…",
+        "pattern": "只要 + condition，(subject) + 就 + result",
+        "body": "只要 gives a condition that is enough on its own: if it is met, the result follows. 就 comes in the second half, after its subject: 只要不下雨，我们就去 'as long as it doesn't rain, we'll go'. 只要…就行 is a handy way to say 'all you need is…'.",
+        "examples": [
+          {
+            "zh": "只要不下雨，我们就去爬山。",
+            "en": "As long as it doesn't rain, we'll go hiking."
+          },
+          {
+            "zh": "只要天气好，比赛就在公园里举行。",
+            "en": "As long as the weather's good, the match will be held in the park."
+          },
+          {
+            "zh": "你只要带伞就行。",
+            "en": "All you need is to bring an umbrella."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "看情况 'it depends', and 反正 'anyway'",
+          "body": "When a plan isn't fixed yet, say 看情况 (literally 'look at the situation'): 'we'll see, it depends'. 反正 means 'anyway, whatever happens' and gives a reason that holds either way.",
+          "examples": [
+            {
+              "zh": "我还不确定，看情况吧。",
+              "en": "I'm not sure yet. We'll see."
+            },
+            {
+              "zh": "下雨也没关系，反正我们带了伞。",
+              "en": "It doesn't matter if it rains, we've brought umbrellas anyway."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "取消"
+        },
+        {
+          "type": "hanzi",
+          "word": "预报",
+          "distractors": ["报纸", "报名", "介绍"]
+        },
+        {
+          "type": "listen",
+          "word": "情况",
+          "distractors": ["请客", "清楚", "晴天"]
+        },
+        {
+          "type": "tone",
+          "syllable": "san3",
+          "char": "伞"
+        },
+        {
+          "type": "order",
+          "tiles": ["只要", "不", "下雨", "我们", "就", "去"],
+          "translation": "As long as it doesn't rain, we'll go."
+        },
+        {
+          "type": "fill",
+          "sentence": "只要天气好，我们__去公园。",
+          "choices": ["就", "才", "都"],
+          "answer": "就",
+          "translation": "As long as the weather's good, we'll go to the park."
+        },
+        {
+          "type": "match",
+          "words": ["预报", "取消", "比赛", "阳光"]
+        },
+        {
+          "type": "type",
+          "word": "反正"
+        },
+        {
+          "type": "reading",
+          "word": "主意"
+        },
+        {
+          "type": "speak",
+          "word": "确定"
+        },
+        {
+          "type": "order",
+          "tiles": ["只要", "不", "下雨", "比赛", "就", "不会", "取消"],
+          "translation": "As long as it doesn't rain, the match won't be cancelled."
+        },
+        {
+          "type": "fill",
+          "sentence": "下雨了，你带__了吗？",
+          "choices": ["伞", "表", "钟"],
+          "answer": "伞",
+          "translation": "It's raining. Did you bring an umbrella?"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u8-l2",
+      "title": "If you're ill: advice with 要是",
+      "lang": "zh-Hans",
+      "why": "Friends, doctors and parents all give advice in the same shape: if this, then do that. 如果 and 要是 start it.",
+      "words": [
+        {
+          "word": "要是",
+          "pinyin": "yao4 shi5",
+          "gloss": "if (spoken)"
+        },
+        {
+          "word": "感冒",
+          "pinyin": "gan3 mao4",
+          "gloss": "to catch a cold; a cold"
+        },
+        {
+          "word": "发烧",
+          "traditional": "發燒",
+          "pinyin": "fa1 shao1",
+          "gloss": "to have a fever"
+        },
+        {
+          "word": "营养",
+          "traditional": "營養",
+          "pinyin": "ying2 yang3",
+          "gloss": "nutrition"
+        },
+        {
+          "word": "注意",
+          "pinyin": "zhu4 yi4",
+          "gloss": "to pay attention to; to watch"
+        },
+        {
+          "word": "建议",
+          "traditional": "建議",
+          "pinyin": "jian4 yi4",
+          "gloss": "to suggest; suggestion"
+        },
+        {
+          "word": "千万",
+          "traditional": "千萬",
+          "pinyin": "qian1 wan4",
+          "gloss": "be sure to; whatever you do"
+        },
+        {
+          "word": "不必",
+          "pinyin": "bu4 bi4",
+          "gloss": "no need to"
+        },
+        {
+          "word": "恐怕",
+          "pinyin": "kong3 pa4",
+          "gloss": "I'm afraid (that); probably"
+        },
+        {
+          "word": "不得不",
+          "pinyin": "bu4 de2 bu4",
+          "gloss": "to have no choice but to"
+        }
+      ],
+      "grammar": {
+        "title": "If: 如果 / 要是…(的话)，就…",
+        "pattern": "如果 / 要是 + condition (+ 的话)，(subject) + 就 + result",
+        "body": "如果 and 要是 both mean 'if'; 要是 is more casual and common in speech. 的话 at the end of the condition is optional, and in speech you can drop 如果 and keep only 的话: 你累的话就休息吧. 就 starts the result, after its subject. The 'if' part normally comes first, the opposite of 'do this if…' in English.",
+        "examples": [
+          {
+            "zh": "要是你感冒了，就多喝水。",
+            "en": "If you've caught a cold, drink plenty of water."
+          },
+          {
+            "zh": "如果明天下雨的话，我们就不去了。",
+            "en": "If it rains tomorrow, we won't go."
+          },
+          {
+            "zh": "你累的话就休息吧。",
+            "en": "If you're tired, take a rest."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Giving advice: 建议, 千万, 不必",
+          "body": "我建议你… is a polite 'I suggest you…'. 千万 before 别 or 要 makes a warning strong: 'whatever you do, don't…'. 不必 means 'there's no need to'.",
+          "examples": [
+            {
+              "zh": "我建议你去看病。",
+              "en": "I suggest you see a doctor."
+            },
+            {
+              "zh": "你千万别忘了！",
+              "en": "Whatever you do, don't forget!"
+            },
+            {
+              "zh": "你不必来接我。",
+              "en": "You don't need to come and pick me up."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "要是"
+        },
+        {
+          "type": "hanzi",
+          "word": "感冒",
+          "distractors": ["感觉", "感到", "感动"]
+        },
+        {
+          "type": "listen",
+          "word": "注意",
+          "distractors": ["主要", "主人", "住院"]
+        },
+        {
+          "type": "tone",
+          "syllable": "shao1",
+          "char": "烧"
+        },
+        {
+          "type": "order",
+          "tiles": ["要是", "你", "感冒", "了", "就", "多", "喝", "水"],
+          "translation": "If you've caught a cold, drink plenty of water."
+        },
+        {
+          "type": "fill",
+          "sentence": "如果你累__，就休息一下吧。",
+          "choices": ["的话", "以后", "时候"],
+          "answer": "的话",
+          "translation": "If you're tired, have a rest."
+        },
+        {
+          "type": "fill",
+          "sentence": "你__别忘了带护照！",
+          "choices": ["千万", "不必", "要是"],
+          "answer": "千万",
+          "translation": "Whatever you do, don't forget your passport!"
+        },
+        {
+          "type": "match",
+          "words": ["建议", "注意", "不必", "恐怕"]
+        },
+        {
+          "type": "type",
+          "word": "发烧"
+        },
+        {
+          "type": "reading",
+          "word": "营养"
+        },
+        {
+          "type": "speak",
+          "word": "不得不"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which 'if' is more casual, the one you hear most in speech?",
+          "zh": "要是你发烧了，就别去上班了。",
+          "choices": ["要是", "如果"],
+          "answer": "要是",
+          "explain": "Both are correct; 要是 sounds more relaxed and spoken."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u8-l3",
+      "title": "Only if",
+      "lang": "zh-Hans",
+      "why": "Some things have one way in: rules at the bank, or practice in learning. 只有…才… names the only condition, and it's easy to mix up with 只要.",
+      "words": [
+        {
+          "word": "只有",
+          "pinyin": "zhi3 you3",
+          "gloss": "only (if)"
+        },
+        {
+          "word": "坚持",
+          "traditional": "堅持",
+          "pinyin": "jian1 chi2",
+          "gloss": "to keep at it; to persist"
+        },
+        {
+          "word": "成功",
+          "pinyin": "cheng2 gong1",
+          "gloss": "to succeed; success"
+        },
+        {
+          "word": "经验",
+          "traditional": "經驗",
+          "pinyin": "jing1 yan4",
+          "gloss": "experience"
+        },
+        {
+          "word": "规定",
+          "traditional": "規定",
+          "pinyin": "gui1 ding4",
+          "gloss": "rule; to stipulate"
+        },
+        {
+          "word": "办理",
+          "traditional": "辦理",
+          "pinyin": "ban4 li3",
+          "gloss": "to handle; to go through (formalities)"
+        },
+        {
+          "word": "手续",
+          "traditional": "手續",
+          "pinyin": "shou3 xu4",
+          "gloss": "procedure; paperwork"
+        },
+        {
+          "word": "合格",
+          "pinyin": "he2 ge2",
+          "gloss": "up to standard; qualified"
+        },
+        {
+          "word": "输入",
+          "traditional": "輸入",
+          "pinyin": "shu1 ru4",
+          "gloss": "to enter; to type in"
+        },
+        {
+          "word": "密码",
+          "traditional": "密碼",
+          "pinyin": "mi4 ma3",
+          "gloss": "password; PIN"
+        }
+      ],
+      "grammar": {
+        "title": "Only if: 只有…才…",
+        "pattern": "只有 + condition，(subject) + 才 + result",
+        "body": "只有…才… names the one condition without which the result won't happen: 只有坚持，才能成功 'only if you keep at it can you succeed'. Compare 只要…就…: with 只要 the condition is enough; with 只有 it is a must, and nothing else will do. 只有 goes with 才 and 只要 with 就; don't mix them.",
+        "examples": [
+          {
+            "zh": "只有坚持练习，才能学好汉语。",
+            "en": "Only with steady practice can you learn Chinese well."
+          },
+          {
+            "zh": "只有带护照，才能办理手续。",
+            "en": "You can only do the paperwork if you bring your passport."
+          },
+          {
+            "zh": "只有输入密码，才能用这个电脑。",
+            "en": "You can only use this computer if you enter the password."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "只要 or 只有?",
+          "body": "只要…就… 'as long as': this one thing is enough. 只有…才… 'only if': this one thing is a must. The two sentences below differ only in these words, and they don't mean the same.",
+          "examples": [
+            {
+              "zh": "只要你来，我就高兴。",
+              "en": "As long as you come, I'll be happy."
+            },
+            {
+              "zh": "只有你来，我才高兴。",
+              "en": "I'll only be happy if you come."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "坚持"
+        },
+        {
+          "type": "hanzi",
+          "word": "经验",
+          "distractors": ["经常", "经过", "经理"]
+        },
+        {
+          "type": "listen",
+          "word": "成功",
+          "distractors": ["成绩", "成为", "工作"]
+        },
+        {
+          "type": "tone",
+          "syllable": "jian1",
+          "char": "坚"
+        },
+        {
+          "type": "order",
+          "tiles": ["只有", "坚持", "才", "能", "成功"],
+          "translation": "Only if you keep at it can you succeed."
+        },
+        {
+          "type": "fill",
+          "sentence": "只有带护照，__能办理手续。",
+          "choices": ["才", "就", "都"],
+          "answer": "才",
+          "translation": "You can only do the paperwork if you bring your passport."
+        },
+        {
+          "type": "fill",
+          "sentence": "只要你来，我__高兴。",
+          "choices": ["就", "才", "还"],
+          "answer": "就",
+          "translation": "As long as you come, I'll be happy."
+        },
+        {
+          "type": "match",
+          "words": ["坚持", "成功", "经验", "密码"]
+        },
+        {
+          "type": "type",
+          "word": "手续"
+        },
+        {
+          "type": "reading",
+          "word": "合格"
+        },
+        {
+          "type": "speak",
+          "word": "办理"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which pairs are right?",
+          "choices": ["只要…就, 只有…才", "只要…才, 只有…就", "只要…才, 只有…才"],
+          "answer": "只要…就, 只有…才"
+        }
+      ],
+      "story": "hsk3-rain"
+    }
+  ]
+}

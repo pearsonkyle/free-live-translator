@@ -1,0 +1,101 @@
+{
+  "id": "shopping",
+  "title": { "en": "Shopping and prices", "zh": "买东西" },
+  "partner": { "en": "Shopkeeper", "zh": "老板" },
+  "goal": "Ask for something, say how many, ask the price and pay.",
+  "lang": "zh-Hans",
+  "unit": "hsk1-u7",
+  "order": 14,
+  "slots": { "item": ["苹果", "茶", "水", "咖啡"] },
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "buddy": {
+        "text": "你好！你要什么？",
+        "translation": "Hi! What would you like?",
+        "expression": "smile"
+      },
+      "hint": "Say what you want: 我要… wǒ yào… (I want…).",
+      "intents": [
+        {
+          "id": "want",
+          "accept": ["我要{item}", "我想要{item}", "我想买{item}", "{item}"],
+          "next": "count",
+          "model": "我要苹果。",
+          "modelTranslation": "I'd like apples."
+        }
+      ]
+    },
+    "count": {
+      "buddy": { "text": "好的。要几个？", "translation": "OK. How many?" },
+      "hint": "Say a number with 个 gè: 三个 sān gè.",
+      "intents": [
+        {
+          "id": "count",
+          "accept": ["{number}个", "我要{number}个", "要{number}个", "{number}"],
+          "next": "ask",
+          "model": "三个。",
+          "modelTranslation": "Three."
+        }
+      ]
+    },
+    "ask": {
+      "buddy": { "text": "好，{number}个{item}。", "translation": "OK, {number} {item}." },
+      "hint": "Ask the price: 多少钱？ duōshao qián?",
+      "intents": [
+        {
+          "id": "price",
+          "accept": ["多少钱", "一共多少钱", "这个多少钱", "多少钱一个"],
+          "next": "price",
+          "model": "多少钱？",
+          "modelTranslation": "How much is it?"
+        }
+      ]
+    },
+    "price": {
+      "buddy": { "text": "十块。", "translation": "Ten kuai." },
+      "hint": "Pay: 好的，给你. Or haggle: 太贵了！ tài guì le!",
+      "intents": [
+        {
+          "id": "pay",
+          "accept": ["好的", "好", "给你", "好的，给你", "这是十块"],
+          "next": "end",
+          "model": "好的，给你。",
+          "modelTranslation": "OK, here you are."
+        },
+        {
+          "id": "haggle",
+          "accept": ["太贵了", "贵", "太贵", "太贵了吧", "八块吧"],
+          "next": "cheaper",
+          "model": "太贵了！",
+          "modelTranslation": "That's too expensive!"
+        }
+      ]
+    },
+    "cheaper": {
+      "buddy": {
+        "text": "好吧，八块。",
+        "translation": "All right, eight kuai.",
+        "expression": "concern"
+      },
+      "hint": "Pay: 好的，给你 (OK, here you are).",
+      "intents": [
+        {
+          "id": "pay",
+          "accept": ["好的", "好", "给你", "好的，给你", "谢谢"],
+          "next": "end",
+          "model": "好的，给你。",
+          "modelTranslation": "OK, here you are."
+        }
+      ]
+    },
+    "end": {
+      "buddy": {
+        "text": "谢谢！再见！",
+        "translation": "Thank you! Goodbye!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

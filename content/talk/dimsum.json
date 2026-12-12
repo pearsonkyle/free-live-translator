@@ -1,0 +1,129 @@
+{
+  "id": "dimsum",
+  "title": { "en": "Dim sum", "zh": "飲茶" },
+  "partner": { "en": "Waiter", "zh": "侍應" },
+  "goal": "Say how many are eating, order dim sum and ask for the bill, in Cantonese.",
+  "lang": "zh-HK",
+  "unit": "yue-u1",
+  "order": 101,
+  "slots": { "dish": ["蝦餃", "燒賣"] },
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "buddy": {
+        "text": "早晨！幾多位？",
+        "translation": "Good morning! How many people?",
+        "expression": "smile"
+      },
+      "hint": "Say how many with 位 wai2: 兩位 loeng5 wai2 (two people).",
+      "intents": [
+        {
+          "id": "people",
+          "accept": ["{number}位", "{number}個", "{number}個人", "早晨，{number}位", "{number}"],
+          "next": "order",
+          "model": "兩位。",
+          "modelTranslation": "Two people."
+        }
+      ]
+    },
+    "order": {
+      "buddy": {
+        "text": "請坐。食咩呀？",
+        "translation": "Please sit. What would you like to eat?",
+        "expression": "curious"
+      },
+      "hint": "Order a basket: 一籠蝦餃，唔該 jat1 lung4 haa1 gaau2, m4 goi1.",
+      "intents": [
+        {
+          "id": "dish",
+          "accept": [
+            "{dish}",
+            "我要{dish}",
+            "要{dish}",
+            "一籠{dish}",
+            "一籠{dish}唔該",
+            "唔該{dish}",
+            "{dish}唔該"
+          ],
+          "next": "more",
+          "model": "一籠蝦餃，唔該。",
+          "modelTranslation": "A basket of shrimp dumplings, please."
+        }
+      ]
+    },
+    "more": {
+      "buddy": { "text": "好，{dish}。仲要唔要？", "translation": "OK, {dish}. Anything else?" },
+      "hint": "More: 要燒賣 (siu mai too). Nothing else: 唔要，唔該 (no, thanks).",
+      "intents": [
+        {
+          "id": "nomore",
+          "accept": ["唔要", "唔要喇", "唔使", "唔使喇", "唔要，唔該", "唔使，唔該", "夠喇"],
+          "next": "bill",
+          "model": "唔要，唔該。",
+          "modelTranslation": "No, thanks."
+        },
+        {
+          "id": "another",
+          "accept": ["要燒賣", "燒賣", "一籠燒賣", "要蝦餃", "蝦餃", "一籠蝦餃"],
+          "next": "bill",
+          "model": "要一籠燒賣。",
+          "modelTranslation": "A basket of siu mai, please."
+        }
+      ]
+    },
+    "bill": {
+      "buddy": { "text": "好，冇問題。", "translation": "OK, no problem.", "expression": "smile" },
+      "hint": "Ask for the bill: 唔該埋單 m4 goi1 maai4 daan1.",
+      "intents": [
+        {
+          "id": "bill",
+          "accept": ["埋單", "唔該埋單", "埋單唔該", "唔該，埋單"],
+          "next": "price",
+          "model": "唔該，埋單。",
+          "modelTranslation": "The bill, please."
+        }
+      ]
+    },
+    "price": {
+      "buddy": { "text": "一百二十蚊。", "translation": "A hundred and twenty dollars." },
+      "hint": "Thank them: 唔該 or 多謝. Ask again: 幾多錢？",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": ["唔該", "多謝", "好", "唔該晒", "多謝晒"],
+          "next": "end",
+          "model": "唔該晒！",
+          "modelTranslation": "Thanks a lot!"
+        },
+        {
+          "id": "again",
+          "accept": ["幾多錢", "幾多錢呀", "對唔住，幾多錢"],
+          "next": "price-again",
+          "model": "對唔住，幾多錢？",
+          "modelTranslation": "Sorry, how much?"
+        }
+      ]
+    },
+    "price-again": {
+      "buddy": { "text": "一百二十蚊。", "translation": "A hundred and twenty dollars." },
+      "hint": "Thank them: 唔該 or 多謝.",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": ["唔該", "多謝", "好", "唔該晒", "多謝晒"],
+          "next": "end",
+          "model": "唔該晒！",
+          "modelTranslation": "Thanks a lot!"
+        }
+      ]
+    },
+    "end": {
+      "buddy": {
+        "text": "多謝！拜拜！",
+        "translation": "Thank you! Bye-bye!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

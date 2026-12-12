@@ -1,0 +1,374 @@
+{
+  "id": "yue-u1",
+  "label": "Y1",
+  "title": "Cantonese survival",
+  "zh": "飲茶",
+  "level": "cantonese",
+  "tracks": ["cantonese"],
+  "summary": "Hello and two kinds of thanks, yes and no with 係, and dim sum with prices.",
+  "lessons": [
+    {
+      "id": "yue-u1-l1",
+      "title": "Hello and thank you",
+      "lang": "zh-HK",
+      "why": "Cantonese has two words for 'thank you': 唔該 for a service and 多謝 for a gift. Knowing which to use is the first thing Hong Kongers notice.",
+      "words": [
+        {
+          "word": "你好",
+          "jyutping": "nei5 hou2",
+          "gloss": "hello"
+        },
+        {
+          "word": "早晨",
+          "jyutping": "zou2 san4",
+          "gloss": "good morning"
+        },
+        {
+          "word": "唔該",
+          "simplified": "唔该",
+          "jyutping": "m4 goi1",
+          "gloss": "thank you (for a service); please; excuse me"
+        },
+        {
+          "word": "多謝",
+          "simplified": "多谢",
+          "jyutping": "do1 ze6",
+          "gloss": "thank you (for a gift)"
+        },
+        {
+          "word": "拜拜",
+          "jyutping": "baai1 baai3",
+          "gloss": "bye"
+        },
+        {
+          "word": "對唔住",
+          "simplified": "对唔住",
+          "jyutping": "deoi3 m4 zyu6",
+          "gloss": "sorry"
+        },
+        {
+          "word": "冇問題",
+          "simplified": "冇问题",
+          "jyutping": "mou5 man6 tai4",
+          "gloss": "no problem"
+        }
+      ],
+      "notes": [
+        {
+          "title": "唔該 or 多謝?",
+          "body": "Say 唔該 when someone does something for you: brings the menu, holds a door, passes the soy sauce. It is also 'please' and 'excuse me'. Say 多謝 for a gift, a treat or a compliment.",
+          "examples": [
+            {
+              "zh": "唔該！",
+              "en": "Thanks! (for a service)"
+            },
+            {
+              "zh": "多謝你！",
+              "en": "Thank you! (for a gift)"
+            }
+          ]
+        },
+        {
+          "title": "Spoken and written Cantonese",
+          "body": "Spoken Cantonese has some characters of its own, like 唔 'not', 冇 'not have' and 係 'to be'. Formal writing follows Mandarin grammar instead, so a Hong Kong newspaper reads differently from a chat message."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "唔該"
+        },
+        {
+          "type": "meaning",
+          "word": "早晨"
+        },
+        {
+          "type": "match",
+          "words": ["你好", "多謝", "拜拜", "對唔住"]
+        },
+        {
+          "type": "choice",
+          "prompt": "A waiter brings your tea. What do you say?",
+          "choices": ["唔該", "多謝", "對唔住"],
+          "answer": "唔該"
+        },
+        {
+          "type": "choice",
+          "prompt": "A friend gives you a present. What do you say?",
+          "choices": ["多謝", "唔該", "拜拜"],
+          "answer": "多謝"
+        },
+        {
+          "type": "type",
+          "word": "多謝"
+        },
+        {
+          "type": "listen",
+          "word": "唔該",
+          "distractors": ["多謝", "拜拜", "早晨"]
+        },
+        {
+          "type": "hanzi",
+          "word": "冇問題"
+        },
+        {
+          "type": "reading",
+          "word": "早晨"
+        },
+        {
+          "type": "speak",
+          "word": "唔該"
+        }
+      ]
+    },
+    {
+      "id": "yue-u1-l2",
+      "title": "Yes, no and is it?",
+      "lang": "zh-HK",
+      "why": "係 'yes, is' and 唔係 'no, is not' answer most questions in Cantonese.",
+      "words": [
+        {
+          "word": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "to be; yes"
+        },
+        {
+          "word": "唔係",
+          "simplified": "唔系",
+          "jyutping": "m4 hai6",
+          "gloss": "is not; no"
+        },
+        {
+          "word": "我",
+          "jyutping": "ngo5",
+          "gloss": "I; me"
+        },
+        {
+          "word": "你",
+          "jyutping": "nei5",
+          "gloss": "you"
+        },
+        {
+          "word": "佢",
+          "jyutping": "keoi5",
+          "gloss": "he; she"
+        },
+        {
+          "word": "學生",
+          "simplified": "学生",
+          "jyutping": "hok6 saang1",
+          "gloss": "student"
+        },
+        {
+          "word": "老師",
+          "simplified": "老师",
+          "jyutping": "lou5 si1",
+          "gloss": "teacher"
+        },
+        {
+          "word": "冇",
+          "jyutping": "mou5",
+          "gloss": "not have"
+        }
+      ],
+      "grammar": {
+        "title": "係唔係: is it or not?",
+        "pattern": "你係唔係學生？ — 係。／唔係。",
+        "body": "Cantonese asks yes-or-no questions with verb + 唔 + verb: 你係唔係老師？ 'Are you a teacher?' Answer with the verb itself: 係 'yes' or 唔係 'no'. 唔 makes a verb negative; 冇 is 'not have'.",
+        "examples": [
+          {
+            "zh": "你係唔係學生？",
+            "en": "Are you a student?"
+          },
+          {
+            "zh": "係，我係學生。",
+            "en": "Yes, I'm a student."
+          },
+          {
+            "zh": "佢唔係老師。",
+            "en": "She isn't a teacher."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "係"
+        },
+        {
+          "type": "meaning",
+          "word": "佢"
+        },
+        {
+          "type": "fill",
+          "sentence": "佢__老師。",
+          "choices": ["係", "唔該", "早晨"],
+          "answer": "係",
+          "translation": "He is a teacher."
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "係唔係", "學生"],
+          "translation": "Are you a student?"
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you answer 'no' to 你係唔係老師？",
+          "choices": ["唔係", "冇", "唔該"],
+          "answer": "唔係"
+        },
+        {
+          "type": "match",
+          "words": ["我", "你", "佢", "學生"]
+        },
+        {
+          "type": "type",
+          "word": "係"
+        },
+        {
+          "type": "listen",
+          "word": "老師"
+        },
+        {
+          "type": "hanzi",
+          "word": "唔係"
+        }
+      ]
+    },
+    {
+      "id": "yue-u1-l3",
+      "title": "Dim sum and prices",
+      "lang": "zh-HK",
+      "why": "飲茶, 'drinking tea', means going out for dim sum: the Hong Kong weekend ritual. Here is how to order and pay.",
+      "words": [
+        {
+          "word": "飲茶",
+          "simplified": "饮茶",
+          "jyutping": "jam2 caa4",
+          "gloss": "to have dim sum"
+        },
+        {
+          "word": "蝦餃",
+          "simplified": "虾饺",
+          "jyutping": "haa1 gaau2",
+          "gloss": "shrimp dumplings"
+        },
+        {
+          "word": "燒賣",
+          "simplified": "烧卖",
+          "jyutping": "siu1 maai2",
+          "gloss": "siu mai (pork dumplings)"
+        },
+        {
+          "word": "籠",
+          "simplified": "笼",
+          "jyutping": "lung4",
+          "gloss": "steamer basket (measure word)"
+        },
+        {
+          "word": "一",
+          "jyutping": "jat1",
+          "gloss": "one"
+        },
+        {
+          "word": "兩",
+          "simplified": "两",
+          "jyutping": "loeng5",
+          "gloss": "two (of something)"
+        },
+        {
+          "word": "三",
+          "jyutping": "saam1",
+          "gloss": "three"
+        },
+        {
+          "word": "蚊",
+          "jyutping": "man1",
+          "gloss": "dollar (spoken)"
+        },
+        {
+          "word": "幾多錢",
+          "simplified": "几多钱",
+          "jyutping": "gei2 do1 cin2",
+          "gloss": "how much"
+        },
+        {
+          "word": "埋單",
+          "simplified": "埋单",
+          "jyutping": "maai4 daan1",
+          "gloss": "the bill, please"
+        }
+      ],
+      "grammar": {
+        "title": "Ordering and paying",
+        "pattern": "唔該，一籠蝦餃。 · 幾多錢？",
+        "body": "Start with 唔該, then say what you want. Dumplings come in steamer baskets, 籠: 兩籠燒賣 'two baskets of siu mai'. As with Mandarin 两, two of something is 兩. Prices are in 蚊: 三十蚊 is 30 dollars. Call 唔該埋單 for the bill.",
+        "examples": [
+          {
+            "zh": "唔該，一籠蝦餃。",
+            "en": "One basket of shrimp dumplings, please."
+          },
+          {
+            "zh": "幾多錢？",
+            "en": "How much is it?"
+          },
+          {
+            "zh": "唔該埋單！",
+            "en": "The bill, please!"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "飲茶"
+        },
+        {
+          "type": "meaning",
+          "word": "埋單"
+        },
+        {
+          "type": "hanzi",
+          "word": "蝦餃",
+          "distractors": ["燒賣", "飲茶"]
+        },
+        {
+          "type": "order",
+          "tiles": ["唔該", "一", "籠", "蝦餃"],
+          "translation": "One basket of shrimp dumplings, please."
+        },
+        {
+          "type": "fill",
+          "sentence": "三十__。",
+          "choices": ["蚊", "籠", "係"],
+          "answer": "蚊",
+          "translation": "Thirty dollars."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you ask for the bill?",
+          "choices": ["埋單", "飲茶", "早晨"],
+          "answer": "埋單"
+        },
+        {
+          "type": "match",
+          "words": ["一", "兩", "三", "蚊"]
+        },
+        {
+          "type": "type",
+          "word": "飲茶"
+        },
+        {
+          "type": "listen",
+          "word": "燒賣"
+        },
+        {
+          "type": "speak",
+          "word": "飲茶"
+        }
+      ],
+      "story": "yue-dimsum"
+    }
+  ]
+}

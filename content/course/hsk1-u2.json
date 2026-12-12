@@ -1,0 +1,232 @@
+{
+  "id": "hsk1-u2",
+  "label": "U2",
+  "title": "People and family",
+  "zh": "家",
+  "level": "hsk1",
+  "tracks": ["mandarin"],
+  "summary": "Family words, 的, 有 and 没有, and counting people with measure words.",
+  "lessons": [
+    {
+      "id": "hsk1-u2-l1",
+      "title": "My family",
+      "lang": "zh-Hans",
+      "why": "Family comes up in almost every first conversation. 爸爸 and 妈妈 are easy, and 的 is the most common character in Chinese.",
+      "words": [
+        {
+          "word": "爸爸",
+          "pinyin": "ba4 ba5",
+          "gloss": "dad"
+        },
+        {
+          "word": "妈妈",
+          "traditional": "媽媽",
+          "pinyin": "ma1 ma5",
+          "gloss": "mum"
+        },
+        {
+          "word": "家",
+          "pinyin": "jia1",
+          "gloss": "home; family"
+        },
+        {
+          "word": "的",
+          "pinyin": "de5",
+          "gloss": "'s; of"
+        },
+        {
+          "word": "朋友",
+          "pinyin": "peng2 you5",
+          "gloss": "friend"
+        },
+        {
+          "word": "儿子",
+          "traditional": "兒子",
+          "pinyin": "er2 zi5",
+          "gloss": "son"
+        },
+        {
+          "word": "女儿",
+          "traditional": "女兒",
+          "pinyin": "nu:3 er2",
+          "gloss": "daughter"
+        },
+        {
+          "word": "这",
+          "traditional": "這",
+          "pinyin": "zhe4",
+          "gloss": "this"
+        }
+      ],
+      "grammar": {
+        "title": "的: 's and of",
+        "pattern": "我的家 · 我妈妈",
+        "body": "的 joins an owner to what it owns: 我的家 'my home', 老师的名字 'the teacher's name'. With close family and friends 的 is often left out: 我妈妈 'my mum'.",
+        "examples": [
+          {
+            "zh": "这是我的家。",
+            "en": "This is my home."
+          },
+          {
+            "zh": "他是我朋友。",
+            "en": "He is my friend."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "爸爸"
+        },
+        {
+          "type": "meaning",
+          "word": "朋友"
+        },
+        {
+          "type": "hanzi",
+          "word": "女儿"
+        },
+        {
+          "type": "match",
+          "words": ["爸爸", "妈妈", "儿子", "女儿"]
+        },
+        {
+          "type": "order",
+          "tiles": ["这", "是", "我", "的", "家"],
+          "translation": "This is my home."
+        },
+        {
+          "type": "fill",
+          "sentence": "这是老师__名字。",
+          "choices": ["的", "吗", "呢"],
+          "answer": "的",
+          "translation": "This is the teacher's name."
+        },
+        {
+          "type": "reading",
+          "word": "家"
+        },
+        {
+          "type": "type",
+          "word": "朋友"
+        },
+        {
+          "type": "listen",
+          "word": "妈妈"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u2-l2",
+      "title": "How many?",
+      "lang": "zh-Hans",
+      "why": "有 'to have' and 几 'how many' let you talk about your family and count things.",
+      "words": [
+        {
+          "word": "有",
+          "pinyin": "you3",
+          "gloss": "to have; there is"
+        },
+        {
+          "word": "没有",
+          "traditional": "沒有",
+          "pinyin": "mei2 you3",
+          "gloss": "not have; there is not"
+        },
+        {
+          "word": "几",
+          "traditional": "幾",
+          "pinyin": "ji3",
+          "gloss": "how many"
+        },
+        {
+          "word": "个",
+          "traditional": "個",
+          "pinyin": "ge4",
+          "gloss": "(measure word)"
+        },
+        {
+          "word": "口",
+          "pinyin": "kou3",
+          "gloss": "(measure word for family); mouth"
+        },
+        {
+          "word": "和",
+          "pinyin": "he2",
+          "gloss": "and"
+        },
+        {
+          "word": "哥哥",
+          "pinyin": "ge1 ge5",
+          "gloss": "older brother"
+        },
+        {
+          "word": "姐姐",
+          "pinyin": "jie3 jie5",
+          "gloss": "older sister"
+        }
+      ],
+      "grammar": {
+        "title": "有, 没有 and measure words",
+        "pattern": "我有两个姐姐 · 我没有哥哥 · 你家有几口人？",
+        "body": "有 is 'have'. Its negative is always 没有, never 不有. Between a number and a noun comes a measure word: 个 is the everyday one, 两个朋友 'two friends'. For the size of a family, use 口: 我家有三口人 'there are three of us'. 几 asks 'how many' when the answer is small.",
+        "examples": [
+          {
+            "zh": "我有两个姐姐。",
+            "en": "I have two older sisters."
+          },
+          {
+            "zh": "我没有哥哥。",
+            "en": "I don't have an older brother."
+          },
+          {
+            "zh": "你家有几口人？",
+            "en": "How many people are in your family?"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "有"
+        },
+        {
+          "type": "meaning",
+          "word": "几"
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'not have'?",
+          "choices": ["没有", "不有", "有不"],
+          "answer": "没有",
+          "explain": "The negative of 有 is always 没有."
+        },
+        {
+          "type": "fill",
+          "sentence": "我有两__朋友。",
+          "choices": ["个", "口", "几"],
+          "answer": "个",
+          "translation": "I have two friends."
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "家", "有", "几", "口", "人"],
+          "translation": "How many people are in your family?"
+        },
+        {
+          "type": "match",
+          "words": ["哥哥", "姐姐", "和", "有"]
+        },
+        {
+          "type": "hanzi",
+          "word": "姐姐"
+        },
+        {
+          "type": "type",
+          "word": "有"
+        }
+      ],
+      "story": "hsk1-family"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+/* Writing practice: the drawing pad and the score. */
+
+.draw-surface {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  background: var(--c-surface);
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-s, 10px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+.draw-surface[aria-disabled='true'] {
+  cursor: default;
+}
+
+.pad-grid line {
+  stroke: var(--c-line);
+  stroke-width: 0.004;
+  stroke-dasharray: 0.02 0.015;
+}
+
+.ink,
+.ink-dot {
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 0.035;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink-dot {
+  fill: var(--c-ink);
+  stroke: none;
+}
+
+.ink.good,
+.ink-dot.good {
+  stroke: var(--c-mastered);
+}
+.ink-dot.good {
+  fill: var(--c-mastered);
+}
+
+.ink.fair {
+  stroke: var(--c-due);
+}
+.ink-dot.fair {
+  fill: var(--c-due);
+}
+
+.ink.poor {
+  stroke: var(--c-lapsed);
+  stroke-dasharray: 0.05 0.03;
+}
+.ink-dot.poor {
+  fill: var(--c-lapsed);
+}
+
+.ink.missed {
+  stroke: var(--c-lapsed);
+  opacity: 0.7;
+  animation: ink-fade 1.2s ease-out forwards;
+}
+
+@keyframes ink-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+[data-motion='reduce'] .ink.missed {
+  animation: none;
+  opacity: 0.45;
+}
+
+.model-stroke {
+  fill: var(--c-track);
+}
+
+.model-stroke.done {
+  fill: var(--c-ink);
+}
+
+.model-stroke.hint {
+  fill: var(--c-learning);
+  opacity: 0.45;
+}
+
+.hint-start {
+  fill: var(--c-learning);
+}
+
+.scored .model-stroke {
+  fill: var(--c-track);
+}
+
+.stroke-number {
+  font: 700 0.045px var(--font-mono, monospace);
+  fill: var(--c-soft);
+  paint-order: stroke;
+  stroke: var(--c-surface);
+  stroke-width: 0.012;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.pad-status {
+  text-align: center;
+  min-height: 1.4em;
+}
+
+.writing-pad > .row {
+  justify-content: center;
+}
+
+.write-layout {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .write-layout {
+    grid-template-columns: minmax(320px, 420px) 1fr;
+  }
+}
+
+.score-head {
+  align-items: center;
+  gap: 16px;
+}
+
+.score-number {
+  font-family: var(--font-display, inherit);
+  font-size: 2.6rem;
+  line-height: 1;
+  min-width: 2.2ch;
+  text-align: center;
+}
+
+.score-number.r4 {
+  color: var(--c-mastered);
+}
+.score-number.r3 {
+  color: var(--c-learning);
+}
+.score-number.r2 {
+  color: var(--c-warn-ink);
+}
+.score-number.r1 {
+  color: var(--c-danger);
+}
+
+.score-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.score-parts li {
+  display: contents;
+}
+
+.meter.due > span {
+  background: var(--c-due);
+}
+
+.meter.lapsed > span {
+  background: var(--c-lapsed);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.swatch {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+.swatch.good {
+  background: var(--c-mastered);
+}
+.swatch.fair {
+  background: var(--c-due);
+}
+.swatch.poor {
+  background: repeating-linear-gradient(90deg, var(--c-lapsed) 0 5px, transparent 5px 8px);
+}
+
+.tips {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.tips li + li {
+  margin-top: 4px;
+}

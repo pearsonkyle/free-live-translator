@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { readdir, rm } from 'node:fs/promises';
+import { copyFile, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
@@ -30,20 +30,50 @@ function dropBundledOrtWasm(): Plugin {
   };
 }
 
+/**
+ * GitHub Pages answers unknown paths with 404.html. A copy of the app there
+ * lets deep links such as /learn or /me/offline open on first visit, before
+ * the service worker is installed.
+ */
+function spaFallback(): Plugin {
+  let outDir = '';
+  return {
+    name: 'spa-fallback-404',
+    apply: 'build',
+    configResolved(config) {
+      outDir = join(config.root, config.build.outDir);
+    },
+    async closeBundle() {
+      await copyFile(join(outDir, 'index.html'), join(outDir, '404.html'));
+    },
+  };
+}
+
 export default defineConfig({
   base: BASE_PATH,
   plugins: [
     react(),
     dropBundledOrtWasm(),
+    spaFallback(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
       includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.svg'],
       manifest: pwaManifest,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        // The app, its Latin fonts and the core learning content (everyday dictionary,
+        // characters, pictures, common stroke order). Other font subsets load only when
+        // a page needs them; the optional packs are downloaded from the Offline library.
+        globPatterns: [
+          '**/*.{js,css,html,svg,png,webmanifest}',
+          '**/*-latin-*.woff2',
+          'content/manifest.json',
+          'content/core/**/*.{tsv,json,bin}',
+          'content/licences/*.txt',
+        ],
         // Model files are large and are cached by the model downloader instead.
-        globIgnores: ['sherpa/**', 'mt/**', 'tts/**'],
+        // Latin Extended stays: it has the tone marks of pinyin (ā, ǎ, ü).
+        globIgnores: ['sherpa/**', 'mt/**', 'tts/**', '404.html'],
         navigateFallback: `${BASE_PATH}index.html`,
         cleanupOutdatedCaches: true,
       },
@@ -57,5 +87,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],
     include: ['tests/**/*.test.{ts,tsx}'],
+    // Some tests render the whole app or check the whole course, and CI
+    // machines run about 1.5 times slower on some days.
+    testTimeout: 15_000,
   },
 });

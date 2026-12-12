@@ -1,0 +1,247 @@
+{
+  "id": "hsk1-u1",
+  "label": "U1",
+  "title": "Greetings and names",
+  "zh": "你好",
+  "level": "hsk1",
+  "tracks": ["mandarin"],
+  "summary": "Hello, thank you and goodbye; asking names; questions with 吗 and 呢.",
+  "lessons": [
+    {
+      "id": "hsk1-u1-l1",
+      "title": "Hello",
+      "lang": "zh-Hans",
+      "why": "The first words of any conversation. You will hear 你好 and 谢谢 in your first minute in China.",
+      "words": [
+        {
+          "word": "你",
+          "pinyin": "ni3",
+          "gloss": "you"
+        },
+        {
+          "word": "我",
+          "pinyin": "wo3",
+          "gloss": "I; me"
+        },
+        {
+          "word": "你好",
+          "pinyin": "ni3 hao3",
+          "gloss": "hello"
+        },
+        {
+          "word": "谢谢",
+          "traditional": "謝謝",
+          "pinyin": "xie4 xie5",
+          "gloss": "thank you"
+        },
+        {
+          "word": "不客气",
+          "traditional": "不客氣",
+          "pinyin": "bu4 ke4 qi5",
+          "gloss": "you're welcome"
+        },
+        {
+          "word": "再见",
+          "traditional": "再見",
+          "pinyin": "zai4 jian4",
+          "gloss": "goodbye"
+        },
+        {
+          "word": "对不起",
+          "traditional": "對不起",
+          "pinyin": "dui4 bu5 qi3",
+          "gloss": "sorry"
+        },
+        {
+          "word": "没关系",
+          "traditional": "沒關係",
+          "pinyin": "mei2 guan1 xi5",
+          "gloss": "it doesn't matter"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Answers come in pairs",
+          "body": "谢谢 'thank you' is answered with 不客气 'you're welcome', and 对不起 'sorry' with 没关系 'it doesn't matter'. 你好 works at any time of day; to a teacher or an older person, 您好 is more polite.",
+          "examples": [
+            {
+              "zh": "谢谢！ — 不客气。",
+              "en": "Thank you! — You're welcome."
+            },
+            {
+              "zh": "对不起！ — 没关系。",
+              "en": "Sorry! — That's all right."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "你好"
+        },
+        {
+          "type": "meaning",
+          "word": "谢谢"
+        },
+        {
+          "type": "hanzi",
+          "word": "再见"
+        },
+        {
+          "type": "match",
+          "words": ["你好", "谢谢", "再见", "对不起"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Someone says 谢谢. What do you answer?",
+          "choices": ["不客气", "对不起", "你好"],
+          "answer": "不客气"
+        },
+        {
+          "type": "choice",
+          "prompt": "Someone says 对不起. What do you answer?",
+          "choices": ["没关系", "不客气", "再见"],
+          "answer": "没关系"
+        },
+        {
+          "type": "reading",
+          "word": "你好"
+        },
+        {
+          "type": "type",
+          "word": "我"
+        },
+        {
+          "type": "listen",
+          "word": "谢谢"
+        },
+        {
+          "type": "speak",
+          "word": "谢谢"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u1-l2",
+      "title": "What's your name?",
+      "lang": "zh-Hans",
+      "why": "After hello comes your name. These patterns also teach 是 'to be' and the easiest way to ask a question.",
+      "words": [
+        {
+          "word": "叫",
+          "pinyin": "jiao4",
+          "gloss": "to be called"
+        },
+        {
+          "word": "什么",
+          "traditional": "什麼",
+          "pinyin": "shen2 me5",
+          "gloss": "what"
+        },
+        {
+          "word": "名字",
+          "pinyin": "ming2 zi5",
+          "gloss": "name"
+        },
+        {
+          "word": "是",
+          "pinyin": "shi4",
+          "gloss": "to be; yes"
+        },
+        {
+          "word": "吗",
+          "traditional": "嗎",
+          "pinyin": "ma5",
+          "gloss": "(question particle)"
+        },
+        {
+          "word": "呢",
+          "pinyin": "ne5",
+          "gloss": "and…? (asks the same back)"
+        },
+        {
+          "word": "他",
+          "pinyin": "ta1",
+          "gloss": "he; him"
+        },
+        {
+          "word": "她",
+          "pinyin": "ta1",
+          "gloss": "she; her"
+        },
+        {
+          "word": "老师",
+          "traditional": "老師",
+          "pinyin": "lao3 shi1",
+          "gloss": "teacher"
+        },
+        {
+          "word": "学生",
+          "traditional": "學生",
+          "pinyin": "xue2 sheng5",
+          "gloss": "student"
+        }
+      ],
+      "grammar": {
+        "title": "Questions with 吗, 呢 and 什么",
+        "pattern": "你是老师吗？ · 我叫小明，你呢？",
+        "body": "Put 吗 at the end of a statement to make a yes-or-no question: 你是学生 'you are a student' becomes 你是学生吗？ To ask the same thing back, use 呢: 我叫小明，你呢？ 'I'm Xiaoming, and you?' 什么 'what' goes where the answer will go: 你叫什么名字？ 'What are you called?'",
+        "examples": [
+          {
+            "zh": "你叫什么名字？",
+            "en": "What is your name?"
+          },
+          {
+            "zh": "我叫小明，你呢？",
+            "en": "I'm Xiaoming, and you?"
+          },
+          {
+            "zh": "你是老师吗？",
+            "en": "Are you a teacher?"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "名字"
+        },
+        {
+          "type": "meaning",
+          "word": "老师"
+        },
+        {
+          "type": "hanzi",
+          "word": "学生"
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "叫", "什么", "名字"],
+          "translation": "What is your name?"
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "是", "老师", "吗"],
+          "translation": "Are you a teacher?"
+        },
+        {
+          "type": "fill",
+          "sentence": "我叫小明，你__？",
+          "choices": ["呢", "吗", "什么"],
+          "answer": "呢",
+          "translation": "I'm Xiaoming, and you?"
+        },
+        {
+          "type": "match",
+          "words": ["他", "她", "是", "叫"]
+        },
+        {
+          "type": "type",
+          "word": "名字"
+        }
+      ],
+      "story": "hsk1-hello"
+    }
+  ]
+}
