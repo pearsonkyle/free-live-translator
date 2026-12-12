@@ -1,0 +1,161 @@
+/* Talk: the scenario list and a conversation with the study buddy. */
+.talk-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+@media (width < 520px) {
+  .talk-intro {
+    grid-template-columns: minmax(0, 150px) 1fr;
+    gap: 12px;
+  }
+}
+
+.talk-cards {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 14px;
+  color: var(--c-ink);
+  text-decoration: none;
+  background: var(--c-surface);
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-s);
+}
+
+.talk-card:focus-visible {
+  outline: 3px solid var(--c-link);
+  outline-offset: 2px;
+}
+
+.talk-card-zh {
+  flex: none;
+  min-width: 4.5em;
+  font-size: calc(1.4rem * var(--hanzi-scale, 1));
+}
+
+.talk-card-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The buddy stays in view above the conversation on phones. */
+.talk-stage {
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 0;
+  background: var(--c-bg);
+  border-bottom: var(--bw) solid var(--c-line);
+}
+
+/* The buddy stays in view, but leaves most of the screen to the conversation. */
+.talk-stage .buddy-large {
+  width: min(100%, 300px, 27dvh);
+}
+
+.talk-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 88%;
+}
+
+.talk-turn.from-buddy {
+  align-self: flex-start;
+}
+
+.talk-turn.from-learner {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.talk-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border: var(--bw) solid var(--c-border);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--c-surface);
+}
+
+.talk-bubble p {
+  margin: 0;
+}
+
+.talk-turn.from-learner .talk-bubble {
+  border-radius: 16px 16px 4px;
+  background: var(--c-paper);
+}
+
+.talk-turn.from-learner.unsure .talk-bubble {
+  border-style: dashed;
+}
+
+.talk-zh {
+  font-size: calc(1.15rem * var(--hanzi-scale, 1));
+}
+
+.talk-translation summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--c-soft);
+}
+
+.talk-meta:empty {
+  display: none;
+}
+
+.talk-suggestions {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk-type {
+  align-items: flex-end;
+}
+
+.talk-type-field {
+  flex: 1;
+  min-width: 12em;
+}
+
+.talk-xp {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+/* Cards under the chat: their own spacing, not the paragraph margins. */
+.talk-didyoumean > :is(h2, p),
+.talk-controls > p,
+.talk-help p {
+  margin: 0;
+}

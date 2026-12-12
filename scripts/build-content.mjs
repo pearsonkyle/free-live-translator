@@ -8,6 +8,7 @@
 //   public/content/strokes/...          optional pack: stroke order for every character
 //   public/content/core/shapes.*        look-alikes and shape search, common characters
 //   public/content/lookalikes/...       optional pack: the same for every character
+//   public/content/buddy/...            optional pack: the study buddy's 3D head
 //   public/content/licences/...         licence texts of the data sources
 //
 // Sources are pinned (commit or version + SHA-256) and cached in .cache/content.
@@ -33,6 +34,8 @@ const HSK_COMMIT = '4ff9e3915ce87baaecd7ebe263085573a4ea3192';
 const JIEBA_COMMIT = '67fa2e36e72f69d9134b8a1037b83fbb070b9775';
 const MMAH_COMMIT = 'bddc96d41bef78427ed0e034e9f7e31d71fd1b92';
 const OPENMOJI_COMMIT = '2626daf9a485dae485c32dbcd01bc51b742c3009';
+/** threejs-talking-avatar, which packages the GNM head (google/GNM e26528f) for the browser. */
+const AVATAR_COMMIT = '61ab8e3b1a14946b245926ac1b12e4f387b656ab';
 
 const raw = (repo, commit, path) => `https://raw.githubusercontent.com/${repo}/${commit}/${path}`;
 
@@ -76,6 +79,22 @@ const SOURCES = {
     url: raw('skishore/makemeahanzi', MMAH_COMMIT, 'COPYING'),
     sha256: '26fa6b699b32401de4b75a4af574c2e0a99b3df6cb12df9313d257ee4634359c',
     file: 'makemeahanzi-COPYING',
+  },
+  // The upstream notice lists 01b3b213...; the committed file, and the repository's own
+  // research/generic-oral-rig-validation.md, give the hash below.
+  buddyHead: {
+    url: raw(
+      'majidmanzarpour/threejs-talking-avatar',
+      AVATAR_COMMIT,
+      'demo/public/assets/models/gnm-neutral.runtime.glb',
+    ),
+    sha256: 'ef3aea507a8cc1eef24d9f9f4f5352a70a017faac5c6140f5ca8b72f94b37c81',
+    file: 'gnm-neutral.runtime.glb',
+  },
+  buddyLicence: {
+    url: raw('majidmanzarpour/threejs-talking-avatar', AVATAR_COMMIT, 'LICENSE'),
+    sha256: '1da7ed97200fcca51ba27ec11548a882740a84dbf54a9a0afb7ac5c0b22e6ae4',
+    file: 'gnm-head-LICENSE',
   },
   mmahLgpl: {
     url: raw('skishore/makemeahanzi', MMAH_COMMIT, 'LGPL'),
@@ -627,10 +646,22 @@ async function main() {
     await emit('lookalikes', 'shapes', 'bin', shapes.all.bin),
   ];
 
+  // The study buddy's head: used as published, in a pack of its own. It is optional, so a
+  // build that cannot reach it goes on without it and the app draws the buddy in 2D.
+  let buddyFiles = [];
+  try {
+    buddyFiles = [
+      await emit('buddy', 'head', 'glb', await readFile(await fetchSource(SOURCES.buddyHead))),
+    ];
+  } catch (error) {
+    console.warn(`Study buddy head left out: ${error.message}`);
+  }
+
   // Licence texts travel with the data.
   const licenceDir = join(outDir, 'licences');
   await mkdir(licenceDir, { recursive: true });
-  for (const key of ['hskLicence', 'jiebaLicence', 'mmahCopying', 'mmahLgpl']) {
+  const licences = ['hskLicence', 'jiebaLicence', 'mmahCopying', 'mmahLgpl'];
+  for (const key of buddyFiles.length > 0 ? [...licences, 'buddyLicence'] : licences) {
     await copyFile(await fetchSource(SOURCES[key]), join(licenceDir, `${SOURCES[key].file}.txt`));
   }
   await copyFile(
@@ -655,6 +686,15 @@ async function main() {
       'OpenMoji pictures (core/pictures.*): Creative Commons Attribution-ShareAlike 4.0,',
       '  https://openmoji.org',
       'Cantonese readings: to-jyutping, BSD-2-Clause, https://github.com/CanCLID/to-jyutping',
+      ...(buddyFiles.length > 0
+        ? [
+            'Study buddy head (buddy/head.*.glb): the GNM population-mean head, Apache License 2.0,',
+            '  from Google GNM (https://github.com/google/GNM, commit e26528f) as packaged by',
+            '  threejs-talking-avatar (https://github.com/majidmanzarpour/threejs-talking-avatar,',
+            `  commit ${AVATAR_COMMIT.slice(0, 7)}); see gnm-head-LICENSE.txt. The file is served`,
+            '  unchanged. It is a synthetic average face, not a scan of any person.',
+          ]
+        : []),
       '',
     ].join('\n'),
   );
@@ -673,6 +713,7 @@ async function main() {
       dictionary: { size: total(packWords), words: packWords },
       strokes: { size: total(packStrokes), buckets: PACK_STROKE_BUCKETS, files: packStrokes },
       lookalikes: { size: total(packShapeFiles), files: packShapeFiles },
+      ...(buddyFiles.length > 0 ? { buddy: { size: total(buddyFiles), files: buddyFiles } } : {}),
     },
   };
   await writeFile(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 1));
@@ -695,6 +736,7 @@ async function main() {
   console.log(`Dictionary pack: ${packEntries.length} words, ${mb(total(packWords))}`);
   console.log(`Stroke pack: ${strokeChars} characters, ${mb(total(packStrokes))}`);
   console.log(`Look-alikes pack: ${shapeEntries.length} characters, ${mb(total(packShapeFiles))}`);
+  console.log(`Study buddy pack: ${buddyFiles.length > 0 ? mb(total(buddyFiles)) : 'left out'}`);
 }
 
 // Run when called as a script; tests import the helpers above without building.

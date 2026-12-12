@@ -19,6 +19,9 @@ import { useLearnMessages } from './messages';
 import { Onboarding } from './Onboarding';
 import { WordPicture } from './parts';
 import { learnTrack, useLearnProgress } from './useLearn';
+import { Buddy } from '../buddy/Buddy';
+import { DEFAULT_OUTFIT, itemOf, useBuddy } from '../buddy/buddyData';
+import { useTalkMessages } from '../talk/messages';
 import '../../design/learn.css';
 
 function LinkRow({
@@ -40,6 +43,33 @@ function LinkRow({
         <ChevronIcon />
       </Link>
     </li>
+  );
+}
+
+/** The study buddy, inviting a conversation. Drawn flat here to keep Learn light. */
+function TalkCard(): JSX.Element {
+  const t = useTalkMessages().talk;
+  const buddy = useBuddy();
+  const show = useSettings((settings) => settings.buddy !== 'off');
+  return (
+    <Link className="panel talk-entry" to="/talk">
+      {show && (
+        <Buddy
+          outfit={buddy?.outfit ?? DEFAULT_OUTFIT}
+          itemOf={itemOf}
+          mood="idle"
+          speech={null}
+          mode="2d"
+          size="small"
+          label={t.buddyLabel}
+        />
+      )}
+      <span className="stack tight">
+        <span className="field-label">{t.learnCard}</span>
+        <span className="muted small">{t.learnCardDetail}</span>
+      </span>
+      <ChevronIcon />
+    </Link>
   );
 }
 
@@ -132,6 +162,8 @@ function Course(): JSX.Element {
           )}
         </section>
       )}
+
+      <TalkCard />
 
       <section className="stack" aria-labelledby="course-title">
         <h2 className="section-title" id="course-title">

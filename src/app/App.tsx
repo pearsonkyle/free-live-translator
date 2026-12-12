@@ -32,6 +32,9 @@ const ClipsPage = lazy(() => import('../features/clips/ClipsPage'));
 const ScenePage = lazy(() => import('../features/clips/ScenePage'));
 const FilePage = lazy(() => import('../features/clips/media/FilePage'));
 const OnlinePage = lazy(() => import('../features/clips/online/OnlinePage'));
+const TalkListPage = lazy(() => import('../features/talk/TalkListPage'));
+const TalkPage = lazy(() => import('../features/talk/TalkPage'));
+const BuddyPage = lazy(() => import('../features/buddy/BuddyPage'));
 
 /** The saved choice, else the browser's own language. */
 function initialLocale(): Locale {
@@ -225,12 +228,36 @@ export function App(): JSX.Element {
                   </Lazy>
                 }
               />
+              <Route
+                path="talk"
+                element={
+                  <Lazy>
+                    <TalkListPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="talk/:id"
+                element={
+                  <Lazy>
+                    <TalkPage />
+                  </Lazy>
+                }
+              />
             </Route>
             <Route
               path="me"
               element={
                 <Lazy>
                   <MePage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="me/buddy"
+              element={
+                <Lazy>
+                  <BuddyPage />
                 </Lazy>
               }
             />

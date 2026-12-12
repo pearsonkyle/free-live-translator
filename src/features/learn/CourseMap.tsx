@@ -4,6 +4,8 @@ import type { LevelTest, Unit } from '../../content/course';
 import type { ProgressRow } from '../../data/db';
 import { progressId, unitProgress } from '../../engines/lesson/course';
 import { useLearnMessages } from './messages';
+import { useTalkMessages } from '../talk/messages';
+import { SCENARIOS, talkProgressId } from '../talk/scenarios';
 
 export interface CourseMapProps {
   units: readonly Unit[];
@@ -61,6 +63,41 @@ function statusOf(row: ProgressRow | undefined): 'done' | 'tried' | 'new' {
     return 'done';
   }
   return row ? 'tried' : 'new';
+}
+
+/** Conversations with the study buddy that go with a unit. */
+function TalkLinks({
+  unitId,
+  rows,
+}: {
+  unitId: string;
+  rows: ReadonlyMap<string, ProgressRow>;
+}): JSX.Element | null {
+  const t = useTalkMessages().talk;
+  const scenarios = SCENARIOS.filter((scenario) => scenario.unit === unitId);
+  if (scenarios.length === 0) {
+    return null;
+  }
+  return (
+    <>
+      {scenarios.map((scenario) => {
+        const done = rows.get(talkProgressId(scenario.id))?.status === 'done';
+        return (
+          <Link key={scenario.id} className="test-link talk-link" to={`/talk/${scenario.id}`}>
+            <span className="test-badge" aria-hidden="true">
+              {done ? '✓' : '💬'}
+            </span>
+            <span className="stack tight">
+              <span className="field-label">
+                {t.unitLink}: <span lang={scenario.lang}>{scenario.title.zh}</span>
+              </span>
+              <span className="muted small">{done ? t.done : scenario.title.en}</span>
+            </span>
+          </Link>
+        );
+      })}
+    </>
+  );
 }
 
 function TestLink({ test, row }: { test: LevelTest; row: ProgressRow | undefined }): JSX.Element {
@@ -121,6 +158,7 @@ export function PathMap({ units, rows, done, next, testsAfter }: CourseMapProps)
               );
             })}
           </ol>
+          <TalkLinks unitId={unit.id} rows={rows} />
           {testsAfter(unit.id).map((test) => (
             <TestLink key={test.id} test={test} row={rows.get(progressId.test(test.id))} />
           ))}
@@ -167,6 +205,7 @@ export function Contents({ units, rows, done, next, testsAfter }: CourseMapProps
               );
             })}
           </ol>
+          <TalkLinks unitId={unit.id} rows={rows} />
           {testsAfter(unit.id).map((test) => (
             <TestLink key={test.id} test={test} row={rows.get(progressId.test(test.id))} />
           ))}

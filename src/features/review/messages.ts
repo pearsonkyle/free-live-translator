@@ -266,6 +266,7 @@ const EN: ReviewMessages = {
       story: 'Story',
       lesson: 'Lesson',
       feed: 'For you',
+      talk: 'Talk',
     },
   },
   options: {
@@ -468,6 +469,7 @@ const ZH_HANS: ReviewMessages = {
       story: '故事',
       lesson: '课',
       feed: '推荐',
+      talk: '对话',
     },
   },
   options: {
@@ -662,6 +664,7 @@ const ZH_HANT: ReviewMessages = {
       story: '故事',
       lesson: '課',
       feed: '推薦',
+      talk: '對話',
     },
   },
   options: {

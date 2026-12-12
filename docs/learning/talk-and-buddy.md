@@ -1,5 +1,8 @@
 # Talk and the study buddy
 
+> **Built in 0.26.** See [Built so far (0.26)](#built-so-far-026) at the end for what shipped and
+> where it differs from this design.
+
 Speaking practice with a 3D study buddy that answers, reacts and corrects you. This version uses
 **scripted role-play** that branches on what the learner says. Open-ended chat with an on-device
 language model is a later step.
@@ -159,3 +162,90 @@ with the system zh-HK voice as a fallback.
 
 Free chat on the same avatar and speech pipeline using an opt-in on-device language model (decision
 gate: download size, iPhone memory, quality at HSK 1–3); more GNM identities; authored clothing.
+
+## Built so far (0.26)
+
+**Head.** The pack serves `head.<hash>.glb` from `content/buddy/`, unchanged, verified by size
+(1,636,180 bytes) and SHA-256
+`ef3aea507a8cc1eef24d9f9f4f5352a70a017faac5c6140f5ca8b72f94b37c81`. That is the file in the
+talking-avatar repository at the pinned commit; its notice lists `01b3b213…`, which is not the
+committed file. The build fetches it from `raw.githubusercontent.com`. If it cannot, the build
+goes on without the pack and the app draws the buddy flat. The head needs three's
+`MeshoptDecoder`, which has its wasm built in and fetches nothing. Credits:
+`content/licences/README.txt`, `gnm-head-LICENSE.txt` and the About page.
+
+**Stage** (`src/three/`).
+
+- `BuddyStage` is a plain class around a `WebGLRenderer`, and React only creates and disposes
+  it. Disposing frees every geometry and material and loses the context.
+- The skin shader darkens the mouth and colours the lips from the head's vertex colours (the
+  oral-shading idea from threejs-talking-avatar, written anew).
+- The head's ragged neck edge is cut in rest-pose coordinates, so the bust's neck takes over
+  cleanly.
+- The eye interior is drawn from the back, or it covers the eyes.
+- Frame rate: 30 fps while speaking, listening, turning or blinking, and 12 fps at rest. With
+  Reduce motion it sleeps until the next blink.
+- Rendering stops while the canvas is off screen or the tab is hidden.
+
+**Wardrobe in 3D.**
+
+- Anchors (crown, eyes, ears, neck, chin) come from the bounding boxes of the skin and eye parts
+  (`anchors.ts`, tested with every item).
+- The bust is two lathes: a neck that leans forward, and shoulders in the colour of the top.
+- Hair is a shell with an opening for the face. Under a hat, long hair is swapped for short.
+
+**Lip-sync.**
+
+- Readings come from the app's dictionary (`lineSounds`), not from `pinyin-pro`.
+- Visemes map onto GNM's own morphs (`viseme_*`, `vowel_*`, `jawOpen`, `mouthPucker`).
+- The app's own voices give their audio, which is split into syllables by its envelope.
+- The device's voices give only a start time, so syllables are spread evenly over an estimated
+  length. Boundary events are not used: they are unreliable for Chinese.
+
+**2D buddy.** An SVG face with seven mouth shapes plus smile and concern, brows by mood, blinks,
+and flat versions of every item and backdrop. It is used until the pack is downloaded, without
+WebGL 2, with 2 GB of memory or less, or by choice (**Show your buddy: 3D / Flat / Off** on the
+wardrobe page).
+
+**Talk** (`/talk`, `/talk/:id`).
+
+- Pages: the list, grouped by language, with a done chip; and the conversation.
+- Answering: by voice (the speak recorder, at most 8 s, stopping after 1.2 s of silence) or
+  typed, with an input-method-safe Enter.
+- Feedback: **Did you mean…?**, **Help me say it**, and per-character marks on spoken answers.
+- Finishing saves `talk:<id>` progress (kind `scenario`) with 15 XP, and puts the phrases that
+  needed help in **My words** with source `talk:<id>`.
+- Entry points: a card on Learn, links at the end of each unit in the course map, and the Me
+  page.
+
+**Unlocks as shipped** (`content/wardrobe.json`).
+
+- Free from the start: short hair, bob and bun; tee, hoodie and collared shirt; beanie and cap;
+  square glasses; earrings; the plain place.
+- Earned:
+
+| Rule                                    | Unlocks                |
+| --------------------------------------- | ---------------------- |
+| Finish U1 Greetings and names           | Classroom              |
+| Finish U2 People and family             | Mandarin collar        |
+| Finish U3 Food and drink                | Straw hat              |
+| Finish U4 At work                       | Blazer and tie, office |
+| Finish every Foundations unit           | Qipao collar           |
+| Finish a Cantonese unit                 | Tea house              |
+| Pass the HSK 1 readiness test           | Graduation cap         |
+| Last 20 tones on the Tones page ≥ 90 %  | Headphones             |
+| 10 characters with a writing score ≥ 90 | Brush pin              |
+| A 7-day streak                          | Scarf                  |
+| Finish any conversation / three of them | Café / sunglasses      |
+| Finish the Cantonese taxi conversation  | Harbour at night       |
+| Review 100 cards                        | Round glasses          |
+
+- The outfit is stored in meta as `buddy.outfit`, and the unlocks already shown as
+  `buddy.seen`. Both travel with backups and transfers.
+
+**Not yet.**
+
+- The one-tap **Ready to talk** bundle in the Offline library. Talk offers the speech
+  recogniser itself and links to the buddy pack.
+- Synthesising the next Cantonese line ahead of time. The Cantonese voice is slow, so there can
+  be a pause before the buddy answers.

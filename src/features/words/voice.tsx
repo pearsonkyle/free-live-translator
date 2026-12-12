@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type JSX, type React
 import { createSpeechDeps } from '../translator/speechDeps';
 import { useSpeechOutput, type SpeechDeps } from '../translator/useSpeechOutput';
 import { pickSystemVoice, systemSynthesis } from './systemVoices';
-import { VoiceContext, type ChineseVoice, type VoiceApi } from './voiceContext';
+import { VoiceContext, type ChineseVoice, type SpeechTiming, type VoiceApi } from './voiceContext';
 
 function useSystemVoices(): readonly SpeechSynthesisVoice[] {
   const [voices, setVoices] = useState<readonly SpeechSynthesisVoice[]>(
@@ -35,17 +35,24 @@ export function VoiceProvider({
   children: ReactNode;
   deps?: SpeechDeps | undefined;
 }): JSX.Element {
-  const speech = useSpeechOutput(deps ?? createSpeechDeps());
-  const { voiceFor, speak: speakOwn, stop: stopOwn, unlock, reading } = speech;
-  const systemVoices = useSystemVoices();
-  const [systemSpeaking, setSystemSpeaking] = useState(false);
-  const keyRef = useRef(1);
-  /** The line in progress and what to do when it ends; null after stop(). */
+  /** The line in progress and what to do when it starts and ends; null after stop(). */
   const pendingRef = useRef<{
     key: number;
     started: boolean;
     onEnd: (() => void) | undefined;
+    onStart?: ((timing: SpeechTiming) => void) | undefined;
   } | null>(null);
+  const onAudio = useCallback((key: number, samples: Float32Array, sampleRate: number) => {
+    const pending = pendingRef.current;
+    if (pending?.key === key) {
+      pending.onStart?.({ kind: 'audio', samples, sampleRate, startedAt: performance.now() });
+    }
+  }, []);
+  const speech = useSpeechOutput(deps ?? createSpeechDeps(), { onAudio });
+  const { voiceFor, speak: speakOwn, stop: stopOwn, unlock, reading } = speech;
+  const systemVoices = useSystemVoices();
+  const [systemSpeaking, setSystemSpeaking] = useState(false);
+  const keyRef = useRef(1);
 
   // Our own voice reports progress through `reading`: once the line has
   // started and then is no longer the one reading, it has ended.
@@ -78,13 +85,19 @@ export function VoiceProvider({
   }, [stopOwn]);
 
   const speak = useCallback(
-    (text: string, language: ChineseVoice, rate = 1, onEnd?: () => void) => {
+    (
+      text: string,
+      language: ChineseVoice,
+      rate = 1,
+      onEnd?: () => void,
+      onStart?: (timing: SpeechTiming) => void,
+    ) => {
       stop();
       unlock();
       keyRef.current += 1;
       const key = keyRef.current;
       if (voiceFor(language)) {
-        pendingRef.current = { key, started: false, onEnd };
+        pendingRef.current = { key, started: false, onEnd, onStart };
         speakOwn(key, text, language, rate);
         return;
       }
@@ -99,6 +112,11 @@ export function VoiceProvider({
       utterance.voice = voice;
       utterance.lang = voice.lang;
       utterance.rate = rate;
+      utterance.onstart = () => {
+        if (pendingRef.current === pending) {
+          onStart?.({ kind: 'system', rate, startedAt: performance.now() });
+        }
+      };
       utterance.onend = () => {
         if (pendingRef.current === pending) {
           pendingRef.current = null;

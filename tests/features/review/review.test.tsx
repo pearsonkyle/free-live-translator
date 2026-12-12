@@ -133,7 +133,12 @@ describe('review', () => {
     renderApp('/dictionary?q=coffee');
     await user.click(await screen.findByRole('button', { name: /^咖啡/ }));
     const sheet = await screen.findByRole('dialog', { name: 'Word' });
-    await user.click(within(sheet).getByRole('button', { name: 'Add to review' }));
+    // The button waits for the saved cards to load.
+    const add = within(sheet).getByRole('button', { name: 'Add to review' });
+    await waitFor(() => {
+      expect(add).toBeEnabled();
+    });
+    await user.click(add);
     expect(await within(sheet).findByRole('button', { name: 'In review' })).toHaveAttribute(
       'aria-pressed',
       'true',

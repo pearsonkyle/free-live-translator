@@ -159,8 +159,30 @@ Since version 0.25 there are clips and the **For you** tab:
 The everyday dictionary (about 51,000 words), stroke order and look-alikes
 for common characters come with the app. The full dictionary, and stroke order
 and look-alikes for every character, are downloads in **Me → Offline
-library**, with **Get ready for a trip** to fetch everything at once. The study
-buddy follows in the next version: see the
+library**, with **Get ready for a trip** to fetch everything at once.
+
+Since version 0.26 you can **talk with your study buddy**:
+
+- **Talk** (Learn → Talk with your buddy, or the end of a unit): six short
+  role-plays, out loud: introductions, ordering coffee, a first day at work
+  (_工作_), shopping, and in Cantonese, dim sum and a taxi. The buddy speaks
+  its line; answer by speaking or by typing. It understands answers said in
+  different ways (我要茶, 我想喝茶, 茶…), and a tone slip still counts. When it
+  is not sure it asks **Did you mean…?** and offers the line to say; **Help me
+  say it** plays the possible answers first. Phrases you needed help with go to
+  **My words** for review.
+- **The study buddy** is a computer-generated 3D face (Google's GNM head) whose
+  lips move with the Chinese it says and which smiles, frowns, blinks and
+  listens. The 3D head is a 1.6 MB download in the Offline library; until then,
+  and on devices without WebGL 2, it is drawn flat. You can also turn it off.
+- **Dress your buddy** (Me → Your buddy): hair, tops, hats, glasses, earrings
+  or headphones, a scarf, a pin and the place behind it. Some things are free;
+  the rest are earned by fixed rules, such as finishing the _At work_ unit
+  (a blazer and tie) or passing the HSK 1 readiness test (a graduation cap).
+  Each locked item says how to earn it and links there. Nothing is bought or
+  random.
+
+What you say is understood on the device and never leaves it. See the
 [plan and designs](docs/learning/README.md).
 
 ## How to use it

@@ -2,7 +2,8 @@
 // the dictionary the content build made: every Mandarin word's pinyin and
 // Traditional form against CC-CEDICT, every Cantonese word's Jyutping against
 // to-jyutping, and the Simplified form of Cantonese words character by
-// character. Run after the content build: npm run content
+// character. Also checks that every character in the Talk scenarios
+// (content/talk/*.json) has a reading. Run after the content build: npm run content
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -126,6 +127,17 @@ async function loadCourse() {
   return { units, stories, tests };
 }
 
+async function loadTalk() {
+  const dir = join(root, 'content', 'talk');
+  const scenarios = [];
+  for (const name of (await readdir(dir)).sort()) {
+    if (name.endsWith('.json')) {
+      scenarios.push(JSON.parse(await readFile(join(dir, name), 'utf8')));
+    }
+  }
+  return scenarios;
+}
+
 function* courseWords(course) {
   for (const unit of course.units) {
     for (const lesson of unit.lessons) {
@@ -220,6 +232,38 @@ async function main() {
     }
   }
 
+  // Every character the study buddy says, or the learner is taught to say, needs a reading:
+  // the buddy's lips and the answer matching both go by it.
+  let talkChars = 0;
+  for (const scenario of await loadTalk()) {
+    const slotValues = Object.values(scenario.slots ?? {}).flat();
+    const lines = [...slotValues];
+    for (const node of Object.values(scenario.nodes)) {
+      if (node.buddy) {
+        lines.push(node.buddy.text);
+      }
+      for (const intent of node.intents ?? []) {
+        lines.push(intent.model, ...intent.accept);
+      }
+    }
+    const seen = new Set();
+    for (const line of lines) {
+      for (const char of line.replace(/\{[a-z]+\}/g, '')) {
+        if (!HAN.test(char) || seen.has(char)) {
+          continue;
+        }
+        seen.add(char);
+        talkChars += 1;
+        const simplified = toSimplified.get(char) ?? char;
+        if (!bySimplified.has(simplified) && !bySimplified.has(char)) {
+          problems.push(`talk/${scenario.id}: ${char} is not in the dictionary`);
+        } else if (scenario.lang === 'zh-HK' && jyutpingOf(ToJyutping, char).includes('?')) {
+          problems.push(`talk/${scenario.id}: ${char} has no Jyutping`);
+        }
+      }
+    }
+  }
+
   if (problems.length > 0) {
     console.error(`Course readings: ${problems.length} problem(s):`);
     for (const problem of problems) {
@@ -227,7 +271,9 @@ async function main() {
     }
     process.exit(1);
   }
-  console.log(`Course readings: ${checked} words checked, all match.`);
+  console.log(
+    `Course readings: ${checked} words checked, all match; ${talkChars} Talk characters read.`,
+  );
 }
 
 await main();

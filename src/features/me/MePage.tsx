@@ -8,7 +8,11 @@ import { ChevronIcon } from '../../design/navIcons';
 import { THEME_IDS, THEMES, type ThemeChoice } from '../../design/themes';
 import { useLocale } from '../../i18n/context';
 import { LOCALES, type Locale } from '../../i18n/locale';
+import { Buddy } from '../buddy/Buddy';
+import { DEFAULT_OUTFIT, WARDROBE, itemOf, useBuddy } from '../buddy/buddyData';
+import { NewUnlocks } from '../buddy/NewUnlocks';
 import { Dashboard } from '../progress/Dashboard';
+import { useTalkMessages } from '../talk/messages';
 
 const LOCALE_NAMES: Record<Locale, string> = {
   en: 'English',
@@ -153,6 +157,40 @@ function DataLink({
   );
 }
 
+/** The study buddy as dressed, its new things, and the way to the wardrobe. */
+function BuddyTile(): JSX.Element {
+  const t = useTalkMessages();
+  const buddy = useBuddy();
+  const show = useSettings((settings) => settings.buddy !== 'off');
+  const earned = buddy ? WARDROBE.items.filter((item) => buddy.unlocked.has(item.id)).length : 0;
+  return (
+    <section className="stack tight" aria-labelledby="me-buddy">
+      <h2 className="section-title" id="me-buddy">
+        {t.buddy.meTile}
+      </h2>
+      <NewUnlocks fresh={buddy?.fresh ?? []} />
+      <Link className="panel talk-entry" to="/me/buddy">
+        {show && (
+          <Buddy
+            outfit={buddy?.outfit ?? DEFAULT_OUTFIT}
+            itemOf={itemOf}
+            mood="idle"
+            speech={null}
+            mode="2d"
+            size="small"
+            label={t.talk.buddyLabel}
+          />
+        )}
+        <span className="stack tight">
+          <span className="field-label">{t.talk.dress}</span>
+          <span className="muted small">{t.buddy.meTileDetail(earned, WARDROBE.items.length)}</span>
+        </span>
+        <ChevronIcon />
+      </Link>
+    </section>
+  );
+}
+
 export default function MePage(): JSX.Element {
   const t = useShellMessages().me;
   const settings = useSettings();
@@ -165,6 +203,8 @@ export default function MePage(): JSX.Element {
       <PageHeader title={t.title} lead={t.lead} />
 
       <Dashboard />
+
+      <BuddyTile />
 
       <Section title={t.appearance}>
         <ThemePicker

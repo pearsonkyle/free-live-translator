@@ -96,7 +96,11 @@ function errorText(error: unknown): string {
  */
 export function useSpeechOutput(
   deps: SpeechDeps | undefined,
-  options: { onOutputStart?: () => void } = {},
+  options: {
+    onOutputStart?: () => void;
+    /** The audio of a line, just before it plays. */
+    onAudio?: (key: number, samples: Float32Array, sampleRate: number) => void;
+  } = {},
 ): SpeechOutput {
   const [manifest, setManifest] = useState<TtsManifest | null>(null);
   const [failed, setFailed] = useState(false);
@@ -114,9 +118,11 @@ export function useSpeechOutput(
   const storedRef = useRef(stored);
   const englishVoiceRef = useRef(englishVoice);
   const onOutputStartRef = useRef(options.onOutputStart);
+  const onAudioRef = useRef(options.onAudio);
   useEffect(() => {
     onOutputStartRef.current = options.onOutputStart;
-  }, [options.onOutputStart]);
+    onAudioRef.current = options.onAudio;
+  }, [options.onOutputStart, options.onAudio]);
 
   const speakerRef = useRef<{ worker: WorkerLike<TtsRequest>; voiceId: string } | null>(null);
   const downloadsRef = useRef(new Map<string, WorkerLike<TtsRequest>>());
@@ -206,6 +212,7 @@ export function useSpeechOutput(
       }
       playingRef.current = true;
       onOutputStartRef.current?.();
+      onAudioRef.current?.(key, samples, sampleRate);
       setReading({ key, phase: 'playing' });
       try {
         await deps.player.play(samples, sampleRate);

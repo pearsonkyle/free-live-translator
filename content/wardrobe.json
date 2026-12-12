@@ -1,0 +1,180 @@
+{
+  "skins": ["#f6dcc7", "#eec3a2", "#d9a37f", "#b97f5a", "#8d5a3b", "#5e3a26"],
+  "eyes": ["#3b2a20", "#5a3d2b", "#3f5d7a", "#4c6b45"],
+  "hairColours": ["#1f1a17", "#3d2b1f", "#6b4a2f", "#a87b4f", "#c9b18a", "#8a8f99"],
+  "items": [
+    {
+      "id": "hair-short",
+      "slot": "hair",
+      "name": { "en": "Short hair", "zh-Hans": "短发", "zh-Hant": "短髮" },
+      "starter": true
+    },
+    {
+      "id": "hair-bob",
+      "slot": "hair",
+      "name": { "en": "Bob", "zh-Hans": "波波头", "zh-Hant": "波波頭" },
+      "starter": true
+    },
+    {
+      "id": "hair-bun",
+      "slot": "hair",
+      "name": { "en": "Bun", "zh-Hans": "丸子头", "zh-Hant": "丸子頭" },
+      "starter": true
+    },
+    {
+      "id": "top-tee",
+      "slot": "top",
+      "name": { "en": "T-shirt", "zh-Hans": "T恤", "zh-Hant": "T恤" },
+      "colour": "#3b7cf6",
+      "starter": true
+    },
+    {
+      "id": "top-hoodie",
+      "slot": "top",
+      "name": { "en": "Hoodie", "zh-Hans": "连帽衫", "zh-Hant": "連帽衫" },
+      "colour": "#3e8e5e",
+      "starter": true
+    },
+    {
+      "id": "top-shirt",
+      "slot": "top",
+      "name": { "en": "Collared shirt", "zh-Hans": "衬衫", "zh-Hant": "恤衫" },
+      "colour": "#f4f1ea",
+      "starter": true
+    },
+    {
+      "id": "top-blazer",
+      "slot": "top",
+      "name": { "en": "Blazer and tie", "zh-Hans": "西装和领带", "zh-Hant": "西裝和領呔" },
+      "colour": "#2b3245",
+      "unlock": { "kind": "unit", "unit": "hsk1-u4" }
+    },
+    {
+      "id": "top-mandarin",
+      "slot": "top",
+      "name": { "en": "Mandarin collar", "zh-Hans": "唐装", "zh-Hant": "唐裝" },
+      "colour": "#b23a35",
+      "unlock": { "kind": "unit", "unit": "hsk1-u2" }
+    },
+    {
+      "id": "top-qipao",
+      "slot": "top",
+      "name": { "en": "Qipao collar", "zh-Hans": "旗袍领", "zh-Hant": "旗袍領" },
+      "colour": "#178a8a",
+      "unlock": { "kind": "level", "level": "foundations", "all": true }
+    },
+    {
+      "id": "hat-beanie",
+      "slot": "hat",
+      "name": { "en": "Beanie", "zh-Hans": "毛线帽", "zh-Hant": "冷帽" },
+      "colour": "#ff9d00",
+      "starter": true
+    },
+    {
+      "id": "hat-cap",
+      "slot": "hat",
+      "name": { "en": "Cap", "zh-Hans": "鸭舌帽", "zh-Hant": "鴨舌帽" },
+      "colour": "#3b7cf6",
+      "starter": true
+    },
+    {
+      "id": "hat-straw",
+      "slot": "hat",
+      "name": { "en": "Straw hat", "zh-Hans": "草帽", "zh-Hant": "草帽" },
+      "colour": "#e2c27a",
+      "unlock": { "kind": "unit", "unit": "hsk1-u3" }
+    },
+    {
+      "id": "hat-grad",
+      "slot": "hat",
+      "name": { "en": "Graduation cap", "zh-Hans": "学士帽", "zh-Hant": "學士帽" },
+      "colour": "#1c1c22",
+      "unlock": { "kind": "test", "test": "hsk1" }
+    },
+    {
+      "id": "glasses-square",
+      "slot": "glasses",
+      "name": { "en": "Square glasses", "zh-Hans": "方框眼镜", "zh-Hant": "方框眼鏡" },
+      "colour": "#232323",
+      "starter": true
+    },
+    {
+      "id": "glasses-round",
+      "slot": "glasses",
+      "name": { "en": "Round glasses", "zh-Hans": "圆框眼镜", "zh-Hant": "圓框眼鏡" },
+      "colour": "#9a6b2f",
+      "unlock": { "kind": "reviews", "count": 100 }
+    },
+    {
+      "id": "glasses-sun",
+      "slot": "glasses",
+      "name": { "en": "Sunglasses", "zh-Hans": "太阳镜", "zh-Hant": "太陽眼鏡" },
+      "colour": "#111111",
+      "unlock": { "kind": "talk", "count": 3 }
+    },
+    {
+      "id": "ears-headphones",
+      "slot": "ears",
+      "name": { "en": "Headphones", "zh-Hans": "耳机", "zh-Hant": "耳筒" },
+      "colour": "#ef3e36",
+      "unlock": { "kind": "tones", "count": 20, "share": 0.9 }
+    },
+    {
+      "id": "ears-earrings",
+      "slot": "ears",
+      "name": { "en": "Earrings", "zh-Hans": "耳环", "zh-Hant": "耳環" },
+      "colour": "#e8c15a",
+      "starter": true
+    },
+    {
+      "id": "neck-scarf",
+      "slot": "neck",
+      "name": { "en": "Scarf", "zh-Hans": "围巾", "zh-Hant": "頸巾" },
+      "colour": "#8e5bd0",
+      "unlock": { "kind": "streak", "days": 7 }
+    },
+    {
+      "id": "pin-brush",
+      "slot": "pin",
+      "name": { "en": "Brush pin", "zh-Hans": "毛笔徽章", "zh-Hant": "毛筆徽章" },
+      "colour": "#232323",
+      "unlock": { "kind": "writing", "count": 10, "score": 90 }
+    },
+    {
+      "id": "backdrop-plain",
+      "slot": "backdrop",
+      "name": { "en": "Plain", "zh-Hans": "素色", "zh-Hant": "素色" },
+      "starter": true
+    },
+    {
+      "id": "backdrop-classroom",
+      "slot": "backdrop",
+      "name": { "en": "Classroom", "zh-Hans": "教室", "zh-Hant": "課室" },
+      "unlock": { "kind": "unit", "unit": "hsk1-u1" }
+    },
+    {
+      "id": "backdrop-cafe",
+      "slot": "backdrop",
+      "name": { "en": "Café", "zh-Hans": "咖啡馆", "zh-Hant": "咖啡店" },
+      "unlock": { "kind": "talk", "count": 1 }
+    },
+    {
+      "id": "backdrop-office",
+      "slot": "backdrop",
+      "name": { "en": "Office", "zh-Hans": "办公室", "zh-Hant": "辦公室" },
+      "unlock": { "kind": "unit", "unit": "hsk1-u4" }
+    },
+    {
+      "id": "backdrop-teahouse",
+      "slot": "backdrop",
+      "name": { "en": "Tea house", "zh-Hans": "茶楼", "zh-Hant": "茶樓" },
+      "unlock": { "kind": "level", "level": "cantonese", "all": false }
+    },
+    {
+      "id": "backdrop-harbour",
+      "slot": "backdrop",
+      "name": { "en": "Harbour at night", "zh-Hans": "维港夜景", "zh-Hant": "維港夜景" },
+      "unlock": { "kind": "talk", "scenario": "taxi-hk" }
+    }
+  ]
+}

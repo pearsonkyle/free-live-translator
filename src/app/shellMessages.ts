@@ -113,6 +113,8 @@ export interface ShellMessages {
     strokesPackDetail: string;
     lookalikesPack: string;
     lookalikesPackDetail: string;
+    buddyPack: string;
+    buddyPackDetail: string;
     download: string;
     downloading: (done: string, total: string) => string;
     partial: (stored: string, total: string) => string;
@@ -282,6 +284,9 @@ const en: ShellMessages = {
     lookalikesPack: 'Look-alikes for every character',
     lookalikesPackDetail:
       'Characters that look alike, and search by drawing, for rare characters too. Common ones work without it.',
+    buddyPack: 'Study buddy in 3D',
+    buddyPackDetail:
+      'A computer-generated face for Talk and your buddy. Without it the buddy is drawn flat.',
     download: 'Download',
     downloading: (done, total) => `Downloading: ${done} of ${total}`,
     partial: (stored, total) => `${stored} of ${total} stored`,
@@ -503,6 +508,8 @@ const zhHans: ShellMessages = {
     strokesPackDetail: '约 9,500 个汉字的笔顺动画，包括生僻字。',
     lookalikesPack: '所有汉字的形近字',
     lookalikesPackDetail: '形近字和手写查字，也包括生僻字。常用字不需要下载。',
+    buddyPack: '3D 学习伙伴',
+    buddyPackDetail: '对话练习和学习伙伴用的电脑生成的脸。不下载时伙伴是平面画像。',
     download: '下载',
     downloading: (done, total) => `正在下载：${done} / ${total}`,
     partial: (stored, total) => `已保存 ${stored} / ${total}`,
@@ -692,6 +699,8 @@ const zhHant: ShellMessages = {
     strokesPackDetail: '約 9,500 個漢字的筆順動畫，包括罕用字。',
     lookalikesPack: '所有漢字的形近字',
     lookalikesPackDetail: '形近字和手寫查字，也包括罕用字。常用字不需要下載。',
+    buddyPack: '3D 學習夥伴',
+    buddyPackDetail: '對話練習和學習夥伴用的電腦生成的臉。不下載時夥伴是平面畫像。',
     download: '下載',
     downloading: (done, total) => `正在下載：${done} / ${total}`,
     partial: (stored, total) => `已儲存 ${stored} / ${total}`,
