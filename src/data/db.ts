@@ -114,7 +114,54 @@ export interface MediaRow {
   updatedAt: number;
 }
 
-export const TABLES = ['cards', 'logs', 'words', 'progress', 'stats', 'meta', 'media'] as const;
+/** What an activity was, for "Your habits" and the feed. */
+export type ActivityKind =
+  | 'lesson'
+  | 'story'
+  | 'test'
+  | 'review'
+  | 'clip'
+  | 'scenario'
+  | 'drill'
+  | 'tones'
+  | 'speak'
+  | 'write'
+  | 'reader';
+
+/** How the learner got there: the tab bar, a link, the For you feed, the plan, the assistant. */
+export type ActivityEntry = 'tab' | 'link' | 'feed' | 'plan' | 'assistant';
+
+/**
+ * One time the learner opened an activity: how long they stayed (visible time
+ * only, at most an hour) and whether they finished. Kept on this device to
+ * show them their own habits; deleted with "Delete my activity history".
+ */
+export interface ActivityRow {
+  /** `${startedAt}:${kind}:${ref}` */
+  id: string;
+  kind: ActivityKind;
+  /** The lesson, clip, scenario or character; empty when there is none. */
+  ref: string;
+  startedAt: number;
+  seconds: number;
+  finished: boolean;
+  entry: ActivityEntry;
+  /** Answers given and how many were wrong, when the activity has answers. */
+  answers: number;
+  mistakes: number;
+  updatedAt: number;
+}
+
+export const TABLES = [
+  'cards',
+  'logs',
+  'words',
+  'progress',
+  'stats',
+  'meta',
+  'media',
+  'activity',
+] as const;
 export type TableName = (typeof TABLES)[number];
 
 export interface TableRows {
@@ -125,6 +172,7 @@ export interface TableRows {
   stats: DayStatsRow;
   meta: MetaRow;
   media: MediaRow;
+  activity: ActivityRow;
 }
 
 export class LearnDatabase extends Dexie {
@@ -135,6 +183,7 @@ export class LearnDatabase extends Dexie {
   stats!: EntityTable<DayStatsRow, 'day'>;
   meta!: EntityTable<MetaRow, 'key'>;
   media!: EntityTable<MediaRow, 'id'>;
+  activity!: EntityTable<ActivityRow, 'id'>;
 
   constructor(name = 'learn') {
     super(name);
@@ -147,6 +196,8 @@ export class LearnDatabase extends Dexie {
       meta: 'key',
       media: 'id, createdAt',
     });
+    // 0.29: what the learner opens and finishes, for "Your habits".
+    this.version(2).stores({ activity: 'id, startedAt, kind' });
   }
 }
 
@@ -172,4 +223,5 @@ export const KEY_OF: { [T in TableName]: keyof TableRows[T] } = {
   stats: 'day',
   meta: 'key',
   media: 'id',
+  activity: 'id',
 };

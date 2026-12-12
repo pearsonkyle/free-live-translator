@@ -303,7 +303,8 @@ export default function OnlinePage(): JSX.Element {
   const [link, setLink] = useState<VideoLink | null>(null);
 
   return (
-    <main className="page clip-page">
+    // While it is off the page is a short note and a switch, so one narrow column.
+    <main className={allowed ? 'page clip-page' : 'page narrow clip-page'}>
       <PageHeader title={t.title}>
         <Link className="btn ghost small-btn" to="/clips">
           {messages.player.allClips}
@@ -316,16 +317,29 @@ export default function OnlinePage(): JSX.Element {
           {link && <OnlineVideo key={`${link.provider}:${link.video}`} link={link} />}
         </>
       ) : (
-        <section className="panel stack">
-          <p>{t.off}</p>
-          <Toggle
-            label={t.turnOn}
-            checked={false}
-            onChange={(checked) => {
-              update({ allowOnlineVideo: checked });
-            }}
-          />
-        </section>
+        <>
+          <section className="panel stack">
+            <p>{t.off}</p>
+            <Toggle
+              label={t.turnOn}
+              checked={false}
+              onChange={(checked) => {
+                update({ allowOnlineVideo: checked });
+              }}
+            />
+          </section>
+          <section className="stack tight" aria-labelledby="online-how">
+            <h2 className="section-title" id="online-how">
+              {t.howTitle}
+            </h2>
+            <ol className="panel online-how">
+              {t.how.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <p className="muted small">{t.meanwhile}</p>
+          </section>
+        </>
       )}
     </main>
   );

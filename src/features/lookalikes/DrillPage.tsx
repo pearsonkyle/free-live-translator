@@ -4,6 +4,7 @@ import { useSettings } from '../../app/settings';
 import { saveDrill } from '../../data/drills';
 import { db } from '../../data/db';
 import { activitySeconds } from '../../data/lessons';
+import { useActivity } from '../activity/useActivity';
 import { PageHeader } from '../../design/controls';
 import { XP } from '../../engines/progress/streak';
 import { CONFUSABLES } from '../../engines/shapes/confusables';
@@ -40,6 +41,7 @@ export default function DrillPage(): JSX.Element {
   const [notice, setNotice] = useState('');
   const [visit] = useState(() => String(clock.now()));
   const startedAt = useRef(clock.now());
+  const activity = useActivity('drill', 'lookalikes');
   const playful = settings.experience === 'playful';
 
   const course = useMemo(() => {
@@ -102,6 +104,7 @@ export default function DrillPage(): JSX.Element {
     if (nextAt >= questions.length) {
       const now = clock.now();
       const xp = right * XP.exercise;
+      activity.finish({ answers: questions.length, mistakes: questions.length - right });
       void saveDrill(db(), {
         id: DRILL_ID,
         score: Math.round((100 * right) / questions.length),

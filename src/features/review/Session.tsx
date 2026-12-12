@@ -18,6 +18,7 @@ import {
   type Rating,
 } from '../../engines/srs/srs';
 import type { WordStatus } from '../words/saved';
+import { useActivity } from '../activity/useActivity';
 import { useVoice } from '../words/voiceContext';
 import { useWords } from '../words/wordsContext';
 import { cardInfo } from './cardInfo';
@@ -108,6 +109,8 @@ export function Session({
   const words = useWords();
   const playful = settings.experience === 'playful';
   const goal = playful ? settings.dailyGoal : 0;
+  const activity = useActivity('review', '');
+  const tally = useRef({ answers: 0, mistakes: 0 });
   const [state, setState] = useState<State>(() => ({
     cards: start.cards,
     fresh: start.fresh,
@@ -176,6 +179,10 @@ export function Session({
         seconds: secondsSpent(state.shownAt, now),
         goal,
       });
+      tally.current = {
+        answers: tally.current.answers + 1,
+        mistakes: tally.current.mistakes + (rating === 1 ? 1 : 0),
+      };
       setState((previous) => {
         const cards = replace(previous.cards, record.after);
         const newLeft = previous.newLeft - (wasNew ? 1 : 0);
@@ -342,6 +349,14 @@ export function Session({
     },
     [voice],
   );
+
+  // The queue ran out: the session counts as finished in the activity log.
+  const sessionDone = !current;
+  useEffect(() => {
+    if (sessionDone && tally.current.answers > 0) {
+      activity.finish(tally.current);
+    }
+  }, [sessionDone, activity]);
 
   if (!current || !currentCard || !info || !intervals) {
     const minutes = Math.max(state.answered > 0 ? 1 : 0, Math.round(state.seconds / 60));

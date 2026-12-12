@@ -1,3 +1,4 @@
+import type { FeedSlot } from '../../engines/feed/taste';
 import { useLocale } from '../../i18n/context';
 import type { Locale } from '../../i18n/locale';
 
@@ -13,7 +14,17 @@ export interface FeedMessages {
     lookalike: string;
     story: string;
     review: string;
+    next: string;
     inbox: string;
+  };
+  startLesson: string;
+  whyTitle: string;
+  why: {
+    mix: string;
+    explore: string;
+    liked: (things: string, finished: number, opened: number) => string;
+    next: string;
+    things: Record<FeedSlot, string>;
   };
   watch: string;
   read: string;
@@ -43,7 +54,24 @@ const en: FeedMessages = {
     lookalike: 'Look-alikes',
     story: 'Story',
     review: 'Review',
+    next: 'Next lesson',
     inbox: 'My words',
+  },
+  startLesson: 'Start',
+  whyTitle: 'Why this?',
+  why: {
+    mix: 'Part of the usual mix. Once you have opened a few things, the feed leans towards what you finish.',
+    explore:
+      'Something you do less often. Two cards in every ten are kept for these, so the feed never narrows to one kind.',
+    liked: (things, finished, opened) =>
+      `In the last 30 days you finished ${String(finished)} of the ${String(opened)} ${things} you opened, so there are a few more of them.`,
+    next: 'The next lesson in the course.',
+    things: {
+      word: 'lessons, reviews and writing pages',
+      clip: 'clips and Talk scenes',
+      lookalike: 'look-alike drills',
+      story: 'stories and reading pages',
+    },
   },
   watch: 'Watch',
   read: 'Read',
@@ -74,7 +102,23 @@ const zhHans: FeedMessages = {
     lookalike: '形近字',
     story: '故事',
     review: '复习',
+    next: '下一课',
     inbox: '我的生词',
+  },
+  startLesson: '开始',
+  whyTitle: '为什么推荐这个？',
+  why: {
+    mix: '这是平常的组合。你打开过一些内容之后，推荐会偏向你常完成的那一类。',
+    explore: '这是你比较少做的内容。每十张卡片里有两张留给这类内容，推荐就不会只剩一种。',
+    liked: (things, finished, opened) =>
+      `过去 30 天你打开了 ${String(opened)} 次${things}，完成了 ${String(finished)} 次，所以会多推荐一些。`,
+    next: '课程里的下一课。',
+    things: {
+      word: '课程、复习和书写',
+      clip: '短片和对话',
+      lookalike: '形近字练习',
+      story: '故事和阅读',
+    },
   },
   watch: '观看',
   read: '阅读',
@@ -104,7 +148,23 @@ const zhHant: FeedMessages = {
     lookalike: '形近字',
     story: '故事',
     review: '溫習',
+    next: '下一課',
     inbox: '我的生詞',
+  },
+  startLesson: '開始',
+  whyTitle: '為甚麼推介這個？',
+  why: {
+    mix: '這是平常的組合。你打開過一些內容之後，推介會偏向你常完成的那一類。',
+    explore: '這是你比較少做的內容。每十張卡片裡有兩張留給這類內容，推介就不會只剩一種。',
+    liked: (things, finished, opened) =>
+      `過去 30 天你打開了 ${String(opened)} 次${things}，完成了 ${String(finished)} 次，所以會多推介一些。`,
+    next: '課程裡的下一課。',
+    things: {
+      word: '課程、溫習和書寫',
+      clip: '短片和對話',
+      lookalike: '形近字練習',
+      story: '故事和閱讀',
+    },
   },
   watch: '觀看',
   read: '閱讀',

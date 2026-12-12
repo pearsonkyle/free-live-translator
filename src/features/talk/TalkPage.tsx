@@ -31,6 +31,7 @@ import { useRecogniser } from '../speak/useRecogniser';
 import { useRecorder } from '../speak/useRecorder';
 import { saveWord } from '../words/saved';
 import { useHongKong } from '../words/useHongKong';
+import { useActivity } from '../activity/useActivity';
 import { useVoice } from '../words/voiceContext';
 import { useTalkMessages } from './messages';
 import { findScenario, nextScenario, talkProgressId } from './scenarios';
@@ -197,6 +198,7 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
   const voiceKind = lesson.voice;
   const canSpeak = voice.canSpeak(voiceKind);
   const source = talkProgressId(scenario.id);
+  const activity = useActivity('scenario', scenario.id);
 
   const [dialogue, setDialogue] = useState<DialogueState>(() => startDialogue(scenario));
   const [started, setStarted] = useState(false);
@@ -254,6 +256,10 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
     const learner = state.turns.filter((turn) => turn.who === 'learner' && !turn.unsure);
     const total = learner.reduce((sum, turn) => sum + (turn.helped ? 0.6 : (turn.score ?? 0)), 0);
     const score = learner.length > 0 ? Math.round((100 * total) / learner.length) : 0;
+    activity.finish({
+      answers: learner.length,
+      mistakes: learner.filter((turn) => !turn.helped && (turn.score ?? 0) < 0.5).length,
+    });
     const lang = scenario.lang;
     void (async () => {
       await finishActivity(db(), {

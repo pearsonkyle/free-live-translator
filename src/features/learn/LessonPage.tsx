@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type JSX } from 'react';
 import { Link, useParams } from 'react-router';
 import { useSettings } from '../../app/settings';
 import { db } from '../../data/db';
+import { outcomeTally } from '../../data/activity';
 import { activitySeconds, finishActivity } from '../../data/lessons';
 import {
   cardKey,
@@ -22,6 +23,7 @@ import {
 } from '../../engines/lesson/run';
 import { clock } from '../../lib/clock';
 import { PageHeader } from '../../design/controls';
+import { useActivity } from '../activity/useActivity';
 import { useVoice } from '../words/voiceContext';
 import { COURSE } from './courseData';
 import { useLearnMessages } from './messages';
@@ -122,6 +124,7 @@ function LessonRun({ place }: { place: LessonPlace }): JSX.Element {
   const [exercises, setExercises] = useState(place.lesson.exercises);
   const startedAt = useRef(clock.now());
   const saving = useRef(false);
+  const activity = useActivity('lesson', place.lesson.id);
   const pool = useMemo(
     () => wordPool(COURSE, place.lesson.lang, words, unit),
     [place.lesson.lang, words, unit],
@@ -157,6 +160,7 @@ function LessonRun({ place }: { place: LessonPlace }): JSX.Element {
     const now = clock.now();
     const score = scoreOf(first);
     const xp = lessonXp(first);
+    activity.finish(outcomeTally(first));
     void finishActivity(db(), {
       id: progressId.lesson(place.lesson.id),
       kind: 'lesson',

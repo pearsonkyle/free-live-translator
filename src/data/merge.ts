@@ -4,7 +4,16 @@ import { KEY_OF, TABLES, type TableName, type TableRows } from './db';
 export type Tables = { [T in TableName]: TableRows[T][] };
 
 export function emptyTables(): Tables {
-  return { cards: [], logs: [], words: [], progress: [], stats: [], meta: [], media: [] };
+  return {
+    cards: [],
+    logs: [],
+    words: [],
+    progress: [],
+    stats: [],
+    meta: [],
+    media: [],
+    activity: [],
+  };
 }
 
 function keyOf<T extends TableName>(table: T, row: TableRows[T]): string {

@@ -204,7 +204,7 @@ const en: LearnMessages = {
   },
   onboarding: {
     title: 'Welcome',
-    lead: 'A few quick questions so that the app fits you. You can change every answer later in Me.',
+    lead: 'A few quick questions so that the app fits you. You can change every answer later in Me → Settings.',
     step: (n, total) => `Step ${String(n)} of ${String(total)}`,
     who: 'What matters most to you?',
     personas: {
@@ -418,7 +418,7 @@ const zhHans: LearnMessages = {
   },
   onboarding: {
     title: '欢迎',
-    lead: '回答几个简单的问题，让应用更适合你。所有答案之后都能在“我的”里更改。',
+    lead: '回答几个简单的问题，让应用更适合你。所有答案之后都能在“我的 → 设置”里更改。',
     step: (n, total) => `第 ${String(n)} 步，共 ${String(total)} 步`,
     who: '你最看重什么？',
     personas: {
@@ -605,7 +605,7 @@ const zhHant: LearnMessages = {
   },
   onboarding: {
     title: '歡迎',
-    lead: '回答幾個簡單的問題，讓應用程式更適合你。所有答案之後都能在「我的」裏更改。',
+    lead: '回答幾個簡單的問題，讓應用程式更適合你。所有答案之後都能在「我的 → 設定」裡更改。',
     step: (n, total) => `第 ${String(n)} 步，共 ${String(total)} 步`,
     who: '你最看重甚麼？',
     personas: {

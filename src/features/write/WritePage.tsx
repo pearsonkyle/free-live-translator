@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { useSettings } from '../../app/settings';
 import { db } from '../../data/db';
 import { activitySeconds } from '../../data/lessons';
+import { useActivity } from '../activity/useActivity';
 import { saveWriting } from '../../data/writing';
 import { PageHeader, Pills } from '../../design/controls';
 import { XP } from '../../engines/progress/streak';
@@ -34,6 +35,8 @@ export default function WritePage(): JSX.Element {
   const [notice, setNotice] = useState('');
   const [showOrder, setShowOrder] = useState(false);
   const startedAt = useRef(clock.now());
+  const activity = useActivity('write', char);
+  const tally = useRef({ answers: 0, mistakes: 0 });
   const playful = settings.experience === 'playful';
 
   const restart = (next: PadMode = mode): void => {
@@ -46,6 +49,11 @@ export default function WritePage(): JSX.Element {
 
   const onResult = (padResult: PadResult): void => {
     setResult(padResult);
+    tally.current = {
+      answers: tally.current.answers + 1,
+      mistakes: tally.current.mistakes + (padResult.rating === 1 ? 1 : 0),
+    };
+    activity.finish(tally.current);
     const now = clock.now();
     void saveWriting(db(), {
       char,

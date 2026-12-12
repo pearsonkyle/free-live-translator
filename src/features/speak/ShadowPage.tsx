@@ -4,6 +4,7 @@ import type { LessonLang } from '../../content/course';
 import { db } from '../../data/db';
 import { saveDrill } from '../../data/drills';
 import { activitySeconds } from '../../data/lessons';
+import { useActivity } from '../activity/useActivity';
 import { PageHeader, Pills } from '../../design/controls';
 import { compareSpeech, speechChars, type ShadowResult } from '../../engines/align/align';
 import { XP } from '../../engines/progress/streak';
@@ -49,6 +50,8 @@ export default function ShadowPage(): JSX.Element {
   const attempt = useRef(0);
   const rewarded = useRef(new Set<string>());
   const startedAt = useRef(clock.now());
+  const activity = useActivity('speak', '');
+  const tally = useRef({ answers: 0, mistakes: 0 });
   const playful = settings.experience === 'playful';
 
   const clear = (): void => {
@@ -97,6 +100,11 @@ export default function ShadowPage(): JSX.Element {
           setResult({ heard, shadow });
           const now = clock.now();
           const good = shadow.score >= GOOD_SCORE && !rewarded.current.has(line.zh);
+          tally.current = {
+            answers: tally.current.answers + 1,
+            mistakes: tally.current.mistakes + (shadow.score >= GOOD_SCORE ? 0 : 1),
+          };
+          activity.finish(tally.current);
           if (good) {
             rewarded.current.add(line.zh);
           }

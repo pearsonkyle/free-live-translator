@@ -140,7 +140,11 @@ function Course(): JSX.Element {
                 </span>
               </span>
               <span className="spacer" />
-              <Link className="btn primary big" to={`/learn/${next.lesson.id}`}>
+              <Link
+                className="btn primary big"
+                to={`/learn/${next.lesson.id}`}
+                state={{ from: 'plan' }}
+              >
                 {started ? t.resume : t.start}
               </Link>
             </div>

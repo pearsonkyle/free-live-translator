@@ -1,9 +1,12 @@
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
 import type { LessonLang } from '../../content/course';
+import { db } from '../../data/db';
 import { PageHeader } from '../../design/controls';
-import { cardKey } from '../../engines/lesson/course';
+import { feedTaste, TASTE_DAYS, type FeedSlot, type Taste } from '../../engines/feed/taste';
+import { cardKey, nextLesson, unitsFor } from '../../engines/lesson/course';
 import { dayKey } from '../../engines/progress/days';
 import { queueCounts } from '../../engines/srs/queue';
 import { CONFUSABLES } from '../../engines/shapes/confusables';
@@ -12,17 +15,20 @@ import { scenesFor, findSceneClip } from '../clips/clipData';
 import { SceneArt } from '../clips/SceneArt';
 import { COURSE, WORDS } from '../learn/courseData';
 import { WordCard, WordPicture } from '../learn/parts';
-import { useLessonText } from '../learn/useLearn';
+import { learnTrack, useLearnProgress, useLessonText } from '../learn/useLearn';
 import { drillQuestions, firstMeaning } from '../lookalikes/drill';
 import { Inbox } from '../review/Inbox';
 import { inboxWords, isSaved, saveWord, unsaveWord, useCards, useSavedWords } from '../words/saved';
 import { displayPinyin } from '../words/reading';
 import { useChars, usePictures, useShapes, valueOf } from '../words/useContent';
-import { feedItems, type FeedItem } from './feedItems';
+import { feedItems, type FeedItem, type FeedWhy } from './feedItems';
 import { useFeedMessages } from './messages';
 import '../../design/learn.css';
 import '../clips/clips.css';
 import './feed.css';
+
+/** Tells the activity log that the learner came from the feed (see useActivity). */
+const FROM_FEED = { from: 'feed' } as const;
 
 type Tab = 'feed' | 'words';
 
@@ -33,16 +39,46 @@ function trackLangs(track: string): readonly LessonLang[] {
   return track === 'cantonese' ? ['zh-HK'] : ['zh-Hans'];
 }
 
-function Card({ kind, children }: { kind: string; children: ReactNode }): JSX.Element {
+function Card({
+  kind,
+  why,
+  children,
+}: {
+  kind: string;
+  /** The "Why this?" line. */
+  why?: string;
+  children: ReactNode;
+}): JSX.Element {
+  const t = useFeedMessages();
   return (
     <article className="feed-card panel">
       <span className="mono-label feed-kind">{kind}</span>
       {children}
+      {why !== undefined && (
+        <details className="feed-why">
+          <summary>{t.whyTitle}</summary>
+          <p className="muted small">{why}</p>
+        </details>
+      )}
     </article>
   );
 }
 
-function ClipItem({ id }: { id: string }): JSX.Element | null {
+/** The reason a card is in the feed, in words. */
+function whyText(
+  t: ReturnType<typeof useFeedMessages>,
+  why: FeedWhy,
+  slot: FeedSlot,
+  taste: Taste | null,
+): string {
+  const lean = taste?.[slot];
+  if (why === 'liked' && lean) {
+    return t.why.liked(t.why.things[slot], lean.finished, lean.opened);
+  }
+  return why === 'explore' ? t.why.explore : t.why.mix;
+}
+
+function ClipItem({ id, why }: { id: string; why: string }): JSX.Element | null {
   const t = useFeedMessages();
   const clip = findSceneClip(id);
   const lesson = useLessonText(clip?.lang ?? 'zh-Hans');
@@ -51,7 +87,7 @@ function ClipItem({ id }: { id: string }): JSX.Element | null {
   }
   const first = clip.lines[0];
   return (
-    <Card kind={t.kinds.clip}>
+    <Card kind={t.kinds.clip} why={why}>
       <SceneArt
         scene={clip.source.scene}
         speakers={clip.source.speakers}
@@ -71,14 +107,14 @@ function ClipItem({ id }: { id: string }): JSX.Element | null {
           <span className="muted small">{first.en}</span>
         </p>
       )}
-      <Link className="btn primary" to={`/clips/${clip.id}`}>
+      <Link className="btn primary" to={`/clips/${clip.id}`} state={FROM_FEED}>
         {t.watch}
       </Link>
     </Card>
   );
 }
 
-function WordItem({ id }: { id: string }): JSX.Element | null {
+function WordItem({ id, why }: { id: string; why: string }): JSX.Element | null {
   const t = useFeedMessages();
   const ref = WORDS.get(id);
   const lesson = useLessonText(ref?.lang ?? 'zh-Hans');
@@ -90,7 +126,7 @@ function WordItem({ id }: { id: string }): JSX.Element | null {
   const written = lesson.written(ref.word);
   const isWordSaved = isSaved(saved?.get(key));
   return (
-    <Card kind={t.kinds.word}>
+    <Card kind={t.kinds.word} why={why}>
       <WordCard word={ref.word} lesson={lesson} />
       <button
         type="button"
@@ -124,16 +160,18 @@ function LookAlikeItem({
   options,
   meaning,
   lang,
+  why,
 }: {
   answer: string;
   options: readonly string[];
   meaning: string;
   lang: string;
+  why: string;
 }): JSX.Element {
   const t = useFeedMessages();
   const [picked, setPicked] = useState<string | null>(null);
   return (
-    <Card kind={t.kinds.lookalike}>
+    <Card kind={t.kinds.lookalike} why={why}>
       <h2 className="feed-title">{t.which(meaning)}</h2>
       <div className="feed-options" role="group" aria-label={t.which(meaning)}>
         {options.map((char) => (
@@ -163,7 +201,7 @@ function LookAlikeItem({
         {picked === null ? '' : picked === answer ? t.right : t.wrong(answer)}
       </p>
       {picked !== null && (
-        <Link className="btn ghost" to="/practice/lookalikes">
+        <Link className="btn ghost" to="/practice/lookalikes" state={FROM_FEED}>
           {t.practice}
         </Link>
       )}
@@ -171,7 +209,7 @@ function LookAlikeItem({
   );
 }
 
-function StoryItem({ id }: { id: string }): JSX.Element | null {
+function StoryItem({ id, why }: { id: string; why: string }): JSX.Element | null {
   const t = useFeedMessages();
   const story = COURSE.stories.find((one) => one.id === id);
   const lesson = useLessonText(story?.lang ?? 'zh-Hans');
@@ -180,7 +218,7 @@ function StoryItem({ id }: { id: string }): JSX.Element | null {
   }
   const first = story.lines[0];
   return (
-    <Card kind={t.kinds.story}>
+    <Card kind={t.kinds.story} why={why}>
       <div className="row">
         <WordPicture word={{ word: story.picture, gloss: story.title }} size={64} />
         <h2 className="feed-title">
@@ -198,7 +236,7 @@ function StoryItem({ id }: { id: string }): JSX.Element | null {
           <span className="muted small">{first.en}</span>
         </p>
       )}
-      <Link className="btn primary" to={`/learn/story/${story.id}`}>
+      <Link className="btn primary" to={`/learn/story/${story.id}`} state={FROM_FEED}>
         {t.read}
       </Link>
     </Card>
@@ -209,21 +247,25 @@ function FeedEntry({
   item,
   meaning,
   lang,
+  taste,
+  next,
   onMyWords,
 }: {
   item: FeedItem;
   meaning: (char: string) => string;
   lang: string;
+  taste: Taste | null;
+  next: NextCard | null;
   onMyWords: () => void;
 }): JSX.Element | null {
   const t = useFeedMessages();
   switch (item.kind) {
     case 'clip':
-      return <ClipItem id={item.id} />;
+      return <ClipItem id={item.id} why={whyText(t, item.why, 'clip', taste)} />;
     case 'word':
-      return <WordItem id={item.id} />;
+      return <WordItem id={item.id} why={whyText(t, item.why, 'word', taste)} />;
     case 'story':
-      return <StoryItem id={item.id} />;
+      return <StoryItem id={item.id} why={whyText(t, item.why, 'story', taste)} />;
     case 'lookalike':
       return (
         <LookAlikeItem
@@ -231,13 +273,24 @@ function FeedEntry({
           options={item.options}
           meaning={meaning(item.answer)}
           lang={lang}
+          why={whyText(t, item.why, 'lookalike', taste)}
         />
       );
+    case 'next':
+      return next ? (
+        <Card kind={t.kinds.next} why={t.why.next}>
+          <h2 className="feed-title">{next.title}</h2>
+          <p className="muted small">{next.detail}</p>
+          <Link className="btn primary" to={`/learn/${next.id}`} state={FROM_FEED}>
+            {t.startLesson}
+          </Link>
+        </Card>
+      ) : null;
     case 'review':
       return (
         <Card kind={t.kinds.review}>
           <h2 className="feed-title">{t.due(item.count)}</h2>
-          <Link className="btn primary" to="/review">
+          <Link className="btn primary" to="/review" state={FROM_FEED}>
             {t.reviewNow}
           </Link>
         </Card>
@@ -252,6 +305,29 @@ function FeedEntry({
         </Card>
       );
   }
+}
+
+interface NextCard {
+  id: string;
+  title: string;
+  detail: string;
+}
+
+/**
+ * What the learner leans towards, from the activity before today, so the
+ * feed keeps one order all day and changes overnight.
+ */
+function useTaste(): Taste | null {
+  const [dayStart] = useState(() => new Date(clock.now()).setHours(0, 0, 0, 0));
+  const visits = useLiveQuery(
+    () =>
+      db()
+        .activity.where('startedAt')
+        .between(dayStart - TASTE_DAYS * 86_400_000, dayStart)
+        .toArray(),
+    [dayStart],
+  );
+  return useMemo(() => (visits ? feedTaste(visits, dayStart) : null), [visits, dayStart]);
 }
 
 /** Adds a page when the end of the feed comes into view, where the browser can tell. */
@@ -303,6 +379,21 @@ export default function FeedPage(): JSX.Element {
   const mainLang = langs[0] ?? 'zh-Hans';
   const inbox = inboxWords(saved).length;
   const [seed] = useState(() => dayKey(clock.now()));
+  const taste = useTaste();
+  const progress = useLearnProgress();
+  const track = learnTrack(settings.track);
+  const nextPlace = useMemo(
+    () =>
+      progress.ready ? nextLesson(unitsFor(COURSE, track), progress.done, progress.start) : null,
+    [progress.ready, progress.done, progress.start, track],
+  );
+  const next: NextCard | null = nextPlace
+    ? {
+        id: nextPlace.lesson.id,
+        title: nextPlace.lesson.title,
+        detail: `${nextPlace.unit.label} · ${nextPlace.unit.title}`,
+      }
+    : null;
 
   const due = useMemo(() => {
     if (!cards) {
@@ -368,11 +459,13 @@ export default function FeedPage(): JSX.Element {
           lookalikes,
           due,
           inbox,
+          next: next?.id ?? null,
+          taste,
           seed,
         },
         pages,
       ),
-    [settings.track, words, langs, lookalikes, due, inbox, seed, pages],
+    [settings.track, words, langs, lookalikes, due, inbox, next?.id, taste, seed, pages],
   );
 
   const more = (): void => {
@@ -428,6 +521,8 @@ export default function FeedPage(): JSX.Element {
               item={item}
               meaning={meaning}
               lang={charLang}
+              taste={taste}
+              next={next}
               onMyWords={() => {
                 setTab('words');
               }}

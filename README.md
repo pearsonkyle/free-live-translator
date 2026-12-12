@@ -151,7 +151,7 @@ Since version 0.25 there are clips and the **For you** tab:
   a translation of each line; a `.srt` or `.vtt` file skips the listening.
   Long files become study parts of two to three minutes. The transcript is
   kept; the file too, if you choose. Phones take files of up to 20 minutes.
-- **Online video** (off unless you turn it on in **Me**): study a YouTube or
+- **Online video** (off unless you turn it on in **Me → Settings**): study a YouTube or
   Bilibili video line by line with its subtitles, or by listening along as it
   plays. The video loads from that site only after you agree, each time.
 - **For you**: a scroll of scenes, picture words, look-alike quizzes and
@@ -181,13 +181,32 @@ in two columns:
 - **The voice, drawn**: each line is shown as a waveform that fills in as it
   is spoken, coloured by tone, with the pinyin of each syllable under it, so
   you can see the shape of what you hear. While you answer it shows your own
-  voice. Nothing moves until something is said; you can turn it off in **Me**.
+  voice. Nothing moves until something is said; you can turn it off in **Me →
+  Settings**.
 - **Achievements** (Me → Achievements): badges for words known, units and
   tests finished, good tone and writing scores, conversations and days
   studied. They are worked out from your progress by fixed rules; each one
   not yet earned says how to earn it and links there. They show only on the
   screen at the end of a lesson (or as a quiet line in Classic), never in the
   middle of one, with no pop-ups, sounds, streak warnings or leaderboards.
+
+Since version 0.29 **Me** is a profile with its own **Settings** page, and the
+app shows you your own habits:
+
+- **Your habits** (Me → Your habits): when you study (weekday by hour), how
+  long a study day is, how you come back after a break, what you open and what
+  you finish, how often you are right first time and how many new words you
+  meet per hour, week by week. Every chart has a table under it.
+- **One estimate, with its formula**: the chance you study tomorrow, from your
+  own last 60 days, shown as (followed + 1) ÷ (similar + 2). Beside it, how
+  other learning apps use what they know about you, and what this one keeps,
+  where, and how to delete it. **Delete my activity history** takes two taps.
+- **A feed that follows you**: For you leans towards the kinds of thing you
+  finish, keeps two cards in ten for what you do less, starts with your next
+  lesson, and each card says **Why this?**. It changes once a day.
+- **Settings**: appearance, learning (now with the daily limit of new review
+  cards and status underlines), voice and speech, offline, your data and the
+  interface language, in two columns on a computer.
 
 What you say is understood on the device and never leaves it. See the
 [plan and designs](docs/learning/README.md).

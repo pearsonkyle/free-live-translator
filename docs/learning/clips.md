@@ -150,3 +150,7 @@ to review with one tap.
 
 A vertical, snap-scrolling feed that mixes scene clips, picture word cards, look-alike quizzes and
 due review cards. Each item is short and self-contained; nothing autoplays.
+
+Since 0.29 the mix leans towards what the learner finishes, keeps two places in ten for what they
+do least, starts with the next lesson and says on each card why it is there. See
+[habits](habits.md#the-personalised-feed).

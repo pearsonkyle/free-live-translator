@@ -28,6 +28,8 @@ export const ROUTES = [
   ['talk-cafe', 'talk/cafe'],
   ['me', 'me'],
   ['achievements', 'me/achievements'],
+  ['habits', 'me/habits'],
+  ['settings', 'me/settings'],
   ['offline', 'me/offline'],
   ['transfer', 'me/transfer'],
   ['about', 'about'],
@@ -109,8 +111,43 @@ export async function seedRows() {
     savedAt: now - i * DAY,
     updatedAt: now - i * DAY,
   }));
+  // Answers at a few usual times of day, with an "Again" now and then.
+  const logs = stats.flatMap((day, d) =>
+    Array.from({ length: 12 }, (_, i) => {
+      const at = Date.parse(`${day.day}T00:00:00`) + ([8, 12, 21][i % 3] * 60 + i * 3) * 60_000;
+      const card = cards[(d * 12 + i) % cards.length];
+      return {
+        id: `seed-${day.day}-${String(i)}`,
+        cardId: card.id,
+        rating: (d + i) % 6 === 0 ? 1 : 3,
+        reviewedAt: at,
+        source: 'review',
+        state: i < 2 ? 0 : 2,
+        updatedAt: at,
+      };
+    }),
+  );
+  const kinds = ['lesson', 'review', 'clip', 'lesson', 'story', 'drill', 'tones', 'scenario'];
+  const activity = Array.from({ length: 30 }, (_, i) => {
+    const kind = kinds[i % kinds.length];
+    const startedAt = now - (i + 1) * 0.7 * DAY;
+    return {
+      id: `${String(startedAt)}:${kind}:seed${String(i)}`,
+      kind,
+      ref: `seed${String(i)}`,
+      startedAt,
+      seconds: 120 + (i % 5) * 90,
+      finished: i % 4 !== 1,
+      entry: i % 3 === 0 ? 'feed' : 'link',
+      answers: 10,
+      mistakes: i % 3,
+      updatedAt: startedAt,
+    };
+  });
   return {
     cards,
+    logs,
+    activity,
     progress,
     stats,
     words: saved,

@@ -88,6 +88,30 @@ const rowSchemas = {
     createdAt: z.number(),
     ...updated,
   }),
+  activity: z.looseObject({
+    id: z.string(),
+    kind: z.enum([
+      'lesson',
+      'story',
+      'test',
+      'review',
+      'clip',
+      'scenario',
+      'drill',
+      'tones',
+      'speak',
+      'write',
+      'reader',
+    ]),
+    ref: z.string(),
+    startedAt: z.number(),
+    seconds: z.number(),
+    finished: z.boolean(),
+    entry: z.enum(['tab', 'link', 'feed', 'plan', 'assistant']),
+    answers: z.number(),
+    mistakes: z.number(),
+    ...updated,
+  }),
 } satisfies Record<TableName, z.ZodType>;
 
 export const backupSchema = z.object({
@@ -104,6 +128,7 @@ export const backupSchema = z.object({
     stats: z.array(rowSchemas.stats).default([]),
     meta: z.array(rowSchemas.meta).default([]),
     media: z.array(rowSchemas.media).default([]),
+    activity: z.array(rowSchemas.activity).default([]),
   }),
 });
 

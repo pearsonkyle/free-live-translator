@@ -35,6 +35,8 @@ const OnlinePage = lazy(() => import('../features/clips/online/OnlinePage'));
 const TalkListPage = lazy(() => import('../features/talk/TalkListPage'));
 const TalkPage = lazy(() => import('../features/talk/TalkPage'));
 const AchievementsPage = lazy(() => import('../features/achievements/AchievementsPage'));
+const HabitsPage = lazy(() => import('../features/habits/HabitsPage'));
+const SettingsPage = lazy(() => import('../features/me/SettingsPage'));
 
 /** The saved choice, else the browser's own language. */
 function initialLocale(): Locale {
@@ -258,6 +260,22 @@ export function App(): JSX.Element {
               element={
                 <Lazy>
                   <AchievementsPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="me/settings"
+              element={
+                <Lazy>
+                  <SettingsPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="me/habits"
+              element={
+                <Lazy>
+                  <HabitsPage />
                 </Lazy>
               }
             />

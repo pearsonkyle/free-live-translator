@@ -638,3 +638,132 @@
 .write-card {
   align-items: stretch;
 }
+
+/* Your habits (/me/habits) */
+
+.columns .bar {
+  fill: var(--c-learning);
+}
+
+.column {
+  outline: none;
+}
+
+.column.pointed .bar,
+.column:focus-visible .bar {
+  opacity: 0.75;
+}
+
+.column:focus-visible rect {
+  stroke: var(--c-link);
+  stroke-width: 2;
+}
+
+.chart-missing {
+  stroke: var(--c-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.finish-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.finish-bars li {
+  display: grid;
+  grid-template-columns: minmax(5.5em, auto) minmax(0, 1fr);
+  grid-template-areas:
+    'label track'
+    '. detail';
+  align-items: center;
+  gap: 2px 12px;
+}
+
+.finish-label {
+  grid-area: label;
+  font-weight: 600;
+}
+
+.finish-track {
+  grid-area: track;
+  display: block;
+  min-width: 0;
+}
+
+/* What was opened, as a pale bar; what was finished, as the solid start of it. */
+.finish-track > span {
+  display: block;
+  height: 10px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--c-learning) 22%, var(--c-surface));
+  overflow: hidden;
+}
+
+.finish-track i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--c-learning);
+}
+
+.finish-detail {
+  grid-area: detail;
+  font-size: 0.8rem;
+  color: var(--c-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.tomorrow-value {
+  margin: 0;
+  font-size: clamp(2rem, 1.6rem + 1.5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.formula {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--c-track);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.habits-page h3.field-label {
+  margin: 4px 0 0;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kept-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kept-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.kept-list li:first-child {
+  padding-top: 0;
+}

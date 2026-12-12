@@ -154,7 +154,7 @@
 
 /* On big screens the picture grows with the window instead of staying laptop-sized. */
 @media (min-width: 1600px) {
-  .page.clip-page {
+  .page.clip-page:not(.narrow) {
     max-width: 1680px;
   }
 }
@@ -550,4 +550,17 @@
 .input.grow {
   flex: 1;
   min-width: 0;
+}
+
+/* Online video, while it is off: the three steps it takes. */
+.online-how {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 2.2em;
+}
+
+.online-how li {
+  max-width: 62ch;
 }

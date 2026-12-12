@@ -76,6 +76,9 @@ export interface ClipMessages {
     title: string;
     off: string;
     turnOn: string;
+    howTitle: string;
+    how: [string, string, string];
+    meanwhile: string;
     badge: (site: string) => string;
     consent: (host: string) => string;
     isolated: (site: string) => string;
@@ -181,6 +184,13 @@ const en: ClipMessages = {
     title: 'Online video',
     off: 'Online video is off. Turning it on lets you study YouTube and Bilibili videos; they come from those sites, not this one.',
     turnOn: 'Allow online video',
+    howTitle: 'How it works',
+    how: [
+      'Paste a YouTube or Bilibili link.',
+      'The video loads from that site only after you agree, each time.',
+      'Study it line by line with a subtitle file (.srt or .vtt), or let the speech recogniser listen along as it plays.',
+    ],
+    meanwhile: 'The drawn scenes and your own video and audio files work without it, offline.',
     badge: (site) => `Online · contacts ${site}`,
     consent: (host) =>
       `The video loads from ${host}, which then knows your address and what you watch. Nothing else leaves this device.`,
@@ -191,7 +201,7 @@ const en: ClipMessages = {
     listeningNow: 'Listening. New lines appear as they are heard.',
     listenFailed: 'Listening stopped. The microphone may be in use or not allowed.',
     loadingListener: (percent) => `Loading the speech recogniser… ${String(percent)}%`,
-    allowedHere: 'Online video is allowed on this device. You can turn it off on the Me page.',
+    allowedHere: 'Online video is allowed on this device. You can turn it off in Me → Settings.',
     agree: 'Load the video',
     link: 'Video link',
     linkLabel: 'A YouTube or Bilibili link',
@@ -283,6 +293,13 @@ const zhHans: ClipMessages = {
     title: '在线视频',
     off: '在线视频已关闭。打开后可以学习 YouTube 和哔哩哔哩的视频；视频来自那些网站，不是本网站。',
     turnOn: '允许在线视频',
+    howTitle: '怎样使用',
+    how: [
+      '粘贴 YouTube 或哔哩哔哩的链接。',
+      '每次都要你同意后，视频才会从那个网站加载。',
+      '用字幕文件（.srt 或 .vtt）逐句学习，或者在播放时让语音识别跟着听。',
+    ],
+    meanwhile: '不打开它，手绘场景和你自己的视频、音频文件也都能离线使用。',
     badge: (site) => `在线 · 会连接 ${site}`,
     consent: (host) =>
       `视频从 ${host} 加载，它会知道你的地址和你看的内容。其他内容不会离开这台设备。`,
@@ -293,7 +310,7 @@ const zhHans: ClipMessages = {
     listeningNow: '正在听写，听到的新句子会出现在这里。',
     listenFailed: '听写停止了。麦克风可能正被占用或没有获得允许。',
     loadingListener: (percent) => `正在加载语音识别……${String(percent)}%`,
-    allowedHere: '这台设备允许在线视频。你可以在“我”页面关闭。',
+    allowedHere: '这台设备允许在线视频。你可以在“我的 → 设置”里关闭。',
     agree: '加载视频',
     link: '视频链接',
     linkLabel: 'YouTube 或哔哩哔哩链接',
@@ -384,6 +401,13 @@ const zhHant: ClipMessages = {
     title: '網上影片',
     off: '網上影片已關閉。打開後可以學習 YouTube 和嗶哩嗶哩的影片；影片來自那些網站，不是本網站。',
     turnOn: '允許網上影片',
+    howTitle: '怎樣使用',
+    how: [
+      '貼上 YouTube 或嗶哩嗶哩的連結。',
+      '每次都要你同意後，影片才會從那個網站載入。',
+      '用字幕檔案（.srt 或 .vtt）逐句學習，或者在播放時讓語音辨識跟著聽。',
+    ],
+    meanwhile: '不打開它，手繪場景和你自己的影片、音訊檔案也都能離線使用。',
     badge: (site) => `網上 · 會連接 ${site}`,
     consent: (host) =>
       `影片從 ${host} 載入，它會知道你的地址和你看的內容。其他內容不會離開這部裝置。`,
@@ -394,7 +418,7 @@ const zhHant: ClipMessages = {
     listeningNow: '正在聽寫，聽到的新句子會出現在這裏。',
     listenFailed: '聽寫停止了。咪高峰可能正被佔用或沒有獲得允許。',
     loadingListener: (percent) => `正在載入語音識別……${String(percent)}%`,
-    allowedHere: '這部裝置允許網上影片。你可以在「我」頁面關閉。',
+    allowedHere: '這部裝置允許網上影片。你可以在「我的 → 設定」裡關閉。',
     agree: '載入影片',
     link: '影片連結',
     linkLabel: 'YouTube 或嗶哩嗶哩連結',

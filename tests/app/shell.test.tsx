@@ -77,10 +77,10 @@ describe('app shell', () => {
   });
 });
 
-describe('Me page', () => {
+describe('Settings', () => {
   it('changes and remembers the theme and comfort settings', async () => {
     const user = userEvent.setup();
-    renderApp('/me');
+    renderApp('/me/settings');
     const themes = await screen.findByRole('group', { name: 'Colour theme' });
     expect(within(themes).getByRole('button', { name: 'Paper' })).toHaveAttribute(
       'aria-pressed',
@@ -106,8 +106,8 @@ describe('Me page', () => {
 
   it('shows the reading preview the way the settings ask', async () => {
     const user = userEvent.setup();
-    renderApp('/me');
-    await screen.findByRole('heading', { level: 1, name: 'Me' });
+    renderApp('/me/settings');
+    await screen.findByRole('heading', { level: 1, name: 'Settings' });
     expect(screen.getByText('gōng')).toBeVisible();
     expect(screen.getByText('工').closest('ruby')).toHaveClass('t1');
 
@@ -124,7 +124,7 @@ describe('Me page', () => {
 
   it('hides the daily goal in the classic style', async () => {
     const user = userEvent.setup();
-    renderApp('/me');
+    renderApp('/me/settings');
     await screen.findByRole('group', { name: 'Daily goal' });
     await user.click(
       within(screen.getByRole('group', { name: 'Style' })).getByRole('button', { name: 'Classic' }),
@@ -134,10 +134,10 @@ describe('Me page', () => {
 
   it('switches the interface language for the whole app', async () => {
     const user = userEvent.setup();
-    renderApp('/me');
+    renderApp('/me/settings');
     const language = await screen.findByRole('group', { name: 'Interface language' });
     await user.click(within(language).getByRole('button', { name: '繁體中文' }));
-    expect(screen.getByRole('heading', { level: 1, name: '我的' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: '設定' })).toBeInTheDocument();
     expect(
       within(screen.getByRole('navigation', { name: '主選單' })).getByRole('link', {
         name: '溫習',

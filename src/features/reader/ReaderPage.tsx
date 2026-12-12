@@ -11,6 +11,7 @@ import { useWordStatuses } from '../words/saved';
 import { useDictionary, valueOf } from '../words/useContent';
 import { useVoice, type ChineseVoice } from '../words/voiceContext';
 import { useWords } from '../words/wordsContext';
+import { useActivity } from '../activity/useActivity';
 import { paragraphsOf, suggestWords } from './analyse';
 import { textOfFile } from './textFile';
 
@@ -58,6 +59,8 @@ export default function ReaderPage(): JSX.Element {
   const words = useWords();
   const voice = useVoice();
   const fileId = useId();
+  // Reading has no end; the log keeps how long the text was open.
+  useActivity('reader', '');
   const textId = useId();
 
   const paragraphs = useMemo(() => paragraphsOf(text), [text]);

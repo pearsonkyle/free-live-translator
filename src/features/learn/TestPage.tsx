@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { useSettings } from '../../app/settings';
 import type { LevelTest } from '../../content/course';
 import { db } from '../../data/db';
+import { outcomeTally } from '../../data/activity';
 import { activitySeconds, finishActivity } from '../../data/lessons';
 import { PageHeader } from '../../design/controls';
 import { findTest, progressId, wordPool } from '../../engines/lesson/course';
@@ -10,6 +11,7 @@ import type { Outcome } from '../../engines/lesson/run';
 import { testItems, testResult, type TestResult } from '../../engines/lesson/test';
 import { XP } from '../../engines/progress/streak';
 import { clock } from '../../lib/clock';
+import { useActivity } from '../activity/useActivity';
 import { useVoice } from '../words/voiceContext';
 import { COURSE } from './courseData';
 import { useLearnMessages } from './messages';
@@ -29,6 +31,7 @@ function TestRun({ test }: { test: LevelTest }): JSX.Element {
   const canListen = voice.canSpeak(lesson.voice);
   const [stage, setStage] = useState<Stage>({ kind: 'intro' });
   const startedAt = useRef(clock.now());
+  const activity = useActivity('test', test.id);
   const { exercises, sectionOf } = useMemo(() => testItems(test, canListen), [test, canListen]);
   const pool = useMemo(() => wordPool(COURSE, test.lang, [], null), [test.lang]);
   const hasListening = test.sections.some((section) => section.id === 'listening');
@@ -38,6 +41,7 @@ function TestRun({ test }: { test: LevelTest }): JSX.Element {
     const result = testResult(test, sectionOf, first);
     const now = clock.now();
     setStage({ kind: 'done', result });
+    activity.finish(outcomeTally(first));
     void finishActivity(db(), {
       id: progressId.test(test.id),
       kind: 'test',

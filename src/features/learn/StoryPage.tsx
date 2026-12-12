@@ -3,12 +3,14 @@ import { Link, useParams } from 'react-router';
 import { useSettings } from '../../app/settings';
 import type { Exercise, Story } from '../../content/course';
 import { db } from '../../data/db';
+import { outcomeTally } from '../../data/activity';
 import { activitySeconds, finishActivity } from '../../data/lessons';
 import { PageHeader, Pills } from '../../design/controls';
 import { findStory, progressId, wordPool } from '../../engines/lesson/course';
 import { score as scoreOf, type Outcome } from '../../engines/lesson/run';
 import { XP } from '../../engines/progress/streak';
 import { clock } from '../../lib/clock';
+import { useActivity } from '../activity/useActivity';
 import { useVoice } from '../words/voiceContext';
 import { COURSE } from './courseData';
 import { useLearnMessages } from './messages';
@@ -36,6 +38,7 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
   const startedAt = useRef(clock.now());
   const canSpeak = voice.canSpeak(lesson.voice);
   const source = `story:${story.id}`;
+  const activity = useActivity('story', story.id);
 
   const exercises = useMemo<Exercise[]>(
     () => story.questions.map((question) => ({ type: 'choice', ...question })),
@@ -74,6 +77,7 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
     const right = first.filter((outcome) => outcome === 'right').length;
     const now = clock.now();
     setStage({ kind: 'done', right });
+    activity.finish(outcomeTally(first));
     void finishActivity(db(), {
       id: progressId.story(story.id),
       kind: 'story',

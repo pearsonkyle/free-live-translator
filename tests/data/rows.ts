@@ -1,4 +1,10 @@
-import type { CardRow, DayStatsRow, ReviewLogRow, SavedWordRow } from '../../src/data/db';
+import type {
+  ActivityRow,
+  CardRow,
+  DayStatsRow,
+  ReviewLogRow,
+  SavedWordRow,
+} from '../../src/data/db';
 
 export function card(word: string, updatedAt: number, patch: Partial<CardRow> = {}): CardRow {
   return {
@@ -49,6 +55,24 @@ export function word(
     status: 'inbox',
     savedAt: updatedAt,
     updatedAt,
+    ...patch,
+  };
+}
+
+export function activity(startedAt: number, patch: Partial<ActivityRow> = {}): ActivityRow {
+  const kind = patch.kind ?? 'lesson';
+  const ref = patch.ref ?? 'hsk1-u1-l1';
+  return {
+    id: `${String(startedAt)}:${kind}:${ref}`,
+    kind,
+    ref,
+    startedAt,
+    seconds: 300,
+    finished: true,
+    entry: 'link',
+    answers: 10,
+    mistakes: 2,
+    updatedAt: startedAt,
     ...patch,
   };
 }

@@ -85,6 +85,27 @@ export interface ShellMessages {
     about: string;
     aboutDetail: string;
     privacyNote: string;
+    settings: string;
+    settingsDetail: string;
+    settingsLead: string;
+    jump: string;
+    habits: string;
+    habitsDetail: string;
+    learningTrack: (track: string) => string;
+    since: (date: string) => string;
+    notStarted: string;
+    voice: string;
+    voiceRange: string;
+    voiceRangeSet: (low: number, high: number) => string;
+    voiceRangeUnset: string;
+    voiceRangeLink: string;
+    underlines: string;
+    underlinesDetail: string;
+    newPerDay: string;
+    newPerDayDetail: string;
+    offlineSection: string;
+    activity: string;
+    activityDetail: string;
   };
   offline: {
     title: string;
@@ -187,7 +208,7 @@ const en: ShellMessages = {
   },
   me: {
     title: 'Me',
-    lead: 'Your progress, how the app looks, and how you want to learn.',
+    lead: 'Your progress, your habits and your settings.',
     appearance: 'Appearance',
     theme: 'Colour theme',
     auto: 'Auto',
@@ -247,6 +268,28 @@ const en: ShellMessages = {
     about: 'About and principles',
     aboutDetail: 'Free, private, and what we promise',
     privacyNote: 'Everything stays on this device. No account, no ads, no tracking.',
+    settings: 'Settings',
+    settingsDetail: 'Appearance, learning, voice, offline and privacy',
+    settingsLead: 'Changes are saved in this browser as you make them.',
+    jump: 'Go to',
+    habits: 'Your habits',
+    habitsDetail: 'When and how you study, and what the app keeps',
+    learningTrack: (track) => `Learning ${track}`,
+    since: (date) => `Studying since ${date}`,
+    notStarted: 'Your first lesson starts the record.',
+    voice: 'Voice and speech',
+    voiceRange: 'Your speaking range',
+    voiceRangeSet: (low, high) =>
+      `${String(low)}–${String(high)} Hz. Pitch charts are drawn to fit it.`,
+    voiceRangeUnset: 'Not measured yet. Measure it on Tones so pitch charts fit your voice.',
+    voiceRangeLink: 'Open Tones',
+    underlines: 'Underline words by how well you know them',
+    underlinesDetail: 'In the Reader, clips and lessons: learning or known.',
+    newPerDay: 'New review cards a day',
+    newPerDayDetail: 'How many new words review starts each day.',
+    offlineSection: 'Offline',
+    activity: 'Activity history',
+    activityDetail: 'What you opened and finished, kept for Your habits and the feed.',
   },
   offline: {
     title: 'Offline library',
@@ -298,6 +341,7 @@ const en: ShellMessages = {
       stats: 'Study days',
       meta: 'Rewards and details',
       media: 'Media transcripts',
+      activity: 'Activity history',
     },
     saveTitle: 'Save a backup',
     saveDetail: 'One small file with your cards, progress, saved words and settings.',
@@ -407,7 +451,7 @@ const zhHans: ShellMessages = {
   },
   me: {
     title: '我的',
-    lead: '你的进度、界面外观，以及你想要的学习方式。',
+    lead: '你的进度、学习习惯和设置。',
     appearance: '外观',
     theme: '颜色主题',
     auto: '自动',
@@ -467,6 +511,27 @@ const zhHans: ShellMessages = {
     about: '关于与原则',
     aboutDetail: '免费、私密，以及我们的承诺',
     privacyNote: '所有内容都保存在这台设备上。不用注册，没有广告，不做追踪。',
+    settings: '设置',
+    settingsDetail: '外观、学习、语音、离线和隐私',
+    settingsLead: '更改会立即保存在这个浏览器里。',
+    jump: '跳到',
+    habits: '你的学习习惯',
+    habitsDetail: '你什么时候学、怎么学，以及应用保存了什么',
+    learningTrack: (track) => `正在学${track}`,
+    since: (date) => `从 ${date} 开始学习`,
+    notStarted: '完成第一课后就会开始记录。',
+    voice: '语音与说话',
+    voiceRange: '你的音域',
+    voiceRangeSet: (low, high) => `${String(low)}–${String(high)} 赫兹。音高图会按这个范围绘制。`,
+    voiceRangeUnset: '还没有测量。在“声调”页测量后，音高图会配合你的声音。',
+    voiceRangeLink: '打开声调',
+    underlines: '按熟悉程度给词语加下划线',
+    underlinesDetail: '在阅读、短片和课程中标出正在学和已掌握的词。',
+    newPerDay: '每天新复习卡片',
+    newPerDayDetail: '复习每天开始学习多少个新词。',
+    offlineSection: '离线',
+    activity: '活动记录',
+    activityDetail: '你打开和完成了什么，用于“你的学习习惯”和推荐。',
   },
   offline: {
     title: '离线资料库',
@@ -515,6 +580,7 @@ const zhHans: ShellMessages = {
       stats: '学习天数',
       meta: '奖励和其他信息',
       media: '媒体字幕',
+      activity: '活动记录',
     },
     saveTitle: '保存备份',
     saveDetail: '一个小文件，包含你的卡片、进度、收藏的词和设定。',
@@ -592,7 +658,7 @@ const zhHant: ShellMessages = {
   },
   me: {
     title: '我的',
-    lead: '你的進度、介面外觀，以及你想要的學習方式。',
+    lead: '你的進度、學習習慣和設定。',
     appearance: '外觀',
     theme: '顏色主題',
     auto: '自動',
@@ -652,6 +718,27 @@ const zhHant: ShellMessages = {
     about: '關於與原則',
     aboutDetail: '免費、私密，以及我們的承諾',
     privacyNote: '所有內容都儲存在這部裝置上。不用註冊，沒有廣告，不做追蹤。',
+    settings: '設定',
+    settingsDetail: '外觀、學習、語音、離線和私隱',
+    settingsLead: '更改會立即儲存在這個瀏覽器裡。',
+    jump: '跳到',
+    habits: '你的學習習慣',
+    habitsDetail: '你甚麼時候學、怎樣學，以及應用儲存了甚麼',
+    learningTrack: (track) => `正在學${track}`,
+    since: (date) => `從 ${date} 開始學習`,
+    notStarted: '完成第一課後就會開始紀錄。',
+    voice: '語音與說話',
+    voiceRange: '你的音域',
+    voiceRangeSet: (low, high) => `${String(low)}–${String(high)} 赫茲。音高圖會按這個範圍繪製。`,
+    voiceRangeUnset: '還沒有量度。在「聲調」頁量度後，音高圖會配合你的聲音。',
+    voiceRangeLink: '打開聲調',
+    underlines: '按熟悉程度給詞語加底線',
+    underlinesDetail: '在閱讀、短片和課程中標出正在學和已掌握的詞。',
+    newPerDay: '每天新溫習卡',
+    newPerDayDetail: '溫習每天開始學習多少個新詞。',
+    offlineSection: '離線',
+    activity: '活動紀錄',
+    activityDetail: '你打開和完成了甚麼，用於「你的學習習慣」和推介。',
   },
   offline: {
     title: '離線資料庫',
@@ -700,6 +787,7 @@ const zhHant: ShellMessages = {
       stats: '學習日數',
       meta: '獎勵和其他資料',
       media: '媒體字幕',
+      activity: '活動紀錄',
     },
     saveTitle: '儲存備份',
     saveDetail: '一個小檔案，包含你的溫習卡、進度、收藏的詞和設定。',

@@ -4,6 +4,7 @@ import { useSettings } from '../../app/settings';
 import type { Clip, ClipLine } from '../../content/clips';
 import { db } from '../../data/db';
 import { activitySeconds, finishActivity } from '../../data/lessons';
+import { useActivity } from '../activity/useActivity';
 import { XP } from '../../engines/progress/streak';
 import { clock } from '../../lib/clock';
 import { ChineseLine } from '../learn/parts';
@@ -126,6 +127,7 @@ export function ClipPlayer({
   const startedAt = useRef(clock.now());
   const savedProgress = useRef(false);
   const source = `clip:${clip.id}`;
+  const activity = useActivity('clip', clip.id);
   const line: ClipLine | undefined = lines[current];
   /** Set by the first play or move, so a clip is not finished just by opening it. */
   const [touched, setTouched] = useState(false);
@@ -240,6 +242,7 @@ export function ClipPlayer({
       return;
     }
     savedProgress.current = true;
+    activity.finish();
     const now = clock.now();
     void finishActivity(db(), {
       id: clipProgressId(clip.id),
@@ -259,7 +262,7 @@ export function ClipPlayer({
       },
       () => undefined,
     );
-  }, [finished, clip.id, source, settings.dailyGoal]);
+  }, [finished, clip.id, source, settings.dailyGoal, activity]);
 
   const focus = line?.focus;
   const focusRequest =

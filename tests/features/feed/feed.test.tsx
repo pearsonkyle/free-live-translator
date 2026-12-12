@@ -5,6 +5,7 @@ import { feedItems, PAGE_SIZE, type FeedSource } from '../../../src/features/fee
 import { FEED_MESSAGES } from '../../../src/features/feed/messages';
 import { saveWord } from '../../../src/features/words/saved';
 import { renderApp } from '../../app/renderApp';
+import { activity } from '../../data/rows';
 import { learningFixtures } from '../words/learningSetup';
 
 const fixtures = learningFixtures();
@@ -108,6 +109,26 @@ describe('the For you page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Open My words' }));
     const panel = screen.getByRole('tabpanel');
     expect(within(panel).getByText('Clip')).toBeTruthy();
+  });
+
+  it('starts with the next lesson and leans towards what was finished before today', async () => {
+    const yesterday = new Date().setHours(0, 0, 0, 0) - 6 * 3_600_000;
+    await fixtures.database.activity.bulkPut(
+      Array.from({ length: 5 }, (_, i) =>
+        activity(yesterday - i * 60_000, { kind: 'clip', ref: `c${String(i)}`, seconds: 240 }),
+      ),
+    );
+    renderApp('/feed');
+    const start = await screen.findByRole('link', { name: 'Start' });
+    expect(start.getAttribute('href')).toMatch(/^\/learn\//);
+    expect(within(start.closest('article') as HTMLElement).getByText('Next lesson')).toBeTruthy();
+    expect(
+      (await screen.findAllByText(/you finished 5 of the 5 clips and Talk scenes you opened/))
+        .length,
+    ).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Something you do less often/).length).toBeGreaterThan(0);
+    // Every card says why it is there, apart from the review and My words nudges (none here).
+    expect(screen.getAllByText('Why this?').length).toBe(screen.getAllByRole('article').length);
   });
 
   it('follows the Cantonese track', async () => {

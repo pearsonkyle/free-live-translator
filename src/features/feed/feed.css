@@ -102,3 +102,22 @@ html:has(.feed-page) {
   min-height: 1.4em;
   font-weight: 600;
 }
+
+/* "Why this?": one quiet line under a card, opened on tap. */
+.feed-why summary {
+  padding: 12px 0;
+  line-height: 1.5;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--c-link);
+}
+
+.feed-why summary:focus-visible {
+  outline: 3px solid var(--c-link);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.feed-why p {
+  margin: 0;
+}

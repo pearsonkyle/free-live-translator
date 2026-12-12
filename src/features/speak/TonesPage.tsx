@@ -2,6 +2,7 @@ import { useRef, useState, type JSX } from 'react';
 import { useSettings } from '../../app/settings';
 import { db } from '../../data/db';
 import { activitySeconds } from '../../data/lessons';
+import { useActivity } from '../activity/useActivity';
 import { saveToneAttempt } from '../../data/tones';
 import { PageHeader, Pills } from '../../design/controls';
 import { XP } from '../../engines/progress/streak';
@@ -144,6 +145,8 @@ export default function TonesPage(): JSX.Element {
   const [allRight, setAllRight] = useState(0);
   const [notice, setNotice] = useState('');
   const startedAt = useRef(clock.now());
+  const activity = useActivity('tones', system);
+  const tally = useRef({ answers: 0, mistakes: 0 });
   const playful = settings.experience === 'playful';
   const entry = items[at];
   const tones = entry ? tonesToSay(entry, system) : [];
@@ -182,6 +185,11 @@ export default function TonesPage(): JSX.Element {
       if (right) {
         setAllRight((count) => count + 1);
       }
+      tally.current = {
+        answers: tally.current.answers + 1,
+        mistakes: tally.current.mistakes + (right ? 0 : 1),
+      };
+      activity.finish(tally.current);
       const now = clock.now();
       const xp = right ? XP.toneDrill : 0;
       void saveToneAttempt(db(), {
