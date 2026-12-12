@@ -18,7 +18,7 @@ const INSTRUCTIONS = systemPrompt({
  * McpServer would replace with stricter ones of its own. */
 export function mcpServer(workspace: Workspace): Server {
   const server = new Server(
-    { name: 'free-live-translator', version: '0.30.0' },
+    { name: 'free-live-translator', version: '0.31.0' },
     { capabilities: { tools: {} }, instructions: INSTRUCTIONS },
   );
   server.setRequestHandler(ListToolsRequestSchema, () => ({

@@ -30,6 +30,12 @@
   gap: 10px;
 }
 
+/* The title and unit sit beside the mark, not centred between it and the chevron. */
+.plan-lesson > .stack {
+  flex: 1;
+  min-width: 0;
+}
+
 .plan-mark {
   display: inline-grid;
   place-items: center;
@@ -103,4 +109,9 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+}
+
+/* "15 min" stays on one line in a phone's narrow tile. */
+.plan-daily .tile-value {
+  white-space: nowrap;
 }

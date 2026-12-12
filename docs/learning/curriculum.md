@@ -16,15 +16,56 @@ can be added later.
 | F4   | Strokes and radicals      | 8 basic strokes, order rules, 20 core radicals with origins   |
 | F5   | Numbers and money         | 一 to 一万, 两 vs 二, 块/元, prices                           |
 
-**HSK 1** (Mandarin)
+**HSK 1–3** (Mandarin). Each unit's own words are chosen for its theme and grammar; the rest of
+the level's words come in word sets attached to it (below).
 
-| Unit | Title                | Key words and grammar                      |
-| ---- | -------------------- | ------------------------------------------ |
-| U1   | Greetings and names  | 你好 我 你 叫 是 吗 呢 什么 名字           |
-| U2   | People and family    | 的 有 没有 几 个 爸爸 妈妈 朋友            |
-| U3   | Food and drink       | 想 要 吃 喝 茶 咖啡 多少钱 块              |
-| U4   | **At work 工作**     | 工作 公司 老板 同事 上班 下班 忙 电脑 开会 |
-| Test | HSK 1 readiness test | Listening, reading, characters             |
+**HSK 1**
+
+| Unit | Title                     | Grammar                                                                      | Words | Word sets (words) |
+| ---- | ------------------------- | ---------------------------------------------------------------------------- | ----- | ----------------- |
+| U1   | Greetings and names 你好  | Questions with 吗, 呢 and 什么                                               | 18    | 5 (50)            |
+| U2   | People and family 家      | 的: 's and of; 有, 没有 and measure words                                    | 16    | 4 (40)            |
+| U3   | Food and drink 吃         | 想 and 要; Cups of tea                                                       | 15    | 4 (40)            |
+| U4   | At work 工作              | Where you work: 在 + place + 工作; What time? 几点                           | 14    | 4 (40)            |
+| U5   | Time and dates 时间       | Dates go from big to small; Weekdays, with no 是; Time comes before the verb | 29    | 4 (40)            |
+| U6   | Places and 在 在哪儿      | Thing + 在 + place; Place + 有 + thing; Go somewhere to do something         | 31    | 4 (40)            |
+| U7   | Daily routine and 了 一天 | A day in order; 了: the action is done; 没 for 'didn't', and 以前 / 以后     | 29    | 4 (40)            |
+| U8   | Can do: 会, 能, 可以 我会 | 会: skills you have learned; 能: when the situation allows; 可以: may I?     | 27    | 4 (40)            |
+
+**HSK 2**
+
+| Unit | Title                       | Grammar                                                                                                                        | Words | Word sets (words) |
+| ---- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----- | ----------------- |
+| U1   | Have you been? 去过         | Have you ever? V + 过; Never: 没 + V + 过, and 过 or 了; How many times: 次 and 遍                                             | 28    | 5 (50)            |
+| U2   | Comparing 比一比            | A 比 B + adjective; Not as… as: 没有; the same as: 跟…一样; The most: 最, and 更                                               | 29    | 5 (50)            |
+| U3   | Weather and change 天气     | 了 at the end: something has changed; About to happen: 要…了, 快…了; Not any more: 不…了, 没有…了                              | 29    | 5 (50)            |
+| U4   | Sports and how well 运动    | How well: V + 得 + adjective; Asking how well: 得怎么样？ 得…不…？; With an object: 说汉语说得很好                             | 29    | 4 (40)            |
+| U5   | Health and reasons 看病     | Why? Because: 为什么, 因为; Reason and result: 因为…所以…; Giving advice: 应该, 最好, 别                                       | 29    | 5 (51)            |
+| U6   | Shopping for clothes 买衣服 | Measure words: 件, 条, 双, 张, 辆; Trying and choosing: 试试, and 红色的 'the red one'; 有点儿 + adjective, adjective + 一点儿 | 28    | 5 (50)            |
+| U7   | Getting around 坐地铁       | Towards you or away: V + 来/去; Two-part directions: 走进来, 跑出去, 站起来; With a place: 进教室来, 走进教室                  | 30    | 4 (40)            |
+| U8   | Hobbies and how long 爱好   | How long: the time after the verb; Up to now: 已经…了; All along: 一直                                                         | 29    | 5 (50)            |
+| U9   | Describing a scene 照片     | A lasting state: V + 着; What's where: place + V着 + thing; Two things at once: V着 + V                                        | 29    | 5 (50)            |
+| U10  | Plans and contrasts 计划    | Or: 还是 in questions, 或者 in statements; Although…: 虽然…但是/可是; The three de: 的, 地, 得                                 | 28    | 4 (40)            |
+
+**HSK 3**
+
+| Unit | Title                       | Grammar                                                                                               | Words | Word sets (words) |
+| ---- | --------------------------- | ----------------------------------------------------------------------------------------------------- | ----- | ----------------- |
+| U1   | At home 搬家                | Doing something to a thing: 把; 把 needs something after the verb; 没把, 别把, 要把                   | 30    | 6 (60)            |
+| U2   | Mishaps 倒霉                | Things that happened to you: 被; 被 without the doer; 没被, and 叫 or 让 in speech                    | 30    | 6 (59)            |
+| U3   | Getting results 做完了      | Finished and ready: 完, 好; Did it work? 懂, 见, 错, 清楚; Getting there: 到, 会, 住, 干净            | 30    | 6 (60)            |
+| U4   | Can or can't 来得及         | Can or can't: 听得懂, 听不懂; Can't get it: 买不到, 回不去; 不能 or verb + 不 + result?               | 29    | 5 (49)            |
+| U5   | Telling the past 怎么来的   | Focus on the details: 是…的; How, who with, and dropping 是; 不是…的, and where the object goes       | 27    | 6 (60)            |
+| U6   | Changes over time 变化      | More and more: 越来越; The more…, the more…: 越…越…; Talking about change: 变, 变化, 习惯             | 29    | 6 (59)            |
+| U7   | Early or late 就和才        | As soon as: 一…就…; 就: early, quick or easy; 才: late, slow or hard                                  | 27    | 6 (60)            |
+| U8   | If and only if 条件         | As long as: 只要…就…; If: 如果 / 要是…(的话)，就…; Only if: 只有…才…                                  | 29    | 5 (50)            |
+| U9   | Even and besides 连和除了   | Even: 连…都 / 也…; Besides: 除了…以外，还 / 也…; Except: 除了…以外，都…                               | 30    | 6 (59)            |
+| U10  | Not only, but also 不但而且 | Not only… but also: 不但…而且…; One more point: 而且 and 还; In addition: 另外                        | 29    | 6 (60)            |
+| U11  | Doubling up 看看            | Have a go: doubled verbs; Vivid: doubled adjectives; Every: 天天, 人人, 个个                          | 28    | 6 (59)            |
+| U12  | Opinions and plans 打算     | I think: 觉得 and 认为; Hopes and plans: 希望, 打算, 计划, 决定; Will probably: 会 for what is likely | 28    | 5 (50)            |
+
+A readiness test follows each level: HSK 1 after U8, HSK 2 after HSK 2 U10 and HSK 3 after HSK 3
+U12 (listening, reading and characters; ready at 80 %).
 
 **Cantonese Survival** (U1): greetings, 唔該 vs 多謝, ordering dim sum, numbers and prices,
 係/唔係, and spoken vs written Cantonese. Seeded from the `PHRASES` table in
@@ -112,11 +153,69 @@ office backdrop, and opens the Talk scenario 第一天上班 (first day at work)
 
 ## Graded stories
 
-Short HSK 1–2 stories (6–10 sentences), each with an illustration, narration by the on-device
-voice, sentence highlighting, speed control and two comprehension questions. Unknown words can be
-saved to review.
+31 short stories, one for most units (6–11 sentences), grouped by level on Learn. Each has an
+illustration, narration by the on-device voice, sentence highlighting, speed control and two or
+three comprehension questions. Unknown words can be saved to review.
 
-## Built so far (0.22)
+## Word sets
+
+Every HSK 3.0 word of levels 1–3 is taught somewhere: in a unit, chosen by hand for its theme and
+grammar, or in a **word set**. A word set is about ten words of one level, most frequent first,
+taught with their reading, meaning, sound, tone, characters and look-alike distractors.
+
+- `scripts/build-word-sets.mjs` writes `content/course/word-sets.json` from `hsk30.csv`, the
+  SUBTLEX frequency list and CC-CEDICT, with hand glosses in `word-set-glosses.json` where the
+  dictionary's first meaning is not the common one.
+- Sets are attached to the units of their level in course order, the most useful words to the
+  earliest units, so a learner meets them alongside the unit's own lessons.
+- A word listed with two readings (还 hái and huán, 只 zhī and zhǐ) is two words: a unit teaching
+  one does not teach the other, and the two never share a set. A word listed at two levels with
+  the same reading and a new sense (米 metre, then rice) is taught at each level with that sense.
+- Two readings share one review card, which is keyed by the characters.
+- The app turns each set into a lesson at runtime (`src/engines/lesson/wordSets.ts`): meaning and
+  characters for each word, a match, listening, then reading, typing and speaking.
+- `npm run content` fails if the file is stale (`build-word-sets.mjs --check`).
+
+## Checks
+
+`scripts/check-course.mjs` runs with `npm run content`:
+
+- **Readings**: every pinyin reading against CC-CEDICT (whole words, or a split into dictionary
+  words), every Jyutping reading against to-jyutping.
+- **One new word at a time**: walking the Mandarin units in course order, each sentence (examples,
+  exercises, notes, stories, tests and Talk scenarios) may bring at most one word the learner has
+  not met. Sentences are split into the fewest unknown dictionary words. A course word not yet
+  taught counts as new even when its characters are known (大家 "everyone" is not 大 + 家),
+  unless its meaning is plainly its parts' (吃饭, 下来: the `TRANSPARENT` list in
+  `scripts/course-files.mjs`). A few names, and the foundations, are exempt.
+- **Taught once**: a word, with its reading, is taught in one lesson per level; another reading is
+  another word (只 zhī the measure word, 只 zhǐ "only"). The foundations may preview words.
+- **Coverage**: every HSK 1–3 entry, word and reading, is in a unit or a word set of its level.
+- `--partial` skips missing units and the coverage check while units are being written; `--only`
+  limits the report to some units.
+
+## The year plan
+
+`/plan` spreads the Mandarin course over 52 weeks (`src/engines/plan/yearPlan.ts`):
+
+| Weeks | Part             | What                                                 |
+| ----- | ---------------- | ---------------------------------------------------- |
+| 1–12  | HSK 1            | Foundations, HSK 1 units and their word sets         |
+| 13–28 | HSK 2            | HSK 2 units and word sets                            |
+| 29–48 | HSK 3            | HSK 3 units and word sets                            |
+| 49–52 | Review and tests | Level tests again, review, stories and conversations |
+
+- A part's lessons are spread evenly over its days, so the daily target follows from the course:
+  lessons, new words and minutes a day.
+- The plan starts on the first day of study, or a date the learner picks. Lessons skipped by the
+  placement test count as done.
+- Pace is said in days: "2 days ahead", "On track" or "3 days behind". Behind, it suggests how many
+  lessons a day for two weeks would catch up, or moving the start date. It never scolds.
+- At the pace of the last two weeks, it says in which week the course would be finished.
+- The plan's line shows under **Up next** on Learn and on **Your habits**; the helper's
+  `next_step` tool reports the week and pace.
+
+## The first version (0.22)
 
 - **Units**: F1–F5, HSK 1 U1–U4 and Cantonese survival Y1 (three lessons: greetings and 唔該 vs
   多謝, 係/唔係, dim sum and prices). 22 lessons and 177 exercises. F1 and F4 explain concepts
@@ -146,5 +245,5 @@ saved to review.
 
 ## Roadmap
 
-HSK 1 U5–U6, then HSK 2–4 by theme; deeper Cantonese (佢哋 咗 緊 過 嘅, sentence particles); more
-scenes and stories; localised gloss packs (Spanish, Dutch, German, French).
+HSK 4 by theme; deeper Cantonese (佢哋 咗 緊 過 嘅, sentence particles); more scenes and stories;
+localised gloss packs (Spanish, Dutch, German, French).

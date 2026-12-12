@@ -1,0 +1,162 @@
+{
+  "id": "weekend-plan",
+  "title": {
+    "en": "Plans for the weekend",
+    "zh": "周末的计划"
+  },
+  "partner": {
+    "en": "Classmate",
+    "zh": "同学"
+  },
+  "goal": "Say what you plan to do at the weekend, choose between two places, agree a time, and decide what to do about the rain.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u10",
+  "order": 30,
+  "start": "plan",
+  "nodes": {
+    "plan": {
+      "buddy": {
+        "text": "这个周末你打算做什么？",
+        "translation": "What are you planning to do this weekend?",
+        "expression": "curious"
+      },
+      "hint": "I'm planning to go hiking: 我打算去爬山 wǒ dǎsuàn qù páshān. Not sure yet: 我还没想好.",
+      "intents": [
+        {
+          "id": "hike",
+          "accept": ["我打算去爬山", "去爬山", "爬山", "我想去爬山", "我要去爬山", "打算爬山"],
+          "next": "join",
+          "model": "我打算去爬山。",
+          "modelTranslation": "I'm planning to go hiking."
+        },
+        {
+          "id": "unsure",
+          "accept": ["我还没想好", "还没想好", "我还不知道", "不知道", "随便", "我都行"],
+          "next": "choose",
+          "model": "我还没想好。",
+          "modelTranslation": "I haven't decided yet."
+        }
+      ]
+    },
+    "join": {
+      "buddy": {
+        "text": "爬山？虽然很累，但是很有意思！我能跟你一起去吗？",
+        "translation": "Hiking? It's tiring, but it's fun! Can I come with you?",
+        "expression": "smile"
+      },
+      "hint": "Sure, let's go together: 好啊！咱们一起去吧 hǎo a! zánmen yìqǐ qù ba.",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": [
+            "好啊",
+            "好啊，一起去吧",
+            "咱们一起去吧",
+            "一起去吧",
+            "当然",
+            "好",
+            "好啊！咱们一起去吧"
+          ],
+          "next": "when",
+          "model": "好啊！咱们一起去吧。",
+          "modelTranslation": "Sure! Let's go together."
+        }
+      ]
+    },
+    "choose": {
+      "buddy": {
+        "text": "那咱们去公园或者去动物园吧！你想去公园还是动物园？",
+        "translation": "Then let's go to the park or the zoo! Would you rather go to the park or the zoo?",
+        "expression": "curious"
+      },
+      "hint": "Choose one: 我想去公园 or 我想去动物园 wǒ xiǎng qù dòngwùyuán.",
+      "intents": [
+        {
+          "id": "park",
+          "accept": ["我想去公园", "公园", "去公园", "去公园吧", "我想去公园看看"],
+          "next": "when",
+          "model": "我想去公园。",
+          "modelTranslation": "I'd like to go to the park."
+        },
+        {
+          "id": "zoo",
+          "accept": ["我想去动物园", "动物园", "去动物园", "去动物园吧", "我想去动物园看看动物"],
+          "next": "when",
+          "model": "我想去动物园。",
+          "modelTranslation": "I'd like to go to the zoo."
+        }
+      ]
+    },
+    "when": {
+      "buddy": {
+        "text": "太好了！咱们星期六几点见？",
+        "translation": "Great! What time shall we meet on Saturday?",
+        "expression": "smile"
+      },
+      "hint": "Give a time: 早上九点见吧 zǎoshang jiǔ diǎn jiàn ba.",
+      "intents": [
+        {
+          "id": "time",
+          "accept": ["{time}见", "{time}见吧", "{time}", "咱们{time}见", "早上九点见吧", "九点"],
+          "next": "rain",
+          "model": "早上九点见吧。",
+          "modelTranslation": "Let's meet at nine in the morning."
+        }
+      ]
+    },
+    "rain": {
+      "buddy": {
+        "text": "好。不过，听说星期六要下雨。",
+        "translation": "OK. But I've heard it's going to rain on Saturday.",
+        "expression": "concern"
+      },
+      "hint": "Go anyway: 虽然下雨，但是我们还是去吧. Change the day: 那我们星期天去吧.",
+      "intents": [
+        {
+          "id": "still-go",
+          "accept": [
+            "虽然下雨，但是我们还是去吧",
+            "下雨也没关系",
+            "没关系，我们还是去吧",
+            "我们还是去吧",
+            "下雨也去",
+            "下雨也没关系，咱们还是去吧"
+          ],
+          "next": "brave",
+          "model": "虽然下雨，但是我们还是去吧。",
+          "modelTranslation": "It may rain, but let's go anyway."
+        },
+        {
+          "id": "sunday",
+          "accept": [
+            "那我们星期天去吧",
+            "星期天去吧",
+            "星期天吧",
+            "星期天去",
+            "那星期天去吧",
+            "我们星期天去"
+          ],
+          "next": "sunday",
+          "model": "那我们星期天去吧。",
+          "modelTranslation": "Then let's go on Sunday."
+        }
+      ]
+    },
+    "brave": {
+      "buddy": {
+        "text": "好！下雨也很好玩儿。星期六见！",
+        "translation": "Great! The rain can be fun too. See you on Saturday!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "sunday": {
+      "buddy": {
+        "text": "好，那星期天见！",
+        "translation": "OK, see you on Sunday then!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

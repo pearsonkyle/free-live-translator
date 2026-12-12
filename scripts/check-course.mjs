@@ -15,8 +15,16 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { cedictMatch, parseCsv } from './build-word-sets.mjs';
-import { contentDir, courseDir, loadCourse, loadTalk, newWords, root } from './course-files.mjs';
+import { cedictMatch, parseCsv, readingKey } from './build-word-sets.mjs';
+import {
+  contentDir,
+  courseDir,
+  hidden,
+  loadCourse,
+  loadTalk,
+  newWords,
+  root,
+} from './course-files.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -229,6 +237,16 @@ function scenarioSentences(scenario) {
 function checkNewWords({ course, sets, scenarios, bySimplified, problems }) {
   const known = new Set(NAMES);
   const isWord = (word) => bySimplified.has(word);
+  const later = new Set(
+    [
+      ...course.units.flatMap((unit) =>
+        unit.lessons.flatMap((lesson) =>
+          lesson.lang === 'zh-Hans' ? (lesson.words ?? []).map((word) => word.word) : [],
+        ),
+      ),
+      ...sets.flatMap((set) => set.words.map((word) => word.word)),
+    ].filter((word) => [...word].length > 1),
+  );
   const stories = new Map(course.stories.map((story) => [story.id, story]));
   let sentences = 0;
   const check = (where, zh, own = null) => {
@@ -236,6 +254,11 @@ function checkNewWords({ course, sets, scenarios, bySimplified, problems }) {
     const isKnown = (word) => known.has(word) || (own?.has(word) ?? false);
     // A new word said twice (蓝蓝的, 看看) is still one new word.
     const unknown = [...new Set(newWords(zh, isKnown, isWord))];
+    for (const word of hidden(zh, isKnown, later)) {
+      if (!unknown.includes(word)) {
+        unknown.push(word);
+      }
+    }
     if (unknown.length > 1) {
       problems.push(`${where}: ${zh}: new words ${unknown.join(' ')} (one at most)`);
     }
@@ -304,11 +327,14 @@ async function hskLevels() {
   if (!existsSync(file)) {
     return null;
   }
+  // Keyed by word and reading (只|zhi3 is "only", 只|zhi1 the measure word), or by
+  // the word alone for the few entries CC-CEDICT does not have.
   const levels = new Map();
   for (const row of parseCsv(await readFile(file, 'utf8'))) {
     if (['1', '2', '3'].includes(row.Level)) {
-      const word = cedictMatch(row.CEDICT)?.[1] ?? row.Simplified.split('|')[0];
-      levels.set(word, new Set([...(levels.get(word) ?? []), row.Level]));
+      const match = cedictMatch(row.CEDICT);
+      const key = match ? readingKey(match[1], match[2]) : row.Simplified.split('|')[0];
+      levels.set(key, new Set([...(levels.get(key) ?? []), row.Level]));
     }
   }
   return levels;
@@ -329,17 +355,19 @@ function checkTaughtOnce(course, levels, problems) {
         continue;
       }
       for (const word of lesson.words ?? []) {
-        const earlier = first.get(word.word);
+        // Another reading is another word: 只 zhī, then 只 zhǐ.
+        const key = readingKey(word.word, word.pinyin);
+        const earlier = first.get(key);
         const newSense =
           earlier !== undefined &&
           earlier.level !== unit.level &&
-          (levels?.get(word.word)?.size ?? 0) > 1 &&
+          (levels?.get(key)?.size ?? 0) > 1 &&
           earlier.gloss !== word.gloss;
         if (earlier && earlier.level !== 'foundations' && !newSense) {
           problems.push(`${lesson.id}: ${word.word} is already taught in ${earlier.lesson}`);
         }
-        first.set(word.word, { lesson: lesson.id, level: unit.level, gloss: word.gloss });
-        taught.set(word.word, new Set([...(taught.get(word.word) ?? []), unit.level]));
+        first.set(key, { lesson: lesson.id, level: unit.level, gloss: word.gloss });
+        taught.set(key, new Set([...(taught.get(key) ?? []), unit.level]));
       }
     }
   }
@@ -357,7 +385,12 @@ function checkCoverage(course, sets, taught, levels, problems) {
     return 0;
   }
   const inSets = new Set(
-    sets.flatMap((set) => set.words.map((word) => `${word.word}@${String(set.level)}`)),
+    sets.flatMap((set) =>
+      set.words.flatMap((word) => [
+        `${readingKey(word.word, word.pinyin)}@${String(set.level)}`,
+        `${word.word}@${String(set.level)}`,
+      ]),
+    ),
   );
   const units = new Set(course.units.map((unit) => unit.id));
   for (const set of sets) {
@@ -368,16 +401,23 @@ function checkCoverage(course, sets, taught, levels, problems) {
     }
   }
   let count = 0;
-  for (const [word, listed] of levels) {
+  for (const [key, listed] of levels) {
+    const [word, reading] = key.split('|');
+    // An entry CC-CEDICT does not have is taught in any reading.
+    const inUnits =
+      reading === undefined
+        ? new Set([...taught].flatMap(([each, at]) => (each.startsWith(`${word}|`) ? [...at] : [])))
+        : taught.get(key);
     for (const level of listed) {
       count += 1;
-      const inUnits = taught.get(word);
       const done =
-        inSets.has(`${word}@${level}`) ||
-        (inUnits !== undefined && (listed.size === 1 || inUnits.has(`hsk${level}`)));
+        inSets.has(`${key}@${level}`) ||
+        (inUnits !== undefined &&
+          inUnits.size > 0 &&
+          (listed.size === 1 || inUnits.has(`hsk${level}`)));
       if (!done) {
         problems.push(
-          `HSK ${level} word ${word} is not taught: run node scripts/build-word-sets.mjs`,
+          `HSK ${level} word ${word}${reading ? ` (${reading})` : ''} is not taught: run node scripts/build-word-sets.mjs`,
         );
       }
     }

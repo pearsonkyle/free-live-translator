@@ -208,7 +208,9 @@
       "lang": "zh-Hans",
       "level": 2,
       "picture": "篮球",
-      "words": [],
+      "words": [
+        { "word": "队长", "traditional": "隊長", "pinyin": "dui4 zhang3", "gloss": "team captain" }
+      ],
       "lines": [
         {
           "zh": "马克个子很高，他很喜欢打篮球。",
@@ -602,6 +604,74 @@
           "prompt": "How did Grandpa come to see her?",
           "choices": ["By bike", "On foot", "By bus"],
           "answer": "By bike"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-weekend",
+      "title": "Plans for the weekend",
+      "zh": "周末的计划",
+      "lang": "zh-Hans",
+      "level": 2,
+      "picture": "下雨",
+      "words": [],
+      "lines": [
+        {
+          "zh": "星期五晚上，小林和朋友们商量周末的计划。",
+          "en": "On Friday evening, Xiaolin and his friends talk over their weekend plans."
+        },
+        {
+          "zh": "小林说：“咱们去爬山还是去公园？”",
+          "en": "Xiaolin says: \"Shall we go hiking, or to the park?\""
+        },
+        {
+          "zh": "玛丽说：“爬山虽然很累，但是很有意思。”",
+          "en": "Mary says: \"Hiking is tiring, but it's fun.\""
+        },
+        {
+          "zh": "大卫说：“山离这儿太远了，不过我也想去。”",
+          "en": "David says: \"The mountain is a long way from here, but I want to go too.\""
+        },
+        {
+          "zh": "大家都想去爬山。",
+          "en": "Everyone wants to go hiking."
+        },
+        {
+          "zh": "星期六早上，下雨了。",
+          "en": "On Saturday morning, it starts to rain."
+        },
+        {
+          "zh": "他们不能去爬山了，所以在家里一起做饭。",
+          "en": "They can't go hiking any more, so they cook together at home."
+        },
+        {
+          "zh": "大卫做饭做得很好吃，玛丽开心地唱歌。",
+          "en": "David's cooking is delicious, and Mary sings happily."
+        },
+        {
+          "zh": "虽然没去爬山，但是大家玩儿得很开心。",
+          "en": "They didn't go hiking, but everyone had a great time."
+        },
+        {
+          "zh": "小林说：“下个星期，咱们再去爬山吧！”",
+          "en": "Xiaolin says: \"Let's go hiking next week instead!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What did they plan to do at the weekend?",
+          "choices": ["Go hiking", "Go to the park", "See a film"],
+          "answer": "Go hiking"
+        },
+        {
+          "prompt": "Why didn't they go?",
+          "choices": ["It rained", "David was ill", "The mountain was closed"],
+          "answer": "It rained"
+        },
+        {
+          "prompt": "What did they do instead?",
+          "choices": ["Cooked at home together", "Went to the cinema", "Did their homework"],
+          "answer": "Cooked at home together"
         }
       ]
     }

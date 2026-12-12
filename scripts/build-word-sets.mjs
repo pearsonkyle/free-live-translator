@@ -203,18 +203,25 @@ async function units() {
     })
     .map((unit) => {
       const words = new Set();
+      const readings = new Set();
       for (const lesson of unit.lessons) {
         if (lesson.lang === 'zh-Hans') {
           for (const word of lesson.words ?? []) {
             words.add(word.word);
+            readings.add(readingKey(word.word, word.pinyin));
           }
         }
       }
-      return { id: unit.id, level: unit.level, words };
+      return { id: unit.id, level: unit.level, words, readings };
     });
 }
 
 const pinyinKey = (text) => text.replace(/u:|ü/g, 'v').trim();
+/** A word with its reading, in any case: 只|zhi3 (only) is not 只|zhi1 (the measure word). */
+export const readingKey = (word, pinyin) =>
+  `${word}|${pinyinKey(pinyin ?? '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')}`;
 
 /** The entry with this reading: exactly (yu2 "fish", not Yu2 the surname), then in any case. */
 function findEntry(byWord, word, pinyin) {
@@ -232,6 +239,48 @@ function findEntry(byWord, word, pinyin) {
   );
 }
 
+/**
+ * Two readings of one word (还 hái, 还 huán) never share a set: the later one
+ * swaps places with the first word of the next set (or the last of the one
+ * before) that keeps both sets free of repeats. `count` sets split `words` in
+ * order, as main() slices them.
+ */
+export function apart(words, count) {
+  const bounds = Array.from({ length: count + 1 }, (_, index) =>
+    Math.round((index * words.length) / count),
+  );
+  const range = (set) => words.slice(bounds[set], bounds[set + 1]);
+  const has = (set, word, skip) =>
+    words.some(
+      (each, index) =>
+        index >= bounds[set] && index < bounds[set + 1] && index !== skip && each.word === word,
+    );
+  for (let set = 0; set < count; set++) {
+    for (let index = bounds[set]; index < bounds[set + 1]; index++) {
+      const word = words[index].word;
+      if (!range(set).some((each, at) => each.word === word && bounds[set] + at < index)) {
+        continue;
+      }
+      const other = set + 1 < count ? set + 1 : set - 1;
+      if (other < 0) {
+        throw new Error(`One set holds two readings of ${word}`);
+      }
+      const swap = range(other).findIndex(
+        (each, at) =>
+          each.word !== word &&
+          !has(set, each.word, index) &&
+          !has(other, word, bounds[other] + at),
+      );
+      if (swap < 0) {
+        throw new Error(`No place for the second reading of ${word}`);
+      }
+      const target = bounds[other] + swap;
+      [words[index], words[target]] = [words[target], words[index]];
+    }
+  }
+  return words;
+}
+
 async function main({ check = false } = {}) {
   if (!existsSync(hskFile)) {
     throw new Error('No .cache/content/hsk30.csv: run npm run content first.');
@@ -242,17 +291,22 @@ async function main({ check = false } = {}) {
     units(),
   ]);
   const taught = new Set(course.flatMap((unit) => [...unit.words]));
-  // Words the HSK list has at two levels, with a new sense or reading at the second
-  // (了 le, then liǎo): each level's sense needs a unit of that level, or a set.
+  // A unit teaches an HSK entry when it teaches the word with the same reading:
+  // 只 zhī (the measure word) does not teach 只 zhǐ (only). The HSK list has some
+  // words at two levels with the same reading and a new sense (米 metre, then rice):
+  // each level's sense needs a unit of that level, or a set.
   const levelsOf = new Map();
   for (const row of rows) {
-    const word = cedictMatch(row.CEDICT)?.[1] ?? row.Simplified.split('|')[0];
-    levelsOf.set(word, new Set([...(levelsOf.get(word) ?? []), row.Level]));
+    const match = cedictMatch(row.CEDICT);
+    const key = match ? readingKey(match[1], match[2]) : row.Simplified.split('|')[0];
+    levelsOf.set(key, new Set([...(levelsOf.get(key) ?? []), row.Level]));
   }
-  const taughtAt = (word, level) =>
-    levelsOf.get(word)?.size > 1
-      ? course.some((unit) => unit.level === `hsk${String(level)}` && unit.words.has(word))
-      : taught.has(word);
+  const teaches = (unit, word, pinyin) =>
+    pinyin ? unit.readings.has(readingKey(word, pinyin)) : unit.words.has(word);
+  const taughtAt = (word, pinyin, level) =>
+    (levelsOf.get(pinyin ? readingKey(word, pinyin) : word)?.size ?? 0) > 1
+      ? course.some((unit) => unit.level === `hsk${String(level)}` && teaches(unit, word, pinyin))
+      : course.some((unit) => teaches(unit, word, pinyin));
   const byHand = JSON.parse(
     await readFile(join(courseDir, 'word-set-glosses.json'), 'utf8'),
   ).glosses;
@@ -265,10 +319,11 @@ async function main({ check = false } = {}) {
     for (const row of rows.filter((each) => each.Level === String(level))) {
       const match = cedictMatch(row.CEDICT);
       const word = match?.[1] ?? row.Simplified.split('|')[0];
-      if (taughtAt(word, level) || seen.has(word)) {
+      const key = match ? readingKey(word, match[2]) : word;
+      if (taughtAt(word, match?.[2], level) || seen.has(key)) {
         continue;
       }
-      seen.add(word);
+      seen.add(key);
       const hand = BY_HAND[word];
       if (hand) {
         words.push({ word, ...hand, frequency: 0 });
@@ -295,8 +350,11 @@ async function main({ check = false } = {}) {
         missing.push(word);
         continue;
       }
-      // A hand gloss wins: for this level, or for the word at any level.
-      const handKey = [`${word}@${String(level)}`, word].find((key) => key in byHand);
+      // A hand gloss wins: for this reading (地|di4), for this level, or for the word.
+      const reading = pinyinKey(match?.[2] ?? entry.pinyin).toLowerCase();
+      const handKey = [`${word}|${reading}`, `${word}@${String(level)}`, word].find(
+        (key) => key in byHand,
+      );
       if (handKey) {
         usedHand.add(handKey);
         gloss = byHand[handKey];
@@ -313,6 +371,7 @@ async function main({ check = false } = {}) {
     }
     words.sort((a, b) => b.frequency - a.frequency || a.pinyin.localeCompare(b.pinyin));
     const count = Math.max(1, Math.round(words.length / SET_SIZE));
+    apart(words, count);
     const levelUnits = course.filter((unit) => unit.level === `hsk${String(level)}`);
     const inUnit = new Map();
     for (let index = 0; index < count; index++) {
@@ -338,7 +397,7 @@ async function main({ check = false } = {}) {
   }
   // A hand gloss for a word a unit now teaches is simply not needed; any other is a typo.
   const unused = Object.keys(byHand).filter(
-    (key) => !usedHand.has(key) && !taught.has(key.split('@')[0]),
+    (key) => !usedHand.has(key) && !taught.has(key.split(/[@|]/)[0]),
   );
   if (unused.length > 0) {
     throw new Error(`Hand glosses for words not in any set: ${unused.join(' ')}`);

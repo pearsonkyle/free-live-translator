@@ -109,7 +109,7 @@ export const GUIDE: readonly GuideEntry[] = [
   },
   {
     page: 'plan',
-    what: 'The year plan: HSK 1 to HSK 3 in 52 weeks, about a lesson a day, with this week’s lessons.',
+    what: 'The year plan: HSK 1 to HSK 3 in 52 weeks, a short lesson most days, with this week’s lessons and the pace.',
     how: 'See the week you are in, whether you are ahead or behind, and move the start date if you like.',
     keywords: 'year plan schedule week goal pace hsk calendar target',
   },

@@ -53,7 +53,7 @@ export interface PlanMessages {
 
 const en: PlanMessages = {
   title: 'Year plan',
-  lead: 'From your first sounds to HSK 3 in 52 weeks: about a lesson a day, and your reviews. It moves with you.',
+  lead: 'From your first sounds to HSK 3 in 52 weeks: a short lesson most days, and your reviews. It moves with you.',
   week: (week) => `Week ${String(week)} of 52`,
   afterYear: 'The year is done. Keep going at your own pace: every lesson stays open.',
   phases: { hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', review: 'Review and tests' },
@@ -109,7 +109,7 @@ const en: PlanMessages = {
 
 const zhHans: PlanMessages = {
   title: '年度计划',
-  lead: '52 周从第一个音学到 HSK 三级：每天大约一课，再加复习。计划会跟着你调整。',
+  lead: '52 周从第一个音学到 HSK 三级：大多数日子学一节短课，再加复习。计划会跟着你调整。',
   week: (week) => `第 ${String(week)} 周，共 52 周`,
   afterYear: '这一年结束了。按自己的节奏继续学吧：所有课程都可以随时打开。',
   phases: { hsk1: 'HSK 一级', hsk2: 'HSK 二级', hsk3: 'HSK 三级', review: '复习和测试' },
@@ -158,7 +158,7 @@ const zhHans: PlanMessages = {
 
 const zhHant: PlanMessages = {
   title: '年度計劃',
-  lead: '52 週從第一個音學到 HSK 三級：每天大約一課，再加溫習。計劃會跟著你調整。',
+  lead: '52 週從第一個音學到 HSK 三級：大多數日子學一節短課，再加溫習。計劃會跟著你調整。',
   week: (week) => `第 ${String(week)} 週，共 52 週`,
   afterYear: '這一年結束了。按自己的節奏繼續學吧：所有課程都可以隨時打開。',
   phases: { hsk1: 'HSK 一級', hsk2: 'HSK 二級', hsk3: 'HSK 三級', review: '溫習和測驗' },

@@ -112,3 +112,68 @@ export function newWords(sentence, isKnown, isWord, longest = 8) {
   }
   return out;
 }
+
+/**
+ * Compounds whose meaning is just their parts', so meeting them before they are
+ * taught as words asks nothing new: 吃 + 饭, 在 + 家, 人 + 们, 下 + 来.
+ */
+export const TRANSPARENT = new Set([
+  '不要',
+  '不太',
+  '吃饭',
+  '做饭',
+  '在家',
+  '有人',
+  '个人',
+  '见过',
+  '好好',
+  '好多',
+  '十分',
+  '人们',
+  '那时候',
+  '就是',
+  '只有',
+  '才能',
+  '最近',
+  '下来',
+  '上来',
+  '上去',
+  '走进',
+  '走过',
+]);
+
+/**
+ * Words of the course (`later`), not known yet, that a sentence uses but that
+ * newWords() reads as known pieces: 大家 "everyone" is not 大 + 家. A match
+ * inside or across a known longer word (没关系 holds 关系, 明天上午 holds 天上)
+ * is not one, nor is a compound in TRANSPARENT.
+ */
+export function hidden(sentence, isKnown, later, longest = 8) {
+  const found = [];
+  for (const run of sentence.split(/[^\p{Script=Han}]+/u)) {
+    const chars = [...run];
+    // Spans of the known words two characters or longer.
+    const spans = [];
+    for (let start = 0; start < chars.length; start++) {
+      for (let end = start + 2; end <= Math.min(chars.length, start + longest); end++) {
+        if (isKnown(chars.slice(start, end).join(''))) {
+          spans.push([start, end]);
+        }
+      }
+    }
+    for (let start = 0; start < chars.length; start++) {
+      for (let end = start + 2; end <= Math.min(chars.length, start + longest); end++) {
+        const word = chars.slice(start, end).join('');
+        if (!later.has(word) || isKnown(word) || TRANSPARENT.has(word)) {
+          continue;
+        }
+        // Inside a known word, or sharing characters with one that sticks out of it.
+        const crossed = spans.some(([from, to]) => from < end && to > start);
+        if (!crossed && !found.includes(word)) {
+          found.push(word);
+        }
+      }
+    }
+  }
+  return found;
+}

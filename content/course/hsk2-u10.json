@@ -1,0 +1,312 @@
+{
+  "id": "hsk2-u10",
+  "label": "U10",
+  "title": "Plans and contrasts",
+  "zh": "计划",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Weekend plans, pros and cons: 还是 and 或者, 虽然…但是, and the three de: 的, 地 and 得.",
+  "lessons": [
+    {
+      "id": "hsk2-u10-l1",
+      "title": "Weekend plans",
+      "lang": "zh-Hans",
+      "why": "Making plans with friends means offering choices and asking people to choose: 或者 and 还是.",
+      "words": [
+        { "word": "打算", "pinyin": "da3 suan4", "gloss": "to plan to; plan" },
+        { "word": "计划", "traditional": "計劃", "pinyin": "ji4 hua4", "gloss": "plan; to plan" },
+        { "word": "或者", "pinyin": "huo4 zhe3", "gloss": "or (in statements)" },
+        {
+          "word": "咱们",
+          "traditional": "咱們",
+          "pinyin": "zan2 men5",
+          "gloss": "we; us (you and I)"
+        },
+        { "word": "大家", "pinyin": "da4 jia1", "gloss": "everyone" },
+        { "word": "自己", "pinyin": "zi4 ji3", "gloss": "oneself; on one's own" },
+        { "word": "商量", "pinyin": "shang1 liang5", "gloss": "to talk over; to discuss" },
+        { "word": "意见", "traditional": "意見", "pinyin": "yi4 jian4", "gloss": "opinion; view" },
+        {
+          "word": "随便",
+          "traditional": "隨便",
+          "pinyin": "sui2 bian4",
+          "gloss": "as you like; whatever"
+        },
+        {
+          "word": "参观",
+          "traditional": "參觀",
+          "pinyin": "can1 guan1",
+          "gloss": "to visit (a place)"
+        }
+      ],
+      "grammar": {
+        "title": "Or: 还是 in questions, 或者 in statements",
+        "pattern": "你想去爬山还是去公园？ · 咱们去爬山或者去公园吧。",
+        "body": "Both mean 'or'. 还是 asks a question and makes the listener choose: 你想去爬山还是去公园？ 'do you want to go hiking or to the park?'. 或者 is for statements and suggestions, where either is fine: 咱们去爬山或者去公园吧 'let's go hiking or to the park'.",
+        "examples": [
+          { "zh": "你想去爬山还是去公园？", "en": "Do you want to go hiking or to the park?" },
+          {
+            "zh": "咱们星期六去爬山或者去公园吧。",
+            "en": "Let's go hiking or to the park on Saturday."
+          },
+          { "zh": "你打算星期天做什么？", "en": "What are you planning to do on Sunday?" }
+        ]
+      },
+      "notes": [
+        {
+          "title": "咱们, and answering 'whatever'",
+          "body": "咱们 'we' always includes the person you're talking to: 咱们走吧 'let's go'. 我们 may or may not include them. 随便 'whatever you like' is a common answer when you don't mind; with friends it's fine, but it can sound careless.",
+          "examples": [
+            { "zh": "咱们走吧！", "en": "Let's go!" },
+            { "zh": "随便，我都可以。", "en": "Whatever, I'm fine with anything." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "打算" },
+        { "type": "hanzi", "word": "商量", "distractors": ["商店", "商场", "一样"] },
+        {
+          "type": "order",
+          "tiles": ["你", "想", "去", "爬山", "还是", "去", "公园"],
+          "translation": "Do you want to go hiking or to the park?"
+        },
+        {
+          "type": "fill",
+          "sentence": "你想喝茶__喝咖啡？",
+          "choices": ["还是", "或者", "和"],
+          "answer": "还是",
+          "translation": "Would you like tea or coffee?"
+        },
+        {
+          "type": "fill",
+          "sentence": "周末我想去爬山__去公园。",
+          "choices": ["或者", "还是"],
+          "answer": "或者",
+          "translation": "At the weekend I'd like to go hiking or to the park.",
+          "explain": "It's a statement, not a question, so 'or' is 或者."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which 'we' always includes the person you're talking to?",
+          "choices": ["咱们", "我们", "他们"],
+          "answer": "咱们"
+        },
+        { "type": "listen", "word": "计划", "distractors": ["几", "电话", "说话"] },
+        { "type": "tone", "syllable": "huo4", "char": "或" },
+        { "type": "match", "words": ["大家", "自己", "意见", "参观"] },
+        { "type": "reading", "word": "随便" },
+        { "type": "type", "word": "打算" },
+        {
+          "type": "order",
+          "tiles": ["咱们", "商量", "一下", "吧"],
+          "translation": "Let's talk it over."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u10-l2",
+      "title": "Pros and cons",
+      "lang": "zh-Hans",
+      "why": "It's far but it's fun; it's cheap and what's more it's quick. Weigh things up with 虽然…但是.",
+      "words": [
+        { "word": "虽然", "traditional": "雖然", "pinyin": "sui1 ran2", "gloss": "although" },
+        { "word": "但是", "pinyin": "dan4 shi4", "gloss": "but" },
+        { "word": "不过", "traditional": "不過", "pinyin": "bu4 guo4", "gloss": "but; though" },
+        { "word": "而且", "pinyin": "er2 qie3", "gloss": "and what's more; also" },
+        {
+          "word": "好处",
+          "traditional": "好處",
+          "pinyin": "hao3 chu5",
+          "gloss": "advantage; benefit"
+        },
+        {
+          "word": "坏处",
+          "traditional": "壞處",
+          "pinyin": "huai4 chu5",
+          "gloss": "disadvantage; harm"
+        },
+        { "word": "安全", "pinyin": "an1 quan2", "gloss": "safe; safety" },
+        { "word": "热情", "traditional": "熱情", "pinyin": "re4 qing2", "gloss": "warm; friendly" },
+        {
+          "word": "开心",
+          "traditional": "開心",
+          "pinyin": "kai1 xin1",
+          "gloss": "happy; having fun"
+        }
+      ],
+      "grammar": {
+        "title": "Although…: 虽然…但是/可是",
+        "pattern": "虽然很远，但是很好玩儿。 · 他虽然很忙，可是每天都运动。",
+        "body": "虽然 'although' starts the first half and 但是 or 可是 'but' starts the second: 虽然很远，但是很好玩儿 'it's far, but it's fun'. Unlike English, Chinese uses both words together; 虽然 can be left out, but the 'but' usually stays. 虽然 goes before or after the subject: 虽然他很忙 or 他虽然很忙.",
+        "examples": [
+          { "zh": "虽然很远，但是很好玩儿。", "en": "It's far, but it's fun." },
+          {
+            "zh": "他虽然很忙，可是每天都运动。",
+            "en": "Although he's busy, he exercises every day."
+          },
+          { "zh": "坐地铁有很多好处。", "en": "Taking the metro has lots of advantages." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "More ways to say 'but', and 'what's more'",
+          "body": "但是 and 可是 mean the same. 不过 is a softer 'but' or 'though'. 而且 adds another point on the same side: 'and what's more'.",
+          "examples": [
+            {
+              "zh": "这个地方很好，不过人太多了。",
+              "en": "This place is nice, though it's too crowded."
+            },
+            {
+              "zh": "坐地铁很方便，而且很便宜。",
+              "en": "The metro is convenient, and it's cheap too."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "虽然" },
+        { "type": "hanzi", "word": "坏处", "distractors": ["好处", "坏", "外边"] },
+        {
+          "type": "order",
+          "tiles": ["虽然", "很", "远", "但是", "很", "好玩儿"],
+          "translation": "It's far, but it's fun."
+        },
+        {
+          "type": "fill",
+          "sentence": "虽然他很忙，__每天都运动。",
+          "choices": ["可是", "所以", "因为"],
+          "answer": "可是",
+          "translation": "Although he's busy, he exercises every day."
+        },
+        {
+          "type": "fill",
+          "sentence": "坐地铁很方便，__很便宜。",
+          "choices": ["而且", "但是", "虽然"],
+          "answer": "而且",
+          "translation": "The metro is convenient, and it's cheap too."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is right?",
+          "choices": ["虽然很贵，但是很好吃。", "虽然很贵，所以很好吃。", "因为很贵，但是很好吃。"],
+          "answer": "虽然很贵，但是很好吃。"
+        },
+        { "type": "listen", "word": "安全", "distractors": ["安静", "千", "前"] },
+        { "type": "tone", "syllable": "dan4", "char": "但" },
+        { "type": "match", "words": ["好处", "坏处", "开心", "热情"] },
+        { "type": "reading", "word": "不过" },
+        { "type": "type", "word": "但是" },
+        { "type": "speak", "word": "虽然" }
+      ]
+    },
+    {
+      "id": "hsk2-u10-l3",
+      "title": "的, 地 and 得",
+      "lang": "zh-Hans",
+      "why": "Three characters all read de, each with its own job. Getting them right is a mark of careful writing.",
+      "words": [
+        {
+          "word": "复习",
+          "traditional": "復習",
+          "pinyin": "fu4 xi2",
+          "gloss": "to revise; to review"
+        },
+        {
+          "word": "题",
+          "traditional": "題",
+          "pinyin": "ti2",
+          "gloss": "question (in an exam or exercise)"
+        },
+        {
+          "word": "成绩",
+          "traditional": "成績",
+          "pinyin": "cheng2 ji4",
+          "gloss": "results; marks"
+        },
+        { "word": "完", "pinyin": "wan2", "gloss": "to finish" },
+        { "word": "完成", "pinyin": "wan2 cheng2", "gloss": "to complete" },
+        {
+          "word": "顺利",
+          "traditional": "順利",
+          "pinyin": "shun4 li4",
+          "gloss": "smooth; going well"
+        },
+        { "word": "作文", "pinyin": "zuo4 wen2", "gloss": "essay; composition (at school)" },
+        { "word": "大声", "traditional": "大聲", "pinyin": "da4 sheng1", "gloss": "loudly" },
+        {
+          "word": "小声",
+          "traditional": "小聲",
+          "pinyin": "xiao3 sheng1",
+          "gloss": "quietly; in a low voice"
+        }
+      ],
+      "grammar": {
+        "title": "The three de: 的, 地, 得",
+        "pattern": "我的书 · 认真地复习 · 复习得很认真",
+        "body": "All three are said de, but each has its own job. 的 comes before a noun: 我的书, 红色的大衣. 地 comes before a verb and says how the action is done: 认真地复习 'revise carefully', 大声地说 'say loudly'. 得 comes after a verb and says how well: 复习得很认真 'revises carefully', 跑得很快.",
+        "examples": [
+          { "zh": "这是我的书。", "en": "This is my book." },
+          { "zh": "他每天认真地复习。", "en": "He revises carefully every day." },
+          { "zh": "他复习得很认真。", "en": "He revises very carefully." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Exams and essays",
+          "body": "成绩 are your marks. Before an exam, people say 考试顺利！ 'good luck in the exam!' (literally 'may the exam go smoothly'). 完 after a verb means the action is finished: 做完 'finish doing', 写完 'finish writing'.",
+          "examples": [
+            { "zh": "考试顺利！", "en": "Good luck in your exam!" },
+            { "zh": "他的成绩越来越好。", "en": "His marks are getting better and better." },
+            { "zh": "我的作文还没写完。", "en": "I haven't finished writing my essay yet." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "复习" },
+        { "type": "hanzi", "word": "题", "distractors": ["是", "提", "早"] },
+        {
+          "type": "order",
+          "tiles": ["他", "每天", "认真", "地", "复习"],
+          "translation": "He revises carefully every day."
+        },
+        {
+          "type": "fill",
+          "sentence": "他复习__很认真。",
+          "choices": ["得", "地", "的"],
+          "answer": "得",
+          "translation": "He revises very carefully."
+        },
+        {
+          "type": "fill",
+          "sentence": "他认真__复习。",
+          "choices": ["地", "得", "的"],
+          "answer": "地",
+          "translation": "He revises carefully."
+        },
+        {
+          "type": "fill",
+          "sentence": "这是我__书。",
+          "choices": ["的", "地", "得"],
+          "answer": "的",
+          "translation": "This is my book."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which de goes before a verb to say how it's done?",
+          "choices": ["地", "的", "得"],
+          "answer": "地"
+        },
+        { "type": "listen", "word": "成绩", "distractors": ["城市", "一起", "记得"] },
+        { "type": "match", "words": ["大声", "小声", "作文", "顺利"] },
+        { "type": "reading", "word": "完成" },
+        { "type": "type", "word": "复习" },
+        {
+          "type": "order",
+          "tiles": ["这", "个", "题", "我", "不", "会"],
+          "translation": "I can't do this question."
+        }
+      ],
+      "story": "hsk2-weekend"
+    }
+  ]
+}

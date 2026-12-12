@@ -1,0 +1,114 @@
+{
+  "tests": [
+    {
+      "id": "hsk2",
+      "title": "HSK 2 readiness test",
+      "after": "hsk2-u10",
+      "lang": "zh-Hans",
+      "pass": 0.8,
+      "sections": [
+        {
+          "id": "listening",
+          "items": [
+            { "type": "listen", "word": "照片" },
+            { "type": "listen", "word": "便宜" },
+            { "type": "listen", "word": "自行车" },
+            { "type": "listen", "word": "颜色" },
+            { "type": "listen", "word": "音乐" },
+            { "type": "listen", "word": "下雪", "distractors": ["下雨", "下午", "写"] },
+            { "type": "listen", "word": "舒服", "distractors": ["衣服", "书", "所以"] },
+            { "type": "listen", "word": "地铁", "distractors": ["地图", "地方", "出租车"] },
+            { "type": "listen", "word": "手表", "distractors": ["图片", "照相", "机票"] },
+            { "type": "listen", "word": "虽然", "distractors": ["随便", "所以", "但是"] }
+          ]
+        },
+        {
+          "id": "reading",
+          "items": [
+            {
+              "type": "fill",
+              "sentence": "我去__长城。",
+              "choices": ["过", "着", "得"],
+              "answer": "过",
+              "translation": "I've been to the Great Wall."
+            },
+            {
+              "type": "fill",
+              "sentence": "今天比昨天__冷。",
+              "choices": ["更", "很", "非常"],
+              "answer": "更",
+              "translation": "Today is even colder than yesterday."
+            },
+            {
+              "type": "fill",
+              "sentence": "快要下雨__。",
+              "choices": ["了", "过", "着"],
+              "answer": "了",
+              "translation": "It's about to rain."
+            },
+            {
+              "type": "order",
+              "tiles": ["他", "说", "汉语", "说", "得", "很", "流利"],
+              "translation": "He speaks Chinese very fluently."
+            },
+            {
+              "type": "fill",
+              "sentence": "__他病了，所以没来上课。",
+              "choices": ["因为", "虽然", "但是"],
+              "answer": "因为",
+              "translation": "He's ill, so he didn't come to class."
+            },
+            {
+              "type": "fill",
+              "sentence": "我买了一__裤子。",
+              "choices": ["条", "件", "双"],
+              "answer": "条",
+              "translation": "I bought a pair of trousers."
+            },
+            {
+              "type": "fill",
+              "sentence": "他回家__了。",
+              "choices": ["去", "过", "着"],
+              "answer": "去",
+              "translation": "He's gone home."
+            },
+            {
+              "type": "order",
+              "tiles": ["我", "学", "汉语", "学了", "两年", "了"],
+              "translation": "I've been learning Chinese for two years."
+            },
+            {
+              "type": "fill",
+              "sentence": "桌子上放__一本书。",
+              "choices": ["着", "得", "过"],
+              "answer": "着",
+              "translation": "There's a book on the table."
+            },
+            {
+              "type": "fill",
+              "sentence": "他每天认真__复习。",
+              "choices": ["地", "得", "的"],
+              "answer": "地",
+              "translation": "He revises carefully every day."
+            }
+          ]
+        },
+        {
+          "id": "characters",
+          "items": [
+            { "type": "hanzi", "word": "旅游" },
+            { "type": "hanzi", "word": "漂亮" },
+            { "type": "reading", "word": "雪" },
+            { "type": "hanzi", "word": "篮球" },
+            { "type": "hanzi", "word": "眼睛", "distractors": ["睡觉", "明天", "颜色"] },
+            { "type": "reading", "word": "鞋" },
+            { "type": "hanzi", "word": "出租车", "distractors": ["出口", "火车", "公交车"] },
+            { "type": "reading", "word": "画儿" },
+            { "type": "hanzi", "word": "月亮", "distractors": ["月", "亮", "太阳"] },
+            { "type": "reading", "word": "打算" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -121,7 +121,7 @@
           "body": "Places in a scene are a noun with a position word: 桌子上 'on the table', 院子里 'in the courtyard', 门口 'at the door', 湖上 'on the lake'. 天上 is 'in the sky'.",
           "examples": [
             { "zh": "天上有很多星星。", "en": "There are lots of stars in the sky." },
-            { "zh": "湖上有一只船。", "en": "There's a boat on the lake." }
+            { "zh": "湖上有一条船。", "en": "There's a boat on the lake." }
           ]
         }
       ],

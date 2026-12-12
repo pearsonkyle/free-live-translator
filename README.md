@@ -245,6 +245,30 @@ it up in **Me → Settings → AI**:
 Which small models work well, how they were tested, and how to reach a model on
 your network from the hosted site: [docs/ai.md](docs/ai.md).
 
+Since version 0.31 the course goes from your first sounds to **HSK 3**, with a
+year plan to pace it:
+
+- **HSK 1 to HSK 3**: 8 HSK 1 units, 10 HSK 2 and 12 HSK 3, 244 lessons in
+  all. Each unit has its own grammar (了 and 过, 比, 得, directions, 把 and
+  被, results, 是…的, 就 and 才, and more) with a grammar card, notes,
+  speaking, tones, writing and listening, a graded story and a conversation in
+  Talk. Each level ends with a readiness test and has its own review deck and
+  badges.
+- **Every HSK 1–3 word**: all 2,237 words and readings of HSK 3.0 levels 1–3
+  are taught. Those that do not fit a unit's theme come in short **word sets**
+  of about ten, most useful first, alongside the units of their level.
+- **One new word at a time**: every sentence in the course brings at most one
+  word you have not met yet, and every reading matches the dictionary. A check
+  enforces both whenever the content is built.
+- **Year plan** (Me → Year plan): HSK 1 in weeks 1–12, HSK 2 in 13–28, HSK 3
+  in 29–48, then four weeks of review and tests. It shows this week's
+  lessons, what a day takes (a short lesson most days, six or seven new words
+  and 15–20 minutes) and how many days ahead or behind you are, never with
+  guilt. You can move
+  its start date. Learn and Your habits show where you are in it, and the
+  helper's next step follows it.
+- **Stories** on Learn are grouped by level.
+
 What you say is understood on the device and never leaves it. See the
 [plan and designs](docs/learning/README.md).
 

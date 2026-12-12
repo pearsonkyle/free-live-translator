@@ -49,8 +49,11 @@ describe('the course', () => {
   });
 
   it('teaches a Mandarin word once a level, in a unit or in a word set', () => {
+    // Another reading is another word: 只 zhī (the measure word), 只 zhǐ (only).
+    const key = (word: { word: string; pinyin?: string | undefined }, level: string): string =>
+      `${word.word}|${(word.pinyin ?? '').toLowerCase()}@${level}`;
     const inSets = WORD_SETS.flatMap((set) =>
-      set.words.map((word) => `${word.word}@${String(set.level)}`),
+      set.words.map((word) => key(word, String(set.level))),
     );
     expect(new Set(inSets).size).toBe(inSets.length);
     const setIds = new Set(WORD_SETS.map((set) => set.id));
@@ -60,9 +63,7 @@ describe('the course', () => {
           ({ unit, lesson }) =>
             lesson.lang === 'zh-Hans' && !setIds.has(lesson.id) && unit.level !== 'foundations',
         )
-        .flatMap(({ unit, lesson }) =>
-          lesson.words.map((word) => `${word.word}@${unit.level.slice(3)}`),
-        ),
+        .flatMap(({ unit, lesson }) => lesson.words.map((word) => key(word, unit.level.slice(3)))),
     );
     expect(inSets.filter((word) => inUnits.has(word))).toEqual([]);
   });
