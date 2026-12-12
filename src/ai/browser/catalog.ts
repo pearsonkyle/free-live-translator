@@ -29,7 +29,7 @@ export interface BrowserModel {
   /** What else it understands besides text. */
   media: ModelMedia[];
   /** Short reason to pick it, for the list in Settings → AI. */
-  strength: 'smallest' | 'phone' | 'best' | 'media';
+  strength: 'smallest' | 'best' | 'media';
   /** Whether a template switch turns step-by-step thinking on and off. */
   thinkingSwitch: boolean;
 }
@@ -62,25 +62,6 @@ export const BROWSER_MODELS: readonly BrowserModel[] = [
     licence: APACHE,
     media: [],
     strength: 'smallest',
-    thinkingSwitch: true,
-  },
-  {
-    id: 'bonsai2-2b-ternary',
-    name: 'Ternary Bonsai 2 2B',
-    repo: 'prism-ml/Ternary-Bonsai-2-2B-gguf',
-    revision: 'a6032a5089ac27e96be3a80c7b42d1ad0bd89887',
-    files: [
-      {
-        role: 'model',
-        path: 'Ternary-Bonsai-2-2B-Q2_0.gguf',
-        size: 546689504,
-        sha256: 'c2893fa6f951daee8b7263d5f49b455e57989ef56417a22125b03566dc560650',
-      },
-    ],
-    memoryMb: 1100,
-    licence: APACHE,
-    media: [],
-    strength: 'phone',
     thinkingSwitch: true,
   },
   {

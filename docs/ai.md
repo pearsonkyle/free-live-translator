@@ -59,12 +59,11 @@ The app runs the model itself with
 [wllama](https://github.com/ngxson/wllama) (llama.cpp built for the browser).
 Once downloaded, it works offline, on a computer or a phone.
 
-| Model                      | Download            | Memory while it runs | Notes                                                                            |
-| -------------------------- | ------------------- | -------------------- | -------------------------------------------------------------------------------- |
-| Qwen3 0.6B (Q4_K_M)        | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.                                    |
-| Ternary Bonsai 2 2B (Q2_0) | 547 MB              | about 1.1 GB         | Nearly as good at tasks as LFM3 at half the download, but slow on a CPU (below). |
-| **LFM3 1.7B** (Q4_0)       | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests, and quick.                          |
-| LFM3 Omni 2B (Q4_0)        | 1.05 GB plus 271 MB | about 2.1 GB         | Can also take pictures and sound. Weaker at tasks.                               |
+| Model                | Download            | Memory while it runs | Notes                                                   |
+| -------------------- | ------------------- | -------------------- | ------------------------------------------------------- |
+| Qwen3 0.6B (Q4_K_M)  | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.           |
+| **LFM3 1.7B** (Q4_0) | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests, and quick. |
+| LFM3 Omni 2B (Q4_0)  | 1.05 GB plus 271 MB | about 2.1 GB         | Can also take pictures and sound. Weaker at tasks.      |
 
 How the download works:
 
@@ -80,7 +79,7 @@ How the download works:
 
 The download and the model's licence come from its maker:
 
-- Qwen3 and Ternary Bonsai 2 are Apache 2.0;
+- Qwen3 is Apache 2.0;
 - LFM3 uses the LFM Open License v1.0.
 
 **Speed.** wllama uses the graphics chip (WebGPU) when the browser offers it,
@@ -94,11 +93,11 @@ the tools, about 1,750 tokens. After that it keeps what it read, so later
 answers only read your new message. On one CPU thread (measured natively with
 `llama-bench`; the browser is slower still):
 
-| Model               | Reading (tokens/s) | Writing (tokens/s) | Reading the first prompt |
-| ------------------- | ------------------ | ------------------ | ------------------------ |
-| Qwen3 0.6B          | 171                | 12.8               | about 10 s               |
-| LFM3 1.7B           | 42                 | 8.7                | about 40 s               |
-| Ternary Bonsai 2 2B | 15                 | 4.2                | about 2 minutes          |
+| Model               | Reading (tokens/s) | Writing (tokens/s) | Reading the first prompt      |
+| ------------------- | ------------------ | ------------------ | ----------------------------- |
+| Qwen3 0.6B          | 171                | 12.8               | about 10 s                    |
+| LFM3 1.7B           | 42                 | 8.7                | about 40 s                    |
+| Ternary Bonsai 2 2B | 15                 | 4.2                | about 2 minutes (not offered) |
 
 In the app itself, in headless Chromium on one CPU thread with no graphics
 chip, the worst case:
@@ -110,10 +109,13 @@ chip, the worst case:
 
 <!-- BROWSER TIMES -->
 
-Ternary models need special maths that CPUs do slowly. Ternary Bonsai 2 is the
-better choice when the download size matters more than waiting, or on a
-device with graphics acceleration. We could not measure WebGPU here (the test
-machine has no graphics chip).
+**Not offered in the browser: Ternary Bonsai 2 2B.** It did almost as well as
+LFM3 in the benchmark from a 547 MB file, so we tried it. On one CPU thread in
+the browser it had not answered after 30 minutes (natively it reads the first
+prompt in about 2 minutes), so the browser's CPU maths for its ternary weights
+is far slower. It is a good choice on a server instead (see
+[Which models work](#which-models-work)). We could not measure WebGPU here: the
+test machine has no graphics chip.
 
 ## From the hosted site (GitHub Pages)
 
