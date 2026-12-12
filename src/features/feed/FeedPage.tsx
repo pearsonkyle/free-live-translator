@@ -12,7 +12,7 @@ import { queueCounts } from '../../engines/srs/queue';
 import { CONFUSABLES } from '../../engines/shapes/confusables';
 import { clock } from '../../lib/clock';
 import { scenesFor, findSceneClip } from '../clips/clipData';
-import { SceneArt } from '../clips/SceneArt';
+import { SceneArt } from '../clips/scene/SceneArt';
 import { COURSE, WORDS } from '../learn/courseData';
 import { WordCard, WordPicture } from '../learn/parts';
 import { learnTrack, useLearnProgress, useLessonText } from '../learn/useLearn';
