@@ -19,7 +19,9 @@
     "e2e:offline": "node scripts/e2e-offline.mjs",
     "soak": "node scripts/soak.mjs",
     "screenshot": "node scripts/screenshot.mjs",
-    "audit:layout": "node scripts/layout-audit.mjs"
+    "audit:layout": "node scripts/layout-audit.mjs",
+    "mcp": "npm run --silent mcp:build && node mcp/dist/server.mjs",
+    "mcp:build": "vite build --config mcp/vite.config.ts --logLevel warn"
   },
   "dependencies": {
     "@fontsource-variable/source-sans-3": "^5.3.2",
@@ -42,6 +44,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
