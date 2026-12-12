@@ -1,6 +1,7 @@
 import type { JSX } from 'react';
 import { NavLink, Outlet } from 'react-router';
 import { FeedIcon, LearnIcon, MeIcon, ReviewIcon, TranslateIcon } from '../design/navIcons';
+import { SyncStatus } from '../offline/SyncStatus';
 import { useShellMessages } from './shellMessages';
 
 /**
@@ -29,6 +30,7 @@ export function AppShell(): JSX.Element {
             <span>{tab.label}</span>
           </NavLink>
         ))}
+        <SyncStatus />
         <span className="rail-foot">v{__APP_VERSION__}</span>
       </nav>
       <div className="shell-main">

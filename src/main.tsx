@@ -36,4 +36,8 @@ afterLoad(() => {
       await startAchievements(db());
     })
     .catch(() => undefined);
+  // Saves models, voices and packs for airplane mode, when that is on (Me → Offline).
+  void import('./offline/browser')
+    .then(({ startOfflineSync }) => startOfflineSync())
+    .catch(() => undefined);
 });

@@ -1,0 +1,290 @@
+// Airplane-mode check of the production build in headless Chrome. On a fresh
+// profile it waits for the offline saver to store everything (the learning
+// packs, speech recognition, voices, translation), turns the network off, then
+// opens every page and fails on any request that did not succeed or went to
+// another site. With the real models present (after `npm run models`) it also
+// translates a sentence and reads it aloud with the network off.
+//
+// Run after a build: npm run build && npm run e2e:offline
+// Without the models it serves small made-up model files instead, which checks
+// that they are saved and kept, but not that they run.
+import { spawn } from 'node:child_process';
+import { createHash, randomBytes } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+import { ROUTES, seedInPage, seedRows } from './app-pages.mjs';
+
+const PORT = 4174;
+const ORIGIN = `http://127.0.0.1:${String(PORT)}`;
+const BASE = `${ORIGIN}/free-live-translator/`;
+const REAL_MODELS = ['sherpa', 'mt', 'tts'].every((dir) => existsSync(`dist/${dir}/manifest.json`));
+/** Saving the real models (about 650 MB) from the local server takes a few minutes. */
+const SAVE_TIMEOUT = REAL_MODELS ? 20 * 60_000 : 3 * 60_000;
+/** A word and a character's stroke order that only the optional packs have. */
+const RARE_WORD = '一价';
+const RARE_CHAR = '饕';
+
+const preview = spawn(
+  'npx',
+  ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'],
+  // Its own process group, so stopping it also stops the server npx started.
+  { stdio: 'ignore', detached: true },
+);
+
+function stopPreview() {
+  try {
+    process.kill(-preview.pid, 'SIGTERM');
+  } catch {
+    // already gone
+  }
+}
+
+async function waitForServer() {
+  for (let attempt = 0; attempt < 60; attempt++) {
+    try {
+      if ((await fetch(BASE)).ok) {
+        return;
+      }
+    } catch {
+      // not up yet
+    }
+    await new Promise((done) => setTimeout(done, 250));
+  }
+  throw new Error('Preview server did not start');
+}
+
+function entry(path, bytes) {
+  return { path, size: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+}
+
+/** Small stand-in model files with the same manifests as scripts/fetch-*.mjs write. */
+function fakeModels() {
+  const files = new Map();
+  const add = (dir, path, size) => {
+    const bytes = randomBytes(size);
+    files.set(`${dir}/${path}`, bytes);
+    return entry(path, bytes);
+  };
+  const speechParts = [add('sherpa', 'data.part0', 300_000), add('sherpa', 'data.part1', 200_000)];
+  const speech = {
+    version: 'test',
+    files: {
+      glue: add('sherpa', 'glue.js', 40_000),
+      asr: add('sherpa', 'asr.js', 20_000),
+      vad: add('sherpa', 'vad.js', 20_000),
+      wasm: add('sherpa', 'runtime.wasm', 200_000),
+    },
+    data: { size: 500_000, parts: speechParts },
+  };
+  const mtFile = (model, name) => {
+    const path = `models/${model}/${name}`;
+    const part = add('mt', `${path}.part0`, 150_000);
+    return { path, size: part.size, sha256: part.sha256, parts: [part] };
+  };
+  const translation = {
+    model: 'test/zh-en',
+    reverseModel: 'test/en-zh',
+    revision: 'test',
+    ort: 'test',
+    files: [mtFile('test/zh-en', 'model.onnx'), mtFile('test/en-zh', 'model.onnx')],
+  };
+  const voice = (id) => {
+    const part = add('tts', `voices/${id}.part0`, 120_000);
+    return {
+      id,
+      files: [{ path: `${id}/model.onnx`, size: part.size }],
+      bundle: { size: part.size, parts: [part] },
+    };
+  };
+  const voices = {
+    version: 'test',
+    runtime: {
+      glue: add('tts', 'glue.js', 30_000),
+      api: add('tts', 'api.js', 10_000),
+      wasm: add('tts', 'runtime.wasm', 150_000),
+    },
+    voices: [voice('zh-huayan'), voice('yue-xiaomai')],
+  };
+  files.set('sherpa/manifest.json', Buffer.from(JSON.stringify(speech)));
+  files.set('mt/manifest.json', Buffer.from(JSON.stringify(translation)));
+  files.set('tts/manifest.json', Buffer.from(JSON.stringify(voices)));
+  return files;
+}
+
+/** Everything that went wrong on the network or in the page, by page. */
+function watch(context) {
+  const problems = [];
+  let where = 'start';
+  context.on('request', (request) => {
+    const url = request.url();
+    if (!url.startsWith(ORIGIN) && !url.startsWith('blob:') && !url.startsWith('data:')) {
+      problems.push(`${where}: request to another site: ${url}`);
+    }
+  });
+  context.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText ?? '';
+    // A navigation cancels what the page before it was still loading.
+    if (!reason.includes('ERR_ABORTED')) {
+      problems.push(`${where}: failed ${request.url()} (${reason})`);
+    }
+  });
+  context.on('response', (response) => {
+    if (response.status() >= 400) {
+      problems.push(`${where}: HTTP ${String(response.status())} ${response.url()}`);
+    }
+  });
+  context.on('weberror', (error) => {
+    problems.push(`${where}: ${error.error().message}`);
+  });
+  return {
+    problems,
+    at: (name) => {
+      where = name;
+    },
+  };
+}
+
+async function phase(page) {
+  return page.locator('.sync-status').getAttribute('data-phase');
+}
+
+let browser;
+let failed = false;
+try {
+  await waitForServer();
+  browser = await chromium.launch({
+    channel: process.env.CHROME_PATH ? undefined : 'chrome',
+    executablePath: process.env.CHROME_PATH,
+    args: ['--no-sandbox'],
+  });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const log = watch(context);
+  if (!REAL_MODELS) {
+    const files = fakeModels();
+    console.log('No models in dist/: serving made-up model files to the saver.');
+    await context.route(/\/free-live-translator\/(sherpa|mt|tts)\//, async (route) => {
+      const path = new URL(route.request().url()).pathname.replace('/free-live-translator/', '');
+      const body = files.get(path);
+      await (body
+        ? route.fulfill({
+            body,
+            contentType: path.endsWith('.json') ? 'application/json' : 'application/octet-stream',
+          })
+        : route.fulfill({ status: 404, body: '' }));
+    });
+  }
+  // Records each clip the app plays, so reading aloud can be checked without speakers.
+  await context.addInitScript(() => {
+    window.__played = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      window.__played.push(this.buffer ? this.buffer.duration : 0);
+      return start.apply(this, args);
+    };
+  });
+
+  const page = await context.newPage();
+  // 1. First visit, online: the app caches itself; a few weeks of progress go in.
+  log.at('first visit');
+  await page.goto(BASE + 'learn');
+  await page.locator('h1').first().waitFor();
+  await page.evaluate(() => {
+    localStorage.setItem('ui-language', 'en');
+  });
+  await page.evaluate(seedInPage, await seedRows());
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, {
+    timeout: 60_000,
+  });
+
+  // 2. The offline saver stores the rest by itself.
+  const started = Date.now();
+  await page.locator('.sync-status[data-phase="done"], .sync-status[data-phase="failed"]').waitFor({
+    state: 'attached',
+    timeout: SAVE_TIMEOUT,
+  });
+  await page.goto(BASE + 'me/offline');
+  const panel = page.getByRole('region', { name: 'Airplane mode' });
+  await panel.getByText(/Ready for airplane mode|could not be saved/).waitFor({ timeout: 60_000 });
+  console.log(
+    `Saved for offline in ${String(Math.round((Date.now() - started) / 1000))} s:\n${(await panel.locator('li').allInnerTexts()).map((text) => `  ${text.replace(/\s+/g, ' ')}`).join('\n')}`,
+  );
+  if ((await phase(page)) !== 'done') {
+    throw new Error('The offline saver did not finish');
+  }
+  const unavailable = await panel.getByText('Not in this version').count();
+  if (unavailable > 0) {
+    throw new Error(`${String(unavailable)} items were not offered by this build`);
+  }
+
+  // 3. Airplane mode: every page, opened fresh.
+  await context.setOffline(true);
+  const pages = ROUTES;
+  for (const [name, path] of pages) {
+    log.at(name);
+    await page.goto(BASE + path);
+    await page.locator('h1').first().waitFor({ timeout: 15_000 });
+    await page.waitForTimeout(700);
+  }
+  log.at('rare word');
+  await page.goto(BASE + `dictionary/${encodeURIComponent(RARE_WORD)}`);
+  await page.getByRole('heading', { level: 1, name: RARE_WORD }).waitFor({ timeout: 15_000 });
+  await page.waitForTimeout(700);
+  if ((await page.getByText('Not in the dictionary.').count()) > 0) {
+    throw new Error(`${RARE_WORD} is missing: the full dictionary was not used offline`);
+  }
+  log.at('rare character');
+  await page.goto(BASE + `char/${encodeURIComponent(RARE_CHAR)}`);
+  await page.locator('h1').first().waitFor({ timeout: 15_000 });
+  await page.waitForTimeout(700);
+  if ((await page.getByText(/Stroke order for this character is in/).count()) > 0) {
+    throw new Error(`No stroke order for ${RARE_CHAR}: the stroke pack was not used offline`);
+  }
+
+  // 4. With the real models: translate and read aloud with the network off.
+  if (REAL_MODELS) {
+    log.at('translator');
+    // Models already on the device load by themselves, without the download button.
+    await page.goto(BASE);
+    await page.waitForFunction(
+      () =>
+        [...document.querySelectorAll('button')].some(
+          (button) => button.textContent.trim() === 'Start listening' && !button.disabled,
+        ),
+      null,
+      { timeout: 300_000 },
+    );
+    const sentence = 'Where is the train station?';
+    await page.getByLabel('Type English to show in Chinese').fill(sentence);
+    await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
+    const chinese = page.locator('.transcript .text.shown').first();
+    await chinese.waitFor({ timeout: 180_000 });
+    const text = (await chinese.innerText()).trim();
+    console.log(`Offline: ${sentence} -> ${text}`);
+    if (!/[一-鿿]{2,}/.test(text)) {
+      throw new Error(`Unexpected translation: ${text}`);
+    }
+    await page
+      .locator('.transcript li')
+      .first()
+      .getByRole('button', { name: 'Read aloud' })
+      .click();
+    await page.waitForFunction(() => window.__played.length > 0, null, { timeout: 120_000 });
+    console.log(
+      `Offline: read aloud ${String((await page.evaluate(() => window.__played[0])).toFixed(1))} s`,
+    );
+  }
+
+  if (log.problems.length > 0) {
+    throw new Error(`Problems in airplane mode:\n${log.problems.join('\n')}`);
+  }
+  console.log(
+    `Airplane mode passed: ${String(pages.length)} pages with no failed or outside requests.`,
+  );
+} catch (error) {
+  failed = true;
+  console.error(error);
+} finally {
+  await browser?.close();
+  stopPreview();
+}
+process.exit(failed ? 1 : 0);

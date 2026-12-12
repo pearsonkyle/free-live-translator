@@ -13,7 +13,7 @@ Mandarin and Cantonese.
 - [Clips](clips.md): scenes, your own media, online embeds and the For-you feed
 - [Talk](talk.md): role-play, the voice waveform and how answers are matched
 - [Review](review.md): cards, decks, sessions and the progress dashboard
-- [Offline](offline.md): packs, trip downloads, backup and transfer
+- [Offline](offline.md): packs, saving everything for airplane mode, backup and transfer
 - [Gamification](gamification.md): XP, goals, streaks and rewards without pressure
 
 **Mockup:** a clickable design canvas with the phone prototype (Learn, lesson, Review, Write, Talk,

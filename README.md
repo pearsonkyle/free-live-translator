@@ -30,8 +30,11 @@ works offline after the first download.
   as large English, heard English is translated into Chinese to read, "Show my
   Chinese in English" puts your spoken Chinese up as large English, and read
   aloud speaks that English.
-- **Works offline.** Everything is downloaded once (about 370 MB, resumes if
-  cut off) and loads by itself on later visits.
+- **Works offline.** After the first visit the app saves everything for
+  airplane mode in the background (speech recognition, translation, voices
+  and the full dictionary: about 480 MB, or 590 MB with the Cantonese voice,
+  resuming if cut off). It waits for Wi-Fi, asks before using mobile data and
+  loads by itself on later visits.
 
 ## Learning Chinese (in progress)
 
@@ -159,7 +162,9 @@ Since version 0.25 there are clips and the **For you** tab:
 The everyday dictionary (about 51,000 words), stroke order and look-alikes
 for common characters come with the app. The full dictionary, and stroke order
 and look-alikes for every character, are downloads in **Me → Offline
-library**, with **Get ready for a trip** to fetch everything at once.
+library**. Since 0.28 they, the speech models and the voices are saved by
+themselves after the first visit, so every page works in airplane mode (see
+[offline](docs/learning/offline.md)).
 
 Since version 0.26 you can **talk** in Chinese, and since 0.27 the app is
 light by default, folds away the units you have finished and uses wide screens

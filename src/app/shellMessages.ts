@@ -120,12 +120,6 @@ export interface ShellMessages {
     partial: (stored: string, total: string) => string;
     packsMissing: string;
     downloadFailed: (reason: string) => string;
-    trip: string;
-    tripNeeds: (need: string) => string;
-    tripFree: (free: string) => string;
-    tripTight: string;
-    tripReady: string;
-    tripButton: (need: string) => string;
   };
   transfer: {
     title: string;
@@ -291,12 +285,6 @@ const en: ShellMessages = {
     partial: (stored, total) => `${stored} of ${total} stored`,
     packsMissing: 'This build of the app has no learning content to download.',
     downloadFailed: (reason) => `The download stopped: ${reason}`,
-    trip: 'Get ready for a trip',
-    tripNeeds: (need) => `Everything for learning offline needs ${need} more.`,
-    tripFree: (free) => `About ${free} is free on this device.`,
-    tripTight: 'That may not fit. Remove something first, or download one item at a time.',
-    tripReady: 'Everything for learning is on this device. It works in airplane mode.',
-    tripButton: (need) => `Download everything (${need})`,
   },
   transfer: {
     title: 'Backup and transfer',
@@ -514,12 +502,6 @@ const zhHans: ShellMessages = {
     partial: (stored, total) => `已保存 ${stored} / ${total}`,
     packsMissing: '这个版本没有可下载的学习资料。',
     downloadFailed: (reason) => `下载中断：${reason}`,
-    trip: '出行前准备',
-    tripNeeds: (need) => `离线学习所需的全部资料还需要 ${need}。`,
-    tripFree: (free) => `这台设备大约还有 ${free} 可用空间。`,
-    tripTight: '空间可能不够。先删除一些内容，或者一次下载一项。',
-    tripReady: '学习资料已全部保存在这台设备上，开飞行模式也能用。',
-    tripButton: (need) => `全部下载（${need}）`,
   },
   transfer: {
     title: '备份与转移',
@@ -705,12 +687,6 @@ const zhHant: ShellMessages = {
     partial: (stored, total) => `已儲存 ${stored} / ${total}`,
     packsMissing: '這個版本沒有可下載的學習資料。',
     downloadFailed: (reason) => `下載中斷：${reason}`,
-    trip: '出行前準備',
-    tripNeeds: (need) => `離線學習所需的全部資料還需要 ${need}。`,
-    tripFree: (free) => `這部裝置大約還有 ${free} 可用空間。`,
-    tripTight: '空間可能不夠。先刪除一些內容，或者一次下載一項。',
-    tripReady: '學習資料已全部儲存在這部裝置上，開飛行模式也能用。',
-    tripButton: (need) => `全部下載（${need}）`,
   },
   transfer: {
     title: '備份與轉移',

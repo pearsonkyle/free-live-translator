@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import { useShellMessages } from '../../app/shellMessages';
 import { PageHeader, Section } from '../../design/controls';
 import { useLocale } from '../../i18n/context';
+import { useSettings } from '../../app/settings';
+import { useSyncMessages } from '../../offline/messages';
 import {
   formatBytes,
   readLibrary,
@@ -13,12 +15,14 @@ import {
   type StorageUse,
 } from './library';
 import { PackSection } from './Packs';
+import { SyncPanel } from './SyncPanel';
 
 const CONFIRM_MS = 4000;
 
 function useLibrary(): {
   items: LibraryItem[] | null;
   use: StorageUse | null | undefined;
+  version: number;
   refresh: () => void;
 } {
   const [items, setItems] = useState<LibraryItem[] | null>(null);
@@ -41,7 +45,7 @@ function useLibrary(): {
   const refresh = useCallback(() => {
     setVersion((now) => now + 1);
   }, []);
-  return { items, use, refresh };
+  return { items, use, version, refresh };
 }
 
 function usePersisted(): { persisted: boolean | null; request: () => void } {
@@ -137,7 +141,9 @@ function ItemRow({ item, onRemoved }: { item: LibraryItem; onRemoved: () => void
 export default function OfflinePage(): JSX.Element {
   const t = useShellMessages();
   const locale = useLocale();
-  const { items, use, refresh } = useLibrary();
+  const sync = useSyncMessages();
+  const auto = useSettings((settings) => settings.offlineAuto);
+  const { items, use, version, refresh } = useLibrary();
   const { persisted, request } = usePersisted();
   const share = use ? Math.min(1, use.used / Math.max(1, use.quota)) : 0;
 
@@ -149,6 +155,8 @@ export default function OfflinePage(): JSX.Element {
       <PageHeader title={t.offline.title} lead={t.offline.lead} />
 
       <div className="split-main">
+        <SyncPanel onSaved={refresh} />
+
         <div className="panel stack">
           {use === undefined ? (
             <span className="muted">{t.common.checking}</span>
@@ -184,7 +192,10 @@ export default function OfflinePage(): JSX.Element {
             </div>
           )}
         </div>
+      </div>
 
+      <div className="split-side">
+        <PackSection version={version} onChange={refresh} />
         <Section title={t.transfer.onDevice} className="flush">
           {items === null ? (
             <p className="muted">{t.common.checking}</p>
@@ -196,13 +207,10 @@ export default function OfflinePage(): JSX.Element {
             </ul>
           )}
         </Section>
+        {auto && <p className="muted small">{sync.removeNote}</p>}
         <p className="muted small">
           {t.offline.manage} <Link to="/">{t.common.openTranslator}</Link>
         </p>
-      </div>
-
-      <div className="split-side">
-        <PackSection use={use} onChange={refresh} />
       </div>
     </main>
   );

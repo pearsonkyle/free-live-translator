@@ -10,7 +10,7 @@ import {
 } from '../../content/manifest';
 import { downloadPack, packStatus, removePack, type PackStatus } from '../../content/packs';
 import { ContentMissingError, contentStore } from '../../content/store';
-import { formatBytes, type StorageUse } from './library';
+import { formatBytes } from './library';
 
 const CONFIRM_MS = 4000;
 
@@ -26,7 +26,7 @@ interface Active {
   controller: AbortController;
 }
 
-function usePacks(): { packs: Packs; refresh: () => void } {
+function usePacks(outside: number): { packs: Packs; refresh: () => void } {
   const [packs, setPacks] = useState<Packs>({ state: 'loading' });
   const [version, setVersion] = useState(0);
   useEffect(() => {
@@ -55,7 +55,7 @@ function usePacks(): { packs: Packs; refresh: () => void } {
     return () => {
       run.live = false;
     };
-  }, [version]);
+  }, [version, outside]);
   const refresh = useCallback(() => {
     setVersion((now) => now + 1);
   }, []);
@@ -95,20 +95,21 @@ function RemoveButton({ title, onRemove }: { title: string; onRemove: () => void
 }
 
 /**
- * The optional learning downloads, each with its size, progress and a remove
- * button, and "Get ready for a trip" to fetch everything at once.
+ * The learning downloads, each with its size, progress and a remove button.
+ * Saving everything at once is the offline saver's job (SyncPanel).
  */
 export function PackSection({
-  use,
+  version,
   onChange,
 }: {
-  use: StorageUse | null | undefined;
+  /** Changes when something else (the offline saver) stored packs. */
+  version: number;
   onChange: () => void;
 }): JSX.Element {
   const t = useShellMessages();
   const o = t.offline;
   const locale = useLocale();
-  const { packs, refresh } = usePacks();
+  const { packs, refresh } = usePacks(version);
   const [active, setActive] = useState<Active | null>(null);
   const [error, setError] = useState('');
   const bytes = (value: number): string => formatBytes(value, locale);
@@ -124,9 +125,6 @@ export function PackSection({
   const store = contentStore();
   const remaining = (id: PackId): number => statuses[id].size - statuses[id].stored;
   const offered = availablePacks(manifest);
-  const missing = offered.filter((id) => !statuses[id].ready);
-  const need = missing.reduce((sum, id) => sum + remaining(id), 0);
-  const free = use ? Math.max(0, use.quota - use.used) : null;
 
   const finished = (): void => {
     store.packsChanged();
@@ -176,108 +174,83 @@ export function PackSection({
   };
 
   return (
-    <>
-      <Section title={o.trip}>
-        {missing.length === 0 ? (
-          <span className="chip mastered">{o.tripReady}</span>
-        ) : (
-          <>
-            <p>
-              {o.tripNeeds(bytes(need))} {free !== null && o.tripFree(bytes(free))}
-            </p>
-            {free !== null && free < need * 1.2 && <p className="muted small">{o.tripTight}</p>}
-            <button
-              type="button"
-              className="btn accent"
-              disabled={active !== null}
-              onClick={() => {
-                void download(missing);
-              }}
-            >
-              {o.tripButton(bytes(need))}
-            </button>
-          </>
-        )}
-      </Section>
-
-      <Section title={o.packs} className="flush">
-        <p className="muted small">{o.packsDetail}</p>
-        <ul className="link-list">
-          {offered.map((id) => {
-            const status = statuses[id];
-            const [title, detail] = names[id];
-            const running = active?.id === id ? active : null;
-            return (
-              <li key={id} className="library-row">
-                <span className="stack tight pack-text">
-                  <span className="field-label">{title}</span>
-                  <span className="muted small">{detail}</span>
-                  {running ? (
-                    <span className="stack tight">
-                      <span className="small" aria-live="polite">
-                        {o.downloading(bytes(running.done), bytes(running.total))}
-                      </span>
-                      <span className="meter learning">
-                        <span
-                          style={{
-                            width: `${String(Math.min(100, (running.done / Math.max(1, running.total)) * 100))}%`,
-                          }}
-                        />
-                      </span>
-                    </span>
-                  ) : (
-                    <span className="row tight">
-                      <span className={status.ready ? 'chip mastered' : 'chip'}>
-                        {status.ready ? o.ready : o.notDownloaded}
-                      </span>
-                      <span className="muted small">
-                        {status.stored > 0 && !status.ready
-                          ? o.partial(bytes(status.stored), bytes(status.size))
-                          : bytes(status.size)}
-                      </span>
-                    </span>
-                  )}
-                </span>
+    <Section title={o.packs} className="flush">
+      <p className="muted small">{o.packsDetail}</p>
+      <ul className="link-list">
+        {offered.map((id) => {
+          const status = statuses[id];
+          const [title, detail] = names[id];
+          const running = active?.id === id ? active : null;
+          return (
+            <li key={id} className="library-row">
+              <span className="stack tight pack-text">
+                <span className="field-label">{title}</span>
+                <span className="muted small">{detail}</span>
                 {running ? (
-                  <button
-                    type="button"
-                    className="btn ghost"
-                    onClick={() => {
-                      running.controller.abort();
-                    }}
-                  >
-                    {t.common.cancel}
-                  </button>
-                ) : status.ready ? (
-                  <RemoveButton
-                    title={title}
-                    onRemove={() => {
-                      void removePack(manifest, id, store.environment).then(finished);
-                    }}
-                  />
+                  <span className="stack tight">
+                    <span className="small" aria-live="polite">
+                      {o.downloading(bytes(running.done), bytes(running.total))}
+                    </span>
+                    <span className="meter learning">
+                      <span
+                        style={{
+                          width: `${String(Math.min(100, (running.done / Math.max(1, running.total)) * 100))}%`,
+                        }}
+                      />
+                    </span>
+                  </span>
                 ) : (
-                  <button
-                    type="button"
-                    className="btn"
-                    disabled={active !== null}
-                    aria-label={`${o.download}: ${title}`}
-                    onClick={() => {
-                      void download([id]);
-                    }}
-                  >
-                    {o.download}
-                  </button>
+                  <span className="row tight">
+                    <span className={status.ready ? 'chip mastered' : 'chip'}>
+                      {status.ready ? o.ready : o.notDownloaded}
+                    </span>
+                    <span className="muted small">
+                      {status.stored > 0 && !status.ready
+                        ? o.partial(bytes(status.stored), bytes(status.size))
+                        : bytes(status.size)}
+                    </span>
+                  </span>
                 )}
-              </li>
-            );
-          })}
-        </ul>
-        {error !== '' && (
-          <p className="muted" role="alert">
-            {error}
-          </p>
-        )}
-      </Section>
-    </>
+              </span>
+              {running ? (
+                <button
+                  type="button"
+                  className="btn ghost"
+                  onClick={() => {
+                    running.controller.abort();
+                  }}
+                >
+                  {t.common.cancel}
+                </button>
+              ) : status.ready ? (
+                <RemoveButton
+                  title={title}
+                  onRemove={() => {
+                    void removePack(manifest, id, store.environment).then(finished);
+                  }}
+                />
+              ) : (
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={active !== null}
+                  aria-label={`${o.download}: ${title}`}
+                  onClick={() => {
+                    void download([id]);
+                  }}
+                >
+                  {o.download}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {error !== '' && (
+        <p className="muted" role="alert">
+          {error}
+        </p>
+      )}
+    </Section>
   );
 }

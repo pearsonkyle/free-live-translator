@@ -1,7 +1,7 @@
 {
   "name": "free-live-translator",
   "private": true,
-  "version": "0.27.0",
+  "version": "0.28.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -16,6 +16,7 @@
     "content": "node scripts/build-content.mjs && node scripts/check-course.mjs",
     "mt-eval": "node scripts/mt-eval.mjs",
     "e2e": "node scripts/e2e.mjs",
+    "e2e:offline": "node scripts/e2e-offline.mjs",
     "soak": "node scripts/soak.mjs",
     "screenshot": "node scripts/screenshot.mjs",
     "audit:layout": "node scripts/layout-audit.mjs"

@@ -59,6 +59,8 @@ const CHECKS = {
   statusUnderlines: flag,
   hskColours: flag,
   allowOnlineVideo: flag,
+  /** Save models, voices and packs for offline use in the background after a visit. */
+  offlineAuto: flag,
   persona: orNull(oneOf(PERSONAS)),
   onboarded: flag,
   /** How a spoken line is drawn in Talk: a waveform coloured by tone, or nothing. */
@@ -105,6 +107,7 @@ export const DEFAULT_SETTINGS: Settings = {
   statusUnderlines: true,
   hskColours: false,
   allowOnlineVideo: false,
+  offlineAuto: true,
   persona: null,
   onboarded: false,
   voiceVisual: 'wave',

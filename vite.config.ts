@@ -72,7 +72,8 @@ export default defineConfig({
           'content/licences/*.txt',
         ],
         // Model files are large and are cached by the model downloader instead.
-        globIgnores: ['sherpa/**', 'mt/**', 'tts/**', '404.html', '**/*-latin-ext-*.woff2'],
+        // Latin Extended stays: it has the tone marks of pinyin (ā, ǎ, ü).
+        globIgnores: ['sherpa/**', 'mt/**', 'tts/**', '404.html'],
         navigateFallback: `${BASE_PATH}index.html`,
         cleanupOutdatedCaches: true,
       },

@@ -40,6 +40,9 @@ jobs:
       - run: npm run build
       # Loads both models in headless Chrome and translates a sentence.
       - run: npm run e2e
+      # Saves everything for offline on a fresh profile, turns the network off and
+      # opens every page, then translates and reads aloud with no connection.
+      - run: npm run e2e:offline
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

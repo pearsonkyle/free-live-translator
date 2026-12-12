@@ -41,25 +41,75 @@ fetched by a page, so a page never starts a large download by itself.
 Listed in **Me → Offline library** with their size, a progress bar and a delete button. Modules
 that are ready show a "Ready offline" chip.
 
-| Pack               | Contents                                              |
-| ------------------ | ----------------------------------------------------- |
-| HSK 3–4            | Vocabulary, glosses, romanisation                     |
-| Dictionary         | The full CC-CEDICT dictionary                         |
-| All stroke data    | hanzi-writer-data for about 9,500 characters          |
-| Look-alikes (full) | Neighbours for every character + shape-search vectors |
-| Study buddy        | The 3D head, backdrops and Talk scenarios             |
-| Speech recognition | SenseVoice (existing download)                        |
-| Translation        | Opus-MT zh↔en (existing download)                     |
-| Voices             | Huayan, Xiaomai, Lessac, Ryan (existing downloads)    |
+| Download           | Contents                                                                                                           | Size             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ | ---------------- |
+| Full dictionary    | The other 73,000 CC-CEDICT words                                                                                   | 7 MB             |
+| Stroke order       | hanzi-writer-data for about 9,500 characters                                                                       | 31 MB            |
+| Look-alikes (full) | Neighbours for every character + shape-search vectors                                                              | 1.5 MB           |
+| Speech recognition | SenseVoice and Silero VAD (sherpa-onnx)                                                                            | ~240 MB          |
+| Translation        | Opus-MT zh↔en                                                                                                      | ~130 MB          |
+| Voices             | Huayan (Mandarin), Xiaomai (Cantonese track) and the voice engine; English voices are in the translator's settings | 62 + 109 + 11 MB |
 
 Packs are hash-pinned, served from the app's own origin, downloaded in parts (resumable) and stored
 in the Cache API, reusing the model downloader (`src/models/downloader.ts`).
 
-## Get ready for a trip
+## Saving everything automatically (0.28)
 
-Pick what to take, see the total size against `navigator.storage.estimate()`, and download it in
-one go. The app asks for persistent storage (`navigator.storage.persist()`) so the browser does not
-evict it. "Ready to talk" bundles the buddy pack, speech recognition and one voice.
+After the first visit the app saves the rest for airplane mode by itself, one item at a time, in the
+background (`src/offline/`). This replaced "Get ready for a trip".
+
+**What, in order** (`plan.ts`, `sources.ts`):
+
+1. the learning packs: full dictionary, stroke order, look-alikes (about 40 MB);
+2. speech recognition;
+3. the Mandarin voice;
+4. translation;
+5. the Cantonese voice, only on the Cantonese or Both track.
+
+Each item writes the **same caches and keys the workers read** (`sherpa-models-v1`,
+`mt-models-v1`, `tts-voices-v1`, `content-packs-v1`), with the same SHA-256 checks, so saving never
+starts a worker, runs WebAssembly or holds a model in memory. Files already verified are skipped,
+so a cut-off download carries on where it stopped. A manifest that is missing (a 404, or the app's
+own page on hosts that answer every path with it) means "Not in this version".
+
+**When it waits** (`syncBlocker`):
+
+| Situation                                          | What it does                                       |
+| -------------------------------------------------- | -------------------------------------------------- |
+| No connection                                      | Waits, and carries on when the connection is back  |
+| Mobile data (`connection.type` cellular, or 2g/3g) | Asks first: "Use mobile data", for this visit only |
+| Data saver on (`connection.saveData`)              | Asks first, the same way                           |
+| Free space under 1.2× what is left to save         | Asks first: "Try anyway"                           |
+
+Between files it checks the connection again; it also listens for `online`, `offline` and
+connection changes, stopping a download in the middle when the connection turns into mobile data.
+It asks for persistent storage (`navigator.storage.persist()`) once, when saving starts.
+
+**Where it shows** (`SyncStatus.tsx`, `SyncPanel.tsx`):
+
+- phones: a thin line over the tab bar while saving, and a small "Save for offline?" question
+  above it when it needs an answer, which can be put away for the visit;
+- wide screens: "Saving for offline 34 %" with Pause at the foot of the rail, then "Ready for
+  airplane mode";
+- **Me → Offline library → Airplane mode**: the status with Pause, Resume or Try again, each item
+  with its size and state, and the switch **Save everything for offline automatically** (on by
+  default; off turns it into a "Save everything now" button);
+- screen readers hear only when it finishes or asks, never the percentage.
+
+**Never saved by itself**: a language model for the assistant (an opt-in download, 0.30) and online
+videos, which always need a connection.
+
+### The airplane-mode check
+
+`npm run e2e:offline` (`scripts/e2e-offline.mjs`, also in CI) opens the built app on a fresh
+profile, waits for the saver to finish, turns the network off and opens every page
+(`scripts/app-pages.mjs`), failing on any request that does not succeed or goes to another site.
+It checks that a word and a character's stroke order that only the packs have are found, and with
+the real models it translates a sentence and reads it aloud with no connection. Without the models
+(a local build) it serves small made-up model files, which checks saving but not running them.
+
+The service worker precaches every route's code and the Latin Extended font subset, which has the
+tone marks of pinyin (ā, ǎ, ü).
 
 ## Your progress
 
@@ -81,5 +131,5 @@ Progress lives in IndexedDB on the device. It can be moved without a server:
 
 ## Missing data
 
-A feature that needs a pack that is not downloaded shows "Needs download · 4 MB" with a button, not
-a network error. Online embeds are the only online-only feature and are labelled as such.
+A feature that needs a pack that is not downloaded points to the Offline library instead of
+showing a network error. Online embeds are the only online-only feature and are labelled as such.

@@ -19,9 +19,6 @@ describe('offline library packs', () => {
   it('downloads the full dictionary, which lookups then use, and removes it in two taps', async () => {
     const user = userEvent.setup();
     renderApp('/me/offline');
-    const trip = await screen.findByRole('region', { name: 'Get ready for a trip' });
-    expect(within(trip).getByRole('button', { name: /Download everything/ })).toBeEnabled();
-
     await user.click(await screen.findByRole('button', { name: 'Download: Full dictionary' }));
     await waitFor(() => {
       expect(within(packRow('Full dictionary')).getByText('Ready offline')).toBeInTheDocument();
@@ -44,18 +41,5 @@ describe('offline library packs', () => {
       expect(within(packRow('Full dictionary')).getByText('Not downloaded')).toBeInTheDocument();
     });
     expect((await fixtures.content.store.dictionary()).has('饮茶')).toBe(false);
-  });
-
-  it('gets everything ready for a trip at once', async () => {
-    const user = userEvent.setup();
-    renderApp('/me/offline');
-    const trip = await screen.findByRole('region', { name: 'Get ready for a trip' });
-    await user.click(within(trip).getByRole('button', { name: /Download everything/ }));
-    expect(
-      await screen.findByText(
-        'Everything for learning is on this device. It works in airplane mode.',
-      ),
-    ).toBeInTheDocument();
-    expect(fixtures.content.caches.stores.get(PACK_CACHE_NAME)?.size).toBe(3);
   });
 });

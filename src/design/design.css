@@ -215,6 +215,155 @@ mark {
   }
 }
 
+/* Saving for offline, in the shell (src/offline/SyncStatus.tsx): a line over
+   the tab bar and a small question on phones, a line in the rail on wide screens. */
+
+.sync-status {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sync-line {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(-1 * var(--bw));
+  height: 3px;
+}
+
+.sync-line > span,
+.sync-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 0 999px 999px 0;
+  background: var(--c-learning);
+  transition: inline-size 0.6s ease-out;
+}
+
+.sync-rail {
+  display: none;
+}
+
+.sync-ask {
+  position: absolute;
+  inset-inline-end: 12px;
+  bottom: calc(100% + 10px);
+  display: flex;
+  align-items: center;
+  padding-inline-start: 16px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-surface);
+  box-shadow: var(--shadow-s);
+  pointer-events: auto;
+}
+
+.appnav .sync-status a {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: start;
+  white-space: normal;
+}
+
+.sync-button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sync-ask .sync-button {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+@media (min-width: 900px) {
+  .appnav .sync-status {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding: 0 6px 10px;
+    pointer-events: auto;
+  }
+
+  .appnav .sync-status + .rail-foot {
+    margin-top: 0;
+  }
+
+  .sync-line {
+    display: none;
+  }
+
+  .sync-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .sync-meter {
+    align-self: stretch;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--c-track);
+    overflow: hidden;
+  }
+
+  .sync-ask {
+    position: static;
+    gap: 2px;
+    padding: 2px 2px 2px 12px;
+    border-radius: var(--radius-s);
+    background: var(--c-track);
+    color: var(--c-ink);
+    box-shadow: none;
+  }
+
+  .appnav .sync-status a {
+    min-height: 24px;
+    font-size: 0.8rem;
+    color: var(--c-ink);
+  }
+
+  .appnav .sync-ready a {
+    color: var(--c-soft);
+    font-weight: 400;
+  }
+
+  .sync-ready [aria-hidden='true'] {
+    color: var(--c-mastered);
+    margin-inline-end: 4px;
+  }
+
+  .sync-rail .sync-button {
+    min-width: 0;
+    min-height: 28px;
+    padding: 0 12px;
+    border: 1px solid var(--c-line);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
 /* Pages */
 
 .page {
@@ -933,6 +1082,56 @@ rt {
   padding: 10px 0;
   color: var(--c-ink);
   text-decoration: none;
+}
+
+/* Me → Offline: the offline saver's panel (SyncPanel.tsx). */
+.sync-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.sync-now > :first-child {
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+}
+
+.sync-item-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: none;
+  text-align: end;
+}
+
+/* A narrow panel puts each item's state under its name instead of squeezing it. */
+.panel.sync-panel {
+  container-type: inline-size;
+}
+
+@container (max-width: 440px) {
+  .sync-panel .library-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .sync-panel .sync-item-state {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    text-align: start;
+  }
+}
+
+.chip.sync-done {
+  align-self: flex-start;
+  padding: 5px 12px;
+  font-size: 0.75rem;
 }
 
 /* A panel that is one big link: a picture, a title with a line under it, a chevron. */
