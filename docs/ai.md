@@ -50,8 +50,8 @@ OLLAMA_ORIGINS="https://pearsonkyle.github.io" ollama serve
 you tick **Remember the key on this device**. A key is never put in a backup.
 
 **Thinking.** Models that can think first (Qwen 3, LFM3) have a **Think
-before answering** switch. It is off by default because thinking makes small models much
-slower.
+before answering** switch. It is off by default because thinking makes small
+models much slower.
 
 ### A small model in this browser
 
@@ -59,11 +59,11 @@ The app runs the model itself with
 [wllama](https://github.com/ngxson/wllama) (llama.cpp built for the browser).
 Once downloaded, it works offline, on a computer or a phone.
 
-| Model                | Download            | Memory while it runs | Notes                                                   |
-| -------------------- | ------------------- | -------------------- | ------------------------------------------------------- |
-| Qwen3 0.6B (Q4_K_M)  | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.           |
-| **LFM3 1.7B** (Q4_0) | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests, and quick. |
-| LFM3 Omni 2B (Q4_0)  | 1.05 GB plus 271 MB | about 2.1 GB         | Can also take pictures and sound. Weaker at tasks.      |
+| Model                | Download            | Memory while it runs | Notes                                              |
+| -------------------- | ------------------- | -------------------- | -------------------------------------------------- |
+| Qwen3 0.6B (Q4_K_M)  | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.      |
+| **LFM3 1.7B** (Q4_0) | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests.       |
+| LFM3 Omni 2B (Q4_0)  | 1.05 GB plus 271 MB | about 2.1 GB         | Can also take pictures and sound. Weaker at tasks. |
 
 How the download works:
 
@@ -107,7 +107,9 @@ chip, the worst case:
   ("Take me to the tone practice page") took 1.5 minutes, because the
   instructions and tools were already read. Both were right.
 
-<!-- BROWSER TIMES -->
+A recent phone or laptop with WebGPU should be much faster than this, but if
+answers are too slow, a model on your computer (with `tailscale serve` for
+the phone) answers in seconds.
 
 **Not offered in the browser: Ternary Bonsai 2 2B.** It did almost as well as
 LFM3 in the benchmark from a 547 MB file, so we tried it. On one CPU thread in
@@ -165,9 +167,11 @@ moves you to another page is listed in the chat with **Undo** where possible.
 | `make_note`                 | Saves a note with diagrams: character breakdown, tones, sentence parts, a table, steps       |
 | `make_playground`           | A small interactive page (off unless you allow it; see below)                                |
 
-Every request carries a short **state card**: the page you are on, the words
-you know, days studied, lessons done, reviews due and your next lesson. That way the model does not have to
-guess.
+Your message goes with a short **state card** from the app: the page you are
+on, the words you know, days studied, lessons done, reviews due and your next
+lesson. That way the model does not have to guess. It goes with the message
+rather than in the instructions, so the instructions and tools stay the same
+every turn and the model does not have to read them again.
 
 ## How answers are checked
 
@@ -205,9 +209,9 @@ a textbook's.
 
 ## Interactive pages
 
-When you turn on **Interactive pages** in Settings → AI, the model can write a
-small page with HTML and JavaScript (a drill, a game, a flashcard toy). It is
-shown in a box under the reply.
+When you turn on **Let it write interactive pages** in Settings → AI, the
+model can write a small page with HTML and JavaScript (a drill, a game, a
+flashcard toy). It is shown in a box under the reply.
 
 The box is **sealed** off from the app:
 
@@ -221,8 +225,9 @@ The box is **sealed** off from the app:
   loading another website. If the page tries, the app stops it and says so.
 - **Code one tap away.** **Show the code** shows exactly what the model wrote.
 
-Diagrams, quizzes and games made with `make_practice` are drawn by the app
-itself and are always on. Interactive pages are for anything else.
+Diagrams, and the quizzes and games made with `make_practice`, are drawn by
+the app itself and are on unless you switch them off. Interactive pages are
+for anything else.
 
 ## Chat freely
 
