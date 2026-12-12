@@ -87,5 +87,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],
     include: ['tests/**/*.test.{ts,tsx}'],
+    // Some tests render the whole app or check the whole course, and CI
+    // machines run about 1.5 times slower on some days.
+    testTimeout: 15_000,
   },
 });
