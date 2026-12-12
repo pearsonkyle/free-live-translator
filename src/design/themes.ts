@@ -205,6 +205,8 @@ export function themeVariables(palette: ThemePalette, calm: boolean): Record<str
     '--shadow-m': calm ? 'none' : `4px 4px 0 ${palette.ink}`,
     '--shadow-l': calm ? 'none' : `6px 6px 0 ${palette.ink}`,
     '--hatch': calm ? 'transparent' : palette.dark ? 'rgb(255 255 255 / 12%)' : 'rgb(0 0 0 / 8%)',
+    // How strongly light falls into the drawn scenes: soft at night.
+    '--scene-light': palette.dark ? '0.12' : '0.38',
   };
   palette.tones.forEach((colour, index) => {
     vars[index === 6 ? '--tone-0' : `--tone-${String(index + 1)}`] = colour;

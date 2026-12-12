@@ -75,27 +75,51 @@ function useCamera(focus: number | null, playing: boolean, still: boolean) {
 }
 
 /** The cut-in: the thing being talked about, up close, above the people's heads. */
-function CloseUp({ closeUp }: { closeUp: NonNullable<SceneLive['closeUp']> }): JSX.Element {
+const CLOSE_UP_WIDTH = 92;
+
+/**
+ * Where the close-up card goes: top centre, or with someone standing in the
+ * middle, the top corner away from the speaker so it covers no face.
+ */
+function closeUpX(speakers: readonly Speaker[], speaker: Speaker | null): number {
+  if (!speakers.some((one) => one.spot === 'middle')) {
+    return (WIDTH - CLOSE_UP_WIDTH) / 2;
+  }
+  return speaker?.spot === 'right' ? 8 : WIDTH - CLOSE_UP_WIDTH - 8;
+}
+
+function CloseUp({
+  closeUp,
+  x,
+}: {
+  closeUp: NonNullable<SceneLive['closeUp']>;
+  x: number;
+}): JSX.Element {
   const Art = PROP_ART[closeUp.prop];
-  const width = 92;
+  const width = CLOSE_UP_WIDTH;
+  // The outer group places the card; the inner one animates, since a CSS
+  // transform would replace the placing transform attribute.
   return (
-    <g className="scene-closeup" transform={`translate(${String((WIDTH - width) / 2)} 5)`}>
-      <rect className="scene-closeup-card" x={0} y={0} width={width} height={78} rx={10} />
-      <g transform="translate(25 1) scale(0.66)">
-        <Art />
+    <g transform={`translate(${String(x)} 5)`}>
+      <g className="scene-closeup">
+        <rect className="scene-closeup-shadow" x={3} y={4} width={width} height={78} rx={12} />
+        <rect className="scene-closeup-card" x={0} y={0} width={width} height={78} rx={12} />
+        <g transform="translate(25 1) scale(0.66)">
+          <Art />
+        </g>
+        <text
+          className="scene-closeup-word"
+          x={width / 2}
+          y={60}
+          textAnchor="middle"
+          lang={closeUp.lang}
+        >
+          {closeUp.word}
+        </text>
+        <text className="scene-closeup-reading" x={width / 2} y={72} textAnchor="middle">
+          {closeUp.reading}
+        </text>
       </g>
-      <text
-        className="scene-closeup-word"
-        x={width / 2}
-        y={60}
-        textAnchor="middle"
-        lang={closeUp.lang}
-      >
-        {closeUp.word}
-      </text>
-      <text className="scene-closeup-reading" x={width / 2} y={72} textAnchor="middle">
-        {closeUp.reading}
-      </text>
     </g>
   );
 }
@@ -127,7 +151,7 @@ export function SceneArt({
 
   return (
     <svg
-      className={`scene-art scene-${scene}${still ? ' still' : ''}`}
+      className={`scene-art scene-${scene}${still ? ' still' : live?.playing ? ' playing' : ''}`}
       viewBox={`0 0 ${String(WIDTH)} ${String(HEIGHT)}`}
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
@@ -143,6 +167,14 @@ export function SceneArt({
         <radialGradient id={`${uid}-spot`}>
           <stop offset="0" className="scene-glow-in" />
           <stop offset="1" className="scene-glow-out" />
+        </radialGradient>
+        <linearGradient id={`${uid}-ray`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" className="scene-ray-in" />
+          <stop offset="1" className="scene-ray-out" />
+        </linearGradient>
+        <radialGradient id={`${uid}-vignette`} cx="0.5" cy="0.42" r="0.78">
+          <stop offset="0.62" className="scene-vignette-in" />
+          <stop offset="1" className="scene-vignette-out" />
         </radialGradient>
         <clipPath id={`${uid}-frame`}>
           <rect x={0} y={0} width={WIDTH} height={HEIGHT} />
@@ -176,6 +208,12 @@ export function SceneArt({
             <rect className="scene-horizon" x={0} y={HORIZON - 1} width={WIDTH} height={2} />
           )}
           <set.back />
+          {set.kind === 'room' && (
+            <path
+              fill={`url(#${uid}-ray)`}
+              d={`M58 0 h46 l118 ${String(HORIZON + 34)} h-72 Z M128 0 h22 l94 ${String(HORIZON + 34)} h-38 Z`}
+            />
+          )}
           {speaker && (
             <ellipse cx={X[speaker.spot]} cy={118} rx={66} ry={80} fill={`url(#${uid}-spot)`} />
           )}
@@ -201,7 +239,10 @@ export function SceneArt({
           })}
           <set.front />
         </g>
-        {live?.closeUp && <CloseUp key={live.closeUp.word} closeUp={live.closeUp} />}
+        <rect x={0} y={0} width={WIDTH} height={HEIGHT} fill={`url(#${uid}-vignette)`} />
+        {live?.closeUp && (
+          <CloseUp key={live.closeUp.word} closeUp={live.closeUp} x={closeUpX(speakers, speaker)} />
+        )}
       </g>
     </svg>
   );

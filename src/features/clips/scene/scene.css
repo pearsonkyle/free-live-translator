@@ -479,62 +479,81 @@
   fill: #fff8ec;
 }
 
-/* People */
+/* People: a storybook look with warm dark lines. Their colours are fixed,
+   so they look the same on light and dark themes. */
+.scene-person {
+  --line: #3d2c26;
+  --cloth: color-mix(in oklab, var(--top) 56%, #fff8ef);
+}
+
 .scene-shadow {
-  fill: color-mix(in oklab, var(--c-ink) 14%, transparent);
+  fill: color-mix(in oklab, #3d2c26 16%, transparent);
 }
 
 .scene-spot {
-  fill: color-mix(in oklab, var(--c-accent) 70%, transparent);
-  stroke: var(--c-ink);
-  stroke-width: 1.5;
+  fill: color-mix(in oklab, var(--c-accent) 45%, transparent);
 }
 
 .scene-person path,
 .scene-person circle,
 .scene-person ellipse,
 .scene-person rect {
-  stroke: var(--c-ink);
-  stroke-width: 2;
+  stroke: var(--line);
+  stroke-width: 1.8;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .scene-person .scene-shadow,
-.scene-person .scene-cheek,
+.scene-person .scene-spot,
+.scene-person .scene-cheeks ellipse,
 .scene-person .scene-glint,
 .scene-person .scene-hair-fill,
 .scene-person .scene-tongue,
-.scene-person .scene-eye {
+.scene-person .scene-eye,
+.scene-person .scene-iris,
+.scene-person .scene-shade,
+.scene-person .scene-skin-lid,
+.scene-person .scene-nose {
   stroke: none;
 }
 
-.scene-skin {
+.scene-skin,
+.scene-skin-lid {
   fill: var(--skin);
 }
 
+.scene-shade {
+  fill: #3d2c26;
+  opacity: 0.12;
+}
+
 .scene-top {
-  fill: color-mix(in oklab, var(--top) 52%, var(--c-surface));
+  fill: var(--cloth);
+}
+
+.scene-collar {
+  fill: #fffaf3;
 }
 
 .scene-legs {
-  fill: #4a4c5c;
+  fill: #545a78;
 }
 
 .scene-shoe {
-  fill: #2a2523;
+  fill: #3a2c27;
 }
 
 .scene-person .scene-sleeve-outline {
   fill: none;
-  stroke: var(--c-ink);
-  stroke-width: 15;
+  stroke: var(--line);
+  stroke-width: 13.5;
 }
 
 .scene-person .scene-sleeve {
   fill: none;
-  stroke: color-mix(in oklab, var(--top) 52%, var(--c-surface));
-  stroke-width: 11;
+  stroke: var(--cloth);
+  stroke-width: 10;
 }
 
 .scene-hair,
@@ -544,44 +563,140 @@
 
 .scene-person .scene-hair-outline {
   fill: none;
-  stroke-width: 4;
+  stroke-width: 3.6;
+}
+
+.scene-person .scene-hair-shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  opacity: 0.35;
 }
 
 .scene-cap {
-  fill: color-mix(in oklab, var(--top) 70%, var(--c-surface));
+  fill: color-mix(in oklab, var(--top) 70%, #fff8ef);
 }
 
-.scene-eye,
-.scene-person .scene-mouth {
-  fill: #2a2523;
+.scene-eye {
+  fill: #2a1c17;
+}
+
+.scene-iris {
+  fill: #8a5a3e;
+  opacity: 0.85;
 }
 
 .scene-glint {
   fill: #fff;
 }
 
-.scene-tongue {
-  fill: #e07a78;
+.scene-person .scene-lid {
+  fill: none;
+  stroke: #2a1c17;
+  stroke-width: 2.2;
 }
 
-.scene-cheek {
-  fill: #ef7f7a;
-  opacity: 0.32;
+.scene-cheeks ellipse {
+  fill: #ff8a80;
+  opacity: 0.22;
 }
 
-.scene-person .scene-nose,
-.scene-person .scene-lip,
+.scene-nose {
+  fill: color-mix(in oklab, var(--skin) 60%, #8a3f2c);
+}
+
 .scene-person .scene-brow path {
   fill: none;
-  stroke: #2a2523;
+  stroke: color-mix(in oklab, var(--hair) 55%, #3d2c26);
   stroke-width: 1.6;
+}
+
+.scene-person .scene-lip {
+  fill: none;
+  stroke: #4a2a24;
+  stroke-width: 1.7;
+}
+
+.scene-person .scene-mouth {
+  fill: #6b2e2a;
+  stroke-width: 1.2;
+}
+
+.scene-tongue {
+  fill: #f38f8a;
 }
 
 .scene-person .scene-glasses circle,
 .scene-person .scene-glasses path {
   fill: none;
-  stroke: #2a2523;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
+}
+
+/* Light falling into a room, and a soft darkening at the edges. */
+.scene-ray-in {
+  stop-color: #fff4dc;
+  stop-opacity: var(--scene-light, 0.38);
+}
+
+.scene-ray-out {
+  stop-color: #fff4dc;
+  stop-opacity: 0;
+}
+
+.scene-vignette-in {
+  stop-color: #2b1a10;
+  stop-opacity: 0;
+}
+
+.scene-vignette-out {
+  stop-color: #2b1a10;
+  stop-opacity: 0.2;
+}
+
+/* While a clip plays, people blink now and then, and the speaker gives a
+   small hop as they start. Nothing moves on a still picture. */
+.scene-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+}
+
+.scene-art.playing .scene-blink {
+  animation: scene-blink 4.4s infinite;
+  animation-delay: var(--blink, 0s);
+}
+
+.scene-body {
+  transform-origin: 0 0;
+}
+
+.scene-art.playing .scene-person.speaking .scene-body {
+  animation: scene-hop 420ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+@keyframes scene-blink {
+  0%,
+  93%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes scene-hop {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: scale(1.03, 0.96);
+  }
+  65% {
+    transform: translateY(-4px) scale(0.98, 1.03);
+  }
+  100% {
+    transform: none;
+  }
 }
 
 /* Gestures and nods ease in; nothing else moves on its own. */
@@ -592,7 +707,14 @@
 
 /* The cut-in to the thing being talked about. */
 .scene-closeup {
-  animation: scene-cut 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: scene-cut 280ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.scene-closeup-shadow {
+  fill: #3d2c26;
+  opacity: 0.18;
 }
 
 .scene-closeup-card {
@@ -614,10 +736,11 @@
   font-weight: 600;
 }
 
+/* The card pops in with a little overshoot. */
 @keyframes scene-cut {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(6px) scale(0.9);
   }
   to {
     opacity: 1;
@@ -627,7 +750,9 @@
 
 .scene-art.still .scene-arm,
 .scene-art.still .scene-head-group,
-.scene-art.still .scene-closeup {
+.scene-art.still .scene-closeup,
+.scene-art.still .scene-blink,
+.scene-art.still .scene-body {
   transition: none;
   animation: none;
 }
@@ -635,7 +760,9 @@
 @media (prefers-reduced-motion: reduce) {
   .scene-arm,
   .scene-head-group,
-  .scene-closeup {
+  .scene-closeup,
+  .scene-blink,
+  .scene-body {
     transition: none;
     animation: none;
   }

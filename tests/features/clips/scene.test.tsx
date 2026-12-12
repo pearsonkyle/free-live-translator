@@ -119,6 +119,47 @@ describe('scene picture', () => {
     expect(closeUp?.textContent).toContain('咖啡');
     expect(closeUp?.textContent).toContain('kāfēi');
     expect(container.querySelectorAll('.scene-person.speaking')).toHaveLength(1);
+    // The animated card must not carry the placing transform (CSS would replace it).
+    expect(closeUp?.getAttribute('transform')).toBeNull();
+    expect(closeUp?.parentElement?.getAttribute('transform')).toBe('translate(134 5)');
+    // Blinking and the speaker's hop run only while the clip plays.
+    expect(container.querySelector('svg')?.classList.contains('playing')).toBe(true);
+    expect(container.querySelectorAll('.scene-blink')).toHaveLength(2);
+  });
+
+  it('puts the close-up in a corner when someone stands in the middle', () => {
+    const three = [...speakers, { id: 'c', name: 'C', zh: '丙', spot: 'middle' as const }];
+    const { container } = render(
+      <SceneArt
+        scene="family"
+        speakers={three}
+        speaking="a"
+        live={{
+          playing: true,
+          mouth: 'open',
+          face: 'neutral',
+          gesture: null,
+          closeUp: { prop: 'rice', word: '饭', reading: 'fàn', lang: 'zh-Hans' },
+        }}
+      />,
+    );
+    const place = container.querySelector('.scene-closeup')?.parentElement;
+    expect(place?.getAttribute('transform')).toBe('translate(260 5)');
+  });
+
+  it('smiles with closed eyes, and is not playing before Play', () => {
+    const { container } = render(
+      <SceneArt
+        scene="home"
+        speakers={speakers}
+        speaking="a"
+        live={{ playing: false, mouth: 'closed', face: 'happy', gesture: null, closeUp: null }}
+      />,
+    );
+    expect(container.querySelector('svg')?.classList.contains('playing')).toBe(false);
+    const speaker = container.querySelector('.scene-person.speaking');
+    expect(speaker?.querySelectorAll('.scene-eye')).toHaveLength(0);
+    expect(container.querySelectorAll('.scene-eye')).toHaveLength(2);
   });
 
   it('keeps still with reduced motion: no moving mouth', () => {
@@ -132,6 +173,7 @@ describe('scene picture', () => {
       />,
     );
     expect(container.querySelector('svg')?.classList.contains('still')).toBe(true);
+    expect(container.querySelector('svg')?.classList.contains('playing')).toBe(false);
     expect(container.querySelector('.scene-tongue')).toBeNull();
   });
 });
