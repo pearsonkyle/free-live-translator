@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { DEFAULT_SETTINGS, useSettings } from '../../../src/app/settings';
 import scenes from '../../../content/clips/scenes.json';
 import { SCENES, sceneClipSchema } from '../../../src/content/clips';
 import { SETS } from '../../../src/features/clips/scene/backdrops';
@@ -95,6 +96,10 @@ describe('scene beats', () => {
 });
 
 describe('scene picture', () => {
+  afterEach(() => {
+    useSettings.getState().replace(DEFAULT_SETTINGS);
+  });
+
   const speakers = [
     { id: 'a', name: 'A', zh: '甲', spot: 'left' as const },
     { id: 'b', name: 'B', zh: '乙', spot: 'right' as const },
@@ -160,6 +165,19 @@ describe('scene picture', () => {
     const speaker = container.querySelector('.scene-person.speaking');
     expect(speaker?.querySelectorAll('.scene-eye')).toHaveLength(0);
     expect(container.querySelectorAll('.scene-eye')).toHaveLength(2);
+  });
+
+  it('is drawn flat by default, in the style chosen in Settings, or as asked', () => {
+    const picture = (): SVGSVGElement | null => document.querySelector('svg.scene-art');
+    const { rerender } = render(<SceneArt scene="cafe" speakers={speakers} speaking={null} />);
+    expect(picture()?.classList.contains('flat')).toBe(true);
+    act(() => {
+      useSettings.getState().update({ sceneStyle: 'storybook' });
+    });
+    expect(picture()?.classList.contains('flat')).toBe(false);
+    expect(picture()?.classList.contains('storybook')).toBe(true);
+    rerender(<SceneArt scene="cafe" speakers={speakers} speaking={null} style="flat" />);
+    expect(picture()?.classList.contains('flat')).toBe(true);
   });
 
   it('keeps still with reduced motion: no moving mouth', () => {

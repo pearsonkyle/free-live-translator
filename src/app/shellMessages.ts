@@ -45,6 +45,10 @@ export interface ShellMessages {
     motionSystem: string;
     motionReduce: string;
     motionFull: string;
+    sceneStyle: string;
+    sceneStyleDetail: string;
+    sceneFlat: string;
+    sceneStorybook: string;
     textSize: string;
     hanziSize: string;
     sizes: { s: string; m: string; l: string; xl: string };
@@ -229,6 +233,10 @@ const en: ShellMessages = {
     motionSystem: 'Auto',
     motionReduce: 'Less',
     motionFull: 'Full',
+    sceneStyle: 'Scene style',
+    sceneStyleDetail: 'How the people and places in clips are drawn.',
+    sceneFlat: 'Flat',
+    sceneStorybook: 'Storybook',
     textSize: 'Text size',
     hanziSize: 'Chinese character size',
     sizes: { s: 'Small', m: 'Medium', l: 'Large', xl: 'Extra large' },
@@ -475,6 +483,10 @@ const zhHans: ShellMessages = {
     motionSystem: '跟随设备',
     motionReduce: '少一些',
     motionFull: '完整',
+    sceneStyle: '场景画风',
+    sceneStyleDetail: '短片里的人物和地方怎么画。',
+    sceneFlat: '扁平',
+    sceneStorybook: '绘本',
     textSize: '文字大小',
     hanziSize: '汉字大小',
     sizes: { s: '小', m: '中', l: '大', xl: '特大' },
@@ -685,6 +697,10 @@ const zhHant: ShellMessages = {
     motionSystem: '跟隨裝置',
     motionReduce: '少一些',
     motionFull: '完整',
+    sceneStyle: '場景畫風',
+    sceneStyleDetail: '短片裡的人物和地方怎麼畫。',
+    sceneFlat: '扁平',
+    sceneStorybook: '繪本',
     textSize: '文字大小',
     hanziSize: '漢字大小',
     sizes: { s: '小', m: '中', l: '大', xl: '特大' },

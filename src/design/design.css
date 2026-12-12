@@ -1035,6 +1035,10 @@ rt {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+.scene-style-preview {
+  width: min(100%, 320px);
+}
+
 .preview {
   display: flex;
   flex-direction: column;

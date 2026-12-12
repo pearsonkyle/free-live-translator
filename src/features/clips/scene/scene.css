@@ -1,5 +1,7 @@
-/* Scenes: flat shapes with ink outlines, in the theme's colours. Far things
-   have softer, thinner lines than near ones, which gives the picture depth. */
+/* Scenes. These rules draw the storybook look: flat shapes with ink
+   outlines, in the theme's colours, where far things have softer, thinner
+   lines than near ones, which gives the picture depth. The flat look
+   (flat.css, the default) builds on them and takes the outlines away. */
 
 .scene-art {
   --ink-far: color-mix(in oklab, var(--c-ink) 45%, var(--c-surface));

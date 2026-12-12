@@ -38,6 +38,8 @@ export function applyAppearance(
   root.style.setProperty('--hanzi-scale', HANZI_SCALE[settings.hanziSize]);
   root.style.colorScheme = palette.dark ? 'dark' : 'light';
   root.dataset['theme'] = themeId;
+  // Light or dark, for drawings that keep their own colours (the flat scenes).
+  root.dataset['scheme'] = palette.dark ? 'dark' : 'light';
   root.dataset['calm'] = settings.calm ? 'true' : 'false';
   const reduce =
     settings.motion === 'reduce' ||

@@ -42,6 +42,14 @@ describe('settings', () => {
     expect(parseSettings(JSON.stringify({ theme: 'auto' })).theme).toBe('auto');
   });
 
+  it('draws scenes flat by default, and falls back from an unknown style', () => {
+    expect(DEFAULT_SETTINGS.sceneStyle).toBe('flat');
+    expect(parseSettings(JSON.stringify({ sceneStyle: 'storybook' })).sceneStyle).toBe('storybook');
+    expect(parseSettings(JSON.stringify({ sceneStyle: 'neon' })).sceneStyle).toBe('flat');
+    // Settings saved before the choice existed get the new default.
+    expect(parseSettings(JSON.stringify({ theme: 'ink', calm: true })).sceneStyle).toBe('flat');
+  });
+
   it('ignores fields it does not know', () => {
     const parsed = parseSettings(JSON.stringify({ theme: 'ink', secret: 'x' }));
     expect(parsed).not.toHaveProperty('secret');

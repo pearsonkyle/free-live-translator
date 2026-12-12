@@ -1,11 +1,13 @@
 import { useEffect, useId, useRef, type JSX } from 'react';
 import type { Face, Gesture, PropId, SceneId, Speaker, Spot } from '../../../content/clips';
+import { useSettings, type Settings } from '../../../app/settings';
 import { SETS } from './backdrops';
 import { FEET, HEIGHT, HORIZON, WIDTH } from './geometry';
 import { Character } from './Character';
 import { PROP_ART } from './props';
 import { lookOf, type Mouth } from './timing';
 import './scene.css';
+import './flat.css';
 
 /**
  * Our own scenes: a place drawn in layers, the people in it, and, while a
@@ -13,6 +15,9 @@ import './scene.css';
  * only when a line is played, one thing at a time: a short push-in on the
  * speaker, their mouth, and at most one cut-in or gesture per line. With
  * reduced motion it stays still.
+ *
+ * Two looks share the same drawing: flat solid shapes (the default) and
+ * storybook, with outlines and soft light. The choice is in Settings.
  */
 
 const X: Record<Spot, number> = { left: 78, middle: 180, right: 282 };
@@ -131,6 +136,7 @@ export function SceneArt({
   label,
   live,
   still = false,
+  style,
 }: {
   scene: SceneId;
   speakers: readonly Speaker[];
@@ -142,7 +148,11 @@ export function SceneArt({
   live?: SceneLive | undefined;
   /** Reduced motion: nothing moves. */
   still?: boolean;
+  /** The look; without one, the learner's choice in Settings. */
+  style?: Settings['sceneStyle'] | undefined;
 }): JSX.Element {
+  const chosen = useSettings((settings) => settings.sceneStyle);
+  const drawn = style ?? chosen;
   const uid = `scene${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const set = SETS[scene];
   const speaker = speakers.find((one) => one.id === speaking) ?? null;
@@ -151,7 +161,7 @@ export function SceneArt({
 
   return (
     <svg
-      className={`scene-art scene-${scene}${still ? ' still' : live?.playing ? ' playing' : ''}`}
+      className={`scene-art ${drawn} scene-${scene}${still ? ' still' : live?.playing ? ' playing' : ''}`}
       viewBox={`0 0 ${String(WIDTH)} ${String(HEIGHT)}`}
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >

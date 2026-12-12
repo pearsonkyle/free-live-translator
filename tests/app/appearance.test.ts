@@ -36,6 +36,7 @@ describe('applyAppearance', () => {
     applyAppearance(root, DEFAULT_SETTINGS, dark);
     expect(root.dataset['theme']).toBe('paper');
     expect(root.style.colorScheme).toBe('light');
+    expect(root.dataset['scheme']).toBe('light');
   });
 
   it('follows the device in auto mode, for colours and motion', () => {
@@ -44,6 +45,7 @@ describe('applyAppearance', () => {
     applyAppearance(root, auto, dark);
     expect(root.dataset['theme']).toBe('ink');
     expect(root.style.colorScheme).toBe('dark');
+    expect(root.dataset['scheme']).toBe('dark');
     expect(motionReduced(root)).toBe(true);
     applyAppearance(root, { ...auto, motion: 'full' }, dark);
     expect(motionReduced(root)).toBe(false);

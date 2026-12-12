@@ -122,6 +122,21 @@ describe('Settings', () => {
     expect(screen.getByText('gung1')).toBeInTheDocument();
   });
 
+  it('switches the scenes between the flat and storybook looks', async () => {
+    const user = userEvent.setup();
+    renderApp('/me/settings');
+    const style = await screen.findByRole('group', { name: 'Scene style' });
+    expect(within(style).getByRole('button', { name: 'Flat' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    const preview = document.querySelector('.scene-style-preview svg');
+    expect(preview).toHaveClass('flat');
+    await user.click(within(style).getByRole('button', { name: 'Storybook' }));
+    expect(document.querySelector('.scene-style-preview svg')).toHaveClass('storybook');
+    expect(readSettings(localStorage).sceneStyle).toBe('storybook');
+  });
+
   it('hides the daily goal in the classic style', async () => {
     const user = userEvent.setup();
     renderApp('/me/settings');
