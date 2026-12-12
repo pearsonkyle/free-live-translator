@@ -141,9 +141,24 @@ export const GUIDE: readonly GuideEntry[] = [
     page: 'backup',
     what: 'Back up your progress to a file or move it to another device.',
     how: 'Export a backup file, or import one with a preview of what changes.',
-    keywords: 'export import transfer sync device file',
+    keywords: 'export import transfer sync device file phone computer move backup restore',
   },
 ];
+
+/** "transfers" and "transfer" are the same word here. */
+function stem(word: string): string {
+  return word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word;
+}
+
+function wordSet(text: string): Set<string> {
+  return new Set(
+    text
+      .toLowerCase()
+      .split(/[^a-z一-鿿]+/)
+      .filter(Boolean)
+      .map(stem),
+  );
+}
 
 /** Guide entries for a question, best matches first; all of them when nothing matches. */
 export function guideFor(topic: string | undefined): GuideEntry[] {
@@ -154,12 +169,14 @@ export function guideFor(topic: string | undefined): GuideEntry[] {
   if (words.length === 0) {
     return [...GUIDE];
   }
-  // The page's name and keywords count more than a passing mention in its description.
+  // Whole words only ("phone" is not "microphone"). The page's name and keywords
+  // count more than a passing mention in its description.
+  const asked = words.map(stem);
   const scored = GUIDE.map((entry) => {
-    const what = entry.what.toLowerCase();
-    const keys = `${entry.page} ${entry.keywords}`.toLowerCase();
-    const score = words.reduce(
-      (sum, word) => sum + (keys.includes(word) ? 2 : 0) + (what.includes(word) ? 1 : 0),
+    const what = wordSet(entry.what);
+    const keys = wordSet(`${entry.page} ${entry.keywords}`);
+    const score = asked.reduce(
+      (sum, word) => sum + (keys.has(word) ? 2 : 0) + (what.has(word) ? 1 : 0),
       0,
     );
     return { entry, score };

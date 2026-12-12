@@ -5,6 +5,7 @@ import { START_KEY } from '../data/lessons';
 import { deleteNote, saveNote } from '../data/notes';
 import { addToReview } from '../data/review';
 import type { Dictionary } from '../engines/dictionary/dictionary';
+import { search } from '../engines/dictionary/search';
 import { segment } from '../engines/dictionary/segment';
 import type { WordEntry } from '../engines/dictionary/types';
 import {
@@ -68,6 +69,7 @@ export interface ToolOutcome {
 
 const MAX_TOKENS = 60;
 const MAX_MEANING = 110;
+const HAN_TEXT = /\p{Script=Han}/u;
 
 function learnTrackOf(track: string): LearnTrack {
   return track === 'cantonese' || track === 'both' ? track : 'mandarin';
@@ -239,6 +241,18 @@ const handlers: Record<ToolName, Handler> = {
   lookup_word: async ({ word }: { word: string }, ctx) => {
     const dictionary = await ctx.dictionary();
     const cards = await cardsOf(ctx.database);
+    if (!HAN_TEXT.test(word)) {
+      // English or pinyin ("good morning", "nihao"): find the Chinese words for it.
+      const found = search(dictionary, word, 5).map(({ entry }) => ({
+        word: entry.simplified,
+        pinyin: reading(entry),
+        meaning: meaning(entry),
+        hsk: entry.hsk,
+      }));
+      return found.length > 0
+        ? done(`Chinese words for “${word}”: ${glossLine(found)}.`, { query: word, words: found })
+        : fail(`Nothing in the dictionary matches “${word}”.`);
+    }
     const entries = dictionary.lookup(word).slice(0, 3);
     if (entries.length === 0) {
       const { words, unknownCharacters } = wordsOf(word, dictionary, knownWords(cards));
@@ -507,7 +521,15 @@ const handlers: Record<ToolName, Handler> = {
     }
     const scenario = findScenario(id);
     if (!scenario) {
-      return Promise.resolve(fail(`There is no conversation “${id}”.`, { conversations: list }));
+      // Often a lesson id from the state card: show the conversations instead.
+      const undo = go(ctx, '/talk');
+      return Promise.resolve(
+        done(
+          `There is no conversation “${id}”, so I opened the list of conversations: ${list.map((item) => item.title).join(', ')}.`,
+          { conversations: list },
+          { action: { kind: 'navigated', path: '/talk' }, ...(undo ? { undo } : {}) },
+        ),
+      );
     }
     const path = `/talk/${scenario.id}`;
     const undo = go(ctx, path);

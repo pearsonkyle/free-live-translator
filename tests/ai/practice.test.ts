@@ -95,6 +95,9 @@ describe('app guide', () => {
   it('finds the page for a question', () => {
     expect(guideFor('how do I practise handwriting?')[0]?.page).toBe('write');
     expect(guideFor('back up my progress to another device')[0]?.page).toBe('backup');
+    // "phone" is a whole word, not part of "microphone" (the translator's keyword).
+    expect(guideFor('move my progress to my phone')[0]?.page).toBe('backup');
+    expect(guideFor('how do I use the microphone')[0]?.page).toBe('translate');
     expect(guideFor(undefined)).toHaveLength(GUIDE.length);
   });
 });

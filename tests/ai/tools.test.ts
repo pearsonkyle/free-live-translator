@@ -188,7 +188,16 @@ describe('runTool', () => {
     const list = await runTool('start_talk', '{}', context());
     expect(list.ok).toBe(true);
     expect(visited).toEqual(['/talk']);
-    expect((await runTool('start_talk', '{"id":"nope"}', context())).ok).toBe(false);
+    // An unknown id (often a lesson id) opens the list instead of failing.
+    const unknown = await runTool('start_talk', '{"id":"f2-l1"}', context());
+    expect(unknown.summary).toMatch(/^There is no conversation “f2-l1”, so I opened the list/);
+    expect(visited).toEqual(['/talk', '/talk']);
+  });
+
+  it('looks up English or pinyin by meaning', async () => {
+    const english = await runTool('lookup_word', '{"word":"tea"}', context());
+    expect(english.summary).toMatch(/^Chinese words for “tea”: 茶 chá = tea/);
+    expect((await runTool('lookup_word', '{"word":"zzqx"}', context())).ok).toBe(false);
   });
 
   it('saves a note with the diagrams that pass, and leaves out the rest', async () => {
