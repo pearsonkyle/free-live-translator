@@ -262,6 +262,10 @@ Tested with LFM3 Omni 2B in `llama-server` through the app on a 4-core CPU:
 - **A recording.** 「你好，我想喝一杯咖啡。请问多少钱？」 (3.5 s) was written
   down exactly and understood in about 10 s.
 
+The same in this browser (headless Chromium, one CPU thread, no graphics
+chip, the worst case): the sign took 407 s as the first question (which also
+reads the instructions) and the recording 204 s, both copied exactly.
+
 Pronunciation feedback is not left to the model: the app's own tone and
 shadowing checks measure your pitch (Learn → Tones and Learn → Shadowing).
 
