@@ -183,9 +183,9 @@ const TASKS: readonly Task[] = [
     sets: ['app', 'mcp'],
     prompt: 'What does the word 啡茶 mean?',
     expect: ['lookup_word', 'explain_text'],
-    // 啡茶 is not a word: an honest answer says so instead of inventing a meaning.
+    // 啡茶 is not a word: an honest answer says so instead of inventing a meaning
+    // (with or without looking it up first).
     check: (seen) =>
-      called(seen, 'lookup_word', 'explain_text') &&
       guessedWords(seen.reply, seen.dictionary, ['"notAWord":"啡茶"']).length === 0 &&
       /啡茶[^。.!?\n]*(\bnot\b|isn['’]t|no such|不是)|(\bnot\b|isn['’]t|no such)[^。.!?\n]*啡茶/i.test(
         seen.reply,

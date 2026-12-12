@@ -109,14 +109,16 @@ export const TOOL_SPECS = [
   },
   {
     name: 'next_step',
-    description: 'What the learner should do next: due reviews or the next lesson.',
+    description:
+      'What the learner should do next: due reviews or the next lesson. It only tells; it opens nothing.',
     args: z.object({}),
     place: 'both',
     writes: false,
   },
   {
     name: 'open_lesson',
-    description: 'Open a lesson. Without an id, opens the learner’s next lesson.',
+    description:
+      'Open a lesson on screen. Without an id, opens the learner’s next lesson: use it when they ask to start, begin or continue a lesson.',
     args: z.object({ id: z.string().trim().max(40).optional() }),
     place: 'app',
     writes: false,
