@@ -105,6 +105,19 @@ describe('manifestSource', () => {
     expect(await source(cache, offline).measure()).toEqual({ total: 9000, stored: 0 });
   });
 
+  it('makes no request for the manifest while the device says it is offline', async () => {
+    const cache = memoryCache();
+    await source(cache, server().fetchFn).measure();
+    vi.stubGlobal('navigator', { onLine: false });
+    try {
+      const { fetchFn, requests } = server();
+      expect(await source(cache, fetchFn).measure()).toEqual({ total: 9000, stored: 0 });
+      expect(requests).toEqual([]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('says a build without the files does not offer them', async () => {
     const missing = (): Promise<Response> => Promise.resolve(new Response(null, { status: 404 }));
     const items = source(memoryCache(), missing);

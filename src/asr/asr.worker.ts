@@ -1,3 +1,4 @@
+import { deviceOffline } from '../lib/online';
 import { parseWorkerRequest } from '../lib/validate';
 import { assembleParts, fetchVerified, type CacheLike } from '../models/downloader';
 import { MANIFEST_NAME, parseManifest, type ModelManifest } from '../models/manifest';
@@ -40,6 +41,12 @@ async function openCache(): Promise<Cache | null> {
 /** Network first so new deployments are picked up; cached copy when offline. */
 async function loadManifest(baseUrl: string, cache: Cache | null): Promise<ModelManifest> {
   const url = baseUrl + MANIFEST_NAME;
+  if (deviceOffline()) {
+    const cached = await cache?.match(url);
+    if (cached) {
+      return parseManifest(await cached.json());
+    }
+  }
   try {
     const response = await fetch(url, { cache: 'no-cache' });
     if (!response.ok) {

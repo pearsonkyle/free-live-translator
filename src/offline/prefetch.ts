@@ -1,3 +1,4 @@
+import { deviceOffline } from '../lib/online';
 import { fetchVerified, type CacheLike, type FetchInit } from '../models/downloader';
 import type { FileEntry } from '../models/manifest';
 
@@ -55,6 +56,12 @@ export function manifestSource<M>(options: ManifestSourceOptions<M>): SyncSource
   const manifestUrl = options.baseUrl + options.manifestName;
 
   const loadManifest = async (cache: SourceCache | null): Promise<M> => {
+    if (deviceOffline()) {
+      const stored = await cache?.match(manifestUrl);
+      if (stored) {
+        return options.parse(await stored.json());
+      }
+    }
     try {
       const response = await fetchFn(manifestUrl, { cache: 'no-cache' });
       // A missing file is a 404, or the app's own page where a host serves it for every path.
