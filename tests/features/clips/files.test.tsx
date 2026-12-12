@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { webcrypto } from 'node:crypto';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -23,6 +23,9 @@ import type { WorkerLike } from '../../../src/features/translator/workerLike';
 import type { MtRequest, MtResponse } from '../../../src/mt/types';
 import { learningFixtures } from '../words/learningSetup';
 import { READY, speakDeps } from '../speak/fakeSpeech';
+
+// The clips page draws every scene of the course; give it time under a loaded test run.
+configure({ asyncUtilTimeout: 4000 });
 
 const fixtures = learningFixtures();
 

@@ -402,6 +402,8 @@ export const SETS: Record<SceneId, SceneSet> = {
     back: () => (
       <g>
         <circle className="scene-sun" cx={58} cy={34} r={16} />
+        {/* Half hidden, so the park suits a grey day as well as a fine one. */}
+        <Cloud x={76} y={46} s={0.95} />
         <Cloud x={160} y={30} />
         <Cloud x={290} y={44} s={0.7} />
         <path

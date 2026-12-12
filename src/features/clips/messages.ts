@@ -14,6 +14,10 @@ export interface ClipMessages {
     onlineBadge: string;
     lines: (count: number) => string;
     done: string;
+    /** A heading over the scenes of one level: 1–6 for HSK, 0 for Cantonese. */
+    level: (level: number) => string;
+    /** On a course unit, the link to its scene. */
+    unitLink: string;
   };
   player: {
     play: string;
@@ -118,6 +122,8 @@ const en: ClipMessages = {
     onlineBadge: 'Online',
     lines: (count) => `${String(count)} lines`,
     done: 'Watched',
+    level: (level) => (level === 0 ? 'Cantonese' : `HSK ${String(level)}`),
+    unitLink: 'Watch the scene',
   },
   player: {
     play: 'Play',
@@ -231,6 +237,8 @@ const zhHans: ClipMessages = {
     onlineBadge: '在线',
     lines: (count) => `${String(count)} 句`,
     done: '看过了',
+    level: (level) => (level === 0 ? '粤语' : `HSK ${String(level)} 级`),
+    unitLink: '看一段场景',
   },
   player: {
     play: '播放',
@@ -339,6 +347,8 @@ const zhHant: ClipMessages = {
     onlineBadge: '網上',
     lines: (count) => `${String(count)} 句`,
     done: '看過了',
+    level: (level) => (level === 0 ? '粵語' : `HSK ${String(level)} 級`),
+    unitLink: '看一段場景',
   },
   player: {
     play: '播放',

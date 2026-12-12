@@ -20,6 +20,7 @@ import {
   contentDir,
   courseDir,
   hidden,
+  loadClips,
   loadCourse,
   loadTalk,
   newWords,
@@ -234,7 +235,7 @@ function scenarioSentences(scenario) {
  * the lesson's own words, a unit's word sets once its lessons are done (they
  * come after them), a story's own words in the story, and NAMES.
  */
-function checkNewWords({ course, sets, scenarios, bySimplified, problems }) {
+function checkNewWords({ course, sets, scenarios, clips, bySimplified, problems }) {
   const known = new Set(NAMES);
   const isWord = (word) => bySimplified.has(word);
   const later = new Set(
@@ -262,6 +263,7 @@ function checkNewWords({ course, sets, scenarios, bySimplified, problems }) {
     if (unknown.length > 1) {
       problems.push(`${where}: ${zh}: new words ${unknown.join(' ')} (one at most)`);
     }
+    return unknown;
   };
   for (const unit of course.units) {
     const lessons = unit.lessons.filter((lesson) => lesson.lang === 'zh-Hans');
@@ -303,6 +305,18 @@ function checkNewWords({ course, sets, scenarios, bySimplified, problems }) {
         for (const { where, zh } of scenarioSentences(scenario)) {
           check(where, zh);
         }
+      }
+    }
+    // A clip comes after its unit's lessons and word sets, like its Talk scenario. A word
+    // it has already said, with the translation on screen, is known for the rest of it.
+    for (const clip of clips) {
+      if (clip.unit === unit.id && clip.lang === 'zh-Hans') {
+        const own = new Set();
+        clip.lines.forEach((line, i) => {
+          for (const word of check(`clip/${clip.id} line ${String(i + 1)}`, line.zh, own)) {
+            own.add(word);
+          }
+        });
       }
     }
     for (const test of course.tests) {
@@ -440,6 +454,7 @@ async function main() {
   const setsFile = join(courseDir, 'word-sets.json');
   const sets = existsSync(setsFile) ? JSON.parse(await readFile(setsFile, 'utf8')).sets : [];
   const scenarios = await loadTalk();
+  const clips = await loadClips();
   let checked = 0;
 
   for (const { word, lang, where } of courseWords(course, sets)) {
@@ -542,9 +557,46 @@ async function main() {
     }
   }
 
+  // Clips: each goes with a unit of its language, every character has a reading (the
+  // mouths and the caption go by it), and a word the picture cuts in to is in the dictionary.
+  const unitLang = new Map(course.units.map((unit) => [unit.id, unit.lessons[0]?.lang ?? null]));
+  let clipLines = 0;
+  for (const clip of clips) {
+    if (!clip.unit || !unitLang.has(clip.unit)) {
+      problems.push(`clip/${clip.id}: unit ${clip.unit ?? '(none)'} is not in the course`);
+    } else if (unitLang.get(clip.unit) !== clip.lang) {
+      problems.push(
+        `clip/${clip.id}: ${clip.lang} clip with ${clip.unit}, a ${unitLang.get(clip.unit)} unit`,
+      );
+    }
+    for (const [i, line] of clip.lines.entries()) {
+      clipLines += 1;
+      for (const char of line.zh) {
+        if (!HAN.test(char)) {
+          continue;
+        }
+        const simplified = toSimplified.get(char) ?? char;
+        if (!bySimplified.has(simplified) && !bySimplified.has(char)) {
+          problems.push(`clip/${clip.id} line ${String(i + 1)}: ${char} is not in the dictionary`);
+        } else if (clip.lang === 'zh-HK' && jyutpingOf(ToJyutping, char).includes('?')) {
+          problems.push(`clip/${clip.id} line ${String(i + 1)}: ${char} has no Jyutping`);
+        }
+      }
+      const word = line.beat?.prop ? line.beat.word : null;
+      if (word) {
+        const simplified = [...word].map((char) => toSimplified.get(char) ?? char).join('');
+        if (!bySimplified.has(simplified) && !bySimplified.has(word)) {
+          problems.push(
+            `clip/${clip.id} line ${String(i + 1)}: ${word} (shown up close) is not in the dictionary`,
+          );
+        }
+      }
+    }
+  }
+
   const levels = await hskLevels();
   const taught = checkTaughtOnce(course, levels, problems);
-  const sentences = checkNewWords({ course, sets, scenarios, bySimplified, problems });
+  const sentences = checkNewWords({ course, sets, scenarios, clips, bySimplified, problems });
   const hskWords = partial ? 0 : checkCoverage(course, sets, taught, levels, problems);
 
   const shown = only
@@ -563,7 +615,7 @@ async function main() {
   console.log(
     `Course: ${String(checked)} readings match; ${String(sentences)} sentences bring at most one new word; ` +
       `${partial ? 'coverage not checked' : `all ${String(hskWords)} HSK 1–3 words taught`}; ` +
-      `${String(talkChars)} Talk characters read.`,
+      `${String(talkChars)} Talk characters read; ${String(clipLines)} clip lines read.`,
   );
 }
 

@@ -59,6 +59,12 @@ export async function loadCourse() {
 }
 
 /** The Talk scenarios in content/talk/. */
+/** The drawn scene clips (content/clips/scenes.json). */
+export async function loadClips() {
+  const file = join(root, 'content', 'clips', 'scenes.json');
+  return JSON.parse(await readFile(file, 'utf8')).clips;
+}
+
 export async function loadTalk() {
   const dir = join(root, 'content', 'talk');
   const scenarios = [];

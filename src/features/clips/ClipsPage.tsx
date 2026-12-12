@@ -1,4 +1,4 @@
-import type { JSX } from 'react';
+import { memo, type JSX } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
 import type { SceneClip } from '../../content/clips';
@@ -11,7 +11,14 @@ import { clipProgressId } from './player';
 import { SceneArt } from './scene/SceneArt';
 import './clips.css';
 
-function SceneCard({ clip, done }: { clip: SceneClip; done: boolean }): JSX.Element {
+/** Memoised: the page re-renders as progress and imports change, and each card is a whole drawing. */
+const SceneCard = memo(function SceneCard({
+  clip,
+  done,
+}: {
+  clip: SceneClip;
+  done: boolean;
+}): JSX.Element {
   const t = useClipMessages().list;
   const lesson = useLessonText(clip.lang);
   return (
@@ -33,13 +40,14 @@ function SceneCard({ clip, done }: { clip: SceneClip; done: boolean }): JSX.Elem
       </Link>
     </li>
   );
-}
+});
 
 export default function ClipsPage(): JSX.Element {
   const t = useClipMessages().list;
   const track = useSettings((settings) => settings.track);
   const progress = useLearnProgress();
   const scenes = scenesFor(track);
+  const levels = [...new Set(scenes.map((clip) => clip.level))];
 
   return (
     <main className="page clips-page">
@@ -48,15 +56,22 @@ export default function ClipsPage(): JSX.Element {
         <h2 className="section-title" id="clips-scenes">
           {t.scenes}
         </h2>
-        <ul className="scene-grid">
-          {scenes.map((clip) => (
-            <SceneCard
-              key={clip.id}
-              clip={clip}
-              done={progress.rows.get(clipProgressId(clip.id))?.status === 'done'}
-            />
-          ))}
-        </ul>
+        {levels.map((level) => (
+          <section key={level} className="stack tight" aria-label={t.level(level)}>
+            {levels.length > 1 && <h3 className="scene-level">{t.level(level)}</h3>}
+            <ul className="scene-grid">
+              {scenes
+                .filter((clip) => clip.level === level)
+                .map((clip) => (
+                  <SceneCard
+                    key={clip.id}
+                    clip={clip}
+                    done={progress.rows.get(clipProgressId(clip.id))?.status === 'done'}
+                  />
+                ))}
+            </ul>
+          </section>
+        ))}
       </section>
       <section className="stack tight" aria-labelledby="clips-files">
         <h2 className="section-title" id="clips-files">

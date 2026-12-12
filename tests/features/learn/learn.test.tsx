@@ -199,6 +199,14 @@ describe('course path', () => {
     expect(
       screen.getByRole('link', { name: new RegExp(firstLesson?.title ?? '-') }),
     ).toHaveAttribute('href', `/learn/${firstLesson?.id ?? ''}`);
+
+    // A unit links to its scene clip, beside its Talk scenario.
+    const scenes = screen
+      .getAllByRole('link', { name: /^Watch the scene: /, hidden: true })
+      .map((link) => link.getAttribute('href'));
+    expect(scenes).toContain('/clips/taxi');
+    expect(scenes).toContain('/clips/plans');
+    expect(scenes).not.toContain('/clips/dimsum');
   });
 });
 

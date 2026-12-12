@@ -24,6 +24,7 @@ export const ROUTES = [
   ['speak', 'speak'],
   ['clips', 'clips'],
   ['clip', 'clips/cafe'],
+  ['clip-doctor', 'clips/doctor'],
   ['online', 'clips/online'],
   ['talk', 'talk'],
   ['talk-cafe', 'talk/cafe'],

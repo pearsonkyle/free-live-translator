@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 import scenes from '../../../content/clips/scenes.json';
 import { useSettings } from '../../../src/app/settings';
-import { sceneClipSchema, type ClipLine } from '../../../src/content/clips';
+import { SCENES, sceneClipSchema, type ClipLine } from '../../../src/content/clips';
 import { XP } from '../../../src/engines/progress/streak';
 import { ClipPlayer } from '../../../src/features/clips/ClipPlayer';
 import {
@@ -66,15 +66,16 @@ function renderPlayer(player: LinePlayer): void {
 }
 
 describe('scene clips', () => {
-  it('are five scenes, each checked against the schema', () => {
-    expect(SCENE_CLIPS.map((clip) => clip.scene).sort()).toEqual([
-      'cafe',
-      'dimsum',
-      'family',
-      'office',
-      'taxi',
-    ]);
-    expect(SCENE_CLIPS.find((clip) => clip.scene === 'dimsum')?.lang).toBe('zh-HK');
+  it('use every drawn place, in course order, each checked against the schema', () => {
+    expect(new Set(SCENE_CLIPS.map((clip) => clip.scene))).toEqual(new Set(SCENES));
+    expect(new Set(SCENE_CLIPS.map((clip) => clip.id)).size).toBe(SCENE_CLIPS.length);
+    expect(SCENE_CLIPS.map((clip) => clip.id).slice(0, 2)).toEqual(['taxi', 'family']);
+    expect(SCENE_CLIPS.filter((clip) => clip.lang === 'zh-Hans').map((clip) => clip.level)).toEqual(
+      SCENE_CLIPS.filter((clip) => clip.lang === 'zh-Hans')
+        .map((clip) => clip.level)
+        .sort((a, b) => a - b),
+    );
+    expect(SCENE_CLIPS.at(-1)?.lang).toBe('zh-HK');
     const lastOffice = office().lines.at(-1);
     expect(lastOffice?.focus).toBe('工作');
     for (const clip of SCENE_CLIPS) {
