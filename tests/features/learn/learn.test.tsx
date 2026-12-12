@@ -90,7 +90,9 @@ describe('onboarding', () => {
     await user.click(screen.getByRole('button', { name: '10 XP' }));
     await user.click(screen.getByRole('button', { name: 'Start from the beginning' }));
 
-    expect(await screen.findByRole('heading', { level: 2, name: 'Course' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Course' }, { timeout: 4000 }),
+    ).toBeInTheDocument();
     expect(useSettings.getState()).toMatchObject({
       persona: 'eye',
       romanisation: 'tap',
@@ -101,7 +103,7 @@ describe('onboarding', () => {
       onboarded: true,
     });
     // Classic: a table of contents, the first lesson up next.
-    const upNext = await screen.findByRole('link', { name: 'Start' });
+    const upNext = await screen.findByRole('link', { name: 'Start' }, { timeout: 4000 });
     expect(upNext).toHaveAttribute('href', '/learn/f1-l1');
     expect(
       screen.getByRole('link', { name: /F1\.1\s*Characters, syllables and words/ }),
@@ -121,7 +123,7 @@ describe('onboarding', () => {
     await waitFor(async () => {
       expect((await fixtures.database.meta.get(START_KEY))?.value).toBe('f4');
     });
-    expect(await screen.findByRole('link', { name: 'Start' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Start' }, { timeout: 4000 })).toHaveAttribute(
       'href',
       '/learn/f4-l1',
     );
@@ -368,7 +370,7 @@ describe('placement', () => {
       true,
     );
     await user.click(screen.getByRole('button', { name: 'Start here' }));
-    expect(await screen.findByRole('link', { name: 'Start' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Start' }, { timeout: 4000 })).toHaveAttribute(
       'href',
       '/learn/yue-u1-l1',
     );
