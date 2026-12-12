@@ -1,0 +1,178 @@
+{
+  "id": "tidy-up",
+  "title": {
+    "en": "Tidy up, please",
+    "zh": "请整理一下"
+  },
+  "partner": {
+    "en": "Flatmate",
+    "zh": "室友"
+  },
+  "goal": "Your flatmate wants the flat tidy: move your boxes and deal with the fridge, using 把.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u1",
+  "order": 31,
+  "start": "mess",
+  "nodes": {
+    "mess": {
+      "buddy": {
+        "text": "{name}，你的房间太乱了！",
+        "translation": "{name}, your room is such a mess!",
+        "expression": "concern"
+      },
+      "hint": "Say sorry, you'll tidy it now: 对不起，我马上整理 (duìbuqǐ, wǒ mǎshàng zhěnglǐ).",
+      "intents": [
+        {
+          "id": "sorry",
+          "accept": [
+            "对不起",
+            "对不起，我马上整理",
+            "我马上整理",
+            "不好意思",
+            "好，我现在整理",
+            "我今天整理"
+          ],
+          "next": "boxes",
+          "model": "对不起，我马上整理。",
+          "modelTranslation": "Sorry, I'll tidy it right away."
+        }
+      ]
+    },
+    "boxes": {
+      "buddy": {
+        "text": "还有，你的箱子还在门口。请把它们搬到你的房间里。",
+        "translation": "Also, your boxes are still by the door. Please move them into your room."
+      },
+      "hint": "Agree: 好，我把箱子搬进去 (hǎo, wǒ bǎ xiāngzi bān jìnqu). Or ask for help: 太重了，你能帮我吗？",
+      "intents": [
+        {
+          "id": "ok",
+          "accept": [
+            "好",
+            "好的",
+            "好，我把箱子搬进去",
+            "我马上搬",
+            "我把箱子搬到房间里",
+            "没问题",
+            "我现在就搬"
+          ],
+          "next": "fridge",
+          "model": "好，我把箱子搬进去。",
+          "modelTranslation": "OK, I'll carry the boxes in."
+        },
+        {
+          "id": "help",
+          "accept": [
+            "太重了",
+            "箱子太重了",
+            "你能帮我吗",
+            "太重了，你能帮我吗",
+            "能帮我一下吗",
+            "你帮帮我吧",
+            "箱子太重了，你能帮我吗"
+          ],
+          "next": "together",
+          "model": "箱子太重了，你能帮我吗？",
+          "modelTranslation": "The boxes are too heavy. Can you help me?"
+        }
+      ]
+    },
+    "together": {
+      "buddy": {
+        "text": "好吧，我们一起把箱子搬进去。",
+        "translation": "All right, let's carry the boxes in together.",
+        "expression": "smile"
+      },
+      "hint": "Thank them: 谢谢你！(xièxie nǐ)",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": [
+            "谢谢",
+            "谢谢你",
+            "太好了，谢谢",
+            "太谢谢你了",
+            "好的，谢谢",
+            "太好了，谢谢你"
+          ],
+          "next": "fridge",
+          "model": "太好了，谢谢你！",
+          "modelTranslation": "Great, thank you!"
+        }
+      ]
+    },
+    "fridge": {
+      "buddy": {
+        "text": "对了，冰箱里的牛奶是你的吗？",
+        "translation": "Oh, by the way, is the milk in the fridge yours?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 是我的 (shì wǒ de). No: 不是我的 (bú shì wǒ de).",
+      "intents": [
+        {
+          "id": "mine",
+          "accept": ["是我的", "是", "是的", "对，是我的", "那是我的"],
+          "next": "milk",
+          "model": "是我的。",
+          "modelTranslation": "It's mine."
+        },
+        {
+          "id": "notmine",
+          "accept": ["不是我的", "不是", "那不是我的", "不是我的牛奶"],
+          "next": "whose",
+          "model": "不是我的。",
+          "modelTranslation": "It's not mine."
+        }
+      ]
+    },
+    "milk": {
+      "buddy": {
+        "text": "它已经坏了，你把它扔了吧。",
+        "translation": "It's gone off. Throw it out.",
+        "expression": "concern"
+      },
+      "hint": "Say you'll throw it out now: 好，我现在就把它扔了 (hǎo, wǒ xiànzài jiù bǎ tā rēng le).",
+      "intents": [
+        {
+          "id": "throw",
+          "accept": [
+            "好",
+            "好的",
+            "我现在就把它扔了",
+            "好，我把它扔了",
+            "我马上扔",
+            "我把牛奶扔了",
+            "好，我现在就把它扔了"
+          ],
+          "next": "done",
+          "model": "好，我现在就把它扔了。",
+          "modelTranslation": "OK, I'll throw it out right now."
+        }
+      ]
+    },
+    "whose": {
+      "buddy": {
+        "text": "那是谁的？算了，我们把它扔了吧。",
+        "translation": "Whose is it, then? Never mind, let's throw it out."
+      },
+      "hint": "Agree: 好，我把它扔了 (hǎo, wǒ bǎ tā rēng le).",
+      "intents": [
+        {
+          "id": "throw",
+          "accept": ["好", "好的", "好，我把它扔了", "扔了吧", "我来扔", "我把它扔了"],
+          "next": "done",
+          "model": "好，我把它扔了。",
+          "modelTranslation": "OK, I'll throw it out."
+        }
+      ]
+    },
+    "done": {
+      "buddy": {
+        "text": "谢谢你！现在我们的家又干净又整齐。",
+        "translation": "Thank you! Now our flat is clean and tidy.",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

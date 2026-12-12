@@ -1,0 +1,297 @@
+{
+  "id": "hsk3-u3",
+  "label": "U3",
+  "title": "Getting results",
+  "zh": "做完了",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "Result complements like 看完, 听懂, 写错 and 找到: saying how an action turned out, for homework, study and lost things.",
+  "lessons": [
+    {
+      "id": "hsk3-u3-l1",
+      "title": "Finished yet?",
+      "lang": "zh-Hans",
+      "why": "'Have you finished?' 'Not yet.' Classmates, teachers and colleagues ask it every day, and Chinese answers with 完 and 好.",
+      "words": [
+        {
+          "word": "功课",
+          "traditional": "功課",
+          "pinyin": "gong1 ke4",
+          "gloss": "homework; schoolwork"
+        },
+        {
+          "word": "题目",
+          "traditional": "題目",
+          "pinyin": "ti2 mu4",
+          "gloss": "topic; title; question (in an exercise)"
+        },
+        { "word": "答案", "pinyin": "da2 an4", "gloss": "answer" },
+        {
+          "word": "预习",
+          "traditional": "預習",
+          "pinyin": "yu4 xi2",
+          "gloss": "to prepare a lesson"
+        },
+        { "word": "教材", "pinyin": "jiao4 cai2", "gloss": "textbook; teaching materials" },
+        { "word": "文章", "pinyin": "wen2 zhang1", "gloss": "article; essay" },
+        { "word": "内容", "traditional": "內容", "pinyin": "nei4 rong2", "gloss": "content" },
+        {
+          "word": "结束",
+          "traditional": "結束",
+          "pinyin": "jie2 shu4",
+          "gloss": "to end; to finish"
+        },
+        { "word": "简单", "traditional": "簡單", "pinyin": "jian3 dan1", "gloss": "simple; easy" },
+        { "word": "复杂", "traditional": "複雜", "pinyin": "fu4 za2", "gloss": "complicated" }
+      ],
+      "grammar": {
+        "title": "Finished and ready: 完, 好",
+        "pattern": "Verb + 完 / 好 (+ 了)",
+        "body": "Chinese often adds a second word after the verb to say how the action turned out. 完 means it is finished (看完 'finish reading'), and 好 that it is done properly and ready (准备好 'get ready'). To say it hasn't happened, use 没 and leave out 了: 我还没写完 'I haven't finished writing yet'. To ask, add 了吗 or 了没有: 你看完了吗？",
+        "examples": [
+          { "zh": "你的作业写完了吗？", "en": "Have you finished your homework?" },
+          { "zh": "我还没看完这篇文章。", "en": "I haven't finished reading this article yet." },
+          { "zh": "明天的课我预习好了。", "en": "I've prepared for tomorrow's lesson." }
+        ]
+      },
+      "exercises": [
+        { "type": "meaning", "word": "预习" },
+        { "type": "hanzi", "word": "简单", "distractors": ["间", "见面", "单位"] },
+        {
+          "type": "order",
+          "tiles": ["你", "看完", "这篇", "文章", "了", "吗"],
+          "translation": "Have you finished reading this article?"
+        },
+        { "type": "listen", "word": "答案", "distractors": ["打算", "答应", "大人"] },
+        { "type": "tone", "syllable": "za2", "char": "杂" },
+        { "type": "type", "word": "结束" },
+        {
+          "type": "fill",
+          "sentence": "我还没写__作业。",
+          "choices": ["完", "见", "懂"],
+          "answer": "完",
+          "translation": "I haven't finished my homework yet."
+        },
+        { "type": "match", "words": ["教材", "文章", "内容", "答案"] },
+        { "type": "reading", "word": "功课" },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'I haven't finished reading'?",
+          "choices": ["我还没看完。", "我还没看完了。", "我还不看完。"],
+          "answer": "我还没看完。",
+          "explain": "With 没, leave out 了. 不 is for things you won't do, not things that haven't happened."
+        },
+        {
+          "type": "fill",
+          "sentence": "这道题目很__，我不会做。",
+          "choices": ["复杂", "简单", "干净"],
+          "answer": "复杂",
+          "translation": "This question is complicated. I can't do it."
+        },
+        { "type": "speak", "word": "简单" }
+      ]
+    },
+    {
+      "id": "hsk3-u3-l2",
+      "title": "Did you get it?",
+      "lang": "zh-Hans",
+      "why": "In class and on the phone you'll say whether you understood, misheard or wrote something wrong: 听懂, 听错, 写错.",
+      "words": [
+        {
+          "word": "听力",
+          "traditional": "聽力",
+          "pinyin": "ting1 li4",
+          "gloss": "listening (skill)"
+        },
+        {
+          "word": "录音",
+          "traditional": "錄音",
+          "pinyin": "lu4 yin1",
+          "gloss": "recording; to record"
+        },
+        { "word": "速度", "pinyin": "su4 du4", "gloss": "speed" },
+        { "word": "理解", "pinyin": "li3 jie3", "gloss": "to understand" },
+        {
+          "word": "标准",
+          "traditional": "標準",
+          "pinyin": "biao1 zhun3",
+          "gloss": "standard; correct (of speech)"
+        },
+        { "word": "错误", "traditional": "錯誤", "pinyin": "cuo4 wu4", "gloss": "mistake; error" },
+        { "word": "修改", "pinyin": "xiu1 gai3", "gloss": "to revise; to correct" },
+        {
+          "word": "写作",
+          "traditional": "寫作",
+          "pinyin": "xie3 zuo4",
+          "gloss": "writing (skill)"
+        },
+        { "word": "眼镜", "traditional": "眼鏡", "pinyin": "yan3 jing4", "gloss": "glasses" },
+        {
+          "word": "其实",
+          "traditional": "其實",
+          "pinyin": "qi2 shi2",
+          "gloss": "actually; in fact"
+        }
+      ],
+      "grammar": {
+        "title": "Did it work? 懂, 见, 错, 清楚",
+        "pattern": "Verb + 懂 / 见 / 错 / 清楚",
+        "body": "懂 after a verb means you understood (听懂, 看懂), 见 that you perceived it (看见, 听见), 错 that you got it wrong (写错, 听错), and 清楚 that it came across clearly (说清楚, 看清楚). The verb says what you did and the second word how it turned out: 我听了 only says 'I listened', 我听懂了 says 'I understood'.",
+        "examples": [
+          { "zh": "这段录音你听懂了吗？", "en": "Did you understand this recording?" },
+          { "zh": "对不起，我听错了。", "en": "Sorry, I misheard." },
+          {
+            "zh": "黑板上的字我没看清楚。",
+            "en": "I couldn't see the writing on the board clearly."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "错 and 错误",
+          "body": "错 is the everyday word for 'wrong', and it is the one that goes after a verb: 写错, 说错, 做错. 错误 is a noun, 'a mistake', and also a more formal adjective. You can say 你的作文里有三个错误, but not ✗写错误.",
+          "examples": [
+            { "zh": "这个字写错了。", "en": "This character is written wrong." },
+            { "zh": "你的作文里有三个错误。", "en": "There are three mistakes in your essay." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "理解" },
+        { "type": "hanzi", "word": "眼镜", "distractors": ["眼睛", "银行", "安静"] },
+        { "type": "listen", "word": "录音", "distractors": ["路口", "读音", "音乐"] },
+        {
+          "type": "order",
+          "tiles": ["这个", "字", "我", "写", "错", "了"],
+          "translation": "I wrote this character wrong."
+        },
+        { "type": "tone", "syllable": "shi2", "char": "实" },
+        { "type": "type", "word": "听力" },
+        {
+          "type": "fill",
+          "sentence": "他说话的速度太快，我没听__。",
+          "choices": ["懂", "饱", "干净"],
+          "answer": "懂",
+          "translation": "He spoke too fast. I didn't understand."
+        },
+        { "type": "match", "words": ["听力", "录音", "写作", "眼镜"] },
+        { "type": "reading", "word": "修改" },
+        {
+          "type": "choice",
+          "prompt": "What does 我听懂了 say that 我听了 doesn't?",
+          "choices": [
+            "That you understood",
+            "That you listened twice",
+            "Nothing: they mean the same"
+          ],
+          "answer": "That you understood"
+        },
+        {
+          "type": "fill",
+          "sentence": "她的普通话很__，我都听懂了。",
+          "choices": ["标准", "错误", "复杂"],
+          "answer": "标准",
+          "translation": "Her Mandarin is very standard. I understood all of it."
+        },
+        { "type": "speak", "word": "其实" }
+      ]
+    },
+    {
+      "id": "hsk3-u3-l3",
+      "title": "Found it!",
+      "lang": "zh-Hans",
+      "why": "Looking for your glasses or learning to swim, what matters is whether you got there: 找到, 学会, 记住.",
+      "words": [
+        {
+          "word": "终于",
+          "traditional": "終於",
+          "pinyin": "zhong1 yu2",
+          "gloss": "finally; at last"
+        },
+        { "word": "前面", "pinyin": "qian2 mian4", "gloss": "in front; ahead" },
+        {
+          "word": "后面",
+          "traditional": "後面",
+          "pinyin": "hou4 mian5",
+          "gloss": "behind; at the back"
+        },
+        { "word": "下面", "pinyin": "xia4 mian4", "gloss": "under; below" },
+        { "word": "外面", "pinyin": "wai4 mian4", "gloss": "outside" },
+        { "word": "抽屉", "traditional": "抽屜", "pinyin": "chou1 ti5", "gloss": "drawer" },
+        { "word": "到底", "pinyin": "dao4 di3", "gloss": "(in questions) on earth; after all" },
+        { "word": "认出", "traditional": "認出", "pinyin": "ren4 chu1", "gloss": "to recognize" },
+        {
+          "word": "打听",
+          "traditional": "打聽",
+          "pinyin": "da3 ting5",
+          "gloss": "to ask around; to inquire"
+        },
+        { "word": "只好", "pinyin": "zhi3 hao3", "gloss": "to have no choice but to" }
+      ],
+      "grammar": {
+        "title": "Getting there: 到, 会, 住, 干净",
+        "pattern": "Verb + 到 / 会 / 住 / 干净",
+        "body": "到 says the action reached its goal: 找到 'find', 买到 'manage to buy', 听到 'hear'. 会 after a verb means you've learned to do it (学会游泳), 住 that it stays put (记住 'remember'), and 干净 that it's clean (洗干净). Without the result the verb only says you tried: 我找了 'I looked', 我找到了 'I found it'.",
+        "examples": [
+          { "zh": "我找到钥匙了！", "en": "I've found my keys!" },
+          { "zh": "她终于学会游泳了。", "en": "She's finally learned to swim." },
+          { "zh": "你把手洗干净了吗？", "en": "Have you washed your hands properly?" }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Not found: 没找到",
+          "body": "In the negative, use 没 and drop 了: 我没找到. 认出 'recognize' works the same way: 我没认出他 'I didn't recognize him'.\n\n打听 is to ask around for information, and 到 says you got it.",
+          "examples": [
+            {
+              "zh": "我找了半天，最后在沙发下面找到了眼镜。",
+              "en": "I looked for ages, and in the end I found my glasses under the sofa."
+            },
+            { "zh": "我打听到了他的电话。", "en": "I asked around and got his number." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "打听" },
+        { "type": "hanzi", "word": "抽屉", "distractors": ["电梯", "出租", "书架"] },
+        { "type": "listen", "word": "到底", "distractors": ["到处", "地点", "得到"] },
+        {
+          "type": "order",
+          "tiles": ["我", "终于", "找到", "钥匙", "了"],
+          "translation": "I finally found my keys."
+        },
+        { "type": "tone", "syllable": "di3", "char": "底" },
+        {
+          "type": "fill",
+          "sentence": "我的钥匙__在哪儿？",
+          "choices": ["到底", "终于", "只好"],
+          "answer": "到底",
+          "translation": "Where on earth are my keys?"
+        },
+        {
+          "type": "fill",
+          "sentence": "她已经学__游泳了。",
+          "choices": ["会", "懂", "见"],
+          "answer": "会",
+          "translation": "She's already learned to swim."
+        },
+        { "type": "match", "words": ["前面", "后面", "下面", "外面"] },
+        { "type": "reading", "word": "只好" },
+        {
+          "type": "choice",
+          "prompt": "Which one means you found it?",
+          "choices": ["我找到了。", "我找了。", "Both"],
+          "answer": "我找到了。",
+          "explain": "我找了 only says you looked. 到 says you reached the goal."
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "把", "手", "洗", "干净", "了", "吗"],
+          "translation": "Have you washed your hands properly?"
+        },
+        { "type": "speak", "word": "终于" }
+      ],
+      "story": "hsk3-homework"
+    }
+  ]
+}

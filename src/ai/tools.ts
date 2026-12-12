@@ -26,6 +26,8 @@ import { checkDiagram, type Diagram } from './diagram';
 import { guideFor } from './guide';
 import { buildPractice, type PracticeKind, type PracticeSet } from './practice';
 import { PAGES, toolSpec, type PageName, type ToolName } from './toolspec';
+import { loadPlan } from '../features/plan/planLoad';
+import { YEAR_WEEKS } from '../engines/plan/yearPlan';
 
 /**
  * What each tool does. The handlers take everything they need from a small
@@ -428,7 +430,11 @@ const handlers: Record<ToolName, Handler> = {
 
   next_step: async (_args: Record<string, never>, ctx) => {
     const now = ctx.now();
-    const [cards, next] = await Promise.all([cardsOf(ctx.database), nextPlace(ctx)]);
+    const [cards, next, plan] = await Promise.all([
+      cardsOf(ctx.database),
+      nextPlace(ctx),
+      loadPlan(ctx.database, now),
+    ]);
     const due = cards.filter(
       (card) => !card.suspended && card.state !== NEW && card.due <= now,
     ).length;
@@ -446,7 +452,33 @@ const handlers: Record<ToolName, Handler> = {
         ? `${reviews} Do them first, then the next lesson: “${lesson.title}”.`
         : `${reviews} The next lesson is “${lesson.title}” (${lesson.unit}).`
       : `${reviews} Every lesson is done: read, review or practise talking.`;
-    return done(summary, { reviewsDue: due, nextLesson: lesson });
+    const { state } = plan;
+    const pace =
+      state.daysAhead >= 1
+        ? `${String(state.daysAhead)} days ahead`
+        : state.daysAhead <= -1
+          ? `${String(-state.daysAhead)} days behind`
+          : 'on track';
+    const year =
+      ctx.settings().track === 'cantonese'
+        ? ''
+        : state.week > YEAR_WEEKS
+          ? ' The year plan is done; every lesson stays open.'
+          : ` Year plan: week ${String(state.week)} of 52, ${pace}.`;
+    return done(`${summary}${year}`, {
+      reviewsDue: due,
+      nextLesson: lesson,
+      yearPlan: {
+        week: state.week,
+        part: state.phase.id,
+        daysAhead: state.daysAhead,
+        lessonsDone: state.done,
+        lessonsPlanned: state.total,
+        lessonsPerDay: Math.round(state.target.lessons * 10) / 10,
+        newWordsPerDay: Math.round(state.target.words),
+        page: 'plan',
+      },
+    });
   },
 
   open_lesson: async ({ id }: { id?: string | undefined }, ctx) => {

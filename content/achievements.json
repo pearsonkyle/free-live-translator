@@ -29,6 +29,34 @@
       "rule": { "kind": "test", "test": "hsk1" }
     },
     {
+      "id": "hsk2-course",
+      "group": "course",
+      "icon": "mountain",
+      "name": { "en": "The HSK 2 course", "zh-Hans": "HSK 2 课程", "zh-Hant": "HSK 2 課程" },
+      "rule": { "kind": "level", "level": "hsk2", "all": true }
+    },
+    {
+      "id": "hsk2-test",
+      "group": "course",
+      "icon": "cap",
+      "name": { "en": "Ready for HSK 2", "zh-Hans": "HSK 2 准备好了", "zh-Hant": "HSK 2 準備好了" },
+      "rule": { "kind": "test", "test": "hsk2" }
+    },
+    {
+      "id": "hsk3-course",
+      "group": "course",
+      "icon": "mountain",
+      "name": { "en": "The HSK 3 course", "zh-Hans": "HSK 3 课程", "zh-Hant": "HSK 3 課程" },
+      "rule": { "kind": "level", "level": "hsk3", "all": true }
+    },
+    {
+      "id": "hsk3-test",
+      "group": "course",
+      "icon": "cap",
+      "name": { "en": "Ready for HSK 3", "zh-Hans": "HSK 3 准备好了", "zh-Hant": "HSK 3 準備好了" },
+      "rule": { "kind": "test", "test": "hsk3" }
+    },
+    {
       "id": "cantonese-start",
       "group": "course",
       "icon": "lantern",

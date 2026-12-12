@@ -253,7 +253,7 @@ describe('the course', () => {
 });
 
 describe('look-alike wrong answers', () => {
-  const shapes: Record<string, string> = { 他: '她也地', 妈: '吗马好', 好: '妈她' };
+  const shapes: Record<string, string> = { 他: '她也氿', 妈: '吗马好', 好: '妈她' };
   const context = (seed: string) => ({
     index: WORDS,
     lang: 'zh-Hans' as const,
@@ -282,7 +282,7 @@ describe('look-alike wrong answers', () => {
     expect(read.options.map((option) => option.id)).toContain('她');
     expect(heard.options.map((option) => option.id)).not.toContain('她');
     // Not a course word: never offered, even though it looks alike.
-    expect(read.options.map((option) => option.id)).not.toContain('地');
+    expect(read.options.map((option) => option.id)).not.toContain('氿');
   });
 
   it('keeps the old wrong answers for words of more than one character', () => {

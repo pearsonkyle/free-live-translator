@@ -1,0 +1,506 @@
+{
+  "id": "hsk3-u9",
+  "label": "U9",
+  "title": "Even and besides",
+  "zh": "连和除了",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "连…都… 'even', and 除了…以外 with 还 'besides' or with 都 'except': a busy week, hobbies and food.",
+  "lessons": [
+    {
+      "id": "hsk3-u9-l1",
+      "title": "So busy: 连…都…",
+      "lang": "zh-Hans",
+      "why": "When work piles up, people say they didn't even have time to eat. 连…都… is how Chinese says 'even'.",
+      "words": [
+        {
+          "word": "连",
+          "traditional": "連",
+          "pinyin": "lian2",
+          "gloss": "even (连…都)"
+        },
+        {
+          "word": "安排",
+          "pinyin": "an1 pai2",
+          "gloss": "to arrange; plans"
+        },
+        {
+          "word": "任务",
+          "traditional": "任務",
+          "pinyin": "ren4 wu5",
+          "gloss": "task; assignment"
+        },
+        {
+          "word": "会议",
+          "traditional": "會議",
+          "pinyin": "hui4 yi4",
+          "gloss": "meeting"
+        },
+        {
+          "word": "报告",
+          "traditional": "報告",
+          "pinyin": "bao4 gao4",
+          "gloss": "report"
+        },
+        {
+          "word": "邮件",
+          "traditional": "郵件",
+          "pinyin": "you2 jian4",
+          "gloss": "email; mail"
+        },
+        {
+          "word": "加班",
+          "pinyin": "jia1 ban1",
+          "gloss": "to work overtime"
+        },
+        {
+          "word": "处理",
+          "traditional": "處理",
+          "pinyin": "chu3 li3",
+          "gloss": "to deal with; to handle"
+        },
+        {
+          "word": "紧张",
+          "traditional": "緊張",
+          "pinyin": "jin3 zhang1",
+          "gloss": "nervous; tight (of time)"
+        },
+        {
+          "word": "压力",
+          "traditional": "壓力",
+          "pinyin": "ya1 li4",
+          "gloss": "pressure; stress"
+        }
+      ],
+      "grammar": {
+        "title": "Even: 连…都 / 也…",
+        "pattern": "连 + the surprising thing + 都 / 也 + verb",
+        "body": "连…都… picks out an extreme case: if even this is true, everything else is too. 连 goes right before the surprising thing, and 都 or 也 comes after it, before the verb. The thing after 连 can be the doer (连老板都加班了 'even the boss worked late') or an object moved to the front (我连饭都没吃 'I didn't even eat'). It is very often negative.",
+        "examples": [
+          {
+            "zh": "我今天连饭都没吃。",
+            "en": "I didn't even eat today."
+          },
+          {
+            "zh": "连老板都加班了。",
+            "en": "Even the boss worked overtime."
+          },
+          {
+            "zh": "这个周末我连一分钟也没休息。",
+            "en": "I didn't rest for a single minute this weekend."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "连 + 一 + measure word: not a single one",
+          "body": "连一个人都没有 'not a single person' is a common way to stress 'none at all'. The 一 + measure word comes after 连, and the verb is negative.",
+          "examples": [
+            {
+              "zh": "办公室里连一个人都没有。",
+              "en": "There isn't a single person in the office."
+            },
+            {
+              "zh": "我太忙了，连一封邮件也没看。",
+              "en": "I was so busy I didn't read a single email."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "安排"
+        },
+        {
+          "type": "hanzi",
+          "word": "会议",
+          "distractors": ["开会", "意见", "会"]
+        },
+        {
+          "type": "listen",
+          "word": "压力",
+          "distractors": ["努力", "例子", "离"]
+        },
+        {
+          "type": "tone",
+          "syllable": "lian2",
+          "char": "连"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "今天", "连", "饭", "都", "没", "吃"],
+          "translation": "I didn't even eat today."
+        },
+        {
+          "type": "fill",
+          "sentence": "连老板__加班了。",
+          "choices": ["都", "就", "才"],
+          "answer": "都",
+          "translation": "Even the boss worked overtime."
+        },
+        {
+          "type": "match",
+          "words": ["任务", "会议", "报告", "邮件"]
+        },
+        {
+          "type": "type",
+          "word": "加班"
+        },
+        {
+          "type": "reading",
+          "word": "处理"
+        },
+        {
+          "type": "speak",
+          "word": "紧张"
+        },
+        {
+          "type": "choice",
+          "prompt": "What does the sentence stress?",
+          "zh": "他忙得连周末也要加班。",
+          "choices": [
+            "He is so busy he works overtime even at weekends",
+            "He only works at weekends",
+            "He likes working overtime"
+          ],
+          "answer": "He is so busy he works overtime even at weekends"
+        },
+        {
+          "type": "fill",
+          "sentence": "时间很__，我们得赶紧处理。",
+          "choices": ["紧张", "压力", "安排"],
+          "answer": "紧张",
+          "translation": "Time is tight; we have to deal with it quickly."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u9-l2",
+      "title": "Besides: hobbies",
+      "lang": "zh-Hans",
+      "why": "'What else do you like?' comes up whenever you talk about free time. 除了…以外，还… adds one more thing.",
+      "words": [
+        {
+          "word": "除了",
+          "pinyin": "chu2 le5",
+          "gloss": "besides; except"
+        },
+        {
+          "word": "足球",
+          "pinyin": "zu2 qiu2",
+          "gloss": "football; soccer"
+        },
+        {
+          "word": "游戏",
+          "traditional": "遊戲",
+          "pinyin": "you2 xi4",
+          "gloss": "game"
+        },
+        {
+          "word": "功夫",
+          "pinyin": "gong1 fu5",
+          "gloss": "kung fu"
+        },
+        {
+          "word": "京剧",
+          "traditional": "京劇",
+          "pinyin": "jing1 ju4",
+          "gloss": "Peking opera"
+        },
+        {
+          "word": "电视剧",
+          "traditional": "電視劇",
+          "pinyin": "dian4 shi4 ju4",
+          "gloss": "TV series"
+        },
+        {
+          "word": "演出",
+          "pinyin": "yan3 chu1",
+          "gloss": "performance; show"
+        },
+        {
+          "word": "感兴趣",
+          "traditional": "感興趣",
+          "pinyin": "gan3 xing4 qu4",
+          "gloss": "to be interested (in)"
+        },
+        {
+          "word": "球迷",
+          "pinyin": "qiu2 mi2",
+          "gloss": "(ball sports) fan"
+        }
+      ],
+      "grammar": {
+        "title": "Besides: 除了…以外，还 / 也…",
+        "pattern": "除了 A (以外)，subject + 还 / 也 + verb B",
+        "body": "除了…以外 with 还 or 也 means 'besides A, also B': A stays in, and B is added. Use 还 when the same person does or likes one more thing: 除了足球以外，我还喜欢京剧. Use 也 when another person is added: 除了我以外，小王也喜欢京剧 'apart from me, Xiao Wang likes Peking opera too'. 以外 can be left out.",
+        "examples": [
+          {
+            "zh": "除了足球以外，我还喜欢京剧。",
+            "en": "Besides football, I also like Peking opera."
+          },
+          {
+            "zh": "除了我以外，小王也喜欢京剧。",
+            "en": "Apart from me, Xiao Wang likes Peking opera too."
+          },
+          {
+            "zh": "除了功夫，他还会唱京剧。",
+            "en": "Besides kung fu, he can also sing Peking opera."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "对…感兴趣 'interested in'",
+          "body": "The thing you're interested in goes before the verb, after 对: 我对京剧感兴趣 'I'm interested in Peking opera'. Say 不感兴趣 for 'not interested'.",
+          "examples": [
+            {
+              "zh": "我对中国功夫很感兴趣。",
+              "en": "I'm very interested in Chinese kung fu."
+            },
+            {
+              "zh": "他对游戏不感兴趣。",
+              "en": "He isn't interested in games."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "除了"
+        },
+        {
+          "type": "hanzi",
+          "word": "足球",
+          "distractors": ["篮球", "排球", "网球"]
+        },
+        {
+          "type": "listen",
+          "word": "功夫",
+          "distractors": ["公司", "工作", "公共汽车"]
+        },
+        {
+          "type": "tone",
+          "syllable": "ju4",
+          "char": "剧"
+        },
+        {
+          "type": "order",
+          "tiles": ["除了", "足球", "以外", "我", "还", "喜欢", "京剧"],
+          "translation": "Besides football, I also like Peking opera."
+        },
+        {
+          "type": "fill",
+          "sentence": "除了我以外，小王__喜欢京剧。",
+          "choices": ["也", "都", "就"],
+          "answer": "也",
+          "translation": "Apart from me, Xiao Wang likes Peking opera too."
+        },
+        {
+          "type": "match",
+          "words": ["球迷", "游戏", "功夫", "电视剧"]
+        },
+        {
+          "type": "type",
+          "word": "演出"
+        },
+        {
+          "type": "reading",
+          "word": "京剧"
+        },
+        {
+          "type": "speak",
+          "word": "感兴趣"
+        },
+        {
+          "type": "fill",
+          "sentence": "我__中国功夫很感兴趣。",
+          "choices": ["对", "给", "跟"],
+          "answer": "对",
+          "translation": "I'm very interested in Chinese kung fu."
+        },
+        {
+          "type": "choice",
+          "prompt": "Does he play football?",
+          "zh": "除了足球，他还喜欢看京剧。",
+          "choices": [
+            "Yes, and he also likes Peking opera",
+            "No, only Peking opera",
+            "We don't know"
+          ],
+          "answer": "Yes, and he also likes Peking opera"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u9-l3",
+      "title": "Except: what I don't eat",
+      "lang": "zh-Hans",
+      "why": "At a Chinese table someone always asks what you don't eat. 除了…以外，都… leaves one thing out.",
+      "words": [
+        {
+          "word": "辣",
+          "pinyin": "la4",
+          "gloss": "spicy; hot"
+        },
+        {
+          "word": "甜",
+          "pinyin": "tian2",
+          "gloss": "sweet"
+        },
+        {
+          "word": "香",
+          "pinyin": "xiang1",
+          "gloss": "fragrant; smells good; (eat or sleep) well"
+        },
+        {
+          "word": "汤",
+          "traditional": "湯",
+          "pinyin": "tang1",
+          "gloss": "soup"
+        },
+        {
+          "word": "糖",
+          "pinyin": "tang2",
+          "gloss": "sugar; sweets"
+        },
+        {
+          "word": "牛",
+          "pinyin": "niu2",
+          "gloss": "cow; cattle (牛肉 beef)"
+        },
+        {
+          "word": "羊",
+          "pinyin": "yang2",
+          "gloss": "sheep; goat (羊肉 lamb)"
+        },
+        {
+          "word": "猪",
+          "traditional": "豬",
+          "pinyin": "zhu1",
+          "gloss": "pig (猪肉 pork)"
+        },
+        {
+          "word": "美食",
+          "pinyin": "mei3 shi2",
+          "gloss": "good food; delicacies"
+        },
+        {
+          "word": "果汁",
+          "pinyin": "guo3 zhi1",
+          "gloss": "fruit juice"
+        },
+        {
+          "word": "顿",
+          "traditional": "頓",
+          "pinyin": "dun4",
+          "gloss": "measure word for meals"
+        }
+      ],
+      "grammar": {
+        "title": "Except: 除了…以外，都…",
+        "pattern": "除了 A (以外)，everyone / everything + 都 + verb",
+        "body": "With 都 the meaning flips: 除了…以外，都… means 'except A, all…', and A is left out. 除了辣的以外，我什么都吃 'I eat everything except spicy food'. With 还 or 也, A is in the group; with 都, A is out. Look at the second half to know which meaning you have.",
+        "examples": [
+          {
+            "zh": "除了小王以外，大家都来了。",
+            "en": "Everyone came except Xiao Wang."
+          },
+          {
+            "zh": "除了辣的以外，我什么都吃。",
+            "en": "I eat everything except spicy food."
+          },
+          {
+            "zh": "除了猪肉，别的肉我都吃。",
+            "en": "Apart from pork, I eat any meat."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Question word + 都: 什么都, 谁都, 哪儿都",
+          "body": "A question word followed by 都 means 'every…' or, with a negative, 'no…': 什么都 'anything, everything', 谁都 'everyone', 哪儿都 'everywhere'.",
+          "examples": [
+            {
+              "zh": "我什么都吃。",
+              "en": "I eat anything."
+            },
+            {
+              "zh": "这个周末他哪儿都不想去。",
+              "en": "This weekend he doesn't want to go anywhere."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "辣"
+        },
+        {
+          "type": "hanzi",
+          "word": "汤",
+          "distractors": ["场", "糖", "汉语"]
+        },
+        {
+          "type": "listen",
+          "word": "甜",
+          "distractors": ["天", "点", "钱"]
+        },
+        {
+          "type": "tone",
+          "syllable": "tang2",
+          "char": "糖"
+        },
+        {
+          "type": "order",
+          "tiles": ["除了", "小王", "以外", "大家", "都", "来", "了"],
+          "translation": "Everyone came except Xiao Wang."
+        },
+        {
+          "type": "fill",
+          "sentence": "除了辣的以外，我什么__吃。",
+          "choices": ["都", "还", "就"],
+          "answer": "都",
+          "translation": "I eat everything except spicy food."
+        },
+        {
+          "type": "match",
+          "words": ["牛", "羊", "猪", "果汁"]
+        },
+        {
+          "type": "type",
+          "word": "美食"
+        },
+        {
+          "type": "reading",
+          "word": "香"
+        },
+        {
+          "type": "speak",
+          "word": "顿"
+        },
+        {
+          "type": "choice",
+          "prompt": "Does Anna eat lamb?",
+          "zh": "除了羊肉，安娜什么肉都吃。",
+          "choices": [
+            "No, it's the one meat she doesn't eat",
+            "Yes, and other meat too",
+            "She only eats lamb"
+          ],
+          "answer": "No, it's the one meat she doesn't eat"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence means Xiao Li also likes sweet things?",
+          "choices": ["除了我以外，小李也喜欢吃甜的。", "除了小李以外，我们都喜欢吃甜的。"],
+          "answer": "除了我以外，小李也喜欢吃甜的。"
+        }
+      ],
+      "story": "hsk3-busy"
+    }
+  ]
+}

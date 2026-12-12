@@ -19,6 +19,7 @@ export interface LearnMessages {
     best: (score: number) => string;
     notStarted: string;
     levels: Record<string, string>;
+    storyCount: (count: number) => string;
     courseTitle: string;
     testTitle: string;
     tools: string;
@@ -178,7 +179,14 @@ const en: LearnMessages = {
     done: 'Done',
     best: (score) => `Best ${String(score)}%`,
     notStarted: 'Not started',
-    levels: { foundations: 'Foundations', hsk1: 'HSK 1', cantonese: 'Cantonese' },
+    storyCount: (count) => (count === 1 ? '1 story' : `${String(count)} stories`),
+    levels: {
+      foundations: 'Foundations',
+      hsk1: 'HSK 1',
+      hsk2: 'HSK 2',
+      hsk3: 'HSK 3',
+      cantonese: 'Cantonese',
+    },
     courseTitle: 'Course',
     testTitle: 'Check your level',
     tools: 'Tools',
@@ -392,7 +400,14 @@ const zhHans: LearnMessages = {
     done: '已完成',
     best: (score) => `最佳 ${String(score)}%`,
     notStarted: '未开始',
-    levels: { foundations: '基础', hsk1: 'HSK 一级', cantonese: '粤语' },
+    storyCount: (count) => `${String(count)} 个故事`,
+    levels: {
+      foundations: '基础',
+      hsk1: 'HSK 一级',
+      hsk2: 'HSK 二级',
+      hsk3: 'HSK 三级',
+      cantonese: '粤语',
+    },
     courseTitle: '课程',
     testTitle: '测测你的水平',
     tools: '工具',
@@ -579,7 +594,14 @@ const zhHant: LearnMessages = {
     done: '已完成',
     best: (score) => `最佳 ${String(score)}%`,
     notStarted: '未開始',
-    levels: { foundations: '基礎', hsk1: 'HSK 一級', cantonese: '粵語' },
+    storyCount: (count) => `${String(count)} 個故事`,
+    levels: {
+      foundations: '基礎',
+      hsk1: 'HSK 一級',
+      hsk2: 'HSK 二級',
+      hsk3: 'HSK 三級',
+      cantonese: '粵語',
+    },
     courseTitle: '課程',
     testTitle: '測測你的程度',
     tools: '工具',

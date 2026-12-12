@@ -1,0 +1,161 @@
+{
+  "id": "restaurant-tip",
+  "title": {
+    "en": "Recommend a restaurant",
+    "zh": "推荐饭馆"
+  },
+  "partner": {
+    "en": "New colleague",
+    "zh": "新同事"
+  },
+  "goal": "Recommend a restaurant and say why, with 不但…而且… and 另外.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u10",
+  "order": 40,
+  "start": "ask",
+  "nodes": {
+    "ask": {
+      "buddy": {
+        "text": "我刚来这儿，你能给我推荐一个饭馆吗？",
+        "translation": "I've only just got here. Can you recommend a restaurant?",
+        "expression": "curious"
+      },
+      "hint": "Recommend one: 我推荐公司旁边那家 (wǒ tuījiàn gōngsī pángbiān nà jiā), 'I recommend the one next to the office'.",
+      "intents": [
+        {
+          "id": "recommend",
+          "accept": [
+            "我推荐公司旁边那家",
+            "公司旁边那家",
+            "公司旁边那家饭馆很好",
+            "公司旁边有一家很好",
+            "旁边那家不错",
+            "我推荐旁边那家"
+          ],
+          "next": "why",
+          "model": "我推荐公司旁边那家。",
+          "modelTranslation": "I recommend the one next to the office."
+        }
+      ]
+    },
+    "why": {
+      "buddy": {
+        "text": "为什么？那家有什么特色？",
+        "translation": "Why? What's special about it?",
+        "expression": "curious"
+      },
+      "hint": "Two reasons: 不但好吃，而且很便宜 (búdàn hǎochī, érqiě hěn piányi).",
+      "intents": [
+        {
+          "id": "reasons",
+          "accept": [
+            "不但好吃，而且很便宜",
+            "不但好吃而且便宜",
+            "很好吃，而且很便宜",
+            "又好吃又便宜",
+            "好吃又便宜",
+            "菜很好吃，而且不贵"
+          ],
+          "next": "spicy",
+          "model": "不但好吃，而且很便宜。",
+          "modelTranslation": "It's not only tasty but cheap too."
+        }
+      ]
+    },
+    "spicy": {
+      "buddy": {
+        "text": "太好了！他们的菜辣不辣？我不太能吃辣。",
+        "translation": "Great! Is their food spicy? I can't really handle spicy food.",
+        "expression": "concern"
+      },
+      "hint": "Mostly not: 除了一两个菜以外，都不辣 (chúle yì liǎng ge cài yǐwài, dōu bú là). Or: 很辣 (hěn là).",
+      "intents": [
+        {
+          "id": "mild",
+          "accept": [
+            "除了一两个菜以外，都不辣",
+            "除了一两个菜，都不辣",
+            "都不辣",
+            "不太辣",
+            "不辣",
+            "有的辣，有的不辣"
+          ],
+          "next": "busy",
+          "model": "除了一两个菜以外，都不辣。",
+          "modelTranslation": "Apart from one or two dishes, nothing's spicy."
+        },
+        {
+          "id": "hot",
+          "accept": ["很辣", "有点儿辣", "特别辣", "挺辣的", "比较辣"],
+          "next": "other",
+          "model": "很辣。",
+          "modelTranslation": "Very spicy."
+        }
+      ]
+    },
+    "busy": {
+      "buddy": {
+        "text": "那就好。另外，那儿周末人多吗？",
+        "translation": "That's good. Also, is it busy there at the weekend?",
+        "expression": "curious"
+      },
+      "hint": "Yes, call ahead: 人很多，最好提前打电话 (rén hěn duō, zuìhǎo tíqián dǎ diànhuà).",
+      "intents": [
+        {
+          "id": "crowded",
+          "accept": [
+            "人很多，最好提前打电话",
+            "最好提前打电话",
+            "人很多",
+            "周末人很多",
+            "人不多",
+            "不太多"
+          ],
+          "next": "bye",
+          "model": "人很多，最好提前打电话。",
+          "modelTranslation": "It's very busy. Better call ahead."
+        }
+      ]
+    },
+    "other": {
+      "buddy": {
+        "text": "那我恐怕不能去了。你还能推荐别的饭馆吗？",
+        "translation": "Then I'm afraid I can't go. Can you recommend somewhere else?",
+        "expression": "concern"
+      },
+      "hint": "Another one: 学校对面另外一家也不错 (xuéxiào duìmiàn lìngwài yì jiā yě búcuò).",
+      "intents": [
+        {
+          "id": "another",
+          "accept": [
+            "学校对面另外一家也不错",
+            "另外一家也不错",
+            "另外一家不辣",
+            "学校对面那家也不错",
+            "对面那家不辣",
+            "还有一家不辣"
+          ],
+          "next": "bye-other",
+          "model": "学校对面另外一家也不错。",
+          "modelTranslation": "There's another good one opposite the school."
+        }
+      ]
+    },
+    "bye": {
+      "buddy": {
+        "text": "谢谢你的推荐！这个周末我就去试试。",
+        "translation": "Thanks for the tip! I'll go and try it this weekend.",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "bye-other": {
+      "buddy": {
+        "text": "太好了，谢谢！我们一起去吧！",
+        "translation": "Great, thanks! Let's go together!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

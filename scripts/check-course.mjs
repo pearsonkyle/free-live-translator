@@ -3,17 +3,22 @@
 // Traditional form against CC-CEDICT, every Cantonese word's Jyutping against
 // to-jyutping, and the Simplified form of Cantonese words character by
 // character. Also checks that every character in the Talk scenarios
-// (content/talk/*.json) has a reading. Run after the content build: npm run content
+// (content/talk/*.json) has a reading, that no Mandarin word is taught twice,
+// that each sentence brings at most one word the learner has not met (i+1),
+// and that every HSK 1–3 word is taught, in a unit or a word set.
+// Run after the content build: npm run content
+//
+// While units are being written: --partial skips units listed in order.json
+// that have no file yet and the coverage check, and --only hsk2-u3,hsk2-u4
+// shows only the problems that mention those ids.
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { cedictMatch, parseCsv } from './build-word-sets.mjs';
+import { contentDir, courseDir, loadCourse, loadTalk, newWords, root } from './course-files.mjs';
 
 const require = createRequire(import.meta.url);
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const courseDir = join(root, 'content', 'course');
-const contentDir = join(root, 'public', 'content');
 
 /**
  * Readings that differ from to-jyutping on purpose: the everyday Hong Kong
@@ -26,6 +31,32 @@ const JYUTPING_OK = {
 };
 
 const HAN = /\p{Script=Han}/u;
+
+const args = process.argv.slice(2);
+const partial = args.includes('--partial');
+const only = args.includes('--only') ? (args[args.indexOf('--only') + 1] ?? '').split(',') : null;
+
+/**
+ * Names the course may use without teaching them: each counts as known in
+ * the one-new-word check. Use these for people in sentences and stories.
+ */
+const NAMES = [
+  '小林',
+  '小明',
+  '小红',
+  '小王',
+  '小李',
+  '小张',
+  '大卫',
+  '安娜',
+  '玛丽',
+  '马克',
+  '王',
+  '李',
+  '张',
+  '林',
+  '陈',
+];
 
 async function dictionaryFiles() {
   const files = [];
@@ -110,35 +141,7 @@ function jyutpingOf(ToJyutping, word) {
   return syllables.join(' ');
 }
 
-async function loadCourse() {
-  const units = [];
-  let stories = [];
-  let tests = [];
-  for (const name of (await readdir(courseDir)).sort()) {
-    const data = JSON.parse(await readFile(join(courseDir, name), 'utf8'));
-    if (name === 'stories.json') {
-      stories = data.stories;
-    } else if (name === 'tests.json') {
-      tests = data.tests;
-    } else {
-      units.push(data);
-    }
-  }
-  return { units, stories, tests };
-}
-
-async function loadTalk() {
-  const dir = join(root, 'content', 'talk');
-  const scenarios = [];
-  for (const name of (await readdir(dir)).sort()) {
-    if (name.endsWith('.json')) {
-      scenarios.push(JSON.parse(await readFile(join(dir, name), 'utf8')));
-    }
-  }
-  return scenarios;
-}
-
-function* courseWords(course) {
+function* courseWords(course, sets) {
   for (const unit of course.units) {
     for (const lesson of unit.lessons) {
       for (const word of lesson.words ?? []) {
@@ -151,6 +154,235 @@ function* courseWords(course) {
       yield { word, lang: story.lang, where: story.id };
     }
   }
+  for (const set of sets) {
+    for (const word of set.words) {
+      yield { word, lang: 'zh-Hans', where: set.id };
+    }
+  }
+}
+
+/** The Chinese sentences an exercise shows, with the gap filled. */
+function exerciseSentence(exercise) {
+  switch (exercise.type) {
+    case 'order':
+      return exercise.tiles.join('');
+    case 'fill':
+      return exercise.sentence.replace('__', exercise.answer);
+    case 'choice':
+      return exercise.zh ?? null;
+    default:
+      return null;
+  }
+}
+
+/** Chinese sentences a lesson shows, with where each one is. */
+function lessonSentences(lesson) {
+  const out = [];
+  const add = (where, zh) => {
+    if (zh && HAN.test(zh)) {
+      out.push({ where: `${lesson.id} ${where}`, zh });
+    }
+  };
+  (lesson.notes ?? []).forEach((note, i) => {
+    for (const example of note.examples ?? []) {
+      add(`note ${String(i + 1)}`, example.zh);
+    }
+  });
+  for (const example of lesson.grammar?.examples ?? []) {
+    add('grammar', example.zh);
+  }
+  lesson.exercises.forEach((exercise, i) => {
+    add(`#${String(i + 1)} ${exercise.type}`, exerciseSentence(exercise));
+  });
+  return out;
+}
+
+/** What the other person says in a scenario, and the model answers, slots left out. */
+function scenarioSentences(scenario) {
+  const out = [];
+  const add = (where, zh) => {
+    const text = zh.replace(/\{[a-z]+\}/g, '，');
+    if (HAN.test(text)) {
+      out.push({ where: `talk/${scenario.id} ${where}`, zh: text });
+    }
+  };
+  for (const [slot, values] of Object.entries(scenario.slots ?? {})) {
+    for (const value of values) {
+      add(`slot ${slot}`, value);
+    }
+  }
+  for (const [id, node] of Object.entries(scenario.nodes)) {
+    add(id, node.buddy.text);
+    for (const intent of node.intents ?? []) {
+      add(`${id}/${intent.id}`, intent.model);
+    }
+  }
+  return out;
+}
+
+/**
+ * i+1: going through the Mandarin units in order, every sentence may bring at
+ * most one word the learner has not met. Known are the words taught before,
+ * the lesson's own words, a unit's word sets once its lessons are done (they
+ * come after them), a story's own words in the story, and NAMES.
+ */
+function checkNewWords({ course, sets, scenarios, bySimplified, problems }) {
+  const known = new Set(NAMES);
+  const isWord = (word) => bySimplified.has(word);
+  const stories = new Map(course.stories.map((story) => [story.id, story]));
+  let sentences = 0;
+  const check = (where, zh, own = null) => {
+    sentences += 1;
+    const isKnown = (word) => known.has(word) || (own?.has(word) ?? false);
+    // A new word said twice (蓝蓝的, 看看) is still one new word.
+    const unknown = [...new Set(newWords(zh, isKnown, isWord))];
+    if (unknown.length > 1) {
+      problems.push(`${where}: ${zh}: new words ${unknown.join(' ')} (one at most)`);
+    }
+  };
+  for (const unit of course.units) {
+    const lessons = unit.lessons.filter((lesson) => lesson.lang === 'zh-Hans');
+    if (lessons.length === 0) {
+      continue;
+    }
+    // The foundations show whole sentences to explain how Chinese works, before any are taught.
+    const shown = unit.level === 'foundations' ? [] : lessons;
+    for (const lesson of lessons) {
+      for (const word of lesson.words ?? []) {
+        known.add(word.word);
+      }
+      if (shown.length === 0) {
+        continue;
+      }
+      for (const { where, zh } of lessonSentences(lesson)) {
+        check(where, zh);
+      }
+      const story = lesson.story ? stories.get(lesson.story) : null;
+      if (story && story.lang === 'zh-Hans') {
+        const own = new Set((story.words ?? []).map((word) => word.word));
+        story.lines.forEach((line, i) => {
+          check(`${story.id} line ${String(i + 1)}`, line.zh, own);
+        });
+        story.questions.forEach((question, i) => {
+          if (question.zh) {
+            check(`${story.id} question ${String(i + 1)}`, question.zh, own);
+          }
+        });
+      }
+    }
+    for (const set of sets.filter((each) => each.unit === unit.id)) {
+      for (const word of set.words) {
+        known.add(word.word);
+      }
+    }
+    for (const scenario of scenarios) {
+      if (scenario.unit === unit.id && scenario.lang === 'zh-Hans') {
+        for (const { where, zh } of scenarioSentences(scenario)) {
+          check(where, zh);
+        }
+      }
+    }
+    for (const test of course.tests) {
+      if (test.after === unit.id && test.lang === 'zh-Hans') {
+        for (const section of test.sections) {
+          section.items.forEach((item, i) => {
+            const zh = exerciseSentence(item);
+            if (zh) {
+              check(`${test.id} ${section.id} #${String(i + 1)}`, zh);
+            }
+          });
+        }
+      }
+    }
+  }
+  return sentences;
+}
+
+/** Each word of the HSK list, levels 1–3, with the levels it is listed at (了 at 1 and 3). */
+async function hskLevels() {
+  const file = join(root, '.cache', 'content', 'hsk30.csv');
+  if (!existsSync(file)) {
+    return null;
+  }
+  const levels = new Map();
+  for (const row of parseCsv(await readFile(file, 'utf8'))) {
+    if (['1', '2', '3'].includes(row.Level)) {
+      const word = cedictMatch(row.CEDICT)?.[1] ?? row.Simplified.split('|')[0];
+      levels.set(word, new Set([...(levels.get(word) ?? []), row.Level]));
+    }
+  }
+  return levels;
+}
+
+/**
+ * A Mandarin word taught in two lessons: the second should drop it from its
+ * words. The foundations' sound examples (你好, 是, 家) are taught again in
+ * HSK 1, and a word the HSK list has at two levels may be taught again at the
+ * second with its new sense (了 le, then liǎo). Returns word → unit levels.
+ */
+function checkTaughtOnce(course, levels, problems) {
+  const first = new Map();
+  const taught = new Map();
+  for (const unit of course.units) {
+    for (const lesson of unit.lessons) {
+      if (lesson.lang !== 'zh-Hans') {
+        continue;
+      }
+      for (const word of lesson.words ?? []) {
+        const earlier = first.get(word.word);
+        const newSense =
+          earlier !== undefined &&
+          earlier.level !== unit.level &&
+          (levels?.get(word.word)?.size ?? 0) > 1 &&
+          earlier.gloss !== word.gloss;
+        if (earlier && earlier.level !== 'foundations' && !newSense) {
+          problems.push(`${lesson.id}: ${word.word} is already taught in ${earlier.lesson}`);
+        }
+        first.set(word.word, { lesson: lesson.id, level: unit.level, gloss: word.gloss });
+        taught.set(word.word, new Set([...(taught.get(word.word) ?? []), unit.level]));
+      }
+    }
+  }
+  return taught;
+}
+
+/**
+ * Every HSK 3.0 level 1–3 word is taught in a unit or a word set, and every
+ * set has its unit. A word listed at two levels is taught at each: by a unit
+ * of that level, or in a set of that level.
+ */
+function checkCoverage(course, sets, taught, levels, problems) {
+  if (!levels) {
+    problems.push('No .cache/content/hsk30.csv for the HSK coverage check: run npm run content');
+    return 0;
+  }
+  const inSets = new Set(
+    sets.flatMap((set) => set.words.map((word) => `${word.word}@${String(set.level)}`)),
+  );
+  const units = new Set(course.units.map((unit) => unit.id));
+  for (const set of sets) {
+    if (!units.has(set.unit)) {
+      problems.push(
+        `word-sets.json: ${set.id} belongs to unit ${String(set.unit)}, not in the course`,
+      );
+    }
+  }
+  let count = 0;
+  for (const [word, listed] of levels) {
+    for (const level of listed) {
+      count += 1;
+      const inUnits = taught.get(word);
+      const done =
+        inSets.has(`${word}@${level}`) ||
+        (inUnits !== undefined && (listed.size === 1 || inUnits.has(`hsk${level}`)));
+      if (!done) {
+        problems.push(
+          `HSK ${level} word ${word} is not taught: run node scripts/build-word-sets.mjs`,
+        );
+      }
+    }
+  }
+  return count;
 }
 
 async function main() {
@@ -161,10 +393,16 @@ async function main() {
   }
   const ToJyutping = require('to-jyutping').default ?? require('to-jyutping');
   const course = await loadCourse();
-  const problems = [];
+  const problems = [...course.problems];
+  if (course.missing.length > 0 && !partial) {
+    problems.push(`Units in order.json with no file: ${course.missing.join(' ')}`);
+  }
+  const setsFile = join(courseDir, 'word-sets.json');
+  const sets = existsSync(setsFile) ? JSON.parse(await readFile(setsFile, 'utf8')).sets : [];
+  const scenarios = await loadTalk();
   let checked = 0;
 
-  for (const { word, lang, where } of courseWords(course)) {
+  for (const { word, lang, where } of courseWords(course, sets)) {
     const chars = [...word.word].filter((char) => HAN.test(char));
     checked += 1;
     if (lang === 'zh-Hans') {
@@ -235,7 +473,7 @@ async function main() {
   // Every character the other person says in Talk, or the learner is taught to say, needs a
   // reading: the waveform's syllables and the answer matching both go by it.
   let talkChars = 0;
-  for (const scenario of await loadTalk()) {
+  for (const scenario of scenarios) {
     const slotValues = Object.values(scenario.slots ?? {}).flat();
     const lines = [...slotValues];
     for (const node of Object.values(scenario.nodes)) {
@@ -264,15 +502,28 @@ async function main() {
     }
   }
 
-  if (problems.length > 0) {
-    console.error(`Course readings: ${problems.length} problem(s):`);
-    for (const problem of problems) {
+  const levels = await hskLevels();
+  const taught = checkTaughtOnce(course, levels, problems);
+  const sentences = checkNewWords({ course, sets, scenarios, bySimplified, problems });
+  const hskWords = partial ? 0 : checkCoverage(course, sets, taught, levels, problems);
+
+  const shown = only
+    ? problems.filter((problem) => only.some((id) => id !== '' && problem.includes(id)))
+    : problems;
+  if (partial && course.missing.length > 0) {
+    console.log(`Not written yet: ${course.missing.join(' ')}`);
+  }
+  if (shown.length > 0) {
+    console.error(`Course: ${String(shown.length)} problem(s):`);
+    for (const problem of shown) {
       console.error(`  ${problem}`);
     }
     process.exit(1);
   }
   console.log(
-    `Course readings: ${checked} words checked, all match; ${talkChars} Talk characters read.`,
+    `Course: ${String(checked)} readings match; ${String(sentences)} sentences bring at most one new word; ` +
+      `${partial ? 'coverage not checked' : `all ${String(hskWords)} HSK 1–3 words taught`}; ` +
+      `${String(talkChars)} Talk characters read.`,
   );
 }
 

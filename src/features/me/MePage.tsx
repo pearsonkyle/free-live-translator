@@ -14,6 +14,7 @@ import { Badge } from '../achievements/BadgeIcon';
 import { useAchievementMessages } from '../achievements/messages';
 import { NewAchievements } from '../achievements/NewAchievements';
 import { Dashboard } from '../progress/Dashboard';
+import { usePlanMessages } from '../plan/messages';
 import { SettingLink } from './SettingLink';
 
 /** The latest badges earned, anything new, and the way to the shelf. */
@@ -93,6 +94,8 @@ function ProfileCard(): JSX.Element {
 /** Me: who is learning, how it is going, and the way to everything personal. */
 export default function MePage(): JSX.Element {
   const t = useShellMessages().me;
+  const plan = usePlanMessages();
+  const settings = useSettings();
   return (
     <main className="page split me-page">
       <PageHeader title={t.title} lead={t.lead} />
@@ -105,6 +108,9 @@ export default function MePage(): JSX.Element {
       <div className="split-side">
         <AchievementsTile />
         <ul className="link-list panel flush me-links">
+          {settings.track !== 'cantonese' && (
+            <SettingLink to="/plan" title={plan.seePlan} detail={plan.meDetail} />
+          )}
           <SettingLink to="/me/habits" title={t.habits} detail={t.habitsDetail} />
           <SettingLink to="/notes" title={t.notes} detail={t.notesDetail} />
           <SettingLink to="/me/settings" title={t.settings} detail={t.settingsDetail} />

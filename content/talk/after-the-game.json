@@ -1,0 +1,172 @@
+{
+  "id": "after-the-game",
+  "title": {
+    "en": "After the game",
+    "zh": "打完篮球"
+  },
+  "partner": {
+    "en": "Friend",
+    "zh": "朋友"
+  },
+  "goal": "Take a compliment, say how the game went, and talk about practising together.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u4",
+  "order": 24,
+  "start": "praise",
+  "nodes": {
+    "praise": {
+      "buddy": {
+        "text": "你今天打得真好！",
+        "translation": "You played really well today!",
+        "expression": "smile"
+      },
+      "hint": "Be modest: 哪里哪里 nǎli nǎli, or just say 谢谢 xièxie.",
+      "intents": [
+        {
+          "id": "modest",
+          "accept": [
+            "哪里哪里",
+            "哪里",
+            "没有没有",
+            "我打得不太好",
+            "我打得一般",
+            "一般",
+            "哪里哪里，我打得一般"
+          ],
+          "next": "result",
+          "model": "哪里哪里，我打得一般。",
+          "modelTranslation": "Oh, not really. I played so-so."
+        },
+        {
+          "id": "thanks",
+          "accept": ["谢谢", "谢谢你", "谢谢！", "真的吗？谢谢", "真的吗"],
+          "next": "result",
+          "model": "谢谢！",
+          "modelTranslation": "Thanks!"
+        }
+      ]
+    },
+    "result": {
+      "buddy": {
+        "text": "你们队赢了吗？",
+        "translation": "Did your team win?",
+        "expression": "curious"
+      },
+      "hint": "We won: 我们赢了 wǒmen yíng le. We lost: 我们输了 wǒmen shū le.",
+      "intents": [
+        {
+          "id": "won",
+          "accept": ["我们赢了", "赢了", "我们队赢了", "对，我们赢了", "赢了！"],
+          "next": "won",
+          "model": "我们赢了！",
+          "modelTranslation": "We won!"
+        },
+        {
+          "id": "lost",
+          "accept": ["我们输了", "输了", "没有，我们输了", "我们队输了", "没赢"],
+          "next": "lost",
+          "model": "我们输了。",
+          "modelTranslation": "We lost."
+        }
+      ]
+    },
+    "won": {
+      "buddy": {
+        "text": "太好了！你每天练习吗？",
+        "translation": "Great! Do you practise every day?",
+        "expression": "smile"
+      },
+      "hint": "Say how often: 我每天练习 wǒ měi tiān liànxí, or 我每个星期练习三次.",
+      "intents": [
+        {
+          "id": "often",
+          "accept": [
+            "我每天练习",
+            "每天",
+            "每天练习",
+            "我每个星期练习{number}次",
+            "一个星期{number}次",
+            "不是每天",
+            "我每个星期练习三次"
+          ],
+          "next": "teach",
+          "model": "我每个星期练习三次。",
+          "modelTranslation": "I practise three times a week."
+        }
+      ]
+    },
+    "lost": {
+      "buddy": {
+        "text": "没关系，你们打得很不错！下次加油！",
+        "translation": "Never mind, you played really well! Better luck next time!",
+        "expression": "concern"
+      },
+      "hint": "Thank them: 谢谢！下次我们一定赢。",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": ["谢谢", "谢谢你", "下次我们一定赢", "谢谢！下次我们一定赢", "好的，谢谢"],
+          "next": "teach",
+          "model": "谢谢！下次我们一定赢。",
+          "modelTranslation": "Thanks! Next time we'll win for sure."
+        }
+      ]
+    },
+    "teach": {
+      "buddy": {
+        "text": "我也想打篮球，可是我打得不好。你能教我吗？",
+        "translation": "I'd like to play basketball too, but I'm not good. Could you teach me?",
+        "expression": "curious"
+      },
+      "hint": "Sure: 好啊，明天我们一起去球场吧. Busy: 对不起，我明天很忙.",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": [
+            "好啊",
+            "好",
+            "可以",
+            "没问题",
+            "好，明天我们一起去球场吧",
+            "明天一起去吧",
+            "好的",
+            "好啊，明天我们一起去球场吧"
+          ],
+          "next": "tomorrow",
+          "model": "好啊，明天我们一起去球场吧！",
+          "modelTranslation": "Sure, let's go to the court together tomorrow!"
+        },
+        {
+          "id": "busy",
+          "accept": [
+            "我明天很忙",
+            "对不起，我明天很忙",
+            "明天不行",
+            "我很忙",
+            "下个星期吧",
+            "对不起，我明天很忙。下个星期吧"
+          ],
+          "next": "later",
+          "model": "对不起，我明天很忙。下个星期吧！",
+          "modelTranslation": "Sorry, I'm busy tomorrow. Next week!"
+        }
+      ]
+    },
+    "tomorrow": {
+      "buddy": {
+        "text": "太好了！明天见！",
+        "translation": "Great! See you tomorrow!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "later": {
+      "buddy": {
+        "text": "好的，下个星期见！",
+        "translation": "OK, see you next week!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { drillProgressId } from '../../../src/data/drills';
 import { CONFUSABLES } from '../../../src/engines/shapes/confusables';
 import { drillQuestions, firstMeaning } from '../../../src/features/lookalikes/drill';
 import { graphLayout, percent } from '../../../src/features/lookalikes/layout';
+import { WORDS } from '../../../src/features/learn/courseData';
 import { renderApp } from '../../app/renderApp';
 import { learningFixtures } from '../words/learningSetup';
 
@@ -122,8 +123,13 @@ describe('look-alikes on the character page', () => {
 });
 
 describe('the look-alikes drill page', () => {
-  /** Course meanings first, then the fixture dictionary's. */
+  /** Course meanings first (single characters, as the drill takes them), then the fixture dictionary's. */
   const answers: Record<string, string> = {
+    ...Object.fromEntries(
+      [...WORDS.values()]
+        .filter((ref) => ref.lang === 'zh-Hans' && Array.from(ref.word.word).length === 1)
+        .map((ref) => [ref.word.gloss, ref.word.word]),
+    ),
     'good; well': '好',
     mum: '妈',
     'she; her': '她',

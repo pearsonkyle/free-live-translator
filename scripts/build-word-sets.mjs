@@ -5,16 +5,17 @@
 //
 // Run after the content build (it reads .cache/content/hsk30.csv and
 // public/content/*/words-*.tsv): npm run content && node scripts/build-word-sets.mjs
-// Run it again whenever a unit's words change; check-course fails while the file
-// is out of date.
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+// Run it again whenever a unit's words change: npm run content fails while the
+// file is out of date (node scripts/build-word-sets.mjs --check).
+//
+// Set ids name their unit (hsk2-u3-w2), and lesson progress is kept by id: once
+// learners have the course, a change to a unit's words moves words between sets.
+import { readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contentDir, courseDir, courseOrder, loadCourse, root } from './course-files.mjs';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const courseDir = join(root, 'content', 'course');
-const contentDir = join(root, 'public', 'content');
 const hskFile = join(root, '.cache', 'content', 'hsk30.csv');
 const OUT = join(courseDir, 'word-sets.json');
 
@@ -141,14 +142,14 @@ export function variantOf(definitions) {
  * they are made of).
  */
 const BY_HAND = {
-  车上: { pinyin: 'che1 shang5', gloss: 'on the bus; in the car' },
+  车上: { traditional: '車上', pinyin: 'che1 shang4', gloss: 'on the bus; in the car' },
   不太: { pinyin: 'bu4 tai4', gloss: 'not very; not too' },
-  不一会儿: { pinyin: 'bu4 yi1 hui4 r5', gloss: 'soon; in a moment' },
-  见过: { pinyin: 'jian4 guo5', gloss: 'to have seen; to have met' },
+  不一会儿: { traditional: '不一會兒', pinyin: 'bu4 yi1 hui4 r5', gloss: 'soon; in a moment' },
+  见过: { traditional: '見過', pinyin: 'jian4 guo5', gloss: 'to have seen; to have met' },
   送到: { pinyin: 'song4 dao4', gloss: 'to deliver to; to take to' },
-  这时候: { pinyin: 'zhe4 shi2 hou5', gloss: 'at this moment; just then' },
+  这时候: { traditional: '這時候', pinyin: 'zhe4 shi2 hou5', gloss: 'at this moment; just then' },
   放到: { pinyin: 'fang4 dao4', gloss: 'to put (in or on)' },
-  能不能: { pinyin: 'neng2 bu5 neng2', gloss: 'can or cannot; could you…?' },
+  能不能: { pinyin: 'neng2 bu4 neng2', gloss: 'can or cannot; could you…?' },
 };
 
 /** The HSK list's CC-CEDICT match, "愛|爱[ai4]": [traditional, simplified, pinyin]. */
@@ -187,27 +188,30 @@ async function dictionary() {
   return byWord;
 }
 
-/** Hand-written units in course order (as courseData lists them), with the words they teach. */
+/**
+ * Units in course order (content/course/order.json), with the words they teach.
+ * A unit listed but not written yet teaches nothing so far, and still gets its
+ * share of sets, so sets stay where they are while units are being written.
+ */
 async function units() {
-  const source = await readFile(join(root, 'src', 'features', 'learn', 'courseData.ts'), 'utf8');
-  const order = [...source.matchAll(/content\/course\/([\w-]+)\.json/g)].map((match) => match[1]);
-  const out = [];
-  for (const name of order) {
-    const data = JSON.parse(await readFile(join(courseDir, `${name}.json`), 'utf8'));
-    if (!Array.isArray(data.lessons)) {
-      continue;
-    }
-    const words = new Set();
-    for (const lesson of data.lessons) {
-      if (lesson.lang === 'zh-Hans') {
-        for (const word of lesson.words ?? []) {
-          words.add(word.word);
+  const course = await loadCourse();
+  const written = new Map(course.units.map((unit) => [unit.id, unit]));
+  return (await courseOrder())
+    .flatMap((id) => {
+      const unit = written.get(id) ?? { id, level: /^(hsk\d)-/.exec(id)?.[1], lessons: [] };
+      return unit.level ? [unit] : [];
+    })
+    .map((unit) => {
+      const words = new Set();
+      for (const lesson of unit.lessons) {
+        if (lesson.lang === 'zh-Hans') {
+          for (const word of lesson.words ?? []) {
+            words.add(word.word);
+          }
         }
       }
-    }
-    out.push({ id: data.id, level: data.level, words });
-  }
-  return out;
+      return { id: unit.id, level: unit.level, words };
+    });
 }
 
 const pinyinKey = (text) => text.replace(/u:|ü/g, 'v').trim();
@@ -228,7 +232,7 @@ function findEntry(byWord, word, pinyin) {
   );
 }
 
-async function main() {
+async function main({ check = false } = {}) {
   if (!existsSync(hskFile)) {
     throw new Error('No .cache/content/hsk30.csv: run npm run content first.');
   }
@@ -238,6 +242,17 @@ async function main() {
     units(),
   ]);
   const taught = new Set(course.flatMap((unit) => [...unit.words]));
+  // Words the HSK list has at two levels, with a new sense or reading at the second
+  // (了 le, then liǎo): each level's sense needs a unit of that level, or a set.
+  const levelsOf = new Map();
+  for (const row of rows) {
+    const word = cedictMatch(row.CEDICT)?.[1] ?? row.Simplified.split('|')[0];
+    levelsOf.set(word, new Set([...(levelsOf.get(word) ?? []), row.Level]));
+  }
+  const taughtAt = (word, level) =>
+    levelsOf.get(word)?.size > 1
+      ? course.some((unit) => unit.level === `hsk${String(level)}` && unit.words.has(word))
+      : taught.has(word);
   const byHand = JSON.parse(
     await readFile(join(courseDir, 'word-set-glosses.json'), 'utf8'),
   ).glosses;
@@ -250,7 +265,7 @@ async function main() {
     for (const row of rows.filter((each) => each.Level === String(level))) {
       const match = cedictMatch(row.CEDICT);
       const word = match?.[1] ?? row.Simplified.split('|')[0];
-      if (taught.has(word) || seen.has(word)) {
+      if (taughtAt(word, level) || seen.has(word)) {
         continue;
       }
       seen.add(word);
@@ -299,6 +314,7 @@ async function main() {
     words.sort((a, b) => b.frequency - a.frequency || a.pinyin.localeCompare(b.pinyin));
     const count = Math.max(1, Math.round(words.length / SET_SIZE));
     const levelUnits = course.filter((unit) => unit.level === `hsk${String(level)}`);
+    const inUnit = new Map();
     for (let index = 0; index < count; index++) {
       const start = Math.round((index * words.length) / count);
       const end = Math.round(((index + 1) * words.length) / count);
@@ -308,15 +324,22 @@ async function main() {
               Math.min(levelUnits.length - 1, Math.floor((index * levelUnits.length) / count))
             ]
           : null;
+      const number = (inUnit.get(unit?.id) ?? 0) + 1;
+      inUnit.set(unit?.id, number);
       sets.push({
-        id: `hsk${String(level)}-w${String(index + 1).padStart(2, '0')}`,
+        id: unit
+          ? `${unit.id}-w${String(number)}`
+          : `hsk${String(level)}-w${String(index + 1).padStart(2, '0')}`,
         level,
         unit: unit?.id ?? null,
         words: words.slice(start, end).map(({ frequency: _frequency, ...rest }) => rest),
       });
     }
   }
-  const unused = Object.keys(byHand).filter((key) => !usedHand.has(key));
+  // A hand gloss for a word a unit now teaches is simply not needed; any other is a typo.
+  const unused = Object.keys(byHand).filter(
+    (key) => !usedHand.has(key) && !taught.has(key.split('@')[0]),
+  );
   if (unused.length > 0) {
     throw new Error(`Hand glosses for words not in any set: ${unused.join(' ')}`);
   }
@@ -328,13 +351,38 @@ async function main() {
       'HSK 3.0 levels 1–3 (ivankra/hsk30, MIT) not taught in the units, with CC-CEDICT glosses. Made by scripts/build-word-sets.mjs.',
     sets,
   };
-  await writeFile(OUT, `${JSON.stringify(out, null, 1)}\n`);
+  const text = format(out);
   const total = sets.reduce((sum, set) => sum + set.words.length, 0);
+  if (check) {
+    const current = existsSync(OUT) ? await readFile(OUT, 'utf8') : '';
+    if (current !== text) {
+      console.error(
+        'content/course/word-sets.json is out of date with the units: run node scripts/build-word-sets.mjs',
+      );
+      process.exit(1);
+    }
+    console.log(`Word sets: ${String(sets.length)} sets, ${String(total)} words, up to date.`);
+    return;
+  }
+  // Written whole, then moved into place: a check running meanwhile never reads half a file.
+  const temporary = `${OUT}.${String(process.pid)}.tmp`;
+  await writeFile(temporary, text);
+  await rename(temporary, OUT);
   console.log(
     `${String(sets.length)} word sets, ${String(total)} words → content/course/word-sets.json`,
   );
 }
 
+/** One set a block and one word a line: small, and easy to read in a diff. */
+function format(out) {
+  const sets = out.sets.map((set) => {
+    const words = set.words.map((word) => `      ${JSON.stringify(word)}`).join(',\n');
+    const head = `"id": ${JSON.stringify(set.id)}, "level": ${String(set.level)}, "unit": ${JSON.stringify(set.unit)}`;
+    return `    {\n      ${head},\n      "words": [\n${words}\n      ]\n    }`;
+  });
+  return `{\n  "source": ${JSON.stringify(out.source)},\n  "sets": [\n${sets.join(',\n')}\n  ]\n}\n`;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  await main();
+  await main({ check: process.argv.includes('--check') });
 }

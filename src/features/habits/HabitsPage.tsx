@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, type JSX } from 'react';
 import { Link } from 'react-router';
+import { useSettings } from '../../app/settings';
 import { useShellMessages } from '../../app/shellMessages';
 import { db } from '../../data/db';
 import { PageHeader, Section } from '../../design/controls';
@@ -18,6 +19,8 @@ import {
 import { addDays, dayDate, dayKey } from '../../engines/progress/days';
 import { useLocale } from '../../i18n/context';
 import { useNow } from '../../lib/useNow';
+import { usePlanMessages } from '../plan/messages';
+import { PlanLine } from '../plan/PlanLine';
 import { ClearActivity } from './ClearActivity';
 import { Columns, FinishBars, HourGrid } from './HabitCharts';
 import { useHabitsMessages } from './messages';
@@ -40,6 +43,8 @@ function Tile({ label, value }: { label: string; value: string }): JSX.Element {
 
 export default function HabitsPage(): JSX.Element {
   const t = useHabitsMessages();
+  const plan = usePlanMessages();
+  const track = useSettings((state) => state.track);
   const me = useShellMessages().me;
   const locale = useLocale();
   const now = useNow(60_000);
@@ -294,6 +299,12 @@ export default function HabitsPage(): JSX.Element {
       </div>
 
       <div className="split-side">
+        {track !== 'cantonese' && (
+          <Section title={plan.title}>
+            <PlanLine />
+          </Section>
+        )}
+
         {hasHistory && (
           <Section title={t.tomorrow.title} className="tomorrow-card">
             <p className="tomorrow-value">{percent.format(data.tomorrow.chance)}</p>

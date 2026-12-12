@@ -12,12 +12,13 @@ import survivalJson from '../../../content/decks/cantonese-survival.json';
  * deck of 500 words costs nothing until it is studied.
  */
 
-export const DECK_IDS = ['hsk1', 'hsk2', 'cantonese'] as const;
+export const DECK_IDS = ['hsk1', 'hsk2', 'hsk3', 'cantonese'] as const;
 export type DeckId = (typeof DECK_IDS)[number];
 
 export const DECK_LANG: Record<DeckId, CardLang> = {
   hsk1: 'zh-Hans',
   hsk2: 'zh-Hans',
+  hsk3: 'zh-Hans',
   cantonese: 'zh-HK',
 };
 
@@ -125,7 +126,7 @@ export function deckWords(id: DeckId, dictionary: Dictionary | null): string[] {
   if (id === 'cantonese') {
     return SURVIVAL.map((word) => word.key);
   }
-  return dictionary ? hskWords(dictionary, id === 'hsk1' ? 1 : 2) : [];
+  return dictionary ? hskWords(dictionary, Number(id.slice(3))) : [];
 }
 
 export interface FreshInput {

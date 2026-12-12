@@ -64,8 +64,17 @@ export interface QuestionContext {
   shapes?: ((char: string) => readonly string[]) | undefined;
 }
 
+/**
+ * The word as the lesson teaches it: the pool comes first, so a word a later
+ * level teaches again with a new sense (等 "to wait", then "etc.") is asked
+ * with the sense of the lesson at hand.
+ */
 export function lookupWord(context: QuestionContext, word: string): CourseWord | null {
-  return context.index.get(wordId(context.lang, word))?.word ?? null;
+  return (
+    context.pool.find((each) => each.word === word) ??
+    context.index.get(wordId(context.lang, word))?.word ??
+    null
+  );
 }
 
 /** The reading the lesson's language uses, CEDICT or Jyutping style. */

@@ -83,6 +83,12 @@
       "picture": "家",
       "words": [
         {
+          "word": "医生",
+          "traditional": "醫生",
+          "pinyin": "yi1 sheng1",
+          "gloss": "doctor"
+        },
+        {
           "word": "只",
           "traditional": "隻",
           "pinyin": "zhi1",
@@ -109,8 +115,8 @@
           "en": "Dad is a teacher."
         },
         {
-          "zh": "妈妈在公司工作，她很忙。",
-          "en": "Mum works at a company. She is very busy."
+          "zh": "妈妈是医生。",
+          "en": "Mum is a doctor."
         },
         {
           "zh": "姐姐是学生。",
@@ -136,9 +142,9 @@
           "answer": "Four"
         },
         {
-          "prompt": "Who is very busy?",
-          "choices": ["Mum", "Dad", "The sister"],
-          "answer": "Mum"
+          "prompt": "What does Mum do?",
+          "choices": ["She is a doctor", "She is a teacher", "She is a student"],
+          "answer": "She is a doctor"
         }
       ]
     },

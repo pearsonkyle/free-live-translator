@@ -213,19 +213,21 @@ describe('a conversation', () => {
 });
 
 describe('the scenarios', () => {
-  it('are six, three a language at least, in order', () => {
-    expect(SCENARIOS.map((scenario) => scenario.id)).toEqual([
+  it('come in course order, Mandarin first, each language in its own run', () => {
+    const orders = SCENARIOS.map((scenario) => scenario.order);
+    expect(orders).toEqual([...orders].sort((a, b) => a - b));
+    expect(new Set(orders).size).toBe(orders.length);
+    expect(SCENARIOS.slice(0, 4).map((scenario) => scenario.id)).toEqual([
       'intro',
       'cafe',
       'work',
-      'shopping',
-      'dimsum',
-      'taxi-hk',
+      'birthday-dinner',
     ]);
     expect(scenariosFor('cantonese').map((scenario) => scenario.id)).toEqual(['dimsum', 'taxi-hk']);
-    expect(scenariosFor('both')).toHaveLength(6);
+    expect(scenariosFor('both')).toHaveLength(SCENARIOS.length);
     expect(nextScenario('cafe')?.id).toBe('work');
-    expect(nextScenario('shopping')).toBeNull();
+    expect(nextScenario('morning-chat')?.id).toBe('shopping');
+    expect(nextScenario('taxi-hk')).toBeNull();
   });
 
   it('reject broken graphs', () => {

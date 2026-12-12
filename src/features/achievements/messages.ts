@@ -48,7 +48,13 @@ const en: AchievementMessages = {
   earnedCount: (earned, total) => `${String(earned)} of ${String(total)} earned`,
   earned: 'Earned',
   notYet: 'Not earned yet',
-  levels: { foundations: 'Foundations', hsk1: 'HSK 1', cantonese: 'Cantonese' },
+  levels: {
+    foundations: 'Foundations',
+    hsk1: 'HSK 1',
+    hsk2: 'HSK 2',
+    hsk3: 'HSK 3',
+    cantonese: 'Cantonese',
+  },
   rules: {
     unit: (unit) => `Finish the unit “${unit}”`,
     levelAll: (level) => `Finish every ${level} unit`,
@@ -87,7 +93,7 @@ const zhHans: AchievementMessages = {
   earnedCount: (earned, total) => `已获得 ${String(earned)} / ${String(total)}`,
   earned: '已获得',
   notYet: '还没获得',
-  levels: { foundations: '入门', hsk1: 'HSK 1', cantonese: '粤语' },
+  levels: { foundations: '入门', hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', cantonese: '粤语' },
   rules: {
     unit: (unit) => `完成单元“${unit}”`,
     levelAll: (level) => `完成全部${level}单元`,
@@ -121,7 +127,7 @@ const zhHant: AchievementMessages = {
   earnedCount: (earned, total) => `已獲得 ${String(earned)} / ${String(total)}`,
   earned: '已獲得',
   notYet: '還沒獲得',
-  levels: { foundations: '入門', hsk1: 'HSK 1', cantonese: '粵語' },
+  levels: { foundations: '入門', hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', cantonese: '粵語' },
   rules: {
     unit: (unit) => `完成單元「${unit}」`,
     levelAll: (level) => `完成全部${level}單元`,

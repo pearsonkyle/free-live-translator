@@ -1,0 +1,176 @@
+{
+  "id": "busy-week",
+  "title": {
+    "en": "A busy week",
+    "zh": "忙的一个星期"
+  },
+  "partner": {
+    "en": "Friend",
+    "zh": "朋友"
+  },
+  "goal": "Talk about a busy week and your hobbies, with 连…都 and 除了…以外.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u9",
+  "order": 39,
+  "start": "how",
+  "nodes": {
+    "how": {
+      "buddy": {
+        "text": "你这个星期怎么样？忙不忙？",
+        "translation": "How's your week been? Busy?",
+        "expression": "curious"
+      },
+      "hint": "Very busy: 特别忙，连饭都没时间吃 (tèbié máng, lián fàn dōu méi shíjiān chī). Not busy: 还好 (hái hǎo).",
+      "intents": [
+        {
+          "id": "busy",
+          "accept": [
+            "特别忙，连饭都没时间吃",
+            "我连饭都没时间吃",
+            "连饭都没时间吃",
+            "特别忙",
+            "非常忙",
+            "很忙"
+          ],
+          "next": "busy",
+          "model": "特别忙，连饭都没时间吃。",
+          "modelTranslation": "Really busy. I don't even have time to eat."
+        },
+        {
+          "id": "fine",
+          "accept": ["还好，不太忙", "还好", "不太忙", "不忙", "还可以", "挺好的"],
+          "next": "free",
+          "model": "还好，不太忙。",
+          "modelTranslation": "Not bad, not too busy."
+        }
+      ]
+    },
+    "busy": {
+      "buddy": {
+        "text": "这么忙！除了上班以外，你还做什么？",
+        "translation": "So busy! What else do you do, besides work?",
+        "expression": "concern"
+      },
+      "hint": "Add one more thing: 除了上班以外，我还学汉语 (chúle shàngbān yǐwài, wǒ hái xué Hànyǔ).",
+      "intents": [
+        {
+          "id": "more",
+          "accept": [
+            "除了上班以外，我还学汉语",
+            "除了上班，我还学汉语",
+            "我还学汉语",
+            "还要学汉语",
+            "学汉语",
+            "我还去看足球比赛"
+          ],
+          "next": "weekend",
+          "model": "除了上班以外，我还学汉语。",
+          "modelTranslation": "Besides work, I'm also learning Chinese."
+        }
+      ]
+    },
+    "free": {
+      "buddy": {
+        "text": "真好！那你周末有什么安排？",
+        "translation": "Nice! So what are your plans for the weekend?",
+        "expression": "smile"
+      },
+      "hint": "Besides resting, add a plan: 除了休息以外，我还想去看电影 (chúle xiūxi yǐwài, wǒ hái xiǎng qù kàn diànyǐng).",
+      "intents": [
+        {
+          "id": "plans",
+          "accept": [
+            "除了休息以外，我还想去看电影",
+            "除了休息，我还想去看电影",
+            "我想去看电影",
+            "去看电影",
+            "我还没有安排",
+            "没有安排"
+          ],
+          "next": "weekend",
+          "model": "除了休息以外，我还想去看电影。",
+          "modelTranslation": "Besides resting, I'd like to go and see a film."
+        }
+      ]
+    },
+    "weekend": {
+      "buddy": {
+        "text": "周末我们去看京剧吧？我朋友有两张票。",
+        "translation": "Shall we go and see Peking opera at the weekend? My friend has two tickets.",
+        "expression": "curious"
+      },
+      "hint": "Yes: 好啊 (hǎo a). Not interested: 我对京剧不感兴趣 (wǒ duì jīngjù bù gǎn xìngqù).",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": [
+            "好啊，我对京剧很感兴趣",
+            "好啊",
+            "好的",
+            "太好了",
+            "我想去",
+            "好啊，我去",
+            "我对京剧很感兴趣"
+          ],
+          "next": "bye-opera",
+          "model": "好啊，我对京剧很感兴趣！",
+          "modelTranslation": "Sure, I'm really interested in Peking opera!"
+        },
+        {
+          "id": "no",
+          "accept": [
+            "对不起，我对京剧不感兴趣",
+            "我对京剧不感兴趣",
+            "不感兴趣",
+            "我不太喜欢京剧",
+            "我不想去",
+            "不去了"
+          ],
+          "next": "other",
+          "model": "对不起，我对京剧不感兴趣。",
+          "modelTranslation": "Sorry, I'm not interested in Peking opera."
+        }
+      ]
+    },
+    "other": {
+      "buddy": {
+        "text": "没关系。除了京剧以外，你还喜欢什么？",
+        "translation": "No problem. What else do you like, apart from Peking opera?",
+        "expression": "curious"
+      },
+      "hint": "Name a hobby: 我喜欢看电视剧 (wǒ xǐhuan kàn diànshìjù), 我喜欢足球 (… zúqiú), 我喜欢玩游戏 (… wán yóuxì).",
+      "intents": [
+        {
+          "id": "hobby",
+          "accept": [
+            "我喜欢看电视剧",
+            "看电视剧",
+            "我喜欢足球",
+            "我喜欢玩游戏",
+            "我喜欢功夫",
+            "我是球迷"
+          ],
+          "next": "bye-other",
+          "model": "我喜欢看电视剧。",
+          "modelTranslation": "I like watching TV series."
+        }
+      ]
+    },
+    "bye-opera": {
+      "buddy": {
+        "text": "太好了！演出星期六晚上七点开始，别迟到！",
+        "translation": "Great! The show starts at seven on Saturday evening. Don't be late!",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "bye-other": {
+      "buddy": {
+        "text": "好，那周末我们一起去玩儿吧！",
+        "translation": "OK, let's do something fun together at the weekend!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

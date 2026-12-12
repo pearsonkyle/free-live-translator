@@ -5,7 +5,7 @@
   "goal": "Say where you are going, chat a little and pay, in Cantonese.",
   "lang": "zh-HK",
   "unit": "yue-u1",
-  "order": 6,
+  "order": 102,
   "slots": { "place": ["中環", "旺角", "機場", "尖沙咀"] },
   "start": "where",
   "nodes": {

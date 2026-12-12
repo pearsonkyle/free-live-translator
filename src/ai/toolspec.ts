@@ -15,6 +15,7 @@ import type { ToolDefinition } from './types';
 export const PAGES = {
   translate: '/',
   learn: '/learn',
+  plan: '/plan',
   feed: '/feed',
   review: '/review',
   dictionary: '/dictionary',

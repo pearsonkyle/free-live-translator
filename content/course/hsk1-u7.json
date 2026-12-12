@@ -1,0 +1,492 @@
+{
+  "id": "hsk1-u7",
+  "label": "U7",
+  "title": "Daily routine and 了",
+  "zh": "一天",
+  "level": "hsk1",
+  "tracks": ["mandarin"],
+  "summary": "Your day from getting up to going to bed, 了 for things you have done, and 没 for things you haven't.",
+  "lessons": [
+    {
+      "id": "hsk1-u7-l1",
+      "title": "My day",
+      "lang": "zh-Hans",
+      "why": "When do you get up, eat and go home? Talking about your day is everyday small talk with friends and colleagues.",
+      "words": [
+        {
+          "word": "每天",
+          "pinyin": "mei3 tian1",
+          "gloss": "every day"
+        },
+        {
+          "word": "起床",
+          "pinyin": "qi3 chuang2",
+          "gloss": "to get up (out of bed)"
+        },
+        {
+          "word": "睡觉",
+          "traditional": "睡覺",
+          "pinyin": "shui4 jiao4",
+          "gloss": "to sleep; to go to bed"
+        },
+        {
+          "word": "洗",
+          "pinyin": "xi3",
+          "gloss": "to wash"
+        },
+        {
+          "word": "早饭",
+          "traditional": "早飯",
+          "pinyin": "zao3 fan4",
+          "gloss": "breakfast"
+        },
+        {
+          "word": "午饭",
+          "traditional": "午飯",
+          "pinyin": "wu3 fan4",
+          "gloss": "lunch"
+        },
+        {
+          "word": "晚饭",
+          "traditional": "晚飯",
+          "pinyin": "wan3 fan4",
+          "gloss": "dinner; evening meal"
+        },
+        {
+          "word": "回家",
+          "pinyin": "hui2 jia1",
+          "gloss": "to go home; to come home"
+        },
+        {
+          "word": "上课",
+          "traditional": "上課",
+          "pinyin": "shang4 ke4",
+          "gloss": "to go to class; (of a class) to start"
+        },
+        {
+          "word": "下课",
+          "traditional": "下課",
+          "pinyin": "xia4 ke4",
+          "gloss": "to finish class"
+        },
+        {
+          "word": "有时候",
+          "traditional": "有時候",
+          "pinyin": "you3 shi2 hou5",
+          "gloss": "sometimes"
+        }
+      ],
+      "grammar": {
+        "title": "A day in order",
+        "pattern": "我每天早上七点起床。",
+        "body": "Habits use the plain verb: Chinese has no special form for things you do every day. Time words, 每天 included, go before the verb, from big to small: 每天 + 早上 + 七点 + 起床. 有时候 'sometimes' goes before the verb too, or at the very front.",
+        "examples": [
+          {
+            "zh": "我每天早上七点起床。",
+            "en": "I get up at seven every morning."
+          },
+          {
+            "zh": "我每天晚上十一点睡觉。",
+            "en": "I go to bed at eleven every night."
+          },
+          {
+            "zh": "我有时候在家吃午饭。",
+            "en": "Sometimes I have lunch at home."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "洗 washes anything",
+          "body": "洗 is 'to wash', whatever you wash: 洗手 'wash your hands', 洗衣服 'do the washing'. You met it in 洗手间, literally the 'hand-washing room'.",
+          "examples": [
+            {
+              "zh": "你去洗手吧。",
+              "en": "Go and wash your hands."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "起床"
+        },
+        {
+          "type": "hanzi",
+          "word": "早饭",
+          "distractors": ["午饭", "晚饭", "米饭"]
+        },
+        {
+          "type": "listen",
+          "word": "睡觉",
+          "distractors": ["水", "起床", "上课"]
+        },
+        {
+          "type": "tone",
+          "syllable": "qi3",
+          "char": "起"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "每天", "早上", "七点", "起床"],
+          "translation": "I get up at seven every morning."
+        },
+        {
+          "type": "fill",
+          "sentence": "我每天晚上十一点__。",
+          "choices": ["睡觉", "起床", "早饭"],
+          "answer": "睡觉",
+          "translation": "I go to bed at eleven every night."
+        },
+        {
+          "type": "fill",
+          "sentence": "我__在家吃晚饭。",
+          "choices": ["有时候", "时候", "时间"],
+          "answer": "有时候",
+          "translation": "Sometimes I have dinner at home."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence means 'I go home at six every day'?",
+          "choices": ["我每天六点回家。", "我回家每天六点。", "我六点回家每天。"],
+          "answer": "我每天六点回家。",
+          "explain": "Time words go before the verb, the bigger one first."
+        },
+        {
+          "type": "type",
+          "word": "回家"
+        },
+        {
+          "type": "match",
+          "words": ["早饭", "午饭", "晚饭", "起床", "睡觉"]
+        },
+        {
+          "type": "reading",
+          "word": "上课"
+        },
+        {
+          "type": "speak",
+          "word": "每天"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u7-l2",
+      "title": "What did you do? 了",
+      "lang": "zh-Hans",
+      "why": "Have you eaten? Did you see the film? 了 tells people what you have done.",
+      "words": [
+        {
+          "word": "了",
+          "pinyin": "le5",
+          "gloss": "(after a verb or at the end) the action is done"
+        },
+        {
+          "word": "吃饭",
+          "traditional": "吃飯",
+          "pinyin": "chi1 fan4",
+          "gloss": "to have a meal; to eat"
+        },
+        {
+          "word": "已经",
+          "traditional": "已經",
+          "pinyin": "yi3 jing1",
+          "gloss": "already"
+        },
+        {
+          "word": "刚才",
+          "traditional": "剛才",
+          "pinyin": "gang1 cai2",
+          "gloss": "just now; a moment ago"
+        },
+        {
+          "word": "电影",
+          "traditional": "電影",
+          "pinyin": "dian4 ying3",
+          "gloss": "film; movie"
+        },
+        {
+          "word": "衣服",
+          "pinyin": "yi1 fu5",
+          "gloss": "clothes"
+        },
+        {
+          "word": "洗澡",
+          "pinyin": "xi3 zao3",
+          "gloss": "to have a shower or bath"
+        },
+        {
+          "word": "上网",
+          "traditional": "上網",
+          "pinyin": "shang4 wang3",
+          "gloss": "to go online"
+        },
+        {
+          "word": "打电话",
+          "traditional": "打電話",
+          "pinyin": "da3 dian4 hua4",
+          "gloss": "to make a phone call"
+        }
+      ],
+      "grammar": {
+        "title": "了: the action is done",
+        "pattern": "我买了一本书。 · 你吃饭了吗？ — 吃了。",
+        "body": "了 after a verb says the action has happened and is complete: 我买了一本书 'I bought a book'. When the object is bare, with no number, 了 usually goes at the end of the sentence instead: 我吃早饭了 'I've had breakfast', 你吃饭了吗？ To answer yes, repeat the verb with 了: 吃了. 了 marks a completed action, not the past in general: a past state takes no 了, as in 去年我在北京 'Last year I was in Beijing'.",
+        "examples": [
+          {
+            "zh": "我买了一本书。",
+            "en": "I bought a book."
+          },
+          {
+            "zh": "你吃饭了吗？ — 吃了。",
+            "en": "Have you eaten? — Yes, I have."
+          },
+          {
+            "zh": "他已经回家了。",
+            "en": "He has already gone home."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "已经 and 刚才",
+          "body": "已经 'already' goes before the verb, and the sentence usually ends in 了: 他已经回家了. 刚才 'just now' is a time word, so it also goes before the verb.\n\nAround mealtimes, 吃饭了吗？ or just 吃了吗？ is also a friendly greeting, a bit like 'How are you?'.",
+          "examples": [
+            {
+              "zh": "我已经吃了。",
+              "en": "I've already eaten."
+            },
+            {
+              "zh": "他刚才打了一个电话。",
+              "en": "He made a phone call just now."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "已经"
+        },
+        {
+          "type": "hanzi",
+          "word": "电影",
+          "distractors": ["电视", "电脑", "电话"]
+        },
+        {
+          "type": "listen",
+          "word": "衣服",
+          "distractors": ["医生", "医院", "一起"]
+        },
+        {
+          "type": "tone",
+          "syllable": "zao3",
+          "char": "澡"
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "已经", "回家", "了"],
+          "translation": "He has already gone home."
+        },
+        {
+          "type": "fill",
+          "sentence": "你吃饭__吗？",
+          "choices": ["了", "的", "呢"],
+          "answer": "了",
+          "translation": "Have you eaten?"
+        },
+        {
+          "type": "fill",
+          "sentence": "我昨天看__一个电影。",
+          "choices": ["了", "的", "在"],
+          "answer": "了",
+          "translation": "I watched a film yesterday."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'Last year I was in Beijing'?",
+          "choices": ["去年我在北京。", "去年我在了北京。", "去年了我在北京。"],
+          "answer": "去年我在北京。",
+          "explain": "A past state takes no 了: 了 marks a completed action, not the past."
+        },
+        {
+          "type": "order",
+          "tiles": ["你", "洗澡", "了", "吗"],
+          "translation": "Have you had a shower?"
+        },
+        {
+          "type": "type",
+          "word": "电影"
+        },
+        {
+          "type": "match",
+          "words": ["电影", "衣服", "打电话", "上网", "洗澡"]
+        },
+        {
+          "type": "speak",
+          "word": "已经"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-u7-l3",
+      "title": "Not yet, before and after",
+      "lang": "zh-Hans",
+      "why": "Saying what you haven't done yet, and what comes before and after, lets you tell the story of your day.",
+      "words": [
+        {
+          "word": "没",
+          "traditional": "沒",
+          "pinyin": "mei2",
+          "gloss": "not (didn't, haven't)"
+        },
+        {
+          "word": "以前",
+          "pinyin": "yi3 qian2",
+          "gloss": "before; ago"
+        },
+        {
+          "word": "以后",
+          "traditional": "以後",
+          "pinyin": "yi3 hou4",
+          "gloss": "after; later"
+        },
+        {
+          "word": "先",
+          "pinyin": "xian1",
+          "gloss": "first"
+        },
+        {
+          "word": "然后",
+          "traditional": "然後",
+          "pinyin": "ran2 hou4",
+          "gloss": "then; after that"
+        },
+        {
+          "word": "上学",
+          "traditional": "上學",
+          "pinyin": "shang4 xue2",
+          "gloss": "to go to school"
+        },
+        {
+          "word": "放学",
+          "traditional": "放學",
+          "pinyin": "fang4 xue2",
+          "gloss": "(of school) to finish for the day"
+        },
+        {
+          "word": "走路",
+          "pinyin": "zou3 lu4",
+          "gloss": "to walk; to go on foot"
+        },
+        {
+          "word": "作业",
+          "traditional": "作業",
+          "pinyin": "zuo4 ye4",
+          "gloss": "homework"
+        }
+      ],
+      "grammar": {
+        "title": "没 for 'didn't', and 以前 / 以后",
+        "pattern": "我没吃早饭。 · 下班以后，我去超市。",
+        "body": "To say an action didn't happen or hasn't happened, put 没 (or 没有) before the verb and leave out 了: 我没吃早饭 'I didn't have breakfast'. 不 is for habits, wishes and the future: 我不吃早饭 'I don't eat breakfast'. 以前 'before' and 以后 'after' come at the end of their part of the sentence, the opposite of English: 睡觉以前 'before going to bed', 下班以后 'after work'.",
+        "examples": [
+          {
+            "zh": "我没吃早饭。",
+            "en": "I didn't have breakfast."
+          },
+          {
+            "zh": "下班以后，我去超市。",
+            "en": "After work I go to the supermarket."
+          },
+          {
+            "zh": "睡觉以前，我洗澡。",
+            "en": "Before going to bed, I have a shower."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Not yet; first … then …",
+          "body": "还没 + verb is 'not yet': 我还没吃呢 'I haven't eaten yet'. The 呢 at the end is optional and makes it sound softer.\n\n先 … 然后 … is 'first …, then …'. 先 goes before the first verb, and 然后 starts the next part.",
+          "examples": [
+            {
+              "zh": "我还没吃呢。",
+              "en": "I haven't eaten yet."
+            },
+            {
+              "zh": "我先洗澡，然后吃早饭。",
+              "en": "First I have a shower, then breakfast."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "以后"
+        },
+        {
+          "type": "hanzi",
+          "word": "作业",
+          "distractors": ["工作", "昨天", "做饭"]
+        },
+        {
+          "type": "listen",
+          "word": "上学",
+          "distractors": ["上课", "放学", "上班"]
+        },
+        {
+          "type": "tone",
+          "syllable": "mei2",
+          "char": "没"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "没", "吃", "早饭"],
+          "translation": "I didn't have breakfast."
+        },
+        {
+          "type": "fill",
+          "sentence": "我今天__去上班。",
+          "choices": ["没", "了", "不是"],
+          "answer": "没",
+          "translation": "I didn't go to work today."
+        },
+        {
+          "type": "fill",
+          "sentence": "下班__，我去超市。",
+          "choices": ["以后", "然后", "后边"],
+          "answer": "以后",
+          "translation": "After work I go to the supermarket."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'I didn't eat'?",
+          "choices": ["我没吃。", "我没吃了。", "我不吃了。"],
+          "answer": "我没吃。",
+          "explain": "没 + verb, with no 了. 我不吃了 means 'I won't eat any more'."
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "先", "洗澡", "然后", "吃", "早饭"],
+          "translation": "First I have a shower, then breakfast."
+        },
+        {
+          "type": "type",
+          "word": "走路"
+        },
+        {
+          "type": "match",
+          "words": ["以前", "以后", "先", "然后", "作业"]
+        },
+        {
+          "type": "speak",
+          "word": "作业"
+        }
+      ],
+      "story": "hsk1-saturday"
+    }
+  ]
+}

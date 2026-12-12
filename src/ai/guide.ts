@@ -108,6 +108,12 @@ export const GUIDE: readonly GuideEntry[] = [
     keywords: 'profile account progress stats',
   },
   {
+    page: 'plan',
+    what: 'The year plan: HSK 1 to HSK 3 in 52 weeks, about a lesson a day, with this week’s lessons.',
+    how: 'See the week you are in, whether you are ahead or behind, and move the start date if you like.',
+    keywords: 'year plan schedule week goal pace hsk calendar target',
+  },
+  {
     page: 'habits',
     what: 'When and how you study, shown honestly, and how apps try to hold your attention.',
     how: 'Look at your week, your session lengths, and your chance of studying tomorrow.',

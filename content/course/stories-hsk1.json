@@ -1,0 +1,287 @@
+{
+  "stories": [
+    {
+      "id": "hsk1-dates",
+      "title": "What's tomorrow?",
+      "zh": "明天几号？",
+      "lang": "zh-Hans",
+      "level": 1,
+      "picture": "生日",
+      "words": [
+        {
+          "word": "吃饭",
+          "traditional": "吃飯",
+          "pinyin": "chi1 fan4",
+          "gloss": "to have a meal"
+        },
+        {
+          "word": "高兴",
+          "traditional": "高興",
+          "pinyin": "gao1 xing4",
+          "gloss": "happy"
+        }
+      ],
+      "lines": [
+        {
+          "zh": "今天十月十七号，星期五。",
+          "en": "Today is Friday, 17 October."
+        },
+        {
+          "zh": "安娜问小林：“你明天有时间吗？”",
+          "en": "Anna asks Xiaolin: \"Are you free tomorrow?\""
+        },
+        {
+          "zh": "小林说：“有。明天星期六，我休息。”",
+          "en": "Xiaolin says: \"Yes. Tomorrow is Saturday, I'm off.\""
+        },
+        {
+          "zh": "安娜问：“明天几号？”",
+          "en": "Anna asks: \"What's the date tomorrow?\""
+        },
+        {
+          "zh": "小林说：“明天……十月十八号。”",
+          "en": "Xiaolin says: \"Tomorrow is… 18 October.\""
+        },
+        {
+          "zh": "安娜问：“十月十八号是谁的生日？”",
+          "en": "Anna asks: \"Whose birthday is 18 October?\""
+        },
+        {
+          "zh": "小林说：“是我的生日！”",
+          "en": "Xiaolin says: \"It's my birthday!\""
+        },
+        {
+          "zh": "安娜说：“明天晚上七点，我们一起吃饭吧！”",
+          "en": "Anna says: \"Let's have dinner together tomorrow at seven in the evening!\""
+        },
+        {
+          "zh": "小林很高兴。",
+          "en": "Xiaolin is very happy."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What day of the week is 18 October?",
+          "choices": ["Saturday", "Friday", "Sunday"],
+          "answer": "Saturday"
+        },
+        {
+          "prompt": "Whose birthday is on 18 October?",
+          "choices": ["Xiaolin's", "Anna's", "Nobody's"],
+          "answer": "Xiaolin's"
+        },
+        {
+          "prompt": "When will they eat together?",
+          "choices": ["Saturday at 7 p.m.", "Friday at 7 p.m.", "Saturday at noon"],
+          "answer": "Saturday at 7 p.m."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-phone",
+      "title": "Where's my phone?",
+      "zh": "手机在哪儿？",
+      "lang": "zh-Hans",
+      "level": 1,
+      "picture": "手机",
+      "words": [],
+      "lines": [
+        {
+          "zh": "早上八点，小明要去上班。",
+          "en": "It's eight in the morning, and Xiaoming is about to go to work."
+        },
+        {
+          "zh": "他问大卫：“我的手机在哪儿？”",
+          "en": "He asks David: \"Where's my phone?\""
+        },
+        {
+          "zh": "大卫说：“在桌子上吗？”",
+          "en": "David says: \"Is it on the table?\""
+        },
+        {
+          "zh": "桌子上有一本书和一杯茶，没有手机。",
+          "en": "On the table there's a book and a cup of tea, but no phone."
+        },
+        {
+          "zh": "床上也没有。",
+          "en": "It isn't on the bed either."
+        },
+        {
+          "zh": "大卫问：“在你的包里吗？”",
+          "en": "David asks: \"Is it in your bag?\""
+        },
+        {
+          "zh": "包里也没有。",
+          "en": "It isn't in the bag either."
+        },
+        {
+          "zh": "小明说：“我的手机不在房间里！”",
+          "en": "Xiaoming says: \"My phone isn't in the room!\""
+        },
+        {
+          "zh": "大卫笑着说：“你看你的手！”",
+          "en": "David laughs and says: \"Look at your hand!\""
+        },
+        {
+          "zh": "手机在小明手里。",
+          "en": "The phone is in Xiaoming's hand."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is on the table?",
+          "choices": ["A book and a cup of tea", "Xiaoming's phone", "Xiaoming's bag"],
+          "answer": "A book and a cup of tea"
+        },
+        {
+          "prompt": "Where is the phone?",
+          "choices": ["In Xiaoming's hand", "In the bag", "On the bed"],
+          "answer": "In Xiaoming's hand"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-saturday",
+      "title": "A school day?",
+      "zh": "今天上学吗？",
+      "lang": "zh-Hans",
+      "level": 1,
+      "picture": "学校",
+      "words": [],
+      "lines": [
+        {
+          "zh": "小红每天早上七点起床。",
+          "en": "Xiaohong gets up at seven every morning."
+        },
+        {
+          "zh": "今天她八点半起床了！",
+          "en": "Today she got up at half past eight!"
+        },
+        {
+          "zh": "她没洗澡，也没吃早饭。",
+          "en": "She didn't have a shower, and she didn't have breakfast."
+        },
+        {
+          "zh": "她走路去学校。",
+          "en": "She walks to school."
+        },
+        {
+          "zh": "学校门口没有人。",
+          "en": "There's nobody at the school gate."
+        },
+        {
+          "zh": "里边也没有老师和学生。",
+          "en": "There are no teachers or students inside either."
+        },
+        {
+          "zh": "小红给妈妈打电话。",
+          "en": "Xiaohong phones her mum."
+        },
+        {
+          "zh": "妈妈笑着说：“今天星期六！”",
+          "en": "Her mum laughs and says: \"Today is Saturday!\""
+        },
+        {
+          "zh": "小红回家了。",
+          "en": "Xiaohong went home."
+        },
+        {
+          "zh": "她先吃早饭，然后去睡觉。",
+          "en": "First she has breakfast, then she goes back to bed."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What didn't Xiaohong do before she left?",
+          "choices": ["Have a shower or breakfast", "Phone her mum", "Get dressed"],
+          "answer": "Have a shower or breakfast"
+        },
+        {
+          "prompt": "Why is nobody at school?",
+          "choices": ["It's Saturday", "It's too early", "The teacher is ill"],
+          "answer": "It's Saturday"
+        },
+        {
+          "prompt": "What does she do at home?",
+          "choices": ["Has breakfast, then sleeps", "Does her homework", "Goes online"],
+          "answer": "Has breakfast, then sleeps"
+        }
+      ]
+    },
+    {
+      "id": "hsk1-talent",
+      "title": "What can you do?",
+      "zh": "你会什么？",
+      "lang": "zh-Hans",
+      "level": 1,
+      "picture": "唱歌",
+      "words": [
+        {
+          "word": "快乐",
+          "traditional": "快樂",
+          "pinyin": "kuai4 le4",
+          "gloss": "happy (生日快乐: happy birthday)"
+        }
+      ],
+      "lines": [
+        {
+          "zh": "星期五晚上，学生们在学校唱歌、跳舞。",
+          "en": "On Friday evening the students are singing and dancing at school."
+        },
+        {
+          "zh": "今天也是王老师的生日。",
+          "en": "Today is also Teacher Wang's birthday."
+        },
+        {
+          "zh": "王老师问安娜：“你会唱中文歌吗？”",
+          "en": "Teacher Wang asks Anna: \"Can you sing a Chinese song?\""
+        },
+        {
+          "zh": "安娜说：“对不起，我不会唱歌。”",
+          "en": "Anna says: \"Sorry, I can't sing.\""
+        },
+        {
+          "zh": "王老师问：“你会跳舞吗？”",
+          "en": "Teacher Wang asks: \"Can you dance?\""
+        },
+        {
+          "zh": "安娜说：“我也不会跳舞。”",
+          "en": "Anna says: \"I can't dance either.\""
+        },
+        {
+          "zh": "王老师笑着问：“那你会什么？”",
+          "en": "Teacher Wang smiles and asks: \"Then what can you do?\""
+        },
+        {
+          "zh": "安娜说：“我会写汉字！”",
+          "en": "Anna says: \"I can write Chinese characters!\""
+        },
+        {
+          "zh": "她写了四个大字：“生日快乐！”",
+          "en": "She writes four big characters: \"Happy birthday!\""
+        },
+        {
+          "zh": "王老师很高兴。",
+          "en": "Teacher Wang is very happy."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What can't Anna do?",
+          "choices": ["Sing or dance", "Write characters", "Speak Chinese"],
+          "answer": "Sing or dance"
+        },
+        {
+          "prompt": "What does Anna write?",
+          "choices": ["Happy birthday", "Thank you", "Hello, teacher"],
+          "answer": "Happy birthday"
+        },
+        {
+          "prompt": "Whose birthday is it?",
+          "choices": ["Teacher Wang's", "Anna's", "A student's"],
+          "answer": "Teacher Wang's"
+        }
+      ]
+    }
+  ]
+}

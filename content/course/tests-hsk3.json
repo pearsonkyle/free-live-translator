@@ -1,0 +1,101 @@
+{
+  "tests": [
+    {
+      "id": "hsk3",
+      "title": "HSK 3 readiness test",
+      "after": "hsk3-u12",
+      "lang": "zh-Hans",
+      "pass": 0.8,
+      "sections": [
+        {
+          "id": "listening",
+          "items": [
+            { "type": "listen", "word": "赶紧", "distractors": ["干净", "感觉", "容易"] },
+            { "type": "listen", "word": "情况", "distractors": ["请客", "清楚", "晴天"] },
+            { "type": "listen", "word": "感兴趣", "distractors": ["感冒", "感觉", "感动"] },
+            { "type": "listen", "word": "除了", "distractors": ["出来", "出门", "出租车"] },
+            { "type": "listen", "word": "新鲜", "distractors": ["新年", "新闻", "信心"] },
+            { "type": "listen", "word": "继续", "distractors": ["记住", "机会", "技术"] },
+            { "type": "listen", "word": "推荐", "distractors": ["推", "建议", "见面"] },
+            { "type": "listen", "word": "只有", "distractors": ["只要", "有", "没有"] },
+            { "type": "listen", "word": "连", "distractors": ["脸", "练", "年"] }
+          ]
+        },
+        {
+          "id": "reading",
+          "items": [
+            { "type": "meaning", "word": "恐怕" },
+            { "type": "meaning", "word": "另外" },
+            {
+              "type": "fill",
+              "sentence": "我一到家__睡觉了。",
+              "choices": ["就", "才", "都"],
+              "answer": "就",
+              "translation": "I went to bed as soon as I got home."
+            },
+            {
+              "type": "fill",
+              "sentence": "路上堵车，他十点__到。",
+              "choices": ["才", "就", "还"],
+              "answer": "才",
+              "translation": "There was a traffic jam; he didn't arrive until ten."
+            },
+            {
+              "type": "fill",
+              "sentence": "只有坚持，__能成功。",
+              "choices": ["才", "就", "都"],
+              "answer": "才",
+              "translation": "Only if you keep at it can you succeed."
+            },
+            {
+              "type": "fill",
+              "sentence": "这家饭馆不但便宜，__很好吃。",
+              "choices": ["而且", "但是", "所以"],
+              "answer": "而且",
+              "translation": "This restaurant is not only cheap but also delicious."
+            },
+            {
+              "type": "fill",
+              "sentence": "除了小王，大家__来了。",
+              "choices": ["都", "还", "才"],
+              "answer": "都",
+              "translation": "Everyone came except Xiao Wang."
+            },
+            {
+              "type": "order",
+              "tiles": ["我", "把", "书", "放", "在", "桌子", "上", "了"],
+              "translation": "I put the book on the table."
+            },
+            {
+              "type": "order",
+              "tiles": ["我的", "手机", "被", "偷", "了"],
+              "translation": "My phone was stolen."
+            },
+            {
+              "type": "fill",
+              "sentence": "你是什么时候来__？",
+              "choices": ["的", "了", "吗"],
+              "answer": "的",
+              "translation": "When did you get here?"
+            }
+          ]
+        },
+        {
+          "id": "characters",
+          "items": [
+            { "type": "hanzi", "word": "准时", "distractors": ["准备", "小时", "时间"] },
+            { "type": "hanzi", "word": "经验", "distractors": ["经常", "经过", "经理"] },
+            { "type": "hanzi", "word": "景色", "distractors": ["颜色", "特色", "白色"] },
+            { "type": "hanzi", "word": "庆祝", "distractors": ["床", "电视", "礼物"] },
+            { "type": "hanzi", "word": "价格", "distractors": ["介绍", "客人", "份"] },
+            { "type": "hanzi", "word": "市场", "distractors": ["商场", "广场", "超市"] },
+            { "type": "reading", "word": "至少" },
+            { "type": "reading", "word": "决定" },
+            { "type": "reading", "word": "印象" },
+            { "type": "reading", "word": "手续" }
+          ]
+        }
+      ]
+    }
+  ]
+}

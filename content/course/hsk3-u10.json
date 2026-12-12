@@ -1,0 +1,491 @@
+{
+  "id": "hsk3-u10",
+  "label": "U10",
+  "title": "Not only, but also",
+  "zh": "不但而且",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "不但…而且…, 而且, 还 and 另外 for piling up reasons: recommending a place, a job and a phone.",
+  "lessons": [
+    {
+      "id": "hsk3-u10-l1",
+      "title": "Not only… but also",
+      "lang": "zh-Hans",
+      "why": "When you recommend something, one reason is rarely enough. 不但…而且… lines up two, the stronger one last.",
+      "words": [
+        {
+          "word": "推荐",
+          "traditional": "推薦",
+          "pinyin": "tui1 jian4",
+          "gloss": "to recommend"
+        },
+        {
+          "word": "值得",
+          "pinyin": "zhi2 de5",
+          "gloss": "to be worth (doing)"
+        },
+        {
+          "word": "景色",
+          "pinyin": "jing3 se4",
+          "gloss": "scenery; view"
+        },
+        {
+          "word": "美",
+          "pinyin": "mei3",
+          "gloss": "beautiful"
+        },
+        {
+          "word": "古",
+          "pinyin": "gu3",
+          "gloss": "ancient; old"
+        },
+        {
+          "word": "文化",
+          "pinyin": "wen2 hua4",
+          "gloss": "culture"
+        },
+        {
+          "word": "特色",
+          "pinyin": "te4 se4",
+          "gloss": "special feature; local speciality"
+        },
+        {
+          "word": "当地",
+          "traditional": "當地",
+          "pinyin": "dang1 di4",
+          "gloss": "local"
+        },
+        {
+          "word": "周围",
+          "traditional": "周圍",
+          "pinyin": "zhou1 wei2",
+          "gloss": "around; the surroundings"
+        },
+        {
+          "word": "旅馆",
+          "traditional": "旅館",
+          "pinyin": "lv3 guan3",
+          "gloss": "hotel; guesthouse"
+        }
+      ],
+      "grammar": {
+        "title": "Not only… but also: 不但…而且…",
+        "pattern": "Subject + 不但 A，而且 B",
+        "body": "不但…而且… adds a second point, usually the stronger one: 这家旅馆不但干净，而且很便宜. When both halves share one subject, it goes before 不但. When the subjects differ, each comes after its own word: 不但我喜欢，而且我妈妈也喜欢. 而且 is often followed by 也 or 还.",
+        "examples": [
+          {
+            "zh": "这个地方不但景色很美，而且东西也很便宜。",
+            "en": "Not only is the scenery beautiful here, things are cheap too."
+          },
+          {
+            "zh": "这家旅馆不但干净，而且很便宜。",
+            "en": "This hotel is not only clean but also cheap."
+          },
+          {
+            "zh": "不但我喜欢，而且我妈妈也喜欢。",
+            "en": "Not only do I like it, my mum does too."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "推荐 and 值得",
+          "body": "我推荐你… is 'I recommend you…'. 值得 comes before a verb: 值得去 'worth going to', 值得看 'worth seeing'. Put 很 before it to stress it.",
+          "examples": [
+            {
+              "zh": "我推荐你去那儿看看。",
+              "en": "I recommend you go and have a look there."
+            },
+            {
+              "zh": "这个古城很值得去。",
+              "en": "This old town is well worth a visit."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "推荐"
+        },
+        {
+          "type": "hanzi",
+          "word": "景色",
+          "distractors": ["颜色", "特色", "白色"]
+        },
+        {
+          "type": "listen",
+          "word": "当地",
+          "distractors": ["当时", "地点", "弟弟"]
+        },
+        {
+          "type": "tone",
+          "syllable": "gu3",
+          "char": "古"
+        },
+        {
+          "type": "order",
+          "tiles": ["这家", "旅馆", "不但", "干净", "而且", "很", "便宜"],
+          "translation": "This hotel is not only clean but also cheap."
+        },
+        {
+          "type": "fill",
+          "sentence": "这里不但景色很美，__当地的菜也很好吃。",
+          "choices": ["而且", "可是", "所以"],
+          "answer": "而且",
+          "translation": "Not only is the scenery beautiful here, the local food is delicious too."
+        },
+        {
+          "type": "match",
+          "words": ["景色", "文化", "特色", "周围"]
+        },
+        {
+          "type": "type",
+          "word": "值得"
+        },
+        {
+          "type": "reading",
+          "word": "旅馆"
+        },
+        {
+          "type": "speak",
+          "word": "推荐"
+        },
+        {
+          "type": "choice",
+          "prompt": "The subjects differ. Which sentence is right?",
+          "choices": ["不但我去过，而且我朋友也去过。", "我不但去过，而且我朋友也去过。"],
+          "answer": "不但我去过，而且我朋友也去过。",
+          "explain": "With two different subjects, each one follows its own word: 不但我…，而且我朋友…"
+        },
+        {
+          "type": "fill",
+          "sentence": "这个地方很__去，你一定要去看看。",
+          "choices": ["值得", "推荐", "特色"],
+          "answer": "值得",
+          "translation": "This place is well worth a visit; you must go and see it."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u10-l2",
+      "title": "A good job",
+      "lang": "zh-Hans",
+      "why": "Telling a friend about a job opening means listing what's good about it. 而且 and 还 add one more point.",
+      "words": [
+        {
+          "word": "工资",
+          "traditional": "工資",
+          "pinyin": "gong1 zi1",
+          "gloss": "pay; wages"
+        },
+        {
+          "word": "轻松",
+          "traditional": "輕鬆",
+          "pinyin": "qing1 song1",
+          "gloss": "relaxed; easy"
+        },
+        {
+          "word": "适合",
+          "traditional": "適合",
+          "pinyin": "shi4 he2",
+          "gloss": "to suit; to be right for"
+        },
+        {
+          "word": "负责",
+          "traditional": "負責",
+          "pinyin": "fu4 ze2",
+          "gloss": "to be in charge of; responsible"
+        },
+        {
+          "word": "管理",
+          "pinyin": "guan3 li3",
+          "gloss": "to manage; management"
+        },
+        {
+          "word": "技术",
+          "traditional": "技術",
+          "pinyin": "ji4 shu4",
+          "gloss": "technology; skill"
+        },
+        {
+          "word": "能力",
+          "pinyin": "neng2 li4",
+          "gloss": "ability"
+        },
+        {
+          "word": "专业",
+          "traditional": "專業",
+          "pinyin": "zhuan1 ye4",
+          "gloss": "major (at university); professional"
+        },
+        {
+          "word": "工程师",
+          "traditional": "工程師",
+          "pinyin": "gong1 cheng2 shi1",
+          "gloss": "engineer"
+        },
+        {
+          "word": "员工",
+          "traditional": "員工",
+          "pinyin": "yuan2 gong1",
+          "gloss": "staff; employee"
+        }
+      ],
+      "grammar": {
+        "title": "One more point: 而且 and 还",
+        "pattern": "A，而且 B ／ Subject + verb A，还 + verb B",
+        "body": "而且 also works on its own, without 不但, to add a point: 那家公司工资很高，而且离家很近. 还 does a similar job, but it is an adverb and goes right before the verb: 她懂技术，还会管理. So 而且 starts the next part of the sentence, and 还 stands before a verb.",
+        "examples": [
+          {
+            "zh": "那家公司工资很高，而且离家很近。",
+            "en": "That company pays well, and it's close to home too."
+          },
+          {
+            "zh": "她懂技术，还会管理。",
+            "en": "She knows the technology, and she can manage people too."
+          },
+          {
+            "zh": "你学过这个专业，而且有经验。",
+            "en": "You studied this subject, and you have experience too."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "适合 and 合适",
+          "body": "Both are about being right for something, but 适合 is a verb and takes an object: 这个工作适合你. 合适 is an adjective with no object: 这个工作很合适, or 对你很合适. Don't say 合适你.",
+          "examples": [
+            {
+              "zh": "这个工作很适合你。",
+              "en": "This job really suits you."
+            },
+            {
+              "zh": "这个工作对你很合适。",
+              "en": "This job is just right for you."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "工资"
+        },
+        {
+          "type": "hanzi",
+          "word": "负责",
+          "distractors": ["认真", "附近", "服务"]
+        },
+        {
+          "type": "listen",
+          "word": "技术",
+          "distractors": ["记住", "几", "鸡"]
+        },
+        {
+          "type": "tone",
+          "syllable": "zhuan1",
+          "char": "专"
+        },
+        {
+          "type": "order",
+          "tiles": ["她", "懂", "技术", "还", "会", "管理"],
+          "translation": "She knows the technology, and she can manage people too."
+        },
+        {
+          "type": "fill",
+          "sentence": "这个工作很__你。",
+          "choices": ["适合", "合适", "轻松"],
+          "answer": "适合",
+          "translation": "This job really suits you."
+        },
+        {
+          "type": "fill",
+          "sentence": "那家公司工资很高，__不太忙。",
+          "choices": ["而且", "但是", "如果"],
+          "answer": "而且",
+          "translation": "That company pays well, and it isn't too busy either."
+        },
+        {
+          "type": "match",
+          "words": ["工资", "能力", "员工", "工程师"]
+        },
+        {
+          "type": "type",
+          "word": "轻松"
+        },
+        {
+          "type": "reading",
+          "word": "专业"
+        },
+        {
+          "type": "speak",
+          "word": "工程师"
+        },
+        {
+          "type": "choice",
+          "prompt": "Where does 还 go?",
+          "zh": "他会说英语，还会说汉语。",
+          "choices": [
+            "Right before the verb",
+            "At the start of the sentence",
+            "At the end of the sentence"
+          ],
+          "answer": "Right before the verb"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u10-l3",
+      "title": "Which phone? 另外",
+      "lang": "zh-Hans",
+      "why": "Shop assistants and friends list a phone's good and bad points. 另外 adds a separate point, and 优点 and 缺点 weigh them up.",
+      "words": [
+        {
+          "word": "另外",
+          "pinyin": "ling4 wai4",
+          "gloss": "in addition; another"
+        },
+        {
+          "word": "功能",
+          "pinyin": "gong1 neng2",
+          "gloss": "function; feature"
+        },
+        {
+          "word": "价格",
+          "traditional": "價格",
+          "pinyin": "jia4 ge2",
+          "gloss": "price"
+        },
+        {
+          "word": "牌子",
+          "pinyin": "pai2 zi5",
+          "gloss": "brand; sign"
+        },
+        {
+          "word": "优点",
+          "traditional": "優點",
+          "pinyin": "you1 dian3",
+          "gloss": "strong point; advantage"
+        },
+        {
+          "word": "缺点",
+          "traditional": "缺點",
+          "pinyin": "que1 dian3",
+          "gloss": "weak point; drawback"
+        },
+        {
+          "word": "旧",
+          "traditional": "舊",
+          "pinyin": "jiu4",
+          "gloss": "old (not new); used"
+        },
+        {
+          "word": "拍",
+          "pinyin": "pai1",
+          "gloss": "to take (a photo); to film"
+        },
+        {
+          "word": "支付",
+          "pinyin": "zhi1 fu4",
+          "gloss": "to pay"
+        }
+      ],
+      "grammar": {
+        "title": "In addition: 另外",
+        "pattern": "A。另外，B ／ 另外 + 一 + measure word + noun",
+        "body": "At the start of a sentence, 另外 means 'in addition, also' and adds a separate point, as when you list things: 这个手机拍的照片很好看。另外，价格也不贵. Before a number and measure word it means 'another, the other': 另外一个牌子 'another brand'. 而且 usually joins two points inside one sentence; 另外 usually starts a new one.",
+        "examples": [
+          {
+            "zh": "这个手机拍的照片很好看。另外，价格也不贵。",
+            "en": "This phone takes great photos. Also, the price isn't high."
+          },
+          {
+            "zh": "我不喜欢这个牌子，我们看看另外一个吧。",
+            "en": "I don't like this brand. Let's look at another one."
+          },
+          {
+            "zh": "它的功能很多。另外，用它支付也很方便。",
+            "en": "It has lots of features. Also, paying with it is easy."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "优点 and 缺点",
+          "body": "To weigh something up, say what its 优点 'strong point' and 缺点 'weak point' are: …的优点是…，缺点是….",
+          "examples": [
+            {
+              "zh": "这个手机的优点是便宜，缺点是有点儿慢。",
+              "en": "This phone's strong point is that it's cheap; its weak point is that it's a bit slow."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "另外"
+        },
+        {
+          "type": "hanzi",
+          "word": "价格",
+          "distractors": ["介绍", "客人", "份"]
+        },
+        {
+          "type": "listen",
+          "word": "旧",
+          "distractors": ["九", "就", "酒"]
+        },
+        {
+          "type": "tone",
+          "syllable": "pai1",
+          "char": "拍"
+        },
+        {
+          "type": "order",
+          "tiles": ["我们", "看看", "另外", "一个", "牌子", "吧"],
+          "translation": "Let's look at another brand."
+        },
+        {
+          "type": "fill",
+          "sentence": "这个手机的__是便宜，缺点是有点儿慢。",
+          "choices": ["优点", "功能", "价格"],
+          "answer": "优点",
+          "translation": "This phone's strong point is that it's cheap; its weak point is that it's a bit slow."
+        },
+        {
+          "type": "match",
+          "words": ["功能", "牌子", "价格", "缺点"]
+        },
+        {
+          "type": "type",
+          "word": "支付"
+        },
+        {
+          "type": "reading",
+          "word": "牌子"
+        },
+        {
+          "type": "speak",
+          "word": "另外"
+        },
+        {
+          "type": "fill",
+          "sentence": "我的手机太__了，我想买个新的。",
+          "choices": ["旧", "新", "快"],
+          "answer": "旧",
+          "translation": "My phone is too old; I want to buy a new one."
+        },
+        {
+          "type": "choice",
+          "prompt": "What does 另外 mean here?",
+          "zh": "这个手机很好用。另外，它也不贵。",
+          "choices": ["In addition", "But", "So"],
+          "answer": "In addition"
+        }
+      ],
+      "story": "hsk3-phone"
+    }
+  ]
+}

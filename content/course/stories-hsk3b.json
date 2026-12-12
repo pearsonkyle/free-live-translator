@@ -1,0 +1,444 @@
+{
+  "stories": [
+    {
+      "id": "hsk3-late",
+      "title": "Late again",
+      "zh": "又迟到了",
+      "lang": "zh-Hans",
+      "level": 3,
+      "picture": "钟",
+      "words": [],
+      "lines": [
+        {
+          "zh": "小林通常七点就起床。",
+          "en": "Xiao Lin usually gets up at seven."
+        },
+        {
+          "zh": "她一起床就去跑步。",
+          "en": "As soon as she gets up, she goes running."
+        },
+        {
+          "zh": "可是昨天晚上她的手机没电了。",
+          "en": "But last night her phone ran out of battery."
+        },
+        {
+          "zh": "今天早上她醒的时候，已经八点半了！",
+          "en": "When she woke up this morning, it was already half past eight!"
+        },
+        {
+          "zh": "她赶紧出门，可是路上堵车。",
+          "en": "She hurried out, but there was a traffic jam."
+        },
+        {
+          "zh": "她在车上坐了整整一个小时，十点才到公司。",
+          "en": "She sat in the car for a whole hour and didn't get to the office until ten."
+        },
+        {
+          "zh": "老板问她：“你怎么才来？”",
+          "en": "The boss asked her: \"Why are you only getting here now?\""
+        },
+        {
+          "zh": "小林说：“对不起，我的手机没电了，路上又堵车。”",
+          "en": "Xiao Lin said: \"Sorry, my phone ran out of battery, and then there was traffic.\""
+        },
+        {
+          "zh": "老板笑了：“没关系，我也刚到。”",
+          "en": "The boss laughed: \"That's all right, I just got here too.\""
+        },
+        {
+          "zh": "小林问：“您也堵车了吗？”",
+          "en": "Xiao Lin asked: \"Were you stuck in traffic too?\""
+        },
+        {
+          "zh": "老板说：“不是，我的手机也没电了！”",
+          "en": "The boss said: \"No, my phone ran out of battery too!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why did Xiao Lin wake up late?",
+          "choices": ["Her phone ran out of battery", "She went running", "She was ill"],
+          "answer": "Her phone ran out of battery"
+        },
+        {
+          "prompt": "When did she get to the office?",
+          "choices": ["At ten", "At seven", "At half past eight"],
+          "answer": "At ten"
+        },
+        {
+          "prompt": "Why was the boss late?",
+          "choices": [
+            "His phone ran out of battery too",
+            "He was stuck in traffic",
+            "He went running"
+          ],
+          "answer": "His phone ran out of battery too"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-rain",
+      "title": "If it rains",
+      "zh": "要是下雨",
+      "lang": "zh-Hans",
+      "level": 3,
+      "picture": "雨伞",
+      "words": [],
+      "lines": [
+        {
+          "zh": "小王和朋友们打算星期六去爬山。",
+          "en": "Xiao Wang and his friends plan to go hiking on Saturday."
+        },
+        {
+          "zh": "可是天气预报说，星期六可能下雨。",
+          "en": "But the weather forecast says it might rain on Saturday."
+        },
+        {
+          "zh": "安娜说：“要是下雨，我就不去了。”",
+          "en": "Anna said: \"If it rains, I'm not going.\""
+        },
+        {
+          "zh": "小王说：“只要不下大雨，我们就去。”",
+          "en": "Xiao Wang said: \"As long as it doesn't pour, we're going.\""
+        },
+        {
+          "zh": "星期六早上，下起了小雨。",
+          "en": "On Saturday morning it started to drizzle."
+        },
+        {
+          "zh": "安娜给小王打电话：“我们取消吧？”",
+          "en": "Anna called Xiao Wang: \"Shall we cancel?\""
+        },
+        {
+          "zh": "小王说：“别取消！反正我们有伞。”",
+          "en": "Xiao Wang said: \"Don't cancel! We've got umbrellas anyway.\""
+        },
+        {
+          "zh": "马克说：“我恐怕不能去了，我感冒了。”",
+          "en": "Mark said: \"I'm afraid I can't come, I've caught a cold.\""
+        },
+        {
+          "zh": "最后，只有小王和安娜去了。",
+          "en": "In the end, only Xiao Wang and Anna went."
+        },
+        {
+          "zh": "他们一到山上，雨就停了，太阳也出来了。",
+          "en": "As soon as they got up the mountain, the rain stopped and the sun came out."
+        },
+        {
+          "zh": "安娜笑着说：“只有坚持的人，才能看到这么漂亮的山！”",
+          "en": "Anna said with a smile: \"Only people who keep going get to see a mountain this beautiful!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What did the weather forecast say?",
+          "choices": ["It might rain on Saturday", "It will be sunny all weekend", "It will snow"],
+          "answer": "It might rain on Saturday"
+        },
+        {
+          "prompt": "Why didn't Mark go?",
+          "choices": ["He had a cold", "He doesn't like rain", "He had to work"],
+          "answer": "He had a cold"
+        },
+        {
+          "prompt": "What happened when they got up the mountain?",
+          "choices": ["The rain stopped", "It rained harder", "They went straight home"],
+          "answer": "The rain stopped"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-busy",
+      "title": "A busy week",
+      "zh": "忙了一个星期",
+      "lang": "zh-Hans",
+      "level": 3,
+      "picture": "忙",
+      "words": [],
+      "lines": [
+        {
+          "zh": "这个星期大卫特别忙。",
+          "en": "David was especially busy this week."
+        },
+        {
+          "zh": "除了开会以外，他还要写报告、回邮件。",
+          "en": "Besides meetings, he also had to write reports and answer emails."
+        },
+        {
+          "zh": "他晚上也在公司加班，有时候连饭都没时间吃。",
+          "en": "He worked late at the office in the evenings too, and sometimes he didn't even have time to eat."
+        },
+        {
+          "zh": "星期五，同事小李问他：“周末我们去看足球比赛，你去吗？”",
+          "en": "On Friday his colleague Xiao Li asked him: \"We're going to a football match at the weekend. Are you coming?\""
+        },
+        {
+          "zh": "大卫说：“除了星期天以外，别的时间我都要工作。”",
+          "en": "David said: \"Except for Sunday, I have to work the whole time.\""
+        },
+        {
+          "zh": "小李说：“那我们星期天去吧！比赛以后，我们去吃牛肉面。”",
+          "en": "Xiao Li said: \"Then let's go on Sunday! After the match we'll go for beef noodles.\""
+        },
+        {
+          "zh": "星期天的比赛特别好看，大卫也成了球迷。",
+          "en": "Sunday's match was really exciting, and David became a fan too."
+        },
+        {
+          "zh": "然后他们去吃牛肉面，大卫连汤都喝完了。",
+          "en": "Then they went for beef noodles, and David even finished the soup."
+        },
+        {
+          "zh": "大卫说：“这是我这个星期吃得最香的一顿饭！”",
+          "en": "David said: \"That's the meal I've enjoyed most all week!\""
+        },
+        {
+          "zh": "小李笑了：“那下个周末除了看比赛以外，我们还去看京剧吧！”",
+          "en": "Xiao Li laughed: \"Then next weekend, besides a match, let's see some Peking opera too!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why didn't David always have time to eat?",
+          "choices": ["He was very busy at work", "He was at a football match", "He was ill"],
+          "answer": "He was very busy at work"
+        },
+        {
+          "prompt": "When was David free?",
+          "choices": ["On Sunday", "On Friday", "On Saturday"],
+          "answer": "On Sunday"
+        },
+        {
+          "prompt": "What did they eat after the match?",
+          "choices": ["Beef noodles", "Dumplings", "Rice and soup"],
+          "answer": "Beef noodles"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-phone",
+      "title": "A good recommendation",
+      "zh": "推荐",
+      "lang": "zh-Hans",
+      "level": 3,
+      "picture": "手机",
+      "words": [],
+      "lines": [
+        {
+          "zh": "玛丽的手机太旧了，用起来特别慢。",
+          "en": "Mary's phone was too old and really slow to use."
+        },
+        {
+          "zh": "她问同事小张：“你能给我推荐一个手机吗？”",
+          "en": "She asked her colleague Xiao Zhang: \"Can you recommend a phone?\""
+        },
+        {
+          "zh": "小张说：“我推荐这个牌子。它不但价格便宜，而且功能很多。”",
+          "en": "Xiao Zhang said: \"I recommend this brand. It's not only cheap but has lots of features too.\""
+        },
+        {
+          "zh": "“另外，它拍的照片也很好看。”",
+          "en": "\"Also, the photos it takes are good.\""
+        },
+        {
+          "zh": "周末，玛丽去了商店。",
+          "en": "At the weekend, Mary went to the shop."
+        },
+        {
+          "zh": "服务员给她介绍了另外一个手机：“这个拍的照片更好看！”",
+          "en": "The assistant showed her another phone: \"This one takes even better photos!\""
+        },
+        {
+          "zh": "玛丽问：“它有什么缺点？”",
+          "en": "Mary asked: \"What are its weak points?\""
+        },
+        {
+          "zh": "服务员说：“没有缺点！可是价格有点儿高。”",
+          "en": "The assistant said: \"It has none! But the price is a bit high.\""
+        },
+        {
+          "zh": "最后，玛丽还是买了小张推荐的手机。",
+          "en": "In the end, Mary bought the phone Xiao Zhang recommended after all."
+        },
+        {
+          "zh": "星期一，她对小张说：“谢谢你！这个手机真不错。”",
+          "en": "On Monday she said to Xiao Zhang: \"Thank you! This phone is really good.\""
+        },
+        {
+          "zh": "小张笑着说：“不客气！我就在这家公司工作。”",
+          "en": "Xiao Zhang smiled: \"You're welcome! I work for that company, you know.\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What was wrong with Mary's phone?",
+          "choices": ["It was old and slow", "It was too expensive", "It took bad photos"],
+          "answer": "It was old and slow"
+        },
+        {
+          "prompt": "What was the problem with the phone in the shop?",
+          "choices": ["It was a bit expensive", "It was slow", "It took bad photos"],
+          "answer": "It was a bit expensive"
+        },
+        {
+          "prompt": "Where does Xiao Zhang work?",
+          "choices": [
+            "At the company that makes Mary's new phone",
+            "In the phone shop",
+            "At a restaurant"
+          ],
+          "answer": "At the company that makes Mary's new phone"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-market",
+      "title": "Grandma's market",
+      "zh": "逛市场",
+      "lang": "zh-Hans",
+      "level": 3,
+      "picture": "香蕉",
+      "words": [],
+      "lines": [
+        {
+          "zh": "星期天早上，小明想在家好好休息休息。",
+          "en": "On Sunday morning, Xiao Ming wanted a good rest at home."
+        },
+        {
+          "zh": "可是奶奶说：“别躺着了，跟我去市场逛逛吧！”",
+          "en": "But Grandma said: \"Stop lying around, come to the market with me!\""
+        },
+        {
+          "zh": "奶奶天天都去市场买菜。",
+          "en": "Grandma goes to the market for groceries every day."
+        },
+        {
+          "zh": "市场里人很多，热热闹闹的。",
+          "en": "The market was crowded and full of life."
+        },
+        {
+          "zh": "奶奶看看白菜，又尝尝水果，慢慢地挑。",
+          "en": "Grandma looked at the cabbages, tasted some fruit, and took her time choosing."
+        },
+        {
+          "zh": "卖菜的人个个都认识奶奶。",
+          "en": "Every one of the stallholders knew Grandma."
+        },
+        {
+          "zh": "一个人说：“奶奶，今天的香蕉特别新鲜，您尝尝！”",
+          "en": "One of them said: \"Grandma, the bananas are really fresh today, have a taste!\""
+        },
+        {
+          "zh": "奶奶想了想，买了两斤香蕉。",
+          "en": "Grandma thought for a moment and bought two jin of bananas."
+        },
+        {
+          "zh": "回家的路上，小明问：“奶奶，您为什么天天来市场？”",
+          "en": "On the way home, Xiao Ming asked: \"Grandma, why do you come to the market every day?\""
+        },
+        {
+          "zh": "奶奶笑着说：“在这儿走走、聊聊天，比在家躺着舒服多了！”",
+          "en": "Grandma smiled: \"Walking around and chatting here is much nicer than lying at home!\""
+        },
+        {
+          "zh": "小明想了想，说：“明天我也跟您来。”",
+          "en": "Xiao Ming thought for a moment and said: \"I'll come with you tomorrow too.\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What did Xiao Ming want to do on Sunday morning?",
+          "choices": ["Rest at home", "Go to the market", "Go running"],
+          "answer": "Rest at home"
+        },
+        {
+          "prompt": "How often does Grandma go to the market?",
+          "choices": ["Every day", "Every Sunday", "Once a week"],
+          "answer": "Every day"
+        },
+        {
+          "prompt": "Why does Grandma like going to the market?",
+          "choices": [
+            "Walking and chatting there is nicer than lying at home",
+            "Everything there is free",
+            "She works there"
+          ],
+          "answer": "Walking and chatting there is nicer than lying at home"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-next-year",
+      "title": "Plans for the new year",
+      "zh": "新的一年",
+      "lang": "zh-Hans",
+      "level": 3,
+      "picture": "学习",
+      "words": [],
+      "lines": [
+        {
+          "zh": "年底了，大卫和朋友们一起吃饭，庆祝新年。",
+          "en": "It was the end of the year, and David and his friends had dinner together to celebrate the New Year."
+        },
+        {
+          "zh": "安娜问：“你们明年有什么打算？”",
+          "en": "Anna asked: \"What are your plans for next year?\""
+        },
+        {
+          "zh": "马克说：“我决定换个工作。我觉得现在的工作压力太大了。”",
+          "en": "Mark said: \"I've decided to change jobs. I think there's too much pressure in my job now.\""
+        },
+        {
+          "zh": "安娜说：“我希望明年能去中国，看看长城。”",
+          "en": "Anna said: \"I hope I can go to China next year and see the Great Wall.\""
+        },
+        {
+          "zh": "小林说：“我打算每个月存一些钱，年底去旅行。”",
+          "en": "Xiao Lin said: \"I plan to save some money every month and go travelling at the end of the year.\""
+        },
+        {
+          "zh": "大家都问大卫：“你呢？”",
+          "en": "Everyone asked David: \"What about you?\""
+        },
+        {
+          "zh": "大卫笑着说：“我的目标是继续学汉语。”",
+          "en": "David smiled: \"My goal is to keep learning Chinese.\""
+        },
+        {
+          "zh": "“今天我刚收到HSK三级的成绩，我通过了！”",
+          "en": "\"I got my HSK 3 results just today, and I passed!\""
+        },
+        {
+          "zh": "朋友们都高高兴兴地说：“太好了！为你干杯！”",
+          "en": "His friends all said happily: \"That's great! Here's to you!\""
+        },
+        {
+          "zh": "安娜说：“我认为你明年肯定会说得更好。”",
+          "en": "Anna said: \"I think you'll definitely speak even better next year.\""
+        },
+        {
+          "zh": "大卫说：“谢谢！祝大家新年快乐，愿望都能实现！”",
+          "en": "David said: \"Thanks! Happy New Year, everyone, and may all your wishes come true!\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What has Mark decided to do?",
+          "choices": ["Change jobs", "Go to China", "Save money"],
+          "answer": "Change jobs"
+        },
+        {
+          "prompt": "What does Anna hope to do next year?",
+          "choices": ["Go to China and see the Great Wall", "Change jobs", "Learn kung fu"],
+          "answer": "Go to China and see the Great Wall"
+        },
+        {
+          "prompt": "What good news does David have?",
+          "choices": ["He passed HSK 3", "He got a new job", "He's moving to China"],
+          "answer": "He passed HSK 3"
+        }
+      ]
+    }
+  ]
+}

@@ -154,7 +154,7 @@ export type Lesson = z.infer<typeof lessonSchema>;
 export const TRACKS = ['mandarin', 'cantonese'] as const;
 export type CourseTrack = (typeof TRACKS)[number];
 
-export const LEVELS = ['foundations', 'hsk1', 'cantonese'] as const;
+export const LEVELS = ['foundations', 'hsk1', 'hsk2', 'hsk3', 'cantonese'] as const;
 export type CourseLevel = (typeof LEVELS)[number];
 
 export const unitSchema = z.object({
@@ -203,6 +203,20 @@ export const testSchema = z.object({
     .min(1),
 });
 export type LevelTest = z.infer<typeof testSchema>;
+
+/**
+ * A word set: about ten HSK words that no unit teaches, most common first,
+ * made by scripts/build-word-sets.mjs. The app turns each into a lesson at
+ * the end of its unit (src/engines/lesson/wordSets.ts).
+ */
+export const wordSetSchema = z.object({
+  id: text,
+  /** HSK level, 1–3. */
+  level: z.number().int().min(1).max(9),
+  unit: text,
+  words: z.array(courseWordSchema).min(3),
+});
+export type WordSet = z.infer<typeof wordSetSchema>;
 
 export const courseSchema = z.object({
   gloss: z.literal('en'),

@@ -1,0 +1,177 @@
+{
+  "id": "lost-phone",
+  "title": { "en": "My phone is gone", "zh": "我的手机丢了" },
+  "partner": { "en": "Police officer", "zh": "警察" },
+  "goal": "Report a lost or stolen phone at the police station, with 被 and 丢.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u2",
+  "order": 32,
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "buddy": {
+        "text": "你好，发生了什么事？",
+        "translation": "Hello, what happened?",
+        "expression": "concern"
+      },
+      "hint": "Stolen: 我的手机被偷了 (wǒ de shǒujī bèi tōu le). Lost: 我的手机丢了 (wǒ de shǒujī diū le).",
+      "intents": [
+        {
+          "id": "stolen",
+          "accept": [
+            "我的手机被偷了",
+            "手机被偷了",
+            "我的手机被人偷了",
+            "我的手机被小偷偷了",
+            "有人偷了我的手机"
+          ],
+          "next": "where",
+          "model": "我的手机被偷了。",
+          "modelTranslation": "My phone was stolen."
+        },
+        {
+          "id": "lost",
+          "accept": ["我的手机丢了", "手机丢了", "我把手机丢了", "我丢了手机", "我找不到我的手机"],
+          "next": "lastused",
+          "model": "我的手机丢了。",
+          "modelTranslation": "I've lost my phone."
+        }
+      ]
+    },
+    "where": {
+      "buddy": {
+        "text": "在哪儿？什么时候？",
+        "translation": "Where? When?",
+        "expression": "curious"
+      },
+      "hint": "Say where and when: 在地铁上，下午三点 (zài dìtiě shang, xiàwǔ sān diǎn).",
+      "intents": [
+        {
+          "id": "place",
+          "accept": [
+            "在地铁上",
+            "在地铁上，下午三点",
+            "在公交车上",
+            "在商场",
+            "在路上",
+            "下午三点，在地铁上",
+            "{time}，在地铁上"
+          ],
+          "next": "colour",
+          "model": "在地铁上，下午三点。",
+          "modelTranslation": "On the subway, at three this afternoon."
+        }
+      ]
+    },
+    "lastused": {
+      "buddy": {
+        "text": "你记得最后一次在哪儿用手机吗？",
+        "translation": "Do you remember where you last used your phone?",
+        "expression": "curious"
+      },
+      "hint": "Say where: 在咖啡店 (zài kāfēi diàn), 在出租车上 (zài chūzūchē shang).",
+      "intents": [
+        {
+          "id": "place",
+          "accept": [
+            "在咖啡店",
+            "在出租车上",
+            "在地铁上",
+            "在饭馆",
+            "在公司",
+            "我记得在咖啡店",
+            "我不记得了"
+          ],
+          "next": "colour",
+          "model": "在出租车上。",
+          "modelTranslation": "In a taxi."
+        }
+      ]
+    },
+    "colour": {
+      "buddy": {
+        "text": "你的手机是什么颜色的？",
+        "translation": "What colour is your phone?"
+      },
+      "hint": "Give the colour: 黑色的 (hēisè de), 白色的 (báisè de).",
+      "intents": [
+        {
+          "id": "colour",
+          "accept": [
+            "黑色的",
+            "白色的",
+            "红色的",
+            "蓝色的",
+            "绿色的",
+            "是黑色的",
+            "我的手机是白色的"
+          ],
+          "next": "else",
+          "model": "黑色的。",
+          "modelTranslation": "Black."
+        }
+      ]
+    },
+    "else": {
+      "buddy": {
+        "text": "你还丢了别的东西吗？",
+        "translation": "Did you lose anything else?"
+      },
+      "hint": "No: 没有 (méiyǒu). Or: 我的钱包也被偷了 (my wallet was stolen too).",
+      "intents": [
+        {
+          "id": "no",
+          "accept": ["没有", "没有了", "没丢别的", "没有，只有手机", "就是手机"],
+          "next": "done",
+          "model": "没有。",
+          "modelTranslation": "No."
+        },
+        {
+          "id": "wallet",
+          "accept": [
+            "我的钱包也被偷了",
+            "钱包也被偷了",
+            "我的钱包也丢了",
+            "钱包也丢了",
+            "还有我的钱包"
+          ],
+          "next": "wallet",
+          "model": "我的钱包也被偷了。",
+          "modelTranslation": "My wallet was stolen too."
+        }
+      ]
+    },
+    "wallet": {
+      "buddy": {
+        "text": "钱包里有什么？",
+        "translation": "What was in the wallet?",
+        "expression": "concern"
+      },
+      "hint": "Say what: 有身份证和一些现金 (yǒu shēnfènzhèng hé yìxiē xiànjīn).",
+      "intents": [
+        {
+          "id": "contents",
+          "accept": [
+            "有身份证和一些现金",
+            "身份证和现金",
+            "有现金",
+            "有身份证",
+            "有银行卡和现金",
+            "一些现金"
+          ],
+          "next": "done",
+          "model": "有身份证和一些现金。",
+          "modelTranslation": "My ID card and some cash."
+        }
+      ]
+    },
+    "done": {
+      "buddy": {
+        "text": "好，请在这儿写一下你的名字。我们找到了就通知你。",
+        "translation": "OK, please write your name here. We'll let you know when we find it.",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

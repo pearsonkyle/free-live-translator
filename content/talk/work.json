@@ -5,7 +5,7 @@
   "goal": "Meet your boss, see your office and ask about the meeting.",
   "lang": "zh-Hans",
   "unit": "hsk1-u4",
-  "order": 3,
+  "order": 4,
   "start": "hello",
   "nodes": {
     "hello": {
@@ -97,8 +97,8 @@
     },
     "busy": {
       "buddy": {
-        "text": "没关系。下班以后休息吧！明天见！",
-        "translation": "No problem. Rest after work! See you tomorrow!",
+        "text": "没关系。下班休息吧！明天见！",
+        "translation": "No problem. Get some rest after work! See you tomorrow!",
         "expression": "smile"
       },
       "end": true

@@ -402,6 +402,20 @@
   font-weight: 700;
 }
 
+/* Stories, a group a level: only the learner's level starts open. */
+.story-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-group > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
 .story-row {
   justify-content: flex-start;
 }

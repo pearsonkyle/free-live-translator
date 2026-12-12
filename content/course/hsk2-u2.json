@@ -1,0 +1,272 @@
+{
+  "id": "hsk2-u2",
+  "label": "U2",
+  "title": "Comparing",
+  "zh": "比一比",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Comparing people, prices and places: A 比 B, A 没有 B 那么…, A 跟 B 一样, and 最 for the most.",
+  "lessons": [
+    {
+      "id": "hsk2-u2-l1",
+      "title": "Taller, older, younger",
+      "lang": "zh-Hans",
+      "why": "Families and friends get compared all the time: who is taller, who is older. 比 is how you say it.",
+      "words": [
+        {
+          "word": "个子",
+          "traditional": "個子",
+          "pinyin": "ge4 zi5",
+          "gloss": "height; build (of a person)"
+        },
+        { "word": "年轻", "traditional": "年輕", "pinyin": "nian2 qing1", "gloss": "young" },
+        {
+          "word": "头发",
+          "traditional": "頭髮",
+          "pinyin": "tou2 fa5",
+          "gloss": "hair (on the head)"
+        },
+        { "word": "长", "traditional": "長", "pinyin": "chang2", "gloss": "long" },
+        { "word": "短", "pinyin": "duan3", "gloss": "short (in length)" },
+        { "word": "漂亮", "pinyin": "piao4 liang5", "gloss": "pretty; beautiful" },
+        { "word": "可爱", "traditional": "可愛", "pinyin": "ke3 ai4", "gloss": "cute; lovely" },
+        { "word": "米", "pinyin": "mi3", "gloss": "metre" },
+        { "word": "公斤", "pinyin": "gong1 jin1", "gloss": "kilogram" }
+      ],
+      "grammar": {
+        "title": "A 比 B + adjective",
+        "pattern": "他比我高。 · 他比我高一点儿。 · 他比我大两岁。",
+        "body": "To compare two people or things, put 比 'than' between them and the adjective at the end: 他比我高 'he's taller than me'. Don't put 很 or 非常 before the adjective: say 他比我高, never 他比我很高. To say by how much, add it after the adjective: 一点儿 'a bit', 多了 or 得多 'much', or an exact amount: 他比我大两岁 'he's two years older than me'.",
+        "examples": [
+          { "zh": "他比我高。", "en": "He's taller than me." },
+          { "zh": "姐姐比我大两岁。", "en": "My older sister is two years older than me." },
+          { "zh": "她的头发比我的长多了。", "en": "Her hair is much longer than mine." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Height and weight",
+          "body": "Height is given in metres, read as a number: 一米八 is 1.80 m. 个子 is a person's height or build: 他个子很高 'he's tall'. Weight is in 公斤 'kilograms'.",
+          "examples": [
+            { "zh": "他一米八，比我高。", "en": "He's 1.80 m, taller than me." },
+            { "zh": "我比他重五公斤。", "en": "I'm five kilos heavier than him." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "年轻" },
+        { "type": "hanzi", "word": "头发", "distractors": ["个子", "可爱", "年轻"] },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is correct?",
+          "choices": ["他比我高。", "他比我很高。", "他很比我高。"],
+          "answer": "他比我高。",
+          "explain": "After 比, the adjective stands alone or takes an amount after it, never 很 before it."
+        },
+        {
+          "type": "order",
+          "tiles": ["他", "比", "我", "高", "一点儿"],
+          "translation": "He's a bit taller than me."
+        },
+        {
+          "type": "fill",
+          "sentence": "哥哥比我高__。",
+          "choices": ["多了", "很", "非常"],
+          "answer": "多了",
+          "translation": "My older brother is much taller than me."
+        },
+        { "type": "listen", "word": "漂亮", "distractors": ["门票", "可爱", "年轻"] },
+        { "type": "tone", "syllable": "duan3", "char": "短" },
+        { "type": "match", "words": ["长", "短", "年轻", "可爱"] },
+        {
+          "type": "fill",
+          "sentence": "她比我小__岁。",
+          "choices": ["两", "二", "第二"],
+          "answer": "两",
+          "translation": "She's two years younger than me."
+        },
+        { "type": "reading", "word": "个子" },
+        { "type": "type", "word": "头发" },
+        { "type": "speak", "word": "漂亮" }
+      ]
+    },
+    {
+      "id": "hsk2-u2-l2",
+      "title": "Not as… as, the same as",
+      "lang": "zh-Hans",
+      "why": "Choosing between two things in a shop: one is cheaper, one is lighter, two are the same.",
+      "words": [
+        { "word": "便宜", "pinyin": "pian2 yi5", "gloss": "cheap" },
+        { "word": "千", "pinyin": "qian1", "gloss": "thousand" },
+        { "word": "卖", "traditional": "賣", "pinyin": "mai4", "gloss": "to sell" },
+        { "word": "相机", "traditional": "相機", "pinyin": "xiang4 ji1", "gloss": "camera" },
+        { "word": "轻", "traditional": "輕", "pinyin": "qing1", "gloss": "light (not heavy)" },
+        { "word": "方便", "pinyin": "fang1 bian4", "gloss": "convenient" },
+        { "word": "那么", "traditional": "那麼", "pinyin": "na4 me5", "gloss": "so; that (much)" },
+        { "word": "这么", "traditional": "這麼", "pinyin": "zhe4 me5", "gloss": "so; this (much)" },
+        { "word": "差不多", "pinyin": "cha4 bu5 duo1", "gloss": "about the same; almost" },
+        { "word": "不同", "pinyin": "bu4 tong2", "gloss": "different" },
+        { "word": "可是", "pinyin": "ke3 shi4", "gloss": "but" }
+      ],
+      "grammar": {
+        "title": "Not as… as: 没有; the same as: 跟…一样",
+        "pattern": "这个没有那个(那么)贵。 · 这个跟那个一样(贵)。",
+        "body": "A 没有 B + adjective says A is not as … as B: 这个没有那个贵 'this one isn't as expensive as that one'. 那么 or 这么 'so' can go before the adjective: 这个没有那个那么贵. A 跟 B 一样 says the two are the same; add an adjective to say in what way: 这个跟那个一样贵 'this one is just as expensive as that one'. The opposite is 不一样 'not the same'.",
+        "examples": [
+          { "zh": "这个相机没有那个那么贵。", "en": "This camera isn't as expensive as that one." },
+          { "zh": "我的相机跟你的一样。", "en": "My camera is the same as yours." },
+          { "zh": "这个手机跟那个一样轻。", "en": "This phone is just as light as that one." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Different, about the same, and 不比",
+          "body": "不一样 and 不同 both mean 'different': 这两个手机不一样. 差不多 is 'about the same'.\n\nTake care with 不比: 这个不比那个贵 means 'this one is no more expensive than that one', so they're about the same. It doesn't mean 'cheaper'. For 'not as … as', use 没有.",
+          "examples": [
+            { "zh": "这两个相机不一样。", "en": "These two cameras are different." },
+            { "zh": "他们的手机差不多。", "en": "Their phones are about the same." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "便宜" },
+        { "type": "hanzi", "word": "相机", "distractors": ["手机", "飞机", "机场"] },
+        {
+          "type": "order",
+          "tiles": ["我的", "手机", "没有", "你的", "那么", "贵"],
+          "translation": "My phone isn't as expensive as yours."
+        },
+        {
+          "type": "fill",
+          "sentence": "这个相机跟那个__。",
+          "choices": ["一样", "比", "没有"],
+          "answer": "一样",
+          "translation": "This camera is the same as that one."
+        },
+        {
+          "type": "choice",
+          "prompt": "What does this sentence mean?",
+          "zh": "这个没有那个贵。",
+          "choices": [
+            "This one isn't as expensive as that one.",
+            "This one is more expensive than that one.",
+            "This one costs the same as that one."
+          ],
+          "answer": "This one isn't as expensive as that one."
+        },
+        {
+          "type": "fill",
+          "sentence": "这个手机没有那个__便宜。",
+          "choices": ["那么", "什么", "怎么"],
+          "answer": "那么",
+          "translation": "This phone isn't as cheap as that one."
+        },
+        { "type": "listen", "word": "便宜", "distractors": ["方便", "一起", "别的"] },
+        { "type": "tone", "syllable": "qing1", "char": "轻" },
+        { "type": "match", "words": ["方便", "轻", "卖", "不同", "千"] },
+        { "type": "reading", "word": "差不多" },
+        { "type": "type", "word": "方便" },
+        {
+          "type": "order",
+          "tiles": ["这个", "很", "便宜", "可是", "不", "好看"],
+          "translation": "This one is cheap, but it doesn't look good."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u2-l3",
+      "title": "The best one",
+      "lang": "zh-Hans",
+      "why": "Which city is biggest, which flat is closest, which one will you choose? 最 and 更 pick out the winner.",
+      "words": [
+        { "word": "更", "pinyin": "geng4", "gloss": "even more; more" },
+        {
+          "word": "比较",
+          "traditional": "比較",
+          "pinyin": "bi3 jiao4",
+          "gloss": "fairly; rather; to compare"
+        },
+        {
+          "word": "特别",
+          "traditional": "特別",
+          "pinyin": "te4 bie2",
+          "gloss": "especially; special"
+        },
+        { "word": "选", "traditional": "選", "pinyin": "xuan3", "gloss": "to choose" },
+        { "word": "城市", "pinyin": "cheng2 shi4", "gloss": "city" },
+        { "word": "人口", "pinyin": "ren2 kou3", "gloss": "population" },
+        { "word": "安静", "traditional": "安靜", "pinyin": "an1 jing4", "gloss": "quiet" },
+        { "word": "离", "traditional": "離", "pinyin": "li2", "gloss": "from (in distances)" },
+        { "word": "近", "pinyin": "jin4", "gloss": "near; close" }
+      ],
+      "grammar": {
+        "title": "The most: 最, and 更",
+        "pattern": "这三个城市，哪个最大？ · 这个更便宜。",
+        "body": "最 before an adjective or a verb like 喜欢 means 'the most': 最便宜 'the cheapest', 我最喜欢北京 'I like Beijing best'. It picks one out of a group. 更 means 'even more', or simply 'more' when you weigh up two: 这个更便宜 'this one is cheaper'. 比较 before an adjective softens it to 'fairly, rather': 这个比较贵.",
+        "examples": [
+          { "zh": "这三个城市，哪个最大？", "en": "Of these three cities, which is the biggest?" },
+          {
+            "zh": "我们三个人里，我家离公司最近。",
+            "en": "Of the three of us, I live closest to the office."
+          },
+          { "zh": "这个手机更便宜，我选这个。", "en": "This phone is cheaper. I'll take this one." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Distances with 离",
+          "body": "离 means 'from' in distances: A 离 B 很近 'A is close to B', A 离 B 很远 'A is far from B'. The place you measure from comes after 离.",
+          "examples": [
+            { "zh": "我家离公司很近。", "en": "My home is close to the office." },
+            { "zh": "机场离这儿很远。", "en": "The airport is far from here." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "城市" },
+        { "type": "hanzi", "word": "安静", "distractors": ["干净", "认真", "一定"] },
+        {
+          "type": "order",
+          "tiles": ["我家", "离", "公司", "很", "近"],
+          "translation": "My home is close to the office."
+        },
+        {
+          "type": "fill",
+          "sentence": "这三个手机，哪个__便宜？",
+          "choices": ["最", "很", "比"],
+          "answer": "最",
+          "translation": "Of these three phones, which is the cheapest?"
+        },
+        {
+          "type": "fill",
+          "sentence": "我家__公司很近。",
+          "choices": ["离", "在", "从"],
+          "answer": "离",
+          "translation": "My home is close to the office."
+        },
+        {
+          "type": "choice",
+          "prompt": "What does 比较 do here?",
+          "zh": "这个比较贵。",
+          "choices": [
+            "It softens it: fairly expensive",
+            "It makes it the most expensive",
+            "It means 'more expensive than'"
+          ],
+          "answer": "It softens it: fairly expensive"
+        },
+        { "type": "listen", "word": "特别", "distractors": ["别的", "别人", "一边"] },
+        { "type": "tone", "syllable": "xuan3", "char": "选" },
+        { "type": "match", "words": ["更", "选", "特别", "人口"] },
+        { "type": "reading", "word": "安静" },
+        { "type": "type", "word": "城市" },
+        {
+          "type": "order",
+          "tiles": ["这个", "城市", "人口", "最", "多"],
+          "translation": "This city has the biggest population."
+        }
+      ],
+      "story": "hsk2-flats"
+    }
+  ]
+}

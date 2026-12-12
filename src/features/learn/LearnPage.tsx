@@ -13,6 +13,7 @@ import {
   unitsFor,
   type LearnTrack,
 } from '../../engines/lesson/course';
+import { PlanLine } from '../plan/PlanLine';
 import { COURSE } from './courseData';
 import { Contents, PathMap } from './CourseMap';
 import { useLearnMessages } from './messages';
@@ -97,6 +98,35 @@ function StoryRow({ story, done }: { story: Story; done: boolean }): JSX.Element
   );
 }
 
+/** Where the learner is in the year plan, and the way to it. */
+/** The level a story or unit belongs to, as the course names levels. */
+function storyLevel(story: Story): string {
+  if (story.lang === 'zh-HK') {
+    return 'cantonese';
+  }
+  return story.level === 0 ? 'foundations' : `hsk${String(story.level)}`;
+}
+
+/** The foundations' stories go with HSK 1. */
+function levelKey(level: string | undefined): string {
+  return level === 'foundations' ? 'hsk1' : (level ?? 'hsk1');
+}
+
+/** Stories by level, in course order, so the list stays short as the course grows. */
+function storyGroups(stories: readonly Story[]): { key: string; stories: Story[] }[] {
+  const groups: { key: string; stories: Story[] }[] = [];
+  for (const story of stories) {
+    const key = levelKey(storyLevel(story));
+    const group = groups.find((each) => each.key === key);
+    if (group) {
+      group.stories.push(story);
+    } else {
+      groups.push({ key, stories: [story] });
+    }
+  }
+  return groups;
+}
+
 /** Learn: what to do next, the course, level checks and stories. */
 export default function LearnPage(): JSX.Element {
   const settings = useSettings();
@@ -116,6 +146,7 @@ function Course(): JSX.Element {
   const next = progress.ready ? nextLesson(units, progress.done, progress.start) : null;
   const langs = trackLangs(track);
   const stories = COURSE.stories.filter((story) => langs.includes(story.lang));
+  const groups = storyGroups(stories);
   const tests = units.flatMap((unit) => testsAfter(COURSE, unit.id));
   const started = progress.done.size > 0;
   const testDetail = (row: ProgressRow | undefined): string =>
@@ -151,6 +182,7 @@ function Course(): JSX.Element {
           ) : (
             <p>{t.allDone}</p>
           )}
+          {track !== 'cantonese' && <PlanLine />}
         </section>
       )}
 
@@ -192,15 +224,26 @@ function Course(): JSX.Element {
             <h2 className="section-title" id="learn-stories">
               {t.stories}
             </h2>
-            <ul className="link-list panel flush">
-              {stories.map((story) => (
-                <StoryRow
-                  key={story.id}
-                  story={story}
-                  done={progress.rows.get(progressId.story(story.id))?.status === 'done'}
-                />
-              ))}
-            </ul>
+            {groups.map((group) => (
+              <details
+                key={group.key}
+                className="story-group"
+                open={group.key === levelKey(next?.unit.level) || groups.length === 1}
+              >
+                <summary className="field-label">
+                  {t.levels[group.key] ?? group.key} · {t.storyCount(group.stories.length)}
+                </summary>
+                <ul className="link-list panel flush">
+                  {group.stories.map((story) => (
+                    <StoryRow
+                      key={story.id}
+                      story={story}
+                      done={progress.rows.get(progressId.story(story.id))?.status === 'done'}
+                    />
+                  ))}
+                </ul>
+              </details>
+            ))}
           </section>
         )}
 

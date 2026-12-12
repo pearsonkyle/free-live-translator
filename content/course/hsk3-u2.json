@@ -1,0 +1,234 @@
+{
+  "id": "hsk3-u2",
+  "label": "U2",
+  "title": "Mishaps",
+  "zh": "倒霉",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "The 被 passive for things stolen, broken and lost, and for telling the story of a bad day.",
+  "lessons": [
+    {
+      "id": "hsk3-u2-l1",
+      "title": "Stolen!",
+      "lang": "zh-Hans",
+      "why": "If your phone or bag goes missing, you'll need to tell a friend or the police what happened to it. That's what 被 is for.",
+      "words": [
+        { "word": "被", "pinyin": "bei4", "gloss": "by (marks the passive)" },
+        { "word": "偷", "pinyin": "tou1", "gloss": "to steal" },
+        { "word": "小偷", "pinyin": "xiao3 tou1", "gloss": "thief" },
+        { "word": "警察", "pinyin": "jing3 cha2", "gloss": "police; police officer" },
+        { "word": "抓住", "pinyin": "zhua1 zhu4", "gloss": "to catch; to grab hold of" },
+        { "word": "皮包", "pinyin": "pi2 bao1", "gloss": "handbag; leather bag" },
+        { "word": "现金", "traditional": "現金", "pinyin": "xian4 jin1", "gloss": "cash" },
+        {
+          "word": "身份证",
+          "traditional": "身份證",
+          "pinyin": "shen1 fen4 zheng4",
+          "gloss": "ID card"
+        },
+        { "word": "发生", "traditional": "發生", "pinyin": "fa1 sheng1", "gloss": "to happen" },
+        { "word": "突然", "pinyin": "tu1 ran2", "gloss": "suddenly; sudden" }
+      ],
+      "grammar": {
+        "title": "Things that happened to you: 被",
+        "pattern": "Thing + 被 + doer + verb + 了 / result",
+        "body": "In a 被 sentence the thing something happened to comes first, and 被 brings in whoever did it: 我的手机被小偷偷了 'my phone was stolen by a thief'. As with 把, the verb usually needs something after it, most often 了 or a result such as 走 or 住. 被 sentences mostly report something that has happened, and very often something unwelcome: stolen, broken, lost, told off.",
+        "examples": [
+          { "zh": "我的手机被偷了。", "en": "My phone was stolen." },
+          { "zh": "小偷被警察抓住了。", "en": "The thief was caught by the police." },
+          { "zh": "他的皮包被人偷了。", "en": "His bag was stolen." }
+        ]
+      },
+      "exercises": [
+        { "type": "meaning", "word": "小偷" },
+        { "type": "hanzi", "word": "警察", "distractors": ["检查", "经常", "经过"] },
+        { "type": "tone", "syllable": "bei4", "char": "被" },
+        {
+          "type": "order",
+          "tiles": ["我的", "手机", "被", "偷", "了"],
+          "translation": "My phone was stolen."
+        },
+        { "type": "listen", "word": "现金", "distractors": ["现在", "先生", "见面"] },
+        { "type": "type", "word": "皮包" },
+        {
+          "type": "fill",
+          "sentence": "小偷__警察抓住了。",
+          "choices": ["被", "把", "在"],
+          "answer": "被",
+          "translation": "The thief was caught by the police."
+        },
+        { "type": "match", "words": ["小偷", "警察", "现金", "身份证"] },
+        { "type": "reading", "word": "突然" },
+        {
+          "type": "choice",
+          "prompt": "Who did the stealing?",
+          "zh": "我的手机被小偷偷了。",
+          "choices": ["The thief", "Me", "The police"],
+          "answer": "The thief",
+          "explain": "The doer comes right after 被. The thing it happened to, 我的手机, comes first."
+        },
+        {
+          "type": "fill",
+          "sentence": "昨天晚上__了一件事。",
+          "choices": ["发生", "发现", "出发"],
+          "answer": "发生",
+          "translation": "Something happened last night."
+        },
+        { "type": "speak", "word": "警察" }
+      ]
+    },
+    {
+      "id": "hsk3-u2-l2",
+      "title": "Broken",
+      "lang": "zh-Hans",
+      "why": "Cups break, phones get dropped, people get knocked off bikes. Often you don't know or don't say who did it, and 被 lets you leave them out.",
+      "words": [
+        { "word": "破", "pinyin": "po4", "gloss": "broken; torn" },
+        { "word": "打破", "pinyin": "da3 po4", "gloss": "to break; to smash" },
+        { "word": "摔", "pinyin": "shuai1", "gloss": "to fall; to drop (and break)" },
+        { "word": "撞", "pinyin": "zhuang4", "gloss": "to hit; to bump into" },
+        { "word": "伤", "traditional": "傷", "pinyin": "shang1", "gloss": "to hurt; injury" },
+        {
+          "word": "受伤",
+          "traditional": "受傷",
+          "pinyin": "shou4 shang1",
+          "gloss": "to get hurt; to be injured"
+        },
+        { "word": "事故", "pinyin": "shi4 gu4", "gloss": "accident" },
+        {
+          "word": "危险",
+          "traditional": "危險",
+          "pinyin": "wei1 xian3",
+          "gloss": "dangerous; danger"
+        },
+        {
+          "word": "及时",
+          "traditional": "及時",
+          "pinyin": "ji2 shi2",
+          "gloss": "in time; promptly"
+        },
+        { "word": "帽子", "pinyin": "mao4 zi5", "gloss": "hat; cap" }
+      ],
+      "grammar": {
+        "title": "被 without the doer",
+        "pattern": "Thing + 被 + verb + 了 / result",
+        "body": "When you don't know or don't care who did it, leave the doer out and put the verb straight after 被: 杯子被打破了 'the cup got broken'. If it was a person but you don't know who, say 被人. Many mishaps can also be told without 被: 杯子破了 'the cup is broken', 他受伤了 'he got hurt'. 被 adds that someone or something did it to the cup.",
+        "examples": [
+          { "zh": "杯子被打破了。", "en": "The cup got broken." },
+          { "zh": "他被车撞了，腿受伤了。", "en": "He was hit by a car and hurt his leg." },
+          { "zh": "他被及时送到了医院。", "en": "He was taken to hospital in time." }
+        ]
+      },
+      "exercises": [
+        { "type": "meaning", "word": "事故" },
+        { "type": "hanzi", "word": "撞", "distractors": ["懂", "重", "站"] },
+        {
+          "type": "order",
+          "tiles": ["杯子", "被", "打破", "了"],
+          "translation": "The cup got broken."
+        },
+        { "type": "listen", "word": "受伤", "distractors": ["受到", "收到", "生病"] },
+        { "type": "type", "word": "危险" },
+        { "type": "tone", "syllable": "po4", "char": "破" },
+        {
+          "type": "fill",
+          "sentence": "我的帽子__风吹走了。",
+          "choices": ["被", "把", "在"],
+          "answer": "被",
+          "translation": "My hat was blown away by the wind."
+        },
+        { "type": "match", "words": ["事故", "危险", "摔", "受伤"] },
+        { "type": "reading", "word": "及时" },
+        {
+          "type": "choice",
+          "prompt": "What does 被 add in 杯子被打破了?",
+          "zh": "杯子被打破了。",
+          "choices": ["Someone or something broke it", "It broke a long time ago", "It's my cup"],
+          "answer": "Someone or something broke it",
+          "explain": "杯子破了 only says the cup is broken. 被打破 says it was broken by someone or something."
+        },
+        {
+          "type": "order",
+          "tiles": ["手机", "被", "我", "摔", "坏", "了"],
+          "translation": "I dropped my phone and broke it."
+        },
+        { "type": "speak", "word": "危险" }
+      ]
+    },
+    {
+      "id": "hsk3-u2-l3",
+      "title": "A bad day",
+      "lang": "zh-Hans",
+      "why": "Telling friends about a day when everything went wrong is a favourite topic, and everyday speech often uses 叫 or 让 for 被.",
+      "words": [
+        { "word": "倒霉", "pinyin": "dao3 mei2", "gloss": "unlucky; to have bad luck" },
+        { "word": "丢", "traditional": "丟", "pinyin": "diu1", "gloss": "to lose" },
+        { "word": "雨伞", "traditional": "雨傘", "pinyin": "yu3 san3", "gloss": "umbrella" },
+        { "word": "淋", "pinyin": "lin2", "gloss": "to drench; to get wet (in the rain)" },
+        { "word": "湿", "traditional": "濕", "pinyin": "shi1", "gloss": "wet" },
+        { "word": "衬衫", "traditional": "襯衫", "pinyin": "chen4 shan1", "gloss": "shirt" },
+        {
+          "word": "批评",
+          "traditional": "批評",
+          "pinyin": "pi1 ping2",
+          "gloss": "to criticize; to tell off"
+        },
+        { "word": "伤心", "traditional": "傷心", "pinyin": "shang1 xin1", "gloss": "sad; upset" },
+        {
+          "word": "本来",
+          "traditional": "本來",
+          "pinyin": "ben3 lai2",
+          "gloss": "at first; originally"
+        },
+        { "word": "幸运", "traditional": "幸運", "pinyin": "xing4 yun4", "gloss": "lucky" }
+      ],
+      "grammar": {
+        "title": "没被, and 叫 or 让 in speech",
+        "pattern": "没 + 被 + … ; Thing + 叫 / 让 + doer + verb + …",
+        "body": "To say something did not happen to it, put 没 before 被: 我的钱包没被偷 'my wallet wasn't stolen'. In everyday speech people often use 叫 or 让 in place of 被, but then the doer must be said: 我的雨伞叫人拿走了 'someone took my umbrella'. With 被 the doer can be left out; with 叫 and 让 it can't.",
+        "examples": [
+          { "zh": "还好，我的手机没被偷。", "en": "Luckily, my phone wasn't stolen." },
+          { "zh": "我的衣服让雨淋湿了。", "en": "My clothes got soaked in the rain." },
+          { "zh": "我的自行车叫人骑走了。", "en": "Someone rode off on my bike." }
+        ]
+      },
+      "exercises": [
+        { "type": "meaning", "word": "倒霉" },
+        { "type": "hanzi", "word": "雨伞", "distractors": ["下雨", "语言", "鱼"] },
+        { "type": "listen", "word": "衬衫", "distractors": ["衣服", "大衣", "身上"] },
+        {
+          "type": "order",
+          "tiles": ["我的", "雨伞", "叫", "人", "拿走", "了"],
+          "translation": "Someone took my umbrella."
+        },
+        { "type": "tone", "syllable": "diu1", "char": "丢" },
+        { "type": "type", "word": "湿" },
+        {
+          "type": "fill",
+          "sentence": "还好，我的钱包__被偷。",
+          "choices": ["没", "不", "别"],
+          "answer": "没",
+          "translation": "Luckily, my wallet wasn't stolen."
+        },
+        { "type": "match", "words": ["雨伞", "衬衫", "伤心", "幸运"] },
+        { "type": "reading", "word": "批评" },
+        {
+          "type": "fill",
+          "sentence": "我的衬衫__雨淋湿了。",
+          "choices": ["让", "把", "在"],
+          "answer": "让",
+          "translation": "My shirt got soaked in the rain."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is NOT correct?",
+          "choices": ["我的雨伞被拿走了。", "我的雨伞叫拿走了。", "我的雨伞让人拿走了。"],
+          "answer": "我的雨伞叫拿走了。",
+          "explain": "With 叫 or 让, the doer must be said: 叫人拿走了. Only 被 can stand without one."
+        },
+        { "type": "speak", "word": "倒霉" }
+      ],
+      "story": "hsk3-bad-day"
+    }
+  ]
+}

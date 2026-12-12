@@ -1,0 +1,170 @@
+{
+  "id": "old-friend",
+  "title": { "en": "Long time no see", "zh": "好久不见" },
+  "partner": { "en": "Old friend", "zh": "老朋友" },
+  "goal": "Catch up with an old friend about how the city and your life have changed: 越来越, 变, 变化.",
+  "lang": "zh-Hans",
+  "unit": "hsk3-u6",
+  "order": 36,
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "buddy": {
+        "text": "{name}！好久不见！你一点儿也没变！",
+        "translation": "{name}! Long time no see! You haven't changed a bit!",
+        "expression": "smile"
+      },
+      "hint": "Say it back: 好久不见！你也没变！(hǎojiǔ bú jiàn! nǐ yě méi biàn!)",
+      "intents": [
+        {
+          "id": "hello",
+          "accept": [
+            "好久不见",
+            "你也没变",
+            "好久不见，你也没变",
+            "好久不见！你也没变",
+            "你好，好久不见",
+            "你也一样"
+          ],
+          "next": "city",
+          "model": "好久不见！你也没变！",
+          "modelTranslation": "Long time no see! You haven't changed either!"
+        }
+      ]
+    },
+    "city": {
+      "buddy": {
+        "text": "你觉得我们的城市变化大吗？",
+        "translation": "Do you think our city has changed much?",
+        "expression": "curious"
+      },
+      "hint": "A lot: 变化很大，高楼越来越多 (biànhuà hěn dà, gāolóu yuè lái yuè duō). Not much: 变化不大.",
+      "intents": [
+        {
+          "id": "big",
+          "accept": [
+            "变化很大",
+            "变化很大，高楼越来越多",
+            "很大",
+            "高楼越来越多",
+            "变化太大了",
+            "大"
+          ],
+          "next": "subway",
+          "model": "变化很大，高楼越来越多。",
+          "modelTranslation": "It's changed a lot. There are more and more tall buildings."
+        },
+        {
+          "id": "small",
+          "accept": ["变化不大", "不大", "没什么变化", "变化不太大", "差不多"],
+          "next": "disagree",
+          "model": "变化不大。",
+          "modelTranslation": "Not much."
+        }
+      ]
+    },
+    "subway": {
+      "buddy": {
+        "text": "是啊，地铁也越来越方便了。你现在还住在老地方吗？",
+        "translation": "Yes, and the subway's getting more and more convenient. Do you still live in the same place?"
+      },
+      "hint": "Same place: 我还住在那儿 (wǒ hái zhù zài nàr). Moved: 我搬家了 (wǒ bānjiā le).",
+      "intents": [
+        {
+          "id": "same",
+          "accept": ["我还住在那儿", "还住在那儿", "还住在老地方", "对，还住在那儿", "是的", "对"],
+          "next": "work",
+          "model": "我还住在那儿。",
+          "modelTranslation": "I still live there."
+        },
+        {
+          "id": "moved",
+          "accept": ["我搬家了", "搬家了", "不，我搬家了", "没有，我搬家了", "我去年搬家了"],
+          "next": "newhome",
+          "model": "我搬家了。",
+          "modelTranslation": "I've moved."
+        }
+      ]
+    },
+    "disagree": {
+      "buddy": {
+        "text": "真的吗？我觉得变化很大，到处都是新的高楼。",
+        "translation": "Really? I think it's changed a lot. There are new tall buildings everywhere.",
+        "expression": "curious"
+      },
+      "hint": "Agree: 你说得对 (nǐ shuō de duì).",
+      "intents": [
+        {
+          "id": "agree",
+          "accept": ["你说得对", "对", "也是", "对，你说得对", "是啊"],
+          "next": "work",
+          "model": "你说得对。",
+          "modelTranslation": "You're right."
+        }
+      ]
+    },
+    "newhome": {
+      "buddy": {
+        "text": "你搬到哪儿了？新家怎么样？",
+        "translation": "Where did you move to? What's the new place like?",
+        "expression": "curious"
+      },
+      "hint": "Say you like it more and more: 很好，我越住越喜欢 (hěn hǎo, wǒ yuè zhù yuè xǐhuan).",
+      "intents": [
+        {
+          "id": "nice",
+          "accept": [
+            "很好，我越住越喜欢",
+            "我越住越喜欢",
+            "越住越喜欢",
+            "很好",
+            "很不错",
+            "我很喜欢"
+          ],
+          "next": "work",
+          "model": "很好，我越住越喜欢。",
+          "modelTranslation": "It's great. The longer I live there, the more I like it."
+        }
+      ]
+    },
+    "work": {
+      "buddy": {
+        "text": "工作怎么样？忙不忙？",
+        "translation": "How's work? Busy?"
+      },
+      "hint": "Busier and busier: 越来越忙了 (yuè lái yuè máng le). Not too bad: 不太忙.",
+      "intents": [
+        {
+          "id": "busy",
+          "accept": ["越来越忙了", "越来越忙", "很忙", "忙死了", "非常忙"],
+          "next": "busy",
+          "model": "越来越忙了。",
+          "modelTranslation": "Busier and busier."
+        },
+        {
+          "id": "fine",
+          "accept": ["不太忙", "不忙", "还可以", "工作不太忙", "我不太忙"],
+          "next": "dinner",
+          "model": "不太忙。",
+          "modelTranslation": "Not too busy."
+        }
+      ]
+    },
+    "busy": {
+      "buddy": {
+        "text": "别太累了！我们以后要常常见面，下次我请你吃饭。",
+        "translation": "Don't wear yourself out! Let's meet up more often. Dinner's on me next time.",
+        "expression": "concern"
+      },
+      "end": true
+    },
+    "dinner": {
+      "buddy": {
+        "text": "太好了！那我们今天晚上一起吃饭吧！",
+        "translation": "Great! Then let's have dinner together tonight!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "doctor-visit",
+  "title": {
+    "en": "At the doctor's",
+    "zh": "看医生"
+  },
+  "partner": {
+    "en": "Doctor",
+    "zh": "医生"
+  },
+  "goal": "Say what hurts, explain why, and understand the doctor's advice.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u5",
+  "order": 25,
+  "start": "where",
+  "nodes": {
+    "where": {
+      "buddy": {
+        "text": "你好，你哪儿不舒服？",
+        "translation": "Hello. What seems to be the problem?",
+        "expression": "concern"
+      },
+      "hint": "Say what hurts: 我头疼 wǒ tóu téng, or 我腿疼 wǒ tuǐ téng.",
+      "intents": [
+        {
+          "id": "head",
+          "accept": ["我头疼", "头疼", "我头很疼", "我头疼，眼睛也疼", "我眼睛疼", "头"],
+          "next": "sleep",
+          "model": "我头疼。",
+          "modelTranslation": "I've got a headache."
+        },
+        {
+          "id": "leg",
+          "accept": ["我腿疼", "腿疼", "我的腿很疼", "我脚疼", "脚疼", "腿"],
+          "next": "leg",
+          "model": "我腿疼。",
+          "modelTranslation": "My leg hurts."
+        }
+      ]
+    },
+    "sleep": {
+      "buddy": {
+        "text": "你昨天晚上睡得好吗？",
+        "translation": "Did you sleep well last night?",
+        "expression": "curious"
+      },
+      "hint": "Not well: 睡得不好 shuì de bù hǎo. Well: 睡得很好 shuì de hěn hǎo.",
+      "intents": [
+        {
+          "id": "badly",
+          "accept": ["睡得不好", "我睡得不好", "不好", "不太好", "睡得不太好", "我没睡好"],
+          "next": "why",
+          "model": "我睡得不好。",
+          "modelTranslation": "I didn't sleep well."
+        },
+        {
+          "id": "well",
+          "accept": ["睡得很好", "我睡得很好", "很好", "还好", "睡得不错", "挺好的"],
+          "next": "check",
+          "model": "我睡得很好。",
+          "modelTranslation": "I slept well."
+        }
+      ]
+    },
+    "why": {
+      "buddy": {
+        "text": "为什么睡得不好？",
+        "translation": "Why didn't you sleep well?",
+        "expression": "curious"
+      },
+      "hint": "Because…: 因为工作很忙 yīnwèi gōngzuò hěn máng.",
+      "intents": [
+        {
+          "id": "because",
+          "accept": [
+            "因为工作很忙",
+            "因为我很忙",
+            "工作很忙",
+            "因为我玩儿手机",
+            "因为我头疼",
+            "因为太忙了"
+          ],
+          "next": "check",
+          "model": "因为工作很忙。",
+          "modelTranslation": "Because work is very busy."
+        }
+      ]
+    },
+    "leg": {
+      "buddy": {
+        "text": "你的腿为什么疼？",
+        "translation": "Why does your leg hurt?",
+        "expression": "curious"
+      },
+      "hint": "Because I played basketball yesterday: 因为我昨天打篮球了.",
+      "intents": [
+        {
+          "id": "because",
+          "accept": [
+            "因为我昨天打篮球了",
+            "因为我打篮球了",
+            "打篮球",
+            "因为我跑得太多了",
+            "因为我运动了"
+          ],
+          "next": "check",
+          "model": "因为我昨天打篮球了。",
+          "modelTranslation": "Because I played basketball yesterday."
+        }
+      ]
+    },
+    "check": {
+      "buddy": {
+        "text": "我给你检查一下。没什么大事。",
+        "translation": "Let me examine you. It's nothing serious."
+      },
+      "hint": "Ask if you should take medicine: 我应该吃药吗？ wǒ yīnggāi chī yào ma?",
+      "intents": [
+        {
+          "id": "medicine",
+          "accept": [
+            "我应该吃药吗",
+            "要吃药吗",
+            "我要吃药吗",
+            "我应该做什么",
+            "我应该怎么办",
+            "吃药吗"
+          ],
+          "next": "advice",
+          "model": "我应该吃药吗？",
+          "modelTranslation": "Should I take some medicine?"
+        }
+      ]
+    },
+    "advice": {
+      "buddy": {
+        "text": "你最好多休息，多喝水。这是药，一天吃三次。",
+        "translation": "You'd better rest and drink lots of water. Here's some medicine: take it three times a day."
+      },
+      "hint": "Thank the doctor: 谢谢医生 xièxie yīshēng.",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": ["谢谢医生", "谢谢", "好的，谢谢", "谢谢你", "好的，谢谢医生", "知道了，谢谢"],
+          "next": "bye",
+          "model": "好的，谢谢医生！",
+          "modelTranslation": "OK, thank you, doctor!"
+        }
+      ]
+    },
+    "bye": {
+      "buddy": {
+        "text": "不客气，好好休息！",
+        "translation": "You're welcome. Get some good rest!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

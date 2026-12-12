@@ -1,0 +1,166 @@
+{
+  "id": "join-a-club",
+  "title": {
+    "en": "Joining a club",
+    "zh": "我想参加"
+  },
+  "partner": {
+    "en": "Club member",
+    "zh": "同学"
+  },
+  "goal": "Sign up for a club: say what you can do, choose singing or ball games, and say when you can come.",
+  "lang": "zh-Hans",
+  "unit": "hsk1-u8",
+  "order": 15,
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "buddy": {
+        "text": "你好！请问，你会说汉语吗？",
+        "translation": "Hello! Excuse me, do you speak Chinese?",
+        "expression": "curious"
+      },
+      "hint": "A little: 我会说一点儿 wǒ huì shuō yìdiǎnr.",
+      "intents": [
+        {
+          "id": "little",
+          "accept": [
+            "会一点儿",
+            "我会说一点儿",
+            "我会说一点儿汉语",
+            "会说一点儿",
+            "一点儿",
+            "会",
+            "我会说汉语"
+          ],
+          "next": "club",
+          "model": "我会说一点儿汉语。",
+          "modelTranslation": "I can speak a little Chinese."
+        }
+      ]
+    },
+    "club": {
+      "buddy": {
+        "text": "很好！我们星期三下午唱歌，星期六上午打球。你想来吗？",
+        "translation": "Great! We sing on Wednesday afternoons and play ball on Saturday mornings. Would you like to come?",
+        "expression": "smile"
+      },
+      "hint": "Singing: 我想唱歌 wǒ xiǎng chàng gē. Ball games: 我想打球 wǒ xiǎng dǎ qiú.",
+      "intents": [
+        {
+          "id": "sing",
+          "accept": ["我想唱歌", "唱歌", "我想去唱歌", "我想学唱歌", "我喜欢唱歌"],
+          "next": "sing",
+          "model": "我想唱歌。",
+          "modelTranslation": "I'd like to sing."
+        },
+        {
+          "id": "ball",
+          "accept": ["我想打球", "打球", "我想去打球", "我喜欢打球", "我会打球"],
+          "next": "ball",
+          "model": "我想打球。",
+          "modelTranslation": "I'd like to play ball."
+        }
+      ]
+    },
+    "sing": {
+      "buddy": {
+        "text": "你会唱中文歌吗？",
+        "translation": "Can you sing Chinese songs?",
+        "expression": "curious"
+      },
+      "hint": "Not yet: 不会，我想学 bú huì, wǒ xiǎng xué. A little: 会一点儿 huì yìdiǎnr.",
+      "intents": [
+        {
+          "id": "answer",
+          "accept": ["不会", "我不会", "不会，我想学", "我想学", "会一点儿", "我会唱一点儿", "会"],
+          "next": "wednesday",
+          "model": "不会，我想学。",
+          "modelTranslation": "No, but I'd like to learn."
+        }
+      ]
+    },
+    "wednesday": {
+      "buddy": {
+        "text": "没关系，我们教你！星期三下午三点，你能来吗？",
+        "translation": "No problem, we'll teach you! Can you come on Wednesday at three in the afternoon?",
+        "expression": "smile"
+      },
+      "hint": "Yes: 能 néng! or 可以 kěyǐ!",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": ["能", "我能来", "能来", "可以", "行", "好", "好的", "能，我能来"],
+          "next": "join",
+          "model": "能，我能来！",
+          "modelTranslation": "Yes, I can come!"
+        }
+      ]
+    },
+    "ball": {
+      "buddy": {
+        "text": "星期六上午九点，你能来吗？",
+        "translation": "Can you come on Saturday at nine in the morning?",
+        "expression": "curious"
+      },
+      "hint": "Yes: 能 néng! No: 不能，星期六我上班 bù néng, xīngqīliù wǒ shàngbān (I work on Saturdays).",
+      "intents": [
+        {
+          "id": "yes",
+          "accept": ["能", "我能来", "能，我能来", "可以", "行", "好"],
+          "next": "join",
+          "model": "能，我能来！",
+          "modelTranslation": "Yes, I can come!"
+        },
+        {
+          "id": "no",
+          "accept": [
+            "不能",
+            "我不能来",
+            "不能，星期六我上班",
+            "星期六我上班",
+            "对不起，我不能来",
+            "对不起，星期六我上班，不能来",
+            "不行"
+          ],
+          "next": "cannot",
+          "model": "对不起，星期六我上班，不能来。",
+          "modelTranslation": "Sorry, I work on Saturdays, so I can't come."
+        }
+      ]
+    },
+    "cannot": {
+      "buddy": {
+        "text": "没关系。你可以星期三下午来唱歌！",
+        "translation": "That's OK. You can come and sing on Wednesday afternoon!",
+        "expression": "concern"
+      },
+      "hint": "Agree: 好 hǎo, or 行 xíng.",
+      "intents": [
+        {
+          "id": "ok",
+          "accept": [
+            "好",
+            "好的",
+            "行",
+            "可以",
+            "好，我星期三来",
+            "星期三我能来",
+            "好，星期三我能来"
+          ],
+          "next": "join",
+          "model": "好，星期三我能来。",
+          "modelTranslation": "OK, I can come on Wednesday."
+        }
+      ]
+    },
+    "join": {
+      "buddy": {
+        "text": "太好了！请在这儿写一下你的名字。",
+        "translation": "Great! Please write your name here.",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

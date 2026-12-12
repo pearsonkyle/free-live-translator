@@ -330,7 +330,11 @@ describe('readiness test', () => {
     expect(
       await screen.findByRole('heading', { name: 'Ready for the next level' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('meter', { name: 'Reading' })).toHaveAttribute('aria-valuenow', '9');
+    const reading = test.sections.find((section) => section.id === 'reading');
+    expect(screen.getByRole('meter', { name: 'Reading' })).toHaveAttribute(
+      'aria-valuenow',
+      String(reading?.items.length),
+    );
     expect(screen.queryByRole('meter', { name: 'Listening' })).toBeNull();
     await waitFor(async () => {
       expect(await fixtures.database.progress.get('test:hsk1')).toMatchObject({ best: 100 });

@@ -4,8 +4,8 @@
   "partner": { "en": "Shopkeeper", "zh": "老板" },
   "goal": "Ask for something, say how many, ask the price and pay.",
   "lang": "zh-Hans",
-  "unit": "f5",
-  "order": 4,
+  "unit": "hsk1-u7",
+  "order": 14,
   "slots": { "item": ["苹果", "茶", "水", "咖啡"] },
   "start": "greet",
   "nodes": {

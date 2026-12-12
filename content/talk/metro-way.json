@@ -1,0 +1,161 @@
+{
+  "id": "metro-way",
+  "title": {
+    "en": "Which way to the metro?",
+    "zh": "地铁站怎么走"
+  },
+  "partner": {
+    "en": "Passer-by",
+    "zh": "路人"
+  },
+  "goal": "Ask the way to the metro or the bus stop, ask how far it is, and find the entrance.",
+  "lang": "zh-Hans",
+  "unit": "hsk2-u7",
+  "order": 27,
+  "start": "help",
+  "nodes": {
+    "help": {
+      "buddy": {
+        "text": "你好！你要去哪儿？",
+        "translation": "Hi! Where are you trying to get to?",
+        "expression": "curious"
+      },
+      "hint": "The metro station: 我要去地铁站 wǒ yào qù dìtiězhàn. The bus stop: 我要去公交车站.",
+      "intents": [
+        {
+          "id": "metro",
+          "accept": [
+            "我要去地铁站",
+            "地铁站",
+            "去地铁站",
+            "地铁站怎么走",
+            "请问，地铁站怎么走",
+            "我想坐地铁"
+          ],
+          "next": "directions",
+          "model": "我要去地铁站。",
+          "modelTranslation": "I'm looking for the metro station."
+        },
+        {
+          "id": "bus",
+          "accept": [
+            "我要去公交车站",
+            "公交车站",
+            "去公交车站",
+            "公交车站在哪儿",
+            "我想坐公交车",
+            "我要坐公交车"
+          ],
+          "next": "bus",
+          "model": "我要去公交车站。",
+          "modelTranslation": "I'm looking for the bus stop."
+        }
+      ]
+    },
+    "directions": {
+      "buddy": {
+        "text": "往前走，过一个路口就到了。",
+        "translation": "Go straight ahead. It's just past the next crossing."
+      },
+      "hint": "Ask if it's far: 离这儿远吗？ lí zhèr yuǎn ma?",
+      "intents": [
+        {
+          "id": "far",
+          "accept": ["离这儿远吗", "远吗", "远不远", "离这儿远不远", "很远吗"],
+          "next": "near",
+          "model": "离这儿远吗？",
+          "modelTranslation": "Is it far from here?"
+        }
+      ]
+    },
+    "near": {
+      "buddy": {
+        "text": "不远。你看，那边很多人走出来，那就是地铁站的出口。",
+        "translation": "Not far. Look, lots of people are coming out over there. That's the station exit."
+      },
+      "hint": "Ask where the entrance is: 入口在哪儿？ rùkǒu zài nǎr?",
+      "intents": [
+        {
+          "id": "entrance",
+          "accept": ["入口在哪儿", "入口呢", "那入口在哪儿", "请问入口在哪儿", "入口在哪里"],
+          "next": "entrance",
+          "model": "入口在哪儿？",
+          "modelTranslation": "Where's the entrance?"
+        }
+      ]
+    },
+    "entrance": {
+      "buddy": {
+        "text": "入口在对面。你过马路过去吧。",
+        "translation": "The entrance is across the road. Cross over to it."
+      },
+      "hint": "Thank them: 谢谢 xièxie!",
+      "intents": [
+        {
+          "id": "thanks",
+          "accept": ["谢谢", "谢谢你", "好的，谢谢", "太好了，谢谢", "知道了，谢谢"],
+          "next": "thanks",
+          "model": "好的，谢谢！",
+          "modelTranslation": "OK, thanks!"
+        }
+      ]
+    },
+    "bus": {
+      "buddy": {
+        "text": "公交车站在马路对面。你坐几路车？",
+        "translation": "The bus stop is across the road. Which bus are you taking?",
+        "expression": "curious"
+      },
+      "hint": "Say the bus number: 我坐三路 wǒ zuò sān lù.",
+      "intents": [
+        {
+          "id": "number",
+          "accept": [
+            "我坐{number}路",
+            "{number}路",
+            "坐{number}路",
+            "{number}路车",
+            "我坐三路",
+            "我坐三路车"
+          ],
+          "next": "bus-here",
+          "model": "我坐三路车。",
+          "modelTranslation": "I'm taking the number 3."
+        }
+      ]
+    },
+    "bus-here": {
+      "buddy": {
+        "text": "你看，车过来了！快过去吧！",
+        "translation": "Look, your bus is coming! Hurry over!",
+        "expression": "smile"
+      },
+      "hint": "Thank them and say goodbye: 谢谢，再见！",
+      "intents": [
+        {
+          "id": "bye",
+          "accept": ["谢谢，再见", "谢谢", "再见", "谢谢你", "好的，谢谢"],
+          "next": "bye",
+          "model": "谢谢，再见！",
+          "modelTranslation": "Thanks, bye!"
+        }
+      ]
+    },
+    "thanks": {
+      "buddy": {
+        "text": "不客气！北京的地铁很方便。",
+        "translation": "You're welcome! The Beijing metro is very convenient.",
+        "expression": "smile"
+      },
+      "end": true
+    },
+    "bye": {
+      "buddy": {
+        "text": "再见！",
+        "translation": "Bye!",
+        "expression": "smile"
+      },
+      "end": true
+    }
+  }
+}

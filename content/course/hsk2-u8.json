@@ -1,0 +1,291 @@
+{
+  "id": "hsk2-u8",
+  "label": "U8",
+  "title": "Hobbies and how long",
+  "zh": "爱好",
+  "level": "hsk2",
+  "tracks": ["mandarin"],
+  "summary": "Hobbies and free time, and how long: 我学了两年汉语, 多长时间, 已经…了, and 一直.",
+  "lessons": [
+    {
+      "id": "hsk2-u8-l1",
+      "title": "Free time",
+      "lang": "zh-Hans",
+      "why": "'How long have you been learning Chinese?' is a question you'll hear all the time. Here's where the 'how long' goes.",
+      "words": [
+        {
+          "word": "有空儿",
+          "traditional": "有空兒",
+          "pinyin": "you3 kong4 r5",
+          "gloss": "to have free time; to be free"
+        },
+        { "word": "多久", "pinyin": "duo1 jiu3", "gloss": "how long" },
+        { "word": "分钟", "traditional": "分鐘", "pinyin": "fen1 zhong1", "gloss": "minute" },
+        { "word": "最近", "pinyin": "zui4 jin4", "gloss": "recently; lately" },
+        { "word": "音乐", "traditional": "音樂", "pinyin": "yin1 yue4", "gloss": "music" },
+        { "word": "小说", "traditional": "小說", "pinyin": "xiao3 shuo1", "gloss": "novel" },
+        { "word": "故事", "pinyin": "gu4 shi5", "gloss": "story" },
+        { "word": "节目", "traditional": "節目", "pinyin": "jie2 mu4", "gloss": "programme; show" },
+        { "word": "新闻", "traditional": "新聞", "pinyin": "xin1 wen2", "gloss": "news" },
+        { "word": "报纸", "traditional": "報紙", "pinyin": "bao4 zhi3", "gloss": "newspaper" }
+      ],
+      "grammar": {
+        "title": "How long: the time after the verb",
+        "pattern": "我学了两年汉语。 · 我学汉语学了两年。 · 你学了多长时间？",
+        "body": "How long something lasts goes after the verb: 我学了两年 'I studied for two years'. With an object, put the time between the verb and the object, 我学了两年汉语, or say the verb twice: 我学汉语学了两年. A person (他, 你) comes before the time: 我等了他二十分钟. Ask with 多长时间 or 多久. When something happens goes before the verb instead: 我晚上看书.",
+        "examples": [
+          { "zh": "我学了两年汉语。", "en": "I studied Chinese for two years." },
+          { "zh": "我学汉语学了两年。", "en": "I studied Chinese for two years." },
+          { "zh": "你学汉语学了多长时间？", "en": "How long did you study Chinese?" }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Free time",
+          "body": "有空儿 is 'to have free time': 你明天有空儿吗？ 'are you free tomorrow?'. 你有空儿的时候喜欢做什么？ is the usual way to ask about someone's hobbies.",
+          "examples": [
+            {
+              "zh": "你有空儿的时候喜欢做什么？",
+              "en": "What do you like doing in your free time?"
+            },
+            {
+              "zh": "我每天晚上看半个小时新闻。",
+              "en": "I watch the news for half an hour every evening."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "有空儿" },
+        { "type": "hanzi", "word": "分钟", "distractors": ["钱包", "分", "中间"] },
+        {
+          "type": "order",
+          "tiles": ["我", "学", "了", "两", "年", "汉语"],
+          "translation": "I studied Chinese for two years."
+        },
+        {
+          "type": "fill",
+          "sentence": "你学了__时间？",
+          "choices": ["多长", "几", "什么"],
+          "answer": "多长",
+          "translation": "How long did you study?"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is correct?",
+          "choices": ["我每天看两个小时书。", "我两个小时每天看书。", "我每天两个小时看书。"],
+          "answer": "我每天看两个小时书。",
+          "explain": "How long goes after the verb 看; when (每天) goes before it."
+        },
+        {
+          "type": "fill",
+          "sentence": "我等了他二十__。",
+          "choices": ["分钟", "点", "号"],
+          "answer": "分钟",
+          "translation": "I waited for him for twenty minutes."
+        },
+        { "type": "listen", "word": "小说", "distractors": ["说话", "小时", "学校"] },
+        { "type": "tone", "syllable": "jiu3", "char": "久" },
+        { "type": "match", "words": ["音乐", "小说", "故事", "节目", "新闻"] },
+        { "type": "reading", "word": "最近" },
+        { "type": "type", "word": "音乐" },
+        {
+          "type": "order",
+          "tiles": ["我", "学", "汉语", "学", "了", "两", "年"],
+          "translation": "I studied Chinese for two years."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-u8-l2",
+      "title": "Since I was little",
+      "lang": "zh-Hans",
+      "why": "Pets you've had, hobbies you've kept since childhood: 已经…了 says how long something has been going on, up to now.",
+      "words": [
+        {
+          "word": "从小",
+          "traditional": "從小",
+          "pinyin": "cong2 xiao3",
+          "gloss": "since childhood"
+        },
+        {
+          "word": "小时候",
+          "traditional": "小時候",
+          "pinyin": "xiao3 shi2 hou5",
+          "gloss": "as a child"
+        },
+        { "word": "长大", "traditional": "長大", "pinyin": "zhang3 da4", "gloss": "to grow up" },
+        { "word": "画", "traditional": "畫", "pinyin": "hua4", "gloss": "to draw; to paint" },
+        {
+          "word": "画儿",
+          "traditional": "畫兒",
+          "pinyin": "hua4 r5",
+          "gloss": "picture; painting"
+        },
+        {
+          "word": "养",
+          "traditional": "養",
+          "pinyin": "yang3",
+          "gloss": "to keep (a pet); to raise"
+        },
+        { "word": "狗", "pinyin": "gou3", "gloss": "dog" },
+        { "word": "猫", "traditional": "貓", "pinyin": "mao1", "gloss": "cat" },
+        { "word": "鸟", "traditional": "鳥", "pinyin": "niao3", "gloss": "bird" },
+        {
+          "word": "只",
+          "traditional": "隻",
+          "pinyin": "zhi1",
+          "gloss": "measure word for most animals"
+        }
+      ],
+      "grammar": {
+        "title": "Up to now: 已经…了",
+        "pattern": "我学了两年汉语了。 · 我已经学了两年了。",
+        "body": "With one 了 after the verb, a length of time is simply reported: 我学了两年汉语 'I studied Chinese for two years' (and may have stopped). Add 了 at the end as well and it runs up to now: 我学了两年汉语了 'I've been learning Chinese for two years'. 已经 'already' before the verb often comes with it: 我已经学了两年了. 已经…了 also works without a time: 他已经来了 'he's already here'.",
+        "examples": [
+          { "zh": "我学了两年汉语了。", "en": "I've been learning Chinese for two years." },
+          { "zh": "我已经学了两年了。", "en": "I've already been learning for two years." },
+          { "zh": "他已经来了。", "en": "He's already here." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "Pets",
+          "body": "只 is the measure word for most animals: 一只猫, 两只鸟. Dogs take 只 or 条. 养 is 'to keep' a pet, or 'to bring up' a child.",
+          "examples": [
+            { "zh": "我家有两只猫。", "en": "We have two cats." },
+            { "zh": "小时候我养过一只狗。", "en": "When I was little I had a dog." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "从小" },
+        { "type": "hanzi", "word": "鸟", "distractors": ["马", "鱼", "写"] },
+        {
+          "type": "order",
+          "tiles": ["我", "已经", "学", "了", "两", "年", "了"],
+          "translation": "I've already been learning for two years."
+        },
+        {
+          "type": "fill",
+          "sentence": "我学了两年汉语__。",
+          "choices": ["了", "过", "着"],
+          "answer": "了",
+          "translation": "I've been learning Chinese for two years."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which one says you're still learning?",
+          "choices": ["我学了两年汉语了。", "我学了两年汉语。"],
+          "answer": "我学了两年汉语了。",
+          "explain": "The 了 at the end brings the time up to now."
+        },
+        {
+          "type": "fill",
+          "sentence": "我__就喜欢画画儿。",
+          "choices": ["从小", "小时", "长大"],
+          "answer": "从小",
+          "translation": "I've loved drawing since I was little."
+        },
+        { "type": "listen", "word": "养", "distractors": ["一样", "太阳", "药"] },
+        { "type": "tone", "syllable": "mao1", "char": "猫" },
+        { "type": "match", "words": ["狗", "猫", "鸟", "画儿"] },
+        { "type": "reading", "word": "小时候" },
+        { "type": "type", "word": "长大" },
+        { "type": "speak", "word": "画儿" }
+      ]
+    },
+    {
+      "id": "hsk2-u8-l3",
+      "title": "Always, often",
+      "lang": "zh-Hans",
+      "why": "Talk about what you've always loved and what you do often: 一直 and 经常.",
+      "words": [
+        { "word": "一直", "pinyin": "yi1 zhi2", "gloss": "all along; continuously; straight on" },
+        { "word": "经常", "traditional": "經常", "pinyin": "jing1 chang2", "gloss": "often" },
+        {
+          "word": "参加",
+          "traditional": "參加",
+          "pinyin": "can1 jia1",
+          "gloss": "to take part in; to join"
+        },
+        {
+          "word": "音乐会",
+          "traditional": "音樂會",
+          "pinyin": "yin1 yue4 hui4",
+          "gloss": "concert"
+        },
+        { "word": "讲", "traditional": "講", "pinyin": "jiang3", "gloss": "to tell; to speak" },
+        { "word": "笑话", "traditional": "笑話", "pinyin": "xiao4 hua5", "gloss": "joke" },
+        { "word": "作家", "pinyin": "zuo4 jia1", "gloss": "writer" },
+        { "word": "画家", "traditional": "畫家", "pinyin": "hua4 jia1", "gloss": "painter" },
+        { "word": "明星", "pinyin": "ming2 xing1", "gloss": "star; celebrity" }
+      ],
+      "grammar": {
+        "title": "All along: 一直",
+        "pattern": "我一直很喜欢音乐。 · 雨一直下。 · 一直往前走。",
+        "body": "一直 before a verb or adjective says something has gone on without a break: 我一直很喜欢音乐 'I've always loved music', 雨一直下 'the rain kept on falling'. In directions it means 'straight on': 一直往前走. Compare 经常 or 常常 'often': again and again, with breaks in between.",
+        "examples": [
+          { "zh": "我一直很喜欢音乐。", "en": "I've always loved music." },
+          { "zh": "雨一直下。", "en": "The rain kept on falling." },
+          { "zh": "我经常去听音乐会。", "en": "I often go to concerts." }
+        ]
+      },
+      "notes": [
+        {
+          "title": "讲 and 参加",
+          "body": "讲 'to tell' goes with stories and jokes: 讲故事, 讲笑话. 参加 'to take part in' goes with events you join: 参加音乐会 'to perform in a concert'; to go and listen is 去听音乐会.",
+          "examples": [
+            { "zh": "爷爷每天给我讲故事。", "en": "Grandpa tells me a story every day." },
+            { "zh": "我想参加学校的音乐会。", "en": "I'd like to take part in the school concert." }
+          ]
+        }
+      ],
+      "exercises": [
+        { "type": "meaning", "word": "一直" },
+        { "type": "hanzi", "word": "经常", "distractors": ["常常", "非常", "已经"] },
+        {
+          "type": "order",
+          "tiles": ["我", "一直", "很", "喜欢", "音乐"],
+          "translation": "I've always loved music."
+        },
+        {
+          "type": "fill",
+          "sentence": "雨__下，我们没出门。",
+          "choices": ["一直", "一起", "一样"],
+          "answer": "一直",
+          "translation": "It kept on raining, so we didn't go out."
+        },
+        {
+          "type": "choice",
+          "prompt": "What does 一直 add here?",
+          "zh": "我一直很喜欢音乐。",
+          "choices": [
+            "All along, without a break",
+            "Once, a long time ago",
+            "Together with other people"
+          ],
+          "answer": "All along, without a break"
+        },
+        {
+          "type": "fill",
+          "sentence": "他很喜欢讲__。",
+          "choices": ["笑话", "明星", "作家"],
+          "answer": "笑话",
+          "translation": "He loves telling jokes."
+        },
+        { "type": "listen", "word": "参加", "distractors": ["家", "大家", "中餐"] },
+        { "type": "tone", "syllable": "jiang3", "char": "讲" },
+        { "type": "match", "words": ["作家", "画家", "明星", "音乐会"] },
+        { "type": "reading", "word": "经常" },
+        { "type": "type", "word": "参加" },
+        {
+          "type": "order",
+          "tiles": ["我", "经常", "去", "听", "音乐会"],
+          "translation": "I often go to concerts."
+        }
+      ],
+      "story": "hsk2-painter"
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+  "id": "hsk3-u7",
+  "label": "U7",
+  "title": "Early or late",
+  "zh": "就和才",
+  "level": "hsk3",
+  "tracks": ["mandarin"],
+  "summary": "一…就… for 'as soon as', and 就 and 才 for things that happen early or late, easily or with trouble.",
+  "lessons": [
+    {
+      "id": "hsk3-u7-l1",
+      "title": "As soon as",
+      "lang": "zh-Hans",
+      "why": "Daily routines come in chains: as soon as I wake up I check my phone, as soon as work ends I go home. 一…就… links the two steps.",
+      "words": [
+        {
+          "word": "开始",
+          "traditional": "開始",
+          "pinyin": "kai1 shi3",
+          "gloss": "to begin; to start"
+        },
+        {
+          "word": "醒",
+          "pinyin": "xing3",
+          "gloss": "to wake up; to be awake"
+        },
+        {
+          "word": "困",
+          "traditional": "睏",
+          "pinyin": "kun4",
+          "gloss": "sleepy"
+        },
+        {
+          "word": "立刻",
+          "pinyin": "li4 ke4",
+          "gloss": "immediately; at once"
+        },
+        {
+          "word": "总是",
+          "traditional": "總是",
+          "pinyin": "zong3 shi4",
+          "gloss": "always"
+        },
+        {
+          "word": "通常",
+          "pinyin": "tong1 chang2",
+          "gloss": "usually; normally"
+        },
+        {
+          "word": "跑步",
+          "pinyin": "pao3 bu4",
+          "gloss": "to run; to jog"
+        },
+        {
+          "word": "整天",
+          "pinyin": "zheng3 tian1",
+          "gloss": "all day long"
+        },
+        {
+          "word": "刷牙",
+          "pinyin": "shua1 ya2",
+          "gloss": "to brush your teeth"
+        }
+      ],
+      "grammar": {
+        "title": "As soon as: 一…就…",
+        "pattern": "Subject + 一 + action 1，(subject 2) + 就 + action 2",
+        "body": "一…就… says the second thing happens right after the first: 我一到家就睡觉了 'I went to bed as soon as I got home'. 一 and 就 each go right before their verb, after any subject. With two different people, the second subject comes before 就: 老师一说，我就懂了. The pattern also describes what always happens: 我一看书就困 'whenever I read, I get sleepy'.",
+        "examples": [
+          {
+            "zh": "我一到家就睡觉了。",
+            "en": "I went to bed as soon as I got home."
+          },
+          {
+            "zh": "他一下班就去跑步。",
+            "en": "He goes for a run as soon as he finishes work."
+          },
+          {
+            "zh": "我一看书就困。",
+            "en": "Whenever I read, I get sleepy."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "立刻 and 马上",
+          "body": "Both mean 'right away'. 马上 is the everyday word and can be loose: 我马上来 'I'm coming (in a minute)'. 立刻 is stricter, 'at once, with no delay', and is common when telling a story.",
+          "examples": [
+            {
+              "zh": "你等一下，我马上来。",
+              "en": "Wait a moment, I'm coming."
+            },
+            {
+              "zh": "老板一来，他就立刻开始工作了。",
+              "en": "As soon as the boss came in, he started working at once."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "开始"
+        },
+        {
+          "type": "hanzi",
+          "word": "通常",
+          "distractors": ["常常", "通过", "经常"]
+        },
+        {
+          "type": "tone",
+          "syllable": "kun4",
+          "char": "困"
+        },
+        {
+          "type": "listen",
+          "word": "醒",
+          "distractors": ["姓", "行", "信"]
+        },
+        {
+          "type": "order",
+          "tiles": ["妈妈", "一", "叫", "我", "就", "起床", "了"],
+          "translation": "As soon as Mum called me, I got up."
+        },
+        {
+          "type": "fill",
+          "sentence": "我一看书__困。",
+          "choices": ["就", "才", "都"],
+          "answer": "就",
+          "translation": "Whenever I read, I get sleepy."
+        },
+        {
+          "type": "match",
+          "words": ["开始", "醒", "立刻", "总是"]
+        },
+        {
+          "type": "type",
+          "word": "刷牙"
+        },
+        {
+          "type": "reading",
+          "word": "整天"
+        },
+        {
+          "type": "speak",
+          "word": "跑步"
+        },
+        {
+          "type": "choice",
+          "prompt": "Where does 就 go when the second action has its own subject?",
+          "zh": "老师一说，我就懂了。",
+          "choices": [
+            "After the second subject, before the verb",
+            "Before the second subject",
+            "At the end of the sentence"
+          ],
+          "answer": "After the second subject, before the verb"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "一", "醒", "就", "看", "手机"],
+          "translation": "As soon as I wake up, I look at my phone."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u7-l2",
+      "title": "Already! 就 for early and easy",
+      "lang": "zh-Hans",
+      "why": "Chinese marks how you feel about a time or an amount: 就 says it was early, quick or easy. You hear it whenever someone is impressed or relieved.",
+      "words": [
+        {
+          "word": "提前",
+          "pinyin": "ti2 qian2",
+          "gloss": "in advance; ahead of time"
+        },
+        {
+          "word": "赶",
+          "traditional": "趕",
+          "pinyin": "gan3",
+          "gloss": "to hurry; to rush to catch"
+        },
+        {
+          "word": "赶紧",
+          "traditional": "趕緊",
+          "pinyin": "gan3 jin3",
+          "gloss": "hurry up; quickly"
+        },
+        {
+          "word": "准时",
+          "traditional": "準時",
+          "pinyin": "zhun3 shi2",
+          "gloss": "on time; punctual"
+        },
+        {
+          "word": "准",
+          "traditional": "準",
+          "pinyin": "zhun3",
+          "gloss": "accurate"
+        },
+        {
+          "word": "钟",
+          "traditional": "鐘",
+          "pinyin": "zhong1",
+          "gloss": "clock"
+        },
+        {
+          "word": "容易",
+          "pinyin": "rong2 yi4",
+          "gloss": "easy"
+        },
+        {
+          "word": "到达",
+          "traditional": "到達",
+          "pinyin": "dao4 da2",
+          "gloss": "to arrive; to reach"
+        },
+        {
+          "word": "高速",
+          "pinyin": "gao1 su4",
+          "gloss": "high-speed; expressway"
+        }
+      ],
+      "grammar": {
+        "title": "就: early, quick or easy",
+        "pattern": "Subject + time or amount + 就 + verb (+ 了)",
+        "body": "就 before the verb shows that the speaker feels something happened early, quickly or easily: 他七点就来了 'he was here by seven already'. The time or amount comes before 就, and a finished action usually ends with 了. After an amount, 就 means that little was enough: 坐地铁二十分钟就到 'it's only twenty minutes by subway'.",
+        "examples": [
+          {
+            "zh": "他七点就来了。",
+            "en": "He was here by seven already."
+          },
+          {
+            "zh": "这个题很容易，我五分钟就做完了。",
+            "en": "This question was easy; I finished it in five minutes."
+          },
+          {
+            "zh": "坐地铁二十分钟就到。",
+            "en": "It's only twenty minutes by subway."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "赶 and 赶紧",
+          "body": "赶 is a verb, 'to rush to catch': 赶地铁 'rush for the subway', 赶飞机 'rush to make a flight'. 赶紧 goes before another verb and means 'hurry up and…': 赶紧走吧 'let's get going, quick'.",
+          "examples": [
+            {
+              "zh": "我得赶地铁。",
+              "en": "I have to rush for the subway."
+            },
+            {
+              "zh": "快八点了，我们赶紧走吧！",
+              "en": "It's nearly eight, let's hurry up and go!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "提前"
+        },
+        {
+          "type": "hanzi",
+          "word": "准时",
+          "distractors": ["准备", "小时", "时间"]
+        },
+        {
+          "type": "listen",
+          "word": "赶紧",
+          "distractors": ["干净", "感觉", "容易"]
+        },
+        {
+          "type": "tone",
+          "syllable": "zhong1",
+          "char": "钟"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "八", "点", "就", "到", "公司", "了"],
+          "translation": "I got to the office by eight (nice and early)."
+        },
+        {
+          "type": "fill",
+          "sentence": "走高速半个小时__到了。",
+          "choices": ["就", "才", "再"],
+          "answer": "就",
+          "translation": "On the expressway you're there in just half an hour."
+        },
+        {
+          "type": "match",
+          "words": ["容易", "到达", "高速", "提前"]
+        },
+        {
+          "type": "type",
+          "word": "准"
+        },
+        {
+          "type": "reading",
+          "word": "准时"
+        },
+        {
+          "type": "choice",
+          "prompt": "How does the speaker feel about six o'clock?",
+          "zh": "他六点就起床了。",
+          "choices": ["It's early", "It's late", "It's normal"],
+          "answer": "It's early"
+        },
+        {
+          "type": "speak",
+          "word": "容易"
+        },
+        {
+          "type": "fill",
+          "sentence": "我们得__走，地铁快到了！",
+          "choices": ["赶紧", "通常", "整天"],
+          "answer": "赶紧",
+          "translation": "We have to hurry, the subway is almost here!"
+        }
+      ]
+    },
+    {
+      "id": "hsk3-u7-l3",
+      "title": "Not until: 才 for late and hard",
+      "lang": "zh-Hans",
+      "why": "When something comes late or takes effort, Chinese uses 才. It's how people talk about traffic, slow replies and friends who keep them waiting.",
+      "words": [
+        {
+          "word": "直到",
+          "pinyin": "zhi2 dao4",
+          "gloss": "until"
+        },
+        {
+          "word": "赶到",
+          "traditional": "趕到",
+          "pinyin": "gan3 dao4",
+          "gloss": "to hurry to; to make it (to a place)"
+        },
+        {
+          "word": "理由",
+          "pinyin": "li3 you2",
+          "gloss": "reason; excuse"
+        },
+        {
+          "word": "整整",
+          "pinyin": "zheng3 zheng3",
+          "gloss": "a whole; fully"
+        },
+        {
+          "word": "至少",
+          "pinyin": "zhi4 shao3",
+          "gloss": "at least"
+        },
+        {
+          "word": "浪费",
+          "traditional": "浪費",
+          "pinyin": "lang4 fei4",
+          "gloss": "to waste"
+        },
+        {
+          "word": "路线",
+          "traditional": "路線",
+          "pinyin": "lu4 xian4",
+          "gloss": "route"
+        },
+        {
+          "word": "往往",
+          "pinyin": "wang3 wang3",
+          "gloss": "often; usually (as a rule)"
+        },
+        {
+          "word": "消息",
+          "pinyin": "xiao1 xi5",
+          "gloss": "news; message"
+        }
+      ],
+      "grammar": {
+        "title": "才: late, slow or hard",
+        "pattern": "Subject + time or amount + 才 + verb (no 了)",
+        "body": "才 before the verb is the opposite of 就: the speaker feels it was late, slow or hard: 他十点才来 'he didn't come until ten'. A past event with 才 does not take 了: say 他十点才来, not 他十点才来了. Before a number with no verb after it, 才 means 'only': 现在才七点 'it's only seven'.",
+        "examples": [
+          {
+            "zh": "他十点才来。",
+            "en": "He didn't come until ten."
+          },
+          {
+            "zh": "我等了整整一个小时，他才来。",
+            "en": "I waited a whole hour before he came."
+          },
+          {
+            "zh": "直到晚上十点，他才回我的消息。",
+            "en": "He didn't answer my message until ten at night."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": "就 or 才? The same time, two feelings",
+          "body": "The clock can say the same thing while the speaker feels differently. 就 says 'early, sooner than expected'; 才 says 'late, later than expected'. Remember: 就 usually ends with 了, 才 does not.",
+          "examples": [
+            {
+              "zh": "他八点就到了。",
+              "en": "He was here by eight (early)."
+            },
+            {
+              "zh": "他八点才到。",
+              "en": "He didn't get here until eight (late)."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "meaning",
+          "word": "直到"
+        },
+        {
+          "type": "hanzi",
+          "word": "消息",
+          "distractors": ["休息", "信息", "小时"]
+        },
+        {
+          "type": "listen",
+          "word": "往往",
+          "distractors": ["网", "往", "忘"]
+        },
+        {
+          "type": "tone",
+          "syllable": "zheng3",
+          "char": "整"
+        },
+        {
+          "type": "order",
+          "tiles": ["我", "九", "点", "半", "才", "到", "公司"],
+          "translation": "I didn't get to the office until half past nine."
+        },
+        {
+          "type": "fill",
+          "sentence": "路上堵车，我十点__到。",
+          "choices": ["才", "就", "都"],
+          "answer": "才",
+          "translation": "There was a traffic jam; I didn't arrive until ten."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is correct?",
+          "choices": ["他十点才来。", "他十点才来了。", "他才十点来了。"],
+          "answer": "他十点才来。",
+          "explain": "A past event with 才 does not take 了."
+        },
+        {
+          "type": "match",
+          "words": ["直到", "消息", "赶到", "理由"]
+        },
+        {
+          "type": "type",
+          "word": "浪费"
+        },
+        {
+          "type": "fill",
+          "sentence": "他__第二天才回我的消息。",
+          "choices": ["直到", "一直", "只有"],
+          "answer": "直到",
+          "translation": "He didn't answer my message until the next day."
+        },
+        {
+          "type": "speak",
+          "word": "整整"
+        },
+        {
+          "type": "choice",
+          "prompt": "In which sentence does the speaker feel eight o'clock is late?",
+          "choices": ["我八点才到。", "我八点就到了。"],
+          "answer": "我八点才到。"
+        }
+      ],
+      "story": "hsk3-late"
+    }
+  ]
+}

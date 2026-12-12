@@ -37,6 +37,7 @@ const TalkPage = lazy(() => import('../features/talk/TalkPage'));
 const FreeTalkPage = lazy(() => import('../features/talk/FreeTalkPage'));
 const AchievementsPage = lazy(() => import('../features/achievements/AchievementsPage'));
 const HabitsPage = lazy(() => import('../features/habits/HabitsPage'));
+const PlanPage = lazy(() => import('../features/plan/PlanPage'));
 const SettingsPage = lazy(() => import('../features/me/SettingsPage'));
 const AiSettingsPage = lazy(() => import('../features/ai/AiSettingsPage'));
 const NotesPage = lazy(() => import('../features/notes/NotesPage'));
@@ -303,6 +304,14 @@ export function App(): JSX.Element {
               element={
                 <Lazy>
                   <HabitsPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="plan"
+              element={
+                <Lazy>
+                  <PlanPage />
                 </Lazy>
               }
             />

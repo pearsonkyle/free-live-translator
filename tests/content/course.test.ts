@@ -3,7 +3,7 @@ import pictures from '../../content/pictures.json';
 import type { Exercise, LessonLang } from '../../src/content/course';
 import { exerciseWords, lessonPlaces, wordId, wordPool } from '../../src/engines/lesson/course';
 import { buildQuestion, readingOf } from '../../src/engines/lesson/questions';
-import { COURSE, WORDS } from '../../src/features/learn/courseData';
+import { COURSE, MISSING_UNITS, WORD_SETS, WORDS } from '../../src/features/learn/courseData';
 
 const HAN = /\p{Script=Han}/u;
 const places = lessonPlaces(COURSE.units);
@@ -42,6 +42,31 @@ function checkExercise(exercise: Exercise, lang: LessonLang, where: string): voi
 }
 
 describe('the course', () => {
+  it('has every unit order.json lists, and a unit for every word set', () => {
+    expect(MISSING_UNITS).toEqual([]);
+    const units = new Set(COURSE.units.map((unit) => unit.id));
+    expect(WORD_SETS.filter((set) => !units.has(set.unit)).map((set) => set.id)).toEqual([]);
+  });
+
+  it('teaches a Mandarin word once a level, in a unit or in a word set', () => {
+    const inSets = WORD_SETS.flatMap((set) =>
+      set.words.map((word) => `${word.word}@${String(set.level)}`),
+    );
+    expect(new Set(inSets).size).toBe(inSets.length);
+    const setIds = new Set(WORD_SETS.map((set) => set.id));
+    const inUnits = new Set(
+      places
+        .filter(
+          ({ unit, lesson }) =>
+            lesson.lang === 'zh-Hans' && !setIds.has(lesson.id) && unit.level !== 'foundations',
+        )
+        .flatMap(({ unit, lesson }) =>
+          lesson.words.map((word) => `${word.word}@${unit.level.slice(3)}`),
+        ),
+    );
+    expect(inSets.filter((word) => inUnits.has(word))).toEqual([]);
+  });
+
   it('has unique ids', () => {
     const ids = [
       ...COURSE.units.map((unit) => unit.id),
