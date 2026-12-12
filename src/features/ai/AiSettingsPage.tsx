@@ -100,6 +100,22 @@ export default function AiSettingsPage(): JSX.Element {
                 ai.update({ thinking });
               }}
             />
+            {ai.provider === 'server' &&
+              (['image', 'audio'] as const).map((kind) => (
+                <Toggle
+                  key={kind}
+                  label={t.serverMedia[kind]}
+                  detail={t.serverMediaDetail[kind]}
+                  checked={ai.serverMedia.includes(kind)}
+                  onChange={(on) => {
+                    ai.update({
+                      serverMedia: (['image', 'audio'] as const).filter((each) =>
+                        each === kind ? on : ai.serverMedia.includes(each),
+                      ),
+                    });
+                  }}
+                />
+              ))}
           </Section>
         )}
         {ai.provider !== 'off' && <ToolSwitches />}

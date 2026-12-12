@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Dictionary } from '../../src/engines/dictionary/dictionary';
 import { parseWords } from '../../src/engines/dictionary/parse';
 import { search } from '../../src/engines/dictionary/search';
 import { segment, sentences } from '../../src/engines/dictionary/segment';
@@ -93,5 +94,23 @@ describe('search', () => {
     expect(found('tea')).toEqual(expect.arrayContaining(['茶:meaning', '饮茶:meaning']));
     expect(found('tea')[0]).toBe('茶:meaning');
     expect(found('')).toEqual([]);
+  });
+
+  it('puts a word whose main sense matches before one that has it later', () => {
+    const tsv = [
+      '早\t\tzao3\tzou2\t14429\t1\tearly/morning/Good morning!/long ago',
+      '早上好\t\tzao3 shang5 hao3\tzou2 soeng6 hou2\t3\t\tGood morning!',
+      '大\t\tda4\tdaai6\t144099\t1\tbig; large; great/older (than another person)',
+      '伟\t偉\twei3\twai5\t900\t\tbig/large/great',
+      '为什么\t為什麼\twei4 shen2 me5\twai6 sam6 mo1\t20000\t1\twhy?',
+      '何\t\the2\tho4\t5000\t\twhat/how/why/which',
+    ].join('\n');
+    const small = new Dictionary(parseWords(tsv));
+    const first = (query: string): string | undefined => search(small, query)[0]?.entry.simplified;
+    // A phrase: the set expression, even a rare one.
+    expect(first('good morning')).toBe('早上好');
+    // One word: "big; large; great" is one sense, and "why?" is "why".
+    expect(first('big')).toBe('大');
+    expect(first('why')).toBe('为什么');
   });
 });

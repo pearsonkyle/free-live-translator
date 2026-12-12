@@ -1,6 +1,8 @@
+import { toBase64 } from './media';
 import { ReplyAccumulator, sseEvents } from './stream';
 import {
   AiError,
+  type Attachment,
   type ChatMessage,
   type ChatProvider,
   type ChatRequest,
@@ -165,10 +167,40 @@ async function statusError(response: Response): Promise<AiError> {
   return new AiError('server', `The server answered HTTP ${status}${detail ? `: ${detail}` : ''}`);
 }
 
-/** Messages in the OpenAI wire format. */
-export function toWire(messages: readonly ChatMessage[]): Record<string, unknown>[] {
+/**
+ * A message's pictures and sound with its text. Servers take the OpenAI parts
+ * (a data URL, base64 audio); wllama takes the bytes themselves.
+ */
+function userContent(
+  content: string,
+  attachments: readonly Attachment[],
+  media: 'openai' | 'wllama',
+): unknown[] {
+  const parts: unknown[] = attachments.map((attachment) => {
+    if (media === 'wllama') {
+      return { type: attachment.kind, data: attachment.data };
+    }
+    return attachment.kind === 'image'
+      ? {
+          type: 'image_url',
+          image_url: { url: `data:${attachment.mime};base64,${toBase64(attachment.data)}` },
+        }
+      : { type: 'input_audio', input_audio: { data: toBase64(attachment.data), format: 'wav' } };
+  });
+  return [...parts, { type: 'text', text: content }];
+}
+
+/** Messages in the OpenAI wire format (or wllama's, for pictures and sound). */
+export function toWire(
+  messages: readonly ChatMessage[],
+  media: 'openai' | 'wllama' = 'openai',
+): Record<string, unknown>[] {
   return messages.map((message) => {
     switch (message.role) {
+      case 'user':
+        return message.attachments && message.attachments.length > 0
+          ? { role: 'user', content: userContent(message.content, message.attachments, media) }
+          : { role: 'user', content: message.content };
       case 'assistant':
         return message.toolCalls && message.toolCalls.length > 0
           ? {

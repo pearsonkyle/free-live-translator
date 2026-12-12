@@ -32,6 +32,19 @@ export interface AssistantMessages {
   undone: string;
   openNote: string;
   settings: string;
+  attach: {
+    /** The button: what this model can take. */
+    button: (kinds: string) => string;
+    kinds: { image: string; audio: string; both: string };
+    remove: (name: string) => string;
+    preparing: string;
+    /** Asked when the learner sends a picture or clip with no words. */
+    defaultQuestion: { image: string; audio: string };
+    seconds: (seconds: string) => string;
+    problems: { 'too-big': string; unreadable: string; unsupported: string };
+    /** Under a reply about a picture or clip. */
+    caution: string;
+  };
   practice: {
     check: string;
     next: string;
@@ -94,6 +107,24 @@ const en: AssistantMessages = {
   undone: 'Undone',
   openNote: 'Open',
   settings: 'Helper settings',
+  attach: {
+    button: (kinds) => `Attach ${kinds}`,
+    kinds: { image: 'a picture', audio: 'a sound clip', both: 'a picture or sound clip' },
+    remove: (name) => `Remove ${name}`,
+    preparing: 'Getting it ready…',
+    defaultQuestion: {
+      image: 'What does the Chinese in this picture say?',
+      audio: 'What is said in this clip?',
+    },
+    seconds: (seconds) => `${seconds} s`,
+    problems: {
+      'too-big': 'That file is too big. Try one under 40 MB.',
+      unreadable: 'This browser could not open that file.',
+      unsupported: 'This model cannot take that kind of file.',
+    },
+    caution:
+      'The model read the picture or clip itself and can get characters wrong. Readings and meanings come from the dictionary.',
+  },
   practice: {
     check: 'Check',
     next: 'Next',
@@ -149,6 +180,23 @@ const zhHans: AssistantMessages = {
   undone: '已撤销',
   openNote: '打开',
   settings: '助手设置',
+  attach: {
+    button: (kinds) => `附上${kinds}`,
+    kinds: { image: '图片', audio: '录音', both: '图片或录音' },
+    remove: (name) => `移除 ${name}`,
+    preparing: '正在准备…',
+    defaultQuestion: {
+      image: '这张图片里的中文是什么意思？',
+      audio: '这段录音说了什么？',
+    },
+    seconds: (seconds) => `${seconds} 秒`,
+    problems: {
+      'too-big': '文件太大了。请选 40 MB 以下的文件。',
+      unreadable: '这个浏览器打不开这个文件。',
+      unsupported: '这个模型不能读这种文件。',
+    },
+    caution: '图片或录音是模型自己读的，可能会读错字。读音和意思来自词典。',
+  },
   practice: {
     check: '检查',
     next: '下一个',
@@ -204,6 +252,23 @@ const zhHant: AssistantMessages = {
   undone: '已撤銷',
   openNote: '打開',
   settings: '助手設定',
+  attach: {
+    button: (kinds) => `附上${kinds}`,
+    kinds: { image: '圖片', audio: '錄音', both: '圖片或錄音' },
+    remove: (name) => `移除 ${name}`,
+    preparing: '正在準備…',
+    defaultQuestion: {
+      image: '這張圖片裡的中文是什麼意思？',
+      audio: '這段錄音說了什麼？',
+    },
+    seconds: (seconds) => `${seconds} 秒`,
+    problems: {
+      'too-big': '檔案太大了。請選 40 MB 以下的檔案。',
+      unreadable: '這個瀏覽器打不開這個檔案。',
+      unsupported: '這個模型不能讀這種檔案。',
+    },
+    caution: '圖片或錄音是模型自己讀的，可能會讀錯字。讀音和意思來自詞典。',
+  },
   practice: {
     check: '檢查',
     next: '下一個',

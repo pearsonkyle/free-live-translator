@@ -81,6 +81,8 @@ export interface AiMessages {
   contextDetail: string;
   thinking: string;
   thinkingDetail: string;
+  serverMedia: Record<'image' | 'audio', string>;
+  serverMediaDetail: Record<'image' | 'audio', string>;
   tools: string;
   toolsDetail: string;
   toolNames: Record<ToolName, string>;
@@ -190,6 +192,13 @@ const en: AiMessages = {
     'More lets it remember longer chats but needs more memory and is slower. In-browser models use at most 8k.',
   thinking: 'Think before answering',
   thinkingDetail: 'Slower; sometimes better for grammar questions.',
+  serverMedia: { image: 'The model can see pictures', audio: 'The model can hear sound' },
+  serverMediaDetail: {
+    image:
+      'Adds a button to attach a photo, such as a sign or a menu. Only for a vision model (in llama.cpp, one started with --mmproj).',
+    audio:
+      'Adds a button to attach a sound clip. Only for a model that takes audio, such as LFM3 Omni in llama.cpp with --mmproj.',
+  },
   tools: 'What the helper may do',
   toolsDetail: 'Switch off anything you would rather do yourself.',
   toolNames: {
@@ -311,6 +320,13 @@ const zhHans: AiMessages = {
   contextDetail: '越大能记住越长的对话，但更占内存、更慢。浏览器中的模型最多使用 8k。',
   thinking: '先思考再回答',
   thinkingDetail: '较慢；有时对语法问题更好。',
+  serverMedia: { image: '模型能看图片', audio: '模型能听声音' },
+  serverMediaDetail: {
+    image:
+      '加一个附上照片（如招牌、菜单）的按钮。只适用于视觉模型（llama.cpp 要用 --mmproj 启动）。',
+    audio:
+      '加一个附上录音的按钮。只适用于能听声音的模型，比如 llama.cpp 里用 --mmproj 启动的 LFM3 Omni。',
+  },
   tools: '助手可以做什么',
   toolsDetail: '你想自己做的，可以关掉。',
   toolNames: {
@@ -431,6 +447,13 @@ const zhHant: AiMessages = {
   contextDetail: '越大能記住越長的對話，但更佔記憶體、更慢。瀏覽器中的模型最多使用 8k。',
   thinking: '先思考再回答',
   thinkingDetail: '較慢；有時對語法問題更好。',
+  serverMedia: { image: '模型能看圖片', audio: '模型能聽聲音' },
+  serverMediaDetail: {
+    image:
+      '加一個附上照片（如招牌、菜單）的按鈕。只適用於視覺模型（llama.cpp 要用 --mmproj 啟動）。',
+    audio:
+      '加一個附上錄音的按鈕。只適用於能聽聲音的模型，比如 llama.cpp 裡用 --mmproj 啟動的 LFM3 Omni。',
+  },
   tools: '助手可以做甚麼',
   toolsDetail: '你想自己做的，可以關掉。',
   toolNames: {

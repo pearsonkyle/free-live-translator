@@ -1,5 +1,6 @@
 import type { Dictionary } from '../engines/dictionary/dictionary';
 import { notWords } from './facts';
+import { attachmentTokens } from './media';
 import { runTool, type ToolContext, type ToolOutcome } from './tools';
 import {
   AiError,
@@ -35,7 +36,26 @@ function messageTokens(message: ChatMessage): number {
           0,
         )
       : 0;
-  return estimateTokens(message.content) + calls + 4;
+  const media =
+    message.role === 'user'
+      ? (message.attachments ?? []).reduce((sum, item) => sum + attachmentTokens(item), 0)
+      : 0;
+  return estimateTokens(message.content) + calls + media + 4;
+}
+
+/**
+ * An earlier question without its picture or clip: a note in its place. Small
+ * models mix up an old picture with a new one, and the reply that followed
+ * already says what was in it.
+ */
+export function withoutMedia(message: ChatMessage): ChatMessage {
+  if (message.role !== 'user' || !message.attachments || message.attachments.length === 0) {
+    return message;
+  }
+  const names = message.attachments
+    .map((item) => `${item.kind === 'image' ? 'picture' : 'sound clip'} ${item.name}`)
+    .join(', ');
+  return { role: 'user', content: `${message.content}\n[Attached then: ${names}]` };
 }
 
 /** A tool result in an older turn is cut to this many characters. */

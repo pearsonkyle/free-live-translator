@@ -1,4 +1,5 @@
 import { runTool, type ToolContext } from './tools';
+import type { MediaKind } from './types';
 
 /**
  * What the model is told before each turn: who it is, how to answer, and a
@@ -52,15 +53,38 @@ export function systemPrompt(options: PromptOptions): string {
 }
 
 /**
+ * The model reads the picture or hears the sound; the app's dictionary gives
+ * the readings and meanings, which the model would otherwise guess.
+ */
+const ATTACHED: Record<MediaKind, string> = {
+  image:
+    'A picture. Copy all the Chinese in it, line by line, exactly as written. Then call explain_text with all of it for the readings and meanings. Say if part of it is hard to read. Do not open any page.',
+  audio:
+    'A sound clip. Write down all the Chinese you hear, exactly. Then call explain_text with all of it for the readings and meanings. Say if part of it is unclear. Do not open any page.',
+};
+
+/**
  * The learner's message with the state card (see stateCard) in front. It goes
  * with the message rather than in the system prompt, so the system prompt and
  * the tools stay the same from turn to turn and the model's server (or the
  * browser) can reuse what it already read instead of reading ~2,000 tokens again.
+ * A note about attached pictures or sound goes with it too, only on that turn.
  */
-export function withState(question: string, state: string): string {
-  return state === ''
-    ? question
-    : `[Where the learner is now, from the app]\n${state}\n\n[The learner]\n${question}`;
+export function withState(
+  question: string,
+  state: string,
+  attached: readonly MediaKind[] = [],
+): string {
+  const parts: string[] = [];
+  if (state !== '') {
+    parts.push(`[Where the learner is now, from the app]\n${state}`);
+  }
+  if (attached.length > 0) {
+    parts.push(
+      `[Attached by the learner]\n${ATTACHED[attached.includes('image') ? 'image' : 'audio']}`,
+    );
+  }
+  return parts.length === 0 ? question : `${parts.join('\n\n')}\n\n[The learner]\n${question}`;
 }
 
 /** A few lines about where the learner is, from the same tools the model can call. */

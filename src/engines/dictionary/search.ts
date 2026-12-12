@@ -16,6 +16,9 @@ function usefulness(entry: WordEntry): number {
   return Math.log(entry.frequency + 1) + hskBonus;
 }
 
+/** How much a word's main sense counts for, against its usefulness. */
+const MAIN_SENSE = 8;
+
 function byUsefulness(a: WordEntry, b: WordEntry): number {
   return usefulness(b) - usefulness(a);
 }
@@ -88,26 +91,47 @@ export function search(dictionary: Dictionary, query: string, limit = 40): Searc
   const toned = /[1-5]|[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(word);
   if (/[a-z]/.test(word) && !toned) {
     const whole = new RegExp(`(^|[^a-z])${escapeRegExp(word)}($|[^a-z])`);
+    // "Good morning!" and "(of time) early" both match their plain words.
+    const plain = (definition: string): string =>
+      definition
+        .toLowerCase()
+        .replace(/\(.*?\)\s*/g, '')
+        .replace(/[!?.]+$/, '')
+        .trim();
+    // "big; large; great" is one sense with three ways to say it.
+    const exact = (definition: string): boolean =>
+      definition.split(/;\s*/).some((part) => {
+        const bare = plain(part);
+        return bare === word || bare === `to ${word}`;
+      });
+    // A phrase ("good morning") is best answered by a set expression whose main
+    // sense it is (早上好), even a rare one, before a common word that has it
+    // as a later sense (早 "early / … / Good morning!"). For one word, a common
+    // word stays first and its main sense only breaks near-ties.
+    const phrase = word.includes(' ');
+    const mainMeaning: WordEntry[] = [];
     const exactMeaning: WordEntry[] = [];
     const inMeaning: WordEntry[] = [];
+    const main = new Set<WordEntry>();
     for (const entry of dictionary.entries()) {
-      const definitions = entry.definitions.map((definition) => definition.toLowerCase());
-      if (
-        definitions.some(
-          (definition) =>
-            definition === word ||
-            definition === `to ${word}` ||
-            definition.replace(/\(.*?\)\s*/g, '') === word,
-        )
-      ) {
+      const [first = '', ...rest] = entry.definitions;
+      if (exact(first)) {
+        main.add(entry);
+        (phrase ? mainMeaning : exactMeaning).push(entry);
+      } else if (rest.some(exact)) {
         exactMeaning.push(entry);
-      } else if (definitions.some((definition) => whole.test(definition))) {
+      } else if (entry.definitions.some((definition) => whole.test(definition.toLowerCase()))) {
         inMeaning.push(entry);
       }
     }
+    const score = (entry: WordEntry): number =>
+      usefulness(entry) + (main.has(entry) ? MAIN_SENSE : 0);
     results.push(
-      ...exactMeaning.sort(byUsefulness).map((entry) => ({ entry, match: 'meaning' as const })),
-      ...inMeaning.sort(byUsefulness).map((entry) => ({ entry, match: 'meaning' as const })),
+      ...[
+        mainMeaning.sort(byUsefulness),
+        exactMeaning.sort((a, b) => score(b) - score(a)),
+        inMeaning.sort(byUsefulness),
+      ].flatMap((group) => group.map((entry) => ({ entry, match: 'meaning' as const }))),
     );
   }
   return unique(results, limit);

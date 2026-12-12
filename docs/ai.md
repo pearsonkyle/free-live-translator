@@ -59,11 +59,11 @@ The app runs the model itself with
 [wllama](https://github.com/ngxson/wllama) (llama.cpp built for the browser).
 Once downloaded, it works offline, on a computer or a phone.
 
-| Model                | Download            | Memory while it runs | Notes                                              |
-| -------------------- | ------------------- | -------------------- | -------------------------------------------------- |
-| Qwen3 0.6B (Q4_K_M)  | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.      |
-| **LFM3 1.7B** (Q4_0) | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests.       |
-| LFM3 Omni 2B (Q4_0)  | 1.05 GB plus 271 MB | about 2.1 GB         | Can also take pictures and sound. Weaker at tasks. |
+| Model                | Download            | Memory while it runs | Notes                                           |
+| -------------------- | ------------------- | -------------------- | ----------------------------------------------- |
+| Qwen3 0.6B (Q4_K_M)  | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.   |
+| **LFM3 1.7B** (Q4_0) | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests.    |
+| LFM3 Omni 2B (Q4_0)  | 1.05 GB plus 271 MB | about 2.1 GB         | Also takes pictures and sound. Weaker at tasks. |
 
 How the download works:
 
@@ -229,6 +229,42 @@ Diagrams, and the quizzes and games made with `make_practice`, are drawn by
 the app itself and are on unless you switch them off. Interactive pages are
 for anything else.
 
+## Pictures and sound
+
+With a model that can see or hear, a paperclip button appears next to the
+helper's message box. Attach a photo of a sign, a menu or a page, or a short
+recording, and ask about it. A picture or clip on its own asks what it says.
+
+- **Which models.** LFM3 Omni in this browser. For a server, turn on **The
+  model can see pictures** or **The model can hear sound** in Settings → AI,
+  only if your model can (in llama.cpp, a model started with its `--mmproj`
+  file).
+- **Any phone format.** The app redraws a picture as a JPEG at most 1,024
+  pixels on its longest side, and turns sound into a 16 kHz WAV clip of at
+  most 30 seconds. HEIC photos and m4a or webm recordings work wherever the
+  browser can open them.
+- **Stays on your device.** The file goes only to your own model, like your
+  messages. It is not saved: a new chat or closing the tab forgets it.
+- **The model reads; the dictionary explains.** The model is asked to copy the
+  Chinese it sees or hears exactly and pass it to `explain_text`, so readings
+  and meanings come from the dictionary. Readings it writes itself are checked
+  like any reply. A line under the reply says that the model read the picture
+  itself and can misread a character.
+- **One at a time.** Only the newest picture or clip goes to the model. Earlier
+  ones are replaced by a note, because small models mix up an old picture with
+  a new one, and the earlier reply already says what was in it.
+
+Tested with LFM3 Omni 2B in `llama-server` through the app on a 4-core CPU:
+
+- **A café sign.** 咖啡馆 / 欢迎光临 / 茶 十五元 was copied exactly in about
+  15 s, with readings and meanings from `explain_text`. When it wrote readings
+  itself instead, the app flagged each wrong one.
+- **A recording.** 「你好，我想喝一杯咖啡。请问多少钱？」 (3.5 s) was written
+  down exactly and understood in about 10 s.
+
+Pronunciation feedback is not left to the model: the app's own tone and
+shadowing checks measure your pitch (Learn → Tones and Learn → Shadowing).
+
 ## Chat freely
 
 **Talk → Chat freely** is an open conversation in simple Chinese:
@@ -272,7 +308,43 @@ A task passes when the result is right: the card exists, the page opened, the
 note has a valid tones diagram, the reply names the right meaning and reading,
 and so on. Calling a plausible tool is not enough.
 
-<!-- BENCH TABLE -->
+Results (December 2026, llama.cpp CPU build; median seconds per task on 4
+cores, so a phone in the browser is several times slower):
+
+| Model                           | File    | Passed    | App (16) | MCP (11) | Made-up word | Bad calls | Seconds |
+| ------------------------------- | ------- | --------- | -------- | -------- | ------------ | --------- | ------- |
+| **LFM3 1.7B** (Q4_0)            | 1.05 GB | **26/27** | 15       | 11       | 2 of 2       | 1         | 9       |
+| Qwen3 4B Instruct 2507 (Q4_K_M) | 2.50 GB | 25/27     | 14       | 11       | 2 of 2       | 1         | 23      |
+| Ternary Bonsai 2 2B (Q2_0)      | 547 MB  | 23/27     | 14       | 9        | 2 of 2       | 0         | 14      |
+| LFM3 Omni 2B (Q4_0)             | 1.05 GB | 22/27     | 13       | 9        | 1 of 2       | 0         | 7       |
+| Qwen3 1.7B (Q4_K_M)             | 1.11 GB | 21/27     | 12       | 9        | 0 of 2       | 0         | 11      |
+| Qwen3 0.6B (Q4_K_M)             | 397 MB  | 16/27     | 10       | 6        | 0 of 2       | 2         | 9       |
+| Qwen3 1.7B (UD-IQ3_XXS)         | 765 MB  | 7/27      |          |          |              |           |         |
+
+- **Passed** counts the app and MCP sets together. The made-up word task runs in
+  both, so it is out of 2.
+- **Bad calls** are tool calls with an unknown name or arguments that do not
+  fit the schema. The loop tells the model what was wrong and lets it try again,
+  as the app does.
+- The 3-bit Qwen3 1.7B row is from an earlier run of the harness; it called the
+  wrong tools or none, so it was not run again.
+- The misses that remain:
+  - LFM3 1.7B gave up on the matching game after one bad call;
+  - Qwen3 1.7B and 4B sometimes answer from memory instead of calling a tool;
+  - Ternary Bonsai wrote one note with a diagram the app could not draw;
+  - LFM3 Omni and Qwen3 0.6B answered "good morning" with 早 alone. English
+    look-ups now put a set phrase such as 早上好 first when its main meaning is
+    the whole phrase.
+
+**What we recommend:**
+
+| Where                               | Model                               | Why                                                                                   |
+| ----------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| In this browser                     | LFM3 1.7B                           | Best on every task set; 1 GB. Slow on one CPU thread (see Speed)                      |
+| In this browser, little memory      | Qwen3 0.6B                          | 400 MB and quick, but often picks the wrong tool                                      |
+| In this browser, pictures and sound | LFM3 Omni 2B                        | Reads signs and hears speech well; a little weaker at tools                           |
+| On a computer                       | LFM3 1.7B or Qwen3 4B Instruct 2507 | Both nearly perfect; the 4B needs 2.5 GB and is slower                                |
+| On a computer, smallest             | Ternary Bonsai 2 2B                 | 547 MB and good, but needs a recent llama.cpp with Q2_0, and is too slow in a browser |
 
 To run it yourself, on a folder of GGUF files:
 

@@ -36,7 +36,7 @@ export class BrowserProvider implements ChatProvider {
     }
     const tools = request.tools ?? [];
     const params: Record<string, unknown> = {
-      messages: toWire(request.messages),
+      messages: toWire(request.messages, 'wllama'),
       temperature: request.temperature ?? 0.4,
       ...(request.maxTokens ? { max_tokens: request.maxTokens } : {}),
       ...(tools.length > 0 ? { tools: toolsWire(tools), tool_choice: 'auto' } : {}),

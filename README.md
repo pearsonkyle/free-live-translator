@@ -229,6 +229,10 @@ it up in **Me → Settings → AI**:
   is checked: a reading that is not the dictionary's, Chinese that is not a
   word, a made-up word given a meaning, or a number about you that the app did
   not give it is pointed out under the reply.
+- **Pictures and sound**: with a model that can see or hear (LFM3 Omni in the
+  browser, or a vision model on your server), attach a photo of a sign or a
+  menu, or a short recording, and ask what it says. The model copies the
+  Chinese; the dictionary gives the readings and meanings.
 - **Interactive pages** (off unless you allow them): the model can write a
   small page with code, such as a drill or a game, which runs sealed off from
   the app, its data and the internet. Its code is one tap away.

@@ -12,9 +12,23 @@ export interface ToolCall {
   arguments: string;
 }
 
+/** A picture or a sound clip the learner attached, prepared for the model. */
+export interface Attachment {
+  kind: MediaKind;
+  /** image/jpeg or audio/wav once prepared, which every model runtime reads. */
+  mime: string;
+  data: ArrayBuffer;
+  /** The learner's file name, shown in the chat. */
+  name: string;
+  /** Seconds of sound kept (clips are cut to a limit). */
+  seconds?: number;
+}
+
+export type MediaKind = 'image' | 'audio';
+
 export type ChatMessage =
   | { role: 'system'; content: string }
-  | { role: 'user'; content: string }
+  | { role: 'user'; content: string; attachments?: readonly Attachment[] }
   | { role: 'assistant'; content: string; toolCalls?: ToolCall[] }
   | { role: 'tool'; content: string; toolCallId: string; name: string };
 

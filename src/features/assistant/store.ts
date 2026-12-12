@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 import { aiConfigOf, toolsOff, useAi } from '../../ai/config';
-import { runTurn } from '../../ai/conversation';
+import { runTurn, withoutMedia } from '../../ai/conversation';
 import { checkReply, type ReplyCheck } from '../../ai/facts';
 import { stateCard, systemPrompt, withState } from '../../ai/prompt';
 import { providerFor } from '../../ai/providers';
 import { toolDefinitions } from '../../ai/toolspec';
 import type { ToolAction, ToolContext } from '../../ai/tools';
-import { AiError, type AiErrorKind, type ChatMessage } from '../../ai/types';
+import { AiError, type AiErrorKind, type Attachment, type ChatMessage } from '../../ai/types';
 import { useSettings } from '../../app/settings';
 import { contentStore } from '../../content/store';
 import { db } from '../../data/db';
@@ -19,7 +19,7 @@ import { useAssistantUi } from './ui';
  */
 
 export type AssistantItem =
-  | { id: string; kind: 'user'; text: string }
+  | { id: string; kind: 'user'; text: string; attachments?: readonly Attachment[] }
   | {
       id: string;
       kind: 'reply';
@@ -28,6 +28,8 @@ export type AssistantItem =
       label: string;
       /** The reply was made from the tools' own summaries. */
       fallback: boolean;
+      /** The question came with a picture or clip, which the model read itself. */
+      aboutMedia?: boolean;
       check: ReplyCheck | null;
       seconds: number;
     }
@@ -55,7 +57,7 @@ interface AssistantStore {
   items: AssistantItem[];
   /** What the model has seen, in the chat API's form. */
   history: ChatMessage[];
-  send: (text: string, deps: AssistantDeps) => Promise<void>;
+  send: (text: string, deps: AssistantDeps, attachments?: readonly Attachment[]) => Promise<void>;
   stop: () => void;
   undo: (id: string) => Promise<void>;
   clear: () => void;
@@ -91,20 +93,21 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
   draft: '',
   items: [],
   history: [],
-  send: async (text, deps) => {
+  send: async (text, deps, attachments = []) => {
     const question = text.trim();
     if (question === '' || get().busy) {
       return;
     }
+    const media = attachments.length > 0 ? { attachments } : {};
     controller?.abort();
     controller = new AbortController();
     const signal = controller.signal;
     const turn = generation;
-    const asked: ChatMessage = { role: 'user', content: question };
+    const asked: ChatMessage = { role: 'user', content: question, ...media };
     set((now) => ({
       busy: true,
       draft: '',
-      items: [...now.items, { id: nextId(), kind: 'user', text: question }],
+      items: [...now.items, { id: nextId(), kind: 'user', text: question, ...media }],
     }));
     const started = Date.now();
     try {
@@ -117,7 +120,18 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
       const result = await runTurn({
         provider,
         system: systemPrompt({ locale: deps.locale, track, script, place: 'app' }),
-        history: [...get().history, { role: 'user', content: withState(question, state) }],
+        history: [
+          ...get().history,
+          {
+            role: 'user',
+            content: withState(
+              question,
+              state,
+              attachments.map((attachment) => attachment.kind),
+            ),
+            ...media,
+          },
+        ],
         tools: toolDefinitions('app', toolsOff(config)),
         ctx,
         context: config.provider === 'browser' ? Math.min(config.context, 8192) : config.context,
@@ -154,7 +168,7 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
         // No dictionary yet (first visit, offline): the reply is shown unchecked.
       }
       set((now) => ({
-        history: [...now.history, asked, ...result.added],
+        history: [...now.history, withoutMedia(asked), ...result.added],
         items: [
           ...now.items,
           {
@@ -163,6 +177,7 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
             text: result.reply,
             label: provider.label,
             fallback: result.fallback,
+            ...(attachments.length > 0 ? { aboutMedia: true } : {}),
             check,
             seconds: (Date.now() - started) / 1000,
           },
@@ -175,7 +190,7 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
       const kind: AiErrorKind = error instanceof AiError ? error.kind : 'server';
       const detail = error instanceof Error ? error.message : String(error);
       set((now) => ({
-        history: [...now.history, asked],
+        history: [...now.history, withoutMedia(asked)],
         items:
           kind === 'aborted'
             ? now.items

@@ -33,6 +33,21 @@ const provider: ChatProvider = {
   },
 };
 
+// Browsers redraw the picture as a JPEG; jsdom cannot, so the bytes are made up.
+vi.mock('../../../src/ai/media', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../src/ai/media')>();
+  return {
+    ...actual,
+    prepareAttachment: (file: File) =>
+      Promise.resolve({
+        kind: 'image',
+        mime: 'image/jpeg',
+        data: new Uint8Array([1, 2, 3]).buffer,
+        name: file.name,
+      }),
+  };
+});
+
 vi.mock('../../../src/ai/providers', () => ({
   providerFor: () => Promise.resolve(provider),
   releaseBrowserEngine: () => Promise.resolve(),
@@ -58,7 +73,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  useAi.getState().update({ provider: 'off', baseUrl: '' });
+  useAi.getState().update({ provider: 'off', baseUrl: '', serverMedia: [] });
 });
 
 async function ask(text: string): Promise<HTMLElement> {
@@ -95,6 +110,52 @@ describe('the helper', () => {
     const [word] = within(panel).getAllByRole('button', { name: '咖啡' });
     await userEvent.setup().click(word as HTMLElement);
     expect(await screen.findByRole('dialog', { name: 'Word' })).toHaveTextContent('coffee');
+  });
+
+  it('takes a picture when the model can see, and sends it with the question', async () => {
+    URL.createObjectURL = vi.fn(() => 'blob:picture');
+    URL.revokeObjectURL = vi.fn();
+    script.steps = [{ content: 'It says 咖啡 (kāfēi), coffee.' }];
+    renderApp('/learn');
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Ask the helper' }));
+    let panel = await screen.findByRole('complementary', { name: 'Helper' });
+    // A text-only model: no button.
+    expect(within(panel).queryByRole('button', { name: /Attach/ })).toBeNull();
+    act(() => {
+      useAi.getState().update({ serverMedia: ['image'] });
+    });
+    panel = await screen.findByRole('complementary', { name: 'Helper' });
+    expect(within(panel).getByRole('button', { name: 'Attach a picture' })).toBeInTheDocument();
+    await user.upload(
+      within(panel).getByTestId('assistant-file'),
+      new File([new Uint8Array(4)], 'sign.jpg', { type: 'image/jpeg' }),
+    );
+    expect(await within(panel).findByRole('img', { name: 'sign.jpg' })).toBeInTheDocument();
+    // No words needed: a picture alone asks what it says.
+    await user.click(within(panel).getByRole('button', { name: 'Send' }));
+    expect(
+      await within(panel).findByText(/The model read the picture or clip itself/),
+    ).toBeInTheDocument();
+    const asked = script.requests[0]?.messages.at(-1);
+    expect(asked).toMatchObject({
+      role: 'user',
+      attachments: [{ kind: 'image', name: 'sign.jpg' }],
+    });
+    expect(asked?.content).toContain('[Attached by the learner]');
+    expect(asked?.content).toContain('What does the Chinese in this picture say?');
+    // The picture stays in the chat, and the box is ready for the next question.
+    expect(within(panel).getByRole('img', { name: 'sign.jpg' })).toBeInTheDocument();
+    expect(within(panel).queryByRole('button', { name: 'Remove sign.jpg' })).toBeNull();
+    // The next question goes without the old picture, which the reply described.
+    await user.type(within(panel).getByLabelText(/Ask about Chinese/), 'And the price?');
+    await user.click(within(panel).getByRole('button', { name: 'Send' }));
+    await waitFor(() => {
+      expect(script.requests).toHaveLength(2);
+    });
+    const earlier = script.requests[1]?.messages.find((message) => message.role === 'user');
+    expect(earlier).not.toHaveProperty('attachments');
+    expect(earlier?.content).toContain('[Attached then: picture sign.jpg]');
   });
 
   it('says when a reply matches the dictionary', async () => {

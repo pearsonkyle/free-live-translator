@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { safeLocalStorage } from '../lib/sessionMarker';
+import { browserModel as catalogModel } from './browser/catalog';
+import type { MediaKind } from './types';
 
 /**
  * How to reach a language model, if at all. Kept apart from the learning
@@ -30,6 +32,8 @@ export interface AiConfig {
   thinking: boolean;
   /** Let the helper show small pages it writes (run in a sealed frame). */
   playground: boolean;
+  /** What the server's model can take besides text, as the learner says. */
+  serverMedia: MediaKind[];
 }
 
 export const DEFAULT_AI: AiConfig = {
@@ -42,6 +46,7 @@ export const DEFAULT_AI: AiConfig = {
   browserModel: '',
   thinking: false,
   playground: false,
+  serverMedia: [],
 };
 
 /** Common local servers and their default addresses. */
@@ -66,7 +71,7 @@ export function parseAiConfig(raw: string | null | undefined): AiConfig {
   } catch {
     stored = null;
   }
-  const out: AiConfig = { ...DEFAULT_AI, disabledTools: [] };
+  const out: AiConfig = { ...DEFAULT_AI, disabledTools: [], serverMedia: [] };
   if (!isRecord(stored)) {
     return out;
   }
@@ -80,6 +85,7 @@ export function parseAiConfig(raw: string | null | undefined): AiConfig {
     browserModel,
     thinking,
     playground,
+    serverMedia,
   } = stored;
   if (provider === 'off' || provider === 'server' || provider === 'browser') {
     out.provider = provider;
@@ -107,6 +113,9 @@ export function parseAiConfig(raw: string | null | undefined): AiConfig {
   }
   if (typeof playground === 'boolean') {
     out.playground = playground;
+  }
+  if (Array.isArray(serverMedia)) {
+    out.serverMedia = (['image', 'audio'] as const).filter((kind) => serverMedia.includes(kind));
   }
   return out;
 }
@@ -204,4 +213,14 @@ export function aiReady(config: Pick<AiConfig, 'provider' | 'baseUrl' | 'browser
 /** Tools to leave out: those switched off, and the playground unless it is allowed. */
 export function toolsOff(config: Pick<AiConfig, 'disabledTools' | 'playground'>): string[] {
   return config.playground ? config.disabledTools : [...config.disabledTools, 'make_playground'];
+}
+
+/** Pictures and sound the chosen model can take: from the catalog, or as set for a server. */
+export function mediaFor(
+  config: Pick<AiConfig, 'provider' | 'browserModel' | 'serverMedia'>,
+): MediaKind[] {
+  if (config.provider === 'browser') {
+    return [...(catalogModel(config.browserModel)?.media ?? [])];
+  }
+  return config.provider === 'server' ? [...config.serverMedia] : [];
 }
