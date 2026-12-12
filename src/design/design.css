@@ -227,8 +227,91 @@ mark {
   gap: 16px;
 }
 
-.page.narrow {
+.page.narrow,
+.page.split {
   max-width: 720px;
+}
+
+/*
+ * Split pages (Me, Review, Offline …) are one column on phones and tablets,
+ * and two side by side on wide screens instead of a narrow strip in the middle.
+ */
+.split-main,
+.split-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (min-width: 1200px) {
+  .page.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 16px 24px;
+    max-width: 1180px;
+  }
+
+  .page.split > :not(.split-main, .split-side) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* "← Back" above a page title: a full-size target, not a line of text. */
+.back-link {
+  margin: 0 0 -8px;
+}
+
+.back-link a,
+.tap-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.tap-link.small {
+  min-height: 32px;
+}
+
+/* Running text stays at a readable measure, whatever the width of its card. */
+.page p,
+.page .notice {
+  max-inline-size: 72ch;
+}
+
+.empty-state p {
+  margin-inline: auto;
+}
+
+/* A plain disclosure ("Meaning") is a full-height target. */
+details.plain > summary {
+  padding: 10px 0;
+  line-height: 1.5;
+  cursor: pointer;
+  color: var(--c-link);
+}
+
+/* Two choices, each a button with a line under it: side by side when they fit. */
+.option-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+
+/* Headings and short lines never leave one word alone on the last line. */
+h1,
+h2,
+h3,
+.up-next-title,
+.field-label {
+  text-wrap: balance;
+}
+
+p,
+.lead {
+  text-wrap: pretty;
 }
 
 .page-header {
@@ -418,6 +501,8 @@ h2.section,
   text-decoration: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .btn:active:not(:disabled) {
@@ -469,19 +554,22 @@ h2.section,
 
 /* Pill switch: a row of choices with uppercase mono labels. */
 
+/* On a narrow screen the choices wrap onto a second row rather than inside a pill. */
 .pills {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 4px;
   background: var(--c-surface);
   border: var(--bw) solid var(--c-border);
-  border-radius: 999px;
+  border-radius: 24px;
 }
 
 .pill {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 38px;
   padding: 0 10px;
+  white-space: nowrap;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -699,9 +787,11 @@ rt {
   padding: 8px 10px;
   border-radius: var(--radius-s);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1.2;
   text-align: left;
+  text-wrap: balance;
   cursor: pointer;
 }
 
@@ -764,10 +854,15 @@ rt {
   flex: none;
 }
 
+/* Auto takes two cells, so the seven choices fill rows of 2, 4 or 8 evenly. */
 .theme-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
   gap: 8px;
+}
+
+.theme-grid .swatch.auto {
+  grid-column: span 2;
 }
 
 .swatch[aria-pressed='true'] {
@@ -838,6 +933,29 @@ rt {
   padding: 10px 0;
   color: var(--c-ink);
   text-decoration: none;
+}
+
+/* A panel that is one big link: a picture, a title with a line under it, a chevron. */
+.entry-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--c-ink);
+  text-decoration: none;
+}
+
+.entry-card > .stack {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-card > :is(svg, img) {
+  flex: none;
+}
+
+.entry-card:focus-visible {
+  outline: 3px solid var(--c-link);
+  outline-offset: 2px;
 }
 
 .link-row:focus-visible {

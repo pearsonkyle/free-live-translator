@@ -232,8 +232,8 @@ async function main() {
     }
   }
 
-  // Every character the study buddy says, or the learner is taught to say, needs a reading:
-  // the buddy's lips and the answer matching both go by it.
+  // Every character the other person says in Talk, or the learner is taught to say, needs a
+  // reading: the waveform's syllables and the answer matching both go by it.
   let talkChars = 0;
   for (const scenario of await loadTalk()) {
     const slotValues = Object.values(scenario.slots ?? {}).flat();

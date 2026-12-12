@@ -142,64 +142,68 @@ export default function OfflinePage(): JSX.Element {
   const share = use ? Math.min(1, use.used / Math.max(1, use.quota)) : 0;
 
   return (
-    <main className="page narrow">
-      <p>
+    <main className="page split">
+      <p className="back-link">
         <Link to="/me">← {t.common.back}</Link>
       </p>
       <PageHeader title={t.offline.title} lead={t.offline.lead} />
 
-      <div className="panel stack">
-        {use === undefined ? (
-          <span className="muted">{t.common.checking}</span>
-        ) : use === null ? (
-          <span className="muted">{t.offline.storageUnknown}</span>
-        ) : (
-          <>
-            <span>
-              {t.offline.storage(formatBytes(use.used, locale), formatBytes(use.quota, locale))}
-            </span>
-            <div
-              className="meter accent"
-              role="meter"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(share * 100)}
-              aria-label={t.offline.title}
-            >
-              <span style={{ width: `${String(Math.max(share * 100, 1))}%` }} />
+      <div className="split-main">
+        <div className="panel stack">
+          {use === undefined ? (
+            <span className="muted">{t.common.checking}</span>
+          ) : use === null ? (
+            <span className="muted">{t.offline.storageUnknown}</span>
+          ) : (
+            <>
+              <span>
+                {t.offline.storage(formatBytes(use.used, locale), formatBytes(use.quota, locale))}
+              </span>
+              <div
+                className="meter accent"
+                role="meter"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(share * 100)}
+                aria-label={t.offline.title}
+              >
+                <span style={{ width: `${String(Math.max(share * 100, 1))}%` }} />
+              </div>
+            </>
+          )}
+          {persisted === true ? (
+            <span className="chip mastered">{t.offline.kept}</span>
+          ) : (
+            <div className="stack tight">
+              <button type="button" className="btn" onClick={request}>
+                {t.offline.keep}
+              </button>
+              <span className="muted small">
+                {persisted === false ? t.offline.notKept : t.offline.keepDetail}
+              </span>
             </div>
-          </>
-        )}
-        {persisted === true ? (
-          <span className="chip mastered">{t.offline.kept}</span>
-        ) : (
-          <div className="stack tight">
-            <button type="button" className="btn" onClick={request}>
-              {t.offline.keep}
-            </button>
-            <span className="muted small">
-              {persisted === false ? t.offline.notKept : t.offline.keepDetail}
-            </span>
-          </div>
-        )}
+          )}
+        </div>
+
+        <Section title={t.transfer.onDevice} className="flush">
+          {items === null ? (
+            <p className="muted">{t.common.checking}</p>
+          ) : (
+            <ul className="link-list">
+              {items.map((item) => (
+                <ItemRow key={item.id} item={item} onRemoved={refresh} />
+              ))}
+            </ul>
+          )}
+        </Section>
+        <p className="muted small">
+          {t.offline.manage} <Link to="/">{t.common.openTranslator}</Link>
+        </p>
       </div>
 
-      <Section title={t.transfer.onDevice} className="flush">
-        {items === null ? (
-          <p className="muted">{t.common.checking}</p>
-        ) : (
-          <ul className="link-list">
-            {items.map((item) => (
-              <ItemRow key={item.id} item={item} onRemoved={refresh} />
-            ))}
-          </ul>
-        )}
-      </Section>
-      <p className="muted small">
-        {t.offline.manage} <Link to="/">{t.common.openTranslator}</Link>
-      </p>
-
-      <PackSection use={use} onChange={refresh} />
+      <div className="split-side">
+        <PackSection use={use} onChange={refresh} />
+      </div>
     </main>
   );
 }

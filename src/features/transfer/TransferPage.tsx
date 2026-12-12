@@ -154,134 +154,138 @@ export default function TransferPage(): JSX.Element {
     : '';
 
   return (
-    <main className="page narrow">
-      <p>
+    <main className="page split">
+      <p className="back-link">
         <Link to="/me">← {t.common.back}</Link>
       </p>
       <PageHeader title={t.transfer.title} lead={t.transfer.lead} />
 
-      <section className="stack" aria-label={t.transfer.onDevice}>
-        <span className="mono-label">{t.transfer.onDevice}</span>
-        <div className="grid-2 wide-4">
-          {TILES.map((name, i) => (
-            <div key={name} className={i === 0 ? 'tile key' : 'tile'}>
-              <div className="mono-label">{t.transfer.tables[name]}</div>
-              <div className="tile-value">{counts ? String(counts[name]) : '–'}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="split-main">
+        <section className="stack" aria-label={t.transfer.onDevice}>
+          <span className="mono-label">{t.transfer.onDevice}</span>
+          <div className="grid-2 wide-4">
+            {TILES.map((name, i) => (
+              <div key={name} className={i === 0 ? 'tile key' : 'tile'}>
+                <div className="mono-label">{t.transfer.tables[name]}</div>
+                <div className="tile-value">{counts ? String(counts[name]) : '–'}</div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      <Section title={t.transfer.saveTitle}>
-        <p className="muted">{t.transfer.saveDetail}</p>
-        <div className="row">
-          <button
-            type="button"
-            className="btn primary"
-            disabled={busy}
-            onClick={() => void save(false)}
-          >
-            {t.transfer.save}
-          </button>
-          {canShareFiles() && (
-            <button type="button" className="btn" disabled={busy} onClick={() => void save(true)}>
-              {t.transfer.share}
+        <Section title={t.transfer.saveTitle}>
+          <p className="muted">{t.transfer.saveDetail}</p>
+          <div className="row">
+            <button
+              type="button"
+              className="btn primary"
+              disabled={busy}
+              onClick={() => void save(false)}
+            >
+              {t.transfer.save}
             </button>
-          )}
-        </div>
-      </Section>
+            {canShareFiles() && (
+              <button type="button" className="btn" disabled={busy} onClick={() => void save(true)}>
+                {t.transfer.share}
+              </button>
+            )}
+          </div>
+        </Section>
 
-      <Section title={t.transfer.restoreTitle}>
-        <p className="muted">{t.transfer.restoreDetail}</p>
-        <label className="btn file-button" htmlFor={fileInputId}>
-          {t.transfer.choose}
-        </label>
-        <input
-          ref={fileInput}
-          id={fileInputId}
-          className="visually-hidden"
-          type="file"
-          accept=".gz,.json,application/gzip,application/json"
-          disabled={busy}
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) {
-              void open(file);
-            }
+        <Section title={t.transfer.restoreTitle}>
+          <p className="muted">{t.transfer.restoreDetail}</p>
+          <label className="btn file-button" htmlFor={fileInputId}>
+            {t.transfer.choose}
+          </label>
+          <input
+            ref={fileInput}
+            id={fileInputId}
+            className="visually-hidden"
+            type="file"
+            accept=".gz,.json,application/gzip,application/json"
+            disabled={busy}
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) {
+                void open(file);
+              }
+            }}
+          />
+          {pending && (
+            <div className="panel flat highlight stack" ref={pendingPanel}>
+              {changes.length === 0 ? (
+                <p>{t.transfer.nothingNew}</p>
+              ) : (
+                <>
+                  <p>{t.transfer.preview(date)}</p>
+                  <ul className="change-list">
+                    {changes.map((row) => (
+                      <li key={row.table}>
+                        <span>{t.transfer.tables[row.table]}</span>
+                        <span className="row tight">
+                          {row.added > 0 && (
+                            <span className="chip learning">{t.transfer.added(row.added)}</span>
+                          )}
+                          {row.updated > 0 && (
+                            <span className="chip">{t.transfer.updated(row.updated)}</span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {pending.backup.settings && (
+                <label className="check-row">
+                  <input
+                    type="checkbox"
+                    checked={useBackupSettings}
+                    onChange={(event) => {
+                      setUseBackupSettings(event.target.checked);
+                    }}
+                  />
+                  <span>{t.transfer.alsoSettings}</span>
+                </label>
+              )}
+              <div className="row">
+                <button
+                  type="button"
+                  className="btn primary"
+                  disabled={busy || (changes.length === 0 && !useBackupSettings)}
+                  onClick={() => void combine()}
+                >
+                  {t.transfer.combine}
+                </button>
+                <button
+                  type="button"
+                  className="btn ghost"
+                  disabled={busy}
+                  onClick={() => {
+                    setPending(null);
+                  }}
+                >
+                  {t.common.cancel}
+                </button>
+              </div>
+            </div>
+          )}
+        </Section>
+
+        <p className="sr-status" role="status" aria-live="polite">
+          {status}
+        </p>
+      </div>
+
+      <div className="split-side">
+        <QrTransfer
+          makeBytes={backupBytes}
+          onBytes={(bytes) => {
+            void openBytes(bytes);
           }}
         />
-        {pending && (
-          <div className="panel flat highlight stack" ref={pendingPanel}>
-            {changes.length === 0 ? (
-              <p>{t.transfer.nothingNew}</p>
-            ) : (
-              <>
-                <p>{t.transfer.preview(date)}</p>
-                <ul className="change-list">
-                  {changes.map((row) => (
-                    <li key={row.table}>
-                      <span>{t.transfer.tables[row.table]}</span>
-                      <span className="row tight">
-                        {row.added > 0 && (
-                          <span className="chip learning">{t.transfer.added(row.added)}</span>
-                        )}
-                        {row.updated > 0 && (
-                          <span className="chip">{t.transfer.updated(row.updated)}</span>
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {pending.backup.settings && (
-              <label className="check-row">
-                <input
-                  type="checkbox"
-                  checked={useBackupSettings}
-                  onChange={(event) => {
-                    setUseBackupSettings(event.target.checked);
-                  }}
-                />
-                <span>{t.transfer.alsoSettings}</span>
-              </label>
-            )}
-            <div className="row">
-              <button
-                type="button"
-                className="btn primary"
-                disabled={busy || (changes.length === 0 && !useBackupSettings)}
-                onClick={() => void combine()}
-              >
-                {t.transfer.combine}
-              </button>
-              <button
-                type="button"
-                className="btn ghost"
-                disabled={busy}
-                onClick={() => {
-                  setPending(null);
-                }}
-              >
-                {t.common.cancel}
-              </button>
-            </div>
-          </div>
-        )}
-      </Section>
 
-      <p className="sr-status" role="status" aria-live="polite">
-        {status}
-      </p>
-
-      <QrTransfer
-        makeBytes={backupBytes}
-        onBytes={(bytes) => {
-          void openBytes(bytes);
-        }}
-      />
-
-      <Flashcards />
+        <Flashcards />
+      </div>
     </main>
   );
 }

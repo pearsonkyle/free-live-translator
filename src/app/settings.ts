@@ -1,4 +1,3 @@
-import { z } from 'zod';
 import { create } from 'zustand';
 import { safeLocalStorage } from '../lib/sessionMarker';
 import { THEME_IDS } from '../design/themes';
@@ -14,46 +13,85 @@ export type Size = (typeof SIZES)[number];
 export const PERSONAS = ['ear', 'eye', 'heritage', 'traveller'] as const;
 export type Persona = (typeof PERSONAS)[number];
 
-export const settingsSchema = z.object({
-  theme: z.enum([...THEME_IDS, 'auto']),
-  calm: z.boolean(),
-  motion: z.enum(['system', 'reduce', 'full']),
-  textSize: z.enum(SIZES),
-  hanziSize: z.enum(SIZES),
-  experience: z.enum(['playful', 'classic']),
-  dailyGoal: z.union([z.literal(0), z.literal(10), z.literal(20), z.literal(30), z.literal(50)]),
-  track: z.enum(['mandarin', 'cantonese', 'both']),
-  script: z.enum(['simplified', 'traditional']),
-  romanisation: z.enum(['always', 'tap', 'never']),
-  toneColours: z.boolean(),
-  statusUnderlines: z.boolean(),
-  hskColours: z.boolean(),
-  allowOnlineVideo: z.boolean(),
-  persona: z.enum(PERSONAS).nullable(),
-  onboarded: z.boolean(),
-  buddy: z.enum(['3d', '2d', 'off']),
-  newPerDay: z.union([
-    z.literal(0),
-    z.literal(5),
-    z.literal(10),
-    z.literal(15),
-    z.literal(20),
-    z.literal(30),
-  ]),
-  faceRecall: z.boolean(),
-  faceListen: z.boolean(),
-  faceWrite: z.boolean(),
-  /** The learner's speaking range in Hz, measured on the Tones page; null until then. */
-  voiceRange: z
-    .object({ low: z.number().min(40).max(800), high: z.number().min(40).max(800) })
-    .refine((range) => range.high > range.low)
-    .nullable(),
-});
+type Check<T> = (value: unknown) => value is T;
 
-export type Settings = z.infer<typeof settingsSchema>;
+const oneOf =
+  <const T extends string | number>(values: readonly T[]): Check<T> =>
+  (value): value is T =>
+    (values as readonly unknown[]).includes(value);
+const flag: Check<boolean> = (value): value is boolean => typeof value === 'boolean';
+const orNull =
+  <T>(check: Check<T>): Check<T | null> =>
+  (value): value is T | null =>
+    value === null || check(value);
+const hz = (value: unknown): boolean =>
+  typeof value === 'number' && Number.isFinite(value) && value >= 40 && value <= 800;
+
+export interface VoiceRange {
+  low: number;
+  high: number;
+}
+
+const voiceRange: Check<VoiceRange> = (value): value is VoiceRange => {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const { low, high } = value as Record<string, unknown>;
+  return hz(low) && hz(high) && (high as number) > (low as number);
+};
+
+/**
+ * Each setting and the values it can take. Checked by hand rather than with
+ * a schema library, so that the first page stays small.
+ */
+const CHECKS = {
+  theme: oneOf([...THEME_IDS, 'auto']),
+  calm: flag,
+  motion: oneOf(['system', 'reduce', 'full']),
+  textSize: oneOf(SIZES),
+  hanziSize: oneOf(SIZES),
+  experience: oneOf(['playful', 'classic']),
+  dailyGoal: oneOf([0, 10, 20, 30, 50]),
+  track: oneOf(['mandarin', 'cantonese', 'both']),
+  script: oneOf(['simplified', 'traditional']),
+  romanisation: oneOf(['always', 'tap', 'never']),
+  toneColours: flag,
+  statusUnderlines: flag,
+  hskColours: flag,
+  allowOnlineVideo: flag,
+  persona: orNull(oneOf(PERSONAS)),
+  onboarded: flag,
+  /** How a spoken line is drawn in Talk: a waveform coloured by tone, or nothing. */
+  voiceVisual: oneOf(['wave', 'off']),
+  newPerDay: oneOf([0, 5, 10, 15, 20, 30]),
+  faceRecall: flag,
+  faceListen: flag,
+  faceWrite: flag,
+  /** The learner's speaking range in Hz, measured on the Tones page; null until then. */
+  voiceRange: orNull(voiceRange),
+} as const;
+
+export type Settings = {
+  -readonly [K in keyof typeof CHECKS]: (typeof CHECKS)[K] extends Check<infer T> ? T : never;
+};
+
+/** The settings in a value that are known and valid; anything else is left out. */
+export function knownSettings(value: unknown): Partial<Settings> {
+  if (typeof value !== 'object' || value === null) {
+    return {};
+  }
+  const out: Record<string, unknown> = {};
+  for (const [key, check] of Object.entries(CHECKS) as [string, Check<unknown>][]) {
+    const field = (value as Record<string, unknown>)[key];
+    if (check(field)) {
+      out[key] = field;
+    }
+  }
+  return out;
+}
 
 export const DEFAULT_SETTINGS: Settings = {
-  theme: 'auto',
+  theme: 'paper',
   calm: false,
   motion: 'system',
   textSize: 'm',
@@ -69,7 +107,7 @@ export const DEFAULT_SETTINGS: Settings = {
   allowOnlineVideo: false,
   persona: null,
   onboarded: false,
-  buddy: '3d',
+  voiceVisual: 'wave',
   newPerDay: 10,
   faceRecall: false,
   faceListen: false,
@@ -96,16 +134,13 @@ export function parseSettings(raw: string | null | undefined): Settings {
   if (typeof stored !== 'object' || stored === null) {
     return { ...DEFAULT_SETTINGS };
   }
-  const result: Record<string, unknown> = { ...DEFAULT_SETTINGS };
-  const shape = settingsSchema.shape;
-  for (const [key, schema] of Object.entries(shape)) {
-    const value = (stored as Record<string, unknown>)[key];
-    const parsed = (schema as z.ZodType).safeParse(value);
-    if (parsed.success) {
-      result[key] = parsed.data;
-    }
+  const legacy = stored as Record<string, unknown>;
+  const result: Settings = { ...DEFAULT_SETTINGS, ...knownSettings(stored) };
+  // Before 0.27 Talk had a study buddy; turning it off now turns off the waveform.
+  if (legacy['voiceVisual'] === undefined && legacy['buddy'] === 'off') {
+    result.voiceVisual = 'off';
   }
-  return result as Settings;
+  return result;
 }
 
 export function readSettings(storage: Storage | null): Settings {

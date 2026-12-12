@@ -161,26 +161,28 @@ for common characters come with the app. The full dictionary, and stroke order
 and look-alikes for every character, are downloads in **Me → Offline
 library**, with **Get ready for a trip** to fetch everything at once.
 
-Since version 0.26 you can **talk with your study buddy**:
+Since version 0.26 you can **talk** in Chinese, and since 0.27 the app is
+light by default, folds away the units you have finished and uses wide screens
+in two columns:
 
-- **Talk** (Learn → Talk with your buddy, or the end of a unit): six short
+- **Talk** (Learn → Conversations, or the end of a unit): six short
   role-plays, out loud: introductions, ordering coffee, a first day at work
-  (_工作_), shopping, and in Cantonese, dim sum and a taxi. The buddy speaks
-  its line; answer by speaking or by typing. It understands answers said in
-  different ways (我要茶, 我想喝茶, 茶…), and a tone slip still counts. When it
-  is not sure it asks **Did you mean…?** and offers the line to say; **Help me
-  say it** plays the possible answers first. Phrases you needed help with go to
-  **My words** for review.
-- **The study buddy** is a computer-generated 3D face (Google's GNM head) whose
-  lips move with the Chinese it says and which smiles, frowns, blinks and
-  listens. The 3D head is a 1.6 MB download in the Offline library; until then,
-  and on devices without WebGL 2, it is drawn flat. You can also turn it off.
-- **Dress your buddy** (Me → Your buddy): hair, tops, hats, glasses, earrings
-  or headphones, a scarf, a pin and the place behind it. Some things are free;
-  the rest are earned by fixed rules, such as finishing the _At work_ unit
-  (a blazer and tie) or passing the HSK 1 readiness test (a graduation cap).
-  Each locked item says how to earn it and links there. Nothing is bought or
-  random.
+  (_工作_), shopping, and in Cantonese, dim sum and a taxi. The barista,
+  shopkeeper or driver speaks its line; answer by speaking or by typing. It
+  understands answers said in different ways (我要茶, 我想喝茶, 茶…), and a tone
+  slip still counts. When it is not sure it asks **Did you mean…?** and offers
+  the line to say; **Help me say it** plays the possible answers first. Phrases
+  you needed help with go to **My words** for review.
+- **The voice, drawn**: each line is shown as a waveform that fills in as it
+  is spoken, coloured by tone, with the pinyin of each syllable under it, so
+  you can see the shape of what you hear. While you answer it shows your own
+  voice. Nothing moves until something is said; you can turn it off in **Me**.
+- **Achievements** (Me → Achievements): badges for words known, units and
+  tests finished, good tone and writing scores, conversations and days
+  studied. They are worked out from your progress by fixed rules; each one
+  not yet earned says how to earn it and links there. They show only on the
+  screen at the end of a lesson (or as a quiet line in Classic), never in the
+  middle of one, with no pop-ups, sounds, streak warnings or leaderboards.
 
 What you say is understood on the device and never leaves it. See the
 [plan and designs](docs/learning/README.md).

@@ -19,9 +19,8 @@ import { useLearnMessages } from './messages';
 import { Onboarding } from './Onboarding';
 import { WordPicture } from './parts';
 import { learnTrack, useLearnProgress } from './useLearn';
-import { Buddy } from '../buddy/Buddy';
-import { DEFAULT_OUTFIT, itemOf, useBuddy } from '../buddy/buddyData';
 import { useTalkMessages } from '../talk/messages';
+import { WaveGlyph } from '../talk/VoiceWave';
 import '../../design/learn.css';
 
 function LinkRow({
@@ -46,24 +45,12 @@ function LinkRow({
   );
 }
 
-/** The study buddy, inviting a conversation. Drawn flat here to keep Learn light. */
+/** The way to Talk: short spoken role-plays. */
 function TalkCard(): JSX.Element {
   const t = useTalkMessages().talk;
-  const buddy = useBuddy();
-  const show = useSettings((settings) => settings.buddy !== 'off');
   return (
-    <Link className="panel talk-entry" to="/talk">
-      {show && (
-        <Buddy
-          outfit={buddy?.outfit ?? DEFAULT_OUTFIT}
-          itemOf={itemOf}
-          mood="idle"
-          speech={null}
-          mode="2d"
-          size="small"
-          label={t.buddyLabel}
-        />
-      )}
+    <Link className="panel entry-card learn-talk" to="/talk">
+      <WaveGlyph />
       <span className="stack tight">
         <span className="field-label">{t.learnCard}</span>
         <span className="muted small">{t.learnCardDetail}</span>
@@ -165,7 +152,7 @@ function Course(): JSX.Element {
 
       <TalkCard />
 
-      <section className="stack" aria-labelledby="course-title">
+      <section className="stack learn-course" aria-labelledby="course-title">
         <h2 className="section-title" id="course-title">
           {t.courseTitle}
         </h2>
@@ -228,7 +215,7 @@ function Course(): JSX.Element {
         </section>
       </div>
 
-      <p>
+      <p className="learn-foot">
         <Link className="btn ghost" to="/me">
           {t.changeAnswers}
         </Link>

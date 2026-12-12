@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { settingsSchema, type Settings } from '../app/settings';
+import { knownSettings, type Settings } from '../app/settings';
 import { TABLES, type LearnDatabase, type TableName } from './db';
 import { emptyTables, mergeTables, type Tables } from './merge';
 
@@ -94,7 +94,8 @@ export const backupSchema = z.object({
   app: z.literal(BACKUP_APP),
   version: z.literal(BACKUP_VERSION),
   exportedAt: z.number(),
-  settings: settingsSchema.partial().optional(),
+  // Settings from another version may differ: keep the ones this version knows.
+  settings: z.unknown().transform(knownSettings).optional(),
   tables: z.object({
     cards: z.array(rowSchemas.cards).default([]),
     logs: z.array(rowSchemas.logs).default([]),

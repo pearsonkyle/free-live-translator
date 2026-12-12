@@ -94,6 +94,34 @@ colours, and text on the accent.
 - From 900px: a left nav rail. From 1200px: a persistent word panel on reading screens.
 - The translator's dock sits above the tab bar using `--tabbar-h`.
 
+**Page shapes (0.27).**
+
+| Shape             | Pages                                                                                      | Behaviour                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `page narrow`     | lessons, tests, review sessions, stories, Talk, tones, shadowing, the feed, the dictionary | One centred column (720px). Focus pages stay this way on every screen.                           |
+| `page split`      | Me, Review, Offline, Transfer, About, a character                                          | One column up to 1199px. From 1200px, `.split-main` and `.split-side` sit side by side (1180px). |
+| `page learn-page` | Learn                                                                                      | From 1200px: the course on the left; Talk, level checks, stories and tools on the right.         |
+| `page clip-page`  | a clip, your own file, online video                                                        | Grows to 1680px from 1600px, so the picture fills big screens.                                   |
+
+**Text.** Headings and labels use `text-wrap: balance`, so no word is left alone on a line;
+paragraphs use `pretty` and stop at 72 characters. Pills never wrap inside: a row of pills wraps
+onto a second row. Buttons balance their text when they must wrap.
+
+**Layout audit.** `npm run audit:layout` (after `npm run build`) opens every page in Chromium at 11
+sizes from 320×568 to 2560×1080, in Paper and Ink and at XL text. It seeds made-up progress and
+flags:
+
+- sideways overflow and clipped text;
+- buttons, pills and tabs whose own text wraps (stacked labels, such as a character over its
+  pinyin, are allowed);
+- targets under 24px (WCAG 2.5.8), except links and words inside a line of text;
+- headings with one short word on the last line, and lines over 95 characters;
+- grids with one tile left alone on the last row;
+- content under 45 % of a wide screen on pages that are not focus pages.
+
+It writes `report.json`, `summary.json`, screenshots and a contact sheet per device class
+(`--out`, `--only <route>`, `--url`, `--workers`).
+
 ## Components
 
 `Panel`, `Tile`, `PillSwitch`, `Chip`, `Meter`, `StackBar`, `Legend`, `Heatmap`, `RubyText`,

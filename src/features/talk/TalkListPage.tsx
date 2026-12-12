@@ -3,8 +3,6 @@ import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
 import type { Scenario } from '../../content/talk';
 import { PageHeader } from '../../design/controls';
-import { Buddy } from '../buddy/Buddy';
-import { DEFAULT_OUTFIT, itemOf, useBuddy } from '../buddy/buddyData';
 import { COURSE } from '../learn/courseData';
 import { useLearnProgress } from '../learn/useLearn';
 import { RecogniserNote } from '../speak/parts';
@@ -12,7 +10,7 @@ import { useRecogniser } from '../speak/useRecogniser';
 import { useVoice } from '../words/voiceContext';
 import { useTalkMessages } from './messages';
 import { scenariosFor, talkProgressId } from './scenarios';
-import { useBuddyPack } from '../buddy/useBuddyPack';
+import { WaveGlyph } from './VoiceWave';
 import '../../design/learn.css';
 import './talk.css';
 
@@ -41,11 +39,9 @@ function ScenarioCard({ scenario, done }: { scenario: Scenario; done: boolean })
 export default function TalkListPage(): JSX.Element {
   const t = useTalkMessages();
   const settings = useSettings();
-  const buddy = useBuddy();
   const voice = useVoice();
   const recogniser = useRecogniser();
   const progress = useLearnProgress();
-  const pack = useBuddyPack();
   const scenarios = scenariosFor(settings.track);
   const groups = (['zh-Hans', 'zh-HK'] as const)
     .map((lang) => ({ lang, items: scenarios.filter((scenario) => scenario.lang === lang) }))
@@ -55,33 +51,10 @@ export default function TalkListPage(): JSX.Element {
   return (
     <main className="page narrow talk-list-page">
       <PageHeader title={t.talk.title} lead={t.talk.lead} />
-      {settings.buddy !== 'off' && (
-        <div className="talk-intro">
-          <Buddy
-            outfit={buddy?.outfit ?? DEFAULT_OUTFIT}
-            itemOf={itemOf}
-            mood="idle"
-            speech={null}
-            mode={settings.buddy === '3d' && pack === 'ready' ? '3d' : '2d'}
-            size="large"
-            label={t.talk.buddyLabel}
-          />
-          <div className="stack tight">
-            <p className="muted small">{t.talk.disclosure}</p>
-            <p>
-              <Link className="btn ghost" to="/me/buddy">
-                {t.talk.dress}
-              </Link>
-            </p>
-            {settings.buddy === '3d' && pack === 'missing' && (
-              <p className="muted small">
-                {t.talk.needs3d} <Link to="/me/offline">{t.talk.offline}</Link>
-              </p>
-            )}
-          </div>
-        </div>
-      )}
-      {settings.buddy === 'off' && <p className="muted small">{t.talk.disclosure}</p>}
+      <div className="talk-intro">
+        <WaveGlyph size={48} />
+        <p className="muted small">{t.talk.disclosure}</p>
+      </div>
 
       <RecogniserNote recogniser={recogniser} />
       {!anyVoice && (

@@ -1,6 +1,7 @@
 {
   "id": "dimsum",
   "title": { "en": "Dim sum", "zh": "飲茶" },
+  "partner": { "en": "Waiter", "zh": "侍應" },
   "goal": "Say how many are eating, order dim sum and ask for the bill, in Cantonese.",
   "lang": "zh-HK",
   "unit": "yue-u1",

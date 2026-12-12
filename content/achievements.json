@@ -1,0 +1,207 @@
+{
+  "achievements": [
+    {
+      "id": "foundations",
+      "group": "course",
+      "icon": "sprout",
+      "name": { "en": "Sound foundations", "zh-Hans": "打好基础", "zh-Hant": "打好基礎" },
+      "rule": { "kind": "level", "level": "foundations", "all": true }
+    },
+    {
+      "id": "first-unit",
+      "group": "course",
+      "icon": "book",
+      "name": { "en": "First unit", "zh-Hans": "第一个单元", "zh-Hant": "第一個單元" },
+      "rule": { "kind": "unit", "unit": "hsk1-u1" }
+    },
+    {
+      "id": "hsk1-course",
+      "group": "course",
+      "icon": "mountain",
+      "name": { "en": "The HSK 1 course", "zh-Hans": "HSK 1 课程", "zh-Hant": "HSK 1 課程" },
+      "rule": { "kind": "level", "level": "hsk1", "all": true }
+    },
+    {
+      "id": "hsk1-test",
+      "group": "course",
+      "icon": "cap",
+      "name": { "en": "Ready for HSK 1", "zh-Hans": "HSK 1 准备好了", "zh-Hant": "HSK 1 準備好了" },
+      "rule": { "kind": "test", "test": "hsk1" }
+    },
+    {
+      "id": "cantonese-start",
+      "group": "course",
+      "icon": "lantern",
+      "track": "cantonese",
+      "name": {
+        "en": "First steps in Cantonese",
+        "zh-Hans": "粤语第一步",
+        "zh-Hant": "粵語第一步"
+      },
+      "rule": { "kind": "level", "level": "cantonese", "all": false }
+    },
+    {
+      "id": "words-10",
+      "group": "words",
+      "icon": "leaf",
+      "name": { "en": "10 words", "zh-Hans": "10 个词", "zh-Hant": "10 個詞" },
+      "rule": { "kind": "words", "count": 10 }
+    },
+    {
+      "id": "words-50",
+      "group": "words",
+      "icon": "leaf",
+      "name": { "en": "50 words", "zh-Hans": "50 个词", "zh-Hant": "50 個詞" },
+      "rule": { "kind": "words", "count": 50 }
+    },
+    {
+      "id": "words-150",
+      "group": "words",
+      "icon": "tree",
+      "name": { "en": "150 words", "zh-Hans": "150 个词", "zh-Hant": "150 個詞" },
+      "rule": { "kind": "words", "count": 150 }
+    },
+    {
+      "id": "words-500",
+      "group": "words",
+      "icon": "tree",
+      "name": { "en": "500 words", "zh-Hans": "500 个词", "zh-Hant": "500 個詞" },
+      "rule": { "kind": "words", "count": 500 }
+    },
+    {
+      "id": "words-1000",
+      "group": "words",
+      "icon": "forest",
+      "name": { "en": "1,000 words", "zh-Hans": "1000 个词", "zh-Hant": "1000 個詞" },
+      "rule": { "kind": "words", "count": 1000 }
+    },
+    {
+      "id": "words-2245",
+      "group": "words",
+      "icon": "forest",
+      "name": { "en": "All of HSK 1–3", "zh-Hans": "HSK 1–3 全部词", "zh-Hant": "HSK 1–3 全部詞" },
+      "rule": { "kind": "words", "count": 2245 }
+    },
+    {
+      "id": "chars-100",
+      "group": "words",
+      "icon": "hanzi",
+      "name": { "en": "100 characters", "zh-Hans": "100 个汉字", "zh-Hant": "100 個漢字" },
+      "rule": { "kind": "chars", "count": 100 }
+    },
+    {
+      "id": "chars-500",
+      "group": "words",
+      "icon": "hanzi",
+      "name": { "en": "500 characters", "zh-Hans": "500 个汉字", "zh-Hant": "500 個漢字" },
+      "rule": { "kind": "chars", "count": 500 }
+    },
+    {
+      "id": "good-ear",
+      "group": "skills",
+      "icon": "ear",
+      "name": { "en": "A good ear for tones", "zh-Hans": "听得出声调", "zh-Hant": "聽得出聲調" },
+      "rule": { "kind": "tones", "count": 20, "share": 0.9 }
+    },
+    {
+      "id": "sharp-ear",
+      "group": "skills",
+      "icon": "ear",
+      "name": { "en": "A sharp ear for tones", "zh-Hans": "声调很准", "zh-Hant": "聲調很準" },
+      "rule": { "kind": "tones", "count": 100, "share": 0.9 }
+    },
+    {
+      "id": "steady-brush",
+      "group": "skills",
+      "icon": "brush",
+      "name": { "en": "A steady hand", "zh-Hans": "写得很稳", "zh-Hant": "寫得很穩" },
+      "rule": { "kind": "writing", "count": 10, "score": 90 }
+    },
+    {
+      "id": "fine-brush",
+      "group": "skills",
+      "icon": "brush",
+      "name": {
+        "en": "Fifty fine characters",
+        "zh-Hans": "写好五十个字",
+        "zh-Hant": "寫好五十個字"
+      },
+      "rule": { "kind": "writing", "count": 50, "score": 85 }
+    },
+    {
+      "id": "reviews-100",
+      "group": "skills",
+      "icon": "cards",
+      "name": { "en": "100 reviews", "zh-Hans": "复习 100 次", "zh-Hant": "複習 100 次" },
+      "rule": { "kind": "reviews", "count": 100 }
+    },
+    {
+      "id": "reviews-1000",
+      "group": "skills",
+      "icon": "cards",
+      "name": { "en": "1,000 reviews", "zh-Hans": "复习 1000 次", "zh-Hant": "複習 1000 次" },
+      "rule": { "kind": "reviews", "count": 1000 }
+    },
+    {
+      "id": "first-talk",
+      "group": "skills",
+      "icon": "chat",
+      "name": { "en": "First conversation", "zh-Hans": "第一次对话", "zh-Hant": "第一次對話" },
+      "rule": { "kind": "talk", "count": 1 }
+    },
+    {
+      "id": "three-talks",
+      "group": "skills",
+      "icon": "chat",
+      "name": { "en": "Three conversations", "zh-Hans": "三次对话", "zh-Hant": "三次對話" },
+      "rule": { "kind": "talk", "count": 3 }
+    },
+    {
+      "id": "harbour-taxi",
+      "group": "skills",
+      "icon": "lantern",
+      "track": "cantonese",
+      "name": { "en": "A taxi in Hong Kong", "zh-Hans": "在香港坐的士", "zh-Hant": "喺香港搭的士" },
+      "rule": { "kind": "talk", "scenario": "taxi-hk" }
+    },
+    {
+      "id": "days-3",
+      "group": "habits",
+      "icon": "calendar",
+      "name": { "en": "Three days of study", "zh-Hans": "学了三天", "zh-Hant": "學了三天" },
+      "rule": { "kind": "days", "count": 3 }
+    },
+    {
+      "id": "days-10",
+      "group": "habits",
+      "icon": "calendar",
+      "name": { "en": "Ten days of study", "zh-Hans": "学了十天", "zh-Hant": "學了十天" },
+      "rule": { "kind": "days", "count": 10 }
+    },
+    {
+      "id": "days-30",
+      "group": "habits",
+      "icon": "moon",
+      "name": { "en": "Thirty days of study", "zh-Hans": "学了三十天", "zh-Hant": "學了三十天" },
+      "rule": { "kind": "days", "count": 30 }
+    },
+    {
+      "id": "days-100",
+      "group": "habits",
+      "icon": "moon",
+      "name": { "en": "A hundred days of study", "zh-Hans": "学了一百天", "zh-Hant": "學了一百天" },
+      "rule": { "kind": "days", "count": 100 }
+    },
+    {
+      "id": "days-200",
+      "group": "habits",
+      "icon": "sun",
+      "name": {
+        "en": "Two hundred days of study",
+        "zh-Hans": "学了两百天",
+        "zh-Hant": "學了兩百天"
+      },
+      "rule": { "kind": "days", "count": 200 }
+    }
+  ]
+}

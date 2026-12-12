@@ -173,7 +173,6 @@ export function PackSection({
     ],
     strokes: [o.strokesPack, o.strokesPackDetail],
     lookalikes: [o.lookalikesPack, o.lookalikesPackDetail],
-    buddy: [o.buddyPack, o.buddyPackDetail],
   };
 
   return (

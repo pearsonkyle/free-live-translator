@@ -31,15 +31,24 @@ describe('applyAppearance', () => {
     );
   });
 
-  it('follows the device in auto mode, for colours and motion', () => {
+  it('is light by default, whatever the device prefers', () => {
     const root = freshRoot();
     applyAppearance(root, DEFAULT_SETTINGS, dark);
+    expect(root.dataset['theme']).toBe('paper');
+    expect(root.style.colorScheme).toBe('light');
+  });
+
+  it('follows the device in auto mode, for colours and motion', () => {
+    const root = freshRoot();
+    const auto = { ...DEFAULT_SETTINGS, theme: 'auto' as const };
+    applyAppearance(root, auto, dark);
     expect(root.dataset['theme']).toBe('ink');
     expect(root.style.colorScheme).toBe('dark');
     expect(motionReduced(root)).toBe(true);
-    applyAppearance(root, { ...DEFAULT_SETTINGS, motion: 'full' }, dark);
+    applyAppearance(root, { ...auto, motion: 'full' }, dark);
     expect(motionReduced(root)).toBe(false);
-    applyAppearance(root, { ...DEFAULT_SETTINGS, motion: 'reduce' }, light);
+    applyAppearance(root, { ...auto, motion: 'reduce' }, light);
+    expect(root.dataset['theme']).toBe('paper');
     expect(motionReduced(root)).toBe(true);
   });
 

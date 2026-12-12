@@ -11,7 +11,7 @@ Mandarin and Cantonese.
 - [Look-alikes](look-alikes.md): finding similar characters by shape
 - [Speaking](speaking.md): the tone trainer and shadowing
 - [Clips](clips.md): scenes, your own media, online embeds and the For-you feed
-- [Talk and the study buddy](talk-and-buddy.md): the 3D buddy, lip-sync, role-play and wardrobe
+- [Talk](talk.md): role-play, the voice waveform and how answers are matched
 - [Review](review.md): cards, decks, sessions and the progress dashboard
 - [Offline](offline.md): packs, trip downloads, backup and transfer
 - [Gamification](gamification.md): XP, goals, streaks and rewards without pressure

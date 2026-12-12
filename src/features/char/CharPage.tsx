@@ -95,7 +95,7 @@ export default function CharPage(): JSX.Element {
   const w = useWriteMessages();
 
   return (
-    <main className="page narrow">
+    <main className="page split">
       <PageHeader title={<span lang={lang}>{char}</span>} tabTitle={`${char} · ${t.char.title}`}>
         <Link className="btn" to={`/write/${encodeURIComponent(char)}`}>
           {w.writeIt}
@@ -105,141 +105,145 @@ export default function CharPage(): JSX.Element {
         </Link>
       </PageHeader>
 
-      <div className="char-hero panel">
-        <StrokePlayer
-          key={char}
-          char={char}
-          size={220}
-          lang={lang}
-          playLabel={t.play}
-          noStrokesNote={<NoStrokesNote />}
-        />
-        <div className="stack tight">
-          {charsLoaded.status === 'loading' && <p className="muted">{t.loading}</p>}
-          {charsLoaded.status !== 'loading' && !info && (
-            <p className="muted">{t.char.unknown(char)}</p>
-          )}
-          {info && (
-            <>
-              <div className="row tight wrap">
-                {info.pinyin.map((reading) => (
-                  <span key={reading} className="chip">
-                    {reading}
-                  </span>
-                ))}
-                {info.jyutping.map((reading) => (
-                  <span key={reading} className="chip" lang="yue-Latn">
-                    {reading}
-                  </span>
-                ))}
-              </div>
-              <p className="lead">{info.definition}</p>
-              <div className="row tight wrap">
-                {info.hsk > 0 && <span className="chip accent">{t.hsk(info.hsk)}</span>}
-                {info.hskWriting > 0 && (
-                  <span className="chip">{t.char.writeAt(info.hskWriting)}</span>
-                )}
-                {info.radical !== '' && (
-                  <span className="chip">
-                    {t.char.radical}{' '}
-                    <span className="hz" lang={lang}>
-                      {info.radical}
+      <div className="split-main">
+        <div className="char-hero panel">
+          <StrokePlayer
+            key={char}
+            char={char}
+            size={220}
+            lang={lang}
+            playLabel={t.play}
+            noStrokesNote={<NoStrokesNote />}
+          />
+          <div className="stack tight">
+            {charsLoaded.status === 'loading' && <p className="muted">{t.loading}</p>}
+            {charsLoaded.status !== 'loading' && !info && (
+              <p className="muted">{t.char.unknown(char)}</p>
+            )}
+            {info && (
+              <>
+                <div className="row tight wrap">
+                  {info.pinyin.map((reading) => (
+                    <span key={reading} className="chip">
+                      {reading}
                     </span>
-                  </span>
+                  ))}
+                  {info.jyutping.map((reading) => (
+                    <span key={reading} className="chip" lang="yue-Latn">
+                      {reading}
+                    </span>
+                  ))}
+                </div>
+                <p className="lead">{info.definition}</p>
+                <div className="row tight wrap">
+                  {info.hsk > 0 && <span className="chip accent">{t.hsk(info.hsk)}</span>}
+                  {info.hskWriting > 0 && (
+                    <span className="chip">{t.char.writeAt(info.hskWriting)}</span>
+                  )}
+                  {info.radical !== '' && (
+                    <span className="chip">
+                      {t.char.radical}{' '}
+                      <span className="hz" lang={lang}>
+                        {info.radical}
+                      </span>
+                    </span>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+
+        {info && info.etymology.type !== '' && (
+          <Section title={t.char.origin}>
+            <p>
+              <strong>{origins[info.etymology.type]}</strong>
+              {info.etymology.hint !== '' ? ` — ${info.etymology.hint}` : ''}
+            </p>
+            {(info.etymology.semantic !== '' || info.etymology.phonetic !== '') && (
+              <div className="row wrap">
+                {info.etymology.semantic !== '' && (
+                  <Link
+                    className="word-chip"
+                    to={`/char/${encodeURIComponent(info.etymology.semantic)}`}
+                  >
+                    <span className="mono-label">{t.char.meaningPart}</span>{' '}
+                    <span className="hz" lang={lang}>
+                      {info.etymology.semantic}
+                    </span>
+                  </Link>
+                )}
+                {info.etymology.phonetic !== '' && (
+                  <Link
+                    className="word-chip"
+                    to={`/char/${encodeURIComponent(info.etymology.phonetic)}`}
+                  >
+                    <span className="mono-label">{t.char.soundPart}</span>{' '}
+                    <span className="hz" lang={lang}>
+                      {info.etymology.phonetic}
+                    </span>
+                  </Link>
                 )}
               </div>
-            </>
-          )}
-        </div>
+            )}
+          </Section>
+        )}
+
+        {info && table && (
+          <Section title={t.char.builtFrom}>
+            {tree && 'op' in tree ? (
+              <ul className="part-tree root">
+                <PartTree node={tree} table={table} lang={lang} depth={1} seen={new Set([char])} />
+              </ul>
+            ) : (
+              <p className="muted">{t.char.noParts}</p>
+            )}
+          </Section>
+        )}
       </div>
 
-      {info && info.etymology.type !== '' && (
-        <Section title={t.char.origin}>
-          <p>
-            <strong>{origins[info.etymology.type]}</strong>
-            {info.etymology.hint !== '' ? ` — ${info.etymology.hint}` : ''}
-          </p>
-          {(info.etymology.semantic !== '' || info.etymology.phonetic !== '') && (
-            <div className="row wrap">
-              {info.etymology.semantic !== '' && (
-                <Link
+      <div className="split-side">
+        <LookAlikes key={char} char={char} lang={lang} />
+
+        {common.length > 0 && (
+          <Section title={t.char.commonWords}>
+            <div className="row tight wrap">
+              {common.map((entry) => (
+                <button
+                  key={entry.simplified}
+                  type="button"
                   className="word-chip"
-                  to={`/char/${encodeURIComponent(info.etymology.semantic)}`}
+                  onClick={() => {
+                    words.open({ word: entry.simplified, source: 'dictionary' });
+                  }}
                 >
-                  <span className="mono-label">{t.char.meaningPart}</span>{' '}
                   <span className="hz" lang={lang}>
-                    {info.etymology.semantic}
-                  </span>
-                </Link>
-              )}
-              {info.etymology.phonetic !== '' && (
-                <Link
-                  className="word-chip"
-                  to={`/char/${encodeURIComponent(info.etymology.phonetic)}`}
-                >
-                  <span className="mono-label">{t.char.soundPart}</span>{' '}
-                  <span className="hz" lang={lang}>
-                    {info.etymology.phonetic}
-                  </span>
-                </Link>
-              )}
+                    {writtenForm(entry, settings.script)}
+                  </span>{' '}
+                  <span className="small muted">{displayPinyin(entry.pinyin)}</span>
+                </button>
+              ))}
             </div>
-          )}
-        </Section>
-      )}
+          </Section>
+        )}
 
-      {info && table && (
-        <Section title={t.char.builtFrom}>
-          {tree && 'op' in tree ? (
-            <ul className="part-tree root">
-              <PartTree node={tree} table={table} lang={lang} depth={1} seen={new Set([char])} />
-            </ul>
-          ) : (
-            <p className="muted">{t.char.noParts}</p>
-          )}
-        </Section>
-      )}
-
-      <LookAlikes key={char} char={char} lang={lang} />
-
-      {common.length > 0 && (
-        <Section title={t.char.commonWords}>
-          <div className="row tight wrap">
-            {common.map((entry) => (
-              <button
-                key={entry.simplified}
-                type="button"
-                className="word-chip"
-                onClick={() => {
-                  words.open({ word: entry.simplified, source: 'dictionary' });
-                }}
-              >
-                <span className="hz" lang={lang}>
-                  {writtenForm(entry, settings.script)}
-                </span>{' '}
-                <span className="small muted">{displayPinyin(entry.pinyin)}</span>
-              </button>
-            ))}
-          </div>
-        </Section>
-      )}
-
-      {containing.length > 0 && (
-        <Section title={t.char.containing}>
-          <div className="char-grid">
-            {containing.map((other) => (
-              <Link
-                key={other}
-                className="char-cell hz"
-                lang={lang}
-                to={`/char/${encodeURIComponent(other)}`}
-              >
-                {other}
-              </Link>
-            ))}
-          </div>
-        </Section>
-      )}
+        {containing.length > 0 && (
+          <Section title={t.char.containing}>
+            <div className="char-grid">
+              {containing.map((other) => (
+                <Link
+                  key={other}
+                  className="char-cell hz"
+                  lang={lang}
+                  to={`/char/${encodeURIComponent(other)}`}
+                >
+                  {other}
+                </Link>
+              ))}
+            </div>
+          </Section>
+        )}
+      </div>
     </main>
   );
 }

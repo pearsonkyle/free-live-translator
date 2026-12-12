@@ -152,6 +152,13 @@
 
 /* The clip player */
 
+/* On big screens the picture grows with the window instead of staying laptop-sized. */
+@media (min-width: 1600px) {
+  .page.clip-page {
+    max-width: 1680px;
+  }
+}
+
 .clip-player {
   display: grid;
   gap: 14px;
@@ -361,6 +368,7 @@
 
 .clip-steps {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 10px;
@@ -370,6 +378,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .clip-lines {
@@ -434,7 +443,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
   gap: 14px;
 }
 

@@ -79,9 +79,6 @@ export default defineConfig({
     }),
   ],
   worker: { format: 'es' },
-  // The largest chunk is three.js with the study buddy's stage (about 700 kB, 180 kB
-  // gzipped). It loads only when the 3D buddy is shown.
-  build: { chunkSizeWarningLimit: 720 },
   define: {
     __APP_VERSION__: JSON.stringify(process.env['npm_package_version'] ?? '0.0.0'),
   },

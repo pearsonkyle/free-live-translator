@@ -72,24 +72,6 @@ const CREDITS: { name: string; use: string; licence: string | null; url: string 
     url: 'https://github.com/CanCLID/to-jyutping',
   },
   {
-    name: 'GNM head (Google)',
-    use: 'the study buddy’s 3D face, a synthetic average head, served unchanged',
-    licence: 'Apache-2.0',
-    url: 'https://github.com/google/GNM',
-  },
-  {
-    name: 'threejs-talking-avatar',
-    use: 'the packaged buddy head, and the approach to lip-sync and mouth shading',
-    licence: 'Apache-2.0',
-    url: 'https://github.com/majidmanzarpour/threejs-talking-avatar',
-  },
-  {
-    name: 'three.js',
-    use: 'drawing the 3D buddy and its clothes',
-    licence: 'MIT',
-    url: 'https://threejs.org',
-  },
-  {
     name: 'Lilita One',
     use: 'headings',
     licence: 'SIL OFL 1.1',
@@ -113,49 +95,53 @@ export default function AboutPage(): JSX.Element {
   const t = useShellMessages();
   const about = t.about;
   return (
-    <main className="page narrow">
-      <p>
+    <main className="page split">
+      <p className="back-link">
         <Link to="/me">← {t.common.back}</Link>
       </p>
       <PageHeader title={about.title} lead={about.lead} />
 
-      <Section title={about.principles}>
-        <ol className="principles">
-          {about.principleList.map((principle) => (
-            <li key={principle.title}>
-              <strong>{principle.title}</strong>
-              <span className="muted">{principle.detail}</span>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      <div className="split-main">
+        <Section title={about.principles}>
+          <ol className="principles">
+            {about.principleList.map((principle) => (
+              <li key={principle.title}>
+                <strong>{principle.title}</strong>
+                <span className="muted">{principle.detail}</span>
+              </li>
+            ))}
+          </ol>
+        </Section>
 
-      <Section title={about.privacy}>
-        <p>{about.privacyDetail}</p>
-      </Section>
+        <Section title={about.privacy}>
+          <p>{about.privacyDetail}</p>
+        </Section>
+      </div>
 
-      <Section title={about.credits}>
-        <p className="muted">{about.creditsDetail}</p>
-        <ul className="credits" lang="en">
-          {CREDITS.map((credit) => (
-            <li key={credit.name}>
-              <a href={credit.url} target="_blank" rel="noreferrer">
-                {credit.name}
-              </a>{' '}
-              <span className="muted">
-                {credit.use}
-                {credit.licence !== null && ` · ${credit.licence}`}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="muted small">
-          {about.licenceFiles}{' '}
-          <a href={`${import.meta.env.BASE_URL}content/licences/README.txt`}>README.txt</a>
-        </p>
-      </Section>
+      <div className="split-side">
+        <Section title={about.credits}>
+          <p className="muted">{about.creditsDetail}</p>
+          <ul className="credits" lang="en">
+            {CREDITS.map((credit) => (
+              <li key={credit.name}>
+                <a href={credit.url} target="_blank" rel="noreferrer">
+                  {credit.name}
+                </a>{' '}
+                <span className="muted">
+                  {credit.use}
+                  {credit.licence !== null && ` · ${credit.licence}`}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="muted small">
+            {about.licenceFiles}{' '}
+            <a href={`${import.meta.env.BASE_URL}content/licences/README.txt`}>README.txt</a>
+          </p>
+        </Section>
 
-      <p className="muted small">{about.version(__APP_VERSION__)}</p>
+        <p className="muted small">{about.version(__APP_VERSION__)}</p>
+      </div>
     </main>
   );
 }

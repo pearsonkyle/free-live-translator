@@ -31,6 +31,17 @@ describe('settings', () => {
     expect(parsed.dailyGoal).toBe(DEFAULT_SETTINGS.dailyGoal);
   });
 
+  it('starts light, and carries a turned-off study buddy over to the waveform', () => {
+    expect(DEFAULT_SETTINGS.theme).toBe('paper');
+    expect(DEFAULT_SETTINGS.voiceVisual).toBe('wave');
+    expect(parseSettings(JSON.stringify({ buddy: 'off' })).voiceVisual).toBe('off');
+    expect(parseSettings(JSON.stringify({ buddy: '3d' })).voiceVisual).toBe('wave');
+    expect(parseSettings(JSON.stringify({ buddy: 'off', voiceVisual: 'wave' })).voiceVisual).toBe(
+      'wave',
+    );
+    expect(parseSettings(JSON.stringify({ theme: 'auto' })).theme).toBe('auto');
+  });
+
   it('ignores fields it does not know', () => {
     const parsed = parseSettings(JSON.stringify({ theme: 'ink', secret: 'x' }));
     expect(parsed).not.toHaveProperty('secret');

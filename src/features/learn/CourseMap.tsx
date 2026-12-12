@@ -1,4 +1,4 @@
-import type { CSSProperties, JSX } from 'react';
+import { useId, useState, type CSSProperties, type JSX } from 'react';
 import { Link } from 'react-router';
 import type { LevelTest, Unit } from '../../content/course';
 import type { ProgressRow } from '../../data/db';
@@ -39,10 +39,10 @@ function UnitMeter({ unit, done }: { unit: Unit; done: ReadonlySet<string> }): J
   );
 }
 
-function UnitHead({ unit, done }: { unit: Unit; done: ReadonlySet<string> }): JSX.Element {
+function UnitHeadContent({ unit, done }: { unit: Unit; done: ReadonlySet<string> }): JSX.Element {
   const t = useLearnMessages().page;
   return (
-    <div className="unit-head">
+    <>
       <span className="mono-label">
         {unit.label} · {t.levels[unit.level] ?? unit.level}
       </span>
@@ -52,8 +52,16 @@ function UnitHead({ unit, done }: { unit: Unit; done: ReadonlySet<string> }): JS
           {unit.zh}
         </span>
       </h3>
-      <p className="muted small">{unit.summary}</p>
+      <p className="muted small unit-summary">{unit.summary}</p>
       <UnitMeter unit={unit} done={done} />
+    </>
+  );
+}
+
+function UnitHead({ unit, done }: { unit: Unit; done: ReadonlySet<string> }): JSX.Element {
+  return (
+    <div className="unit-head">
+      <UnitHeadContent unit={unit} done={done} />
     </div>
   );
 }
@@ -65,7 +73,7 @@ function statusOf(row: ProgressRow | undefined): 'done' | 'tried' | 'new' {
   return row ? 'tried' : 'new';
 }
 
-/** Conversations with the study buddy that go with a unit. */
+/** Talk scenarios that go with a unit. */
 function TalkLinks({
   unitId,
   rows,
@@ -115,54 +123,100 @@ function TestLink({ test, row }: { test: LevelTest; row: ProgressRow | undefined
   );
 }
 
+/** One unit on the path: its head, and its lessons when unfolded. */
+function PathUnit({
+  unit,
+  rows,
+  done,
+  next,
+  testsAfter,
+  folded,
+}: Omit<CourseMapProps, 'units'> & { unit: Unit; folded: boolean }): JSX.Element {
+  const t = useLearnMessages().page;
+  const bodyId = useId();
+  // Follows the course (the unit with the next lesson is open) until the learner toggles it.
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const open = toggled ?? !folded;
+  const progress = unitProgress(unit, done);
+  const finished = progress.total > 0 && progress.done === progress.total;
+  return (
+    <li className={`path-unit${open ? '' : ' folded'}${finished ? ' finished' : ''}`}>
+      <div className="unit-head">
+        <UnitHeadContent unit={unit} done={done} />
+        <button
+          type="button"
+          className="unit-toggle"
+          aria-expanded={open}
+          aria-controls={bodyId}
+          aria-label={`${open ? t.hideLessons : t.showLessons}: ${unit.title}`}
+          onClick={() => {
+            setToggled(!open);
+          }}
+        >
+          <span aria-hidden="true">{open ? '−' : '+'}</span>
+          <span className="unit-toggle-text">{open ? t.hideLessons : t.showLessons}</span>
+        </button>
+      </div>
+      <div className="path-unit-body" id={bodyId} hidden={!open}>
+        <ol className="path-lessons">
+          {unit.lessons.map((lesson, index) => {
+            const row = rows.get(progressId.lesson(lesson.id));
+            const status = statusOf(row);
+            const isNext = lesson.id === next;
+            // Lessons zig-zag across the column: 0, 1, 2, 1, 0, -1, -2, -1 …
+            const wave = [0, 1, 2, 1, 0, -1, -2, -1][index % 8] ?? 0;
+            return (
+              <li key={lesson.id} style={{ '--x': String(wave) } as CSSProperties}>
+                <Link
+                  className={`path-node ${status}${isNext ? ' next' : ''}`}
+                  to={`/learn/${lesson.id}`}
+                  aria-current={isNext ? 'step' : undefined}
+                >
+                  <span className="path-dot" aria-hidden="true">
+                    {status === 'done' ? '✓' : String(index + 1)}
+                  </span>
+                  <span className="path-text">
+                    <span className="path-title">{lesson.title}</span>
+                    <span className="muted small">
+                      {isNext
+                        ? t.continueTitle
+                        : status === 'done'
+                          ? t.best(row?.best ?? 0)
+                          : t.lessonNumber(index + 1)}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+        <TalkLinks unitId={unit.id} rows={rows} />
+        {testsAfter(unit.id).map((test) => (
+          <TestLink key={test.id} test={test} row={rows.get(progressId.test(test.id))} />
+        ))}
+      </div>
+    </li>
+  );
+}
+
 /**
  * Playful: units as stops along a winding path. Every lesson can be opened;
- * the next one is marked, nothing is locked.
+ * the next one is marked, nothing is locked. Only the unit with the next
+ * lesson starts unfolded, so the page stays short as the course grows.
  */
 export function PathMap({ units, rows, done, next, testsAfter }: CourseMapProps): JSX.Element {
-  const t = useLearnMessages().page;
   return (
     <ol className="path-map">
       {units.map((unit) => (
-        <li key={unit.id} className="path-unit">
-          <UnitHead unit={unit} done={done} />
-          <ol className="path-lessons">
-            {unit.lessons.map((lesson, index) => {
-              const row = rows.get(progressId.lesson(lesson.id));
-              const status = statusOf(row);
-              const isNext = lesson.id === next;
-              // Lessons zig-zag across the column: 0, 1, 2, 1, 0, -1, -2, -1 …
-              const wave = [0, 1, 2, 1, 0, -1, -2, -1][index % 8] ?? 0;
-              return (
-                <li key={lesson.id} style={{ '--x': String(wave) } as CSSProperties}>
-                  <Link
-                    className={`path-node ${status}${isNext ? ' next' : ''}`}
-                    to={`/learn/${lesson.id}`}
-                    aria-current={isNext ? 'step' : undefined}
-                  >
-                    <span className="path-dot" aria-hidden="true">
-                      {status === 'done' ? '✓' : String(index + 1)}
-                    </span>
-                    <span className="path-text">
-                      <span className="path-title">{lesson.title}</span>
-                      <span className="muted small">
-                        {isNext
-                          ? t.continueTitle
-                          : status === 'done'
-                            ? t.best(row?.best ?? 0)
-                            : t.lessonNumber(index + 1)}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-          <TalkLinks unitId={unit.id} rows={rows} />
-          {testsAfter(unit.id).map((test) => (
-            <TestLink key={test.id} test={test} row={rows.get(progressId.test(test.id))} />
-          ))}
-        </li>
+        <PathUnit
+          key={unit.id}
+          unit={unit}
+          rows={rows}
+          done={done}
+          next={next}
+          testsAfter={testsAfter}
+          folded={!unit.lessons.some((lesson) => lesson.id === next)}
+        />
       ))}
     </ol>
   );

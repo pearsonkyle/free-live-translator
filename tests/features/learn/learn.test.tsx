@@ -156,6 +156,50 @@ describe('onboarding', () => {
   });
 });
 
+describe('course path', () => {
+  it('folds finished and later units, and opens any of them on request', async () => {
+    const user = userEvent.setup();
+    useSettings.getState().update({ onboarded: true, experience: 'playful', track: 'mandarin' });
+    const first = COURSE.units.find((unit) => unit.id === 'f1');
+    const second = COURSE.units.find((unit) => unit.id === 'f2');
+    if (!first || !second) {
+      throw new Error('missing Foundations units');
+    }
+    await fixtures.database.progress.bulkPut(
+      first.lessons.map((lesson) => ({
+        id: `lesson:${lesson.id}`,
+        kind: 'lesson' as const,
+        status: 'done' as const,
+        score: 90,
+        best: 90,
+        attempts: 1,
+        completedAt: 1,
+        updatedAt: 1,
+      })),
+    );
+    renderApp('/learn');
+    const upNext = await screen.findByRole('link', { name: 'Continue' });
+    expect(upNext).toHaveAttribute('href', `/learn/${second.lessons[0]?.id ?? ''}`);
+
+    // The unit with the next lesson is open; the finished one is folded.
+    const toggles = await screen.findAllByRole('button', { name: /^(Show|Hide) lessons: / });
+    expect(toggles[0]).toHaveTextContent('Show lessons');
+    expect(toggles[0]).toHaveAttribute('aria-expanded', 'false');
+    expect(toggles[1]).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      toggles.slice(2).every((toggle) => toggle.getAttribute('aria-expanded') === 'false'),
+    ).toBe(true);
+    const firstLesson = first.lessons[0];
+    expect(screen.queryByRole('link', { name: new RegExp(firstLesson?.title ?? '-') })).toBeNull();
+
+    await user.click(toggles[0] as HTMLElement);
+    expect(toggles[0]).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      screen.getByRole('link', { name: new RegExp(firstLesson?.title ?? '-') }),
+    ).toHaveAttribute('href', `/learn/${firstLesson?.id ?? ''}`);
+  });
+});
+
 describe('lessons', () => {
   it('teaches the words, practises them and saves the result (Playful, keyboard)', async () => {
     const user = userEvent.setup();

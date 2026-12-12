@@ -1,7 +1,7 @@
 {
   "name": "free-live-translator",
   "private": true,
-  "version": "0.26.0",
+  "version": "0.27.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,8 @@
     "mt-eval": "node scripts/mt-eval.mjs",
     "e2e": "node scripts/e2e.mjs",
     "soak": "node scripts/soak.mjs",
-    "screenshot": "node scripts/screenshot.mjs"
+    "screenshot": "node scripts/screenshot.mjs",
+    "audit:layout": "node scripts/layout-audit.mjs"
   },
   "dependencies": {
     "@fontsource-variable/source-sans-3": "^5.3.2",
@@ -32,7 +33,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.4",
-    "three": "^0.187.0",
     "ts-fsrs": "^5.4.2",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
@@ -46,7 +46,6 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",

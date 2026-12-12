@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState, type JSX, type ReactNode } from 'react';
-import { Route, Routes } from 'react-router';
+import { Navigate, Route, Routes } from 'react-router';
 import { LocaleContext } from '../i18n/context';
 import { detectLocale, readLocale, saveLocale, type Locale } from '../i18n/locale';
 import { safeLocalStorage } from '../lib/sessionMarker';
@@ -34,7 +34,7 @@ const FilePage = lazy(() => import('../features/clips/media/FilePage'));
 const OnlinePage = lazy(() => import('../features/clips/online/OnlinePage'));
 const TalkListPage = lazy(() => import('../features/talk/TalkListPage'));
 const TalkPage = lazy(() => import('../features/talk/TalkPage'));
-const BuddyPage = lazy(() => import('../features/buddy/BuddyPage'));
+const AchievementsPage = lazy(() => import('../features/achievements/AchievementsPage'));
 
 /** The saved choice, else the browser's own language. */
 function initialLocale(): Locale {
@@ -254,13 +254,15 @@ export function App(): JSX.Element {
               }
             />
             <Route
-              path="me/buddy"
+              path="me/achievements"
               element={
                 <Lazy>
-                  <BuddyPage />
+                  <AchievementsPage />
                 </Lazy>
               }
             />
+            {/* The study buddy's wardrobe (0.26) became the achievements shelf. */}
+            <Route path="me/buddy" element={<Navigate to="/me/achievements" replace />} />
             <Route
               path="me/offline"
               element={

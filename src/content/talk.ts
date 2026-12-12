@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
 /**
- * Talk scenarios: short role-plays with the study buddy, written as JSON in
- * content/talk/. Each is a graph of buddy lines; after each line the
+ * Talk scenarios: short spoken role-plays, written as JSON in
+ * content/talk/. Each is a graph of the other person's lines (`buddy`); after each line the
  * learner's answer is matched against the accepted phrasings of its intents,
  * which say where the conversation goes next. Mandarin scenarios are written
  * in Simplified characters, Cantonese ones in Hong Kong characters.
@@ -56,6 +56,8 @@ export const scenarioSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     title: z.object({ en: text, zh: text }),
+    /** Who the learner is talking to, shown on their lines. */
+    partner: z.object({ en: text, zh: text }).optional(),
     /** What the scenario practises, in a few words. */
     goal: text,
     lang: z.enum(['zh-Hans', 'zh-HK']),

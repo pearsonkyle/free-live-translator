@@ -209,25 +209,6 @@ export class ContentStore {
     return null;
   }
 
-  /**
-   * The study buddy's head: 'absent' when this build has none, 'missing'
-   * until the pack is downloaded, else the GLB file's bytes.
-   */
-  async buddyHead(): Promise<
-    { state: 'absent' } | { state: 'missing'; size: number } | { state: 'ready'; data: ArrayBuffer }
-  > {
-    const manifest = await this.manifest();
-    const entry = manifest.packs.buddy?.files[0];
-    if (!entry) {
-      return { state: 'absent' };
-    }
-    const response = await readPackFile(entry, this.environment);
-    if (!response) {
-      return { state: 'missing', size: entry.size };
-    }
-    return { state: 'ready', data: await response.arrayBuffer() };
-  }
-
   /** After a pack is downloaded or removed: reload what depends on it. */
   packsChanged(): void {
     this.dictionaryPromise = null;

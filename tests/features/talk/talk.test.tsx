@@ -49,7 +49,7 @@ function TalkAt({
           <Routes>
             <Route path="/talk" element={<TalkListPage />} />
             <Route path="/talk/:id" element={<TalkPage />} />
-            <Route path="/me/buddy" element={<p>Wardrobe page</p>} />
+            <Route path="/me/achievements" element={<p>Achievements page</p>} />
           </Routes>
         </VoiceContext>
       </SpeakDepsContext>
@@ -85,7 +85,7 @@ function chars(element: Element): string {
   return copy.textContent;
 }
 
-/** What the buddy has said so far, as shown in the chat. */
+/** What the other person has said so far, as shown in the chat. */
 function buddyLines(): string[] {
   return [...document.querySelectorAll('.talk-turn.from-buddy .talk-zh')].map(chars);
 }
@@ -113,17 +113,13 @@ describe('the Talk list', () => {
       updatedAt: 1,
     });
     render(<TalkAt path="/talk" deps={speakDeps()} voice={fakeVoice(false)} />);
-    expect(screen.getByRole('heading', { name: 'Talk with your study buddy' })).toBeInTheDocument();
-    expect(screen.getByText(/computer-generated face and voice/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Talk' })).toBeInTheDocument();
+    expect(screen.getByText(/other voice is computer-generated/)).toBeInTheDocument();
     const card = screen.getByRole('link', { name: /咖啡馆/ });
     expect(card).toHaveAttribute('href', '/talk/cafe');
     expect(await within(card).findByText('Done')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /飲茶/ })).toBeNull();
     expect(screen.getByText(/no Chinese voice on this device/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Dress your buddy' })).toHaveAttribute(
-      'href',
-      '/me/buddy',
-    );
   });
 
   it('lists Cantonese conversations on the Cantonese track', () => {
@@ -135,11 +131,26 @@ describe('the Talk list', () => {
 });
 
 describe('a conversation', () => {
-  it('starts with the buddy speaking, drawn flat when 3D is not available', async () => {
+  it('starts with the barista speaking, drawn as a waveform in tone colours', async () => {
     const { voice } = await cafe();
     expect(buddyLines()).toEqual(['你好！你想喝什么？']);
     expect(voice.said).toEqual(['你好！你想喝什么？']);
-    expect(document.querySelector('[data-buddy="2d"]')).not.toBeNull();
+    expect(document.querySelector('.talk-turn.from-buddy .mono-label')?.textContent).toBe(
+      'Barista',
+    );
+    expect(screen.getByRole('img', { name: /waveform coloured by tone/ })).toBeInTheDocument();
+    const readings = [...document.querySelectorAll('.wave-readings span')];
+    expect(readings.map((reading) => reading.textContent)).toEqual([
+      'nǐ',
+      'hǎo',
+      'nǐ',
+      'xiǎng',
+      'hē',
+      'shén',
+      'me',
+    ]);
+    expect(readings[0]).toHaveClass('t3');
+    expect(readings[4]).toHaveClass('t1');
     expect(screen.getByText(/I'd like to drink…/)).toBeInTheDocument();
   });
 
@@ -246,10 +257,10 @@ describe('a conversation', () => {
     expect(stats.reduce((sum, day) => sum + day.xp, 0)).toBe(XP.talk);
   });
 
-  it('shows no buddy when it is turned off', async () => {
-    useSettings.getState().update({ buddy: 'off' });
+  it('shows no waveform when it is turned off', async () => {
+    useSettings.getState().update({ voiceVisual: 'off' });
     await cafe();
-    expect(document.querySelector('[data-buddy]')).toBeNull();
+    expect(screen.queryByRole('img', { name: /waveform/ })).toBeNull();
   });
 
   it('says when there is no such conversation', async () => {

@@ -1,6 +1,7 @@
 {
   "id": "intro",
   "title": { "en": "Introductions", "zh": "自我介绍" },
+  "partner": { "en": "Classmate", "zh": "同学" },
   "goal": "Say hello, give your name and say whether you are a student.",
   "lang": "zh-Hans",
   "unit": "hsk1-u1",

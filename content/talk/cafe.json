@@ -1,6 +1,7 @@
 {
   "id": "cafe",
   "title": { "en": "Ordering coffee", "zh": "咖啡馆" },
+  "partner": { "en": "Barista", "zh": "服务员" },
   "goal": "Order a drink, say how many, and pay.",
   "lang": "zh-Hans",
   "unit": "hsk1-u3",

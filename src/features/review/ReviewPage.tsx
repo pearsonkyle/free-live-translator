@@ -92,143 +92,147 @@ export default function ReviewPage(): JSX.Element {
   }
 
   return (
-    <main className="page narrow review-page">
+    <main className="page split review-page">
       <PageHeader title={t.title} lead={t.lead} />
 
-      <section className="panel stack" aria-labelledby="review-today">
-        <h2 className="section-title" id="review-today">
-          {t.today}
-        </h2>
-        {!ready ? (
-          <p className="muted">{t.loading}</p>
-        ) : (
-          <>
-            <div className="today-row">
-              <div className="grid-3 today-tiles">
-                <div className="tile key">
-                  <div className="mono-label">{t.dueNow}</div>
-                  <div className="tile-value">{counts.learning + counts.due}</div>
-                </div>
-                <div className="tile">
-                  <div className="mono-label">{t.newWords}</div>
-                  <div className="tile-value">{counts.fresh}</div>
-                </div>
-                <div className="tile">
-                  <div className="mono-label">{t.cards}</div>
-                  <div className="tile-value">
-                    {usableCards.filter((card) => !card.suspended).length}
+      <div className="split-main">
+        <section className="panel stack" aria-labelledby="review-today">
+          <h2 className="section-title" id="review-today">
+            {t.today}
+          </h2>
+          {!ready ? (
+            <p className="muted">{t.loading}</p>
+          ) : (
+            <>
+              <div className="today-row">
+                <div className="grid-3 today-tiles">
+                  <div className="tile key">
+                    <div className="mono-label">{t.dueNow}</div>
+                    <div className="tile-value">{counts.learning + counts.due}</div>
+                  </div>
+                  <div className="tile">
+                    <div className="mono-label">{t.newWords}</div>
+                    <div className="tile-value">{counts.fresh}</div>
+                  </div>
+                  <div className="tile">
+                    <div className="mono-label">{t.cards}</div>
+                    <div className="tile-value">
+                      {usableCards.filter((card) => !card.suspended).length}
+                    </div>
                   </div>
                 </div>
-              </div>
-              {playful && settings.dailyGoal > 0 && (
-                <div className="stack tight today-goal">
-                  <GoalRing
-                    value={xpToday}
-                    goal={settings.dailyGoal}
-                    label={t.progress.goalRing(xpToday, settings.dailyGoal)}
-                  />
-                  <span className="muted small">
-                    {xpToday >= settings.dailyGoal
-                      ? t.goalMet
-                      : t.goal(xpToday, settings.dailyGoal)}
-                  </span>
-                </div>
-              )}
-            </div>
-            {toStudy > 0 ? (
-              <button type="button" className="btn primary big" onClick={() => void begin()}>
-                {t.start(toStudy)}
-              </button>
-            ) : usableCards.length === 0 && fresh.length === 0 ? (
-              <p className="muted">{t.nothingYet}</p>
-            ) : (
-              <div className="stack tight">
-                <p>
-                  {t.allDone}
-                  {next !== null && ` ${t.nextIn(formatInterval(next - now, locale))}`}
-                </p>
-                {counts.waiting > 0 && (
-                  <div className="row wrap">
-                    <span className="muted">{t.waiting(counts.waiting)}</span>
-                    <button
-                      type="button"
-                      className="btn"
-                      onClick={() => {
-                        setExtraNew((extra) => extra + 10);
-                      }}
-                    >
-                      {t.moreNew(Math.min(10, counts.waiting))}
-                    </button>
+                {playful && settings.dailyGoal > 0 && (
+                  <div className="stack tight today-goal">
+                    <GoalRing
+                      value={xpToday}
+                      goal={settings.dailyGoal}
+                      label={t.progress.goalRing(xpToday, settings.dailyGoal)}
+                    />
+                    <span className="muted small">
+                      {xpToday >= settings.dailyGoal
+                        ? t.goalMet
+                        : t.goal(xpToday, settings.dailyGoal)}
+                    </span>
                   </div>
                 )}
               </div>
-            )}
-          </>
-        )}
-      </section>
+              {toStudy > 0 ? (
+                <button type="button" className="btn primary big" onClick={() => void begin()}>
+                  {t.start(toStudy)}
+                </button>
+              ) : usableCards.length === 0 && fresh.length === 0 ? (
+                <p className="muted">{t.nothingYet}</p>
+              ) : (
+                <div className="stack tight">
+                  <p>
+                    {t.allDone}
+                    {next !== null && ` ${t.nextIn(formatInterval(next - now, locale))}`}
+                  </p>
+                  {counts.waiting > 0 && (
+                    <div className="row wrap">
+                      <span className="muted">{t.waiting(counts.waiting)}</span>
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => {
+                          setExtraNew((extra) => extra + 10);
+                        }}
+                      >
+                        {t.moreNew(Math.min(10, counts.waiting))}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </section>
 
-      <Inbox saved={saved} lang={settings.track === 'cantonese' ? 'zh-HK' : 'zh-Hans'} />
+        <Inbox saved={saved} lang={settings.track === 'cantonese' ? 'zh-HK' : 'zh-Hans'} />
+      </div>
 
-      <DeckList decks={decks} onChange={setDecks} cards={cards ?? []} dictionary={dictionary} />
+      <div className="split-side">
+        <DeckList decks={decks} onChange={setDecks} cards={cards ?? []} dictionary={dictionary} />
 
-      <Section title={t.options.title}>
-        <PillField
-          label={t.options.newPerDay}
-          value={settings.newPerDay}
-          options={([0, 5, 10, 15, 20, 30] as const).map((value) => ({
-            value,
-            label: String(value),
-          }))}
-          onChange={(newPerDay) => {
-            settings.update({ newPerDay });
-          }}
-        />
-        <div className="field">
-          <span className="field-label">{t.options.faces}</span>
-          <span className="muted small">{t.options.facesDetail}</span>
-          <p className="small">{t.options.recognise}</p>
-        </div>
-        <Toggle
-          label={t.options.recall}
-          detail={t.options.recallDetail}
-          checked={settings.faceRecall}
-          onChange={(faceRecall) => {
-            settings.update({ faceRecall });
-          }}
-        />
-        <Toggle
-          label={t.options.listen}
-          detail={
-            voice.canSpeak('mandarin') || voice.canSpeak('cantonese')
-              ? t.options.listenDetail
-              : `${t.options.listenDetail}. ${t.options.listenNoVoice}`
-          }
-          checked={settings.faceListen}
-          onChange={(faceListen) => {
-            settings.update({ faceListen });
-          }}
-        />
-        <Toggle
-          label={t.options.write}
-          detail={t.options.writeDetail}
-          checked={settings.faceWrite}
-          onChange={(faceWrite) => {
-            settings.update({ faceWrite });
-          }}
-        />
-      </Section>
+        <Section title={t.options.title}>
+          <PillField
+            label={t.options.newPerDay}
+            value={settings.newPerDay}
+            options={([0, 5, 10, 15, 20, 30] as const).map((value) => ({
+              value,
+              label: String(value),
+            }))}
+            onChange={(newPerDay) => {
+              settings.update({ newPerDay });
+            }}
+          />
+          <div className="field">
+            <span className="field-label">{t.options.faces}</span>
+            <span className="muted small">{t.options.facesDetail}</span>
+            <p className="small">{t.options.recognise}</p>
+          </div>
+          <Toggle
+            label={t.options.recall}
+            detail={t.options.recallDetail}
+            checked={settings.faceRecall}
+            onChange={(faceRecall) => {
+              settings.update({ faceRecall });
+            }}
+          />
+          <Toggle
+            label={t.options.listen}
+            detail={
+              voice.canSpeak('mandarin') || voice.canSpeak('cantonese')
+                ? t.options.listenDetail
+                : `${t.options.listenDetail}. ${t.options.listenNoVoice}`
+            }
+            checked={settings.faceListen}
+            onChange={(faceListen) => {
+              settings.update({ faceListen });
+            }}
+          />
+          <Toggle
+            label={t.options.write}
+            detail={t.options.writeDetail}
+            checked={settings.faceWrite}
+            onChange={(faceWrite) => {
+              settings.update({ faceWrite });
+            }}
+          />
+        </Section>
 
-      <ul className="link-list panel flush">
-        <li>
-          <Link className="link-row" to="/me/transfer">
-            <span className="stack tight">
-              <span className="field-label">{t.options.takeAway}</span>
-              <span className="muted small">{t.options.takeAwayDetail}</span>
-            </span>
-            <ChevronIcon />
-          </Link>
-        </li>
-      </ul>
+        <ul className="link-list panel flush">
+          <li>
+            <Link className="link-row" to="/me/transfer">
+              <span className="stack tight">
+                <span className="field-label">{t.options.takeAway}</span>
+                <span className="muted small">{t.options.takeAwayDetail}</span>
+              </span>
+              <ChevronIcon />
+            </Link>
+          </li>
+        </ul>
+      </div>
     </main>
   );
 }

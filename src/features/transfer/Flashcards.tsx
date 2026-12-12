@@ -107,15 +107,19 @@ export function Flashcards(): JSX.Element {
       </h2>
       <div className="panel stack">
         <p className="muted">{t.detail}</p>
-        <div className="grid-2">
-          <button type="button" className="btn" onClick={() => void exportAs('anki')}>
-            {t.anki}
-          </button>
-          <button type="button" className="btn" onClick={() => void exportAs('pleco')}>
-            {t.pleco}
-          </button>
-          <span className="muted small">{t.ankiDetail}</span>
-          <span className="muted small">{t.plecoDetail}</span>
+        <div className="option-pair">
+          <div className="stack tight">
+            <button type="button" className="btn" onClick={() => void exportAs('anki')}>
+              {t.anki}
+            </button>
+            <span className="muted small">{t.ankiDetail}</span>
+          </div>
+          <div className="stack tight">
+            <button type="button" className="btn" onClick={() => void exportAs('pleco')}>
+              {t.pleco}
+            </button>
+            <span className="muted small">{t.plecoDetail}</span>
+          </div>
         </div>
 
         <div className="stack tight">

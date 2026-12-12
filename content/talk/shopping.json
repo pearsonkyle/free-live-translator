@@ -1,6 +1,7 @@
 {
   "id": "shopping",
   "title": { "en": "Shopping and prices", "zh": "买东西" },
+  "partner": { "en": "Shopkeeper", "zh": "老板" },
   "goal": "Ask for something, say how many, ask the price and pay.",
   "lang": "zh-Hans",
   "unit": "f5",

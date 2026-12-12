@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type JSX, type SyntheticEvent } from 'react';
 import { Link, useParams } from 'react-router';
+import { useReducedMotion } from '../../app/motion';
 import { useSettings } from '../../app/settings';
 import type { Intent, Scenario } from '../../content/talk';
 import { db } from '../../data/db';
@@ -16,14 +17,11 @@ import {
   type Turn,
 } from '../../engines/dialogue/run';
 import type { MatchContext } from '../../engines/dialogue/match';
-import type { Mood } from '../../engines/performance/performer';
 import { XP } from '../../engines/progress/streak';
+import { useLocale } from '../../i18n/context';
 import { clock } from '../../lib/clock';
-import { Buddy } from '../buddy/Buddy';
-import { DEFAULT_OUTFIT, itemOf, useBuddy } from '../buddy/buddyData';
-import { NewUnlocks } from '../buddy/NewUnlocks';
-import { speechTrack, type BuddySpeech } from '../buddy/speech';
-import { useBuddyPack } from '../buddy/useBuddyPack';
+import { useAchievements } from '../achievements/achievementsData';
+import { NewAchievements } from '../achievements/NewAchievements';
 import { ChineseLine } from '../learn/parts';
 import { useLessonText, type LessonText } from '../learn/useLearn';
 import { LevelMeter, MicNote, RecogniserNote } from '../speak/parts';
@@ -36,12 +34,11 @@ import { useHongKong } from '../words/useHongKong';
 import { useVoice } from '../words/voiceContext';
 import { useTalkMessages } from './messages';
 import { findScenario, nextScenario, talkProgressId } from './scenarios';
+import { VoiceWave } from './VoiceWave';
+import { waveLine, type WaveLine } from './waveLine';
 import '../../design/learn.css';
 import '../speak/speak.css';
 import './talk.css';
-
-/** Moods that pass: the buddy smiles or frowns for a moment, then settles. */
-const MOOD_MS = 2600;
 
 type Pending = { kind: 'unsure'; suggestion: Intent } | { kind: 'silent' } | null;
 
@@ -128,14 +125,27 @@ function LearnerBubble({
   );
 }
 
-function BuddyBubble({
+/** Who the learner is talking to, in the interface language. */
+function PartnerName({ scenario }: { scenario: Scenario }): JSX.Element {
+  const t = useTalkMessages().talk;
+  const locale = useLocale();
+  const partner = scenario.partner;
+  if (!partner) {
+    return <>{t.them}</>;
+  }
+  return locale === 'en' ? <>{partner.en}</> : <span lang={scenario.lang}>{partner.zh}</span>;
+}
+
+function PartnerBubble({
   turn,
+  scenario,
   lesson,
   source,
   onReplay,
   canSpeak,
 }: {
   turn: Turn;
+  scenario: Scenario;
   lesson: LessonText;
   source: string;
   onReplay: () => void;
@@ -144,7 +154,9 @@ function BuddyBubble({
   const t = useTalkMessages().talk;
   return (
     <li className="talk-turn from-buddy">
-      <span className="mono-label">{t.buddy}</span>
+      <span className="mono-label">
+        <PartnerName scenario={scenario} />
+      </span>
       <div className="talk-bubble">
         <p className="talk-zh">
           <ChineseLine
@@ -177,8 +189,8 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
   const speakText = useSpeakMessages();
   const settings = useSettings();
   const voice = useVoice();
-  const buddy = useBuddy();
-  const pack = useBuddyPack();
+  const achievements = useAchievements(settings.track);
+  const reduceMotion = useReducedMotion();
   const lesson = useLessonText(scenario.lang);
   const toHongKong = useHongKong(scenario.lang === 'zh-HK');
   const recogniser = useRecogniser();
@@ -194,8 +206,7 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
   const [typed, setTyped] = useState('');
   const [spokenTurns, setSpokenTurns] = useState<ReadonlySet<number>>(new Set());
   const [recognising, setRecognising] = useState(false);
-  const [mood, setMood] = useState<Mood>('idle');
-  const [speech, setSpeech] = useState<BuddySpeech | null>(null);
+  const [wave, setWave] = useState<WaveLine | null>(null);
   const [finished, setFinished] = useState<Finished | null>(null);
   const startedAt = useRef(clock.now());
   const attempt = useRef(0);
@@ -208,19 +219,6 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
     }),
     [lesson.dictionary, lesson.kind, scenario.slots],
   );
-
-  // The buddy's smile or frown fades after a moment.
-  useEffect(() => {
-    if (mood !== 'happy' && mood !== 'hmm') {
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      setMood('idle');
-    }, MOOD_MS);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [mood]);
 
   // Keep the newest turn in view.
   useEffect(() => {
@@ -242,20 +240,12 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
     if (!canSpeak) {
       return;
     }
-    voice.speak(
-      text,
-      voiceKind,
-      1,
-      () => {
-        setSpeech(null);
-      },
-      (timing) => {
-        setSpeech(speechTrack(sounds(text, lesson), lesson.kind, timing));
-      },
-    );
+    voice.speak(text, voiceKind, 1, undefined, (timing) => {
+      setWave(waveLine(sounds(text, lesson), lesson.kind, timing));
+    });
   };
 
-  const lastBuddyLine = (state: DialogueState): string | undefined =>
+  const lastPartnerLine = (state: DialogueState): string | undefined =>
     [...state.turns].reverse().find((turn) => turn.who === 'buddy')?.text;
 
   const finish = (state: DialogueState): void => {
@@ -301,12 +291,12 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
     });
   };
 
-  /** After a turn: the buddy answers, and the conversation may be over. */
+  /** After a turn: the other person answers, and the conversation may be over. */
   const moveTo = (state: DialogueState): void => {
     setDialogue(state);
     setPending(null);
     setHelping(false);
-    const line = lastBuddyLine(state);
+    const line = lastPartnerLine(state);
     if (line !== undefined) {
       say(line);
     }
@@ -327,18 +317,15 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
         if (spoken && turn) {
           setSpokenTurns((before) => new Set([...before, turn.id]));
         }
-        setMood(result.outcome.score >= 0.8 ? 'happy' : 'idle');
         moveTo(result.state);
         break;
       }
       case 'unsure':
         setDialogue(result.state);
         setPending({ kind: 'unsure', suggestion: result.outcome.suggestion });
-        setMood('hmm');
         break;
       case 'silent':
         setPending({ kind: 'silent' });
-        setMood('hmm');
         break;
     }
   };
@@ -357,7 +344,6 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
           setRecognising(false);
           if (speechChars(heard).length === 0) {
             setPending({ kind: 'silent' });
-            setMood('hmm');
             return;
           }
           answer(heard, true);
@@ -372,7 +358,6 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
     },
   });
   const recording = recorder.state === 'starting' || recorder.state === 'recording';
-  const shownMood: Mood = recording ? 'listening' : recognising ? 'thinking' : mood;
   const options = suggestions(scenario, dialogue);
   const node = scenario.nodes[dialogue.node];
   const busy = recording || recognising;
@@ -386,12 +371,11 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
     setTyped('');
   };
 
-  const buddyMode = settings.buddy === '3d' && pack === 'ready' ? '3d' : '2d';
   const next = nextScenario(scenario.id);
 
   return (
     <main className="page narrow talk-page">
-      <p>
+      <p className="back-link">
         <Link to="/talk">← {t.back}</Link>
       </p>
       <PageHeader
@@ -406,18 +390,17 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
         <span className="mono-label">{t.goal}</span> {scenario.goal}
       </p>
 
-      <div className="talk-stage">
-        {settings.buddy !== 'off' && (
-          <Buddy
-            outfit={buddy?.outfit ?? DEFAULT_OUTFIT}
-            itemOf={itemOf}
-            mood={shownMood}
-            speech={speech}
-            mode={buddyMode}
-            label={t.buddyLabel}
+      {settings.voiceVisual === 'wave' && (
+        <div className="talk-stage">
+          <VoiceWave
+            line={wave}
+            live={recording ? recorder.live.map((frame) => frame.rms) : null}
+            toneColours={settings.toneColours}
+            reduceMotion={reduceMotion}
+            label={t.waveLabel}
           />
-        )}
-      </div>
+        </div>
+      )}
 
       <RecogniserNote recogniser={recogniser} />
       {!canSpeak && <p className="muted small">{t.noVoice}</p>}
@@ -433,7 +416,7 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
               onClick={() => {
                 setStarted(true);
                 startedAt.current = clock.now();
-                const first = lastBuddyLine(dialogue);
+                const first = lastPartnerLine(dialogue);
                 if (first !== undefined) {
                   say(first);
                 }
@@ -448,9 +431,10 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
           <ol className="talk-log" aria-label={t.chat} aria-live="polite">
             {dialogue.turns.map((turn) =>
               turn.who === 'buddy' ? (
-                <BuddyBubble
+                <PartnerBubble
                   key={turn.id}
                   turn={turn}
+                  scenario={scenario}
                   lesson={lesson}
                   source={source}
                   canSpeak={canSpeak}
@@ -501,7 +485,6 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
                   type="button"
                   className="btn"
                   onClick={() => {
-                    setMood('happy');
                     moveTo(acceptSuggestion(scenario, dialogue, pending.suggestion));
                   }}
                 >
@@ -567,7 +550,7 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
                     disabled={recogniser.status !== 'ready' || recognising}
                     onClick={() => {
                       voice.stop();
-                      setSpeech(null);
+                      setWave(null);
                       setPending(null);
                       recorder.start();
                     }}
@@ -650,7 +633,7 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
                 <p className="talk-xp">{t.xp(finished.xp)}</p>
               )}
               {finished && finished.saved > 0 && <p>{t.savedPhrases(finished.saved)}</p>}
-              {finished && <NewUnlocks fresh={buddy?.fresh ?? []} />}
+              {finished && <NewAchievements fresh={achievements?.fresh ?? []} />}
               <div className="row wrap">
                 {next && (
                   <Link className="btn primary" to={`/talk/${next.id}`}>
@@ -660,8 +643,8 @@ function Conversation({ scenario }: { scenario: Scenario }): JSX.Element {
                 <Link className="btn ghost" to="/talk">
                   {t.all}
                 </Link>
-                <Link className="btn ghost" to="/me/buddy">
-                  {t.dress}
+                <Link className="btn ghost" to="/me/achievements">
+                  {t.achievements}
                 </Link>
               </div>
             </section>

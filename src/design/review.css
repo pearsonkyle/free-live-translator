@@ -492,9 +492,21 @@
 /* Table twin of a chart */
 
 .table-view summary {
+  padding: 12px 0;
   cursor: pointer;
   font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--c-link);
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid var(--c-link);
+  outline-offset: 2px;
 }
 
 .table-view table {

@@ -72,6 +72,8 @@ export interface ShellMessages {
     romanisationNever: string;
     toneColours: string;
     toneColoursDetail: string;
+    voiceWave: string;
+    voiceWaveDetail: string;
     onlineVideo: string;
     onlineVideoDetail: string;
     language: string;
@@ -113,8 +115,6 @@ export interface ShellMessages {
     strokesPackDetail: string;
     lookalikesPack: string;
     lookalikesPackDetail: string;
-    buddyPack: string;
-    buddyPackDetail: string;
     download: string;
     downloading: (done: string, total: string) => string;
     partial: (stored: string, total: string) => string;
@@ -239,6 +239,8 @@ const en: ShellMessages = {
     romanisationNever: 'Hidden',
     toneColours: 'Tone colours',
     toneColoursDetail: 'Colours each syllable by its tone. Tone marks always stay.',
+    voiceWave: 'Voice waveform in Talk',
+    voiceWaveDetail: 'Draws each spoken line as a waveform, syllable by syllable, in tone colours.',
     onlineVideo: 'Allow online video',
     onlineVideoDetail:
       'Lets Clips load YouTube and Bilibili videos you choose. Only then does this app contact another site, after asking each time.',
@@ -284,9 +286,6 @@ const en: ShellMessages = {
     lookalikesPack: 'Look-alikes for every character',
     lookalikesPackDetail:
       'Characters that look alike, and search by drawing, for rare characters too. Common ones work without it.',
-    buddyPack: 'Study buddy in 3D',
-    buddyPackDetail:
-      'A computer-generated face for Talk and your buddy. Without it the buddy is drawn flat.',
     download: 'Download',
     downloading: (done, total) => `Downloading: ${done} of ${total}`,
     partial: (stored, total) => `${stored} of ${total} stored`,
@@ -466,6 +465,8 @@ const zhHans: ShellMessages = {
     romanisationNever: '隐藏',
     toneColours: '声调颜色',
     toneColoursDetail: '按声调给每个音节上色，声调符号始终保留。',
+    voiceWave: '对话中的声音波形',
+    voiceWaveDetail: '把说出的每句话画成波形，一个音节一个音节，按声调着色。',
     onlineVideo: '允许在线视频',
     onlineVideoDetail:
       '让短片加载你选择的 YouTube 和哔哩哔哩视频。只有这时本应用才会连接别的网站，而且每次都会先问你。',
@@ -508,8 +509,6 @@ const zhHans: ShellMessages = {
     strokesPackDetail: '约 9,500 个汉字的笔顺动画，包括生僻字。',
     lookalikesPack: '所有汉字的形近字',
     lookalikesPackDetail: '形近字和手写查字，也包括生僻字。常用字不需要下载。',
-    buddyPack: '3D 学习伙伴',
-    buddyPackDetail: '对话练习和学习伙伴用的电脑生成的脸。不下载时伙伴是平面画像。',
     download: '下载',
     downloading: (done, total) => `正在下载：${done} / ${total}`,
     partial: (stored, total) => `已保存 ${stored} / ${total}`,
@@ -657,6 +656,8 @@ const zhHant: ShellMessages = {
     romanisationNever: '隱藏',
     toneColours: '聲調顏色',
     toneColoursDetail: '按聲調給每個音節上色，聲調符號始終保留。',
+    voiceWave: '對話中的聲音波形',
+    voiceWaveDetail: '把說出的每句話畫成波形，一個音節一個音節，按聲調著色。',
     onlineVideo: '允許網上影片',
     onlineVideoDetail:
       '讓短片載入你選擇的 YouTube 和嗶哩嗶哩影片。只有這時本應用才會連接別的網站，而且每次都會先問你。',
@@ -699,8 +700,6 @@ const zhHant: ShellMessages = {
     strokesPackDetail: '約 9,500 個漢字的筆順動畫，包括罕用字。',
     lookalikesPack: '所有漢字的形近字',
     lookalikesPackDetail: '形近字和手寫查字，也包括罕用字。常用字不需要下載。',
-    buddyPack: '3D 學習夥伴',
-    buddyPackDetail: '對話練習和學習夥伴用的電腦生成的臉。不下載時夥伴是平面畫像。',
     download: '下載',
     downloading: (done, total) => `正在下載：${done} / ${total}`,
     partial: (stored, total) => `已儲存 ${stored} / ${total}`,

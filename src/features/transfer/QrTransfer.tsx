@@ -307,27 +307,31 @@ export function QrTransfer({
       <div className="panel stack">
         <p className="muted">{t.detail}</p>
         {mode === 'idle' && (
-          <div className="grid-2">
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                setMode('send');
-              }}
-            >
-              {t.send}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                setMode('receive');
-              }}
-            >
-              {t.receive}
-            </button>
-            <span className="muted small">{t.sendDetail}</span>
-            <span className="muted small">{t.receiveDetail}</span>
+          <div className="option-pair">
+            <div className="stack tight">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setMode('send');
+                }}
+              >
+                {t.send}
+              </button>
+              <span className="muted small">{t.sendDetail}</span>
+            </div>
+            <div className="stack tight">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setMode('receive');
+                }}
+              >
+                {t.receive}
+              </button>
+              <span className="muted small">{t.receiveDetail}</span>
+            </div>
           </div>
         )}
         {mode === 'send' && (

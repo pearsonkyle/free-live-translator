@@ -11,6 +11,9 @@ export interface LearnMessages {
     resume: string;
     allDone: string;
     unitLessons: (done: number, total: number) => string;
+    /** Opens a unit's lessons on the path. */
+    showLessons: string;
+    hideLessons: string;
     lessonNumber: (n: number) => string;
     done: string;
     best: (score: number) => string;
@@ -169,6 +172,8 @@ const en: LearnMessages = {
     allDone:
       'You have done every lesson here. Review keeps them fresh, and the stories are good practice.',
     unitLessons: (done, total) => `${String(done)} of ${String(total)} lessons`,
+    showLessons: 'Show lessons',
+    hideLessons: 'Hide lessons',
     lessonNumber: (n) => `Lesson ${String(n)}`,
     done: 'Done',
     best: (score) => `Best ${String(score)}%`,
@@ -381,6 +386,8 @@ const zhHans: LearnMessages = {
     resume: '继续',
     allDone: '这里的课你都学完了。复习能让它们保持新鲜，读故事也是很好的练习。',
     unitLessons: (done, total) => `${String(total)} 课中已完成 ${String(done)} 课`,
+    showLessons: '展开课程',
+    hideLessons: '收起课程',
     lessonNumber: (n) => `第 ${String(n)} 课`,
     done: '已完成',
     best: (score) => `最佳 ${String(score)}%`,
@@ -566,6 +573,8 @@ const zhHant: LearnMessages = {
     resume: '繼續',
     allDone: '這裏的課你都學完了。溫習能讓它們保持新鮮，讀故事也是很好的練習。',
     unitLessons: (done, total) => `${String(total)} 課中已完成 ${String(done)} 課`,
+    showLessons: '展開課程',
+    hideLessons: '收起課程',
     lessonNumber: (n) => `第 ${String(n)} 課`,
     done: '已完成',
     best: (score) => `最佳 ${String(score)}%`,

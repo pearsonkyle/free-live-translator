@@ -1,9 +1,9 @@
+import type { Achievement, AchievementRule } from '../../content/achievements';
 import type { ProgressRow } from '../../data/db';
-import type { UnlockRule, WardrobeItem } from '../../content/wardrobe';
 
 /**
- * Which wardrobe items the learner has earned. Worked out from stored
- * progress every time, never stored itself, so unlocks come back with a
+ * Which achievements the learner has earned. Worked out from stored
+ * progress every time, never stored itself, so they come back with a
  * backup and agree on every device after a transfer.
  */
 
@@ -21,7 +21,12 @@ export interface RewardInput {
   /** Tone syllables as [said, heard], oldest first. */
   tonePairs: readonly (readonly [number, number])[];
   reviews: number;
-  longestStreak: number;
+  /** Words known (in review and remembered), across both languages. */
+  wordsKnown: number;
+  /** Different characters in those words. */
+  charsKnown: number;
+  /** Days with any study, in a row or not. */
+  studyDays: number;
 }
 
 export interface RuleProgress {
@@ -44,7 +49,7 @@ const counted = (done: number, total: number): RuleProgress => ({
   total,
 });
 
-export function ruleProgress(rule: UnlockRule, input: RewardInput): RuleProgress {
+export function ruleProgress(rule: AchievementRule, input: RewardInput): RuleProgress {
   const done = doneIds(input);
   switch (rule.kind) {
     case 'unit': {
@@ -77,8 +82,6 @@ export function ruleProgress(rule: UnlockRule, input: RewardInput): RuleProgress
       ).length;
       return counted(good, rule.count);
     }
-    case 'streak':
-      return counted(input.longestStreak, rule.days);
     case 'talk': {
       if (rule.scenario !== undefined) {
         return counted(done.has(`talk:${rule.scenario}`) ? 1 : 0, 1);
@@ -88,17 +91,23 @@ export function ruleProgress(rule: UnlockRule, input: RewardInput): RuleProgress
     }
     case 'reviews':
       return counted(input.reviews, rule.count);
+    case 'words':
+      return counted(input.wordsKnown, rule.count);
+    case 'chars':
+      return counted(input.charsKnown, rule.count);
+    case 'days':
+      return counted(input.studyDays, rule.count);
   }
 }
 
-/** The ids of every item the learner can wear now. */
-export function unlockedItems(
-  items: readonly WardrobeItem[],
+/** The ids of every achievement earned. */
+export function earnedIds(
+  achievements: readonly Achievement[],
   input: RewardInput,
 ): ReadonlySet<string> {
   return new Set(
-    items
-      .filter((item) => item.starter || (item.unlock && ruleProgress(item.unlock, input).met))
-      .map((item) => item.id),
+    achievements
+      .filter((achievement) => ruleProgress(achievement.rule, input).met)
+      .map((achievement) => achievement.id),
   );
 }

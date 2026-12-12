@@ -82,7 +82,7 @@ describe('Me page', () => {
     const user = userEvent.setup();
     renderApp('/me');
     const themes = await screen.findByRole('group', { name: 'Colour theme' });
-    expect(within(themes).getByRole('button', { name: 'Auto' })).toHaveAttribute(
+    expect(within(themes).getByRole('button', { name: 'Paper' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -111,7 +111,7 @@ describe('Me page', () => {
     expect(screen.getByText('gōng')).toBeVisible();
     expect(screen.getByText('工').closest('ruby')).toHaveClass('t1');
 
-    await user.click(screen.getByRole('switch', { name: /tone colours/i }));
+    await user.click(screen.getByRole('switch', { name: /^tone colours/i }));
     expect(screen.getByText('工').closest('ruby')).not.toHaveClass('t1');
 
     await user.click(

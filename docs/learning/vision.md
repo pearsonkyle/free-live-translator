@@ -32,7 +32,7 @@ One set of content and one record of progress, used in six ways.
 | **Path**       | People who like a game        | Unit map, 3–5 minute lessons, XP and gentle celebrations               |
 | **Study Hall** | People who like a textbook    | Contents page; a lesson is one page of notes, vocabulary and drills    |
 | **Practice**   | Any pace                      | Pick one skill (review, write, speak, tones, look-alikes) and stop     |
-| **Talk**       | Speaking practice             | Role-play out loud with the study buddy, who answers and corrects you  |
+| **Talk**       | Speaking practice             | Role-play out loud with a barista, a driver or a manager, who answers  |
 | **For you**    | Low-energy moments            | A scroll feed of scene clips, picture cards, look-alike quizzes, cards |
 | **Translate**  | Real conversations (existing) | Unchanged, plus tap any word to learn it                               |
 

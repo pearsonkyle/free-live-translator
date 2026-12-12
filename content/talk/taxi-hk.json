@@ -1,6 +1,7 @@
 {
   "id": "taxi-hk",
   "title": { "en": "Taking a taxi", "zh": "搭的士" },
+  "partner": { "en": "Taxi driver", "zh": "的士司機" },
   "goal": "Say where you are going, chat a little and pay, in Cantonese.",
   "lang": "zh-HK",
   "unit": "yue-u1",

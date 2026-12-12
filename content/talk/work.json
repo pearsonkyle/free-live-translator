@@ -1,6 +1,7 @@
 {
   "id": "work",
   "title": { "en": "First day at work", "zh": "第一天上班" },
+  "partner": { "en": "Manager", "zh": "经理" },
   "goal": "Meet your boss, see your office and ask about the meeting.",
   "lang": "zh-Hans",
   "unit": "hsk1-u4",

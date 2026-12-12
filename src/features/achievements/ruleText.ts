@@ -1,11 +1,11 @@
-import type { UnlockRule } from '../../content/wardrobe';
+import type { AchievementRule } from '../../content/achievements';
 import type { ProgressRow } from '../../data/db';
 import { COURSE } from '../learn/courseData';
-import type { TalkMessages } from '../talk/messages';
 import { findScenario } from '../talk/scenarios';
+import type { AchievementMessages } from './messages';
 
-/** How to earn an item, in words. */
-export function ruleText(rule: UnlockRule, t: TalkMessages['buddy']): string {
+/** How to earn an achievement, in words. */
+export function ruleText(rule: AchievementRule, t: AchievementMessages): string {
   switch (rule.kind) {
     case 'unit': {
       const unit = COURSE.units.find((candidate) => candidate.id === rule.unit);
@@ -23,8 +23,6 @@ export function ruleText(rule: UnlockRule, t: TalkMessages['buddy']): string {
       return t.rules.tones(rule.count, Math.round(rule.share * 100));
     case 'writing':
       return t.rules.writing(rule.count, rule.score);
-    case 'streak':
-      return t.rules.streak(rule.days);
     case 'talk': {
       if (rule.scenario !== undefined) {
         const scenario = findScenario(rule.scenario);
@@ -36,11 +34,17 @@ export function ruleText(rule: UnlockRule, t: TalkMessages['buddy']): string {
     }
     case 'reviews':
       return t.rules.reviews(rule.count);
+    case 'words':
+      return t.rules.words(rule.count);
+    case 'chars':
+      return t.rules.chars(rule.count);
+    case 'days':
+      return t.rules.days(rule.count);
   }
 }
 
-/** Where to go to earn an item: the next lesson of a unit, a test, a practice page. */
-export function ruleLink(rule: UnlockRule, progress: readonly ProgressRow[]): string {
+/** Where to go to earn one: the next lesson of a unit, a test, a practice page. */
+export function ruleLink(rule: AchievementRule, progress: readonly ProgressRow[]): string {
   const done = new Set(progress.filter((row) => row.status === 'done').map((row) => row.id));
   switch (rule.kind) {
     case 'unit': {
@@ -49,7 +53,9 @@ export function ruleLink(rule: UnlockRule, progress: readonly ProgressRow[]): st
       return lesson ? `/learn/${lesson.id}` : '/learn';
     }
     case 'level':
-    case 'streak':
+    case 'words':
+    case 'chars':
+    case 'days':
       return '/learn';
     case 'test':
       return `/learn/test/${rule.test}`;

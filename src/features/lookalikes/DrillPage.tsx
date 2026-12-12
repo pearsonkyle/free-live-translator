@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type JSX } from 'react';
+import { useMemo, useRef, useState, type CSSProperties, type JSX } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useSettings } from '../../app/settings';
 import { saveDrill } from '../../data/drills';
@@ -165,7 +165,11 @@ export default function DrillPage(): JSX.Element {
           {question.curated && <span className="chip">{t.pairs}</span>}
         </div>
         <h2 className="lead">{t.drillPrompt(meaning)}</h2>
-        <ul className="drill-choices answers" key={`${String(round)}:${String(at)}`}>
+        <ul
+          className="drill-choices answers"
+          key={`${String(round)}:${String(at)}`}
+          style={{ '--n': String(question.options.length) } as CSSProperties}
+        >
           {question.options.map((char) => {
             const state =
               picked === null

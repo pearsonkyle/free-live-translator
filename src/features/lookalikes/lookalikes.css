@@ -82,9 +82,10 @@
   font-size: 1.6rem;
 }
 
-.drill-choices {
+/* All the choices on one row, so none is left alone on a second. */
+.drill-choices.answers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
   gap: 10px;
 }
 

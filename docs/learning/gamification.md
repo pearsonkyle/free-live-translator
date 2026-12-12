@@ -48,17 +48,31 @@ Lessons give 2 XP for each question right on the first try and 10 for finishing;
 and a readiness test 10. The placement test gives none. Classic records the same XP but does not
 show it, and the lesson recap there shows only the score and the words added to review.
 
-## Rewards
+## Achievements (0.27)
 
-The study buddy's wardrobe is the reward system (see [talk-and-buddy.md](talk-and-buddy.md)).
-Unlock rules are deterministic and linked to modules, so every reward points at something to
-learn.
+The 0.26 study buddy's wardrobe was the reward system; in 0.27 its rules became achievements
+(`content/achievements.json`, rules in `src/engines/achievements/rules.ts`). Each is a badge drawn
+in line art (`BadgeIcon.tsx`) with a ring that fills with progress.
+
+- **Groups.** Course (Foundations, the first unit, HSK 1, the readiness test, a first Cantonese
+  unit); words and characters known (10 to all 2,245 HSK 1–3 words, 100 and 500 characters);
+  skills (tone accuracy, writing scores, cards reviewed, conversations); and days studied (3 to
+  200, counted as different days, never "in a row").
+- **Worked out, not stored.** Every achievement is computed from progress, review cards and
+  study days, so it survives backup, transfer and merge, and cannot drift. Only the ids already
+  shown are kept (`achievements.seen` in meta); the first time, everything already earned counts
+  as seen, so an update brings no wall of badges.
+- **Not annoying.** New ones appear only on the finish screen of a lesson, test or conversation
+  (Playful: up to three badges; Classic: one quiet line), never in the middle of one. There are
+  no pop-ups, sounds, notifications, streak warnings, leaderboards, purchases or random drops.
+- **Every badge points at something to learn.** **Me → Achievements** shows each group; one not
+  yet earned says how to earn it ("Know 150 words: 63 of 150") with a **Go there** link.
+- Achievements follow the track: Cantonese ones show only on the Cantonese or Both track.
 
 ## Celebrations
 
-A short confetti burst and the buddy's smile at the end of a lesson, only in Playful and never
-with Reduce motion.
+A short confetti burst at the end of a lesson, only in Playful and never with Reduce motion.
 
 ## Later
 
-Achievements (badges for milestones) and mini-games (tone tennis, radical match), both opt-in.
+Mini-games (tone tennis, radical match), opt-in.

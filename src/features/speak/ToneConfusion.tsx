@@ -91,7 +91,9 @@ export function ToneConfusion({
       <span className="mono-label">{t.confusion.title}</span>
       {filled.length === 0 ? (
         <span className="muted small">
-          <Link to="/tones">{t.confusion.empty}</Link>
+          <Link className="tap-link" to="/tones">
+            {t.confusion.empty}
+          </Link>
         </span>
       ) : (
         <>

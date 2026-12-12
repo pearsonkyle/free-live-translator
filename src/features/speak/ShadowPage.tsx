@@ -197,7 +197,7 @@ export default function ShadowPage(): JSX.Element {
               text.display(line.zh)
             )}
           </div>
-          <details>
+          <details className="plain">
             <summary>{t.shadow.translation}</summary>
             <p>{line.en}</p>
           </details>

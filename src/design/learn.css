@@ -111,12 +111,108 @@
   gap: 16px;
 }
 
-.path-unit > .unit-head {
+.path-unit .unit-head {
   padding: 14px 16px;
   background: var(--c-paper);
   border: var(--bw) solid var(--c-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-m);
+}
+
+.path-unit-body {
+  display: grid;
+  gap: 16px;
+}
+
+.path-unit-body[hidden] {
+  display: none;
+}
+
+/* A folded unit is one card: finished ones also drop their summary. */
+.path-map:has(.folded) {
+  gap: 12px;
+}
+
+.path-unit.folded.finished .unit-summary {
+  display: none;
+}
+
+/* Folded: the toggle sits beside the title instead of under it. */
+.path-unit.folded .unit-head {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding-block: 10px;
+}
+
+.path-unit.folded .unit-head > * {
+  grid-column: 1;
+}
+
+.path-unit.folded .unit-toggle {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  margin: 0 -6px 0 0;
+}
+
+/* Phones: a folded unit's toggle is a round + so the title keeps the room. */
+@media (max-width: 599px) {
+  .path-unit.folded .unit-toggle {
+    justify-content: center;
+    width: 44px;
+    margin: 0;
+    padding: 0;
+    border: var(--bw) solid var(--c-border);
+    border-radius: 50%;
+    background: var(--c-surface);
+    color: var(--c-ink);
+  }
+
+  .path-unit.folded .unit-toggle-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.path-unit.finished .unit-head {
+  background: var(--c-surface);
+}
+
+.unit-toggle {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 2px 0 -8px -10px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--c-link);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.unit-toggle > [aria-hidden='true'] {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.unit-toggle:hover {
+  text-decoration: underline;
+}
+
+.unit-toggle:focus-visible {
+  outline: 3px solid var(--c-link);
+  outline-offset: 2px;
 }
 
 .path-lessons {
@@ -332,9 +428,54 @@
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1100px) and (max-width: 1199px) {
   .learn-more {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens: the course on the left, everything else beside it. */
+@media (min-width: 1200px) {
+  .learn-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    /* The last row takes the side column's extra height, so the course never stretches. */
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      'head head'
+      'next talk'
+      'course more'
+      'foot more';
+    align-items: start;
+    gap: 16px 24px;
+  }
+
+  .learn-page > .page-header {
+    grid-area: head;
+  }
+
+  .learn-page > .up-next {
+    grid-area: next;
+  }
+
+  .learn-page > .learn-talk {
+    grid-area: talk;
+    align-self: stretch;
+  }
+
+  .learn-page > .learn-course {
+    grid-area: course;
+  }
+
+  .learn-page > .learn-more {
+    grid-area: more;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .learn-page > .learn-foot {
+    grid-area: foot;
+    margin: 0;
   }
 }
 

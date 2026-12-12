@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-mono/latin-600.css';
 import './design/design.css';
 import './features/translator/app.css';
 import { App } from './app/App';
+import { afterLoad } from './app/afterLoad';
 import { startAppearance } from './app/appearance';
 import { useSettings } from './app/settings';
 
@@ -26,3 +27,13 @@ createRoot(rootElement).render(
     </BrowserRouter>
   </StrictMode>,
 );
+
+afterLoad(() => {
+  // The first time, achievements already earned count as seen (see startAchievements).
+  void import('./features/achievements/achievementsData')
+    .then(async ({ startAchievements }) => {
+      const { db } = await import('./data/db');
+      await startAchievements(db());
+    })
+    .catch(() => undefined);
+});
