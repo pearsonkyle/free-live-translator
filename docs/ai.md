@@ -100,6 +100,14 @@ answers only read your new message. On one CPU thread (measured natively with
 | LFM3 1.7B           | 42                 | 8.7                | about 40 s               |
 | Ternary Bonsai 2 2B | 15                 | 4.2                | about 2 minutes          |
 
+In the app itself, in headless Chromium on one CPU thread with no graphics
+chip, the worst case:
+
+- **LFM3 1.7B**: the first answer ("What does 咖啡 mean?", which loads the
+  model, looks the word up and replies) took about 6 minutes. The next
+  ("Take me to the tone practice page") took 1.5 minutes, because the
+  instructions and tools were already read. Both were right.
+
 <!-- BROWSER TIMES -->
 
 Ternary models need special maths that CPUs do slowly. Ternary Bonsai 2 is the
