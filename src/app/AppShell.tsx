@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 import { NavLink, Outlet } from 'react-router';
+import { AssistantLauncher } from '../features/assistant/AssistantLauncher';
 import { FeedIcon, LearnIcon, MeIcon, ReviewIcon, TranslateIcon } from '../design/navIcons';
 import { SyncStatus } from '../offline/SyncStatus';
 import { useShellMessages } from './shellMessages';
@@ -36,6 +37,7 @@ export function AppShell(): JSX.Element {
       <div className="shell-main">
         <Outlet />
       </div>
+      <AssistantLauncher />
     </div>
   );
 }

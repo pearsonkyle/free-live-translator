@@ -1,0 +1,287 @@
+import { createHash } from 'node:crypto';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  BROWSER_MODELS,
+  type BrowserModel,
+  browserModel,
+  downloadSize,
+  fileUrl,
+  fitProblem,
+  modelSource,
+} from '../../src/ai/browser/catalog';
+import { setModelStore, useModelDownloads } from '../../src/ai/browser/downloads';
+import {
+  downloadModel,
+  type ModelStore,
+  modelState,
+  removeModel,
+} from '../../src/ai/browser/library';
+import { BrowserProvider } from '../../src/ai/browser/provider';
+import type { BrowserEngine } from '../../src/ai/browser/runtime';
+import { Sha256, sha256OfBlob } from '../../src/lib/sha256';
+
+function hex(bytes: Uint8Array): string {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+/** A tiny model whose files are made up, with their real hashes. */
+function tinyModel(contents: string[]): { model: BrowserModel; bytes: Uint8Array[] } {
+  const bytes = contents.map((text) => new TextEncoder().encode(text));
+  return {
+    bytes,
+    model: {
+      id: 'tiny',
+      name: 'Tiny',
+      repo: 'test/tiny',
+      revision: 'abc',
+      files: bytes.map((data, index) => ({
+        role: index === 0 ? 'model' : 'mmproj',
+        path: index === 0 ? 'tiny.gguf' : 'mmproj-tiny.gguf',
+        size: data.length,
+        sha256: hex(data),
+      })),
+      memoryMb: 10,
+      licence: { name: 'MIT', url: 'https://example.com' },
+      media: [],
+      strength: 'smallest',
+      thinkingSwitch: false,
+    },
+  };
+}
+
+/** Saves what it is told to download; `tamper` changes a file's bytes. */
+function fakeStore(
+  served: Map<string, Uint8Array>,
+  tamper: (url: string, data: Uint8Array) => Uint8Array = (_, data) => data,
+): ModelStore & { saved: Map<string, Blob>; downloads: number } {
+  const saved = new Map<string, Blob>();
+  const store = {
+    saved,
+    downloads: 0,
+    download(
+      source: { url: string; mmprojUrl?: string },
+      options: { onProgress: (loaded: number, total: number) => void; signal?: AbortSignal },
+    ) {
+      store.downloads += 1;
+      const urls = [source.url, source.mmprojUrl].filter((url): url is string => Boolean(url));
+      const total = urls.reduce((sum, url) => sum + (served.get(url)?.length ?? 0), 0);
+      let loaded = 0;
+      for (const url of urls) {
+        if (options.signal?.aborted) {
+          return Promise.reject(new Error('aborted'));
+        }
+        const data = tamper(url, served.get(url) ?? new Uint8Array());
+        saved.set(url, new Blob([data as Uint8Array<ArrayBuffer>]));
+        loaded += data.length;
+        options.onProgress(loaded, total);
+      }
+      return Promise.resolve();
+    },
+    open(url: string) {
+      return Promise.resolve(saved.get(url) ?? null);
+    },
+    remove(source: { url: string; mmprojUrl?: string }) {
+      saved.delete(source.url);
+      if (source.mmprojUrl) {
+        saved.delete(source.mmprojUrl);
+      }
+      return Promise.resolve();
+    },
+  };
+  return store;
+}
+
+function servedFiles(model: BrowserModel, bytes: Uint8Array[]): Map<string, Uint8Array> {
+  return new Map(
+    model.files.map((file, index) => [fileUrl(model, file), bytes[index] ?? new Uint8Array()]),
+  );
+}
+
+afterEach(() => {
+  localStorage.clear();
+  setModelStore(null);
+});
+
+describe('sha256', () => {
+  it('matches known digests, fed in pieces of any size', () => {
+    const empty = new Sha256().digestHex();
+    expect(empty).toBe('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+    expect(new Sha256().update(new TextEncoder().encode('abc')).digestHex()).toBe(
+      'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    );
+    const data = new Uint8Array(10_000).map((_, index) => (index * 31 + 7) % 256);
+    for (const piece of [1, 63, 64, 65, 1000]) {
+      const hash = new Sha256();
+      for (let offset = 0; offset < data.length; offset += piece) {
+        hash.update(data.subarray(offset, offset + piece));
+      }
+      expect(hash.digestHex()).toBe(hex(data));
+    }
+  });
+
+  it('hashes a Blob and reports progress', async () => {
+    const data = new Uint8Array(200_000).map((_, index) => index % 251);
+    const seen: number[] = [];
+    expect(await sha256OfBlob(new Blob([data]), (bytes) => seen.push(bytes))).toBe(hex(data));
+    expect(seen.at(-1)).toBe(data.length);
+  });
+});
+
+describe('catalog', () => {
+  it('pins every file to a revision and a SHA-256', () => {
+    for (const model of BROWSER_MODELS) {
+      expect(model.revision).toMatch(/^[0-9a-f]{40}$/);
+      expect(model.files.filter((file) => file.role === 'model')).toHaveLength(1);
+      for (const file of model.files) {
+        expect(file.sha256).toMatch(/^[0-9a-f]{64}$/);
+        expect(file.size).toBeGreaterThan(100_000_000);
+        expect(fileUrl(model, file)).toBe(
+          `https://huggingface.co/${model.repo}/resolve/${model.revision}/${file.path}`,
+        );
+      }
+      expect(browserModel(model.id)).toBe(model);
+    }
+    expect(browserModel('nope')).toBeNull();
+  });
+
+  it('gives the projector address for a model that sees pictures and sound', () => {
+    const omni = BROWSER_MODELS.find((model) => model.media.length > 0);
+    expect(omni && modelSource(omni).mmprojUrl).toMatch(/mmproj-.*\.gguf$/);
+    const text = BROWSER_MODELS.find((model) => model.media.length === 0);
+    expect(text && modelSource(text).mmprojUrl).toBeUndefined();
+  });
+
+  it('refuses only when memory or storage is clearly too small', () => {
+    const model = BROWSER_MODELS[0] as BrowserModel;
+    expect(fitProblem(model, { deviceMemoryGb: null, freeBytes: null })).toBeNull();
+    expect(fitProblem(model, { deviceMemoryGb: 0.5, freeBytes: null })).toBe('memory');
+    expect(fitProblem(model, { deviceMemoryGb: 4, freeBytes: downloadSize(model) })).toBe(
+      'storage',
+    );
+    expect(fitProblem(model, { deviceMemoryGb: 8, freeBytes: 10e9 })).toBeNull();
+  });
+});
+
+describe('model library', () => {
+  it('downloads, checks every file, and remembers that it checked', async () => {
+    const { model, bytes } = tinyModel(['weights', 'projector']);
+    const store = fakeStore(servedFiles(model, bytes));
+    expect(await modelState(model, store)).toBe('missing');
+    const stages: string[] = [];
+    await downloadModel(model, store, { onProgress: (progress) => stages.push(progress.stage) });
+    expect(stages).toContain('download');
+    expect(stages).toContain('check');
+    expect(await modelState(model, store)).toBe('ready');
+    await removeModel(model, store);
+    expect(await modelState(model, store)).toBe('missing');
+  });
+
+  it('deletes a file that does not match its hash', async () => {
+    const { model, bytes } = tinyModel(['weights!']);
+    const store = fakeStore(servedFiles(model, bytes), (_, data) => data.map((byte) => byte ^ 1));
+    await expect(downloadModel(model, store)).rejects.toMatchObject({ kind: 'bad-response' });
+    expect(store.saved.size).toBe(0);
+    expect(await modelState(model, store)).toBe('missing');
+  });
+
+  it('calls a model with a missing file unfinished', async () => {
+    const { model, bytes } = tinyModel(['weights', 'projector']);
+    const store = fakeStore(servedFiles(model, bytes));
+    await downloadModel(model, store);
+    store.saved.delete(fileUrl(model, model.files[1] as BrowserModel['files'][number]));
+    expect(await modelState(model, store)).toBe('partial');
+  });
+
+  it('reports a stopped download as stopped', async () => {
+    const { model, bytes } = tinyModel(['weights']);
+    const store = fakeStore(servedFiles(model, bytes));
+    const controller = new AbortController();
+    controller.abort();
+    await expect(downloadModel(model, store, { signal: controller.signal })).rejects.toMatchObject({
+      kind: 'aborted',
+    });
+  });
+});
+
+describe('download store', () => {
+  it('tracks the state of each catalog model', async () => {
+    setModelStore(fakeStore(new Map()));
+    await useModelDownloads.getState().refresh();
+    const states = useModelDownloads.getState().states;
+    expect(Object.keys(states)).toEqual(BROWSER_MODELS.map((model) => model.id));
+    expect(new Set(Object.values(states))).toEqual(new Set(['missing']));
+  });
+
+  it('keeps the error of a failed download for that model', async () => {
+    const { model, bytes } = tinyModel(['weights']);
+    setModelStore(fakeStore(servedFiles(model, bytes), (_, data) => data.slice(1)));
+    expect(await useModelDownloads.getState().start(model)).toBe(false);
+    expect(useModelDownloads.getState().errors['tiny']).toMatch(/incomplete/);
+    expect(useModelDownloads.getState().progress['tiny']).toBeUndefined();
+  });
+});
+
+describe('BrowserProvider', () => {
+  function fakeEngine(
+    chunks: unknown[],
+  ): BrowserEngine & { params: Record<string, unknown>[]; loads: number } {
+    const engine = {
+      params: [] as Record<string, unknown>[],
+      loads: 0,
+      load: () => {
+        engine.loads += 1;
+        return Promise.resolve();
+      },
+      stream: (params: Record<string, unknown>) => {
+        engine.params.push(params);
+        return Promise.resolve(
+          (async function* () {
+            for (const chunk of chunks) {
+              await Promise.resolve();
+              yield chunk;
+            }
+          })(),
+        );
+      },
+      unload: () => Promise.resolve(),
+    };
+    return engine;
+  }
+
+  it('sends the same OpenAI-style request and reads the reply', async () => {
+    const engine = fakeEngine([
+      {
+        choices: [{ delta: { content: '<tool_call><function=next_step></function></tool_call>' } }],
+      },
+    ]);
+    const model = BROWSER_MODELS[0] as BrowserModel;
+    const provider = new BrowserProvider({ model, context: 4096, thinking: false, engine });
+    expect(provider.label).toBe(`${model.name} · this device`);
+    const result = await provider.chat({
+      messages: [{ role: 'user', content: 'what next?' }],
+      tools: [{ name: 'next_step', description: 'd', parameters: { type: 'object' } }],
+    });
+    expect(result.toolCalls[0]?.name).toBe('next_step');
+    expect(engine.loads).toBe(1);
+    expect(engine.params[0]).toMatchObject({
+      tool_choice: 'auto',
+      chat_template_kwargs: { enable_thinking: false },
+      messages: [{ role: 'user', content: 'what next?' }],
+    });
+  });
+
+  it('explains a model that will not load', async () => {
+    const engine = fakeEngine([]);
+    engine.load = () => Promise.reject(new Error('out of memory'));
+    const provider = new BrowserProvider({
+      model: BROWSER_MODELS[0] as BrowserModel,
+      context: 4096,
+      thinking: false,
+      engine,
+    });
+    await expect(provider.chat({ messages: [] })).rejects.toMatchObject({
+      kind: 'no-model',
+      message: 'out of memory',
+    });
+  });
+});

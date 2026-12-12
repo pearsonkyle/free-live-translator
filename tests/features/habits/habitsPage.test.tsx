@@ -134,6 +134,7 @@ describe('Me and Settings', () => {
       '#settings-appearance',
       '#settings-learning',
       '#settings-voice',
+      '#settings-ai',
       '#settings-offline',
       '#settings-data',
       '#settings-language',

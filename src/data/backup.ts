@@ -112,6 +112,16 @@ const rowSchemas = {
     mistakes: z.number(),
     ...updated,
   }),
+  notes: z.looseObject({
+    id: z.string(),
+    title: z.string(),
+    body: z.string(),
+    // Each diagram is checked again when it is drawn.
+    diagrams: z.array(z.unknown()),
+    source: z.enum(['assistant', 'mcp', 'me']),
+    createdAt: z.number(),
+    ...updated,
+  }),
 } satisfies Record<TableName, z.ZodType>;
 
 export const backupSchema = z.object({
@@ -129,6 +139,7 @@ export const backupSchema = z.object({
     meta: z.array(rowSchemas.meta).default([]),
     media: z.array(rowSchemas.media).default([]),
     activity: z.array(rowSchemas.activity).default([]),
+    notes: z.array(rowSchemas.notes).default([]),
   }),
 });
 

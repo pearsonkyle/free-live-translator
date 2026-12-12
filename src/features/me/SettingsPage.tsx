@@ -8,6 +8,10 @@ import { THEME_IDS, THEMES, type ThemeChoice } from '../../design/themes';
 import { useLocale } from '../../i18n/context';
 import { LOCALES, type Locale } from '../../i18n/locale';
 import { useSyncMessages } from '../../offline/messages';
+import { browserModel } from '../../ai/browser/catalog';
+import { normaliseBaseUrl } from '../../ai/client';
+import { type AiConfig, useAi } from '../../ai/config';
+import { type AiMessages, useAiMessages } from '../../ai/messages';
 import { ClearActivity } from '../habits/ClearActivity';
 import { SettingLink } from './SettingLink';
 
@@ -132,7 +136,7 @@ function Preview({ settings }: { settings: Settings }): JSX.Element {
   );
 }
 
-const SECTIONS = ['appearance', 'learning', 'voice', 'offline', 'data', 'language'] as const;
+const SECTIONS = ['appearance', 'learning', 'voice', 'ai', 'offline', 'data', 'language'] as const;
 
 /**
  * Me → Settings: every choice in one place, in sections. Two columns on wide
@@ -141,6 +145,8 @@ const SECTIONS = ['appearance', 'learning', 'voice', 'offline', 'data', 'languag
 export default function SettingsPage(): JSX.Element {
   const t = useShellMessages().me;
   const sync = useSyncMessages();
+  const ai = useAiMessages();
+  const aiConfig = useAi();
   const settings = useSettings();
   const update = settings.update;
   const locale = useLocale();
@@ -149,6 +155,7 @@ export default function SettingsPage(): JSX.Element {
     appearance: t.appearance,
     learning: t.learning,
     voice: t.voice,
+    ai: ai.title,
     offline: t.offlineSection,
     data: t.data,
     language: t.language,
@@ -342,6 +349,14 @@ export default function SettingsPage(): JSX.Element {
           </Section>
         </div>
 
+        <div id="settings-ai" className="settings-anchor">
+          <Section title={ai.title} className="flush">
+            <ul className="link-list">
+              <SettingLink to="/me/ai" title={ai.title} detail={aiStatus(ai, aiConfig)} />
+            </ul>
+          </Section>
+        </div>
+
         <div id="settings-offline" className="settings-anchor">
           <Section title={t.offlineSection} className="flush">
             <Toggle
@@ -412,4 +427,25 @@ function sizeOptions(names: Record<Settings['textSize'], string>): {
     label: size.toUpperCase(),
     name: names[size],
   }));
+}
+
+/** One line on how the helper is set up, under its link. */
+function aiStatus(t: AiMessages, config: AiConfig): string {
+  if (config.provider === 'server' && config.baseUrl !== '') {
+    const base = normaliseBaseUrl(config.baseUrl);
+    let host = config.baseUrl;
+    try {
+      host = base ? new URL(base).host : host;
+    } catch {
+      // Shown as typed.
+    }
+    return t.status.server(host);
+  }
+  if (config.provider === 'browser') {
+    const model = browserModel(config.browserModel);
+    if (model) {
+      return t.status.browser(model.name);
+    }
+  }
+  return t.status.off;
 }

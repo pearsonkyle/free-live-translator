@@ -1,0 +1,470 @@
+import { useLocale } from '../i18n/context';
+import type { Locale } from '../i18n/locale';
+import type { BrowserModel } from './browser/catalog';
+import type { ModelState } from './browser/library';
+import type { AiProviderKind } from './config';
+import type { AiErrorKind } from './types';
+
+export type ToolName =
+  | 'navigate'
+  | 'lookup_word'
+  | 'explain_text'
+  | 'check_sentence'
+  | 'add_to_review'
+  | 'progress_summary'
+  | 'next_step'
+  | 'open_lesson'
+  | 'quiz_me'
+  | 'start_talk'
+  | 'make_note'
+  | 'export_deck'
+  | 'app_guide'
+  | 'make_practice'
+  | 'make_playground';
+
+/** Text for Settings → AI. */
+export interface AiMessages {
+  title: string;
+  lead: string;
+  where: string;
+  providers: Record<AiProviderKind, string>;
+  providerDetails: Record<AiProviderKind, string>;
+  status: {
+    off: string;
+    server: (host: string) => string;
+    browser: (name: string) => string;
+  };
+  server: string;
+  other: string;
+  address: string;
+  addressDetail: string;
+  apiKey: string;
+  rememberKey: string;
+  rememberKeyDetail: string;
+  test: string;
+  testing: string;
+  found: (count: number) => string;
+  model: string;
+  firstModel: string;
+  tryIt: string;
+  trying: string;
+  tryPrompt: string;
+  tryResult: (seconds: string, rate: string) => string;
+  errors: Record<AiErrorKind, string>;
+  help: string;
+  helpItems: { name: string; text: string }[];
+  httpsHelp: string;
+  device: string;
+  webgpu: (yes: boolean) => string;
+  memory: (gb: number | null) => string;
+  storage: (free: string | null) => string;
+  models: string;
+  strengths: Record<BrowserModel['strength'], string>;
+  media: Record<'image' | 'audio', string>;
+  size: (size: string) => string;
+  needs: (memory: string) => string;
+  licence: string;
+  states: Record<ModelState, string>;
+  download: string;
+  resume: string;
+  use: string;
+  inUse: string;
+  remove: string;
+  cancel: string;
+  stop: string;
+  confirm: (size: string) => string;
+  downloading: (share: string) => string;
+  checking: (share: string) => string;
+  tooBig: { memory: string; storage: string };
+  downloadAnyway: string;
+  context: string;
+  contextDetail: string;
+  thinking: string;
+  thinkingDetail: string;
+  tools: string;
+  toolsDetail: string;
+  toolNames: Record<ToolName, string>;
+  playground: string;
+  playgroundDetail: string;
+  privacy: string;
+}
+
+const en: AiMessages = {
+  title: 'AI helper',
+  lead: 'Connect a language model so the helper can explain things, quiz you and move around the app for you. It is optional: everything else works without it.',
+  where: 'Where the model runs',
+  providers: { off: 'Off', server: 'Your computer', browser: 'In this browser' },
+  providerDetails: {
+    off: 'No model. The helper stays hidden.',
+    server:
+      'LM Studio, Ollama or llama.cpp on this computer, your home network or your VPN. Fast and private; best with a 4B model or larger.',
+    browser:
+      'Download a small model once; it then runs on this device, offline. Slower, and best on a recent phone or computer.',
+  },
+  status: {
+    off: 'Off',
+    server: (host) => `Your computer · ${host}`,
+    browser: (name) => `${name} in this browser`,
+  },
+  server: 'Server',
+  other: 'Other',
+  address: 'Address',
+  addressDetail: 'For example http://localhost:1234/v1 or https://my-pc.example.ts.net/v1',
+  apiKey: 'API key, if the server needs one',
+  rememberKey: 'Remember the key on this device',
+  rememberKeyDetail: 'Off: it is forgotten when you close the tab. Keys are never put in backups.',
+  test: 'Test connection',
+  testing: 'Testing…',
+  found: (count) => (count === 1 ? 'Connected: 1 model.' : `Connected: ${String(count)} models.`),
+  model: 'Model',
+  firstModel: 'The server’s first model',
+  tryIt: 'Send a test message',
+  trying: 'Waiting for the reply…',
+  tryPrompt: 'Say hello to a beginner learning Chinese, in one short sentence.',
+  tryResult: (seconds, rate) => `Replied in ${seconds} s (${rate} tokens a second).`,
+  errors: {
+    'mixed-content':
+      'This page is https, so the browser blocks a plain http address unless it is this computer (localhost). See the fixes below.',
+    unreachable:
+      'No answer. Is the server running, and does it allow other sites (CORS)? See the fixes below.',
+    auth: 'The server wants an API key, or the key is wrong.',
+    'not-found': 'Nothing at that address. Check that it ends in /v1.',
+    server: 'The server had a problem.',
+    'bad-response': 'The server answered in a way this app does not understand.',
+    aborted: 'Stopped.',
+    'no-model': 'No model is ready yet.',
+  },
+  help: 'Can’t connect?',
+  helpItems: [
+    {
+      name: 'LM Studio',
+      text: 'Developer → Server settings: turn on “Enable CORS”, and “Serve on local network” to use it from your phone.',
+    },
+    {
+      name: 'Ollama',
+      text: 'Start it with OLLAMA_ORIGINS set to this site’s address (or *), and OLLAMA_HOST=0.0.0.0 to use it from your phone.',
+    },
+    {
+      name: 'llama.cpp',
+      text: 'llama-server --jinja allows other sites already; add --host 0.0.0.0 to use it from your phone.',
+    },
+  ],
+  httpsHelp:
+    'From this https site, a computer on your network needs an https address: for example “tailscale serve 1234” gives one. Chrome may instead ask to allow local network access; choose Allow. Or run the app on your computer with “npm run dev” and use http.',
+  device: 'This device',
+  webgpu: (yes) =>
+    yes
+      ? 'Graphics acceleration (WebGPU): yes'
+      : 'Graphics acceleration: no, so replies are slower',
+  memory: (gb) => (gb === null ? 'Memory: not reported' : `Memory: at least ${String(gb)} GB`),
+  storage: (free) => (free === null ? 'Free storage: not reported' : `Free storage: ${free}`),
+  models: 'Models',
+  strengths: {
+    smallest: 'Smallest and quickest',
+    balanced: 'Balanced',
+    best: 'Best answers',
+    media: 'Also understands pictures and sound',
+  },
+  media: { image: 'pictures', audio: 'sound' },
+  size: (size) => `${size} download`,
+  needs: (memory) => `needs about ${memory} of memory`,
+  licence: 'Licence',
+  states: { missing: 'Not downloaded', partial: 'Not finished', ready: 'Downloaded' },
+  download: 'Download',
+  resume: 'Resume',
+  use: 'Use this model',
+  inUse: 'In use',
+  remove: 'Delete',
+  cancel: 'Cancel',
+  stop: 'Stop',
+  confirm: (size) =>
+    `Download ${size} from huggingface.co? Only the model files are requested; nothing about you is sent. Afterwards it works offline.`,
+  downloading: (share) => `Downloading · ${share}`,
+  checking: (share) => `Checking the files · ${share}`,
+  tooBig: {
+    memory: 'This device may not have enough memory for this model.',
+    storage: 'There is not enough free storage for this model.',
+  },
+  downloadAnyway: 'Download anyway',
+  context: 'Conversation memory',
+  contextDetail:
+    'More lets it remember longer chats but needs more memory and is slower. In-browser models use at most 8k.',
+  thinking: 'Think before answering',
+  thinkingDetail: 'Slower; sometimes better for grammar questions.',
+  tools: 'What the helper may do',
+  toolsDetail: 'Switch off anything you would rather do yourself.',
+  toolNames: {
+    navigate: 'Open pages',
+    lookup_word: 'Look up words',
+    explain_text: 'Explain sentences',
+    check_sentence: 'Check your sentences',
+    add_to_review: 'Add words to your reviews',
+    progress_summary: 'Read your progress',
+    next_step: 'Suggest what to do next',
+    open_lesson: 'Open lessons',
+    quiz_me: 'Quiz you',
+    start_talk: 'Start conversations',
+    make_note: 'Write notes and diagrams',
+    export_deck: 'Export review decks',
+    app_guide: 'Explain how the app works',
+    make_practice: 'Make exercises to try here',
+    make_playground: 'Write interactive pages',
+  },
+  playground: 'Let it write interactive pages',
+  playgroundDetail:
+    'Off by default. The model writes a small page with code (a drill, a chart, a game) and it runs in a sealed frame that cannot see your data or this app. Its code is shown so you can read it.',
+  privacy:
+    'Your messages go only to the model chosen here: your own computer, or this browser. Nothing is sent anywhere else.',
+};
+
+const zhHans: AiMessages = {
+  title: 'AI 助手',
+  lead: '连接一个语言模型，助手就能为你讲解、出题，并帮你在应用里跳转。这是可选的：没有它，其他功能照常使用。',
+  where: '模型在哪里运行',
+  providers: { off: '关闭', server: '你的电脑', browser: '在此浏览器中' },
+  providerDetails: {
+    off: '不使用模型，助手按钮会隐藏。',
+    server:
+      '在这台电脑、家庭网络或 VPN 上运行的 LM Studio、Ollama 或 llama.cpp。速度快且私密；最好使用 4B 或更大的模型。',
+    browser: '下载一次小模型，之后在本设备上离线运行。速度较慢，适合较新的手机或电脑。',
+  },
+  status: {
+    off: '关闭',
+    server: (host) => `你的电脑 · ${host}`,
+    browser: (name) => `${name}（在此浏览器中）`,
+  },
+  server: '服务器',
+  other: '其他',
+  address: '地址',
+  addressDetail: '例如 http://localhost:1234/v1 或 https://my-pc.example.ts.net/v1',
+  apiKey: 'API 密钥（如服务器需要）',
+  rememberKey: '在本设备上记住密钥',
+  rememberKeyDetail: '关闭时，关闭标签页后就会忘记密钥。密钥绝不会放进备份。',
+  test: '测试连接',
+  testing: '正在测试…',
+  found: (count) => `已连接：${String(count)} 个模型。`,
+  model: '模型',
+  firstModel: '服务器的第一个模型',
+  tryIt: '发送测试消息',
+  trying: '正在等待回复…',
+  tryPrompt: '用一句简短的话，向一位学中文的初学者问好。',
+  tryResult: (seconds, rate) => `用时 ${seconds} 秒（每秒 ${rate} 个词元）。`,
+  errors: {
+    'mixed-content':
+      '此页面使用 https，浏览器会阻止普通 http 地址，除非是这台电脑（localhost）。请看下面的解决办法。',
+    unreachable: '没有回应。服务器在运行吗？它允许其他网站访问（CORS）吗？请看下面的解决办法。',
+    auth: '服务器需要 API 密钥，或者密钥不正确。',
+    'not-found': '该地址没有内容。请确认地址以 /v1 结尾。',
+    server: '服务器出了问题。',
+    'bad-response': '服务器的回复格式无法识别。',
+    aborted: '已停止。',
+    'no-model': '还没有可用的模型。',
+  },
+  help: '连接不上？',
+  helpItems: [
+    {
+      name: 'LM Studio',
+      text: 'Developer → 服务器设置：打开“Enable CORS”；要从手机使用，再打开“Serve on local network”。',
+    },
+    {
+      name: 'Ollama',
+      text: '启动时把 OLLAMA_ORIGINS 设为本网站地址（或 *）；要从手机使用，设置 OLLAMA_HOST=0.0.0.0。',
+    },
+    {
+      name: 'llama.cpp',
+      text: 'llama-server --jinja 默认允许其他网站；要从手机使用，加上 --host 0.0.0.0。',
+    },
+  ],
+  httpsHelp:
+    '从这个 https 网站访问你网络中的电脑，需要 https 地址：例如“tailscale serve 1234”可以提供。Chrome 也可能询问是否允许访问本地网络，请选择允许。或者用“npm run dev”在你的电脑上运行本应用，并使用 http。',
+  device: '本设备',
+  webgpu: (yes) => (yes ? '图形加速（WebGPU）：有' : '图形加速：无，回复会慢一些'),
+  memory: (gb) => (gb === null ? '内存：未提供' : `内存：至少 ${String(gb)} GB`),
+  storage: (free) => (free === null ? '可用空间：未提供' : `可用空间：${free}`),
+  models: '模型',
+  strengths: {
+    smallest: '最小、最快',
+    balanced: '均衡',
+    best: '回答最好',
+    media: '还能理解图片和声音',
+  },
+  media: { image: '图片', audio: '声音' },
+  size: (size) => `下载 ${size}`,
+  needs: (memory) => `约需 ${memory} 内存`,
+  licence: '许可协议',
+  states: { missing: '未下载', partial: '未完成', ready: '已下载' },
+  download: '下载',
+  resume: '继续下载',
+  use: '使用此模型',
+  inUse: '使用中',
+  remove: '删除',
+  cancel: '取消',
+  stop: '停止',
+  confirm: (size) =>
+    `从 huggingface.co 下载 ${size}？只请求模型文件，不会发送任何关于你的信息。下载后可离线使用。`,
+  downloading: (share) => `正在下载 · ${share}`,
+  checking: (share) => `正在检查文件 · ${share}`,
+  tooBig: {
+    memory: '本设备的内存可能不够运行这个模型。',
+    storage: '可用空间不够存放这个模型。',
+  },
+  downloadAnyway: '仍然下载',
+  context: '对话记忆',
+  contextDetail: '越大能记住越长的对话，但更占内存、更慢。浏览器中的模型最多使用 8k。',
+  thinking: '先思考再回答',
+  thinkingDetail: '较慢；有时对语法问题更好。',
+  tools: '助手可以做什么',
+  toolsDetail: '你想自己做的，可以关掉。',
+  toolNames: {
+    navigate: '打开页面',
+    lookup_word: '查词',
+    explain_text: '讲解句子',
+    check_sentence: '检查你的句子',
+    add_to_review: '把词加入复习',
+    progress_summary: '查看你的进度',
+    next_step: '建议下一步',
+    open_lesson: '打开课程',
+    quiz_me: '给你出题',
+    start_talk: '开始对话',
+    make_note: '写笔记和图解',
+    app_guide: '讲解应用怎么用',
+    make_practice: '在这里出练习',
+    make_playground: '编写互动页面',
+    export_deck: '导出复习卡组',
+  },
+  playground: '允许它编写互动页面',
+  playgroundDetail:
+    '默认关闭。模型会写一个带代码的小页面（练习、图表、游戏），它在一个封闭的框架里运行，看不到你的数据，也碰不到这个应用。你可以查看它的代码。',
+  privacy: '你的消息只会发送给这里选择的模型：你自己的电脑，或这个浏览器。不会发送到其他任何地方。',
+};
+
+const zhHant: AiMessages = {
+  title: 'AI 助手',
+  lead: '連接一個語言模型，助手就能為你講解、出題，並幫你在應用程式裡跳轉。這是可選的：沒有它，其他功能照常使用。',
+  where: '模型在哪裡運行',
+  providers: { off: '關閉', server: '你的電腦', browser: '在此瀏覽器中' },
+  providerDetails: {
+    off: '不使用模型，助手按鈕會隱藏。',
+    server:
+      '在這台電腦、家用網絡或 VPN 上運行的 LM Studio、Ollama 或 llama.cpp。速度快且私密；最好使用 4B 或更大的模型。',
+    browser: '下載一次小模型，之後在本裝置上離線運行。速度較慢，適合較新的手機或電腦。',
+  },
+  status: {
+    off: '關閉',
+    server: (host) => `你的電腦 · ${host}`,
+    browser: (name) => `${name}（在此瀏覽器中）`,
+  },
+  server: '伺服器',
+  other: '其他',
+  address: '地址',
+  addressDetail: '例如 http://localhost:1234/v1 或 https://my-pc.example.ts.net/v1',
+  apiKey: 'API 金鑰（如伺服器需要）',
+  rememberKey: '在本裝置上記住金鑰',
+  rememberKeyDetail: '關閉時，關閉分頁後就會忘記金鑰。金鑰絕不會放進備份。',
+  test: '測試連接',
+  testing: '正在測試…',
+  found: (count) => `已連接：${String(count)} 個模型。`,
+  model: '模型',
+  firstModel: '伺服器的第一個模型',
+  tryIt: '發送測試訊息',
+  trying: '正在等待回覆…',
+  tryPrompt: '用一句簡短的話，向一位學中文的初學者問好。',
+  tryResult: (seconds, rate) => `用時 ${seconds} 秒（每秒 ${rate} 個詞元）。`,
+  errors: {
+    'mixed-content':
+      '此頁面使用 https，瀏覽器會阻止普通 http 地址，除非是這台電腦（localhost）。請看下面的解決辦法。',
+    unreachable: '沒有回應。伺服器在運行嗎？它允許其他網站存取（CORS）嗎？請看下面的解決辦法。',
+    auth: '伺服器需要 API 金鑰，或者金鑰不正確。',
+    'not-found': '該地址沒有內容。請確認地址以 /v1 結尾。',
+    server: '伺服器出了問題。',
+    'bad-response': '伺服器的回覆格式無法識別。',
+    aborted: '已停止。',
+    'no-model': '還沒有可用的模型。',
+  },
+  help: '連接不上？',
+  helpItems: [
+    {
+      name: 'LM Studio',
+      text: 'Developer → 伺服器設定：打開「Enable CORS」；要從手機使用，再打開「Serve on local network」。',
+    },
+    {
+      name: 'Ollama',
+      text: '啟動時把 OLLAMA_ORIGINS 設為本網站地址（或 *）；要從手機使用，設定 OLLAMA_HOST=0.0.0.0。',
+    },
+    {
+      name: 'llama.cpp',
+      text: 'llama-server --jinja 預設允許其他網站；要從手機使用，加上 --host 0.0.0.0。',
+    },
+  ],
+  httpsHelp:
+    '從這個 https 網站存取你網絡中的電腦，需要 https 地址：例如「tailscale serve 1234」可以提供。Chrome 也可能詢問是否允許存取本地網絡，請選擇允許。或者用「npm run dev」在你的電腦上運行本應用程式，並使用 http。',
+  device: '本裝置',
+  webgpu: (yes) => (yes ? '圖形加速（WebGPU）：有' : '圖形加速：無，回覆會慢一些'),
+  memory: (gb) => (gb === null ? '記憶體：未提供' : `記憶體：至少 ${String(gb)} GB`),
+  storage: (free) => (free === null ? '可用空間：未提供' : `可用空間：${free}`),
+  models: '模型',
+  strengths: {
+    smallest: '最小、最快',
+    balanced: '均衡',
+    best: '回答最好',
+    media: '還能理解圖片和聲音',
+  },
+  media: { image: '圖片', audio: '聲音' },
+  size: (size) => `下載 ${size}`,
+  needs: (memory) => `約需 ${memory} 記憶體`,
+  licence: '授權條款',
+  states: { missing: '未下載', partial: '未完成', ready: '已下載' },
+  download: '下載',
+  resume: '繼續下載',
+  use: '使用此模型',
+  inUse: '使用中',
+  remove: '刪除',
+  cancel: '取消',
+  stop: '停止',
+  confirm: (size) =>
+    `從 huggingface.co 下載 ${size}？只請求模型檔案，不會發送任何關於你的資訊。下載後可離線使用。`,
+  downloading: (share) => `正在下載 · ${share}`,
+  checking: (share) => `正在檢查檔案 · ${share}`,
+  tooBig: {
+    memory: '本裝置的記憶體可能不夠運行這個模型。',
+    storage: '可用空間不夠存放這個模型。',
+  },
+  downloadAnyway: '仍然下載',
+  context: '對話記憶',
+  contextDetail: '越大能記住越長的對話，但更佔記憶體、更慢。瀏覽器中的模型最多使用 8k。',
+  thinking: '先思考再回答',
+  thinkingDetail: '較慢；有時對語法問題更好。',
+  tools: '助手可以做甚麼',
+  toolsDetail: '你想自己做的，可以關掉。',
+  toolNames: {
+    navigate: '打開頁面',
+    lookup_word: '查詞',
+    explain_text: '講解句子',
+    check_sentence: '檢查你的句子',
+    add_to_review: '把詞加入複習',
+    progress_summary: '查看你的進度',
+    next_step: '建議下一步',
+    open_lesson: '打開課程',
+    quiz_me: '給你出題',
+    start_talk: '開始對話',
+    make_note: '寫筆記和圖解',
+    app_guide: '講解應用程式怎麼用',
+    make_practice: '在這裡出練習',
+    make_playground: '編寫互動頁面',
+    export_deck: '匯出複習卡組',
+  },
+  playground: '允許它編寫互動頁面',
+  playgroundDetail:
+    '預設關閉。模型會寫一個帶程式碼的小頁面（練習、圖表、遊戲），它在一個封閉的框架裡執行，看不到你的資料，也碰不到這個應用程式。你可以查看它的程式碼。',
+  privacy: '你的訊息只會發送給這裡選擇的模型：你自己的電腦，或這個瀏覽器。不會發送到其他任何地方。',
+};
+
+export const AI_MESSAGES: Record<Locale, AiMessages> = {
+  en,
+  'zh-Hans': zhHans,
+  'zh-Hant': zhHant,
+};
+
+export function useAiMessages(): AiMessages {
+  return AI_MESSAGES[useLocale()];
+}

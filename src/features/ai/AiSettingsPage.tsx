@@ -1,0 +1,110 @@
+import type { JSX } from 'react';
+import { Link } from 'react-router';
+import { CONTEXT_SIZES, useAi } from '../../ai/config';
+import { type ToolName, useAiMessages } from '../../ai/messages';
+import { releaseBrowserEngine } from '../../ai/providers';
+import { TOOL_SPECS } from '../../ai/toolspec';
+import { useShellMessages } from '../../app/shellMessages';
+import { PageHeader, PillField, Section, Toggle } from '../../design/controls';
+import { BrowserSetup } from './BrowserSetup';
+import { ServerSetup } from './ServerSetup';
+import './ai.css';
+
+function ToolSwitches(): JSX.Element {
+  const t = useAiMessages();
+  const ai = useAi();
+  // The playground has its own, opt-in switch below.
+  const tools = TOOL_SPECS.filter(
+    (spec) => spec.place !== 'mcp' && spec.name !== 'make_playground',
+  );
+  return (
+    <Section title={t.tools}>
+      <span className="muted small">{t.toolsDetail}</span>
+      <div className="ai-tools">
+        {tools.map((spec) => (
+          <Toggle
+            key={spec.name}
+            label={t.toolNames[spec.name as ToolName]}
+            checked={!ai.disabledTools.includes(spec.name)}
+            onChange={(on) => {
+              const others = ai.disabledTools.filter((name) => name !== spec.name);
+              ai.update({ disabledTools: on ? others : [...others, spec.name] });
+            }}
+          />
+        ))}
+      </div>
+      <Toggle
+        label={t.playground}
+        detail={t.playgroundDetail}
+        checked={ai.playground}
+        onChange={(playground) => {
+          ai.update({ playground });
+        }}
+      />
+    </Section>
+  );
+}
+
+/** Me → Settings → AI: where the model runs, how to reach it, and what it may do. */
+export default function AiSettingsPage(): JSX.Element {
+  const t = useAiMessages();
+  const shell = useShellMessages().me;
+  const ai = useAi();
+  return (
+    <main className="page split settings-page">
+      <p className="back-link">
+        <Link to="/me/settings">← {shell.settings}</Link>
+      </p>
+      <PageHeader title={t.title} lead={t.lead} />
+      <div className="split-main">
+        <Section title={t.where}>
+          <PillField
+            label={t.where}
+            detail={t.providerDetails[ai.provider]}
+            value={ai.provider}
+            options={(['off', 'server', 'browser'] as const).map((value) => ({
+              value,
+              label: t.providers[value],
+            }))}
+            onChange={(provider) => {
+              if (provider !== 'browser') {
+                void releaseBrowserEngine();
+              }
+              ai.update({ provider });
+            }}
+          />
+        </Section>
+        {ai.provider === 'server' && <ServerSetup />}
+        {ai.provider === 'browser' && <BrowserSetup />}
+      </div>
+      <div className="split-side">
+        {ai.provider !== 'off' && (
+          <Section title={t.context}>
+            <PillField
+              label={t.context}
+              detail={t.contextDetail}
+              value={ai.context}
+              options={CONTEXT_SIZES.map((value) => ({
+                value,
+                label: `${String(value / 1024)}k`,
+              }))}
+              onChange={(context) => {
+                ai.update({ context });
+              }}
+            />
+            <Toggle
+              label={t.thinking}
+              detail={t.thinkingDetail}
+              checked={ai.thinking}
+              onChange={(thinking) => {
+                ai.update({ thinking });
+              }}
+            />
+          </Section>
+        )}
+        {ai.provider !== 'off' && <ToolSwitches />}
+        <p className="muted small">{t.privacy}</p>
+      </div>
+    </main>
+  );
+}

@@ -91,6 +91,8 @@ export interface ShellMessages {
     jump: string;
     habits: string;
     habitsDetail: string;
+    notes: string;
+    notesDetail: string;
     learningTrack: (track: string) => string;
     since: (date: string) => string;
     notStarted: string;
@@ -274,6 +276,8 @@ const en: ShellMessages = {
     jump: 'Go to',
     habits: 'Your habits',
     habitsDetail: 'When and how you study, and what the app keeps',
+    notes: 'Notes',
+    notesDetail: 'What the helper explained, kept to read again',
     learningTrack: (track) => `Learning ${track}`,
     since: (date) => `Studying since ${date}`,
     notStarted: 'Your first lesson starts the record.',
@@ -342,6 +346,7 @@ const en: ShellMessages = {
       meta: 'Rewards and details',
       media: 'Media transcripts',
       activity: 'Activity history',
+      notes: 'Notes',
     },
     saveTitle: 'Save a backup',
     saveDetail: 'One small file with your cards, progress, saved words and settings.',
@@ -517,6 +522,8 @@ const zhHans: ShellMessages = {
     jump: '跳到',
     habits: '你的学习习惯',
     habitsDetail: '你什么时候学、怎么学，以及应用保存了什么',
+    notes: '笔记',
+    notesDetail: '助手讲解过的内容，留着以后再看',
     learningTrack: (track) => `正在学${track}`,
     since: (date) => `从 ${date} 开始学习`,
     notStarted: '完成第一课后就会开始记录。',
@@ -581,6 +588,7 @@ const zhHans: ShellMessages = {
       meta: '奖励和其他信息',
       media: '媒体字幕',
       activity: '活动记录',
+      notes: '笔记',
     },
     saveTitle: '保存备份',
     saveDetail: '一个小文件，包含你的卡片、进度、收藏的词和设定。',
@@ -724,6 +732,8 @@ const zhHant: ShellMessages = {
     jump: '跳到',
     habits: '你的學習習慣',
     habitsDetail: '你甚麼時候學、怎樣學，以及應用儲存了甚麼',
+    notes: '筆記',
+    notesDetail: '助手講解過的內容，留著以後再看',
     learningTrack: (track) => `正在學${track}`,
     since: (date) => `從 ${date} 開始學習`,
     notStarted: '完成第一課後就會開始紀錄。',
@@ -788,6 +798,7 @@ const zhHant: ShellMessages = {
       meta: '獎勵和其他資料',
       media: '媒體字幕',
       activity: '活動紀錄',
+      notes: '筆記',
     },
     saveTitle: '儲存備份',
     saveDetail: '一個小檔案，包含你的溫習卡、進度、收藏的詞和設定。',

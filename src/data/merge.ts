@@ -13,6 +13,7 @@ export function emptyTables(): Tables {
     meta: [],
     media: [],
     activity: [],
+    notes: [],
   };
 }
 

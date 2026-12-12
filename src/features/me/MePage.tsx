@@ -106,6 +106,7 @@ export default function MePage(): JSX.Element {
         <AchievementsTile />
         <ul className="link-list panel flush me-links">
           <SettingLink to="/me/habits" title={t.habits} detail={t.habitsDetail} />
+          <SettingLink to="/notes" title={t.notes} detail={t.notesDetail} />
           <SettingLink to="/me/settings" title={t.settings} detail={t.settingsDetail} />
           <SettingLink to="/me/offline" title={t.offline} detail={t.offlineDetail} />
           <SettingLink to="/me/transfer" title={t.transfer} detail={t.transferDetail} />

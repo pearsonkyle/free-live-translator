@@ -152,6 +152,23 @@ export interface ActivityRow {
   updatedAt: number;
 }
 
+/**
+ * A note the learner keeps: written by the assistant (or an MCP client) on
+ * request, with diagrams the app draws itself from checked specs.
+ */
+export interface NoteRow {
+  id: string;
+  title: string;
+  /** Plain text with simple Markdown (headings, lists, bold); never rendered as HTML. */
+  body: string;
+  /** Checked diagram specs, see ai/diagram.ts. */
+  diagrams: unknown[];
+  /** Who wrote it: the in-app assistant, an MCP client, or the learner. */
+  source: 'assistant' | 'mcp' | 'me';
+  createdAt: number;
+  updatedAt: number;
+}
+
 export const TABLES = [
   'cards',
   'logs',
@@ -161,6 +178,7 @@ export const TABLES = [
   'meta',
   'media',
   'activity',
+  'notes',
 ] as const;
 export type TableName = (typeof TABLES)[number];
 
@@ -173,6 +191,7 @@ export interface TableRows {
   meta: MetaRow;
   media: MediaRow;
   activity: ActivityRow;
+  notes: NoteRow;
 }
 
 export class LearnDatabase extends Dexie {
@@ -184,6 +203,7 @@ export class LearnDatabase extends Dexie {
   meta!: EntityTable<MetaRow, 'key'>;
   media!: EntityTable<MediaRow, 'id'>;
   activity!: EntityTable<ActivityRow, 'id'>;
+  notes!: EntityTable<NoteRow, 'id'>;
 
   constructor(name = 'learn') {
     super(name);
@@ -198,6 +218,8 @@ export class LearnDatabase extends Dexie {
     });
     // 0.29: what the learner opens and finishes, for "Your habits".
     this.version(2).stores({ activity: 'id, startedAt, kind' });
+    // 0.30: notes the assistant writes.
+    this.version(3).stores({ notes: 'id, createdAt' });
   }
 }
 
@@ -224,4 +246,5 @@ export const KEY_OF: { [T in TableName]: keyof TableRows[T] } = {
   meta: 'key',
   media: 'id',
   activity: 'id',
+  notes: 'id',
 };

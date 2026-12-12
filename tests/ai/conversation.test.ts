@@ -1,0 +1,216 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  estimateTokens,
+  fitHistory,
+  runTurn,
+  unknownChinese,
+  type ToolEvent,
+} from '../../src/ai/conversation';
+import { toolDefinitions } from '../../src/ai/toolspec';
+import type { ToolContext } from '../../src/ai/tools';
+import {
+  AiError,
+  type ChatMessage,
+  type ChatProvider,
+  type ChatRequest,
+  type ChatResult,
+  type ToolCall,
+} from '../../src/ai/types';
+import { LearnDatabase } from '../../src/data/db';
+import { fixtureDictionary } from '../engines/fixtures';
+
+type Step = Partial<ChatResult> | Error;
+
+/** Answers each request with the next scripted step, and remembers the requests. */
+function scripted(steps: Step[]): ChatProvider & { requests: ChatRequest[] } {
+  const requests: ChatRequest[] = [];
+  return {
+    label: 'script',
+    requests,
+    chat: (request) => {
+      requests.push(request);
+      const step = steps.shift() ?? { content: 'Done.' };
+      if (step instanceof Error) {
+        return Promise.reject(step);
+      }
+      return Promise.resolve({
+        content: '',
+        reasoning: '',
+        toolCalls: [],
+        finish: 'stop',
+        usage: { prompt: 10, completion: 5 },
+        ms: 1,
+        ...step,
+      });
+    },
+  };
+}
+
+function call(name: string, args: Record<string, unknown> = {}, id = name): ToolCall {
+  return { id, name, arguments: JSON.stringify(args) };
+}
+
+let ctx: ToolContext;
+let visited: string[];
+
+beforeEach(() => {
+  visited = [];
+  const dictionary = fixtureDictionary();
+  ctx = {
+    database: new LearnDatabase(`ai-turn-${String(Math.random())}`),
+    dictionary: () => Promise.resolve(dictionary),
+    settings: () => ({ track: 'mandarin', script: 'simplified' }),
+    now: () => Date.UTC(2026, 11, 12),
+    navigate: (path) => visited.push(path),
+    currentPath: () => '/',
+    source: 'assistant',
+  };
+});
+
+function turn(provider: ChatProvider, question = '咖啡?', events: ToolEvent[] = []) {
+  return runTurn({
+    provider,
+    system: 'You help.',
+    history: [{ role: 'user', content: question }],
+    tools: toolDefinitions('app'),
+    ctx,
+    context: 8192,
+    onTool: (event) => events.push(event),
+  });
+}
+
+describe('runTurn', () => {
+  it('runs the tools the model asks for, then returns its answer', async () => {
+    const provider = scripted([
+      { toolCalls: [call('lookup_word', { word: '咖啡' })], finish: 'tool_calls' },
+      { content: '咖啡 (kāfēi) means coffee.' },
+    ]);
+    const events: ToolEvent[] = [];
+    const result = await turn(provider, '咖啡?', events);
+    expect(result.reply).toBe('咖啡 (kāfēi) means coffee.');
+    expect(result.fallback).toBe(false);
+    expect(result.rounds).toBe(2);
+    expect(result.completionTokens).toBe(10);
+    expect(events.map((event) => event.call.name)).toEqual(['lookup_word']);
+    expect(result.added.map((message) => message.role)).toEqual(['assistant', 'tool', 'assistant']);
+    const toolMessage = provider.requests[1]?.messages.find((message) => message.role === 'tool');
+    expect(toolMessage?.content).toMatch(/^\{"summary":"咖啡 kāfēi: coffee/);
+  });
+
+  it('answers a repeated call with the earlier result and stops a loop', async () => {
+    const again = { toolCalls: [call('next_step')], finish: 'tool_calls' as const };
+    const provider = scripted([again, again, again, again]);
+    const events: ToolEvent[] = [];
+    const result = await turn(provider, 'what next?', events);
+    expect(events).toHaveLength(1);
+    expect(result.rounds).toBe(2);
+    const repeat = result.added.filter((message) => message.role === 'tool')[1];
+    expect(repeat?.content).toMatch(/You already did this/);
+  });
+
+  it('uses the tools’ own summaries when the model gives no words', async () => {
+    const provider = scripted([
+      { toolCalls: [call('progress_summary')], finish: 'tool_calls' },
+      { content: 'progress_summary' },
+    ]);
+    const result = await turn(provider, 'how am I doing?');
+    expect(result.fallback).toBe(true);
+    expect(result.reply).toMatch(/^The learner knows 0 words/);
+  });
+
+  it('stops after the most rounds allowed', async () => {
+    const steps: Step[] = ['a', 'b', 'c', 'd', 'e', 'f'].map((word) => ({
+      toolCalls: [call('lookup_word', { word: `${word}茶` }, word)],
+      finish: 'tool_calls',
+    }));
+    const result = await runTurn({
+      provider: scripted(steps),
+      system: '',
+      history: [{ role: 'user', content: 'go' }],
+      tools: toolDefinitions('app'),
+      ctx,
+      context: 8192,
+      maxRounds: 3,
+    });
+    expect(result.rounds).toBe(3);
+  });
+
+  it('retries when the server cannot read a tool call, then answers without tools', async () => {
+    const broken = new AiError('server', 'Failed to parse tool call arguments as JSON');
+    const provider = scripted([broken, broken, { content: 'Here is your note in words.' }]);
+    const result = await turn(provider, 'make me a note');
+    expect(result.reply).toBe('Here is your note in words.');
+    expect(provider.requests).toHaveLength(3);
+    expect(provider.requests[1]?.temperature).toBe(0.1);
+    expect(provider.requests[1]?.messages.at(-1)?.content).toMatch(/not valid JSON/);
+    expect(provider.requests[2]?.tools).toBeUndefined();
+  });
+
+  it('passes other errors on', async () => {
+    const provider = scripted([new AiError('unreachable', 'down')]);
+    await expect(turn(provider)).rejects.toMatchObject({ kind: 'unreachable' });
+  });
+});
+
+describe('fitHistory', () => {
+  const long = 'x'.repeat(4000);
+
+  it('keeps the newest messages that fit and starts with the learner', () => {
+    const history: ChatMessage[] = [
+      { role: 'user', content: long },
+      { role: 'assistant', content: long },
+      { role: 'user', content: 'second' },
+      { role: 'assistant', content: 'ok' },
+      { role: 'user', content: 'third' },
+    ];
+    const kept = fitHistory(history, 100);
+    expect(kept[0]).toEqual({ role: 'user', content: 'second' });
+    expect(kept.at(-1)).toEqual({ role: 'user', content: 'third' });
+  });
+
+  it('cuts old tool results but never the newest', () => {
+    const history: ChatMessage[] = [
+      { role: 'user', content: 'a' },
+      { role: 'assistant', content: '', toolCalls: [call('lookup_word')] },
+      { role: 'tool', toolCallId: 'lookup_word', name: 'lookup_word', content: long },
+      { role: 'assistant', content: 'b' },
+      { role: 'user', content: 'c' },
+      { role: 'assistant', content: '', toolCalls: [call('next_step')] },
+      { role: 'tool', toolCallId: 'next_step', name: 'next_step', content: long },
+    ];
+    const kept = fitHistory(history, 100_000);
+    expect(kept[2]?.content.length).toBe(601);
+    expect(kept[6]?.content.length).toBe(4000);
+  });
+
+  it('keeps the last question alone when nothing else fits', () => {
+    expect(fitHistory([{ role: 'user', content: long }], 10)).toEqual([
+      { role: 'user', content: long },
+    ]);
+  });
+});
+
+describe('checks on replies', () => {
+  it('counts a Chinese character as about one token', () => {
+    expect(estimateTokens('你好')).toBe(2);
+    expect(estimateTokens('hello world!')).toBe(3);
+  });
+
+  it('flags Chinese the dictionary does not know', () => {
+    const dictionary = fixtureDictionary();
+    // The test dictionary has no 啡 on its own, so both characters of 呵啡 are flagged.
+    expect(unknownChinese('咖啡 means coffee; 呵啡 does not.', dictionary)).toEqual(['呵', '啡']);
+    expect(unknownChinese('我喝茶', dictionary)).toEqual([]);
+  });
+});
+
+describe('navigation through a turn', () => {
+  it('moves the app when the model calls navigate', async () => {
+    const provider = scripted([
+      { toolCalls: [call('navigate', { page: 'tones' })], finish: 'tool_calls' },
+      { content: 'Opened tone practice.' },
+    ]);
+    await turn(provider, 'tones please');
+    expect(visited).toEqual(['/tones']);
+  });
+});

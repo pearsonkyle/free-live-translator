@@ -1,0 +1,217 @@
+import { create } from 'zustand';
+import { aiConfigOf, toolsOff, useAi } from '../../ai/config';
+import { runTurn } from '../../ai/conversation';
+import { checkReply, type ReplyCheck } from '../../ai/facts';
+import { stateCard, systemPrompt } from '../../ai/prompt';
+import { providerFor } from '../../ai/providers';
+import { toolDefinitions } from '../../ai/toolspec';
+import type { ToolAction, ToolContext } from '../../ai/tools';
+import { AiError, type AiErrorKind, type ChatMessage } from '../../ai/types';
+import { useSettings } from '../../app/settings';
+import { contentStore } from '../../content/store';
+import { db } from '../../data/db';
+import { useAssistantUi } from './ui';
+
+/**
+ * The helper's conversation, kept while the learner moves around the app (and
+ * forgotten when the tab closes). Each turn runs the model with the app's
+ * tools, then checks its reply against the dictionary and the tool results.
+ */
+
+export type AssistantItem =
+  | { id: string; kind: 'user'; text: string }
+  | {
+      id: string;
+      kind: 'reply';
+      text: string;
+      /** Which model answered. */
+      label: string;
+      /** The reply was made from the tools' own summaries. */
+      fallback: boolean;
+      check: ReplyCheck | null;
+      seconds: number;
+    }
+  | {
+      id: string;
+      kind: 'action';
+      action: ToolAction;
+      summary: string;
+      ok: boolean;
+      undo?: () => Promise<void>;
+      undone?: boolean;
+    }
+  | { id: string; kind: 'error'; error: AiErrorKind; detail: string };
+
+export interface AssistantDeps {
+  navigate: (path: string) => void;
+  currentPath: () => string;
+  locale: 'en' | 'zh-Hans' | 'zh-Hant';
+}
+
+interface AssistantStore {
+  busy: boolean;
+  /** The reply as it streams in. */
+  draft: string;
+  items: AssistantItem[];
+  /** What the model has seen, in the chat API's form. */
+  history: ChatMessage[];
+  send: (text: string, deps: AssistantDeps) => Promise<void>;
+  stop: () => void;
+  undo: (id: string) => Promise<void>;
+  clear: () => void;
+}
+
+let controller: AbortController | null = null;
+let counter = 0;
+/** Bumped by New chat, so a turn still finishing cannot write into the new one. */
+let generation = 0;
+
+function nextId(): string {
+  counter += 1;
+  return `a${String(counter)}`;
+}
+
+function toolContext(deps: AssistantDeps): ToolContext {
+  return {
+    database: db(),
+    dictionary: () => contentStore().dictionary(),
+    settings: () => {
+      const { track, script } = useSettings.getState();
+      return { track, script };
+    },
+    now: () => Date.now(),
+    navigate: deps.navigate,
+    currentPath: deps.currentPath,
+    source: 'assistant',
+  };
+}
+
+export const useAssistant = create<AssistantStore>()((set, get) => ({
+  busy: false,
+  draft: '',
+  items: [],
+  history: [],
+  send: async (text, deps) => {
+    const question = text.trim();
+    if (question === '' || get().busy) {
+      return;
+    }
+    controller?.abort();
+    controller = new AbortController();
+    const signal = controller.signal;
+    const turn = generation;
+    const asked: ChatMessage = { role: 'user', content: question };
+    set((now) => ({
+      busy: true,
+      draft: '',
+      items: [...now.items, { id: nextId(), kind: 'user', text: question }],
+    }));
+    const started = Date.now();
+    try {
+      const store = useAi.getState();
+      const config = aiConfigOf(store);
+      const provider = await providerFor(config, store.apiKey);
+      const ctx = toolContext(deps);
+      const { track, script } = ctx.settings();
+      const state = await stateCard(ctx, deps.currentPath());
+      const result = await runTurn({
+        provider,
+        system: systemPrompt({ locale: deps.locale, track, script, state, place: 'app' }),
+        history: [...get().history, asked],
+        tools: toolDefinitions('app', toolsOff(config)),
+        ctx,
+        context: config.provider === 'browser' ? Math.min(config.context, 8192) : config.context,
+        signal,
+        onText: (draft) => {
+          if (turn === generation) {
+            set({ draft });
+          }
+        },
+        onTool: ({ outcome }) => {
+          // Failed calls are for the model to fix; the learner sees what was done.
+          const action = outcome.action;
+          if (!action || turn !== generation) {
+            return;
+          }
+          const item: AssistantItem = {
+            id: nextId(),
+            kind: 'action',
+            action,
+            summary: outcome.summary,
+            ok: outcome.ok,
+            ...(outcome.undo ? { undo: outcome.undo } : {}),
+          };
+          set((now) => ({ items: [...now.items, item] }));
+        },
+      });
+      if (turn !== generation) {
+        return;
+      }
+      let check: ReplyCheck | null = null;
+      try {
+        check = checkReply(result.reply, await ctx.dictionary(), result.toolResults);
+      } catch {
+        // No dictionary yet (first visit, offline): the reply is shown unchecked.
+      }
+      set((now) => ({
+        history: [...now.history, asked, ...result.added],
+        items: [
+          ...now.items,
+          {
+            id: nextId(),
+            kind: 'reply',
+            text: result.reply,
+            label: provider.label,
+            fallback: result.fallback,
+            check,
+            seconds: (Date.now() - started) / 1000,
+          },
+        ],
+      }));
+    } catch (error) {
+      if (turn !== generation) {
+        return;
+      }
+      const kind: AiErrorKind = error instanceof AiError ? error.kind : 'server';
+      const detail = error instanceof Error ? error.message : String(error);
+      set((now) => ({
+        history: [...now.history, asked],
+        items:
+          kind === 'aborted'
+            ? now.items
+            : [...now.items, { id: nextId(), kind: 'error', error: kind, detail }],
+      }));
+    } finally {
+      if (turn === generation) {
+        set({ busy: false, draft: '' });
+      }
+    }
+  },
+  stop: () => {
+    controller?.abort();
+  },
+  undo: async (id) => {
+    const item = get().items.find((entry) => entry.id === id);
+    if (item?.kind !== 'action' || !item.undo || item.undone) {
+      return;
+    }
+    await item.undo();
+    set((now) => ({
+      items: now.items.map((entry) =>
+        entry.id === id && entry.kind === 'action' ? { ...entry, undone: true } : entry,
+      ),
+    }));
+  },
+  clear: () => {
+    generation += 1;
+    controller?.abort();
+    set({ items: [], history: [], draft: '', busy: false });
+  },
+}));
+
+// The button on every page shows when the helper is working.
+useAssistant.subscribe((state) => {
+  if (useAssistantUi.getState().busy !== state.busy) {
+    useAssistantUi.setState({ busy: state.busy });
+  }
+});

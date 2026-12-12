@@ -37,6 +37,8 @@ const TalkPage = lazy(() => import('../features/talk/TalkPage'));
 const AchievementsPage = lazy(() => import('../features/achievements/AchievementsPage'));
 const HabitsPage = lazy(() => import('../features/habits/HabitsPage'));
 const SettingsPage = lazy(() => import('../features/me/SettingsPage'));
+const AiSettingsPage = lazy(() => import('../features/ai/AiSettingsPage'));
+const NotesPage = lazy(() => import('../features/notes/NotesPage'));
 
 /** The saved choice, else the browser's own language. */
 function initialLocale(): Locale {
@@ -268,6 +270,22 @@ export function App(): JSX.Element {
               element={
                 <Lazy>
                   <SettingsPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="me/ai"
+              element={
+                <Lazy>
+                  <AiSettingsPage />
+                </Lazy>
+              }
+            />
+            <Route
+              path="notes"
+              element={
+                <Lazy>
+                  <NotesPage />
                 </Lazy>
               }
             />
