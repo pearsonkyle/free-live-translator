@@ -7,6 +7,7 @@ import {
 } from '../../lib/preferences';
 import { safeLocalStorage } from '../../lib/sessionMarker';
 import { PARTIAL_SUFFIX } from '../../models/downloader';
+import { useSyncState } from '../../offline/syncState';
 import { runtimeBytes, type TtsManifest } from '../../tts/manifest';
 import type { Player } from '../../tts/player';
 import { deleteVoice, loadTtsManifest, openTtsCache, storedVoices } from '../../tts/store';
@@ -170,6 +171,24 @@ export function useSpeechOutput(
       run.cancelled = true;
     };
   }, [deps, refreshStored]);
+
+  // The offline saver stores voices in the background, after the list above
+  // was read: look again each time it finishes one, so Play works without a reload.
+  useEffect(() => {
+    if (!manifest) {
+      return undefined;
+    }
+    let seen = 0;
+    return useSyncState.subscribe((sync) => {
+      const saved = sync.items.filter(
+        (item) => item.id.startsWith('voice-') && item.state === 'ready',
+      ).length;
+      if (saved !== seen) {
+        seen = saved;
+        void refreshStored(manifest);
+      }
+    });
+  }, [manifest, refreshStored]);
 
   const unloadVoice = useCallback((): void => {
     if (idleTimerRef.current !== null) {
