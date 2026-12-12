@@ -59,16 +59,18 @@ The app runs the model itself with
 [wllama](https://github.com/ngxson/wllama) (llama.cpp built for the browser).
 Once downloaded, it works offline, on a computer or a phone.
 
-| Model                | Download            | Memory while it runs | Notes                                              |
-| -------------------- | ------------------- | -------------------- | -------------------------------------------------- |
-| Qwen3 0.6B (Q4_K_M)  | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.      |
-| **LFM3 1.7B** (Q4_0) | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tools in our tests.       |
-| LFM3 Omni 2B (Q4_0)  | 1.05 GB plus 271 MB | about 2.1 GB         | Can also take pictures and sound. Weaker at tools. |
+| Model                      | Download            | Memory while it runs | Notes                                                                            |
+| -------------------------- | ------------------- | -------------------- | -------------------------------------------------------------------------------- |
+| Qwen3 0.6B (Q4_K_M)        | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.                                    |
+| Ternary Bonsai 2 2B (Q2_0) | 547 MB              | about 1.1 GB         | Nearly as good at tasks as LFM3 at half the download, but slow on a CPU (below). |
+| **LFM3 1.7B** (Q4_0)       | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests, and quick.                          |
+| LFM3 Omni 2B (Q4_0)        | 1.05 GB plus 271 MB | about 2.1 GB         | Can also take pictures and sound. Weaker at tasks.                               |
 
 How the download works:
 
 - **You agree first.** Before anything is fetched, a dialog says the download
-  comes from huggingface.co and how big it is.
+  comes from Hugging Face (huggingface.co, which hands the file to its own
+  download servers) and how big it is.
 - **Pinned and checked.** Each file is pinned to one revision and checked
   against its SHA-256.
 - **Room is checked.** The app warns you before downloading a model when the
@@ -78,14 +80,32 @@ How the download works:
 
 The download and the model's licence come from its maker:
 
-- Qwen3 is Apache 2.0;
+- Qwen3 and Ternary Bonsai 2 are Apache 2.0;
 - LFM3 uses the LFM Open License v1.0.
 
-The browser runs the model on the CPU. On GitHub Pages it uses **one thread**,
-because Pages cannot send the cross-origin isolation headers that
-multi-threaded WebAssembly needs. A host that sends them, such as Cloudflare
-Pages with `public/_headers`, lets it use more. Expect a few words a second on
-a phone: fine for short answers, slow for long notes.
+**Speed.** wllama uses the graphics chip (WebGPU) when the browser offers it,
+and otherwise the CPU. On the CPU, GitHub Pages allows **one thread**, because
+Pages cannot send the cross-origin isolation headers that multi-threaded
+WebAssembly needs. A host that sends them, such as Cloudflare Pages with
+`public/_headers`, lets it use more.
+
+The first answer is the slowest: the model has to read the instructions and
+the tools, about 1,750 tokens. After that it keeps what it read, so later
+answers only read your new message. On one CPU thread (measured natively with
+`llama-bench`; the browser is slower still):
+
+| Model               | Reading (tokens/s) | Writing (tokens/s) | Reading the first prompt |
+| ------------------- | ------------------ | ------------------ | ------------------------ |
+| Qwen3 0.6B          | 171                | 12.8               | about 10 s               |
+| LFM3 1.7B           | 42                 | 8.7                | about 40 s               |
+| Ternary Bonsai 2 2B | 15                 | 4.2                | about 2 minutes          |
+
+<!-- BROWSER TIMES -->
+
+Ternary models need special maths that CPUs do slowly. Ternary Bonsai 2 is the
+better choice when the download size matters more than waiting, or on a
+device with graphics acceleration. We could not measure WebGPU here (the test
+machine has no graphics chip).
 
 ## From the hosted site (GitHub Pages)
 

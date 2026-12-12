@@ -178,7 +178,7 @@ const en: AiMessages = {
   cancel: 'Cancel',
   stop: 'Stop',
   confirm: (size) =>
-    `Download ${size} from huggingface.co? Only the model files are requested; nothing about you is sent. Afterwards it works offline.`,
+    `Download ${size} from Hugging Face (huggingface.co and its download servers)? Only the model files are requested; nothing about you is sent. Afterwards it works offline.`,
   downloading: (share) => `Downloading · ${share}`,
   checking: (share) => `Checking the files · ${share}`,
   tooBig: {
@@ -301,7 +301,7 @@ const zhHans: AiMessages = {
   cancel: '取消',
   stop: '停止',
   confirm: (size) =>
-    `从 huggingface.co 下载 ${size}？只请求模型文件，不会发送任何关于你的信息。下载后可离线使用。`,
+    `从 Hugging Face（huggingface.co 及其下载服务器）下载 ${size}？只请求模型文件，不会发送任何关于你的信息。下载后可离线使用。`,
   downloading: (share) => `正在下载 · ${share}`,
   checking: (share) => `正在检查文件 · ${share}`,
   tooBig: {
@@ -422,7 +422,7 @@ const zhHant: AiMessages = {
   cancel: '取消',
   stop: '停止',
   confirm: (size) =>
-    `從 huggingface.co 下載 ${size}？只請求模型檔案，不會發送任何關於你的資訊。下載後可離線使用。`,
+    `從 Hugging Face（huggingface.co 及其下載伺服器）下載 ${size}？只請求模型檔案，不會發送任何關於你的資訊。下載後可離線使用。`,
   downloading: (share) => `正在下載 · ${share}`,
   checking: (share) => `正在檢查檔案 · ${share}`,
   tooBig: {
