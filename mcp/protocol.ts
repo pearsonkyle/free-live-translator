@@ -9,7 +9,6 @@ const INSTRUCTIONS = systemPrompt({
   locale: 'en',
   track: 'mandarin',
   script: 'simplified',
-  state: '',
   place: 'mcp',
 });
 

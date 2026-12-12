@@ -161,6 +161,7 @@ const en: AiMessages = {
   models: 'Models',
   strengths: {
     smallest: 'Smallest and quickest, but often gets tasks wrong',
+    phone: 'Small enough for most phones, and good at tasks',
     best: 'Best answers',
     media: 'Also understands pictures and sound',
   },
@@ -283,6 +284,7 @@ const zhHans: AiMessages = {
   models: '模型',
   strengths: {
     smallest: '最小、最快，但常常做错任务',
+    phone: '大多数手机都能用，任务做得好',
     best: '回答最好',
     media: '还能理解图片和声音',
   },
@@ -403,6 +405,7 @@ const zhHant: AiMessages = {
   models: '模型',
   strengths: {
     smallest: '最小、最快，但常常做錯任務',
+    phone: '大多數手機都能用，任務做得好',
     best: '回答最好',
     media: '還能理解圖片和聲音',
   },

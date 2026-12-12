@@ -4,7 +4,7 @@ import { fileContentStore } from '../../mcp/fileContent';
 import { ServerProvider } from '../../src/ai/client';
 import { runTurn, type ToolEvent } from '../../src/ai/conversation';
 import { checkReply, guessedWords } from '../../src/ai/facts';
-import { stateCard, systemPrompt } from '../../src/ai/prompt';
+import { stateCard, systemPrompt, withState } from '../../src/ai/prompt';
 import { toolDefinitions } from '../../src/ai/toolspec';
 import type { ToolContext } from '../../src/ai/tools';
 import { AiError } from '../../src/ai/types';
@@ -304,13 +304,14 @@ describe.skipIf(URL_ === '')(`model benchmark: ${LABEL}`, () => {
           model: MODEL,
           extraBody: { chat_template_kwargs: { enable_thinking: THINKING } },
         });
+        // As the app sends it: a fixed system prompt, the state card with the message.
         const system = systemPrompt({
           locale: 'en',
           track: 'mandarin',
           script: 'simplified',
-          state: await stateCard(ctx, set === 'app' ? path : null),
           place: set,
         });
+        const state = set === 'app' ? await stateCard(ctx, path) : '';
         const events: ToolEvent[] = [];
         const started = Date.now();
         let reply = '';
@@ -323,7 +324,7 @@ describe.skipIf(URL_ === '')(`model benchmark: ${LABEL}`, () => {
           const turn = await runTurn({
             provider,
             system,
-            history: [{ role: 'user', content: task.prompt }],
+            history: [{ role: 'user', content: withState(task.prompt, state) }],
             // As the app ships: the playground is off unless the learner turns it on.
             tools: toolDefinitions(set, ['make_playground']),
             ctx,

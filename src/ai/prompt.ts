@@ -11,8 +11,6 @@ export interface PromptOptions {
   locale: 'en' | 'zh-Hans' | 'zh-Hant';
   track: string;
   script: 'simplified' | 'traditional';
-  /** Lines about the learner's situation (see stateCard). */
-  state: string;
   /** Inside the app (can move pages) or over MCP. */
   place: 'app' | 'mcp';
 }
@@ -50,7 +48,19 @@ export function systemPrompt(options: PromptOptions): string {
     'When asked for notes, a summary or a picture, call make_note; add diagrams when they help.',
     'Each tool result starts with a summary: pass it on to the learner in your own words.',
   );
-  return `${rules.join('\n')}\n\nNow:\n${options.state}`;
+  return rules.join('\n');
+}
+
+/**
+ * The learner's message with the state card (see stateCard) in front. It goes
+ * with the message rather than in the system prompt, so the system prompt and
+ * the tools stay the same from turn to turn and the model's server (or the
+ * browser) can reuse what it already read instead of reading ~2,000 tokens again.
+ */
+export function withState(question: string, state: string): string {
+  return state === ''
+    ? question
+    : `[Where the learner is now, from the app]\n${state}\n\n[The learner]\n${question}`;
 }
 
 /** A few lines about where the learner is, from the same tools the model can call. */

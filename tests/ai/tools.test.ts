@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { checkDiagram, DIAGRAM_JSON_SCHEMA } from '../../src/ai/diagram';
-import { stateCard, systemPrompt } from '../../src/ai/prompt';
+import { stateCard, systemPrompt, withState } from '../../src/ai/prompt';
 import { argumentsSchema, TOOL_SPECS, toolDefinitions, toolSpec } from '../../src/ai/toolspec';
 import { runTool, type ToolContext } from '../../src/ai/tools';
 import { LearnDatabase, type NoteRow } from '../../src/data/db';
@@ -270,7 +270,7 @@ describe('diagrams', () => {
 });
 
 describe('prompt', () => {
-  it('is short, names the language, and ends with the learner’s situation', async () => {
+  it('is short and fixed, names the language, and puts the situation with the message', async () => {
     await knowWords(['我']);
     const ctx = context();
     const state = await stateCard(ctx, '/learn');
@@ -279,18 +279,22 @@ describe('prompt', () => {
       locale: 'en',
       track: 'mandarin',
       script: 'simplified',
-      state,
       place: 'app',
     });
     expect(app).toMatch(/learning Mandarin Chinese/);
     expect(app).toMatch(/navigate/);
-    expect(app.endsWith(state)).toBe(true);
+    expect(app).not.toMatch(/Page:/);
     expect(app.length).toBeLessThan(1600);
+    const message = withState('What does 咖啡 mean?', state);
+    expect(message.startsWith('[Where the learner is now, from the app]\n- Page: /learn')).toBe(
+      true,
+    );
+    expect(message.endsWith('[The learner]\nWhat does 咖啡 mean?')).toBe(true);
+    expect(withState('Hi', '')).toBe('Hi');
     const mcp = systemPrompt({
       locale: 'zh-Hant',
       track: 'cantonese',
       script: 'traditional',
-      state: '',
       place: 'mcp',
     });
     expect(mcp).toMatch(/Cantonese/);

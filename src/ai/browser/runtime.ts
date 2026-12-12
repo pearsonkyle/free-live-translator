@@ -126,10 +126,15 @@ export interface BrowserEngine {
 
 const IDLE_MS = 5 * 60_000;
 
-/** One model at a time, freed after five idle minutes to give the memory back. */
+/**
+ * One model at a time, freed after five idle minutes to give the memory back.
+ * Never while an answer is being written: on a slow phone, reading a long
+ * prompt alone can take longer than that.
+ */
 export class WllamaEngine implements BrowserEngine {
   private loaded: { id: string; context: number } | null = null;
   private idle: ReturnType<typeof setTimeout> | null = null;
+  private active = 0;
 
   async load(model: BrowserModel, context: number): Promise<void> {
     this.touch();
@@ -153,12 +158,34 @@ export class WllamaEngine implements BrowserEngine {
   ): Promise<AsyncIterable<unknown>> {
     this.touch();
     const instance = await engine();
-    const chunks: AsyncIterable<ChatCompletionChunk> = await instance.createChatCompletion({
-      ...(params as unknown as ChatCompletionParams),
-      stream: true,
-      ...(signal ? { abortSignal: signal } : {}),
-    });
-    return chunks;
+    this.active += 1;
+    try {
+      const chunks: AsyncIterable<ChatCompletionChunk> = await instance.createChatCompletion({
+        ...(params as unknown as ChatCompletionParams),
+        stream: true,
+        ...(signal ? { abortSignal: signal } : {}),
+      });
+      return this.watch(chunks);
+    } catch (error) {
+      this.done();
+      throw error;
+    }
+  }
+
+  /** Passes the chunks on, keeping the model loaded until the last one. */
+  private async *watch(chunks: AsyncIterable<ChatCompletionChunk>): AsyncIterable<unknown> {
+    try {
+      for await (const chunk of chunks) {
+        yield chunk;
+      }
+    } finally {
+      this.done();
+    }
+  }
+
+  private done(): void {
+    this.active = Math.max(0, this.active - 1);
+    this.touch();
   }
 
   async unload(): Promise<void> {
@@ -178,6 +205,12 @@ export class WllamaEngine implements BrowserEngine {
     if (this.idle) {
       clearTimeout(this.idle);
     }
-    this.idle = setTimeout(() => void this.unload(), IDLE_MS);
+    this.idle = setTimeout(() => {
+      if (this.active > 0) {
+        this.touch();
+      } else {
+        void this.unload();
+      }
+    }, IDLE_MS);
   }
 }

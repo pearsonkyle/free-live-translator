@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { aiConfigOf, toolsOff, useAi } from '../../ai/config';
 import { runTurn } from '../../ai/conversation';
 import { checkReply, type ReplyCheck } from '../../ai/facts';
-import { stateCard, systemPrompt } from '../../ai/prompt';
+import { stateCard, systemPrompt, withState } from '../../ai/prompt';
 import { providerFor } from '../../ai/providers';
 import { toolDefinitions } from '../../ai/toolspec';
 import type { ToolAction, ToolContext } from '../../ai/tools';
@@ -116,8 +116,8 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
       const state = await stateCard(ctx, deps.currentPath());
       const result = await runTurn({
         provider,
-        system: systemPrompt({ locale: deps.locale, track, script, state, place: 'app' }),
-        history: [...get().history, asked],
+        system: systemPrompt({ locale: deps.locale, track, script, place: 'app' }),
+        history: [...get().history, { role: 'user', content: withState(question, state) }],
         tools: toolDefinitions('app', toolsOff(config)),
         ctx,
         context: config.provider === 'browser' ? Math.min(config.context, 8192) : config.context,
