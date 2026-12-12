@@ -34,6 +34,7 @@ const FilePage = lazy(() => import('../features/clips/media/FilePage'));
 const OnlinePage = lazy(() => import('../features/clips/online/OnlinePage'));
 const TalkListPage = lazy(() => import('../features/talk/TalkListPage'));
 const TalkPage = lazy(() => import('../features/talk/TalkPage'));
+const FreeTalkPage = lazy(() => import('../features/talk/FreeTalkPage'));
 const AchievementsPage = lazy(() => import('../features/achievements/AchievementsPage'));
 const HabitsPage = lazy(() => import('../features/habits/HabitsPage'));
 const SettingsPage = lazy(() => import('../features/me/SettingsPage'));
@@ -237,6 +238,14 @@ export function App(): JSX.Element {
                 element={
                   <Lazy>
                     <TalkListPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="talk/free"
+                element={
+                  <Lazy>
+                    <FreeTalkPage />
                   </Lazy>
                 }
               />

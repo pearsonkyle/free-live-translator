@@ -68,6 +68,17 @@ describe('buildPractice', () => {
     });
     expect(buildPractice({ kind: 'order', sentence: '茶' }, dictionary, [], POOL).ok).toBe(false);
     expect(buildPractice({ kind: 'match', words: ['茶'] }, dictionary, [], POOL).ok).toBe(false);
+    const topped = buildPractice(
+      { kind: 'match', words: ['茶', '茶', '茶'] },
+      dictionary,
+      ['茶', '咖啡', '你好', '我'],
+      POOL,
+    );
+    expect(
+      topped.ok && topped.practice.kind === 'match'
+        ? topped.practice.items.map((item) => item.word)
+        : [],
+    ).toEqual(['茶', '咖啡', '你好', '我']);
     expect(buildPractice({ kind: 'quiz', words: ['呵'] }, dictionary, [], POOL).ok).toBe(false);
   });
 

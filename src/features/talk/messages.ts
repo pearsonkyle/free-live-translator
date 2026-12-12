@@ -1,4 +1,5 @@
 import { useLocale } from '../../i18n/context';
+import type { Topic } from '../../ai/freeTalk';
 import type { Locale } from '../../i18n/locale';
 
 /** Text for Talk: short spoken role-plays. */
@@ -56,6 +57,31 @@ export interface TalkMessages {
     unitLink: string;
     waveLabel: string;
     achievements: string;
+  };
+  free: {
+    card: string;
+    cardDetail: string;
+    setup: string;
+    setupLink: string;
+    title: string;
+    lead: string;
+    topic: string;
+    topics: Record<Topic, string>;
+    start: string;
+    placeholder: string;
+    send: string;
+    stop: string;
+    newChat: string;
+    showEnglish: string;
+    hideEnglish: string;
+    newWords: string;
+    add: string;
+    added: string;
+    fix: string;
+    thinking: string;
+    mandarinOnly: string;
+    empty: string;
+    from: (label: string) => string;
   };
 }
 
@@ -120,6 +146,38 @@ const en: TalkMessages = {
     waveLabel: 'The voice, drawn as a waveform coloured by tone',
     achievements: 'Achievements',
   },
+  free: {
+    card: 'Chat freely',
+    cardDetail: 'An open conversation with your own model, kept to the words you know.',
+    setup: 'To chat freely, connect a model first.',
+    setupLink: 'Settings → AI',
+    title: 'Chat freely',
+    lead: 'Your model talks with you in simple Chinese. Readings and new words come from the dictionary, not from the model.',
+    topic: 'Topic',
+    topics: {
+      free: 'Anything',
+      food: 'Food and drink',
+      family: 'Family',
+      weekend: 'The weekend',
+      shopping: 'Shopping',
+      travel: 'Travel',
+    },
+    start: 'Start',
+    placeholder: 'Write in Chinese, or English if you are stuck…',
+    send: 'Send',
+    stop: 'Stop',
+    newChat: 'New conversation',
+    showEnglish: 'Show English',
+    hideEnglish: 'Hide English',
+    newWords: 'New words',
+    add: 'Add to review',
+    added: 'Added',
+    fix: 'A more natural way to say it (the model’s suggestion):',
+    thinking: 'Thinking…',
+    mandarinOnly: 'Free chat is in Mandarin for now.',
+    empty: 'The model gave no Chinese reply. Try sending again.',
+    from: (label) => `Replies from ${label}`,
+  },
 };
 
 const zhHans: TalkMessages = {
@@ -177,6 +235,38 @@ const zhHans: TalkMessages = {
     waveLabel: '声音波形，按声调着色',
     achievements: '成就',
   },
+  free: {
+    card: '自由聊天',
+    cardDetail: '和你自己的模型自由对话，只用你学过的词。',
+    setup: '要自由聊天，请先连接一个模型。',
+    setupLink: '设置 → AI',
+    title: '自由聊天',
+    lead: '你的模型用简单的中文和你聊天。读音和生词来自词典，而不是模型。',
+    topic: '话题',
+    topics: {
+      free: '随便聊',
+      food: '吃的喝的',
+      family: '家人',
+      weekend: '周末',
+      shopping: '购物',
+      travel: '旅行',
+    },
+    start: '开始',
+    placeholder: '用中文写，想不出来也可以用英文…',
+    send: '发送',
+    stop: '停止',
+    newChat: '新对话',
+    showEnglish: '显示英文',
+    hideEnglish: '隐藏英文',
+    newWords: '生词',
+    add: '加入复习',
+    added: '已加入',
+    fix: '更自然的说法（模型的建议）：',
+    thinking: '正在想…',
+    mandarinOnly: '自由聊天目前只支持普通话。',
+    empty: '模型没有给出中文回答。请再发送一次。',
+    from: (label) => `回答来自 ${label}`,
+  },
 };
 
 const zhHant: TalkMessages = {
@@ -233,6 +323,38 @@ const zhHant: TalkMessages = {
     unitLink: '用對話練一練',
     waveLabel: '聲音波形，按聲調著色',
     achievements: '成就',
+  },
+  free: {
+    card: '自由聊天',
+    cardDetail: '和你自己的模型自由對話，只用你學過的詞。',
+    setup: '要自由聊天，請先連接一個模型。',
+    setupLink: '設定 → AI',
+    title: '自由聊天',
+    lead: '你的模型用簡單的中文和你聊天。讀音和生詞來自詞典，而不是模型。',
+    topic: '話題',
+    topics: {
+      free: '隨便聊',
+      food: '吃的喝的',
+      family: '家人',
+      weekend: '週末',
+      shopping: '購物',
+      travel: '旅行',
+    },
+    start: '開始',
+    placeholder: '用中文寫，想不出來也可以用英文…',
+    send: '傳送',
+    stop: '停止',
+    newChat: '新對話',
+    showEnglish: '顯示英文',
+    hideEnglish: '隱藏英文',
+    newWords: '生詞',
+    add: '加入溫習',
+    added: '已加入',
+    fix: '更自然的說法（模型的建議）：',
+    thinking: '正在想…',
+    mandarinOnly: '自由聊天目前只支援普通話。',
+    empty: '模型沒有給出中文回答。請再傳送一次。',
+    from: (label) => `回答來自 ${label}`,
   },
 };
 

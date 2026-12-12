@@ -25,6 +25,7 @@ export const PAGES = {
   lookalikes: '/practice/lookalikes',
   clips: '/clips',
   talk: '/talk',
+  chat: '/talk/free',
   me: '/me',
   settings: '/me/settings',
   habits: '/me/habits',
@@ -154,7 +155,7 @@ export const TOOL_SPECS = [
   {
     name: 'app_guide',
     description:
-      'What is in this app and where: each page, what it is for and how to use it. Call it before explaining how to do something in the app.',
+      'What is in this app and where: each page, what it is for and how to use it. Call it for any how-to question about the app, such as moving progress to another phone or computer, backups, offline use, settings, or where to practise something.',
     args: z.object({
       topic: z.string().trim().max(80).optional().describe('What the learner wants to do'),
     }),

@@ -13,6 +13,7 @@ import {
   nextLesson,
   unitsFor,
   type LearnTrack,
+  type LessonPlace,
 } from '../engines/lesson/course';
 import { markedWord } from '../engines/romanise/pinyin';
 import { cardId, isKnownCard, NEW, type CardLang } from '../engines/srs/cards';
@@ -66,7 +67,7 @@ export interface ToolOutcome {
 }
 
 const MAX_TOKENS = 60;
-const MAX_MEANING = 80;
+const MAX_MEANING = 110;
 
 function learnTrackOf(track: string): LearnTrack {
   return track === 'cantonese' || track === 'both' ? track : 'mandarin';
@@ -76,9 +77,23 @@ function langOf(track: string): CardLang {
   return track === 'cantonese' ? 'zh-HK' : 'zh-Hans';
 }
 
+/**
+ * The first senses that fit in MAX_MEANING characters, so a word whose everyday
+ * sense is not its first one (想 "to think … to want (to)") still shows it.
+ */
 function meaning(entry: WordEntry): string {
-  const first = entry.definitions[0] ?? '';
-  return first.length > MAX_MEANING ? `${first.slice(0, MAX_MEANING - 1)}…` : first;
+  const [first = '', ...rest] = entry.definitions;
+  if (first.length > MAX_MEANING) {
+    return `${first.slice(0, MAX_MEANING - 1)}…`;
+  }
+  let out = first;
+  for (const sense of rest) {
+    if (out.length + 3 + sense.length > MAX_MEANING) {
+      break;
+    }
+    out = `${out} / ${sense}`;
+  }
+  return out;
 }
 
 function reading(entry: WordEntry): string {
@@ -110,11 +125,33 @@ function done(
   return { ok: true, summary, result: { summary, ...result }, ...extra };
 }
 
-/** "我 wǒ = I; 想 xiǎng = want to" */
+/** "我 wǒ = I; 想 xiǎng = to think (about) / … / to desire; to want (to)" */
 function glossLine(words: readonly Record<string, unknown>[]): string {
   return words
     .map((word) => `${String(word['word'])} ${String(word['pinyin'])} = ${String(word['meaning'])}`)
     .join('; ');
+}
+
+/**
+ * A lesson from its id, or from text that names one: small models sometimes
+ * copy the state card's “The sounds of pinyin (id f2-l1)” or just the title.
+ */
+function lessonFromText(text: string): LessonPlace | null {
+  const exact = findLesson(COURSE, text.trim());
+  if (exact) {
+    return exact;
+  }
+  const places = lessonPlaces(COURSE.units);
+  const lower = text.toLowerCase();
+  const byId = places.filter((place) =>
+    new RegExp(`(?<![\\w-])${place.lesson.id}(?![\\w-])`).test(lower),
+  );
+  if (byId.length === 1) {
+    return byId[0] ?? null;
+  }
+  const title = lower.replace(/\(.*?\)/g, '').trim();
+  const byTitle = places.filter((place) => place.lesson.title.toLowerCase() === title);
+  return byTitle.length === 1 ? (byTitle[0] ?? null) : null;
 }
 
 function go(ctx: ToolContext, path: string): ToolOutcome['undo'] {
@@ -401,7 +438,7 @@ const handlers: Record<ToolName, Handler> = {
   open_lesson: async ({ id }: { id?: string | undefined }, ctx) => {
     // Small models often write "next" (or similar) for "the next lesson".
     const wantsNext = !id || /^(the )?(next|current|upcoming)( lesson)?$/i.test(id.trim());
-    const place = wantsNext ? await nextPlace(ctx) : findLesson(COURSE, id);
+    const place = wantsNext ? await nextPlace(ctx) : lessonFromText(id);
     if (!place) {
       return id && !wantsNext
         ? fail(`There is no lesson “${id}”. Call open_lesson without an id for the next lesson.`)

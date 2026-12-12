@@ -4,8 +4,8 @@
 > removed in 0.27: play-testers found it unsettling. The voice is now drawn as a waveform, and
 > the wardrobe's unlock rules became [achievements](gamification.md#achievements-027).
 
-Speaking practice in short role-plays that branch on what the learner says. Open-ended chat with
-a language model the learner connects is a later step.
+Speaking practice in short role-plays that branch on what the learner says, and (since 0.30)
+open-ended chat with a language model the learner connects.
 
 ## Who speaks
 
@@ -115,7 +115,18 @@ the wardrobe. A stored `buddy: 'off'` setting becomes `voiceVisual: 'off'`; the 
 `buddy.outfit` and `buddy.seen` meta rows are deleted once, and `/me/buddy` goes to
 `/me/achievements`.
 
+**Chat freely** (`/talk/free`, 0.30). Shown when a model is connected in Settings → AI
+([ai.md](../ai.md)).
+
+- The prompt (`src/ai/freeTalk.ts`) lists up to 160 words the learner knows and asks for short
+  replies in those words, with at most one new word, an `EN:` line and a `FIX:` line when the
+  learner's Chinese can be said better.
+- The reply is parsed by the app: thinking, markdown and any pinyin the model wrote are removed;
+  readings come from the dictionary (ruby), and a correction holding non-words is dropped.
+- Each reply can be read aloud, its English is behind **Show English**, and words the learner
+  does not know yet can be added to review.
+- Topics: anything, food, family, the weekend, shopping, travel. Mandarin only for now.
+
 **Not yet.**
 
 - The one-tap **Ready to talk** bundle (Phase 10 saves everything for offline automatically).
-- Free conversation with a connected language model (Phase 12).

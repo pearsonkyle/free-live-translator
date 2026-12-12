@@ -83,3 +83,25 @@ ONNX Runtime WebAssembly binary from `node_modules`, with files over 20 MiB
 split into `.partNNN` pieces. transformers.js is given a custom `fetch`
 (`src/mt/modelFetch.ts`) that only serves files listed in that manifest, so it
 cannot contact Hugging Face or a CDN at runtime.
+
+## Your own AI on a static host
+
+Everything AI-related works on GitHub Pages, because it all runs in the browser:
+the helper, notes, exercises, Chat freely and the in-browser models. Details are
+in [ai.md](ai.md). Things to know about Pages:
+
+- **In-browser models** download from huggingface.co at run time, after the
+  learner agrees. The files are pinned to a revision and SHA-256, never stored
+  in the repository, and do not count towards the Pages size limit.
+- **One thread.** Without cross-origin isolation (above) wllama runs on one
+  CPU thread. It is slower than on Cloudflare Pages, but it works.
+- **Model servers on the learner's network.** The site is https, so a plain
+  http server on another computer is blocked as mixed content. Exceptions:
+  `localhost`, and Chrome's local network access prompt for private addresses.
+  The ways round it are `tailscale serve` (an https address) or running the app
+  locally. Settings → AI explains this when a connection test fails.
+- **The app's content security policy** (`index.html`) allows frames only from
+  youtube-nocookie.com. That is what keeps the model's sealed interactive pages
+  from loading other sites. Keep it when changing hosts.
+- **The MCP server** is not part of the site; it runs on the learner's computer
+  from a checkout (`mcp/README.md`).

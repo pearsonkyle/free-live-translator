@@ -240,3 +240,83 @@
 .talk-help p {
   margin: 0;
 }
+
+/* Chat freely: an open conversation with the learner's own model. */
+
+.talk-free-card {
+  margin-bottom: 8px;
+}
+
+.free-turns {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.free-turn.you {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: var(--radius-s) var(--radius-s) 4px var(--radius-s);
+  background: var(--c-ink);
+  color: var(--c-surface);
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.free-turn.them {
+  padding: 12px;
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.free-line {
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: calc(1.35rem * var(--hanzi-scale));
+}
+
+.free-line .speak-btn {
+  flex: none;
+}
+
+.free-fix {
+  padding: 8px 10px;
+  border-left: 4px solid var(--c-learning);
+  background: var(--c-bg);
+  border-radius: 4px;
+}
+
+.free-new-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.free-new-list .hz {
+  font-size: 1.2rem;
+}
+
+.free-form {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + 8px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.free-form .input {
+  flex: 1 1 220px;
+  min-width: 0;
+}

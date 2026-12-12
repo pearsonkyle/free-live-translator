@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 import { Link } from 'react-router';
+import { aiReady, useAi } from '../../ai/config';
 import { useSettings } from '../../app/settings';
 import type { Scenario } from '../../content/talk';
 import { PageHeader } from '../../design/controls';
@@ -47,6 +48,7 @@ export default function TalkListPage(): JSX.Element {
     .map((lang) => ({ lang, items: scenarios.filter((scenario) => scenario.lang === lang) }))
     .filter((group) => group.items.length > 0);
   const anyVoice = voice.canSpeak('mandarin') || voice.canSpeak('cantonese');
+  const modelReady = useAi((state) => aiReady(state));
 
   return (
     <main className="page narrow talk-list-page">
@@ -62,6 +64,16 @@ export default function TalkListPage(): JSX.Element {
           {t.talk.noVoice} <Link to="/me/offline">{t.talk.offline}</Link>
         </p>
       )}
+
+      <Link className="talk-card talk-free-card" to="/talk/free">
+        <span className="talk-card-zh hz" lang="zh-Hans">
+          聊天
+        </span>
+        <span className="stack tight talk-card-text">
+          <span className="field-label">{t.free.card}</span>
+          <span className="muted small">{modelReady ? t.free.cardDetail : t.free.setup}</span>
+        </span>
+      </Link>
 
       {groups.map((group) => (
         <section key={group.lang} className="stack tight" aria-labelledby={`talk-${group.lang}`}>

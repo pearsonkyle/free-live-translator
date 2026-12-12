@@ -7,7 +7,7 @@
  *   node scripts/ai-bench.mjs --models ~/models --server ~/llama.cpp/build/bin/llama-server
  *
  * A server that is already running (LM Studio, Ollama, llama-server):
- *   node scripts/ai-bench.mjs --url http://192.168.1.68:1234/v1 --model qwen3-4b
+ *   node scripts/ai-bench.mjs --url http://localhost:1234/v1 --model qwen3-4b
  *
  * Options: --only <text,text> (files whose name contains one of them), --sets app,mcp,
  * --context 8192, --threads 4, --out <folder> (JSON per model and summary.md),

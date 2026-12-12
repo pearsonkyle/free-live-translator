@@ -104,12 +104,32 @@ describe('runTool', () => {
     expect((await runTool('lookup_word', '{"word":"呵啡"}', context())).ok).toBe(false);
   });
 
+  it('opens a lesson named by its title or by text holding its id', async () => {
+    const byText = await runTool(
+      'open_lesson',
+      '{"id":"the sounds of pinyin (id f2-l1)"}',
+      context(),
+    );
+    expect(byText.result).toMatchObject({ opened: 'f2-l1' });
+    const missing = await runTool('open_lesson', '{"id":"how to fly"}', context());
+    expect(missing.ok).toBe(false);
+  });
+
   it('explains a sentence word by word, marking what the learner knows', async () => {
     await knowWords(['我']);
     const outcome = await runTool('explain_text', '{"text":"我喝咖啡"}', context());
-    expect(outcome.summary).toBe('我喝咖啡: 我 wǒ = I; 喝 hē = to drink; 咖啡 kāfēi = coffee.');
+    expect(outcome.summary).toBe(
+      '我喝咖啡: 我 wǒ = I / me / my; 喝 hē = to drink; 咖啡 kāfēi = coffee.',
+    );
     const words = (outcome.result as { words: { word: string; known: boolean }[] }).words;
     expect(words.map((word) => word.known)).toEqual([true, false, false]);
+  });
+
+  it('gives later senses too, so the everyday one is there (在 = to be at)', async () => {
+    const outcome = await runTool('explain_text', '{"text":"我在银行"}', context());
+    expect(outcome.summary).toContain(
+      '在 zài = to exist / to be alive / (of sb or sth) to be (located) at / in;',
+    );
   });
 
   it('flags characters that are not words when checking a sentence', async () => {

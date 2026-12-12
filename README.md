@@ -208,6 +208,39 @@ app shows you your own habits:
   cards and status underlines), voice and speech, offline, your data and the
   interface language, in two columns on a computer.
 
+Since version 0.30 you can bring **your own AI**, which is off until you set
+it up in **Me → Settings → AI**:
+
+- **Where it runs**: a model on your computer or network (LM Studio, Ollama or
+  llama.cpp, with a **Test connection** button and help for each), or a small
+  model downloaded once to run in this browser, even on a phone. You choose
+  the model, see its size and the memory it needs, and agree before anything
+  is downloaded from huggingface.co.
+- **The helper**: a button on every page that answers questions about Chinese
+  and about the app. It can open any page ("show me how to write 好"), look
+  words up, explain a sentence word by word, quiz you, add words to review,
+  start your next lesson or a conversation, and save **notes** with diagrams
+  (characters, tones, sentence parts, tables). Anything it changes can be
+  undone, and each kind of action can be switched off.
+- **Exercises in the chat**: ask for a quiz, a tone drill, a matching game or
+  a word-order puzzle and play it right there; the ones you miss go to review.
+- **Checked, not trusted**: the model only picks the words. Readings,
+  meanings, tones and wrong options come from the app's dictionary. Each reply
+  is checked: a reading that is not the dictionary's, Chinese that is not a
+  word, a made-up word given a meaning, or a number about you that the app did
+  not give it is pointed out under the reply.
+- **Interactive pages** (off unless you allow them): the model can write a
+  small page with code, such as a drill or a game, which runs sealed off from
+  the app, its data and the internet. Its code is one tap away.
+- **Chat freely** (Talk): an open conversation in simple Chinese, kept to the
+  words you know, with readings, new words to add and a gentle correction of
+  what you wrote.
+- **MCP server**: desktop AI apps such as Claude Desktop can use the same
+  tools on a backup of your data; see [mcp/README.md](mcp/README.md).
+
+Which small models work well, how they were tested, and how to reach a model on
+your network from the hosted site: [docs/ai.md](docs/ai.md).
+
 What you say is understood on the device and never leaves it. See the
 [plan and designs](docs/learning/README.md).
 
@@ -293,9 +326,11 @@ All open models, run in the browser with
 | Read aloud         | Piper and VITS voices from [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models); see [docs/tts.md](docs/tts.md)              |
 
 Every file is pinned by SHA-256 in `scripts/` and served from the site itself,
-so the app never contacts another server. The one exception is online video in
-Clips, which is off unless you turn it on, and asks before each video loads
-from YouTube or Bilibili.
+so the app never contacts another server. There are three exceptions, each off
+until you turn it on: online video in Clips, which asks before each video loads
+from YouTube or Bilibili; an AI model you download from huggingface.co to run
+in the browser (pinned by SHA-256 too); and an AI server of your own that you
+connect in Settings → AI.
 
 Learning data, built by `scripts/build-content.mjs` from pinned sources (see
 **About** in the app and `content/licences/` in the build):
@@ -318,6 +353,7 @@ npm run test     # unit tests
 npm run lint     # ESLint + Prettier
 npm run build    # production build to dist/
 npm run e2e      # headless Chrome check of the build
+npm run mcp:build # the MCP server, to mcp/dist/server.mjs (see mcp/README.md)
 ```
 
 Every push to `main` is tested, built and published to GitHub Pages by
@@ -332,7 +368,7 @@ characters: plain functions with tests) and `src/content` (loading the content
 build and the optional packs). Course text is English for now; the interface around it
 is in English, 简体中文 and 繁體中文.
 
-More detail: [learning app](docs/learning/README.md), [hosting](docs/hosting.md), [speech recognition tests](docs/asr-eval.md),
+More detail: [learning app](docs/learning/README.md), [your own AI](docs/ai.md), [hosting](docs/hosting.md), [speech recognition tests](docs/asr-eval.md),
 [translation tests](docs/mt-eval.md), [quiet voices](docs/quiet-voices.md),
 [long sessions](docs/long-sessions.md), [voices](docs/tts.md) and the original
 [plan](PLAN.md).

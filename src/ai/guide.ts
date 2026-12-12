@@ -87,7 +87,13 @@ export const GUIDE: readonly GuideEntry[] = [
     page: 'talk',
     what: 'Speaking conversations for everyday situations, typed or spoken.',
     how: 'Choose a conversation and answer each line; the waveform shows the voice.',
-    keywords: 'conversation dialogue speaking role play chat',
+    keywords: 'conversation dialogue speaking role play',
+  },
+  {
+    page: 'chat',
+    what: 'Chat freely: an open conversation in simple Chinese with your own model.',
+    how: 'Pick a topic and press Start; tap words for meanings, add new words to review, and see a gentle correction of what you wrote.',
+    keywords: 'chat free conversation practice writing talk',
   },
   {
     page: 'notes',

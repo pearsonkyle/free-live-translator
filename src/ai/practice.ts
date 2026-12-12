@@ -157,6 +157,20 @@ export function buildPractice(
     return { ok: false, problem: 'None of those are dictionary words.' };
   }
   if (request.kind === 'match' && chosen.length < 2) {
+    // A game of one pair is no game (small models sometimes repeat one word):
+    // fill it up to four with the learner's own words.
+    for (const word of fallbackWords) {
+      const entry = dictionary.first(word);
+      if (chosen.length >= 4) {
+        break;
+      }
+      if (entry && !seen.has(word)) {
+        seen.add(word);
+        chosen.push(practiceWord(word, entry));
+      }
+    }
+  }
+  if (request.kind === 'match' && chosen.length < 2) {
     return { ok: false, problem: 'match needs at least 2 words.' };
   }
   if (request.kind === 'tones') {

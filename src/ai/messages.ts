@@ -160,8 +160,7 @@ const en: AiMessages = {
   storage: (free) => (free === null ? 'Free storage: not reported' : `Free storage: ${free}`),
   models: 'Models',
   strengths: {
-    smallest: 'Smallest and quickest',
-    balanced: 'Balanced',
+    smallest: 'Smallest and quickest, but often gets tasks wrong',
     best: 'Best answers',
     media: 'Also understands pictures and sound',
   },
@@ -283,8 +282,7 @@ const zhHans: AiMessages = {
   storage: (free) => (free === null ? '可用空间：未提供' : `可用空间：${free}`),
   models: '模型',
   strengths: {
-    smallest: '最小、最快',
-    balanced: '均衡',
+    smallest: '最小、最快，但常常做错任务',
     best: '回答最好',
     media: '还能理解图片和声音',
   },
@@ -404,8 +402,7 @@ const zhHant: AiMessages = {
   storage: (free) => (free === null ? '可用空間：未提供' : `可用空間：${free}`),
   models: '模型',
   strengths: {
-    smallest: '最小、最快',
-    balanced: '均衡',
+    smallest: '最小、最快，但常常做錯任務',
     best: '回答最好',
     media: '還能理解圖片和聲音',
   },

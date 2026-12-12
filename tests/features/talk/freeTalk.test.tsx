@@ -1,0 +1,116 @@
+import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useAi } from '../../../src/ai/config';
+import { freeTalkPrompt, newWords, parseFreeReply } from '../../../src/ai/freeTalk';
+import type { ChatProvider, ChatRequest, ChatResult } from '../../../src/ai/types';
+import { renderApp } from '../../app/renderApp';
+import { fixtureDictionary } from '../../engines/fixtures';
+import { learningFixtures } from '../words/learningSetup';
+
+const script: { replies: string[]; requests: ChatRequest[] } = { replies: [], requests: [] };
+
+const provider: ChatProvider = {
+  label: 'Test model',
+  chat: (request) => {
+    script.requests.push(request);
+    const result: ChatResult = {
+      content: script.replies.shift() ?? '你好！',
+      reasoning: '',
+      toolCalls: [],
+      finish: 'stop',
+      usage: null,
+      ms: 1,
+    };
+    return Promise.resolve(result);
+  },
+};
+
+vi.mock('../../../src/ai/providers', () => ({
+  providerFor: () => Promise.resolve(provider),
+  releaseBrowserEngine: () => Promise.resolve(),
+}));
+
+const dictionary = fixtureDictionary();
+
+describe('free chat replies', () => {
+  it('keeps the Chinese, the English and a correction, dropping readings the model added', () => {
+    const reply = parseFreeReply(
+      '**你好 (nǐ hǎo)！你喝茶吗？**\nEN: Hello! Do you drink tea?\nFIX: 我喝茶。',
+      dictionary,
+    );
+    expect(reply).toEqual({
+      zh: '你好！你喝茶吗？',
+      en: 'Hello! Do you drink tea?',
+      fix: '我喝茶。',
+    });
+  });
+
+  it('drops a correction with Chinese that is not in the dictionary', () => {
+    expect(parseFreeReply('你好！\nFIX: 我呵茶。', dictionary).fix).toBe('');
+  });
+
+  it('lists the words the learner does not know yet, with dictionary readings', () => {
+    const words = newWords('你喝咖啡吗？', dictionary, new Set(['你', '喝']));
+    expect(words.map((word) => [word.word, word.entry.pinyin])).toEqual([['咖啡', 'ka1 fei1']]);
+  });
+
+  it('asks for the learner’s words, the script and no pinyin', () => {
+    const prompt = freeTalkPrompt({
+      knownWords: ['你好', '茶'],
+      script: 'traditional',
+      topic: 'food',
+    });
+    expect(prompt).toMatch(/food and drink/);
+    expect(prompt).toMatch(/Traditional Chinese/);
+    expect(prompt).toMatch(/你好 茶/);
+    expect(prompt).toMatch(/Never write pinyin/);
+  });
+});
+
+learningFixtures();
+
+beforeEach(() => {
+  script.replies = [];
+  script.requests = [];
+  useAi.getState().update({ provider: 'server', baseUrl: 'http://localhost:1234/v1' });
+});
+
+afterEach(() => {
+  useAi.getState().update({ provider: 'off', baseUrl: '' });
+});
+
+describe('Chat freely', () => {
+  it('asks for a model first', async () => {
+    useAi.getState().update({ provider: 'off' });
+    renderApp('/talk/free');
+    expect(await screen.findByText('To chat freely, connect a model first.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Settings → AI' })).toHaveAttribute('href', '/me/ai');
+  });
+
+  it('opens the conversation, then replies with readings, new words and a gentle fix', async () => {
+    const user = userEvent.setup();
+    script.replies = [
+      '你好！你喝茶吗？\nEN: Hello! Do you drink tea?',
+      '我喝咖啡。\nEN: I drink coffee.\nFIX: 我喝茶。',
+    ];
+    renderApp('/talk/free');
+    await user.click(await screen.findByRole('button', { name: 'Food and drink' }));
+    await user.click(screen.getByRole('button', { name: 'Start' }));
+
+    const first = await screen.findByText('New words');
+    expect(script.requests[0]?.messages[0]?.content).toMatch(/food and drink/);
+    const turn = first.closest('li') as HTMLElement;
+    await user.click(within(turn).getByRole('button', { name: 'Show English' }));
+    expect(within(turn).getByText('Hello! Do you drink tea?')).toBeInTheDocument();
+
+    await user.type(screen.getByPlaceholderText(/Write in Chinese/), '我喝茶的');
+    await user.click(screen.getByRole('button', { name: 'Send' }));
+    expect(await screen.findByText(/A more natural way to say it/)).toBeInTheDocument();
+    expect(screen.getByText('我喝茶的')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(script.requests).toHaveLength(2);
+    });
+    expect(script.requests[1]?.messages.at(-1)).toEqual({ role: 'user', content: '我喝茶的' });
+  });
+});

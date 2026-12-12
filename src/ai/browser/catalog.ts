@@ -29,7 +29,7 @@ export interface BrowserModel {
   /** What else it understands besides text. */
   media: ModelMedia[];
   /** Short reason to pick it, for the list in Settings → AI. */
-  strength: 'smallest' | 'balanced' | 'best' | 'media';
+  strength: 'smallest' | 'best' | 'media';
   /** Whether a template switch turns step-by-step thinking on and off. */
   thinkingSwitch: boolean;
 }
@@ -62,25 +62,6 @@ export const BROWSER_MODELS: readonly BrowserModel[] = [
     licence: APACHE,
     media: [],
     strength: 'smallest',
-    thinkingSwitch: true,
-  },
-  {
-    id: 'qwen3-1.7b-iq3xxs',
-    name: 'Qwen3 1.7B',
-    repo: 'unsloth/Qwen3-1.7B-GGUF',
-    revision: 'd7f544eead698dbd1f15126ef60b45a1e1933222',
-    files: [
-      {
-        role: 'model',
-        path: 'Qwen3-1.7B-UD-IQ3_XXS.gguf',
-        size: 765174336,
-        sha256: '7727d3c027da39d72f846038cad89456cab0866ee4a5328f9aced19e3d850e86',
-      },
-    ],
-    memoryMb: 1600,
-    licence: APACHE,
-    media: [],
-    strength: 'balanced',
     thinkingSwitch: true,
   },
   {

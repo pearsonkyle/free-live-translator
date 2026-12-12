@@ -16,6 +16,7 @@ Mandarin and Cantonese.
 - [Offline](offline.md): packs, saving everything for airplane mode, backup and transfer
 - [Gamification](gamification.md): XP, goals, streaks and rewards without pressure
 - [Your habits](habits.md): the activity log, the habits page, the personalised feed, Me and Settings
+- [Your own AI](../ai.md): the helper, notes, Chat freely, in-browser models, checks and the MCP server
 
 **Mockup:** a clickable design canvas with the phone prototype (Learn, lesson, Review, Write, Talk,
 Me with themes and wardrobe, For you, Translate with the word sheet), the character page, the tone
