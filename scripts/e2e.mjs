@@ -59,6 +59,11 @@ try {
   });
   // Records each clip the app plays, so speech output can be checked without speakers.
   await page.addInitScript(() => {
+    // This test downloads models and the voice by hand. The offline saver would
+    // store them in the background first (e2e-offline.mjs checks that), so it is off here.
+    if (localStorage.getItem('learn-settings') === null) {
+      localStorage.setItem('learn-settings', JSON.stringify({ offlineAuto: false }));
+    }
     window.__played = [];
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...args) {
