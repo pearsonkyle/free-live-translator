@@ -1,4 +1,4 @@
-import { act, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { webcrypto } from 'node:crypto';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -272,9 +272,30 @@ function videoFile(name = 'my vlog.mp4', fill = 1): File {
   return new File([new Uint8Array(4096).fill(fill)], name, { type: 'video/mp4' });
 }
 
-async function choose(label: string | RegExp, file: File): Promise<void> {
+async function choose(label: string | RegExp, file: File): Promise<HTMLElement> {
   const input = await screen.findByLabelText(label);
   fireEvent.change(input, { target: { files: [file] } });
+  return input;
+}
+
+/**
+ * Picks a file on the Clips page and returns the import panel. Queries look
+ * only inside it: the page also draws every scene (thousands of SVG nodes),
+ * and searching all of them on each change starves the import on a slow runner.
+ */
+async function chooseToImport(label: string | RegExp, file: File): Promise<HTMLElement> {
+  const panel = (await choose(label, file)).closest<HTMLElement>('.file-import');
+  if (!panel) {
+    throw new Error('The file input is not in the import panel.');
+  }
+  return panel;
+}
+
+/** Waits for the Clips page to give way to the new clip's page. */
+async function leftClips(panel: HTMLElement): Promise<void> {
+  await waitFor(() => {
+    expect(panel.isConnected).toBe(false);
+  });
 }
 
 describe('opening your own file', () => {
@@ -286,11 +307,12 @@ describe('opening your own file', () => {
     ]);
     renderWith('/clips', media, asr, false);
     const file = videoFile();
-    await choose('Open a video or recording', file);
-    fireEvent.click(screen.getByRole('switch', { name: /Keep the file/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Make study clips' }));
+    const panel = await chooseToImport('Open a video or recording', file);
+    fireEvent.click(within(panel).getByRole('switch', { name: /Keep the file/ }));
+    fireEvent.click(within(panel).getByRole('button', { name: 'Make study clips' }));
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Download it' }));
+    fireEvent.click(await within(panel).findByRole('button', { name: 'Download it' }));
+    await leftClips(panel);
     expect(await screen.findByText('Line 1 of 2', { selector: '.mono-label' })).toBeTruthy();
     expect(screen.getByText('EN(你好！)')).toBeTruthy();
 
@@ -318,11 +340,12 @@ describe('opening your own file', () => {
     const asr = new FakeAsr([]);
     renderWith('/clips', media, asr);
     await choose('Open a video or recording', videoFile('drama.mkv', 2));
-    await choose(
+    const panel = await chooseToImport(
       /Subtitles/,
       new File(['1\n00:00:01,000 --> 00:00:02,000\n早晨\nMorning\n'], 'drama.srt'),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Make study clips' }));
+    fireEvent.click(within(panel).getByRole('button', { name: 'Make study clips' }));
+    await leftClips(panel);
     expect(await screen.findByText('Morning')).toBeTruthy();
     expect(asr.sent).toEqual([]);
     expect(media.mt.sent).toEqual([]);
@@ -334,19 +357,21 @@ describe('opening your own file', () => {
       isSmallDevice: () => true,
     });
     renderWith('/clips', media, new FakeAsr([]));
-    await choose('Open a video or recording', videoFile('long.mp4', 3));
-    fireEvent.click(screen.getByRole('button', { name: 'Make study clips' }));
+    const panel = await chooseToImport('Open a video or recording', videoFile('long.mp4', 3));
+    fireEvent.click(within(panel).getByRole('button', { name: 'Make study clips' }));
     expect(
-      await screen.findByText(/too long to transcribe here \(more than 20 minutes\)/),
+      await within(panel).findByText(/too long to transcribe here \(more than 20 minutes\)/),
     ).toBeTruthy();
   });
 
   it('says when nothing Chinese was heard', async () => {
     const media = fakeMediaDeps();
     renderWith('/clips', media, new FakeAsr([{ text: 'hello', startSec: 0, durationSec: 1 }]));
-    await choose('Open a video or recording', videoFile('english.mp4', 4));
-    fireEvent.click(screen.getByRole('button', { name: 'Make study clips' }));
-    expect(await screen.findByText('No Chinese speech was found in this file.')).toBeTruthy();
+    const panel = await chooseToImport('Open a video or recording', videoFile('english.mp4', 4));
+    fireEvent.click(within(panel).getByRole('button', { name: 'Make study clips' }));
+    expect(
+      await within(panel).findByText('No Chinese speech was found in this file.'),
+    ).toBeTruthy();
   });
 });
 
