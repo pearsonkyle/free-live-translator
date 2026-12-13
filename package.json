@@ -19,6 +19,7 @@
     "e2e:offline": "node scripts/e2e-offline.mjs",
     "soak": "node scripts/soak.mjs",
     "screenshot": "node scripts/screenshot.mjs",
+    "readme-shots": "node scripts/readme-shots.mjs",
     "audit:layout": "node scripts/layout-audit.mjs",
     "mcp": "npm run --silent mcp:build && node mcp/dist/server.mjs",
     "mcp:build": "vite build --config mcp/vite.config.ts --logLevel warn"

@@ -1,7 +1,7 @@
 name: README screenshot
 
-# Renders the docs/images screenshots from the real build with both models loaded and
-# commits it to the branch the workflow runs on. Run it from the Actions tab
+# Renders the docs/images screenshots from the real build with the models loaded and
+# commits them to the branch the workflow runs on. Run it from the Actions tab
 # after a visible UI change.
 on:
   workflow_dispatch:
@@ -54,11 +54,13 @@ jobs:
       - run: npm run screenshot
         env:
           SCREENSHOT_WAV: ${{ runner.temp }}/speech.wav
+      # Learn, a lesson, review, Talk, For you, a scene and Me, with made-up progress.
+      - run: npm run readme-shots
       - name: Commit the screenshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/images/*.png
           git diff --cached --quiet && exit 0
-          git commit -m "Update README screenshot"
+          git commit -m "Update README screenshots"
           git push
