@@ -39,6 +39,7 @@ if (!WAV || !existsSync(WAV)) {
 
 const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
   stdio: 'ignore',
+  detached: true,
 });
 
 async function waitForServer() {
@@ -154,6 +155,11 @@ try {
   console.error(error);
 } finally {
   await browser?.close();
-  preview.kill();
+  // npx starts vite as a child: stop the whole group, or the next preview finds it running.
+  try {
+    process.kill(-preview.pid);
+  } catch {
+    // already gone
+  }
 }
 process.exit(failed ? 1 : 0);
