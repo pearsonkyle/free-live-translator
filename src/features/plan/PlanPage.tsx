@@ -111,10 +111,14 @@ function ThisWeek({ view }: { view: PlanView }): JSX.Element {
   const format = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' });
   const from = weekStart(state.start, state.week);
   const next = state.lessons.find((item) => !done.has(item.place.lesson.id));
+  // A week inside one unit names it once, above its lessons.
+  const units = new Set(state.thisWeek.map(({ place }) => place.unit.id));
+  const oneUnit = units.size === 1 ? state.thisWeek[0]?.place.unit : undefined;
   return (
     <Section title={t.thisWeek}>
       <p className="muted small">
         {t.weekDates(format.format(dayDate(from)), format.format(dayDate(addDays(from, 6))))}
+        {oneUnit && ` · ${oneUnit.label} · ${oneUnit.title}`}
       </p>
       {state.phase.id === 'review' || state.thisWeek.length === 0 ? (
         <ReviewWeek />
@@ -136,9 +140,13 @@ function ThisWeek({ view }: { view: PlanView }): JSX.Element {
                   </span>
                   <span className="stack tight">
                     <span className="field-label">{place.lesson.title}</span>
-                    <span className="muted small">
-                      {place.unit.label} · {place.unit.title} · {t.status[status]}
-                    </span>
+                    {oneUnit ? (
+                      status !== 'open' && <span className="muted small">{t.status[status]}</span>
+                    ) : (
+                      <span className="muted small">
+                        {place.unit.label} · {place.unit.title} · {t.status[status]}
+                      </span>
+                    )}
                   </span>
                   <ChevronIcon />
                 </Link>

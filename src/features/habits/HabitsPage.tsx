@@ -32,6 +32,53 @@ const LOG_DAYS = 182;
 /** 1 January 2024 was a Monday. */
 const A_MONDAY = '2024-01-01';
 
+/**
+ * What is kept, by where it is kept: each place and its usual way to delete
+ * are said once, and an item that can also be deleted another way says how.
+ */
+function KeptList({
+  rows,
+  deleteWith,
+}: {
+  rows: readonly (readonly [string, string, string])[];
+  deleteWith: (how: string) => string;
+}): JSX.Element {
+  const places: { where: string; items: (readonly [string, string, string])[] }[] = [];
+  for (const row of rows) {
+    const place = places.find((candidate) => candidate.where === row[1]);
+    if (place) {
+      place.items.push(row);
+    } else {
+      places.push({ where: row[1], items: [row] });
+    }
+  }
+  return (
+    <ul className="kept-list">
+      {places.map(({ where, items }) => {
+        const counts = new Map<string, number>();
+        for (const [, , remove] of items) {
+          counts.set(remove, (counts.get(remove) ?? 0) + 1);
+        }
+        const usual = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
+        return (
+          <li key={where}>
+            <span className="field-label">{where}</span>
+            <span className="muted small">{deleteWith(usual)}</span>
+            <ul className="plain-list">
+              {items.map(([what, , remove]) => (
+                <li key={what}>
+                  {what}
+                  {remove !== usual && <span className="muted small"> · {deleteWith(remove)}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function Tile({ label, value }: { label: string; value: string }): JSX.Element {
   return (
     <div className="tile">
@@ -344,15 +391,7 @@ export default function HabitsPage(): JSX.Element {
 
         <Section title={t.kept.title} className="kept-panel">
           <p className="muted small">{t.kept.detail}</p>
-          <ul className="kept-list">
-            {t.kept.rows.map(([what, where, remove]) => (
-              <li key={what}>
-                <span className="field-label">{what}</span>
-                <span className="muted small">{where}</span>
-                <span className="small">{remove}</span>
-              </li>
-            ))}
-          </ul>
+          <KeptList rows={t.kept.rows} deleteWith={t.kept.deleteWith} />
           <ClearActivity />
         </Section>
       </div>

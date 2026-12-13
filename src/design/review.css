@@ -748,14 +748,14 @@
   list-style: none;
 }
 
-.kept-list li {
+.kept-list > li {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 4px;
   padding: 8px 0;
   border-bottom: 1px solid var(--c-line);
 }
 
-.kept-list li:first-child {
+.kept-list > li:first-child {
   padding-top: 0;
 }
