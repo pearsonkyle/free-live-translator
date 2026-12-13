@@ -119,3 +119,19 @@
   gap: 2px;
   flex: none;
 }
+
+/* With news the badges go on top, so the names get the card's full width. */
+.me-achievements.has-news {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 14px;
+}
+
+.me-achievements.has-news > :not(svg) {
+  grid-column: 1;
+}
+
+.me-achievements.has-news > svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}

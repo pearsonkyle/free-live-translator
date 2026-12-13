@@ -402,6 +402,62 @@
   font-weight: 700;
 }
 
+/* The course by level: the level being studied is open, every other level is one line. */
+.level-groups,
+.level-group {
+  display: grid;
+  gap: 12px;
+}
+
+.level-group > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  cursor: pointer;
+}
+
+.level-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* Folding headers (levels, story groups) end in a chevron: down when shut, up when open. */
+.level-group > summary,
+.story-group > summary {
+  list-style: none;
+}
+
+.level-group > summary::-webkit-details-marker,
+.story-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.level-group > summary::after,
+.story-group > summary::after {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0 auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.level-group[open] > summary::after,
+.story-group[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
 /* Stories, a group a level: only the learner's level starts open. */
 .story-group {
   display: flex;

@@ -12,44 +12,54 @@ import { useLocale } from '../../i18n/context';
 import { achievementsFor, useAchievements } from '../achievements/achievementsData';
 import { Badge } from '../achievements/BadgeIcon';
 import { useAchievementMessages } from '../achievements/messages';
-import { NewAchievements } from '../achievements/NewAchievements';
 import { Dashboard } from '../progress/Dashboard';
 import { usePlanMessages } from '../plan/messages';
 import { SettingLink } from './SettingLink';
 
-/** The latest badges earned, anything new, and the way to the shelf. */
+/**
+ * One card for achievements: anything new (named, with its badges), how many
+ * are earned, and the way to the shelf, where new ones are marked as seen.
+ */
 function AchievementsTile(): JSX.Element {
   const t = useAchievementMessages();
+  const locale = useLocale();
   const track = useSettings((settings) => settings.track);
   const state = useAchievements(track);
   const shown = achievementsFor(track);
   const earned = state ? shown.filter((item) => state.earned.has(item.id)) : [];
-  const latest = earned.slice(-3);
+  const fresh = state?.fresh ?? [];
+  const badges = fresh.length > 0 ? fresh.slice(0, 3) : earned.slice(-3);
+  const first = fresh
+    .slice(0, 3)
+    .map((item) => item.name[locale])
+    .join(locale === 'en' ? ', ' : '、');
+  const names = fresh.length > 3 ? t.andMore(first, fresh.length - 3, fresh.length) : first;
   return (
-    <section className="stack tight" aria-labelledby="me-achievements">
-      <h2 className="section-title" id="me-achievements">
-        {t.title}
-      </h2>
-      <NewAchievements fresh={state?.fresh ?? []} />
-      <Link className="panel entry-card me-achievements" to="/me/achievements">
-        <span className="badges" aria-hidden="true">
-          {latest.length > 0
-            ? latest.map((item) => (
-                <Badge key={item.id} icon={item.icon} earned share={1} size={40} />
-              ))
-            : shown
-                .slice(0, 3)
-                .map((item) => (
-                  <Badge key={item.id} icon={item.icon} earned={false} share={0} size={40} />
-                ))}
-        </span>
-        <span className="stack tight">
+    <Link
+      className={`panel entry-card me-achievements${fresh.length > 0 ? ' has-news' : ''}`}
+      to="/me/achievements"
+    >
+      <span className="badges" aria-hidden="true">
+        {badges.length > 0
+          ? badges.map((item) => (
+              <Badge key={item.id} icon={item.icon} earned share={1} size={40} />
+            ))
+          : shown
+              .slice(0, 3)
+              .map((item) => (
+                <Badge key={item.id} icon={item.icon} earned={false} share={0} size={40} />
+              ))}
+      </span>
+      <span className="stack tight">
+        <span className="row tight wrap">
           <span className="field-label">{t.title}</span>
-          <span className="muted small">{t.meTileDetail(earned.length, shown.length)}</span>
+          {fresh.length > 0 && <span className="chip new">{t.newTitle}</span>}
         </span>
-        <ChevronIcon />
-      </Link>
-    </section>
+        {fresh.length > 0 && <span className="small">{t.newDetail(names)}</span>}
+        <span className="muted small">{t.meTileDetail(earned.length, shown.length)}</span>
+      </span>
+      <ChevronIcon />
+    </Link>
   );
 }
 

@@ -2,6 +2,7 @@ import { useId, useState, type CSSProperties, type JSX } from 'react';
 import { Link } from 'react-router';
 import type { LevelTest, Unit } from '../../content/course';
 import type { ProgressRow } from '../../data/db';
+import { Fold } from '../../design/controls';
 import { progressId, unitProgress } from '../../engines/lesson/course';
 import { useLearnMessages } from './messages';
 import { useTalkMessages } from '../talk/messages';
@@ -42,12 +43,21 @@ function UnitMeter({ unit, done }: { unit: Unit; done: ReadonlySet<string> }): J
   );
 }
 
-function UnitHeadContent({ unit, done }: { unit: Unit; done: ReadonlySet<string> }): JSX.Element {
+function UnitHeadContent({
+  unit,
+  done,
+  grouped,
+}: {
+  unit: Unit;
+  done: ReadonlySet<string>;
+  /** Under a level heading, so the level is not repeated on each unit. */
+  grouped: boolean;
+}): JSX.Element {
   const t = useLearnMessages().page;
   return (
     <>
       <span className="mono-label">
-        {unit.label} · {t.levels[unit.level] ?? unit.level}
+        {grouped ? unit.label : `${unit.label} · ${t.levels[unit.level] ?? unit.level}`}
       </span>
       <h3 className="unit-title">
         {unit.title}{' '}
@@ -61,10 +71,88 @@ function UnitHeadContent({ unit, done }: { unit: Unit; done: ReadonlySet<string>
   );
 }
 
-function UnitHead({ unit, done }: { unit: Unit; done: ReadonlySet<string> }): JSX.Element {
+function UnitHead({
+  unit,
+  done,
+  grouped,
+}: {
+  unit: Unit;
+  done: ReadonlySet<string>;
+  grouped: boolean;
+}): JSX.Element {
   return (
     <div className="unit-head">
-      <UnitHeadContent unit={unit} done={done} />
+      <UnitHeadContent unit={unit} done={done} grouped={grouped} />
+    </div>
+  );
+}
+
+/** Units by level, in course order. */
+function byLevel(units: readonly Unit[]): { level: string; units: Unit[] }[] {
+  const groups: { level: string; units: Unit[] }[] = [];
+  for (const unit of units) {
+    const group = groups.at(-1);
+    if (group?.level === unit.level) {
+      group.units.push(unit);
+    } else {
+      groups.push({ level: unit.level, units: [unit] });
+    }
+  }
+  return groups;
+}
+
+/**
+ * The course one level at a time. Only the level with the next lesson starts
+ * open; every other level is one line with its progress, so the page stays
+ * short as the course grows. Any level opens on request.
+ */
+function LevelGroups({
+  units,
+  done,
+  next,
+  render,
+}: {
+  units: readonly Unit[];
+  done: ReadonlySet<string>;
+  next: string | null;
+  render: (units: readonly Unit[], grouped: boolean) => JSX.Element;
+}): JSX.Element {
+  const t = useLearnMessages().page;
+  const groups = byLevel(units);
+  if (groups.length < 2) {
+    return render(units, false);
+  }
+  const current = groups.findIndex((group) =>
+    group.units.some((unit) => unit.lessons.some((lesson) => lesson.id === next)),
+  );
+  return (
+    <div className="level-groups">
+      {groups.map((group, index) => {
+        const counts = group.units.reduce(
+          (sum, unit) => {
+            const progress = unitProgress(unit, done);
+            return { done: sum.done + progress.done, total: sum.total + progress.total };
+          },
+          { done: 0, total: 0 },
+        );
+        return (
+          <Fold
+            key={group.level}
+            className="level-group"
+            open={index === (current === -1 ? 0 : current)}
+            summary={
+              <>
+                <span className="level-name">{t.levels[group.level] ?? group.level}</span>
+                <span className="muted small">
+                  {t.levelSummary(group.units.length, counts.done, counts.total)}
+                </span>
+              </>
+            }
+          >
+            {render(group.units, true)}
+          </Fold>
+        );
+      })}
     </div>
   );
 }
@@ -169,7 +257,8 @@ function PathUnit({
   next,
   testsAfter,
   folded,
-}: Omit<CourseMapProps, 'units'> & { unit: Unit; folded: boolean }): JSX.Element {
+  grouped,
+}: Omit<CourseMapProps, 'units'> & { unit: Unit; folded: boolean; grouped: boolean }): JSX.Element {
   const t = useLearnMessages().page;
   const bodyId = useId();
   // Follows the course (the unit with the next lesson is open) until the learner toggles it.
@@ -180,7 +269,7 @@ function PathUnit({
   return (
     <li className={`path-unit${open ? '' : ' folded'}${finished ? ' finished' : ''}`}>
       <div className="unit-head">
-        <UnitHeadContent unit={unit} done={done} />
+        <UnitHeadContent unit={unit} done={done} grouped={grouped} />
         <button
           type="button"
           className="unit-toggle"
@@ -245,30 +334,65 @@ function PathUnit({
  */
 export function PathMap({ units, rows, done, next, testsAfter }: CourseMapProps): JSX.Element {
   return (
-    <ol className="path-map">
-      {units.map((unit) => (
-        <PathUnit
-          key={unit.id}
-          unit={unit}
-          rows={rows}
-          done={done}
-          next={next}
-          testsAfter={testsAfter}
-          folded={!unit.lessons.some((lesson) => lesson.id === next)}
-        />
-      ))}
-    </ol>
+    <LevelGroups
+      units={units}
+      done={done}
+      next={next}
+      render={(shown, grouped) => (
+        <ol className="path-map">
+          {shown.map((unit) => (
+            <PathUnit
+              key={unit.id}
+              unit={unit}
+              rows={rows}
+              done={done}
+              next={next}
+              testsAfter={testsAfter}
+              folded={!unit.lessons.some((lesson) => lesson.id === next)}
+              grouped={grouped}
+            />
+          ))}
+        </ol>
+      )}
+    />
   );
 }
 
 /** Classic: a textbook's table of contents with a status column. */
 export function Contents({ units, rows, done, next, testsAfter }: CourseMapProps): JSX.Element {
+  return (
+    <LevelGroups
+      units={units}
+      done={done}
+      next={next}
+      render={(shown, grouped) => (
+        <ContentsUnits
+          units={shown}
+          rows={rows}
+          done={done}
+          next={next}
+          testsAfter={testsAfter}
+          grouped={grouped}
+        />
+      )}
+    />
+  );
+}
+
+function ContentsUnits({
+  units,
+  rows,
+  done,
+  next,
+  testsAfter,
+  grouped,
+}: CourseMapProps & { grouped: boolean }): JSX.Element {
   const t = useLearnMessages().page;
   return (
     <div className="contents">
       {units.map((unit) => (
         <section key={unit.id} className="panel stack contents-unit" aria-label={unit.title}>
-          <UnitHead unit={unit} done={done} />
+          <UnitHead unit={unit} done={done} grouped={grouped} />
           <ol className="contents-list">
             {unit.lessons.map((lesson, index) => {
               const row = rows.get(progressId.lesson(lesson.id));

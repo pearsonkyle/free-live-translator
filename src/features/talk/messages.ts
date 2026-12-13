@@ -11,6 +11,7 @@ export interface TalkMessages {
     mandarin: string;
     cantonese: string;
     goesWith: (unit: string) => string;
+    levelSummary: (count: number, done: number) => string;
     done: string;
     open: string;
     noVoice: string;
@@ -94,6 +95,8 @@ const en: TalkMessages = {
     mandarin: 'Mandarin',
     cantonese: 'Cantonese',
     goesWith: (unit) => `Goes with ${unit}`,
+    levelSummary: (count, done) =>
+      `${String(count)} ${count === 1 ? 'conversation' : 'conversations'} · ${String(done)} done`,
     done: 'Done',
     open: 'Talk',
     noVoice:
@@ -188,6 +191,7 @@ const zhHans: TalkMessages = {
     mandarin: '普通话',
     cantonese: '粤语',
     goesWith: (unit) => `配合：${unit}`,
+    levelSummary: (count, done) => `${String(count)} 个对话 · 已完成 ${String(done)} 个`,
     done: '完成',
     open: '对话',
     noVoice: '这台设备还没有中文语音，对方的话只显示，不朗读。可以在离线资料库里下载语音。',
@@ -277,6 +281,7 @@ const zhHant: TalkMessages = {
     mandarin: '普通話',
     cantonese: '粵語',
     goesWith: (unit) => `配合：${unit}`,
+    levelSummary: (count, done) => `${String(count)} 個對話 · 已完成 ${String(done)} 個`,
     done: '完成',
     open: '對話',
     noVoice: '這部裝置還沒有中文語音，對方的話只顯示，不朗讀。可以在離線資料庫下載語音。',

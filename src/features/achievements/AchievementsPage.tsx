@@ -1,7 +1,11 @@
 import type { JSX } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
-import { ACHIEVEMENT_GROUPS, type Achievement } from '../../content/achievements';
+import {
+  ACHIEVEMENT_GROUPS,
+  type Achievement,
+  type AchievementRule,
+} from '../../content/achievements';
 import { PageHeader } from '../../design/controls';
 import { ruleProgress, type RewardInput } from '../../engines/achievements/rules';
 import { useLocale } from '../../i18n/context';
@@ -66,6 +70,46 @@ function Tile({
   );
 }
 
+/** Steps of one ladder (more words, more days, each course…) share a key. */
+function ladder(rule: AchievementRule): string {
+  switch (rule.kind) {
+    case 'level':
+      return rule.all ? 'level' : `level-${rule.level}`;
+    case 'unit':
+      return `unit-${rule.unit}`;
+    case 'talk':
+      return rule.scenario ? `talk-${rule.scenario}` : 'talk';
+    default:
+      return rule.kind;
+  }
+}
+
+/**
+ * What is earned and the next step of each ladder; the steps after that wait
+ * behind one line, so "500 words" does not sit next to "1,000 words" and
+ * "All of HSK 1–3" before the learner is near them.
+ */
+function split(
+  items: readonly Achievement[],
+  earned: (achievement: Achievement) => boolean,
+): { now: Achievement[]; later: Achievement[] } {
+  const started = new Set<string>();
+  const now: Achievement[] = [];
+  const later: Achievement[] = [];
+  for (const achievement of items) {
+    const key = ladder(achievement.rule);
+    if (earned(achievement)) {
+      now.push(achievement);
+    } else if (started.has(key)) {
+      later.push(achievement);
+    } else {
+      started.add(key);
+      now.push(achievement);
+    }
+  }
+  return { now, later };
+}
+
 /** Every achievement, grouped, with the way to earn the rest. */
 export default function AchievementsPage(): JSX.Element {
   const t = useAchievementMessages();
@@ -88,21 +132,33 @@ export default function AchievementsPage(): JSX.Element {
         if (items.length === 0) {
           return null;
         }
+        const isEarned = (achievement: Achievement): boolean =>
+          state?.earned.has(achievement.id) ?? false;
+        const { now, later } = split(items, isEarned);
+        const tiles = (list: readonly Achievement[]): JSX.Element => (
+          <ul className="achievement-grid">
+            {list.map((achievement) => (
+              <Tile
+                key={achievement.id}
+                achievement={achievement}
+                input={state?.input}
+                earned={isEarned(achievement)}
+              />
+            ))}
+          </ul>
+        );
         return (
           <section key={group} className="stack tight" aria-labelledby={`achievements-${group}`}>
             <h2 className="section-title" id={`achievements-${group}`}>
               {t.groups[group]}
             </h2>
-            <ul className="achievement-grid">
-              {items.map((achievement) => (
-                <Tile
-                  key={achievement.id}
-                  achievement={achievement}
-                  input={state?.input}
-                  earned={state?.earned.has(achievement.id) ?? false}
-                />
-              ))}
-            </ul>
+            {tiles(now)}
+            {later.length > 0 && (
+              <details className="plain">
+                <summary>{t.later(later.length)}</summary>
+                {tiles(later)}
+              </details>
+            )}
           </section>
         );
       })}

@@ -200,10 +200,17 @@ describe('course path', () => {
       screen.getByRole('link', { name: new RegExp(firstLesson?.title ?? '-') }),
     ).toHaveAttribute('href', `/learn/${firstLesson?.id ?? ''}`);
 
+    // Later levels are one line each, drawn only once opened.
+    const sceneLinks = (): (string | null)[] =>
+      screen
+        .queryAllByRole('link', { name: /^Watch the scene: /, hidden: true })
+        .map((link) => link.getAttribute('href'));
+    expect(sceneLinks()).not.toContain('/clips/taxi');
+    await user.click(screen.getByText('HSK 1', { selector: '.level-name' }));
+    await user.click(screen.getByText('HSK 3', { selector: '.level-name' }));
+
     // A unit links to its scene clip, beside its Talk scenario.
-    const scenes = screen
-      .getAllByRole('link', { name: /^Watch the scene: /, hidden: true })
-      .map((link) => link.getAttribute('href'));
+    const scenes = sceneLinks();
     expect(scenes).toContain('/clips/taxi');
     expect(scenes).toContain('/clips/plans');
     expect(scenes).not.toContain('/clips/dimsum');

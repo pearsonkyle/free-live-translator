@@ -1,4 +1,4 @@
-import { useEffect, useId, type JSX, type ReactNode } from 'react';
+import { useEffect, useId, useState, type JSX, type ReactNode } from 'react';
 
 export interface PillOption<T extends string | number> {
   value: T;
@@ -153,5 +153,40 @@ export function PageHeader({
       </div>
       {lead !== undefined && <p className="lead">{lead}</p>}
     </header>
+  );
+}
+
+/**
+ * A folding group whose content is drawn only while it is open, so a long
+ * page of folded levels stays light. It opens as `open` says until the
+ * learner opens or shuts it, and then stays as they left it.
+ */
+export function Fold({
+  open: suggested,
+  summary,
+  className,
+  children,
+}: {
+  open: boolean;
+  summary: ReactNode;
+  className?: string;
+  children: ReactNode;
+}): JSX.Element {
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const open = chosen ?? suggested;
+  return (
+    <details
+      className={className}
+      open={open}
+      onToggle={(event) => {
+        const now = event.currentTarget.open;
+        if (now !== open) {
+          setChosen(now);
+        }
+      }}
+    >
+      <summary>{summary}</summary>
+      {open && children}
+    </details>
   );
 }

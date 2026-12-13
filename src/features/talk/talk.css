@@ -57,6 +57,20 @@
   min-width: 0;
 }
 
+/* On a phone the Chinese title sits above the text, so the text keeps the full width. */
+@media (max-width: 559px) {
+  .talk-card {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .talk-card-zh {
+    min-width: 0;
+    flex-basis: 100%;
+    font-size: calc(1.25rem * var(--hanzi-scale, 1));
+  }
+}
+
 /* The waveform stays in view above the conversation, and takes little room. */
 .talk-stage {
   position: sticky;

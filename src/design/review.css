@@ -718,14 +718,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tomorrow-value {
-  margin: 0;
-  font-size: clamp(2rem, 1.6rem + 1.5vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
 .formula {
   margin: 0;
   padding: 8px 12px;

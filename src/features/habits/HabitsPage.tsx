@@ -307,7 +307,6 @@ export default function HabitsPage(): JSX.Element {
 
         {hasHistory && (
           <Section title={t.tomorrow.title} className="tomorrow-card">
-            <p className="tomorrow-value">{percent.format(data.tomorrow.chance)}</p>
             <p>
               {t.tomorrow.explain(
                 data.tomorrow.today,
