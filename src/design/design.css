@@ -1083,9 +1083,11 @@ rt {
   padding: 4px 16px;
 }
 
+/* A row is at least 56px tall, padding included: a one-line row is not padded out to two. */
 .link-row,
 .library-row {
   display: flex;
+  box-sizing: border-box;
   align-items: center;
   justify-content: space-between;
   gap: 12px;

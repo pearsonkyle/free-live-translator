@@ -15,6 +15,7 @@ import { useAchievementMessages } from '../achievements/messages';
 import { Dashboard } from '../progress/Dashboard';
 import { usePlanMessages } from '../plan/messages';
 import { SettingLink } from './SettingLink';
+import '../achievements/achievements.css';
 
 /**
  * One card for achievements: anything new (named, with its badges), how many
