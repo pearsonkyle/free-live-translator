@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
 import type { LessonLang } from '../../content/course';
@@ -39,26 +39,57 @@ function trackLangs(track: string): readonly LessonLang[] {
   return track === 'cantonese' ? ['zh-HK'] : ['zh-Hans'];
 }
 
+/**
+ * One card: what it shows, then a single row with the kind of card on the
+ * left and its buttons on the right, where a right thumb reaches them.
+ */
 function Card({
   kind,
   why,
+  note,
+  action,
   children,
 }: {
-  kind: string;
-  /** The "Why this?" line. */
+  /** What sort of card this is; null hides the label (a quiz once answered). */
+  kind: string | null;
+  /** Why it is in the feed, behind a "?" button. */
   why?: string;
+  /** Shown on the left of the button row, after the kind. */
+  note?: ReactNode;
+  /** The card's main button. */
+  action?: ReactNode;
   children: ReactNode;
 }): JSX.Element {
   const t = useFeedMessages();
+  const [open, setOpen] = useState(false);
+  const whyId = useId();
   return (
     <article className="feed-card panel">
-      <span className="mono-label feed-kind">{kind}</span>
       {children}
+      <div className="feed-foot">
+        {kind !== null && <span className="mono-label feed-kind">{kind}</span>}
+        {note}
+        {why !== undefined && (
+          <button
+            type="button"
+            className="btn feed-why-btn"
+            aria-label={t.whyTitle}
+            title={t.whyTitle}
+            aria-expanded={open}
+            aria-controls={whyId}
+            onClick={() => {
+              setOpen(!open);
+            }}
+          >
+            ?
+          </button>
+        )}
+        {action}
+      </div>
       {why !== undefined && (
-        <details className="feed-why">
-          <summary>{t.whyTitle}</summary>
-          <p className="muted small">{why}</p>
-        </details>
+        <p id={whyId} className="muted small feed-why-text" hidden={!open}>
+          {why}
+        </p>
       )}
     </article>
   );
@@ -87,11 +118,20 @@ function ClipItem({ id, why }: { id: string; why: string }): JSX.Element | null 
   }
   const first = clip.lines[0];
   return (
-    <Card kind={t.kinds.clip} why={why}>
+    <Card
+      kind={t.kinds.clip}
+      why={why}
+      action={
+        <Link className="btn primary" to={`/clips/${clip.id}`} state={FROM_FEED}>
+          {t.watch}
+        </Link>
+      }
+    >
       <SceneArt
         scene={clip.source.scene}
         speakers={clip.source.speakers}
         speaking={first?.speaker ?? null}
+        fill
       />
       <h2 className="feed-title">
         {clip.title}{' '}
@@ -107,9 +147,6 @@ function ClipItem({ id, why }: { id: string; why: string }): JSX.Element | null 
           <span className="muted small">{first.en}</span>
         </p>
       )}
-      <Link className="btn primary" to={`/clips/${clip.id}`} state={FROM_FEED}>
-        {t.watch}
-      </Link>
     </Card>
   );
 }
@@ -125,32 +162,32 @@ function WordItem({ id, why }: { id: string; why: string }): JSX.Element | null 
   const key = cardKey(ref.word);
   const written = lesson.written(ref.word);
   const isWordSaved = isSaved(saved?.get(key));
+  const save = (
+    <button
+      type="button"
+      className="btn"
+      aria-pressed={isWordSaved}
+      onClick={() => {
+        if (isWordSaved) {
+          void unsaveWord(key);
+          return;
+        }
+        void saveWord({
+          word: key,
+          romanisation:
+            ref.lang === 'zh-HK' ? (ref.word.jyutping ?? '') : displayPinyin(ref.word.pinyin ?? ''),
+          gloss: ref.word.gloss,
+          lang: ref.lang,
+          source: 'feed',
+        });
+      }}
+    >
+      {isWordSaved ? t.saved(written) : t.save(written)}
+    </button>
+  );
   return (
-    <Card kind={t.kinds.word} why={why}>
+    <Card kind={t.kinds.word} why={why} action={save}>
       <WordCard word={ref.word} lesson={lesson} />
-      <button
-        type="button"
-        className="btn"
-        aria-pressed={isWordSaved}
-        onClick={() => {
-          if (isWordSaved) {
-            void unsaveWord(key);
-            return;
-          }
-          void saveWord({
-            word: key,
-            romanisation:
-              ref.lang === 'zh-HK'
-                ? (ref.word.jyutping ?? '')
-                : displayPinyin(ref.word.pinyin ?? ''),
-            gloss: ref.word.gloss,
-            lang: ref.lang,
-            source: 'feed',
-          });
-        }}
-      >
-        {isWordSaved ? t.saved(written) : t.save(written)}
-      </button>
     </Card>
   );
 }
@@ -171,7 +208,22 @@ function LookAlikeItem({
   const t = useFeedMessages();
   const [picked, setPicked] = useState<string | null>(null);
   return (
-    <Card kind={t.kinds.lookalike} why={why}>
+    <Card
+      kind={picked === null ? t.kinds.lookalike : null}
+      why={why}
+      note={
+        <span role="status" className="feed-result">
+          {picked === null ? '' : picked === answer ? t.right : t.wrong(answer)}
+        </span>
+      }
+      action={
+        picked !== null && (
+          <Link className="btn ghost" to="/practice/lookalikes" state={FROM_FEED}>
+            {t.practice}
+          </Link>
+        )
+      }
+    >
       <h2 className="feed-title">{t.which(meaning)}</h2>
       <div className="feed-options" role="group" aria-label={t.which(meaning)}>
         {options.map((char) => (
@@ -197,14 +249,6 @@ function LookAlikeItem({
           </button>
         ))}
       </div>
-      <p role="status" className="feed-result">
-        {picked === null ? '' : picked === answer ? t.right : t.wrong(answer)}
-      </p>
-      {picked !== null && (
-        <Link className="btn ghost" to="/practice/lookalikes" state={FROM_FEED}>
-          {t.practice}
-        </Link>
-      )}
     </Card>
   );
 }
@@ -218,8 +262,16 @@ function StoryItem({ id, why }: { id: string; why: string }): JSX.Element | null
   }
   const first = story.lines[0];
   return (
-    <Card kind={t.kinds.story} why={why}>
-      <div className="row">
+    <Card
+      kind={t.kinds.story}
+      why={why}
+      action={
+        <Link className="btn primary" to={`/learn/story/${story.id}`} state={FROM_FEED}>
+          {t.read}
+        </Link>
+      }
+    >
+      <div className="row feed-head">
         <WordPicture word={{ word: story.picture, gloss: story.title }} size={64} />
         <h2 className="feed-title">
           {story.title}{' '}
@@ -236,9 +288,6 @@ function StoryItem({ id, why }: { id: string; why: string }): JSX.Element | null
           <span className="muted small">{first.en}</span>
         </p>
       )}
-      <Link className="btn primary" to={`/learn/story/${story.id}`} state={FROM_FEED}>
-        {t.read}
-      </Link>
     </Card>
   );
 }
@@ -278,30 +327,44 @@ function FeedEntry({
       );
     case 'next':
       return next ? (
-        <Card kind={t.kinds.next} why={t.why.next}>
-          <h2 className="feed-title">{next.title}</h2>
-          <p className="muted small">{next.detail}</p>
-          <Link className="btn primary" to={`/learn/${next.id}`} state={FROM_FEED}>
-            {t.startLesson}
-          </Link>
+        <Card
+          kind={t.kinds.next}
+          why={t.why.next}
+          action={
+            <Link className="btn primary" to={`/learn/${next.id}`} state={FROM_FEED}>
+              {t.startLesson}
+            </Link>
+          }
+        >
+          <h2 className="feed-title">
+            {next.title} <span className="muted small feed-detail">{next.detail}</span>
+          </h2>
         </Card>
       ) : null;
     case 'review':
       return (
-        <Card kind={t.kinds.review}>
+        <Card
+          kind={t.kinds.review}
+          action={
+            <Link className="btn primary" to="/review" state={FROM_FEED}>
+              {t.reviewNow}
+            </Link>
+          }
+        >
           <h2 className="feed-title">{t.due(item.count)}</h2>
-          <Link className="btn primary" to="/review" state={FROM_FEED}>
-            {t.reviewNow}
-          </Link>
         </Card>
       );
     case 'inbox':
       return (
-        <Card kind={t.kinds.inbox}>
+        <Card
+          kind={t.kinds.inbox}
+          action={
+            <button type="button" className="btn primary" onClick={onMyWords}>
+              {t.openMyWords}
+            </button>
+          }
+        >
           <h2 className="feed-title">{t.waiting(item.count)}</h2>
-          <button type="button" className="btn primary" onClick={onMyWords}>
-            {t.openMyWords}
-          </button>
         </Card>
       );
   }

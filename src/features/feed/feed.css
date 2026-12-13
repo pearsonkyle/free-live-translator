@@ -20,24 +20,72 @@ html:has(.feed-page) {
 
 .feed-list {
   display: grid;
-  gap: 18px;
+  gap: 12px;
 }
 
 /* Each card is as tall as what it holds: a fixed height left most cards half empty. */
 .feed-card {
   display: grid;
   align-content: start;
-  gap: 12px;
+  gap: 10px;
+  padding: 12px 14px;
   scroll-snap-align: start;
   scroll-margin-top: 12px;
 }
 
-.feed-card > .btn {
-  justify-self: start;
+/*
+ * The last row of a card: what kind it is on the left, its buttons on the
+ * right, where a right thumb reaches them on a phone.
+ */
+.feed-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.feed-foot > :first-child {
+  margin-inline-end: auto;
 }
 
 .feed-kind {
   color: var(--c-soft);
+}
+
+/* "Why this?" as a round "?" beside the main button. */
+.feed-why-btn {
+  flex: none;
+  inline-size: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  box-shadow: none;
+}
+
+.feed-why-btn[aria-expanded='true'] {
+  background: var(--c-ink);
+  color: var(--c-surface);
+  border-color: var(--c-ink);
+}
+
+.feed-why-text {
+  margin: 0;
+}
+
+/* A scene is cut to a wide strip in the feed; the clip itself shows all of it. */
+.feed-card .scene-art {
+  aspect-ratio: 9 / 4;
+}
+
+.feed-head {
+  gap: 12px;
+}
+
+.feed-detail {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .feed-title {
@@ -50,14 +98,24 @@ html:has(.feed-page) {
 .feed-line {
   margin: 0;
   display: grid;
-  gap: 4px;
+  gap: 2px;
   font-size: 1.15rem;
 }
 
+/* A word is one row: picture, word, speaker and meaning, left to right. */
 .feed-card .word-card {
   border: 0;
   box-shadow: none;
   padding: 0;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  text-align: start;
+  gap: 4px 14px;
+}
+
+.feed-card .word-card-top {
+  justify-content: flex-start;
+  gap: 12px;
 }
 
 .feed-options {
@@ -98,26 +156,22 @@ html:has(.feed-page) {
 }
 
 .feed-result {
-  margin: 0;
-  min-height: 1.4em;
   font-weight: 600;
 }
 
-/* "Why this?": one quiet line under a card, opened on tap. */
-.feed-why summary {
-  padding: 12px 0;
-  line-height: 1.5;
-  cursor: pointer;
-  font-size: 0.8rem;
-  color: var(--c-link);
-}
+/* Wider screens: a scene sits beside its title and line, not above them. */
+@media (min-width: 640px) {
+  .feed-card:has(> .scene-art) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+  }
 
-.feed-why summary:focus-visible {
-  outline: 3px solid var(--c-link);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
+  .feed-card > .scene-art {
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
 
-.feed-why p {
-  margin: 0;
+  .feed-card:has(> .scene-art) > :not(.scene-art) {
+    grid-column: 2;
+  }
 }

@@ -113,7 +113,7 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
       </PageHeader>
 
       <div className="story-hero" aria-hidden="true">
-        <WordPicture word={{ word: story.picture, gloss: story.title }} size={96} />
+        <WordPicture word={{ word: story.picture, gloss: story.title }} size={72} />
       </div>
 
       <div className="story-bar panel">
@@ -141,15 +141,6 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
             {t.readAll}
           </button>
         )}
-        <span className="row tight">
-          <span className="mono-label">{t.speed}</span>
-          <Pills
-            label={t.speed}
-            value={speed}
-            options={SPEEDS.map((value) => ({ value, label: `${String(value)}×` }))}
-            onChange={setSpeed}
-          />
-        </span>
         <button
           type="button"
           className="pill"
@@ -160,6 +151,15 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
         >
           {t.translations}
         </button>
+        <span className="row tight">
+          <span className="mono-label">{t.speed}</span>
+          <Pills
+            label={t.speed}
+            value={speed}
+            options={SPEEDS.map((value) => ({ value, label: `${String(value)}×` }))}
+            onChange={setSpeed}
+          />
+        </span>
       </div>
       {!canSpeak && <p className="muted small">{t.noVoice}</p>}
 

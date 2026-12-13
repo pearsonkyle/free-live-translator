@@ -521,6 +521,12 @@ h2.section,
   gap: 10px;
 }
 
+/* A page's or stack's gap spaces its paragraphs; their own margins only doubled it. */
+.page > p,
+.stack > p {
+  margin-block: 0;
+}
+
 .grid-2,
 .grid-3,
 .grid-4 {

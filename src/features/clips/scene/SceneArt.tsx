@@ -137,6 +137,7 @@ export function SceneArt({
   live,
   still = false,
   style,
+  fill = false,
 }: {
   scene: SceneId;
   speakers: readonly Speaker[];
@@ -150,6 +151,8 @@ export function SceneArt({
   still?: boolean;
   /** The look; without one, the learner's choice in Settings. */
   style?: Settings['sceneStyle'] | undefined;
+  /** Fill a box of another shape (set in CSS), trimming the edges, instead of fitting in it. */
+  fill?: boolean;
 }): JSX.Element {
   const chosen = useSettings((settings) => settings.sceneStyle);
   const drawn = style ?? chosen;
@@ -163,6 +166,7 @@ export function SceneArt({
     <svg
       className={`scene-art ${drawn} scene-${scene}${still ? ' still' : live?.playing ? ' playing' : ''}`}
       viewBox={`0 0 ${String(WIDTH)} ${String(HEIGHT)}`}
+      {...(fill ? { preserveAspectRatio: 'xMidYMid slice' } : {})}
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
       <defs>

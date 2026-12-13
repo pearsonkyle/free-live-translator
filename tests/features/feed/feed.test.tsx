@@ -128,7 +128,23 @@ describe('the For you page', () => {
     ).toBeGreaterThan(0);
     expect(screen.getAllByText(/Something you do less often/).length).toBeGreaterThan(0);
     // Every card says why it is there, apart from the review and My words nudges (none here).
-    expect(screen.getAllByText('Why this?').length).toBe(screen.getAllByRole('article').length);
+    const why = screen.getAllByRole('button', { name: 'Why this?' });
+    expect(why.length).toBe(screen.getAllByRole('article').length);
+  });
+
+  it("keeps the reason behind a ? on the same row as the card's button", async () => {
+    renderApp('/feed');
+    const start = await screen.findByRole('link', { name: 'Start' });
+    const card = start.closest('article') as HTMLElement;
+    const why = within(card).getByRole('button', { name: 'Why this?' });
+    expect(why.textContent).toBe('?');
+    expect(why.parentElement).toBe(start.parentElement);
+    const reason = document.getElementById(why.getAttribute('aria-controls') ?? '');
+    expect(reason?.hidden).toBe(true);
+    fireEvent.click(why);
+    expect(why.getAttribute('aria-expanded')).toBe('true');
+    expect(reason?.hidden).toBe(false);
+    expect(reason?.textContent).toMatch(/next lesson/i);
   });
 
   it('follows the Cantonese track', async () => {

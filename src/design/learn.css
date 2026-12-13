@@ -988,7 +988,7 @@ h2.prompt-word {
 .story-hero {
   display: grid;
   place-items: center;
-  padding: 12px;
+  padding: 6px;
   background: var(--c-paper);
   border-radius: var(--radius);
 }
