@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useSettings } from '../../../src/app/settings';
 import type { CourseWord, Exercise, LessonLang } from '../../../src/content/course';
 import { START_KEY } from '../../../src/data/lessons';
@@ -325,6 +325,57 @@ describe('stories', () => {
         best: 100,
       });
     });
+  });
+});
+
+describe('story speed', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('plays a line, and the whole story, at the chosen speed', async () => {
+    const user = userEvent.setup();
+    const spoken: { text: string; rate: number }[] = [];
+    class FakeUtterance {
+      voice: SpeechSynthesisVoice | null = null;
+      lang = '';
+      rate = 1;
+      onstart: (() => void) | null = null;
+      onend: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor(public text: string) {}
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
+    // A tap wakes the audio output, which the page does before speaking.
+    vi.stubGlobal(
+      'AudioContext',
+      class {
+        state = 'running';
+        resume = (): Promise<void> => Promise.resolve();
+      },
+    );
+    vi.stubGlobal('speechSynthesis', {
+      getVoices: () => [
+        { lang: 'zh-CN', localService: true, name: 'Ting', default: false, voiceURI: 'ting' },
+      ],
+      speak: (utterance: FakeUtterance) => spoken.push(utterance),
+      cancel: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    });
+    const story = findStory(COURSE, 'hsk1-hello');
+    if (!story) {
+      throw new Error('no story');
+    }
+    renderApp(`/learn/story/${story.id}`);
+    const speeds = await screen.findByRole('group', { name: 'Speed' });
+    await user.click(within(speeds).getByRole('button', { name: '0.75×' }));
+    await user.click(screen.getByRole('button', { name: /^Play line 1/ }));
+    expect(spoken.at(-1)).toMatchObject({ rate: 0.75 });
+
+    await user.click(within(speeds).getByRole('button', { name: '1.25×' }));
+    await user.click(screen.getByRole('button', { name: 'Read aloud' }));
+    expect(spoken.at(-1)).toMatchObject({ rate: 1.25 });
   });
 });
 

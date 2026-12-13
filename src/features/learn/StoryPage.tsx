@@ -170,7 +170,12 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
             className={playing && i === current ? 'story-line reading' : 'story-line'}
             aria-current={playing && i === current ? 'true' : undefined}
           >
-            <SpeakButton text={lesson.display(line.zh)} lesson={lesson} label={t.playLine(i + 1)} />
+            <SpeakButton
+              text={lesson.display(line.zh)}
+              lesson={lesson}
+              label={t.playLine(i + 1)}
+              rate={speed}
+            />
             <span className="stack tight">
               <ChineseLine text={line.zh} lesson={lesson} source={source} translation={line.en} />
               {translations && <span className="muted">{line.en}</span>}
