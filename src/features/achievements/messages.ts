@@ -8,6 +8,7 @@ export interface AchievementMessages {
   lead: string;
   groups: Record<AchievementGroup, string>;
   earnedCount: (earned: number, total: number) => string;
+  later: (count: number) => string;
   earned: string;
   notYet: string;
   levels: Record<string, string>;
@@ -29,6 +30,7 @@ export interface AchievementMessages {
   go: string;
   newTitle: string;
   newDetail: (names: string) => string;
+  andMore: (shown: string, more: number, total: number) => string;
   look: string;
   dismiss: string;
   meTileDetail: (earned: number, total: number) => string;
@@ -46,6 +48,7 @@ const en: AchievementMessages = {
     habits: 'Days of study',
   },
   earnedCount: (earned, total) => `${String(earned)} of ${String(total)} earned`,
+  later: (count) => `${String(count)} more after these`,
   earned: 'Earned',
   notYet: 'Not earned yet',
   levels: {
@@ -78,6 +81,7 @@ const en: AchievementMessages = {
   go: 'Go there',
   newTitle: 'New achievement',
   newDetail: (names) => `You earned: ${names}.`,
+  andMore: (shown, more) => `${shown} and ${String(more)} more`,
   look: 'See all',
   dismiss: 'OK',
   meTileDetail: (earned, total) => `${String(earned)} of ${String(total)} earned`,
@@ -91,6 +95,7 @@ const zhHans: AchievementMessages = {
   lead: '学习过程中自然达成的里程碑。不会失去，没有随机，只在你完成某件事时出现。',
   groups: { course: '课程', words: '词和汉字', skills: '技能', habits: '学习天数' },
   earnedCount: (earned, total) => `已获得 ${String(earned)} / ${String(total)}`,
+  later: (count) => `之后还有 ${String(count)} 个`,
   earned: '已获得',
   notYet: '还没获得',
   levels: { foundations: '入门', hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', cantonese: '粤语' },
@@ -112,6 +117,7 @@ const zhHans: AchievementMessages = {
   go: '去完成',
   newTitle: '新成就',
   newDetail: (names) => `你获得了：${names}。`,
+  andMore: (shown, _more, total) => `${shown}等 ${String(total)} 项`,
   look: '查看全部',
   dismiss: '好',
   meTileDetail: (earned, total) => `已获得 ${String(earned)} / ${String(total)}`,
@@ -125,6 +131,7 @@ const zhHant: AchievementMessages = {
   lead: '學習過程中自然達成的里程碑。不會失去，沒有隨機，只在你完成某件事時出現。',
   groups: { course: '課程', words: '詞和漢字', skills: '技能', habits: '學習天數' },
   earnedCount: (earned, total) => `已獲得 ${String(earned)} / ${String(total)}`,
+  later: (count) => `之後還有 ${String(count)} 個`,
   earned: '已獲得',
   notYet: '還沒獲得',
   levels: { foundations: '入門', hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', cantonese: '粵語' },
@@ -147,6 +154,7 @@ const zhHant: AchievementMessages = {
   go: '去完成',
   newTitle: '新成就',
   newDetail: (names) => `你獲得了：${names}。`,
+  andMore: (shown, _more, total) => `${shown}等 ${String(total)} 項`,
   look: '查看全部',
   dismiss: '好',
   meTileDetail: (earned, total) => `已獲得 ${String(earned)} / ${String(total)}`,

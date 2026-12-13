@@ -5,7 +5,7 @@ import { type ToolName, useAiMessages } from '../../ai/messages';
 import { releaseBrowserEngine } from '../../ai/providers';
 import { TOOL_SPECS } from '../../ai/toolspec';
 import { useShellMessages } from '../../app/shellMessages';
-import { PageHeader, PillField, Section, Toggle } from '../../design/controls';
+import { PageHeader, PillField, Pills, Section, Toggle } from '../../design/controls';
 import { BrowserSetup } from './BrowserSetup';
 import { ServerSetup } from './ServerSetup';
 import './ai.css';
@@ -58,21 +58,24 @@ export default function AiSettingsPage(): JSX.Element {
       <PageHeader title={t.title} lead={t.lead} />
       <div className="split-main">
         <Section title={t.where}>
-          <PillField
-            label={t.where}
-            detail={t.providerDetails[ai.provider]}
-            value={ai.provider}
-            options={(['off', 'server', 'browser'] as const).map((value) => ({
-              value,
-              label: t.providers[value],
-            }))}
-            onChange={(provider) => {
-              if (provider !== 'browser') {
-                void releaseBrowserEngine();
-              }
-              ai.update({ provider });
-            }}
-          />
+          {/* The section title names these choices; saying it again above them is noise. */}
+          <div className="field">
+            <span className="muted small">{t.providerDetails[ai.provider]}</span>
+            <Pills
+              label={t.where}
+              value={ai.provider}
+              options={(['off', 'server', 'browser'] as const).map((value) => ({
+                value,
+                label: t.providers[value],
+              }))}
+              onChange={(provider) => {
+                if (provider !== 'browser') {
+                  void releaseBrowserEngine();
+                }
+                ai.update({ provider });
+              }}
+            />
+          </div>
         </Section>
         {ai.provider === 'server' && <ServerSetup />}
         {ai.provider === 'browser' && <BrowserSetup />}

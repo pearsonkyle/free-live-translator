@@ -718,14 +718,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tomorrow-value {
-  margin: 0;
-  font-size: clamp(2rem, 1.6rem + 1.5vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
 .formula {
   margin: 0;
   padding: 8px 12px;
@@ -756,14 +748,14 @@
   list-style: none;
 }
 
-.kept-list li {
+.kept-list > li {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 4px;
   padding: 8px 0;
   border-bottom: 1px solid var(--c-line);
 }
 
-.kept-list li:first-child {
+.kept-list > li:first-child {
   padding-top: 0;
 }

@@ -80,6 +80,7 @@ export interface HabitsMessages {
     title: string;
     detail: string;
     rows: [string, string, string][];
+    deleteWith: (how: string) => string;
   };
   clear: { button: string; confirm: string; done: string };
 }
@@ -204,6 +205,7 @@ const en: HabitsMessages = {
     title: 'What the app keeps',
     detail:
       'All of it is in this browser. A backup file, made only when you ask, is the one way out.',
+    deleteWith: (how) => `To delete: ${how}`,
     rows: [
       [
         'Review cards and your answers',
@@ -348,6 +350,7 @@ const zhHans: HabitsMessages = {
   kept: {
     title: '应用保存了什么',
     detail: '全部都在这个浏览器里。只有你要求时生成的备份文件才会带出去。',
+    deleteWith: (how) => `删除方法：${how}`,
     rows: [
       ['复习卡片和你的作答', '这个浏览器（IndexedDB）', '在浏览器中清除网站数据'],
       ['学习天数和时长', '这个浏览器（IndexedDB）', '在浏览器中清除网站数据'],
@@ -480,6 +483,7 @@ const zhHant: HabitsMessages = {
   kept: {
     title: '應用儲存了甚麼',
     detail: '全部都在這個瀏覽器裡。只有你要求時產生的備份檔案才會帶出去。',
+    deleteWith: (how) => `刪除方法：${how}`,
     rows: [
       ['溫習卡和你的作答', '這個瀏覽器（IndexedDB）', '在瀏覽器中清除網站資料'],
       ['學習日數和時間', '這個瀏覽器（IndexedDB）', '在瀏覽器中清除網站資料'],

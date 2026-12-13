@@ -1,4 +1,4 @@
-/* For you: one card at a time, snapping gently into place. */
+/* For you: a list of cards that snap gently into place. */
 
 html:has(.feed-page) {
   scroll-snap-type: y proximity;
@@ -23,11 +23,11 @@ html:has(.feed-page) {
   gap: 18px;
 }
 
+/* Each card is as tall as what it holds: a fixed height left most cards half empty. */
 .feed-card {
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: 12px;
-  min-height: min(56dvh, 520px);
   scroll-snap-align: start;
   scroll-margin-top: 12px;
 }

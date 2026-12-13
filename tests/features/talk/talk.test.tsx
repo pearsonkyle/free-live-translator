@@ -122,6 +122,19 @@ describe('the Talk list', () => {
     expect(screen.getByText(/no Chinese voice on this device/)).toBeInTheDocument();
   });
 
+  it('groups conversations by level, with the level still to do open', async () => {
+    render(<TalkAt path="/talk" deps={speakDeps()} voice={fakeVoice()} />);
+    expect(screen.getByRole('link', { name: /自我介绍/ })).toBeInTheDocument();
+    expect(screen.getByText('8 conversations · 0 done')).toBeInTheDocument();
+    // HSK 2 is one line until opened.
+    expect(screen.queryByRole('link', { name: /今天真冷/ })).toBeNull();
+    fireEvent.click(screen.getByText('HSK 2', { selector: '.level-name' }));
+    expect(await screen.findByRole('link', { name: /今天真冷/ })).toHaveAttribute(
+      'href',
+      '/talk/weather-chat',
+    );
+  });
+
   it('lists Cantonese conversations on the Cantonese track', () => {
     useSettings.getState().update({ track: 'cantonese' });
     render(<TalkAt path="/talk" deps={speakDeps()} voice={fakeVoice()} />);

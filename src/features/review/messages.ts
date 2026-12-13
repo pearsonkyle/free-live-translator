@@ -111,6 +111,7 @@ export interface ReviewMessages {
     hskDetail: string;
     hskLevel: (level: number) => string;
     hskKnown: (known: number, total: number) => string;
+    deckKnown: (known: number, total: number) => string;
     showTable: string;
     date: string;
     xp: string;
@@ -315,6 +316,7 @@ const EN: ReviewMessages = {
     hskDetail: 'Share of each HSK 3.0 level whose reading card you have learned.',
     hskLevel: (level) => (level === 7 ? 'HSK 7–9' : `HSK ${String(level)}`),
     hskKnown: (known, total) => `${String(known)} of ${String(total)}`,
+    deckKnown: (known, total) => `${String(known)} of ${String(total)} known`,
     showTable: 'Show as a table',
     date: 'Date',
     xp: 'XP',
@@ -518,6 +520,7 @@ const ZH_HANS: ReviewMessages = {
     hskDetail: '每个 HSK 3.0 等级中，你已学会认读卡的比例。',
     hskLevel: (level) => (level === 7 ? 'HSK 七至九级' : `HSK ${String(level)} 级`),
     hskKnown: (known, total) => `${String(known)} / ${String(total)}`,
+    deckKnown: (known, total) => `已掌握 ${String(known)} / ${String(total)}`,
     showTable: '以表格显示',
     date: '日期',
     xp: 'XP',
@@ -715,6 +718,7 @@ const ZH_HANT: ReviewMessages = {
     hskDetail: '每個 HSK 3.0 等級中，你已學會認讀卡的比例。',
     hskLevel: (level) => (level === 7 ? 'HSK 七至九級' : `HSK ${String(level)} 級`),
     hskKnown: (known, total) => `${String(known)} / ${String(total)}`,
+    deckKnown: (known, total) => `已掌握 ${String(known)} / ${String(total)}`,
     showTable: '以表格顯示',
     date: '日期',
     xp: 'XP',

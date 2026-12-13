@@ -70,6 +70,11 @@ export function Dashboard(): JSX.Element {
     return levels.filter((row) => row.total > 0 && row.level <= furthest);
   }, [dictionary, summary]);
 
+  // Levels with no deck above (HSK 4 and up) keep their own meters.
+  const beyondDecks = hsk.filter(
+    (row) => !decks.some((health) => health.id === `hsk${String(row.level)}`),
+  );
+
   if (!summary) {
     return (
       <section className="stack" aria-label={t.progress.title}>
@@ -191,16 +196,32 @@ export function Dashboard(): JSX.Element {
             <ul className="deck-list">
               {decks.map((health) => {
                 const name = t.decks.names[health.id] ?? health.id;
+                // An HSK deck says how many of its words are known, so the level is shown once.
+                const known = hsk.find((row) => `hsk${String(row.level)}` === health.id);
                 return (
                   <li key={health.id} className="deck-row flush-row">
                     <span className="row tight">
                       <span className="field-label">{name}</span>
                       <span className="spacer" />
-                      <span className="muted small">
-                        {health.notStarted > 0
-                          ? t.decks.notStarted(health.notStarted, health.total)
-                          : t.decks.words(health.total)}
-                      </span>
+                      {known ? (
+                        <span
+                          className="muted small"
+                          role="meter"
+                          aria-label={t.progress.hskLevel(known.level)}
+                          aria-valuemin={0}
+                          aria-valuemax={known.total}
+                          aria-valuenow={known.known}
+                          aria-valuetext={t.progress.deckKnown(known.known, known.total)}
+                        >
+                          {t.progress.deckKnown(known.known, known.total)}
+                        </span>
+                      ) : (
+                        <span className="muted small">
+                          {health.notStarted > 0
+                            ? t.decks.notStarted(health.notStarted, health.total)
+                            : t.decks.words(health.total)}
+                        </span>
+                      )}
                     </span>
                     <StackBar
                       segments={healthSegments(health, t.decks)}
@@ -233,12 +254,12 @@ export function Dashboard(): JSX.Element {
           </div>
         )}
 
-        {hsk.length > 0 && (
+        {beyondDecks.length > 0 && (
           <div className="stack tight">
             <span className="mono-label">{t.progress.hsk}</span>
             <span className="muted small">{t.progress.hskDetail}</span>
             <ul className="hsk-meters">
-              {hsk.map((row) => {
+              {beyondDecks.map((row) => {
                 const share = row.total === 0 ? 0 : row.known / row.total;
                 return (
                   <li key={row.level}>

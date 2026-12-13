@@ -31,14 +31,14 @@ function LinkRow({
 }: {
   to: string;
   title: string;
-  detail: string;
+  detail?: string | undefined;
 }): JSX.Element {
   return (
     <li>
       <Link className="link-row" to={to}>
         <span className="stack tight">
           <span className="field-label">{title}</span>
-          <span className="muted small">{detail}</span>
+          {detail !== undefined && <span className="muted small">{detail}</span>}
         </span>
         <ChevronIcon />
       </Link>
@@ -83,14 +83,8 @@ function StoryRow({ story, done }: { story: Story; done: boolean }): JSX.Element
               {story.zh}
             </span>
           </span>
-          <span className="muted small">
-            {story.lang === 'zh-HK'
-              ? t.levels['cantonese']
-              : story.level === 0
-                ? t.levels['foundations']
-                : `HSK ${String(story.level)}`}
-            {done ? ` · ${t.done}` : ''}
-          </span>
+          {/* The level is the heading of the group this row sits in. */}
+          {done && <span className="muted small">{t.done}</span>}
         </span>
         <ChevronIcon />
       </Link>
@@ -149,8 +143,8 @@ function Course(): JSX.Element {
   const groups = storyGroups(stories);
   const tests = units.flatMap((unit) => testsAfter(COURSE, unit.id));
   const started = progress.done.size > 0;
-  const testDetail = (row: ProgressRow | undefined): string =>
-    row ? t.best(row.best ?? 0) : t.readinessDetail;
+  const testDetail = (row: ProgressRow | undefined): string | undefined =>
+    row ? t.best(row.best ?? 0) : undefined;
   const CourseView = settings.experience === 'classic' ? Contents : PathMap;
 
   return (
@@ -206,6 +200,7 @@ function Course(): JSX.Element {
           <h2 className="section-title" id="learn-level">
             {t.testTitle}
           </h2>
+          <p className="muted small">{t.readinessDetail}</p>
           <ul className="link-list panel flush">
             {tests.map((test) => (
               <LinkRow

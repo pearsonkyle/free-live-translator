@@ -64,6 +64,17 @@ describe('the achievements shelf', () => {
     expect(screen.getByText(/no notifications and no leaderboards/)).toBeInTheDocument();
   });
 
+  it('shows the next step of each ladder and folds the steps after it', async () => {
+    renderAt('/me/achievements');
+    const next = await screen.findByText('10 words');
+    expect(next.closest('details')).toBeNull();
+    for (const later of ['50 words', '1,000 words', 'Ten days of study']) {
+      expect(screen.getByText(later).closest('details')).not.toBeNull();
+    }
+    expect(screen.getByText('Three days of study').closest('details')).toBeNull();
+    expect(screen.getByText('5 more after these')).toBeInTheDocument();
+  });
+
   it('points out a new one once, then lets it be', async () => {
     await fixtures.database.meta.put({ key: SEEN_KEY, value: [], updatedAt: 1 });
     await finishFirstUnit();
