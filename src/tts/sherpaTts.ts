@@ -1,4 +1,5 @@
 import type { BundledFile } from './manifest';
+import { timeStretch } from './stretch';
 import type { VitsConfig } from './voices';
 
 /** Verified source text and binary of the sherpa-onnx text to speech build. */
@@ -172,7 +173,14 @@ export async function loadTtsVoice(
   }
   return {
     sampleRate: tts.sampleRate,
-    generate: (text, speed) => tts.generate({ text, sid: 0, speed }),
+    // The voice speaks at its own pace; the clip is then stretched to the speed.
+    generate: (text, speed) => {
+      const speech = tts.generate({ text, sid: 0, speed: 1 });
+      return {
+        samples: timeStretch(speech.samples, speech.sampleRate, speed),
+        sampleRate: speech.sampleRate,
+      };
+    },
     heapBytes: () => module.HEAPU8?.length ?? 0,
     free: () => {
       tts.free();

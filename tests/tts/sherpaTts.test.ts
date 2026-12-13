@@ -80,6 +80,8 @@ describe('loadTtsVoice', () => {
     expect(g.__ttsModule.paths).toContain('voices/en-ryan/espeak-ng-data/lang/gmw');
     expect(voice.sampleRate).toBe(22050);
     expect(voice.generate('hello', 1).samples).toHaveLength(5);
+    // Other speeds stretch the clip rather than lean on the voice's own speed.
+    expect(voice.generate('helloworld', 0.5).samples).toHaveLength(20);
     expect(voice.heapBytes()).toBe(64);
     voice.free();
     expect(g.__ttsFreed).toBe(true);

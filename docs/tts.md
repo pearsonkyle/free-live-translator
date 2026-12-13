@@ -39,6 +39,13 @@ downloaded on first load. The first voice also fetches the 11 MB voice engine
   while the app talks.
 - **Read my Chinese aloud** (off by default) reads the Chinese for your
   English as soon as it appears. Each line also has a speaker button.
+- **Slower and faster speech.** The voices' own speed setting hardly changes
+  them: Huayan asked for half speed is only about 1.3 times longer. So a voice
+  speaks at its natural pace and the clip is then time-stretched to the speed
+  asked for, keeping its pitch (`src/tts/stretch.ts`, overlap-add with a short
+  search so the waves line up). A story line that takes 1.9 s at 1× takes
+  2.5 s at 0.75× and 1.6 s at 1.25×. Stretching a 4 s clip takes a few
+  milliseconds. System voices use the browser's own speech rate.
 
 ## How the voices were chosen
 
