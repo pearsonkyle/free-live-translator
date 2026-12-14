@@ -90,8 +90,11 @@ describe('feed taste', () => {
 });
 
 describe('the personalised feed', () => {
-  it('shows more of what is finished, still explores, and says why', () => {
+  it('shows more of what is finished, and still explores', () => {
     const taste = feedTaste(clipLover(), NOW);
+    if (!taste) {
+      throw new Error('no taste');
+    }
     const usual = feedItems(SOURCE, 4);
     const leaning = feedItems({ ...SOURCE, taste }, 4);
     const count = (items: typeof usual, kind: string): number =>
@@ -102,15 +105,13 @@ describe('the personalised feed', () => {
       new Set(['clip', 'word', 'lookalike', 'story']),
     );
 
-    const whys = leaning.flatMap((item) => ('why' in item ? [item.why] : []));
-    // At least 15 % of every page goes to what is done least.
-    expect(whys.filter((why) => why === 'explore').length).toBeGreaterThanOrEqual(
-      Math.ceil(0.15 * leaning.length),
-    );
-    expect(
-      leaning.some((item) => item.kind === 'clip' && 'why' in item && item.why === 'liked'),
-    ).toBe(true);
-    expect(usual.every((item) => !('why' in item) || item.why === 'mix')).toBe(true);
+    // Places 5 and 10 of every page (20 %) go to the two kinds done least.
+    const least: string[] = [...FEED_SLOTS]
+      .sort((a, b) => taste[a].share - taste[b].share)
+      .slice(0, 2);
+    const explored = leaning.filter((item) => /:(4|9)$/.test(item.key));
+    expect(explored).toHaveLength(2 * 4);
+    expect(explored.every((item) => least.includes(item.kind))).toBe(true);
     // Still the same all day.
     expect(feedItems({ ...SOURCE, taste }, 4)).toEqual(leaning);
   });

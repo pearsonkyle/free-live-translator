@@ -53,26 +53,6 @@ html:has(.feed-page) {
   color: var(--c-soft);
 }
 
-/* "Why this?" as a round "?" beside the main button. */
-.feed-why-btn {
-  flex: none;
-  inline-size: 44px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 1.05rem;
-  box-shadow: none;
-}
-
-.feed-why-btn[aria-expanded='true'] {
-  background: var(--c-ink);
-  color: var(--c-surface);
-  border-color: var(--c-ink);
-}
-
-.feed-why-text {
-  margin: 0;
-}
-
 /* A scene is cut to a wide strip in the feed; the clip itself shows all of it. */
 .feed-card .scene-art {
   aspect-ratio: 9 / 4;
@@ -102,20 +82,37 @@ html:has(.feed-page) {
   font-size: 1.15rem;
 }
 
-/* A word is one row: picture, word, speaker and meaning, left to right. */
-.feed-card .word-card {
-  border: 0;
-  box-shadow: none;
-  padding: 0;
-  flex-flow: row wrap;
-  justify-content: flex-start;
-  text-align: start;
-  gap: 4px 14px;
+/*
+ * A word: its picture, the word with its reading above, the meaning, and the
+ * sound button on the right, above Save. A meaning too long to fit beside the
+ * word wraps to the next line, under the picture; the sound button stays
+ * centred on the first line.
+ */
+.feed-word {
+  /* As tall as the word with its reading (see .lesson-word), and at least the picture. */
+  --feed-word-row: max(64px, calc(2.6rem * var(--hanzi-scale) * 1.54));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
 }
 
-.feed-card .word-card-top {
-  justify-content: flex-start;
-  gap: 12px;
+.feed-word-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-width: 0;
+  min-height: var(--feed-word-row);
+}
+
+.feed-word-gloss {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.feed-word > .speak-btn {
+  margin-block-start: calc((var(--feed-word-row) - 44px) / 2);
 }
 
 .feed-options {

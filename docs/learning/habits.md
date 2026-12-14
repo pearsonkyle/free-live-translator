@@ -87,9 +87,8 @@ the pages.
   words, as before.
 - **Same all day.** The order is seeded by the day and the lean uses activity before today, so
   coming back from a lesson does not reshuffle the feed.
-- **Why this?** Every card has a line that opens on tap: "In the last 30 days you finished 6 of
-  the 7 clips and Talk scenes you opened…", "Something you do less often…", "Part of the usual
-  mix…" or "The next lesson in the course."
+- **No reason on each card.** Cards used to have a "Why this?" button. It was taken out: for a
+  new learner every card gave the same reason, so it added a button and told them nothing.
 
 ## Me and Settings
 

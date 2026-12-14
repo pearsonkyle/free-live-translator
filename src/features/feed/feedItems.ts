@@ -1,10 +1,4 @@
-import {
-  FEED_SLOTS,
-  LIKED_LEAN,
-  weightedOrder,
-  type FeedSlot,
-  type Taste,
-} from '../../engines/feed/taste';
+import { FEED_SLOTS, weightedOrder, type FeedSlot, type Taste } from '../../engines/feed/taste';
 import { shuffled } from '../../engines/lesson/random';
 
 /**
@@ -17,20 +11,11 @@ import { shuffled } from '../../engines/lesson/random';
  * page go to what they do least.
  */
 
-/** Why a card is in the feed, for its "Why this?" line. */
-export type FeedWhy = 'mix' | 'liked' | 'explore';
-
 export type FeedItem =
-  | { kind: 'clip'; key: string; id: string; why: FeedWhy }
-  | { kind: 'word'; key: string; id: string; why: FeedWhy }
-  | {
-      kind: 'lookalike';
-      key: string;
-      answer: string;
-      options: readonly string[];
-      why: FeedWhy;
-    }
-  | { kind: 'story'; key: string; id: string; why: FeedWhy }
+  | { kind: 'clip'; key: string; id: string }
+  | { kind: 'word'; key: string; id: string }
+  | { kind: 'lookalike'; key: string; answer: string; options: readonly string[] }
+  | { kind: 'story'; key: string; id: string }
   | { kind: 'review'; key: string; count: number }
   | { kind: 'next'; key: string; lesson: string }
   | { kind: 'inbox'; key: string; count: number };
@@ -86,32 +71,26 @@ function nth<T>(list: readonly T[], n: number, seed: string): T | undefined {
   return shuffled(list, `${seed}:${String(round)}`)[n % list.length];
 }
 
-function pick(
-  source: FeedSource,
-  slot: Slot,
-  n: number,
-  key: string,
-  why: FeedWhy,
-): FeedItem | null {
+function pick(source: FeedSource, slot: Slot, n: number, key: string): FeedItem | null {
   const seed = `${source.seed}:${slot}`;
   switch (slot) {
     case 'clip': {
       const id = nth(source.clips, n, seed);
-      return id === undefined ? null : { kind: 'clip', key, id, why };
+      return id === undefined ? null : { kind: 'clip', key, id };
     }
     case 'word': {
       const id = nth(source.words, n, seed);
-      return id === undefined ? null : { kind: 'word', key, id, why };
+      return id === undefined ? null : { kind: 'word', key, id };
     }
     case 'story': {
       const id = nth(source.stories, n, seed);
-      return id === undefined ? null : { kind: 'story', key, id, why };
+      return id === undefined ? null : { kind: 'story', key, id };
     }
     case 'lookalike': {
       const quiz = nth(source.lookalikes, n, seed);
       return quiz === undefined
         ? null
-        : { kind: 'lookalike', key, answer: quiz.answer, options: quiz.options, why };
+        : { kind: 'lookalike', key, answer: quiz.answer, options: quiz.options };
     }
   }
 }
@@ -126,11 +105,10 @@ function hasContent(source: FeedSource, slot: Slot): boolean {
   return lists[slot].length > 0;
 }
 
-/** The kind and the reason for every place in the first `pages` pages. */
-function plan(source: FeedSource, pages: number): { slot: Slot; why: FeedWhy }[] {
+/** The kind of every place in the first `pages` pages. */
+function plan(source: FeedSource, pages: number): Slot[] {
   const taste = source.taste;
-  const usual = (): { slot: Slot; why: FeedWhy }[] =>
-    Array.from({ length: pages }, () => PAGE.map((slot) => ({ slot, why: 'mix' as const }))).flat();
+  const usual = (): Slot[] => Array.from({ length: pages }, () => PAGE).flat();
   if (!taste) {
     return usual();
   }
@@ -144,20 +122,18 @@ function plan(source: FeedSource, pages: number): { slot: Slot; why: FeedWhy }[]
   const chosen = PAGE_SIZE - EXPLORE_AT.size;
   let state = new Map<Slot, number>();
   let explored = 0;
-  const out: { slot: Slot; why: FeedWhy }[] = [];
+  const out: Slot[] = [];
   for (let page = 0; page < pages; page++) {
     const next = weightedOrder(shares, chosen, state);
     state = next.state;
     let k = 0;
     for (let i = 0; i < PAGE_SIZE; i++) {
       if (EXPLORE_AT.has(i)) {
-        const slot = least[explored % Math.min(2, least.length)] ?? 'word';
+        out.push(least[explored % Math.min(2, least.length)] ?? 'word');
         explored += 1;
-        out.push({ slot, why: 'explore' });
       } else {
-        const slot = next.order[k] ?? 'word';
+        out.push(next.order[k] ?? 'word');
         k += 1;
-        out.push({ slot, why: taste[slot].lean >= LIKED_LEAN ? 'liked' : 'mix' });
       }
     }
   }
@@ -168,14 +144,14 @@ function plan(source: FeedSource, pages: number): { slot: Slot; why: FeedWhy }[]
 export function feedItems(source: FeedSource, pages: number): FeedItem[] {
   const out: FeedItem[] = [];
   const counts = new Map<Slot, number>();
-  for (const [index, { slot, why }] of plan(source, pages).entries()) {
+  for (const [index, slot] of plan(source, pages).entries()) {
     const page = Math.floor(index / PAGE_SIZE);
     const i = index % PAGE_SIZE;
     const key = `${String(page)}:${String(i)}`;
     const n = counts.get(slot) ?? 0;
     counts.set(slot, n + 1);
     // A slot with nothing to show falls back to a word, then to nothing.
-    const item = pick(source, slot, n, key, why) ?? pick(source, 'word', n + 1000, key, 'mix');
+    const item = pick(source, slot, n, key) ?? pick(source, 'word', n + 1000, key);
     if (item) {
       out.push(item);
     }
