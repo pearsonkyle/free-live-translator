@@ -158,7 +158,8 @@ export function readingTones(reading: string): number[] {
 /**
  * The tones a Mandarin word is said with: third-tone sandhi, and 不 and 一,
  * which change with the tone after them (不是 bú shì, 一个 yí gè, 一起 yì qǐ).
- * 一 keeps its first tone at the end of a word and after 第 (第一).
+ * 一 keeps its first tone at the end of a word, after 第 (第一) and in the
+ * names of months (一月 yī yuè).
  */
 export function spokenWordTones(word: string, tones: readonly number[]): number[] {
   const chars = Array.from(word);
@@ -174,6 +175,7 @@ export function spokenWordTones(word: string, tones: readonly number[]): number[
       chars[i] === '一' &&
       tones[i] === 1 &&
       chars[i - 1] !== '第' &&
+      chars[i + 1] !== '月' &&
       next >= 1 &&
       next <= 4
     ) {

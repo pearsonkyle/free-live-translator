@@ -165,6 +165,8 @@ describe('tones', () => {
     expect(spokenWordTones('一个', [1, 4])).toEqual([2, 4]);
     expect(spokenWordTones('一起', [1, 3])).toEqual([4, 3]);
     expect(spokenWordTones('第一', [4, 1])).toEqual([4, 1]);
+    expect(spokenWordTones('一月', [1, 4])).toEqual([1, 4]);
+    expect(spokenWordTones('十一月', [2, 1, 4])).toEqual([2, 1, 4]);
     expect(spokenWordTones('统一', [3, 1])).toEqual([3, 1]);
     expect(spokenWordTones('你好', [3, 3])).toEqual([2, 3]);
     const nihao = join(

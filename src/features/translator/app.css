@@ -376,6 +376,28 @@ button.small {
   color: var(--muted);
 }
 
+/* Pinyin or Jyutping under a Chinese line: syllables of a word together, words apart. */
+.transcript .readings {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: normal;
+}
+
+.transcript .text.shown + .readings {
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.35rem);
+  margin-top: -0.2rem;
+}
+
+/* A word does not break inside; words stand a little further apart than syllables. */
+.reading-word {
+  display: inline-block;
+}
+
+.reading-word + .reading-word {
+  margin-inline-start: 0.3em;
+}
+
 .timing {
   font-size: 0.75rem;
   color: var(--muted);
@@ -429,6 +451,30 @@ button.small {
   font-size: 0.85rem;
   color: var(--muted);
   text-align: center;
+}
+
+/* The listening time and where spoken English goes, on one line when they fit. */
+.dock-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.translator button.route-chip {
+  min-height: 32px;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.translator button.route-chip:hover {
+  color: inherit;
 }
 
 .dock-hint.live {

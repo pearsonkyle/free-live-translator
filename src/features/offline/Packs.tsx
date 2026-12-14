@@ -171,6 +171,10 @@ export function PackSection({
     ],
     strokes: [o.strokesPack, o.strokesPackDetail],
     lookalikes: [o.lookalikesPack, o.lookalikesPackDetail],
+    sounds: [
+      o.soundsPack,
+      o.soundsPackDetail((manifest.packs.sounds?.clips ?? 0).toLocaleString(locale)),
+    ],
   };
 
   return (

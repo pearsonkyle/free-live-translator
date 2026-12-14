@@ -90,6 +90,67 @@ describe('character page', () => {
     ).toBeInTheDocument();
   });
 
+  it('gives each reading its own meanings, Mandarin and Cantonese bubbles and a word', async () => {
+    renderApp(`/char/${encodeURIComponent('行')}`);
+    const readings = await screen.findByRole('list', { name: 'Readings' });
+    const [walk, row, ...rest] = within(readings).getAllByRole('listitem');
+    expect(rest).toEqual([]);
+    if (!walk || !row) {
+      throw new Error('two readings expected');
+    }
+    expect(within(walk).getByText('to walk; to go; capable')).toBeInTheDocument();
+    expect(within(walk).getByRole('button', { name: /^Mandarin · Play xíng$/ })).toHaveClass(
+      'reading-chip',
+      'mandarin',
+    );
+    expect(within(walk).getByRole('button', { name: /^Cantonese · Play haang4$/ })).toHaveClass(
+      'reading-chip',
+      'cantonese',
+    );
+    expect(within(row).getByText('row; line; commercial firm')).toBeInTheDocument();
+    expect(
+      within(row).getByRole('button', { name: /^Mandarin · Play háng, said in 银行$/ }),
+    ).toBeInTheDocument();
+    expect(
+      within(row).getByRole('button', { name: /^Cantonese · Play hong4, said in 银行$/ }),
+    ).toBeInTheDocument();
+    // The other reading is said in a word, which opens like any word.
+    const user = userEvent.setup();
+    await user.click(within(row).getByRole('button', { name: /^银行/ }));
+    expect(within(await openDialog('Word')).getByText('bank')).toBeInTheDocument();
+  });
+
+  it('puts the Cantonese bubble first on the Cantonese track', async () => {
+    useSettings.getState().update({ track: 'cantonese' });
+    renderApp(`/char/${encodeURIComponent('行')}`);
+    const readings = await screen.findByRole('list', { name: 'Readings' });
+    const first = within(readings).getAllByRole('listitem')[0];
+    if (!first) {
+      throw new Error('a reading expected');
+    }
+    expect(
+      within(first)
+        .getAllByRole('button')
+        .map((button) => button.classList.contains('cantonese')),
+    ).toEqual([true, false]);
+  });
+
+  it('practises the strokes in the same square after watching them', async () => {
+    const user = userEvent.setup();
+    renderApp(`/char/${encodeURIComponent('好')}`);
+    const square = await screen.findByRole('group', { name: 'Watch or practise' });
+    expect(within(square).getByRole('button', { name: 'Watch' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+    await user.click(within(square).getByRole('button', { name: 'Trace' }));
+    expect(await screen.findByRole('button', { name: 'Clear' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument();
+    await user.click(within(square).getByRole('button', { name: 'Watch' }));
+    expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+  });
+
   it('lists characters that contain a part', async () => {
     renderApp(`/char/${encodeURIComponent('女')}`);
     const containing = await screen.findByRole('region', { name: 'Characters that contain it' });

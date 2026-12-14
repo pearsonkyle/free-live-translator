@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useSettings } from '../../../src/app/settings';
 import { db } from '../../../src/data/db';
 import { drillProgressId } from '../../../src/data/drills';
 import { CONFUSABLES } from '../../../src/engines/shapes/confusables';
@@ -106,12 +107,42 @@ describe('look-alikes on the character page', () => {
     const section = await screen.findByRole('region', { name: 'Look-alikes' });
     const links = within(section).getAllByRole('link');
     expect(links.map((link) => link.getAttribute('aria-label'))).toEqual(
-      expect.arrayContaining(['妈, 78% alike', '她, 74% alike']),
+      expect.arrayContaining(['妈, mā, mother, 78% alike', '她, tā, she, 74% alike']),
     );
     expect(section.querySelector('svg.neighbour-graph')?.querySelectorAll('line')).toHaveLength(2);
     expect(
       within(section).getByRole('link', { name: 'Practise telling them apart' }),
     ).toHaveAttribute('href', `/practice/lookalikes?char=${encodeURIComponent('好')}`);
+  });
+
+  it('shows how a held look-alike is said and what it means, without leaving', async () => {
+    useSettings.getState().update({ track: 'both' });
+    renderApp(`/char/${encodeURIComponent('好')}`);
+    const section = await screen.findByRole('region', { name: 'Look-alikes' });
+    expect(section).toHaveTextContent('Hold one to see how it is said and what it means.');
+    const mum = within(section).getByRole('link', { name: /^妈/ });
+    fireEvent.pointerDown(mum, { button: 0, clientX: 10, clientY: 10 });
+    const tip = await screen.findByRole('tooltip');
+    expect(tip).toHaveTextContent('妈');
+    expect(within(tip).getByText('mā')).toHaveClass('reading', 'mandarin');
+    expect(within(tip).getByText('maa1')).toHaveClass('reading', 'cantonese');
+    expect(within(tip).getByText('mother')).toBeInTheDocument();
+    // Letting go is not a tap: the page stays.
+    fireEvent.pointerUp(mum);
+    fireEvent.click(mum);
+    expect(screen.getByRole('heading', { level: 1, name: '好' })).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => {
+      expect(screen.queryByRole('tooltip')).toBeNull();
+    });
+    // A right click shows it too; a tap still goes to the character.
+    fireEvent.contextMenu(within(section).getByRole('link', { name: /^她/ }));
+    expect(within(await screen.findByRole('tooltip')).getByText('she')).toBeInTheDocument();
+    fireEvent.pointerDown(mum, { button: 0 });
+    fireEvent.pointerUp(mum);
+    fireEvent.click(mum);
+    expect(await screen.findByRole('heading', { level: 1, name: '妈' })).toBeInTheDocument();
+    expect(screen.queryByRole('tooltip')).toBeNull();
   });
 
   it('points to the download for characters the common set does not cover', async () => {
@@ -166,6 +197,28 @@ describe('the look-alikes drill page', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Another round' }));
     expect(await screen.findByRole('heading', { name: /^Which one means/ })).toBeInTheDocument();
+  });
+
+  it('shows a held choice without choosing it, and does not score a peeked answer', async () => {
+    renderApp(`/practice/lookalikes?char=${encodeURIComponent('好')}`);
+    await screen.findByRole('heading', { name: 'Which one means "good; well"?' });
+    expect(
+      screen.getByText('Not sure? Hold a character to see how it is said and what it means.'),
+    ).toBeInTheDocument();
+    const good = screen.getByRole('button', { name: '好' });
+    fireEvent.pointerDown(good, { button: 0 });
+    const tip = await screen.findByRole('tooltip');
+    expect(within(tip).getByText('hǎo')).toBeInTheDocument();
+    fireEvent.pointerUp(good);
+    fireEvent.click(good);
+    expect(good).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.pointerDown(good, { button: 0 });
+    fireEvent.pointerUp(good);
+    fireEvent.click(good);
+    expect(good).toHaveClass('answer-right');
+    expect(
+      screen.getByText('You peeked at this one, so it does not count as right.'),
+    ).toBeInTheDocument();
   });
 
   it('marks a wrong pick and the right one', async () => {

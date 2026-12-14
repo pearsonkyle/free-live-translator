@@ -51,7 +51,7 @@ function voiceSource(id: 'voice-zh' | 'voice-yue'): SyncSource {
   });
 }
 
-/** The dictionary, stroke order and look-alikes for every character. */
+/** Word sounds, and the dictionary, stroke order and look-alikes for every character. */
 const packsSource: SyncSource = {
   measure: async () => {
     const store = contentStore();

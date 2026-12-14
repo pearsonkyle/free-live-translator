@@ -8,6 +8,8 @@
 //   public/content/strokes/...          optional pack: stroke order for every character
 //   public/content/core/shapes.*        look-alikes and shape search, common characters
 //   public/content/lookalikes/...       optional pack: the same for every character
+//   public/content/sounds/...           optional pack: recorded word sounds, copied
+//                                       from content/sounds/zh (scripts/sounds/)
 //   public/content/licences/...         licence texts of the data sources
 //
 // Sources are pinned (commit or version + SHA-256) and cached in .cache/content.
@@ -20,6 +22,7 @@ import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildShapes, CONFUSABLES } from './shapes.mjs';
+import { fixCharacterJyutping } from './jyutping-readings.mjs';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -464,6 +467,11 @@ async function main() {
   for (const entry of entries) {
     entry.jyutping = jyutpingFor(ToJyutping, entry.traditional);
   }
+  const fixed = fixCharacterJyutping(entries, (char) => {
+    const readings = ToJyutping.getJyutpingCandidates(char)?.[0]?.[1] ?? [];
+    return Array.isArray(readings) ? readings : [readings];
+  });
+  console.log(`  ${String(fixed)} character readings take the Jyutping of their own words`);
 
   // Characters: Make Me a Hanzi, with HSK levels and Cantonese readings.
   const mmahText = await readFile(await fetchSource(SOURCES.mmah), 'utf8');
@@ -629,6 +637,9 @@ async function main() {
     await emit('lookalikes', 'shapes', 'bin', shapes.all.bin),
   ];
 
+  // Recorded word sounds: committed in content/sounds/zh, renamed by hash here.
+  const sounds = await soundsPack();
+
   // Licence texts travel with the data.
   const licenceDir = join(outDir, 'licences');
   await mkdir(licenceDir, { recursive: true });
@@ -658,6 +669,13 @@ async function main() {
       'OpenMoji pictures (core/pictures.*): Creative Commons Attribution-ShareAlike 4.0,',
       '  https://openmoji.org',
       'Cantonese readings: to-jyutping, BSD-2-Clause, https://github.com/CanCLID/to-jyutping',
+      'Word sounds (sounds/): recorded with the Matcha-TTS Baker voice of sherpa-onnx',
+      '  (matcha-icefall-zh-baker, Apache-2.0, https://github.com/k2-fsa/sherpa-onnx) and the',
+      '  vocos-22khz-univ vocoder. The voice learned from the Baker Chinese Standard Mandarin',
+      '  Speech Corpus (https://en.data-baker.com/datasets/freeDatasets/), which is for',
+      '  non-commercial use only; so are these recordings. The few words and syllables',
+      '  Baker says wrong were recorded with Kokoro v1.1-zh (Apache-2.0,',
+      '  https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh, sherpa-onnx kokoro-multi-lang-v1_1).',
       '',
     ].join('\n'),
   );
@@ -676,6 +694,16 @@ async function main() {
       dictionary: { size: total(packWords), words: packWords },
       strokes: { size: total(packStrokes), buckets: PACK_STROKE_BUCKETS, files: packStrokes },
       lookalikes: { size: total(packShapeFiles), files: packShapeFiles },
+      ...(sounds
+        ? {
+            sounds: {
+              size: total([sounds.index, ...sounds.files]),
+              index: sounds.index,
+              files: sounds.files,
+              clips: sounds.clips,
+            },
+          }
+        : {}),
     },
   };
   await writeFile(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 1));
@@ -698,6 +726,30 @@ async function main() {
   console.log(`Dictionary pack: ${packEntries.length} words, ${mb(total(packWords))}`);
   console.log(`Stroke pack: ${strokeChars} characters, ${mb(total(packStrokes))}`);
   console.log(`Look-alikes pack: ${shapeEntries.length} characters, ${mb(total(packShapeFiles))}`);
+  console.log(
+    sounds
+      ? `Word sounds pack: ${sounds.clips} clips, ${mb(total([sounds.index, ...sounds.files]))}`
+      : 'Word sounds pack: none (content/sounds/zh is empty)',
+  );
+}
+
+/** The word sounds pack from content/sounds/zh, or null when it is not there. */
+async function soundsPack() {
+  const dir = join(root, 'content', 'sounds', 'zh');
+  const indexPath = join(dir, 'index.json');
+  if (!existsSync(indexPath)) {
+    return null;
+  }
+  const index = JSON.parse(await readFile(indexPath, 'utf8'));
+  const files = [];
+  for (const [i, name] of index.files.entries()) {
+    files.push(await emit('sounds', `clips-${i}`, 'bin', await readFile(join(dir, name))));
+  }
+  return {
+    index: await emit('sounds', 'index', 'json', JSON.stringify(index)),
+    files,
+    clips: Object.keys(index.clips).length,
+  };
 }
 
 // Run when called as a script; tests import the helpers above without building.

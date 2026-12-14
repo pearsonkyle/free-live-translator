@@ -18,6 +18,8 @@ No account, no ads, no tracking. After the first visit it works offline.
 
 - **Learn.** A course from your very first sounds up to HSK 3: 244 short lessons
   and all 2,237 HSK 1–3 words. A year plan tells you what to do each week.
+- **Hear every word clearly.** Each HSK 1–3 word and each syllable has a
+  recording with the right tones. Play a word sound by sound, slowly.
 - **Review.** Flashcards that come back just before you forget them.
 - **Speak.** Practise tones and see your pitch as a line. Have short
   conversations (32 role-plays) by speaking or typing.
@@ -26,8 +28,8 @@ No account, no ads, no tracking. After the first visit it works offline.
   a reader for any Chinese text. You can study your own videos too.
 - **For you.** A feed of scenes, words and quick quizzes. Nothing plays by itself.
 - **Translate.** Put your phone on the table. It listens to Mandarin or
-  Cantonese and shows the English. Type English and it shows big Chinese for the
-  other person.
+  Cantonese and shows the English. Say or type English and it shows big Chinese,
+  with pinyin, for the other person.
 - **Your own AI (optional).** Connect a model on your computer, or download a
   small one to your phone. It can explain sentences, quiz you and make notes.
 
@@ -106,7 +108,13 @@ This app is built on open models and open data.
   [OpenCC](https://github.com/BYVoid/OpenCC) (Hong Kong characters) and Piper
   and VITS voices from
   [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
-  (reading aloud, see [docs/tts.md](docs/tts.md)).
+  (reading aloud, see [docs/tts.md](docs/tts.md)). The word recordings were made
+  on a computer with the Matcha Baker voice from sherpa-onnx (Apache-2.0; its
+  training data is for non-commercial use, see
+  [docs/learning/word-sounds.md](docs/learning/word-sounds.md)), and the few
+  that Baker says wrong with
+  [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)
+  (Apache-2.0).
 - **Data:** [CC-CEDICT](https://cc-cedict.org/wiki/) (CC BY-SA 4.0), the
   [HSK 3.0 list](https://github.com/ivankra/hsk30) (MIT),
   [jieba](https://github.com/fxsjy/jieba) word frequencies (MIT),

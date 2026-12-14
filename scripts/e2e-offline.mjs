@@ -239,6 +239,13 @@ try {
   if ((await page.getByText(/Stroke order for this character is in/).count()) > 0) {
     throw new Error(`No stroke order for ${RARE_CHAR}: the stroke pack was not used offline`);
   }
+  log.at('word sounds');
+  // A recorded reading is played on its own; without the pack it is said in a word.
+  await page.goto(BASE + `char/${encodeURIComponent('中')}`);
+  const zhong = page.getByRole('button', { name: /^Mandarin · Play zhòng$/ });
+  await zhong.waitFor({ timeout: 15_000 });
+  await zhong.click();
+  await page.waitForTimeout(700);
 
   // 4. With the real models: translate and read aloud with the network off.
   if (REAL_MODELS) {

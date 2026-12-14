@@ -23,6 +23,9 @@ const deps: SpikeDeps = {
   mtBaseUrl: `${import.meta.env.BASE_URL}mt/`,
   hasCachedModels: () => hasSpeechCache(globalThis.caches),
   speech: createSpeechDeps(),
+  // Its own chunk: the translator opens without the learning content code.
+  dictionary: () =>
+    import('../../content/store').then(({ contentStore }) => contentStore().dictionary()),
 };
 
 /** The translator wired to the real workers and microphone. */

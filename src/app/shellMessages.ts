@@ -142,6 +142,8 @@ export interface ShellMessages {
     strokesPackDetail: string;
     lookalikesPack: string;
     lookalikesPackDetail: string;
+    soundsPack: string;
+    soundsPackDetail: (clips: string) => string;
     download: string;
     downloading: (done: string, total: string) => string;
     partial: (stored: string, total: string) => string;
@@ -327,7 +329,8 @@ const en: ShellMessages = {
     files: (count) => (count === 1 ? '1 file' : `${String(count)} files`),
     manage: 'Download speech, translation and voices on the Translate tab.',
     packs: 'Downloads for learning',
-    packsDetail: 'Add these for lookups and stroke order beyond the everyday words.',
+    packsDetail:
+      'Add these for clear word sounds, and for lookups and stroke order beyond the everyday words.',
     dictionaryPack: 'Full dictionary',
     dictionaryPackDetail: (words) => `${words} more words from CC-CEDICT, for any text you read.`,
     strokesPack: 'Stroke order for every character',
@@ -335,6 +338,9 @@ const en: ShellMessages = {
     lookalikesPack: 'Look-alikes for every character',
     lookalikesPackDetail:
       'Characters that look alike, and search by drawing, for rare characters too. Common ones work without it.',
+    soundsPack: 'Word sounds',
+    soundsPackDetail: (clips) =>
+      `${clips} clear recordings: every HSK 1–3 word and each syllable on its own, with the right tones.`,
     download: 'Download',
     downloading: (done, total) => `Downloading: ${done} of ${total}`,
     partial: (stored, total) => `${stored} of ${total} stored`,
@@ -574,13 +580,15 @@ const zhHans: ShellMessages = {
     files: (count) => `${String(count)} 个文件`,
     manage: '语音识别、翻译和朗读声音可在“翻译”页下载。',
     packs: '学习资料下载',
-    packsDetail: '下载这些，就能查常用词以外的词，看更多字的笔顺。',
+    packsDetail: '下载这些，就有清楚的词语录音，还能查常用词以外的词，看更多字的笔顺。',
     dictionaryPack: '完整词典',
     dictionaryPackDetail: (words) => `来自 CC-CEDICT 的另外 ${words} 个词，读什么都能查。`,
     strokesPack: '所有汉字的笔顺',
     strokesPackDetail: '约 9,500 个汉字的笔顺动画，包括生僻字。',
     lookalikesPack: '所有汉字的形近字',
     lookalikesPackDetail: '形近字和手写查字，也包括生僻字。常用字不需要下载。',
+    soundsPack: '词语录音',
+    soundsPackDetail: (clips) => `${clips} 段清楚的录音：HSK 1–3 的每个词和每个音节，声调准确。`,
     download: '下载',
     downloading: (done, total) => `正在下载：${done} / ${total}`,
     partial: (stored, total) => `已保存 ${stored} / ${total}`,
@@ -788,13 +796,15 @@ const zhHant: ShellMessages = {
     files: (count) => `${String(count)} 個檔案`,
     manage: '語音識別、翻譯和朗讀聲音可在「翻譯」頁下載。',
     packs: '學習資料下載',
-    packsDetail: '下載這些，就能查常用詞以外的詞，看更多字的筆順。',
+    packsDetail: '下載這些，就有清楚的詞語錄音，還能查常用詞以外的詞，看更多字的筆順。',
     dictionaryPack: '完整詞典',
     dictionaryPackDetail: (words) => `來自 CC-CEDICT 的另外 ${words} 個詞，讀甚麼都能查。`,
     strokesPack: '所有漢字的筆順',
     strokesPackDetail: '約 9,500 個漢字的筆順動畫，包括罕用字。',
     lookalikesPack: '所有漢字的形近字',
     lookalikesPackDetail: '形近字和手寫查字，也包括罕用字。常用字不需要下載。',
+    soundsPack: '詞語錄音',
+    soundsPackDetail: (clips) => `${clips} 段清楚的錄音：HSK 1–3 的每個詞和每個音節，聲調準確。`,
     download: '下載',
     downloading: (done, total) => `正在下載：${done} / ${total}`,
     partial: (stored, total) => `已儲存 ${stored} / ${total}`,

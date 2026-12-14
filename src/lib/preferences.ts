@@ -26,22 +26,44 @@ const MY_ENGLISH_KEY = 'my-english';
 /** What the user's own spoken English is translated into, if anything. */
 export type MyEnglish = 'off' | ChineseTarget;
 
-/** The saved "Translate my English" choice; off unless the user picked a target. */
-export function readMyEnglish(storage: Storage | null): MyEnglish {
+/**
+ * The saved "Translate my English" choice. `track`, the default, follows the
+ * Chinese the learner studies (Settings → Learning), so a learner's English
+ * is shown in Chinese without looking for a switch first.
+ */
+export type MyEnglishChoice = 'track' | MyEnglish;
+
+/** The saved "Translate my English" choice; follows the learning track until the user picks. */
+export function readMyEnglish(storage: Storage | null): MyEnglishChoice {
   try {
     const saved = storage?.getItem(MY_ENGLISH_KEY);
-    return isChineseTarget(saved) ? saved : 'off';
+    return saved === 'off' || isChineseTarget(saved) ? saved : 'track';
   } catch {
-    return 'off';
+    return 'track';
   }
 }
 
-export function saveMyEnglish(storage: Storage | null, choice: MyEnglish): void {
+export function saveMyEnglish(storage: Storage | null, choice: MyEnglishChoice): void {
   try {
-    storage?.setItem(MY_ENGLISH_KEY, choice);
+    if (choice === 'track') {
+      storage?.removeItem(MY_ENGLISH_KEY);
+    } else {
+      storage?.setItem(MY_ENGLISH_KEY, choice);
+    }
   } catch {
     // Not saved (private mode or full storage); the choice holds for this visit.
   }
+}
+
+/** The Chinese the learner's English goes into: Cantonese on the Cantonese track, else Mandarin. */
+export function resolveMyEnglish(
+  choice: MyEnglishChoice,
+  track: 'mandarin' | 'cantonese' | 'both',
+): MyEnglish {
+  if (choice !== 'track') {
+    return choice;
+  }
+  return track === 'cantonese' ? 'cantonese' : 'mandarin';
 }
 
 const MY_CHINESE_KEY = 'my-chinese';

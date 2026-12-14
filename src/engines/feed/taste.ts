@@ -2,9 +2,9 @@ import type { ActivityKind, ActivityRow } from '../../data/db';
 
 /**
  * What the For-you feed leans towards, from what the learner opens and
- * finishes. Kept deliberately small and explainable: every number here can
- * be shown on a card's "Why this?" line, and a share of every page is kept
- * for things the learner does less, so the feed never narrows to one kind.
+ * finishes. Kept deliberately small and explainable (docs/learning/habits.md),
+ * and a share of every page is kept for things the learner does less, so the
+ * feed never narrows to one kind.
  */
 
 export type FeedSlot = 'word' | 'clip' | 'lookalike' | 'story';
@@ -36,8 +36,6 @@ const MINUTES_PER_POINT = 5;
 /** A kind can be shown at most twice, and at least half, as often as usual. */
 const MAX_LEAN = 2;
 const MIN_LEAN = 0.5;
-/** A lean this strong is worth saying on the card. */
-export const LIKED_LEAN = 1.2;
 
 export interface SlotTaste {
   opened: number;

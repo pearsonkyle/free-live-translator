@@ -6,6 +6,7 @@ import { segment } from '../../engines/dictionary/segment';
 import type { WordEntry } from '../../engines/dictionary/types';
 import { useWordsMessages } from './messages';
 import { Picture } from './Picture';
+import { SoundBySound } from './SoundBySound';
 import {
   chineseLang,
   displayPinyin,
@@ -183,7 +184,7 @@ export function WordDetails({
     };
   };
 
-  const canMandarin = voice.canSpeak('mandarin');
+  const canMandarin = voice.canSpeak('mandarin', written, main?.pinyin);
   const canCantonese = voice.canSpeak('cantonese');
 
   return (
@@ -232,7 +233,7 @@ export function WordDetails({
           className="btn"
           disabled={!canMandarin}
           onClick={() => {
-            voice.speak(written, 'mandarin');
+            voice.speak(written, 'mandarin', 1, undefined, undefined, main?.pinyin);
           }}
         >
           <SpeakerGlyph />
@@ -270,6 +271,14 @@ export function WordDetails({
         </button>
       </div>
       {!canMandarin && <p className="muted small">{t.noVoice}</p>}
+      {main && settings.track !== 'cantonese' && (
+        <SoundBySound
+          word={written}
+          pinyin={main.pinyin}
+          lang={lang}
+          toneColours={settings.toneColours}
+        />
+      )}
 
       <div className="word-body">
         {shapes && (

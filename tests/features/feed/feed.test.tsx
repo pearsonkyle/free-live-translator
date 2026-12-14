@@ -112,6 +112,12 @@ describe('the For you page', () => {
   });
 
   it('starts with the next lesson and leans towards what was finished before today', async () => {
+    const clips = (): number => screen.queryAllByText('Scene', { selector: '.feed-kind' }).length;
+    const first = renderApp('/feed');
+    await screen.findByRole('link', { name: 'Start' });
+    const usual = clips();
+    first.unmount();
+
     const yesterday = new Date().setHours(0, 0, 0, 0) - 6 * 3_600_000;
     await fixtures.database.activity.bulkPut(
       Array.from({ length: 5 }, (_, i) =>
@@ -122,29 +128,34 @@ describe('the For you page', () => {
     const start = await screen.findByRole('link', { name: 'Start' });
     expect(start.getAttribute('href')).toMatch(/^\/learn\//);
     expect(within(start.closest('article') as HTMLElement).getByText('Next lesson')).toBeTruthy();
-    expect(
-      (await screen.findAllByText(/you finished 5 of the 5 clips and Talk scenes you opened/))
-        .length,
-    ).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Something you do less often/).length).toBeGreaterThan(0);
-    // Every card says why it is there, apart from the review and My words nudges (none here).
-    const why = screen.getAllByRole('button', { name: 'Why this?' });
-    expect(why.length).toBe(screen.getAllByRole('article').length);
+    await waitFor(() => {
+      expect(clips()).toBeGreaterThan(usual);
+    });
   });
 
-  it("keeps the reason behind a ? on the same row as the card's button", async () => {
+  it('shows a word in one row, with its sound button on the right above Save', async () => {
     renderApp('/feed');
-    const start = await screen.findByRole('link', { name: 'Start' });
-    const card = start.closest('article') as HTMLElement;
-    const why = within(card).getByRole('button', { name: 'Why this?' });
-    expect(why.textContent).toBe('?');
-    expect(why.parentElement).toBe(start.parentElement);
-    const reason = document.getElementById(why.getAttribute('aria-controls') ?? '');
-    expect(reason?.hidden).toBe(true);
-    fireEvent.click(why);
-    expect(why.getAttribute('aria-expanded')).toBe('true');
-    expect(reason?.hidden).toBe(false);
-    expect(reason?.textContent).toMatch(/next lesson/i);
+    const save = (await screen.findAllByRole('button', { name: /^Save / }))[0];
+    const card = save?.closest('article');
+    if (!save || !card) {
+      throw new Error('no word card');
+    }
+    const row = card.querySelector('.feed-word');
+    const main = row?.firstElementChild;
+    // Picture, then the word with its reading, then the meaning.
+    expect(main?.lastElementChild?.className).toContain('feed-word-gloss');
+    expect(main?.querySelector('ruby rt')).toBeTruthy();
+    // The sound button closes the row; Save sits in the row below it.
+    expect(row?.lastElementChild).toBe(within(card).getByRole('button', { name: 'Play' }));
+    expect(save.parentElement?.className).toBe('feed-foot');
+    expect(row?.nextElementSibling).toBe(save.parentElement);
+  });
+
+  it('has no "Why this?" button on its cards', async () => {
+    renderApp('/feed');
+    await screen.findByRole('link', { name: 'Start' });
+    expect(screen.queryByRole('button', { name: 'Why this?' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '?' })).toBeNull();
   });
 
   it('follows the Cantonese track', async () => {

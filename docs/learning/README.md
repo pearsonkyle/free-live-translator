@@ -10,6 +10,7 @@ Mandarin and Cantonese.
 - [Writing scorer](writing-scorer.md): scoring handwriting with geometry
 - [Look-alikes](look-alikes.md): finding similar characters by shape
 - [Speaking](speaking.md): the tone trainer and shadowing
+- [Word sounds](word-sounds.md): recorded words and syllables, how they were made and checked
 - [Clips](clips.md): scenes, your own media, online embeds and the For-you feed
 - [Talk](talk.md): role-play, the voice waveform and how answers are matched
 - [Review](review.md): cards, decks, sessions and the progress dashboard

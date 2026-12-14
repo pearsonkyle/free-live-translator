@@ -144,7 +144,7 @@ describe('Me → Offline: airplane mode', () => {
     });
     expect(within(panel()).getByText('300 MB still to save for airplane mode.')).toBeVisible();
     const packs = within(panel())
-      .getByText('Full dictionary, stroke order and look-alikes')
+      .getByText('Word sounds, full dictionary, stroke order and look-alikes')
       .closest('li');
     expect(packs).not.toBeNull();
     expect(within(packs as HTMLElement).getByText('Waiting')).toBeVisible();

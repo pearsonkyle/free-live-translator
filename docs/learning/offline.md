@@ -26,6 +26,7 @@ checks each SHA-256 and writes `public/content/`:
 | `core/strokes/sN.<hash>.json`          | Stroke order for the HSK characters (16 buckets by code point)                                      |
 | `dictionary/words-N.<hash>.tsv` (pack) | The other 73,000 CC-CEDICT words                                                                    |
 | `strokes/sN.<hash>.json` (pack)        | Stroke order for every character (64 buckets)                                                       |
+| `sounds/*.<hash>.{json,bin}` (pack)    | Recorded word sounds: an index and MP3 clips joined into files of about 1.5 MB                      |
 | `licences/*.txt`                       | The licence texts of the sources                                                                    |
 
 Word files are tab-separated: simplified, traditional (empty when the same), numbered pinyin,
@@ -46,6 +47,7 @@ that are ready show a "Ready offline" chip.
 | Full dictionary    | The other 73,000 CC-CEDICT words                                                                                   | 7 MB             |
 | Stroke order       | hanzi-writer-data for about 9,500 characters                                                                       | 31 MB            |
 | Look-alikes (full) | Neighbours for every character + shape-search vectors                                                              | 1.5 MB           |
+| Word sounds        | Recordings of every HSK 1–3 word and syllable ([word-sounds.md](word-sounds.md))                                   | 8.9 MB           |
 | Speech recognition | SenseVoice and Silero VAD (sherpa-onnx)                                                                            | ~240 MB          |
 | Translation        | Opus-MT zh↔en                                                                                                      | ~130 MB          |
 | Voices             | Huayan (Mandarin), Xiaomai (Cantonese track) and the voice engine; English voices are in the translator's settings | 62 + 109 + 11 MB |
@@ -60,7 +62,7 @@ background (`src/offline/`). This replaced "Get ready for a trip".
 
 **What, in order** (`plan.ts`, `sources.ts`):
 
-1. the learning packs: full dictionary, stroke order, look-alikes (about 40 MB);
+1. the learning packs: word sounds, full dictionary, stroke order, look-alikes (about 50 MB);
 2. speech recognition;
 3. the Mandarin voice;
 4. translation;

@@ -3,6 +3,7 @@ import type { ContentManifest } from '../../src/content/manifest';
 import { ContentStore } from '../../src/content/store';
 import { CHARS_JSON, WORDS_TSV } from '../engines/fixtures';
 import { fakeShapes } from './fakeShapes';
+import { SOUND_FILES, SOUNDS_INDEX } from './fakeSounds';
 
 const BASE = 'http://localhost/app/content/';
 
@@ -54,9 +55,13 @@ export function memoryCaches(): CacheStorage & { stores: Map<string, Map<string,
 /**
  * A content build in memory: the fixture words split between the core and
  * the dictionary pack, the fixture characters, a picture and stroke data;
- * with `shapes`, a small look-alikes index in the core too.
+ * with `shapes`, a small look-alikes index in the core too; with `sounds`, a
+ * word sounds pack.
  */
-export function fakeContent({ shapes = false }: { shapes?: boolean } = {}): {
+export function fakeContent({
+  shapes = false,
+  sounds = false,
+}: { shapes?: boolean; sounds?: boolean } = {}): {
   store: ContentStore;
   caches: ReturnType<typeof memoryCaches>;
   requests: string[];
@@ -105,6 +110,13 @@ export function fakeContent({ shapes = false }: { shapes?: boolean } = {}): {
     'strokes/s0.json': packStrokes,
     'strokes/s1.json': emptyBucket,
     ...(shapes ? { 'core/shapes.json': shapeFiles.json, 'core/shapes.bin': shapeFiles.bin } : {}),
+    ...(sounds
+      ? {
+          'sounds/index.json': JSON.stringify(SOUNDS_INDEX),
+          'sounds/clips-0.bin': SOUND_FILES[0] ?? new Uint8Array(),
+          'sounds/clips-1.bin': SOUND_FILES[1] ?? new Uint8Array(),
+        }
+      : {}),
   };
   const entry = (path: string): { path: string; size: number; sha256: string } =>
     fileEntry(path, files[path] ?? '');
@@ -133,6 +145,18 @@ export function fakeContent({ shapes = false }: { shapes?: boolean } = {}): {
         buckets: 2,
         files: [entry('strokes/s0.json'), entry('strokes/s1.json')],
       },
+      ...(sounds
+        ? {
+            sounds: {
+              size: ['sounds/index.json', 'sounds/clips-0.bin', 'sounds/clips-1.bin']
+                .map((path) => entry(path).size)
+                .reduce((sum, size) => sum + size, 0),
+              index: entry('sounds/index.json'),
+              files: [entry('sounds/clips-0.bin'), entry('sounds/clips-1.bin')],
+              clips: Object.keys(SOUNDS_INDEX.clips).length,
+            },
+          }
+        : {}),
     },
   };
   const requests: string[] = [];

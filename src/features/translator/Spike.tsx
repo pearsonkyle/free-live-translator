@@ -27,7 +27,8 @@ import {
   saveChineseOnly,
   saveMyChinese,
   saveMyEnglish,
-  type MyEnglish,
+  resolveMyEnglish,
+  type MyEnglishChoice,
 } from '../../lib/preferences';
 import { safeLocalStorage, SessionMarker } from '../../lib/sessionMarker';
 import { parseMtResponse, parseWorkerResponse } from '../../lib/validate';
@@ -51,6 +52,10 @@ import { SettingsSection, SettingsSheet, ToggleSetting } from './SettingsSheet';
 import { buildReport } from './spikeReport';
 import { chineseTarget, textOffsetAt } from './lookup';
 import { useHongKong } from '../words/useHongKong';
+import type { ReadingKind } from '../words/reading';
+import type { Dictionary } from '../../engines/dictionary/dictionary';
+import { ReadingLine } from './ReadingLine';
+import { readingWords, type ReadingWord } from './readings';
 import { useOnlineStatus } from './useOnlineStatus';
 import { useSpeechOutput, type Reading, type SpeechDeps } from './useSpeechOutput';
 import { planRow } from './rowPlan';
@@ -88,6 +93,11 @@ export interface SpikeDeps {
   hasCachedModels?: () => Promise<boolean>;
   /** Reading translations aloud; left out, the Voices settings are hidden. */
   speech?: SpeechDeps;
+  /**
+   * The dictionary, for pinyin or Jyutping under Chinese lines. Loaded on the
+   * first Chinese line; left out, lines have no readings.
+   */
+  dictionary?: () => Promise<Dictionary>;
 }
 
 const MB = 1048576;
@@ -206,6 +216,12 @@ function CopyButton({ text }: { text: string }): JSX.Element {
   );
 }
 
+/** What a transcript line needs to show readings under its Chinese. */
+interface RowReadings {
+  words: (text: string, kind: ReadingKind) => ReadingWord[];
+  toneColours: boolean;
+}
+
 /**
  * One transcript line. Memoised so that the once-a-second timer and each new
  * line do not redraw every line already on screen.
@@ -219,6 +235,7 @@ const TranscriptRow = memo(function TranscriptRow({
   onStopReading,
   convert,
   onLookup,
+  readings,
 }: {
   row: Row;
   showTimings: boolean;
@@ -232,12 +249,29 @@ const TranscriptRow = memo(function TranscriptRow({
   convert: ((text: string) => string) | null;
   /** A tap on Chinese text: look up the word under it. */
   onLookup: (event: ReactMouseEvent<HTMLLIElement>) => void;
+  /** Pinyin or Jyutping for Chinese lines; null when off or not loaded yet. */
+  readings: RowReadings | null;
 }): JSX.Element {
   const t = useMessages();
   const { utterance, textLang, toChinese, large, translation } = row;
   const text = convert && textLang.startsWith('zh') ? convert(row.text) : row.text;
   const outputLang = toChinese === null ? 'en' : targetLang(toChinese);
   const copyable = translatedText(row);
+  const heardKind: ReadingKind = utterance?.lang === 'yue' ? 'jyutping' : 'pinyin';
+  const readingsOf = (chinese: string, kind: ReadingKind): JSX.Element | null =>
+    readings && (
+      <ReadingLine
+        words={readings.words(chinese, kind)}
+        kind={kind}
+        toneColours={readings.toneColours}
+        label={t.readingsLabel}
+      />
+    );
+  const sourceReadings = textLang.startsWith('zh') ? readingsOf(text, heardKind) : null;
+  const outputReadings =
+    toChinese !== null && translation.status === 'done'
+      ? readingsOf(translation.text, toChinese === 'cantonese' ? 'jyutping' : 'pinyin')
+      : null;
   return (
     <li onClick={onLookup}>
       <span className="row-head">
@@ -276,16 +310,20 @@ const TranscriptRow = memo(function TranscriptRow({
           ) : (
             <TranslationLine translation={translation} lang={outputLang} />
           )}
+          {outputReadings}
           <span className="source" lang={textLang}>
             {text}
           </span>
+          {sourceReadings}
         </>
       ) : (
         <>
           <span className="text" lang={textLang}>
             {text}
           </span>
+          {sourceReadings}
           <TranslationLine translation={translation} lang={outputLang} />
+          {outputReadings}
         </>
       )}
       {showTimings && (
@@ -303,6 +341,23 @@ const TranscriptRow = memo(function TranscriptRow({
     </li>
   );
 });
+
+/**
+ * The value of `load`, called once when it is first given; null until it
+ * resolves, and if it fails (lines then have no readings).
+ */
+function useLazy<T>(load: (() => Promise<T>) | undefined): T | null {
+  const [value, setValue] = useState<T | null>(null);
+  const startedRef = useRef(false);
+  useEffect(() => {
+    if (!load || startedRef.current) {
+      return;
+    }
+    startedRef.current = true;
+    load().then(setValue, () => undefined);
+  }, [load]);
+  return value;
+}
 
 /**
  * The translator: mic → VAD → SenseVoice → translation. The main screen holds
@@ -345,7 +400,10 @@ export function Spike({
     const language = typingLanguage(locale);
     return { language, lang: language === 'en' ? 'en' : locale };
   }, [locale]);
-  const [myEnglish, setMyEnglish] = useState(() => readMyEnglish(safeLocalStorage()));
+  const [myEnglishChoice, setMyEnglishChoice] = useState(() => readMyEnglish(safeLocalStorage()));
+  const track = useSettings((settings) => settings.track);
+  /** Where spoken English goes: the choice, or the learning track by default. */
+  const myEnglish = resolveMyEnglish(myEnglishChoice, track);
   const myEnglishRef = useRef(myEnglish);
   const [myChinese, setMyChinese] = useState(() => readMyChinese(safeLocalStorage()));
   const myChineseRef = useRef(myChinese);
@@ -414,6 +472,27 @@ export function Spike({
   const traditional = useSettings((settings) => settings.script === 'traditional');
   const convert = useHongKong(traditional);
   const [lookup, setLookup] = useState<LookupRequest | null>(null);
+
+  // Readings under Chinese lines, for an English speaker learning Chinese. The
+  // dictionary loads with the first Chinese line, not before.
+  const romanisation = useSettings((settings) => settings.romanisation);
+  const toneColours = useSettings((settings) => settings.toneColours);
+  const wantsReadings =
+    deps.dictionary !== undefined &&
+    typingLanguage(locale) === 'en' &&
+    romanisation !== 'never' &&
+    state.rows.some((row) => row.textLang.startsWith('zh') || row.toChinese !== null);
+  const dictionary = useLazy(wantsReadings ? deps.dictionary : undefined);
+  const rowReadings = useMemo<RowReadings | null>(
+    () =>
+      dictionary && romanisation !== 'never' && typingLanguage(locale) === 'en'
+        ? {
+            words: (text, kind) => readingWords(text, dictionary, kind),
+            toneColours,
+          }
+        : null,
+    [dictionary, romanisation, locale, toneColours],
+  );
   const onLookup = useCallback((event: ReactMouseEvent<HTMLLIElement>): void => {
     const element = chineseTarget(event.target, event.currentTarget);
     if (!element) {
@@ -429,6 +508,8 @@ export function Spike({
   const lookupVoice = useMemo<VoiceApi>(
     () => ({
       canSpeak: (language) => voiceFor(language) !== null,
+      // The translator reads with its own voice, already loaded.
+      hasRecording: () => false,
       speak: (text, language, rate) => {
         unlockAudio();
         speak(LOOKUP_KEY, text, language, rate);
@@ -842,14 +923,18 @@ export function Spike({
     saveMyChinese(safeLocalStorage(), next);
   }, []);
 
-  const changeMyEnglish = useCallback((next: MyEnglish): void => {
-    myEnglishRef.current = next;
-    setMyEnglish(next);
+  const changeMyEnglish = useCallback((next: MyEnglishChoice): void => {
+    setMyEnglishChoice(next);
     saveMyEnglish(safeLocalStorage(), next);
-    if (next !== 'off' && mtReadyRef.current) {
+  }, []);
+
+  // Takes effect from the next line; a Chinese target loads its model now.
+  useEffect(() => {
+    myEnglishRef.current = myEnglish;
+    if (myEnglish !== 'off' && mtReadyRef.current) {
       mtRef.current?.postMessage({ type: 'prepare', direction: 'en-zh' });
     }
-  }, []);
+  }, [myEnglish]);
 
   /**
    * The engine fixes its language when it starts, so a change made once it is
@@ -873,6 +958,16 @@ export function Spike({
     setSaver(next);
     workerRef.current?.postMessage({ type: 'previews', enabled: !next });
   }, []);
+
+  /** Where spoken English goes, shown under the typing box; opens the settings. */
+  const englishRoute =
+    typingBox.language !== 'en'
+      ? null
+      : chineseOnly
+        ? t.englishRouteBlocked
+        : myEnglish === 'off'
+          ? t.englishRouteOff
+          : t.englishRoute(myEnglish === 'cantonese' ? t.cantoneseName : t.mandarinName);
 
   const summary = useMemo(() => timingSummary(state.stats), [state.stats]);
   const mtStats = useMemo(() => translationStats(state.stats), [state.stats]);
@@ -1070,6 +1165,7 @@ export function Spike({
               onStopReading={speech.stop}
               convert={convert}
               onLookup={onLookup}
+              readings={rowReadings}
             />
           ))}
         </ol>
@@ -1111,11 +1207,27 @@ export function Spike({
             )}
           </p>
         )}
-        {listening && (
-          <p className={state.speaking ? 'dock-hint live speaking' : 'dock-hint live'}>
-            <span className="dot" aria-hidden="true" />
-            {t.duration(listeningSec)} · {state.speaking ? t.hearingSpeech : t.waitingForSpeech}
-          </p>
+        {(listening || englishRoute !== null) && (
+          <div className="dock-status">
+            {listening && (
+              <p className={state.speaking ? 'dock-hint live speaking' : 'dock-hint live'}>
+                <span className="dot" aria-hidden="true" />
+                {t.duration(listeningSec)} · {state.speaking ? t.hearingSpeech : t.waitingForSpeech}
+              </p>
+            )}
+            {englishRoute !== null && (
+              <button
+                type="button"
+                className="route-chip"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setSettingsOpen(true);
+                }}
+              >
+                {englishRoute}
+              </button>
+            )}
+          </div>
         )}
         {listening ? (
           <button type="button" className="mic stop" onClick={() => void stop()}>
@@ -1161,18 +1273,28 @@ export function Spike({
                 {myEnglish !== 'off' && chineseOnly && (
                   <span className="setting-detail">{t.chineseOnlyBlocksEnglish}</span>
                 )}
+                {myEnglishChoice === 'track' && (
+                  <span className="setting-detail">{t.myEnglishTrackDetail}</span>
+                )}
                 {myEnglish === 'cantonese' && (
                   <span className="setting-detail">{t.cantoneseHint}</span>
                 )}
               </span>
               <select
                 aria-labelledby={myEnglishLabelId}
-                value={myEnglish}
+                value={myEnglishChoice}
                 onChange={(event) => {
                   const value = event.target.value;
-                  changeMyEnglish(value === 'mandarin' || value === 'cantonese' ? value : 'off');
+                  changeMyEnglish(
+                    value === 'mandarin' || value === 'cantonese' || value === 'off'
+                      ? value
+                      : 'track',
+                  );
                 }}
               >
+                <option value="track">
+                  {t.myEnglishTrack(track === 'cantonese' ? t.cantoneseName : t.mandarinName)}
+                </option>
                 <option value="off">{t.myEnglishOff}</option>
                 <option value="mandarin">{t.myEnglishMandarin}</option>
                 <option value="cantonese">{t.myEnglishCantonese}</option>

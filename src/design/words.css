@@ -400,6 +400,109 @@
   min-width: 220px;
 }
 
+/* The stroke-order square, or practice in it: the same size either way. */
+.char-hero > .char-square {
+  flex: 0 0 auto;
+  width: 240px;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* Four choices in two even rows rather than three and a stray one. */
+.char-square .pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.char-square .draw-surface {
+  max-width: 220px;
+}
+
+/* Readings: each way to say the character, then what it means said that way. */
+.reading-groups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.reading-group {
+  display: grid;
+  gap: 6px;
+}
+
+.reading-group + .reading-group {
+  padding-top: 12px;
+  border-top: 1px solid var(--c-line);
+}
+
+.reading-meanings {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.reading-example {
+  margin: 0;
+}
+
+/* Mandarin and Cantonese readings by fill, with a word label too; the text stays ink. */
+.reading-chip,
+.chip.reading {
+  color: var(--c-ink);
+  border: 1px solid color-mix(in srgb, var(--c-ink) 22%, transparent);
+}
+
+.chip.reading.mandarin,
+.reading-chip.mandarin {
+  background: var(--c-mandarin);
+}
+
+.chip.reading.cantonese,
+.reading-chip.cantonese {
+  background: var(--c-cantonese);
+}
+
+.reading-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 40px;
+  padding: 4px 7px 4px 9px;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reading-chip:disabled {
+  cursor: default;
+}
+
+.reading-chip:disabled > svg:last-child {
+  opacity: 0.35;
+}
+
+.reading-chip-lang {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--c-soft);
+}
+
+.reading-chip-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.reading-chip .tone-contour {
+  width: 22px;
+  height: 16px;
+}
+
 .part-tree {
   list-style: none;
   margin: 0;
@@ -575,4 +678,63 @@
 
 .picture {
   display: block;
+}
+
+/* The word sheet's sound-by-sound breakdown: one button per syllable as said. */
+.sound-by-sound-head {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.syllable-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.syllable-chip {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 6px 10px 4px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-s);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.syllable-chip .hz {
+  font-size: calc(1.5rem * var(--hanzi-scale));
+  line-height: 1.1;
+}
+
+.syllable-chip .pinyin {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.syllable-chip .tone-contour {
+  width: 28px;
+  height: 20px;
+}
+
+.syllable-chip.on {
+  border-color: var(--c-ink);
+  background: color-mix(in srgb, var(--c-accent) 30%, var(--c-paper));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .syllable-chip {
+    transition:
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
 }

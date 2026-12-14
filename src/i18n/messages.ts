@@ -32,6 +32,17 @@ export interface Messages {
   myEnglishOff: string;
   myEnglishMandarin: string;
   myEnglishCantonese: string;
+  /** The default choice: the Chinese studied in Learn. */
+  myEnglishTrack: (language: string) => string;
+  myEnglishTrackDetail: string;
+  mandarinName: string;
+  cantoneseName: string;
+  /** The main screen's reminder of where spoken English goes; opens the settings. */
+  englishRoute: (language: string) => string;
+  englishRouteOff: string;
+  englishRouteBlocked: string;
+  /** Pinyin or Jyutping under a Chinese line. */
+  readingsLabel: string;
   chineseOnlyBlocksEnglish: string;
   cantoneseHint: string;
   chineseOnly: string;
@@ -164,6 +175,14 @@ const en: Messages = {
   myEnglishOff: 'Off',
   myEnglishMandarin: 'Mandarin (Simplified)',
   myEnglishCantonese: 'Cantonese (Traditional)',
+  myEnglishTrack: (language) => `Same as Learn: ${language}`,
+  myEnglishTrackDetail: 'Change the Chinese you learn in Me → Settings → Learning.',
+  mandarinName: 'Mandarin',
+  cantoneseName: 'Cantonese',
+  englishRoute: (language) => `Your English → ${language}`,
+  englishRouteOff: 'Your English is not translated',
+  englishRouteBlocked: 'English is not heard: Chinese only is on',
+  readingsLabel: 'Pronunciation',
   chineseOnlyBlocksEnglish:
     'Turn off Chinese only under Listening, or English speech is not recognised.',
   cantoneseHint:
@@ -309,6 +328,14 @@ const zhHans: Messages = {
   myEnglishOff: '关闭',
   myEnglishMandarin: '普通话（简体字）',
   myEnglishCantonese: '粤语（繁体字）',
+  myEnglishTrack: (language) => `与“学习”相同：${language}`,
+  myEnglishTrackDetail: '可在“我 → 设置 → 学习”中更改要学的中文。',
+  mandarinName: '普通话',
+  cantoneseName: '粤语',
+  englishRoute: (language) => `我的英语 → ${language}`,
+  englishRouteOff: '我的英语不翻译',
+  englishRouteBlocked: '已开启“仅中文”，不识别英语',
+  readingsLabel: '读音',
   chineseOnlyBlocksEnglish: '请在“收听”中关闭“仅中文”，否则无法识别英语语音。',
   cantoneseHint: '以香港繁体字书写的书面中文，粤语使用者可以阅读；不是粤语口语。',
   chineseOnly: '仅中文',
@@ -442,6 +469,14 @@ const zhHant: Messages = {
   myEnglishOff: '關閉',
   myEnglishMandarin: '普通話（簡體字）',
   myEnglishCantonese: '粵語（繁體字）',
+  myEnglishTrack: (language) => `與「學習」相同：${language}`,
+  myEnglishTrackDetail: '可在「我 → 設定 → 學習」中更改要學的中文。',
+  mandarinName: '普通話',
+  cantoneseName: '粵語',
+  englishRoute: (language) => `我的英語 → ${language}`,
+  englishRouteOff: '我的英語不翻譯',
+  englishRouteBlocked: '已開啟「只限中文」，不辨認英語',
+  readingsLabel: '讀音',
   chineseOnlyBlocksEnglish: '請在「收聽」中關閉「只限中文」，否則無法辨認英語語音。',
   cantoneseHint: '以香港繁體字書寫的書面中文，粵語使用者可以閱讀；不是粵語口語。',
   chineseOnly: '只限中文',

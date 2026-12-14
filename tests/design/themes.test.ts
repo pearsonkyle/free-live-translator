@@ -51,6 +51,12 @@ describe('themes', () => {
     expect(contrastRatio(palette.ink, palette.track), `${id}: ink on track`).toBeGreaterThanOrEqual(
       AA,
     );
+    for (const fill of ['mandarin', 'cantonese'] as const) {
+      expect(
+        contrastRatio(palette.ink, palette[fill]),
+        `${id}: ink on the ${fill} reading fill`,
+      ).toBeGreaterThanOrEqual(AA);
+    }
   });
 
   it('marks dark themes as dark', () => {

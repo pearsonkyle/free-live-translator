@@ -9,7 +9,13 @@ import { learningFixtures } from './learningSetup';
 learningFixtures();
 
 function voice(): VoiceApi {
-  return { canSpeak: () => true, speak: vi.fn(), stop: vi.fn(), speaking: false };
+  return {
+    canSpeak: () => true,
+    hasRecording: () => false,
+    speak: vi.fn(),
+    stop: vi.fn(),
+    speaking: false,
+  };
 }
 
 describe('tap-to-learn in the translator', () => {
@@ -24,7 +30,15 @@ describe('tap-to-learn in the translator', () => {
     const sheet = await screen.findByRole('dialog', { name: 'Word' });
     expect(await within(sheet).findByText('bank')).toBeInTheDocument();
     await user.click(within(sheet).getByRole('button', { name: 'Listen' }));
-    expect(api.speak).toHaveBeenCalledWith('银行', 'mandarin');
+    // With the word's reading, so a recording of 银行 yín háng could be played.
+    expect(api.speak).toHaveBeenCalledWith(
+      '银行',
+      'mandarin',
+      1,
+      undefined,
+      undefined,
+      'yin2 hang2',
+    );
   });
 
   it('starts at the first word when the tap position is unknown', async () => {

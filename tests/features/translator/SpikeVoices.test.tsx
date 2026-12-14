@@ -409,7 +409,8 @@ describe('Chinese-speaking owner', () => {
     });
   });
 
-  it('leaves heard English untranslated in the English interface unless asked', async () => {
+  it('leaves heard English untranslated in the English interface when asked to', async () => {
+    localStorage.setItem('my-english', 'off');
     const s = setup([], 'en');
     await loadAll(s);
     s.worker.emit({ type: 'utterance', text: 'Where is the toilet?', lang: 'en', ...HEARD });

@@ -1,17 +1,21 @@
-import { useMemo, type JSX } from 'react';
+import { useMemo, useState, type JSX } from 'react';
 import { Link, useParams } from 'react-router';
 import { useSettings } from '../../app/settings';
-import { PageHeader, Section } from '../../design/controls';
+import { PageHeader, Pills, Section } from '../../design/controls';
 import { parseIds, type CharTable, type IdsNode } from '../../engines/chars/chars';
+import { readingGroups } from '../../engines/dictionary/readings';
 import { wordsContaining } from '../../engines/dictionary/search';
 import { useWordsMessages } from '../words/messages';
 import { chineseLang, displayPinyin, writtenForm } from '../words/reading';
 import { LookAlikes } from '../lookalikes/LookAlikes';
 import { NoStrokesNote } from '../words/CharSummary';
 import { StrokePlayer } from '../words/StrokePlayer';
-import { useChars, useDictionary, valueOf } from '../words/useContent';
+import { useChars, useContent, useDictionary, valueOf } from '../words/useContent';
 import { useWords } from '../words/wordsContext';
 import { useWriteMessages } from '../write/messages';
+import { charModel, PAD_MODES, type PadMode } from '../write/model';
+import { WritingPad } from '../write/WritingPad';
+import { CharReadings } from './CharReadings';
 
 const MAX_DEPTH = 2;
 
@@ -91,8 +95,20 @@ export default function CharPage(): JSX.Element {
     const dictionary = valueOf(dictionaryLoaded);
     return dictionary ? wordsContaining(dictionary, char, 12) : [];
   }, [dictionaryLoaded, char]);
+  const groups = useMemo(() => {
+    const dictionary = valueOf(dictionaryLoaded);
+    return dictionary ? readingGroups(char, dictionary) : [];
+  }, [dictionaryLoaded, char]);
   const origins = t.char.origins;
   const w = useWriteMessages();
+  // The square shows the stroke order, or takes practice over it.
+  const [square, setSquare] = useState<'watch' | PadMode>('watch');
+  const model = valueOf(
+    useContent(async (store) => {
+      const data = await store.strokes(char);
+      return data ? charModel(char, data) : null;
+    }, `strokes:${char}`),
+  );
 
   return (
     <main className="page split">
@@ -107,34 +123,56 @@ export default function CharPage(): JSX.Element {
 
       <div className="split-main">
         <div className="char-hero panel">
-          <StrokePlayer
-            key={char}
-            char={char}
-            size={220}
-            lang={lang}
-            playLabel={t.play}
-            noStrokesNote={<NoStrokesNote />}
-          />
+          <div className="char-square stack tight">
+            {model && (
+              <Pills
+                label={t.char.practise}
+                options={[
+                  { value: 'watch' as const, label: t.char.watch },
+                  ...PAD_MODES.map((value) => ({ value, label: w.modes[value] })),
+                ]}
+                value={square}
+                onChange={setSquare}
+              />
+            )}
+            {square === 'watch' || !model ? (
+              <StrokePlayer
+                key={char}
+                char={char}
+                size={220}
+                lang={lang}
+                playLabel={t.play}
+                noStrokesNote={<NoStrokesNote />}
+              />
+            ) : (
+              <WritingPad key={`${char}|${square}`} model={model} mode={square} />
+            )}
+          </div>
           <div className="stack tight">
             {charsLoaded.status === 'loading' && <p className="muted">{t.loading}</p>}
             {charsLoaded.status !== 'loading' && !info && (
               <p className="muted">{t.char.unknown(char)}</p>
             )}
+            {groups.length > 0 && <CharReadings char={char} groups={groups} lang={lang} />}
             {info && (
               <>
-                <div className="row tight wrap">
-                  {info.pinyin.map((reading) => (
-                    <span key={reading} className="chip">
-                      {reading}
-                    </span>
-                  ))}
-                  {info.jyutping.map((reading) => (
-                    <span key={reading} className="chip" lang="yue-Latn">
-                      {reading}
-                    </span>
-                  ))}
-                </div>
-                <p className="lead">{info.definition}</p>
+                {groups.length === 0 && (
+                  <>
+                    <div className="row tight wrap">
+                      {info.pinyin.map((reading) => (
+                        <span key={reading} className="chip reading mandarin">
+                          {reading}
+                        </span>
+                      ))}
+                      {info.jyutping.map((reading) => (
+                        <span key={reading} className="chip reading cantonese" lang="yue-Latn">
+                          {reading}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="lead">{info.definition}</p>
+                  </>
+                )}
                 <div className="row tight wrap">
                   {info.hsk > 0 && <span className="chip accent">{t.hsk(info.hsk)}</span>}
                   {info.hskWriting > 0 && (

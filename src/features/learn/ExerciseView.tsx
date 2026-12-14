@@ -100,7 +100,11 @@ function Prompt({
       return word ? (
         <div className="row prompt-word">
           <WordFace word={word.word} lesson={lesson} reading="auto" />
-          <SpeakButton text={lesson.written(word.word)} lesson={lesson} />
+          <SpeakButton
+            text={lesson.written(word.word)}
+            lesson={lesson}
+            reading={word.word.pinyin}
+          />
         </div>
       ) : (
         <span />
@@ -112,7 +116,11 @@ function Prompt({
       return word ? (
         <div className="row prompt-word">
           <WordFace word={word.word} lesson={lesson} reading="auto" />
-          <SpeakButton text={lesson.written(word.word)} lesson={lesson} />
+          <SpeakButton
+            text={lesson.written(word.word)}
+            lesson={lesson}
+            reading={word.word.pinyin}
+          />
         </div>
       ) : (
         <span />
@@ -131,7 +139,11 @@ function Prompt({
               <span className="hz prompt-char" lang={lesson.markup}>
                 {lesson.display(exercise.char)}
               </span>
-              <SpeakButton text={lesson.display(exercise.char)} lesson={lesson} />
+              <SpeakButton
+                text={lesson.display(exercise.char)}
+                lesson={lesson}
+                reading={lesson.lang === 'zh-HK' ? undefined : exercise.syllable}
+              />
             </>
           )}
         </div>
