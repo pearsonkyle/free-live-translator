@@ -305,7 +305,8 @@ describe('Spike', () => {
     expect(screen.queryByText(/translating/i)).toBeNull();
   });
 
-  it('does not translate English utterances', async () => {
+  it('does not translate English utterances when Translate my English is off', async () => {
+    localStorage.setItem('my-english', 'off');
     const { worker, mt, deps } = setup();
     render(<Spike deps={deps} />);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
@@ -430,7 +431,7 @@ describe('Spike', () => {
     render(<Spike deps={deps} />);
     await openSettings();
     const choice = screen.getByRole('combobox', { name: /translate my english/i });
-    expect(choice).toHaveValue('off');
+    expect(choice).toHaveValue('track');
     await userEvent.selectOptions(choice, 'cantonese');
     expect(localStorage.getItem('my-english')).toBe('cantonese');
     expect(screen.getByText(/not spoken-style cantonese/i)).toBeInTheDocument();
@@ -456,6 +457,7 @@ describe('Spike', () => {
   });
 
   it('switches target from the next line and loads the model when picked', async () => {
+    localStorage.setItem('my-english', 'off');
     const { worker, mt, deps } = setup();
     render(<Spike deps={deps} />);
     await userEvent.click(screen.getByRole('button', { name: /load models/i }));
@@ -491,6 +493,7 @@ describe('Spike', () => {
   });
 
   it('warns that Chinese only stops English being heard', async () => {
+    localStorage.setItem('my-english', 'off');
     render(<Spike deps={setup().deps} />);
     await openSettings();
     await userEvent.click(screen.getByRole('switch', { name: /chinese only/i }));
@@ -839,6 +842,11 @@ describe('Spike', () => {
   });
 
   describe('words so far', () => {
+    beforeEach(() => {
+      // Only heard Chinese here: no English model is prepared.
+      localStorage.setItem('my-english', 'off');
+    });
+
     const utterance = {
       type: 'utterance',
       lang: 'zh',

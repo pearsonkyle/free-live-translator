@@ -26,8 +26,8 @@ No account, no ads, no tracking. After the first visit it works offline.
   a reader for any Chinese text. You can study your own videos too.
 - **For you.** A feed of scenes, words and quick quizzes. Nothing plays by itself.
 - **Translate.** Put your phone on the table. It listens to Mandarin or
-  Cantonese and shows the English. Type English and it shows big Chinese for the
-  other person.
+  Cantonese and shows the English. Say or type English and it shows big Chinese,
+  with pinyin, for the other person.
 - **Your own AI (optional).** Connect a model on your computer, or download a
   small one to your phone. It can explain sentences, quiz you and make notes.
 

@@ -3,6 +3,7 @@ import {
   readChineseOnly,
   readMyChinese,
   readMyEnglish,
+  resolveMyEnglish,
   saveChineseOnly,
   saveMyChinese,
   saveMyEnglish,
@@ -36,21 +37,24 @@ describe('Chinese only preference', () => {
 });
 
 describe('Translate my English preference', () => {
-  it('is off until chosen, and remembers Mandarin or Cantonese', () => {
+  it('follows the learning track until chosen, and remembers off, Mandarin or Cantonese', () => {
     localStorage.clear();
-    expect(readMyEnglish(localStorage)).toBe('off');
+    expect(readMyEnglish(localStorage)).toBe('track');
     saveMyEnglish(localStorage, 'cantonese');
     expect(readMyEnglish(localStorage)).toBe('cantonese');
     saveMyEnglish(localStorage, 'mandarin');
     expect(readMyEnglish(localStorage)).toBe('mandarin');
     saveMyEnglish(localStorage, 'off');
     expect(readMyEnglish(localStorage)).toBe('off');
+    saveMyEnglish(localStorage, 'track');
+    expect(localStorage.getItem('my-english')).toBeNull();
+    expect(readMyEnglish(localStorage)).toBe('track');
   });
 
-  it('treats an unknown stored value, or broken storage, as off', () => {
+  it('treats an unknown stored value, or broken storage, as following the track', () => {
     localStorage.clear();
     localStorage.setItem('my-english', 'klingon');
-    expect(readMyEnglish(localStorage)).toBe('off');
+    expect(readMyEnglish(localStorage)).toBe('track');
     const broken = {
       getItem: () => {
         throw new Error('blocked');
@@ -58,12 +62,24 @@ describe('Translate my English preference', () => {
       setItem: () => {
         throw new Error('blocked');
       },
+      removeItem: () => {
+        throw new Error('blocked');
+      },
     } as unknown as Storage;
-    expect(readMyEnglish(broken)).toBe('off');
+    expect(readMyEnglish(broken)).toBe('track');
     expect(() => {
       saveMyEnglish(broken, 'mandarin');
+      saveMyEnglish(broken, 'track');
     }).not.toThrow();
-    expect(readMyEnglish(null)).toBe('off');
+    expect(readMyEnglish(null)).toBe('track');
+  });
+
+  it('turns the track into Mandarin or Cantonese, and keeps a choice as it is', () => {
+    expect(resolveMyEnglish('track', 'mandarin')).toBe('mandarin');
+    expect(resolveMyEnglish('track', 'both')).toBe('mandarin');
+    expect(resolveMyEnglish('track', 'cantonese')).toBe('cantonese');
+    expect(resolveMyEnglish('off', 'cantonese')).toBe('off');
+    expect(resolveMyEnglish('mandarin', 'cantonese')).toBe('mandarin');
   });
 });
 
