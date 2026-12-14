@@ -3,7 +3,8 @@
 .draw-surface {
   display: block;
   width: 100%;
-  max-width: 360px;
+  /* On a phone, leave room beside the square to scroll the page with a finger. */
+  max-width: min(360px, calc(100vw - 96px));
   aspect-ratio: 1;
   margin-inline: auto;
   background: var(--c-surface);

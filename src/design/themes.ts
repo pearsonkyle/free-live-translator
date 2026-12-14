@@ -39,6 +39,12 @@ export interface ThemePalette {
   warnInk: string;
   /** Readable tone colours on this theme's surfaces: T1–T6 and neutral (index 6). */
   tones: ToneColours;
+  /**
+   * Fills that tell Mandarin readings from Cantonese ones, with ink text.
+   * Not tone colours: a coloured reading means its tone.
+   */
+  mandarin: string;
+  cantonese: string;
 }
 
 const LIGHT_TONES: ToneColours = [
@@ -77,6 +83,8 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
     shown: '#232323',
     warnInk: '#8A4B00',
     tones: LIGHT_TONES,
+    mandarin: '#DAE6F8',
+    cantonese: '#F8DDCD',
   },
   jade: {
     name: 'Jade',
@@ -94,6 +102,8 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
     shown: '#1E2A24',
     warnInk: '#8A4B00',
     tones: LIGHT_TONES,
+    mandarin: '#DAE6F8',
+    cantonese: '#F8DDCD',
   },
   lantern: {
     name: 'Lantern',
@@ -111,6 +121,8 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
     shown: '#2A1F1C',
     warnInk: '#8A4B00',
     tones: LIGHT_TONES,
+    mandarin: '#DAE6F8',
+    cantonese: '#F8DDCD',
   },
   porcelain: {
     name: 'Porcelain',
@@ -128,6 +140,8 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
     shown: '#1C2333',
     warnInk: '#8A4B00',
     tones: LIGHT_TONES,
+    mandarin: '#DAE6F8',
+    cantonese: '#F8DDCD',
   },
   ink: {
     name: 'Ink',
@@ -145,6 +159,8 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
     shown: '#FFE27A',
     warnInk: '#FFB54D',
     tones: DARK_TONES,
+    mandarin: '#233A5E',
+    cantonese: '#52301F',
   },
   midnight: {
     name: 'Midnight Jade',
@@ -162,6 +178,8 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
     shown: '#A6F0D3',
     warnInk: '#FFB54D',
     tones: DARK_TONES,
+    mandarin: '#233A5E',
+    cantonese: '#52301F',
   },
 };
 
@@ -199,6 +217,8 @@ export function themeVariables(palette: ThemePalette, calm: boolean): Record<str
     '--c-link': palette.link,
     '--c-shown': palette.shown,
     '--c-warn-ink': palette.warnInk,
+    '--c-mandarin': palette.mandarin,
+    '--c-cantonese': palette.cantonese,
     '--c-border': calm ? palette.line : palette.ink,
     '--bw': calm ? '1px' : '2px',
     '--shadow-s': calm ? 'none' : `3px 3px 0 ${palette.ink}`,

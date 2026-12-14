@@ -56,6 +56,16 @@ export interface WordsMessages {
     noParts: string;
     unknown: (char: string) => string;
     writeAt: (level: number) => string;
+    /** Each way to say the character, with its meanings. */
+    readings: string;
+    mandarin: string;
+    cantonese: string;
+    /** A reading button: "Play zhòng" or "Play zhòng, as in 看中". */
+    playReading: (reading: string, word: string | null) => string;
+    asIn: string;
+    /** Watch the stroke order, or practise writing, in the same square. */
+    practise: string;
+    watch: string;
   };
   reader: {
     title: string;
@@ -145,6 +155,14 @@ const EN: WordsMessages = {
     noParts: 'A basic shape: it is not built from smaller parts.',
     unknown: (char) => `No details for “${char}” yet.`,
     writeAt: (level) => `Written by hand from HSK ${String(level)}`,
+    readings: 'Readings',
+    mandarin: 'Mandarin',
+    cantonese: 'Cantonese',
+    playReading: (reading, word) =>
+      word === null ? `Play ${reading}` : `Play ${reading}, said in ${word}`,
+    asIn: 'Said in',
+    practise: 'Watch or practise',
+    watch: 'Watch',
   },
   reader: {
     title: 'Reader',
@@ -232,6 +250,14 @@ const ZH_HANS: WordsMessages = {
     noParts: '基本字形，不能再拆分。',
     unknown: (char) => `还没有「${char}」的资料。`,
     writeAt: (level) => `HSK ${String(level)} 起要求手写`,
+    readings: '读音',
+    mandarin: '普通话',
+    cantonese: '粤语',
+    playReading: (reading, word) =>
+      word === null ? `播放 ${reading}` : `播放 ${reading}（${word}）`,
+    asIn: '例词',
+    practise: '看笔顺或练习',
+    watch: '看笔顺',
   },
   reader: {
     title: '阅读器',
@@ -318,6 +344,14 @@ const ZH_HANT: WordsMessages = {
     noParts: '基本字形，不能再拆分。',
     unknown: (char) => `還沒有「${char}」的資料。`,
     writeAt: (level) => `HSK ${String(level)} 起要求手寫`,
+    readings: '讀音',
+    mandarin: '普通話',
+    cantonese: '粵語',
+    playReading: (reading, word) =>
+      word === null ? `播放 ${reading}` : `播放 ${reading}（${word}）`,
+    asIn: '例詞',
+    practise: '看筆順或練習',
+    watch: '看筆順',
   },
   reader: {
     title: '閱讀器',

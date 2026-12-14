@@ -20,6 +20,7 @@ import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildShapes, CONFUSABLES } from './shapes.mjs';
+import { fixCharacterJyutping } from './jyutping-readings.mjs';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -464,6 +465,11 @@ async function main() {
   for (const entry of entries) {
     entry.jyutping = jyutpingFor(ToJyutping, entry.traditional);
   }
+  const fixed = fixCharacterJyutping(entries, (char) => {
+    const readings = ToJyutping.getJyutpingCandidates(char)?.[0]?.[1] ?? [];
+    return Array.isArray(readings) ? readings : [readings];
+  });
+  console.log(`  ${String(fixed)} character readings take the Jyutping of their own words`);
 
   // Characters: Make Me a Hanzi, with HSK levels and Cantonese readings.
   const mmahText = await readFile(await fetchSource(SOURCES.mmah), 'utf8');
