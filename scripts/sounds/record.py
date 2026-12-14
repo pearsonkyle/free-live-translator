@@ -271,7 +271,7 @@ for n, item in enumerate(items):
         recogniser.decode_stream(stream)
         takes[item['id']].append({'heard': stream.result.text.strip(),
                                   'seconds': round(speech_seconds(samples, audio.sample_rate), 3),
-                                  'voice': VOICE, 'speaker': speaker})
+                                  'voice': VOICE, 'speaker': speaker, 'speed': args.speed})
     if n % 200 == 0:
         print(f'{n}/{len(items)}', flush=True)
 
