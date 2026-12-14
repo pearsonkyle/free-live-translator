@@ -1,21 +1,38 @@
 import type { JSX } from 'react';
 import { Link } from 'react-router';
 import { Section } from '../../design/controls';
+import type { CharTable } from '../../engines/chars/chars';
 import { useWordsMessages } from '../words/messages';
-import { useShapes, valueOf } from '../words/useContent';
+import { useChars, useShapes, valueOf } from '../words/useContent';
 import { useWriteMessages } from '../write/messages';
 import { GRAPH_HEIGHT, GRAPH_WIDTH, graphLayout, NODE_RADIUS, percent } from './layout';
+import { firstMeaning } from './drill';
+import { usePeek } from './usePeek';
 import './lookalikes.css';
 
 const SHOWN = 8;
 
 const charPath = (char: string): string => `/char/${encodeURIComponent(char)}`;
 
-/** The characters that look like this one: a row of links and a little map of how alike. */
+/** A character's reading and first meaning, for a screen reader: what holding it shows. */
+function spoken(table: CharTable | null, char: string): string[] {
+  const info = table?.get(char);
+  if (!info) {
+    return [];
+  }
+  return [info.pinyin[0] ?? '', firstMeaning(info.definition) ?? ''].filter((part) => part !== '');
+}
+
+/**
+ * The characters that look like this one: a row of links and a little map of
+ * how alike. Hold one to see how it is said and what it means.
+ */
 export function LookAlikes({ char, lang }: { char: string; lang: string }): JSX.Element | null {
   const t = useWriteMessages().lookAlikes;
   const words = useWordsMessages();
   const index = valueOf(useShapes());
+  const table = valueOf(useChars());
+  const peek = usePeek({ table, lang });
   if (!index) {
     return null;
   }
@@ -42,14 +59,21 @@ export function LookAlikes({ char, lang }: { char: string; lang: string }): JSX.
   const cy = GRAPH_HEIGHT / 2;
   return (
     <Section title={t.title}>
-      <p className="muted small">{t.detail}</p>
+      <p className="muted small">
+        {t.detail} {t.holdHint}
+      </p>
       <div className="lookalike-row">
         {neighbours.map((near) => (
           <Link
             key={near.char}
-            className="lookalike"
+            {...peek.hold(near.char)}
+            className="lookalike holdable"
             to={charPath(near.char)}
-            aria-label={`${near.char}, ${t.similarity(percent(near.score))}`}
+            aria-label={[
+              near.char,
+              ...spoken(table, near.char),
+              t.similarity(percent(near.score)),
+            ].join(', ')}
           >
             <span className="hz" lang={lang}>
               {near.char}
@@ -77,7 +101,13 @@ export function LookAlikes({ char, lang }: { char: string; lang: string }): JSX.
           />
         ))}
         {nodes.map((node) => (
-          <Link key={node.char} to={charPath(node.char)} tabIndex={-1}>
+          <Link
+            key={node.char}
+            {...peek.hold(node.char)}
+            className="holdable"
+            to={charPath(node.char)}
+            tabIndex={-1}
+          >
             <g className="node" transform={`translate(${String(node.x)} ${String(node.y)})`}>
               <circle r={NODE_RADIUS} />
               <text className="hz" lang={lang}>
@@ -96,6 +126,7 @@ export function LookAlikes({ char, lang }: { char: string; lang: string }): JSX.
       <Link className="btn ghost" to={`/practice/lookalikes?char=${encodeURIComponent(char)}`}>
         {t.practise}
       </Link>
+      {peek.tip}
     </Section>
   );
 }

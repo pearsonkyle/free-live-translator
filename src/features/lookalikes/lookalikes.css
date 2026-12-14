@@ -105,3 +105,57 @@
 .drill-key .hz {
   font-size: 1.4rem;
 }
+
+/* Hold a character to see its reading and meaning. */
+
+.holdable {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.peek-tip {
+  position: fixed;
+  z-index: 30;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(20rem, calc(100vw - 16px));
+  padding: 8px 14px 8px 10px;
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-s, 12px);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-s);
+  pointer-events: none;
+}
+
+.peek-char {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.peek-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.peek-meaning {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .peek-tip {
+    animation: peek-in 120ms ease-out;
+  }
+}
+
+@keyframes peek-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

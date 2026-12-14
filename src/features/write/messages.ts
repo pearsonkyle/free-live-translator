@@ -71,6 +71,11 @@ export interface WriteMessages {
     drillAgain: string;
     drillEmpty: string;
     pairs: string;
+    /** Holding a character shows its reading and meaning. */
+    holdHint: string;
+    drillHold: string;
+    /** After a right answer whose meaning the learner peeked at. */
+    peeked: string;
   };
   search: {
     title: string;
@@ -187,6 +192,9 @@ const en: WriteMessages = {
     drillAgain: 'Another round',
     drillEmpty: 'The look-alikes data is not in this build yet.',
     pairs: 'Mixed up often',
+    holdHint: 'Hold one to see how it is said and what it means.',
+    drillHold: 'Not sure? Hold a character to see how it is said and what it means.',
+    peeked: 'You peeked at this one, so it does not count as right.',
   },
   search: {
     title: 'Draw to search',
@@ -309,6 +317,9 @@ const zhHans: WriteMessages = {
     drillAgain: '再来一轮',
     drillEmpty: '这个版本还没有形近字数据。',
     pairs: '常常混淆',
+    holdHint: '按住一个字，可以看读音和意思。',
+    drillHold: '不确定？按住一个字，可以看读音和意思。',
+    peeked: '这题你看了提示，所以不算答对。',
   },
   search: {
     title: '手写查字',
@@ -417,6 +428,9 @@ const zhHant: WriteMessages = {
     drillAgain: '再來一輪',
     drillEmpty: '這個版本還沒有形近字資料。',
     pairs: '常常混淆',
+    holdHint: '按住一個字，可以看讀音和意思。',
+    drillHold: '不確定？按住一個字，可以看讀音和意思。',
+    peeked: '這題你看了提示，所以不算答對。',
   },
   search: {
     title: '手寫查字',

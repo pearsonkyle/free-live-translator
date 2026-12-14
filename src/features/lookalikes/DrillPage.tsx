@@ -16,6 +16,7 @@ import { chineseLang } from '../words/reading';
 import { useChars, useShapes, valueOf } from '../words/useContent';
 import { useWriteMessages } from '../write/messages';
 import { drillQuestions, firstMeaning } from './drill';
+import { usePeek } from './usePeek';
 import '../../design/learn.css';
 import './lookalikes.css';
 
@@ -38,6 +39,8 @@ export default function DrillPage(): JSX.Element {
   const [at, setAt] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [right, setRight] = useState(0);
+  // A held character shows its meaning; a right answer after that is not scored.
+  const [peeked, setPeeked] = useState(false);
   const [notice, setNotice] = useState('');
   const [visit] = useState(() => String(clock.now()));
   const startedAt = useRef(clock.now());
@@ -70,6 +73,15 @@ export default function DrillPage(): JSX.Element {
     [course, table],
   );
 
+  const peek = usePeek({
+    table,
+    lang,
+    gloss,
+    onPeek: () => {
+      setPeeked(true);
+    },
+  });
+
   const questions = useMemo(() => {
     if (!shapes || !table) {
       return [];
@@ -92,7 +104,7 @@ export default function DrillPage(): JSX.Element {
       return;
     }
     setPicked(char);
-    if (char === question.answer) {
+    if (char === question.answer && !peeked) {
       setRight((count) => count + 1);
     }
   };
@@ -100,6 +112,7 @@ export default function DrillPage(): JSX.Element {
   const next = (): void => {
     const nextAt = at + 1;
     setPicked(null);
+    setPeeked(false);
     setAt(nextAt);
     if (nextAt >= questions.length) {
       const now = clock.now();
@@ -127,6 +140,7 @@ export default function DrillPage(): JSX.Element {
     setRound((n) => n + 1);
     setAt(0);
     setPicked(null);
+    setPeeked(false);
     setRight(0);
     setNotice('');
     startedAt.current = clock.now();
@@ -186,13 +200,13 @@ export default function DrillPage(): JSX.Element {
               <li key={char}>
                 <button
                   type="button"
-                  className={`answer hz${state}`}
+                  {...peek.hold(char, () => {
+                    choose(char);
+                  })}
+                  className={`answer hz holdable${state}`}
                   lang={lang}
                   aria-pressed={picked === char}
                   disabled={picked !== null}
-                  onClick={() => {
-                    choose(char);
-                  }}
                 >
                   <span>{char}</span>
                 </button>
@@ -206,6 +220,7 @@ export default function DrillPage(): JSX.Element {
             role="status"
             aria-live="polite"
           >
+            {picked === question.answer && peeked && <p className="small">{t.peeked}</p>}
             <ul className="drill-key">
               {question.options.map((char) => (
                 <li key={char}>
@@ -223,6 +238,8 @@ export default function DrillPage(): JSX.Element {
             </button>
           </div>
         )}
+        {picked === null && <p className="muted small">{t.drillHold}</p>}
+        {peek.tip}
       </div>
     );
   } else {
