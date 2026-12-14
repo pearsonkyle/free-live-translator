@@ -6,7 +6,9 @@
 // that a clipped or a drawn-out take is never kept.
 //
 // usage: npx tsx scripts/sounds/pick.mts ITEMS.json TAKES_DIR
-// Writes TAKES_DIR/picks.json and prints how many clips passed.
+// Writes TAKES_DIR/picks.json, doubtful.tsv (clips heard wrong or with a tone
+// heard wrong) and unheard.tsv (clips heard wrong in every take, for
+// record.py --only), and prints how many clips passed.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkTones, readingTones, spokenWordTones } from '../../src/engines/pitch/tones';
@@ -104,6 +106,7 @@ let heardAll = 0;
 let tonesAll = 0;
 let both = 0;
 const doubtful: string[] = [];
+const unheard: string[] = [];
 for (const item of list.items) {
   const takes = recorded.takes[item.id];
   if (!takes || takes.length === 0) {
@@ -132,6 +135,9 @@ for (const item of list.items) {
   heardAll += pick.heard === 1 ? 1 : 0;
   tonesAll += pick.tones === 1 ? 1 : 0;
   both += pick.heard === 1 && pick.tones === 1 ? 1 : 0;
+  if (pick.heard < 1) {
+    unheard.push(`${item.id}\t${item.word || '·'}\t${item.pinyin}\theard ${pick.transcript}`);
+  }
   if (pick.heard < 1 || pick.tones < 1) {
     doubtful.push(
       `${item.id}\t${item.word || '·'}\t${item.pinyin}\theard ${pick.transcript}\ttones ${pick.tones.toFixed(2)}`,
@@ -140,6 +146,7 @@ for (const item of list.items) {
 }
 writeFileSync(join(dir, 'picks.json'), JSON.stringify(picks));
 writeFileSync(join(dir, 'doubtful.tsv'), `${doubtful.join('\n')}\n`);
+writeFileSync(join(dir, 'unheard.tsv'), `${unheard.join('\n')}\n`);
 const total = Object.keys(picks).length;
 console.log(
   `${String(total)} clips: heard right ${String(heardAll)}, tones right ${String(tonesAll)}, both ${String(both)}; ${String(doubtful.length)} doubtful in doubtful.tsv`,

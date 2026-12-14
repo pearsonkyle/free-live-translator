@@ -36,8 +36,14 @@ could not say a character's other readings.
    voice.
 3. **Pick** (`scripts/sounds/pick.mts`): each take is transcribed by SenseVoice and its tones are checked by the app's
    own tone checker (`src/engines/pitch`). The best take wins (heard right counts twice as much as tones; among equals,
-   the take of typical length). A clip the recogniser heard wrong in every take is left out.
-4. **Pack** (`scripts/sounds/pack.mjs`): trimmed, levelled, MP3 at 32 kb/s mono (every browser decodes it), joined into
+   the take of typical length).
+4. **Try again**: the clips not heard right in any take get eight more Baker takes (`--only unheard.tsv`), and are
+   picked again.
+5. **Second voice**: Baker says some words wrong in every take, and the same way each time (三 as cān, 饭 as dàn, 忙 as
+   méng, 万 as an English "one"). Those clips are recorded with
+   [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), forced the same way, in eight takes by four
+   of its female speakers (zf_072, zf_099, zf_092, zf_007), and picked again. A clip heard wrong in every take of both voices is left out.
+6. **Pack** (`scripts/sounds/pack.mjs`): trimmed, levelled, MP3 at 32 kb/s mono (every browser decodes it), joined into
    files of about 1.5 MB, with `index.json` saying where each clip is. Traditional forms share the clip of the
    simplified word. The result is committed in `content/sounds/zh/` and copied, renamed by hash, by
    `npm run content`.
@@ -77,14 +83,48 @@ picking the best of four worth it.
 ## Making the pack again
 
 Needs Python with `sherpa-onnx`, `numpy` and `soundfile`, Node, and ffmpeg with libmp3lame. Download and unpack
-`matcha-icefall-zh-baker`, `vocos-22khz-univ.onnx` and `sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17` from the
-sherpa-onnx releases, then:
+`matcha-icefall-zh-baker`, `vocos-22khz-univ.onnx`, `kokoro-multi-lang-v1_1` and
+`sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17` from the sherpa-onnx releases. Then make the list:
 
 ```bash
 npm run content
+```
+
+```bash
 node scripts/sounds/list.mjs /tmp/sounds/items.json
-python -I scripts/sounds/record.py VOICE_DIR VOCODER SENSEVOICE_DIR /tmp/sounds/items.json /tmp/sounds/takes --takes 4
+```
+
+Record four Baker takes of every clip, and pick:
+
+```bash
+python -I scripts/sounds/record.py BAKER_DIR SENSEVOICE_DIR /tmp/sounds/items.json /tmp/sounds/takes --vocoder vocos-22khz-univ.onnx --takes 4
+```
+
+```bash
 npx tsx scripts/sounds/pick.mts /tmp/sounds/items.json /tmp/sounds/takes
+```
+
+Eight more Baker takes of the clips no take was heard right in (`unheard.tsv`), then pick again:
+
+```bash
+python -I scripts/sounds/record.py BAKER_DIR SENSEVOICE_DIR /tmp/sounds/items.json /tmp/sounds/takes --vocoder vocos-22khz-univ.onnx --takes 8 --only /tmp/sounds/takes/unheard.tsv
+```
+
+```bash
+npx tsx scripts/sounds/pick.mts /tmp/sounds/items.json /tmp/sounds/takes
+```
+
+Kokoro for the clips still heard wrong, then pick again and pack:
+
+```bash
+python -I scripts/sounds/record.py KOKORO_DIR SENSEVOICE_DIR /tmp/sounds/items.json /tmp/sounds/takes --speakers 39,57,54,9 --takes 8 --only /tmp/sounds/takes/unheard.tsv
+```
+
+```bash
+npx tsx scripts/sounds/pick.mts /tmp/sounds/items.json /tmp/sounds/takes
+```
+
+```bash
 node scripts/sounds/pack.mjs /tmp/sounds/items.json /tmp/sounds/takes
 ```
 

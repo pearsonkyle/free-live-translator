@@ -3,7 +3,8 @@
 // (mono, 32 kb/s, which every browser decodes) and joined into files of about
 // 1.5 MB, with index.json saying where each clip is. A clip the recogniser
 // could not hear right in any take is left out: the app says that word with
-// its usual voice instead.
+// its usual voice instead. Kokoro's takes (24 kHz) are brought to Baker's
+// 22.05 kHz, so the whole pack has one rate.
 //
 // usage: node scripts/sounds/pack.mjs ITEMS.json TAKES_DIR [OUT_DIR]
 //   ITEMS.json from scripts/sounds/list.mjs; TAKES_DIR from scripts/sounds/record.py,
@@ -25,11 +26,22 @@ const FILE_BYTES = 1.5 * 1024 * 1024;
 const PEAK = 0.89; // -1 dBFS
 const LEAD_SECONDS = 0.03;
 const TAIL_SECONDS = 0.12;
+const RATE = 22050;
+const VOICES = {
+  baker: {
+    name: 'Matcha-TTS, Baker voice (sherpa-onnx matcha-icefall-zh-baker, vocos-22khz-univ)',
+    licence:
+      'Apache-2.0; trained on the Baker Chinese Standard Mandarin Speech Corpus, which is for non-commercial use only',
+  },
+  kokoro: {
+    name: 'Kokoro v1.1-zh (sherpa-onnx kokoro-multi-lang-v1_1)',
+    licence: 'Apache-2.0',
+  },
+};
 
 function readWav(path) {
   const b = readFileSync(path);
   let pos = 12;
-  let rate = 0;
   while (pos < b.length) {
     const id = b.toString('ascii', pos, pos + 4);
     const size = b.readUInt32LE(pos + 4);
@@ -102,10 +114,10 @@ mkdirSync(outDir, { recursive: true });
 const clips = {};
 const main = {};
 const left = [];
+const byVoice = { baker: 0, kokoro: 0 };
 const files = [];
 let chunks = [];
 let size = 0;
-let rate = 0;
 const flush = () => {
   if (chunks.length > 0) {
     const name = `clips-${String(files.length)}.bin`;
@@ -122,7 +134,7 @@ for (const item of items) {
     continue;
   }
   const wav = readWav(join(takesDir, `${item.id}.${String(pick.take)}.wav`));
-  rate = wav.rate;
+  const voice = recorded.takes[item.id][pick.take].voice;
   const samples = tidy(wav.samples, wav.rate);
   const input = join(work, 'clip.wav');
   const output = join(work, 'clip.mp3');
@@ -139,6 +151,8 @@ for (const item of items) {
     '32k',
     '-ac',
     '1',
+    '-ar',
+    String(RATE),
     '-id3v2_version',
     '0',
     output,
@@ -157,21 +171,24 @@ for (const item of items) {
   }
   chunks.push(mp3);
   size += mp3.length;
+  byVoice[voice] += 1;
 }
 flush();
 rmSync(work, { recursive: true, force: true });
 
+const used = Object.keys(byVoice).filter((voice) => byVoice[voice] > 0);
 writeFileSync(
   join(outDir, 'index.json'),
   `${JSON.stringify({
     format: 1,
     voice: {
-      name: 'Matcha-TTS, Baker voice (sherpa-onnx matcha-icefall-zh-baker, vocos-22khz-univ)',
-      speed: recorded.speed,
-      licence:
-        'Model Apache-2.0; trained on the Baker Chinese Standard Mandarin Speech Corpus, which is for non-commercial use only',
+      name: used
+        .map((voice) => `${VOICES[voice].name}: ${String(byVoice[voice])} clips`)
+        .join('; '),
+      speed: recorded.runs.baker.speed,
+      licence: used.map((voice) => `${VOICES[voice].name}: ${VOICES[voice].licence}`).join('; '),
     },
-    sampleRate: rate,
+    sampleRate: RATE,
     files,
     main,
     clips,
@@ -179,5 +196,5 @@ writeFileSync(
 );
 const total = files.reduce((sum, name) => sum + readFileSync(join(outDir, name)).length, 0);
 console.log(
-  `${String(Object.keys(clips).length)} clips in ${String(files.length)} files, ${(total / 1048576).toFixed(1)} MB; left out ${String(left.length)}: ${left.join(' ')}`,
+  `${String(Object.keys(clips).length)} clips in ${String(files.length)} files, ${(total / 1048576).toFixed(1)} MB (${used.map((voice) => `${voice} ${String(byVoice[voice])}`).join(', ')}); left out ${String(left.length)}: ${left.join(' ')}`,
 );

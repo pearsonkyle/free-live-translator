@@ -111,7 +111,10 @@ This app is built on open models and open data.
   (reading aloud, see [docs/tts.md](docs/tts.md)). The word recordings were made
   on a computer with the Matcha Baker voice from sherpa-onnx (Apache-2.0; its
   training data is for non-commercial use, see
-  [docs/learning/word-sounds.md](docs/learning/word-sounds.md)).
+  [docs/learning/word-sounds.md](docs/learning/word-sounds.md)), and the few
+  that Baker says wrong with
+  [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)
+  (Apache-2.0).
 - **Data:** [CC-CEDICT](https://cc-cedict.org/wiki/) (CC BY-SA 4.0), the
   [HSK 3.0 list](https://github.com/ivankra/hsk30) (MIT),
   [jieba](https://github.com/fxsjy/jieba) word frequencies (MIT),

@@ -673,7 +673,9 @@ async function main() {
       '  (matcha-icefall-zh-baker, Apache-2.0, https://github.com/k2-fsa/sherpa-onnx) and the',
       '  vocos-22khz-univ vocoder. The voice learned from the Baker Chinese Standard Mandarin',
       '  Speech Corpus (https://en.data-baker.com/datasets/freeDatasets/), which is for',
-      '  non-commercial use only; so are these recordings.',
+      '  non-commercial use only; so are these recordings. The few words and syllables',
+      '  Baker says wrong were recorded with Kokoro v1.1-zh (Apache-2.0,',
+      '  https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh, sherpa-onnx kokoro-multi-lang-v1_1).',
       '',
     ].join('\n'),
   );
