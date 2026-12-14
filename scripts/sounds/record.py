@@ -17,7 +17,9 @@ lexicon does.
 The decoder samples noise, so every take differs a little.
 
 usage: python -I scripts/sounds/record.py VOICE_DIR VOCODER SENSEVOICE_DIR ITEMS.json OUT_DIR
-           [--takes 4] [--speed 0.9] [--threads 4]
+           [--takes 4] [--speed 0.9] [--threads 4] [--only doubtful.tsv]
+  --only: record just the clips whose ids start the lines of this file (the
+          doubtful.tsv that pick.mts writes), adding takes after those in OUT_DIR
   VOICE_DIR: the unpacked matcha-icefall-zh-baker release archive
   VOCODER: vocos-22khz-univ.onnx
   SENSEVOICE_DIR: sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
@@ -42,6 +44,7 @@ parser.add_argument('out')
 parser.add_argument('--takes', type=int, default=4)
 parser.add_argument('--speed', type=float, default=0.9)
 parser.add_argument('--threads', type=int, default=4)
+parser.add_argument('--only')
 args = parser.parse_args()
 
 # Neutral-tone syllables Baker learned (from how often its lexicon uses them).
@@ -149,6 +152,11 @@ for item in items:
 for line in skipped:
     print('skipped:', line)
 items = [item for item in items if item['id'] in texts]
+previous = {}
+if args.only:
+    wanted = {line.split('\t', 1)[0].strip() for line in open(args.only, encoding='utf-8') if line.strip()}
+    items = [item for item in items if item['id'] in wanted]
+    previous = json.load(open(os.path.join(args.out, 'takes.json'), encoding='utf-8'))['takes']
 
 os.makedirs(args.out, exist_ok=True)
 used = set(placeholders.values())
@@ -182,10 +190,11 @@ def speech_seconds(samples, rate):
     return float((loud[-1] - loud[0]) / rate) if len(loud) else 0.0
 
 
-takes = {}
+takes = previous
 for n, item in enumerate(items):
-    takes[item['id']] = []
-    for take in range(args.takes):
+    takes[item['id']] = takes.get(item['id'], [])
+    first = len(takes[item['id']])
+    for take in range(first, first + args.takes):
         audio = tts.generate(texts[item['id']], sid=0, speed=args.speed)
         samples = np.asarray(audio.samples, dtype=np.float32)
         sf.write(os.path.join(args.out, f"{item['id']}.{take}.wav"), samples, audio.sample_rate,
