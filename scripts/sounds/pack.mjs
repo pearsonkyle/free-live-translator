@@ -3,7 +3,10 @@
 // (mono, 32 kb/s, which every browser decodes) and joined into files of about
 // 1.5 MB, with index.json saying where each clip is. A clip the recogniser
 // could not hear right in any take is left out: the app says that word with
-// its usual voice instead. Kokoro's takes (24 kHz) are brought to Baker's
+// its usual voice instead. Kokoro gets tones wrong more often than Baker (a
+// quarter of its lone syllables, against Baker's few lone third tones that the
+// tone checker hears as rising), so a Kokoro clip is kept only if every tone
+// was heard right too. Kokoro's takes (24 kHz) are brought to Baker's
 // 22.05 kHz, so the whole pack has one rate.
 //
 // usage: node scripts/sounds/pack.mjs ITEMS.json TAKES_DIR [OUT_DIR]
@@ -42,6 +45,7 @@ const VOICES = {
 function readWav(path) {
   const b = readFileSync(path);
   let pos = 12;
+  let rate = 0;
   while (pos < b.length) {
     const id = b.toString('ascii', pos, pos + 4);
     const size = b.readUInt32LE(pos + 4);
@@ -129,12 +133,12 @@ const flush = () => {
 };
 for (const item of items) {
   const pick = picks[item.id];
-  if (!pick || pick.heard < 1) {
+  const voice = pick ? recorded.takes[item.id][pick.take].voice : '';
+  if (!pick || pick.heard < 1 || (voice === 'kokoro' && pick.tones < 1)) {
     left.push(`${item.word}|${item.pinyin}`);
     continue;
   }
   const wav = readWav(join(takesDir, `${item.id}.${String(pick.take)}.wav`));
-  const voice = recorded.takes[item.id][pick.take].voice;
   const samples = tidy(wav.samples, wav.rate);
   const input = join(work, 'clip.wav');
   const output = join(work, 'clip.mp3');
