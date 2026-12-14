@@ -27,13 +27,17 @@ export const contentManifestSchema = z.object({
       files: z.array(file),
     }),
     lookalikes: z.object({ size: z.number(), files: z.array(file) }).optional(),
+    /** Recorded word and syllable sounds (absent in builds before 0.32). */
+    sounds: z
+      .object({ size: z.number(), index: file, files: z.array(file), clips: z.number() })
+      .optional(),
   }),
 });
 
 export type ContentManifest = z.infer<typeof contentManifestSchema>;
 export type ContentFile = z.infer<typeof file>;
 export type PackId = keyof ContentManifest['packs'];
-export const PACK_IDS: readonly PackId[] = ['dictionary', 'strokes', 'lookalikes'];
+export const PACK_IDS: readonly PackId[] = ['sounds', 'dictionary', 'strokes', 'lookalikes'];
 
 export function packFiles(manifest: ContentManifest, id: PackId): ContentFile[] {
   switch (id) {
@@ -43,6 +47,10 @@ export function packFiles(manifest: ContentManifest, id: PackId): ContentFile[] 
       return manifest.packs.strokes.files;
     case 'lookalikes':
       return manifest.packs.lookalikes?.files ?? [];
+    case 'sounds': {
+      const sounds = manifest.packs.sounds;
+      return sounds ? [sounds.index, ...sounds.files] : [];
+    }
   }
 }
 

@@ -679,3 +679,62 @@
 .picture {
   display: block;
 }
+
+/* The word sheet's sound-by-sound breakdown: one button per syllable as said. */
+.sound-by-sound-head {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.syllable-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.syllable-chip {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 6px 10px 4px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-s);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.syllable-chip .hz {
+  font-size: calc(1.5rem * var(--hanzi-scale));
+  line-height: 1.1;
+}
+
+.syllable-chip .pinyin {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.syllable-chip .tone-contour {
+  width: 28px;
+  height: 20px;
+}
+
+.syllable-chip.on {
+  border-color: var(--c-ink);
+  background: color-mix(in srgb, var(--c-accent) 30%, var(--c-paper));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .syllable-chip {
+    transition:
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+}

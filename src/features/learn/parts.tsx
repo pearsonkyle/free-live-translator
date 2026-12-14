@@ -19,12 +19,15 @@ export function SpeakButton({
   label,
   rate = 1,
   big = false,
+  reading,
 }: {
   text: string;
   lesson: LessonText;
   label?: string;
   rate?: number;
   big?: boolean;
+  /** The reading in numbered pinyin, so a recording plays the right one. */
+  reading?: string | undefined;
 }): JSX.Element {
   const voice = useVoice();
   const t = useLearnMessages().lesson;
@@ -34,9 +37,9 @@ export function SpeakButton({
       type="button"
       className={big ? 'btn big listen-btn' : 'btn speak-btn'}
       onClick={() => {
-        voice.speak(text, lesson.voice, rate);
+        voice.speak(text, lesson.voice, rate, undefined, undefined, reading);
       }}
-      disabled={!voice.canSpeak(lesson.voice)}
+      disabled={!voice.canSpeak(lesson.voice, text, reading)}
       aria-label={big ? undefined : name}
     >
       <SpeakerGlyph size={big ? 28 : 18} />
@@ -116,7 +119,7 @@ export function WordCard({ word, lesson }: { word: CourseWord; lesson: LessonTex
       <div className="row word-card-top">
         <WordPicture word={word} />
         <WordFace word={word} lesson={lesson} reading="show" />
-        <SpeakButton text={lesson.written(word)} lesson={lesson} />
+        <SpeakButton text={lesson.written(word)} lesson={lesson} reading={word.pinyin} />
       </div>
       <p className="word-gloss">{word.gloss}</p>
       {word.note && <p className="muted small">{lesson.display(word.note)}</p>}
@@ -145,7 +148,7 @@ export function WordTable({
             <td className="pinyin">{shownReading(readingOf(word, lesson.lang), lesson.lang)}</td>
             <td>{word.gloss}</td>
             <td>
-              <SpeakButton text={lesson.written(word)} lesson={lesson} />
+              <SpeakButton text={lesson.written(word)} lesson={lesson} reading={word.pinyin} />
             </td>
           </tr>
         ))}

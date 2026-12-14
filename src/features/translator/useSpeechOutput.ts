@@ -74,6 +74,15 @@ export interface SpeechOutput {
   voiceFor: (language: SpokenLanguage) => Voice | null;
   /** Reads text aloud; `key` names the line (one line at a time). Speed 1 is normal. */
   speak: (key: number, text: string, language: SpokenLanguage, speed?: number) => void;
+  /**
+   * Plays audio made elsewhere (a recorded word) as line `key`, through the
+   * same player: it replaces whatever was being read, and stop() stops it.
+   * `load` may take a moment; null means there is nothing to play.
+   */
+  playAudio: (
+    key: number,
+    load: () => Promise<{ samples: Float32Array; sampleRate: number } | null>,
+  ) => void;
   stop: () => void;
   /** Call from taps so iOS allows audio later on. */
   unlock: () => void;
@@ -328,6 +337,43 @@ export function useSpeechOutput(
     [deps, startSpeaker],
   );
 
+  const playAudio = useCallback(
+    (
+      key: number,
+      load: () => Promise<{ samples: Float32Array; sampleRate: number } | null>,
+    ): void => {
+      if (!deps) {
+        return;
+      }
+      deps.player.stop();
+      const id = nextIdRef.current++;
+      latestRef.current = { id, key };
+      setError(null);
+      setReading({ key, phase: 'preparing' });
+      void load().then(
+        (audio) => {
+          if (latestRef.current?.id !== id) {
+            return;
+          }
+          latestRef.current = null;
+          if (audio) {
+            void play(key, audio.samples, audio.sampleRate);
+          } else {
+            setReading(null);
+          }
+        },
+        (reason: unknown) => {
+          if (latestRef.current?.id === id) {
+            latestRef.current = null;
+            setReading(null);
+            setError(errorText(reason));
+          }
+        },
+      );
+    },
+    [deps, play],
+  );
+
   const download = useCallback(
     (voiceId: string): void => {
       if (!deps || !manifest || downloadsRef.current.has(voiceId)) {
@@ -448,6 +494,7 @@ export function useSpeechOutput(
     remove,
     voiceFor,
     speak,
+    playAudio,
     stop,
     unlock,
     isOutputActive,

@@ -508,6 +508,8 @@ export function Spike({
   const lookupVoice = useMemo<VoiceApi>(
     () => ({
       canSpeak: (language) => voiceFor(language) !== null,
+      // The translator reads with its own voice, already loaded.
+      hasRecording: () => false,
       speak: (text, language, rate) => {
         unlockAudio();
         speak(LOOKUP_KEY, text, language, rate);

@@ -1,9 +1,11 @@
 import { act, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { parseSoundsIndex, WordSounds } from '../../../src/engines/sounds/wordSounds';
 import type { SpeechDeps } from '../../../src/features/translator/useSpeechOutput';
 import { VoiceProvider } from '../../../src/features/words/voice';
 import { useVoice, type VoiceApi } from '../../../src/features/words/voiceContext';
 import { INITIAL_SYNC, useSyncState } from '../../../src/offline/syncState';
+import { SOUND_FILES, SOUNDS_INDEX } from '../../content/fakeSounds';
 import { manifestJson } from '../../tts/fixture';
 
 class FakeUtterance {
@@ -50,14 +52,20 @@ function noOwnVoices(): SpeechDeps {
   };
 }
 
-function renderVoice(deps: SpeechDeps = noOwnVoices()): { current: VoiceApi } {
+const noSounds = (): Promise<WordSounds | null> => Promise.resolve(null);
+
+function renderVoice(
+  deps: SpeechDeps = noOwnVoices(),
+  sounds: () => Promise<WordSounds | null> = noSounds,
+  decode?: (bytes: ArrayBuffer, sampleRate: number) => Promise<Float32Array>,
+): { current: VoiceApi } {
   const ref: { current: VoiceApi | null } = { current: null };
   function Probe(): null {
     ref.current = useVoice();
     return null;
   }
   render(
-    <VoiceProvider deps={deps}>
+    <VoiceProvider deps={deps} sounds={sounds} {...(decode ? { decode } : {})}>
       <Probe />
     </VoiceProvider>,
   );
@@ -131,5 +139,137 @@ describe('learning voice', () => {
     await waitFor(() => {
       expect(voice.current.canSpeak('mandarin')).toBe(true);
     });
+  });
+});
+
+describe('recorded word sounds', () => {
+  /** A player that plays until the test says the clip has ended. */
+  function heldPlayer(): SpeechDeps['player'] & {
+    played: { samples: number[]; sampleRate: number }[];
+    end: () => void;
+  } {
+    const played: { samples: number[]; sampleRate: number }[] = [];
+    let finish: (() => void) | null = null;
+    return {
+      played,
+      play: vi.fn((samples: Float32Array, sampleRate: number) => {
+        played.push({ samples: [...samples], sampleRate });
+        return new Promise<void>((resolve) => {
+          finish = resolve;
+        });
+      }),
+      stop: vi.fn(),
+      unlock: vi.fn(),
+      end: () => {
+        finish?.();
+      },
+    };
+  }
+
+  const pack = (): Promise<WordSounds> =>
+    Promise.resolve(
+      new WordSounds(parseSoundsIndex(SOUNDS_INDEX), (file) =>
+        Promise.resolve((SOUND_FILES[file] ?? new Uint8Array()).slice().buffer),
+      ),
+    );
+  /** "Decodes" a clip into one sample per byte, so the test can tell clips apart. */
+  const bytesAsSamples = (bytes: ArrayBuffer): Promise<Float32Array> =>
+    Promise.resolve(Float32Array.from(new Uint8Array(bytes)));
+
+  async function renderWithSounds(
+    player = heldPlayer(),
+    decode = bytesAsSamples,
+  ): Promise<{ current: VoiceApi }> {
+    const voice = renderVoice({ ...noOwnVoices(), player }, pack, decode);
+    await waitFor(() => {
+      expect(voice.current.hasRecording('你好')).toBe(true);
+    });
+    return voice;
+  }
+
+  it('plays the recording of a Mandarin word instead of reading it', async () => {
+    const player = heldPlayer();
+    const voice = await renderWithSounds(player);
+    const onEnd = vi.fn();
+    act(() => {
+      voice.current.speak('你好', 'mandarin', 1, onEnd);
+    });
+    expect(voice.current.speaking).toBe(true);
+    await waitFor(() => {
+      expect(player.played).toEqual([{ samples: [1, 2, 3, 4], sampleRate: 22050 }]);
+    });
+    expect(spoken).toEqual([]);
+    expect(onEnd).not.toHaveBeenCalled();
+    await act(async () => {
+      player.end();
+      await Promise.resolve();
+    });
+    await waitFor(() => {
+      expect(onEnd).toHaveBeenCalledTimes(1);
+    });
+    expect(voice.current.speaking).toBe(false);
+  });
+
+  it('plays the reading asked for, and a lone character as its syllable', async () => {
+    const player = heldPlayer();
+    const voice = await renderWithSounds(player);
+    expect(voice.current.hasRecording('行', 'hang2')).toBe(true);
+    expect(voice.current.hasRecording('行', 'heng2')).toBe(false);
+    act(() => {
+      voice.current.speak('行', 'mandarin', 1, undefined, undefined, 'hang2');
+    });
+    await waitFor(() => {
+      expect(player.played.at(-1)?.samples).toEqual([6, 5]);
+    });
+  });
+
+  it('slows a recording down for a slower rate', async () => {
+    const player = heldPlayer();
+    const tone = (): Promise<Float32Array> =>
+      Promise.resolve(Float32Array.from({ length: 22050 }, (_, i) => Math.sin(i / 10)));
+    const voice = await renderWithSounds(player, tone);
+    act(() => {
+      voice.current.speak('你好', 'mandarin', 0.5);
+    });
+    await waitFor(() => {
+      expect(player.played).toHaveLength(1);
+    });
+    expect(player.played[0]?.samples.length).toBe(44100);
+  });
+
+  it('reads other words, and Cantonese, with a voice', async () => {
+    const voice = await renderWithSounds();
+    act(() => {
+      voice.current.speak('你们', 'mandarin');
+    });
+    expect(spoken.map((utterance) => utterance.text)).toEqual(['你们']);
+  });
+
+  it('can say a recorded word on a device with no Chinese voice', async () => {
+    vi.stubGlobal('speechSynthesis', { ...synthesis, getVoices: () => [] });
+    const voice = await renderWithSounds();
+    expect(voice.current.canSpeak('mandarin')).toBe(false);
+    expect(voice.current.canSpeak('mandarin', '你好')).toBe(true);
+    expect(voice.current.canSpeak('cantonese', '你好')).toBe(false);
+  });
+
+  it('does not play a recording that was stopped while it loaded', async () => {
+    const player = heldPlayer();
+    let decoded: (samples: Float32Array) => void = () => undefined;
+    const slow = (): Promise<Float32Array> =>
+      new Promise((resolve) => {
+        decoded = resolve;
+      });
+    const voice = await renderWithSounds(player, slow);
+    act(() => {
+      voice.current.speak('你好', 'mandarin');
+      voice.current.stop();
+    });
+    await act(async () => {
+      decoded(new Float32Array([1]));
+      await Promise.resolve();
+    });
+    expect(player.play).not.toHaveBeenCalled();
+    expect(voice.current.speaking).toBe(false);
   });
 });

@@ -12,12 +12,23 @@ export type SpeechTiming =
   | { kind: 'system'; rate: number; startedAt: number };
 
 export interface VoiceApi {
-  /** True if some offline voice can read this language now. */
-  canSpeak: (language: ChineseVoice) => boolean;
+  /**
+   * True if some offline voice can read this language now, or, given a word
+   * (and its reading), if there is a recording of it.
+   */
+  canSpeak: (language: ChineseVoice, text?: string, reading?: string) => boolean;
+  /**
+   * True if the word sounds pack has a recording of this Mandarin word in
+   * this reading (numbered pinyin; its usual reading if none is given), or
+   * of a lone character's syllable.
+   */
+  hasRecording: (text: string, reading?: string) => boolean;
   /**
    * Reads text aloud; rate 1 is normal speed. `onEnd` runs when the audio
    * finishes by itself, not when it is stopped or replaced; `onStart` when it
    * starts playing (`startedAt` is on the performance.now() clock, in ms).
+   * A Mandarin word with a recording plays the recording: `reading`
+   * (numbered pinyin) picks the reading of a word that has more than one.
    */
   speak: (
     text: string,
@@ -25,6 +36,7 @@ export interface VoiceApi {
     rate?: number,
     onEnd?: () => void,
     onStart?: (timing: SpeechTiming) => void,
+    reading?: string,
   ) => void;
   stop: () => void;
   /** True from the request until the audio ends (approximately, for system voices). */
@@ -33,6 +45,7 @@ export interface VoiceApi {
 
 const NO_VOICE: VoiceApi = {
   canSpeak: () => false,
+  hasRecording: () => false,
   speak: () => undefined,
   stop: () => undefined,
   speaking: false,

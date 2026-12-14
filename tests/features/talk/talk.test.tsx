@@ -24,6 +24,7 @@ function fakeVoice(canSpeak = true): FakeVoice {
   return {
     said,
     canSpeak: () => canSpeak,
+    hasRecording: () => false,
     speak: vi.fn<VoiceApi['speak']>((text, _language, _rate, _onEnd, onStart) => {
       said.push(text);
       onStart?.({ kind: 'system', rate: 1, startedAt: performance.now() });

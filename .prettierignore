@@ -11,3 +11,4 @@ public/tts
 src/mt/hantData.ts
 # Made by scripts/build-word-sets.mjs
 content/course/word-sets.json
+content/sounds

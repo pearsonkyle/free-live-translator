@@ -2,6 +2,7 @@ import { parseChars, type CharTable } from '../engines/chars/chars';
 import { Dictionary } from '../engines/dictionary/dictionary';
 import { parseWords } from '../engines/dictionary/parse';
 import { ShapeIndex } from '../engines/shapes/lookalikes';
+import { parseSoundsIndex, WordSounds } from '../engines/sounds/wordSounds';
 import { parseContentManifest, type ContentFile, type ContentManifest } from './manifest';
 import { packStatus, readPackFile, type PackEnvironment } from './packs';
 
@@ -49,12 +50,16 @@ export function defaultSource(): ContentSource {
   };
 }
 
+/** Pack files of word sounds held in memory at once (about 1.5 MB each). */
+const SOUND_FILES_KEPT = 3;
+
 export class ContentStore {
   private manifestPromise: Promise<ContentManifest> | null = null;
   private dictionaryPromise: Promise<Dictionary> | null = null;
   private charsPromise: Promise<CharTable> | null = null;
   private picturesPromise: Promise<Pictures> | null = null;
   private shapesPromise: Promise<ShapeIndex | null> | null = null;
+  private soundsPromise: Promise<WordSounds | null> | null = null;
   private readonly strokeBuckets = new Map<string, Promise<Record<string, StrokeData>>>();
   private readonly listeners = new Set<() => void>();
 
@@ -209,10 +214,61 @@ export class ContentStore {
     return null;
   }
 
+  /**
+   * The recorded word sounds, once their pack is stored; null before then
+   * and in builds without them. The pack's files are read from the pack
+   * cache as clips are played, and only the last few are kept in memory.
+   */
+  wordSounds(): Promise<WordSounds | null> {
+    this.soundsPromise ??= (async () => {
+      const manifest = await this.manifest();
+      const pack = manifest.packs.sounds;
+      if (!pack || !(await packStatus(manifest, 'sounds', this.environment)).ready) {
+        return null;
+      }
+      const index = await readPackFile(pack.index, this.environment);
+      if (!index) {
+        return null;
+      }
+      const kept = new Map<number, Promise<ArrayBuffer>>();
+      const readFile = (file: number): Promise<ArrayBuffer> => {
+        let data = kept.get(file);
+        if (data) {
+          kept.delete(file);
+          kept.set(file, data);
+        } else {
+          const entry = pack.files[file];
+          data = (async () => {
+            const response = entry ? await readPackFile(entry, this.environment) : null;
+            if (!response) {
+              throw new Error('The word sounds pack is not stored.');
+            }
+            return response.arrayBuffer();
+          })();
+          data.catch(() => kept.delete(file));
+          kept.set(file, data);
+          if (kept.size > SOUND_FILES_KEPT) {
+            const oldest = kept.keys().next().value;
+            if (oldest !== undefined) {
+              kept.delete(oldest);
+            }
+          }
+        }
+        return data;
+      };
+      return new WordSounds(parseSoundsIndex(await index.json()), readFile);
+    })();
+    this.soundsPromise.catch(() => {
+      this.soundsPromise = null;
+    });
+    return this.soundsPromise;
+  }
+
   /** After a pack is downloaded or removed: reload what depends on it. */
   packsChanged(): void {
     this.dictionaryPromise = null;
     this.shapesPromise = null;
+    this.soundsPromise = null;
     this.strokeBuckets.clear();
     for (const listener of this.listeners) {
       listener();

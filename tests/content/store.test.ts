@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
+import { availablePacks } from '../../src/content/manifest';
 import { downloadPack, packStatus, removePack } from '../../src/content/packs';
 import { ContentMissingError, ContentStore } from '../../src/content/store';
 import { fakeContent } from './fakeContent';
@@ -55,6 +56,38 @@ describe('content store', () => {
     expect((await packStatus(manifest, 'dictionary', environment)).ready).toBe(false);
     expect((await packStatus(manifest, 'strokes', environment)).ready).toBe(true);
     expect(caches.stores.get('content-packs-v1')?.size).toBe(2);
+  });
+
+  it('plays word sounds only from a stored pack, reading clips from its files', async () => {
+    const { store, manifest, requests } = fakeContent({ sounds: true });
+    expect(availablePacks(manifest)[0]).toBe('sounds');
+    expect(await store.wordSounds()).toBeNull();
+    expect(requests.some((url) => url.includes('/content/sounds/'))).toBe(false);
+
+    await downloadPack(manifest, 'sounds', store.environment);
+    store.packsChanged();
+    const sounds = await store.wordSounds();
+    if (!sounds) {
+      throw new Error('expected the word sounds');
+    }
+    expect(sounds.sampleRate).toBe(22050);
+    const read = async (text: string, reading?: string): Promise<number[]> => {
+      const clip = sounds.find(text, reading);
+      return clip ? [...new Uint8Array(await sounds.bytes(clip))] : [];
+    };
+    expect(sounds.find('你好')).toMatchObject({ key: '你好|ni3 hao3', ms: 600 });
+    expect(await read('你好')).toEqual([1, 2, 3, 4]);
+    expect(await read('行', 'hang2')).toEqual([6, 5]);
+
+    await removePack(manifest, 'sounds', store.environment);
+    store.packsChanged();
+    expect(await store.wordSounds()).toBeNull();
+  });
+
+  it('has no word sounds in builds without them', async () => {
+    const { store, manifest } = fakeContent();
+    expect(availablePacks(manifest)).not.toContain('sounds');
+    expect(await store.wordSounds()).toBeNull();
   });
 
   it('refuses a pack file whose bytes do not match the manifest', async () => {

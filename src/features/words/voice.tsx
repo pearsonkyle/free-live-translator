@@ -1,4 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
+import { contentStore } from '../../content/store';
+import type { WordSounds } from '../../engines/sounds/wordSounds';
+import { decodeAudio, type AudioDecoder } from '../../tts/decode';
+import { timeStretch } from '../../tts/stretch';
+import { MAX_SPEED, MIN_SPEED } from '../../tts/types';
 import { createSpeechDeps } from '../translator/speechDeps';
 import { useSpeechOutput, type SpeechDeps } from '../translator/useSpeechOutput';
 import { pickSystemVoice, systemSynthesis } from './systemVoices';
@@ -24,16 +29,53 @@ function useSystemVoices(): readonly SpeechSynthesisVoice[] {
   return voices;
 }
 
+const storedSounds = (): Promise<WordSounds | null> => contentStore().wordSounds();
+
+/** The word sounds pack once it is stored, reloaded when packs change. */
+function useWordSounds(load: () => Promise<WordSounds | null>): WordSounds | null {
+  const [sounds, setSounds] = useState<WordSounds | null>(null);
+  useEffect(() => {
+    let live = true;
+    const refresh = (): void => {
+      load().then(
+        (found) => {
+          if (live) {
+            setSounds(found);
+          }
+        },
+        () => {
+          if (live) {
+            setSounds(null);
+          }
+        },
+      );
+    };
+    refresh();
+    const unsubscribe = contentStore().subscribe(refresh);
+    return () => {
+      live = false;
+      unsubscribe();
+    };
+  }, [load]);
+  return sounds;
+}
+
 /**
- * Speech for the learning pages: the app's own downloaded voice when there is
- * one for the language, else a voice built into the device.
+ * Speech for the learning pages: a recording from the word sounds pack for a
+ * Mandarin word that has one; else the app's own downloaded voice when there
+ * is one for the language; else a voice built into the device.
  */
 export function VoiceProvider({
   children,
   deps,
+  sounds: loadSounds = storedSounds,
+  decode = decodeAudio,
 }: {
   children: ReactNode;
   deps?: SpeechDeps | undefined;
+  /** Where the word sounds come from (tests give their own). */
+  sounds?: () => Promise<WordSounds | null>;
+  decode?: AudioDecoder;
 }): JSX.Element {
   /** The line in progress and what to do when it starts and ends; null after stop(). */
   const pendingRef = useRef<{
@@ -49,8 +91,9 @@ export function VoiceProvider({
     }
   }, []);
   const speech = useSpeechOutput(deps ?? createSpeechDeps(), { onAudio });
-  const { voiceFor, speak: speakOwn, stop: stopOwn, unlock, reading } = speech;
+  const { voiceFor, speak: speakOwn, playAudio, stop: stopOwn, unlock, reading } = speech;
   const systemVoices = useSystemVoices();
+  const sounds = useWordSounds(loadSounds);
   const [systemSpeaking, setSystemSpeaking] = useState(false);
   const keyRef = useRef(1);
 
@@ -71,10 +114,17 @@ export function VoiceProvider({
     }
   }, [reading]);
 
+  const hasRecording = useCallback(
+    (text: string, reading?: string) => sounds?.find(text, reading) != null,
+    [sounds],
+  );
+
   const canSpeak = useCallback(
-    (language: ChineseVoice) =>
-      voiceFor(language) !== null || pickSystemVoice(systemVoices, language) !== null,
-    [voiceFor, systemVoices],
+    (language: ChineseVoice, text?: string, reading?: string) =>
+      (language === 'mandarin' && text !== undefined && hasRecording(text, reading)) ||
+      voiceFor(language) !== null ||
+      pickSystemVoice(systemVoices, language) !== null,
+    [hasRecording, voiceFor, systemVoices],
   );
 
   const stop = useCallback(() => {
@@ -91,11 +141,25 @@ export function VoiceProvider({
       rate = 1,
       onEnd?: () => void,
       onStart?: (timing: SpeechTiming) => void,
+      wordReading?: string,
     ) => {
       stop();
       unlock();
       keyRef.current += 1;
       const key = keyRef.current;
+      const clip = language === 'mandarin' ? (sounds?.find(text, wordReading) ?? null) : null;
+      if (sounds && clip) {
+        pendingRef.current = { key, started: false, onEnd, onStart };
+        const speed = Math.min(MAX_SPEED, Math.max(MIN_SPEED, rate));
+        playAudio(key, async () => {
+          const samples = await decode(await sounds.bytes(clip), sounds.sampleRate);
+          return {
+            samples: timeStretch(samples, sounds.sampleRate, speed),
+            sampleRate: sounds.sampleRate,
+          };
+        });
+        return;
+      }
       if (voiceFor(language)) {
         pendingRef.current = { key, started: false, onEnd, onStart };
         speakOwn(key, text, language, rate);
@@ -133,12 +197,18 @@ export function VoiceProvider({
       setSystemSpeaking(true);
       synthesis.speak(utterance);
     },
-    [stop, unlock, voiceFor, speakOwn, systemVoices],
+    [stop, unlock, sounds, playAudio, decode, voiceFor, speakOwn, systemVoices],
   );
 
   const value = useMemo<VoiceApi>(
-    () => ({ canSpeak, speak, stop, speaking: systemSpeaking || reading !== null }),
-    [canSpeak, speak, stop, systemSpeaking, reading],
+    () => ({
+      canSpeak,
+      hasRecording,
+      speak,
+      stop,
+      speaking: systemSpeaking || reading !== null,
+    }),
+    [canSpeak, hasRecording, speak, stop, systemSpeaking, reading],
   );
   return <VoiceContext value={value}>{children}</VoiceContext>;
 }

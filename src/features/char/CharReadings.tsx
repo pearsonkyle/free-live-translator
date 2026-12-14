@@ -11,34 +11,45 @@ import { useWords } from '../words/wordsContext';
 
 /**
  * A reading as a coloured bubble, Mandarin or Cantonese, with its tone's
- * pitch shape. A tap says it: the character alone for its usual reading; a
- * word for another reading, since a voice reads a lone character the usual
- * way (中 alone is always zhōng, so zhòng is said in 看中).
+ * pitch shape. A tap says it: a Mandarin reading plays its recording when
+ * the word sounds pack has one (中 zhòng on its own). Otherwise the
+ * character alone for its usual reading, and a word for another reading,
+ * since a voice reads a lone character the usual way (中 alone is always
+ * zhōng, so zhòng is said in 看中).
  */
 function ReadingChip({
   language,
   reading,
-  tone,
+  numbered,
+  char,
   text,
   word,
 }: {
   language: ChineseVoice;
   reading: string;
-  tone: string;
+  /** The reading in numbered pinyin or jyutping (zhong4). */
+  numbered: string;
+  char: string;
   text: string;
   word: string | null;
 }): JSX.Element {
   const t = useWordsMessages().char;
   const voice = useVoice();
+  const recorded = language === 'mandarin' && voice.hasRecording(char, numbered);
+  const label = t.playReading(reading, recorded ? null : word);
   return (
     <button
       type="button"
       className={`reading-chip ${language}`}
-      aria-label={`${language === 'mandarin' ? t.mandarin : t.cantonese} · ${t.playReading(reading, word)}`}
-      title={t.playReading(reading, word)}
-      disabled={!voice.canSpeak(language)}
+      aria-label={`${language === 'mandarin' ? t.mandarin : t.cantonese} · ${label}`}
+      title={label}
+      disabled={!recorded && !voice.canSpeak(language)}
       onClick={() => {
-        voice.speak(text, language);
+        if (recorded) {
+          voice.speak(char, language, 1, undefined, undefined, numbered);
+        } else {
+          voice.speak(text, language);
+        }
       }}
     >
       <span className="reading-chip-lang" aria-hidden="true">
@@ -50,7 +61,10 @@ function ReadingChip({
       >
         {reading}
       </span>
-      <ToneContour system={language === 'mandarin' ? 'pinyin' : 'jyutping'} tone={tone} />
+      <ToneContour
+        system={language === 'mandarin' ? 'pinyin' : 'jyutping'}
+        tone={toneOf(numbered)}
+      />
       <SpeakerGlyph size={13} />
     </button>
   );
@@ -96,7 +110,8 @@ export function CharReadings({
             key="m"
             language="mandarin"
             reading={displayPinyin(group.pinyin)}
-            tone={toneOf(group.pinyin)}
+            numbered={group.pinyin}
+            char={char}
             text={spoken(group.example, index, 'simplified')}
             word={word}
           />
@@ -106,7 +121,8 @@ export function CharReadings({
             key={reading}
             language="cantonese"
             reading={reading}
-            tone={toneOf(reading)}
+            numbered={reading}
+            char={char}
             text={spoken(group.example, index, 'traditional')}
             word={word}
           />

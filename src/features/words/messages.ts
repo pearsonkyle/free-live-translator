@@ -13,6 +13,14 @@ export interface WordsMessages {
   listen: string;
   listenCantonese: string;
   stopListening: string;
+  /** The word sheet's sound-by-sound breakdown. */
+  sounds: {
+    title: string;
+    playSlowly: string;
+    playSyllable: (syllable: string) => string;
+    /** Why a syllable is said with another tone here. */
+    change: (char: string, written: string, said: string, rule: 'third' | 'bu' | 'yi') => string;
+  };
   noVoice: string;
   meanings: string;
   readings: string;
@@ -105,6 +113,17 @@ const EN: WordsMessages = {
   listen: 'Listen',
   listenCantonese: 'Listen in Cantonese',
   stopListening: 'Stop',
+  sounds: {
+    title: 'Sound by sound',
+    playSlowly: 'Play slowly',
+    playSyllable: (syllable) => `Play ${syllable}`,
+    change: (char, written, said, rule) =>
+      rule === 'third'
+        ? `${char} ${written} is said ${said} here: a third tone before another third tone rises.`
+        : rule === 'bu'
+          ? `${char} ${written} is said ${said} before a fourth tone.`
+          : `${char} ${written} is said ${said} here: yí before a fourth tone, yì before the others.`,
+  },
   noVoice:
     'No Chinese voice on this device yet. Download one in the translator settings to hear words read aloud.',
   meanings: 'Meanings',
@@ -203,6 +222,17 @@ const ZH_HANS: WordsMessages = {
   listen: '听',
   listenCantonese: '听粤语',
   stopListening: '停止',
+  sounds: {
+    title: '一个音一个音听',
+    playSlowly: '慢慢听',
+    playSyllable: (syllable) => `听 ${syllable}`,
+    change: (char, written, said, rule) =>
+      rule === 'third'
+        ? `${char} ${written} 在这里读 ${said}：两个第三声连在一起，前一个变成第二声。`
+        : rule === 'bu'
+          ? `${char} ${written} 在第四声前读 ${said}。`
+          : `${char} ${written} 在这里读 ${said}：在第四声前读 yí，在其他声调前读 yì。`,
+  },
   noVoice: '这台设备上还没有中文语音。在翻译设置里下载一个，就能听到读音。',
   meanings: '释义',
   readings: '读音',
@@ -297,6 +327,17 @@ const ZH_HANT: WordsMessages = {
   listen: '聽',
   listenCantonese: '聽粵語',
   stopListening: '停止',
+  sounds: {
+    title: '一個音一個音聽',
+    playSlowly: '慢慢聽',
+    playSyllable: (syllable) => `聽 ${syllable}`,
+    change: (char, written, said, rule) =>
+      rule === 'third'
+        ? `${char} ${written} 在這裡讀 ${said}：兩個第三聲連在一起，前一個變成第二聲。`
+        : rule === 'bu'
+          ? `${char} ${written} 在第四聲前讀 ${said}。`
+          : `${char} ${written} 在這裡讀 ${said}：在第四聲前讀 yí，在其他聲調前讀 yì。`,
+  },
   noVoice: '這部裝置上還沒有中文語音。在翻譯設定裡下載一個，就能聽到讀音。',
   meanings: '釋義',
   readings: '讀音',

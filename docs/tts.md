@@ -47,6 +47,14 @@ downloaded on first load. The first voice also fetches the 11 MB voice engine
   2.5 s at 0.75× and 1.6 s at 1.25×. Stretching a 4 s clip takes a few
   milliseconds. System voices use the browser's own speech rate.
 
+## Words are recorded, not read (0.32)
+
+Single words and syllables on the learning pages play recordings made ahead of
+time with a clearer voice (Matcha Baker), with the dictionary's reading and tone
+changes forced and every clip checked by a recogniser and the tone checker.
+The in-browser voices still read sentences, stories and translations. See
+[learning/word-sounds.md](learning/word-sounds.md).
+
 ## How the voices were chosen
 
 Fifteen sherpa-onnx voices were run in the app's WebAssembly build (one thread,
