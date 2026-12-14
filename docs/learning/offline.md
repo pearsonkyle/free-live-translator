@@ -47,7 +47,7 @@ that are ready show a "Ready offline" chip.
 | Full dictionary    | The other 73,000 CC-CEDICT words                                                                                   | 7 MB             |
 | Stroke order       | hanzi-writer-data for about 9,500 characters                                                                       | 31 MB            |
 | Look-alikes (full) | Neighbours for every character + shape-search vectors                                                              | 1.5 MB           |
-| Word sounds        | Recordings of every HSK 1–3 word and syllable ([word-sounds.md](word-sounds.md))                                   | ~10 MB           |
+| Word sounds        | Recordings of every HSK 1–3 word and syllable ([word-sounds.md](word-sounds.md))                                   | 8.9 MB           |
 | Speech recognition | SenseVoice and Silero VAD (sherpa-onnx)                                                                            | ~240 MB          |
 | Translation        | Opus-MT zh↔en                                                                                                      | ~130 MB          |
 | Voices             | Huayan (Mandarin), Xiaomai (Cantonese track) and the voice engine; English voices are in the translator's settings | 62 + 109 + 11 MB |

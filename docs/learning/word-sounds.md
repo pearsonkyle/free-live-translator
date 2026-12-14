@@ -41,12 +41,32 @@ could not say a character's other readings.
    picked again.
 5. **Second voice**: Baker says some words wrong in every take, and the same way each time (三 as cān, 饭 as dàn, 忙 as
    méng, 万 as an English "one"). Those clips are recorded with
-   [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), forced the same way, in eight takes by four
-   of its female speakers (zf_072, zf_099, zf_092, zf_007), and picked again. A clip heard wrong in every take of both voices is left out.
+   [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), forced the same way (erhua joins its syllable),
+   in eight takes at 0.9× by four of its female speakers (zf_072, zf_099, zf_092, zf_007), then eight at 1.0× by four
+   (zf_072, zf_047, zf_004, zf_001) for those still wrong, which brought back 三, 谁, 晚 and 万. Kokoro gets the tone
+   wrong more often (on a quarter of its lone syllables, against a few of Baker's lone third tones that the tone
+   checker hears as rising), so a Kokoro clip is kept only if the tone checker heard every tone right too. A clip
+   that does not pass is left out, and the app says it with its usual voice.
 6. **Pack** (`scripts/sounds/pack.mjs`): trimmed, levelled, MP3 at 32 kb/s mono (every browser decodes it), joined into
    files of about 1.5 MB, with `index.json` saying where each clip is. Traditional forms share the clip of the
    simplified word. The result is committed in `content/sounds/zh/` and copied, renamed by hash, by
    `npm run content`.
+
+## What the pack holds
+
+3,004 clips in 8.9 MB (4,356 entries, counting traditional forms): 2,860 by Baker and 144 by Kokoro.
+
+| Items           | With a clip |
+| --------------- | ----------: |
+| HSK 1 words     |     493/499 |
+| HSK 2 words     |     741/747 |
+| HSK 3 words     |     949/955 |
+| Course words    |       88/89 |
+| Toned syllables |     733/786 |
+
+Left out, because no take of either voice passed: 19 words (忙, 男, 南, 难, 少, 外, 或, 鸟, 提, 咱, 厂, 活, 仍, 团, 拿到,
+心里, 吵架, 要是, 钥匙) and 53 syllables, most of them rare or neutral-tone forms (nǎo, sào, shào, ne…). The app says
+these with its usual voice, as before.
 
 ## Voices compared
 
@@ -61,6 +81,10 @@ syllable a character with that reading; "tones right" is the share of syllables 
 | Kokoro 1.1 zh, best of 34 speakers  | forced readings                     |       68/94 |       66.4% |
 | Matcha Baker, 1.0×                  | forced readings                     |       70/94 |       79.1% |
 | **Matcha Baker, 0.9×**              | forced readings, neutral tone fixed |   **79/94** |   **76.9%** |
+| As shipped: best of up to 28 takes  | Baker, then Kokoro                  |    81/82 \* |    91.9% \* |
+
+\* Of the 94 items, 82 are in the pack's list; the other 12 are phrases (一个, 很好, 喝水…) or syllables no HSK 1–3
+word uses (bá, dèng…).
 
 Baker at 0.9× was the clearest; slower than that (0.85×, 0.8×) the recogniser heard it less well. Baker rarely says a
 neutral tone outside particles and suffixes, so other neutral syllables take their character's own tone (as Baker's
@@ -77,7 +101,7 @@ picking the best of four worth it.
 - **The character page**: each Mandarin reading bubble plays that syllable on its own (中 zhòng), not a word.
 - **Sound by sound** (word sheet): each syllable as it is said in the word, after tone changes, to play one at a
   time or all slowly and then the whole word, with a note on any tone that changes (你 nǐ is said ní here).
-- **Memory**: the pack's files are read from the cache as clips play; at most three (about 4.5 MB) are kept in memory.
+- **Memory**: the pack's files are read from the cache as clips play; at most three (about 4.7 MB) are kept in memory.
   A word plays in a few milliseconds, with no voice model loaded.
 
 ## Making the pack again

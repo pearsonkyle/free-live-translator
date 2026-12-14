@@ -200,5 +200,5 @@ writeFileSync(
 );
 const total = files.reduce((sum, name) => sum + readFileSync(join(outDir, name)).length, 0);
 console.log(
-  `${String(Object.keys(clips).length)} clips in ${String(files.length)} files, ${(total / 1048576).toFixed(1)} MB (${used.map((voice) => `${voice} ${String(byVoice[voice])}`).join(', ')}); left out ${String(left.length)}: ${left.join(' ')}`,
+  `${String(Object.keys(clips).length)} clips in ${String(files.length)} files, ${(total / 1e6).toFixed(1)} MB (${used.map((voice) => `${voice} ${String(byVoice[voice])}`).join(', ')}); left out ${String(left.length)}: ${left.join(' ')}`,
 );
