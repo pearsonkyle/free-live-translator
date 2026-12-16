@@ -37,14 +37,18 @@ checks do not establish intelligibility or replace native-speaker review.
 
 ### Prerecorded scene dialogue
 
-The app includes 1,748 dialogue recordings and eleven number sounds (about 31 MB in total). These play before the optional speech models load. The [Mandarin](../content/clips/takes.json), [Cantonese](../content/clips/cantonese.json) and [English](../content/clips/english.json) indexes match the exact role and line. A changed script or a decode failure falls back to local synthesis when available. Speed changes preserve pitch.
+The app includes 1,748 dialogue recordings, 264 character story lines, 196 isolated word takes and eleven fallback number sounds (about 39 MB in total). These play before the optional speech models load. The [Mandarin](../content/clips/takes.json), [Cantonese](../content/clips/cantonese.json) and [English](../content/clips/english.json) indexes match the exact role and line. A changed script or a decode failure falls back to local synthesis when available. Speed changes preserve pitch.
 
 - **Mandarin** has 836 mono 24 kHz takes created locally with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS). The browser never loads Qwen weights. The 33 characters share base voices with individual direction and register. Qiao uses Sohee and Xiaoming uses Dylan with its dialect override disabled.
 - **Cantonese** has 38 takes using Xiaomai with pace and pitch variations. The lexicon includes supplemental readings for eight missing traditional characters.
 - **English** has 874 takes using Lessac and Ryan with adjustments per character. Changing the audio keeps the current line. The Chinese caption stays visible without syllable highlighting because word order can differ.
-- **Count aloud** uses copies of the isolated Matcha Baker number readings from the word sounds pack. No speech model is needed for this drill.
+- **Count aloud** uses Mo’s or Lulu’s own number recordings with the Matcha Baker readings as a fallback. No speech model is needed for this drill.
 
 We measured duration, level and approximate pitch and compared local SenseVoice transcriptions of Mandarin takes against the script in pinyin. We rerendered suspect lines and adjusted pace. The recognizer sometimes writes homophones or drops 儿. Recognition and pitch estimates cannot establish tone accuracy or how natural a voice sounds. A fluent listener should review pronunciation before using these as reference recordings.
+
+The [33 character stories](../content/course/stories-cast.json) each have four lines in both Mandarin and Cantonese. The audio filenames combine `lore-`, the cast ID and a zero-based line number, with an extra `hk-` prefix for Cantonese. When editing a line, update the corresponding recording too.
+
+[Isolated Mandarin words](../content/clips/solos.json) reuse the actor’s Qwen CustomVoice settings. They are newly synthesized readings, without waveform cloning. The lookup requires the same actor, text and tonal reading. When no recording matches, the player slows the original performance to at most 0.78× speed.
 
 [Word readings](../content/clips/readings.json) are keyed to the same take IDs. A vertical bar separates words and a space separates syllables in a word. Each reading must cover the exact Chinese text, including repeated words. The player estimates the syllable boundaries of the original Chinese audio from its loudness envelope, extracts the chosen occurrence and tapers both edges before slowing it down. An English dub still replays the Chinese word.
 

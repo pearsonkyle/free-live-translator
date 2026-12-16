@@ -172,6 +172,7 @@ export const unitSchema = z.object({
 export type Unit = z.infer<typeof unitSchema>;
 
 export const storySchema = z.object({
+  character: z.object({ id: text, name: text, zh: text, clip: text }).optional(),
   id: text,
   title: text,
   zh: text,

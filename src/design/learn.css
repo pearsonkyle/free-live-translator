@@ -510,10 +510,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
     /* The last row takes the side column's extra height, so the course never stretches. */
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto 1fr;
     grid-template-areas:
       'head head'
       'next talk'
+      'cast cast'
       'course shorts'
       'course more'
       'foot more';
@@ -532,6 +533,11 @@
   .learn-page > .learn-talk {
     grid-area: talk;
     align-self: stretch;
+  }
+
+  .learn-page > .learn-cast {
+    grid-area: cast;
+    min-width: 0;
   }
 
   .learn-page > .anime-shorts {
@@ -1129,4 +1135,53 @@ h2.prompt-word {
     grid-column: 1 / -1;
     grid-row: 2;
   }
+}
+
+.cast-shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(148px, 36vw, 192px);
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 10px;
+  scroll-snap-type: x proximity;
+}
+.cast-book {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scroll-snap-align: start;
+  color: var(--c-ink);
+  text-decoration: none;
+}
+.cast-book:hover strong {
+  text-decoration: underline;
+}
+.cast-book strong {
+  font-size: 0.96rem;
+}
+.cast-book .small {
+  color: var(--c-soft);
+}
+.story-hero .scene-art {
+  max-width: 384px;
+  margin: auto;
+}
+@media (max-width: 720px) {
+  .story-hero .scene-art {
+    max-width: 300px;
+  }
+}
+
+.cast-shelf.expanded {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+  grid-auto-columns: auto;
+  overflow: visible;
+}
+.cast-shelf.expanded .cast-book img {
+  width: 100%;
+}
+.cast-book .chip {
+  align-self: flex-start;
 }

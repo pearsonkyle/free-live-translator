@@ -207,10 +207,20 @@ export function VoiceProvider({
         pendingRef.current = { key, started: false, onEnd, onStart };
         playAudio(key, async () => {
           try {
-            const response = await fetch(typeof recording === 'string' ? recording : recording.src);
-            if (!response.ok) throw new Error('Missing scene recording');
             const sampleRate = 24000;
-            let samples = await decode(await response.arrayBuffer(), sampleRate);
+            const load = async (src: string) => {
+              const response = await fetch(src);
+              if (!response.ok) throw new Error('Missing scene recording');
+              return decode(await response.arrayBuffer(), sampleRate);
+            };
+            // The slower standalone take is optional. Older caches still have the dialogue.
+            if (typeof recording !== 'string' && recording.solo) {
+              const solo = await load(recording.solo).catch(() => null);
+              if (solo?.length)
+                return { samples: timeStretch(solo, sampleRate, Math.min(rate, 0.94)), sampleRate };
+              if (pendingRef.current?.key !== key) return null;
+            }
+            let samples = await load(typeof recording === 'string' ? recording : recording.src);
             if (typeof recording !== 'string') {
               const span = wordWindow(samples, sampleRate, recording);
               const start = span?.start;
@@ -229,7 +239,7 @@ export function VoiceProvider({
             const speed =
               typeof recording === 'string'
                 ? rate
-                : Math.min(rate, Math.max(0.62, samples.length / (sampleRate * 0.36)));
+                : Math.min(rate, 0.78, Math.max(0.62, samples.length / (sampleRate * 0.4)));
             return { samples: timeStretch(samples, sampleRate, speed), sampleRate };
           } catch {
             // A stopped line must never restart after a late decode failure.

@@ -18,7 +18,6 @@ export function SpeakButton({
   text,
   lesson,
   label,
-  beforePlay,
   rate = 1,
   big = false,
   reading,
@@ -26,7 +25,6 @@ export function SpeakButton({
   text: string;
   lesson: LessonText;
   label?: string;
-  beforePlay?: () => void;
   rate?: number;
   big?: boolean;
   /** The reading in numbered pinyin, so a recording plays the right one. */
@@ -40,7 +38,6 @@ export function SpeakButton({
       type="button"
       className={big ? 'btn big listen-btn' : 'btn speak-btn'}
       onClick={() => {
-        beforePlay?.();
         voice.speak(text, lesson.voice, rate, undefined, undefined, reading);
       }}
       disabled={!voice.canSpeak(lesson.voice, text, reading)}

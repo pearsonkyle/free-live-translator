@@ -1,5 +1,10 @@
 import { wordWindow } from '../../../src/engines/voice/timing';
-import { wordSlots, onsets, transcript } from '../../../src/features/clips/scene/WordReplay';
+import {
+  actorTake,
+  wordSlots,
+  onsets,
+  transcript,
+} from '../../../src/features/clips/scene/WordReplay';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import scenes from '../../../content/clips/scenes.json';
@@ -224,4 +229,13 @@ it('keeps the consonant lead-in and the final release of a replay', () => {
   expect(excerpt?.end).toBeCloseTo(0.6);
   expect(wordWindow(samples, 1000, { ...range, last: 3 })?.end).toBe(1);
   expect(wordWindow(samples, 1000, { ...range, last: 4 })).toBeNull();
+});
+
+it('keeps solo recordings tied to the actor and exact tone in the line', () => {
+  const lulu = actorTake('lu', '二', 'èr');
+  const mo = actorTake('mo', '二', 'èr');
+  expect(lulu).toMatch(/^solo-lu-/);
+  expect(mo).toMatch(/^solo-mo-/);
+  expect(actorTake('lu', '一', 'yì')).toBeUndefined();
+  expect(actorTake(undefined, '二', 'èr')).toBeUndefined();
 });

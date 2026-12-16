@@ -25,6 +25,12 @@ export interface ReviewMessages {
     label: string;
     progress: (done: number, left: number) => string;
     show: string;
+    quiz: string;
+    unsure: string;
+    correct: string;
+    retry: (answer: string) => string;
+    quizKeys: string;
+    ratingKeys: string;
     ratings: { 1: string; 2: string; 3: string; 4: string };
     rateWith: (rating: string, interval: string) => string;
     keys: string;
@@ -192,6 +198,12 @@ const EN: ReviewMessages = {
     label: 'Review session',
     progress: (done, left) => `${String(done)} done · ${String(left)} left`,
     show: 'Show answer',
+    quiz: 'Choose an answer',
+    unsure: 'I don’t know',
+    correct: 'Correct',
+    quizKeys: 'Choose with 1–4. Z undoes the last rating.',
+    ratingKeys: 'Rate with 1–4. Z undoes the last rating.',
+    retry: (answer) => 'Review again · ' + answer,
     ratings: { 1: 'Again', 2: 'Hard', 3: 'Good', 4: 'Easy' },
     rateWith: (rating, interval) => `${rating}, next in ${interval}`,
     keys: 'Keys: Space shows the answer, then 1–4 or Space for Good. Z takes an answer back.',
@@ -399,6 +411,12 @@ const ZH_HANS: ReviewMessages = {
     label: '复习中',
     progress: (done, left) => `已完成 ${String(done)} · 剩余 ${String(left)}`,
     show: '显示答案',
+    quiz: '请选择答案',
+    unsure: '不知道',
+    correct: '答对了',
+    quizKeys: '按 1–4 选择，按 Z 撤销上次评分。',
+    ratingKeys: '按 1–4 评分，按 Z 撤销上次评分。',
+    retry: (answer) => '需要再练习 · ' + answer,
     ratings: { 1: '重来', 2: '困难', 3: '良好', 4: '简单' },
     rateWith: (rating, interval) => `${rating}，${interval}后再见`,
     keys: '按键：空格显示答案，然后按 1–4，或按空格选“良好”。Z 撤销上一个答案。',
@@ -597,6 +615,12 @@ const ZH_HANT: ReviewMessages = {
     label: '溫習中',
     progress: (done, left) => `已完成 ${String(done)} · 剩餘 ${String(left)}`,
     show: '顯示答案',
+    quiz: '請選擇答案',
+    unsure: '不知道',
+    correct: '答對了',
+    quizKeys: '按 1–4 選擇，按 Z 撤銷上次評分。',
+    ratingKeys: '按 1–4 評分，按 Z 撤銷上次評分。',
+    retry: (answer) => '需要再練習 · ' + answer,
     ratings: { 1: '重來', 2: '困難', 3: '良好', 4: '簡單' },
     rateWith: (rating, interval) => `${rating}，${interval}後再見`,
     keys: '按鍵：空格顯示答案，然後按 1–4，或按空格選「良好」。Z 撤銷上一個答案。',

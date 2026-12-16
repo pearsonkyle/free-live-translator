@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState, type JSX } from 'react';
+import { useEffect, useMemo, useEffectEvent, useRef, useState, type JSX } from 'react';
 import { clock } from '../../lib/clock';
 import { useLocale } from '../../i18n/context';
 import { useSettings } from '../../app/settings';
@@ -22,6 +22,7 @@ import { useActivity } from '../activity/useActivity';
 import { useVoice } from '../words/voiceContext';
 import { useWords } from '../words/wordsContext';
 import { cardInfo } from './cardInfo';
+import { reviewQuiz } from './quiz';
 import { CardView } from './CardView';
 import { useReviewMessages } from './messages';
 import { useWriteMessages } from '../write/messages';
@@ -36,10 +37,13 @@ export interface SessionStart {
 /** New words added when the learner asks for more at the end. */
 export const MORE_NEW = 10;
 
+type Attempt = { correct: string; right: boolean } | null;
 interface Last {
+  attempt: Attempt;
   record: Undo;
   item: QueueItem;
   wasNew: boolean;
+  rating: Rating;
 }
 
 interface State {
@@ -48,10 +52,13 @@ interface State {
   newLeft: number;
   current: QueueItem | null;
   revealed: boolean;
+  attempt: Attempt;
   /** A writing card's rating suggested by its score. */
   suggested: Rating | null;
   shownAt: number;
   answered: number;
+  quizCount: number;
+  quizRight: number;
   xp: number;
   seconds: number;
   last: Last | null;
@@ -117,9 +124,12 @@ export function Session({
     newLeft: start.newLeft,
     current: nextItem({ ...start, now: startedAt }),
     revealed: false,
+    attempt: null,
     suggested: null,
     shownAt: startedAt,
     answered: 0,
+    quizCount: 0,
+    quizRight: 0,
     xp: 0,
     seconds: 0,
     last: null,
@@ -130,15 +140,34 @@ export function Session({
 
   const current = state.current;
   const currentCard = current ? itemCard(current, state.shownAt) : null;
-  const info = currentCard
-    ? cardInfo(
-        currentCard.word,
-        currentCard.lang,
+  const { info, quiz } = useMemo(() => {
+    if (!current) return { info: null, quiz: null };
+    const card = itemCard(current, state.shownAt);
+    const details = cardInfo(
+      card.word,
+      card.lang,
+      dictionary,
+      saved?.get(card.word),
+      settings.script,
+    );
+    return {
+      info: details,
+      quiz: reviewQuiz(
+        details,
+        card.face,
         dictionary,
-        saved?.get(currentCard.word),
+        saved,
         settings.script,
-      )
-    : null;
+        card.id + '-' + String(state.shownAt) + '-' + String(state.answered),
+      ),
+    };
+  }, [current, state.shownAt, state.answered, dictionary, saved, settings.script]);
+  const missed = state.attempt?.right === false;
+  const choose = (answer: string | null): void => {
+    if (!quiz || busy.current) return;
+    const attempt = { correct: quiz.correct, right: answer === quiz.correct };
+    setState((now) => (now.revealed ? now : { ...now, revealed: true, attempt }));
+  };
   const voiceFor = currentCard?.lang === 'zh-HK' ? 'cantonese' : 'mandarin';
   const canSpeak = voice.canSpeak(voiceFor);
   const counts = queueCounts({ ...state, now: state.shownAt });
@@ -155,6 +184,7 @@ export function Session({
   };
 
   const reveal = (): void => {
+    if (quiz) return;
     setState((now) => ({ ...now, revealed: true }));
   };
 
@@ -163,7 +193,7 @@ export function Session({
   };
 
   const rate = async (rating: Rating): Promise<void> => {
-    if (!current || !state.revealed || busy.current) {
+    if (!current || !state.revealed || (missed && rating !== 1) || busy.current) {
       return;
     }
     busy.current = true;
@@ -192,12 +222,15 @@ export function Session({
           newLeft,
           current: nextItem({ cards, fresh: previous.fresh, newLeft, now }),
           revealed: false,
+          attempt: null,
           suggested: null,
           shownAt: now,
           answered: previous.answered + 1,
+          quizCount: previous.quizCount + Number(!!previous.attempt),
+          quizRight: previous.quizRight + Number(!!previous.attempt?.right),
           xp: previous.xp + record.xp,
           seconds: previous.seconds + record.seconds,
-          last: { record, item: current, wasNew },
+          last: { record, item: current, wasNew, rating, attempt: previous.attempt },
           notice: '',
         };
       });
@@ -215,6 +248,8 @@ export function Session({
     const now = clock.now();
     try {
       await undoAnswer(db(), last.record, goal, now);
+      tally.current.answers -= 1;
+      if (last.rating === 1) tally.current.mistakes -= 1;
       setState((previous) => {
         const without = previous.cards.filter((card) => card.id !== last.record.after.id);
         return {
@@ -222,10 +257,13 @@ export function Session({
           cards: last.record.before ? [...without, last.record.before] : without,
           newLeft: previous.newLeft + (last.wasNew ? 1 : 0),
           current: last.item,
+          attempt: last.attempt,
           revealed: true,
           suggested: null,
           shownAt: now,
           answered: Math.max(0, previous.answered - 1),
+          quizCount: previous.quizCount - Number(!!last.attempt),
+          quizRight: previous.quizRight - Number(!!last.attempt?.right),
           xp: Math.max(0, previous.xp - last.record.xp),
           seconds: Math.max(0, previous.seconds - last.record.seconds),
           last: null,
@@ -257,6 +295,7 @@ export function Session({
           fresh,
           current: nextItem({ cards, fresh, newLeft: previous.newLeft, now }),
           revealed: false,
+          attempt: null,
           suggested: null,
           shownAt: now,
           last: null,
@@ -277,6 +316,7 @@ export function Session({
         newLeft,
         current: nextItem({ cards: previous.cards, fresh: previous.fresh, newLeft, now }),
         revealed: false,
+        attempt: null,
         suggested: null,
         shownAt: now,
       };
@@ -303,17 +343,25 @@ export function Session({
       }
       event.preventDefault();
       if (state.revealed) {
-        void rate(state.suggested ?? 3);
+        void rate(missed ? 1 : (state.suggested ?? 3));
       } else {
         reveal();
       }
+    } else if (/^[1-4]$/.test(event.key) && quiz && !state.revealed) {
+      event.preventDefault();
+      const option = quiz.options[Number(event.key) - 1];
+      if (option) choose(option);
     } else if (/^[1-4]$/.test(event.key) && state.revealed) {
       event.preventDefault();
       void rate(Number(event.key) as Rating);
     } else if (event.key === 'z' || event.key === 'Z') {
       event.preventDefault();
       void undo();
-    } else if ((event.key === 'r' || event.key === 'R') && current) {
+    } else if (
+      (event.key === 'r' || event.key === 'R') &&
+      current &&
+      (state.revealed || currentCard?.face !== 'recall')
+    ) {
       event.preventDefault();
       speak();
     }
@@ -364,6 +412,11 @@ export function Session({
       <section className="panel review-done stack" aria-label={t.session.doneTitle}>
         <h2 className="section-title">{t.session.doneTitle}</h2>
         <p>{t.session.doneDetail(state.answered, minutes)}</p>
+        {state.quizCount > 0 && (
+          <strong>
+            {t.session.correct} · {state.quizRight} / {state.quizCount}
+          </strong>
+        )}
         {playful && (
           <div className="row">
             <span className="chip accent">{t.session.xpEarned(state.xp)}</span>
@@ -419,6 +472,11 @@ export function Session({
       </div>
 
       <div className="panel review-card" ref={cardRef} tabIndex={-1} aria-live="polite">
+        {state.attempt && (
+          <div role="status" className={'review-result ' + (missed ? 'missed' : 'right')}>
+            {missed ? t.session.retry(state.attempt.correct) : t.session.correct}
+          </div>
+        )}
         <CardView
           info={info}
           face={currentCard.face}
@@ -457,7 +515,40 @@ export function Session({
       )}
 
       <div className="review-answer-bar">
-        {!state.revealed ? (
+        {!state.revealed && quiz ? (
+          <div className="stack tight">
+            <span className="mono-label">{t.session.quiz}</span>
+            <div className="review-options" role="group" aria-label={t.session.quiz}>
+              {quiz.options.map((option, i) => (
+                <button
+                  type="button"
+                  key={option}
+                  className="btn"
+                  onClick={() => {
+                    choose(option);
+                  }}
+                >
+                  <kbd aria-hidden="true">{i + 1}</kbd>
+                  <span
+                    lang={quiz.chinese ? info.lang : 'en'}
+                    className={quiz.chinese ? 'hz' : undefined}
+                  >
+                    {option}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <button
+              className="btn ghost"
+              type="button"
+              onClick={() => {
+                choose(null);
+              }}
+            >
+              {t.session.unsure}
+            </button>
+          </div>
+        ) : !state.revealed ? (
           <button type="button" className="btn primary big block" onClick={reveal}>
             {t.session.show}
           </button>
@@ -468,7 +559,7 @@ export function Session({
                 {w.suggests(t.session.ratings[state.suggested])}
               </p>
             )}
-            {RATINGS.map((rating) => {
+            {RATINGS.filter((rating) => !missed || rating === 1).map((rating) => {
               const interval = formatInterval(intervals[rating], locale);
               return (
                 <button
@@ -486,7 +577,15 @@ export function Session({
             })}
           </div>
         )}
-        <p className="muted small review-keys">{t.session.keys}</p>
+        <p className="muted small review-keys">
+          {missed
+            ? ''
+            : state.revealed
+              ? t.session.ratingKeys
+              : quiz
+                ? t.session.quizKeys
+                : t.session.keys}
+        </p>
       </div>
     </section>
   );

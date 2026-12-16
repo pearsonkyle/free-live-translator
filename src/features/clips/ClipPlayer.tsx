@@ -572,7 +572,9 @@ export function ClipPlayer({
               <NextIcon />
             </button>
           </div>
-          {line.math && <NumberStrip onListen={pause} />}
+          {line.math && (
+            <NumberStrip actor={line.speaker === 'lu' ? 'lu' : 'mo'} onListen={pause} />
+          )}
         </section>
       ) : (
         <section className="clip-card panel">

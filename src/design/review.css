@@ -769,3 +769,52 @@
 .review-phrase rt {
   font-size: 0.45em;
 }
+.review-answer-bar:has(.review-options) {
+  position: static;
+}
+.review-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.review-options .btn {
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 66px;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.review-options kbd {
+  color: var(--c-soft);
+  font-size: 0.8rem;
+}
+.review-options .hz {
+  font-size: 1.42rem;
+}
+.review-result {
+  border-inline-start: 4px solid var(--c-known);
+  padding: 8px 12px;
+  background: var(--c-paper);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.review-result.missed {
+  border-color: var(--c-lapsed);
+}
+.rating-row .rating:only-child {
+  grid-column: 1/-1;
+}
+.review-card:has(+ .review-answer-bar .review-options) .review-front {
+  min-height: 110px;
+}
+@media (max-width: 460px) {
+  .review-options {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .review-options .btn {
+    min-height: 48px;
+  }
+}

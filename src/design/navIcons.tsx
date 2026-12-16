@@ -75,3 +75,12 @@ export function ChevronIcon(): JSX.Element {
     </NavIcon>
   );
 }
+
+export function FeedIcon(): JSX.Element {
+  return (
+    <NavIcon>
+      <rect x="3" y="5" width="18" height="15" rx="3" />
+      <path d="m9 2 3 3 3-3M10 9l5 3.5-5 3.5z" />
+    </NavIcon>
+  );
+}

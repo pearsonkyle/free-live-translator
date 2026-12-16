@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type JSX } from 'react';
 import { Link, useParams } from 'react-router';
 import { useSettings } from '../../app/settings';
 import type { Exercise, Story, LessonLang } from '../../content/course';
@@ -11,13 +11,19 @@ import { score as scoreOf, type Outcome } from '../../engines/lesson/run';
 import { XP } from '../../engines/progress/streak';
 import { clock } from '../../lib/clock';
 import { useActivity } from '../activity/useActivity';
+import { StoryPortrait } from './StoryPortrait';
+import { SpeakerGlyph } from '../../design/SpeakerGlyph';
+import { lineSounds } from '../speak/shadowLines';
+import { waveLine, type WaveLine } from '../talk/waveLine';
+import { speechChars } from '../../engines/align/align';
+import { speakerId, deliveryFor } from '../clips/cast';
 import { useVoice } from '../words/voiceContext';
 import { COURSE } from './courseData';
 import { useLearnMessages } from './messages';
 import { useLocale } from '../../i18n/context';
 import { StoryCover } from './StoryCover';
 import { wordIllustration } from '../words/art';
-import { ChineseLine, SpeakButton, WordTable } from './parts';
+import { ChineseLine, WordTable } from './parts';
 import { Practice } from './Practice';
 import { useStoryLanguage, useLessonText } from './useLearn';
 import '../../design/learn.css';
@@ -49,7 +55,9 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
   const [current, setCurrent] = useState(0);
   const [speed, setSpeed] = useState<Speed>(1);
   const startedAt = useRef(clock.now());
-  const canSpeak = voice.canSpeak(lesson.voice);
+  const actor = story.character;
+  const [wave, setWave] = useState<WaveLine | null>(null);
+  const canSpeak = !!actor || voice.canSpeak(lesson.voice);
   const source = `story:${story.id}`;
   const activity = useActivity('story', story.id);
 
@@ -65,10 +73,51 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
     () => (alternate ? story.lines.map((l) => ({ ...l, zh: l.alternate })) : story.lines),
     [story, alternate],
   );
+  const narrate = (index: number, done?: () => void) => {
+    const line = lines[index];
+    if (!line) return;
+    const text = lesson.display(line.zh);
+    const file = actor
+      ? import.meta.env.BASE_URL +
+        'scenes/audio/' +
+        (language === 'zh-HK' ? 'hk-' : '') +
+        story.id +
+        '-' +
+        String(index) +
+        '.mp3'
+      : undefined;
+    speak(
+      text,
+      lesson.voice,
+      speed,
+      () => {
+        setWave(null);
+        done?.();
+      },
+      (timing) => {
+        if (actor) {
+          const sounds = lesson.dictionary
+            ? lineSounds(text, lesson.dictionary, lesson.kind)
+            : speechChars(text).map(() => null);
+          setWave(waveLine(sounds, lesson.kind, timing));
+        }
+      },
+      undefined,
+      deliveryFor(actor?.id)[1],
+      language === 'zh-Hans' ? speakerId(actor?.id) : undefined,
+      file,
+      () => {
+        setWave(null);
+        setPlaying(false);
+      },
+    );
+  };
   const interrupt = () => {
+    setWave(null);
     setPlaying(false);
     stop();
   };
+  const readCurrent = useEffectEvent(narrate);
   useEffect(() => {
     if (!playing) {
       return;
@@ -77,14 +126,14 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
     if (!line) {
       return;
     }
-    speak(lesson.display(line.zh), lesson.voice, speed, () => {
+    readCurrent(current, () => {
       if (current + 1 < lines.length) {
         setCurrent(current + 1);
       } else {
         setPlaying(false);
       }
     });
-  }, [playing, current, lines, speed, speak, lesson]);
+  }, [playing, current, lines, speed]);
 
   useEffect(
     () => () => {
@@ -130,9 +179,23 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
           {messages.lesson.backToLearn}
         </Link>
       </PageHeader>
+      {actor && (
+        <div className="row wrap">
+          <strong>
+            {actor.name} · {actor.zh}
+          </strong>
+          <Link className="btn small-btn ghost" to={'/clips/' + actor.clip}>
+            {en ? 'Watch clip' : traditional ? '觀看短片' : '观看短片'} →
+          </Link>
+        </div>
+      )}
       <div className="story-tools">
         <div className="story-hero" aria-hidden="true">
-          <StoryCover story={story} width={384} />
+          {actor ? (
+            <StoryPortrait actor={actor} wave={wave} />
+          ) : (
+            <StoryCover story={story} width={384} />
+          )}
         </div>
         <div className="story-bar panel">
           <Pills<LessonLang>
@@ -177,14 +240,7 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
           </button>
           <div className="row wrap">
             {playing ? (
-              <button
-                type="button"
-                className="btn primary"
-                onClick={() => {
-                  setPlaying(false);
-                  stop();
-                }}
-              >
+              <button type="button" className="btn primary" onClick={interrupt}>
                 {t.stop}
               </button>
             ) : (
@@ -193,6 +249,7 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
                 className="btn primary"
                 disabled={!canSpeak}
                 onClick={() => {
+                  interrupt();
                   setCurrent(0);
                   setPlaying(true);
                 }}
@@ -228,13 +285,19 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
               alt=""
               src={wordIllustration(line.picture)}
             />
-            <SpeakButton
-              beforePlay={interrupt}
-              text={lesson.display(line.zh)}
-              lesson={lesson}
-              label={t.playLine(i + 1)}
-              rate={speed}
-            />
+            <button
+              className="btn speak-btn"
+              type="button"
+              aria-label={t.playLine(i + 1)}
+              disabled={!actor && !voice.canSpeak(lesson.voice, lesson.display(line.zh))}
+              onClick={() => {
+                interrupt();
+                setCurrent(i);
+                narrate(i);
+              }}
+            >
+              <SpeakerGlyph />
+            </button>
             <span className="stack tight">
               <ChineseLine
                 onOpenWord={interrupt}
@@ -266,8 +329,7 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
             type="button"
             className="btn primary block"
             onClick={() => {
-              setPlaying(false);
-              stop();
+              interrupt();
               setStage({ kind: 'questions' });
             }}
           >

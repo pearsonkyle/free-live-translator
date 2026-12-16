@@ -26,6 +26,12 @@ describe('review', () => {
     expect(within(session).queryByText('me')).toBeNull();
 
     await user.keyboard(' ');
+    expect(within(session).queryByText('me')).toBeNull();
+    const choices = within(
+      within(session).getByRole('group', { name: 'Choose an answer' }),
+    ).getAllByRole('button');
+    expect(choices).toHaveLength(4);
+    await user.keyboard(String(1 + choices.findIndex((choice) => within(choice).queryByText('I'))));
     expect(await within(session).findByText('me')).toBeInTheDocument();
     expect(within(session).getAllByText('wǒ').length).toBeGreaterThan(0);
     const good = within(session).getByRole('button', { name: 'Good, next in 10m' });
@@ -90,6 +96,29 @@ describe('review', () => {
     expect(await screen.findByRole('button', { name: 'Review 10 cards' })).toBeInTheDocument();
   });
 
+  it('blocks a pass after a wrong choice, even through keyboard shortcuts and undo', async () => {
+    const user = userEvent.setup();
+    renderApp('/review');
+    await user.click(await screen.findByRole('button', { name: 'Review 10 cards' }));
+    const group = await screen.findByRole('group', { name: 'Choose an answer' });
+    const wrong = within(group)
+      .getAllByRole('button')
+      .find((choice) => !within(choice).queryByText('I'));
+    if (!wrong) throw new Error('Missing distractor');
+    await user.click(wrong);
+    expect(screen.getByText('Review again · I')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Easy,/ })).toBeNull();
+    await user.keyboard('34');
+    expect(await fixtures.database.cards.count()).toBe(0);
+    await user.keyboard('{Enter}');
+    await waitFor(async () => {
+      expect((await fixtures.database.logs.toArray())[0]?.rating).toBe(1);
+    });
+    await user.keyboard('z');
+    expect(await screen.findByText('Review again · I')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Good,/ })).toBeNull();
+  });
+
   it('shows Cantonese survival words with Jyutping and Hong Kong characters', async () => {
     const user = userEvent.setup();
     useSettings.getState().update({ track: 'cantonese', script: 'traditional' });
@@ -97,7 +126,7 @@ describe('review', () => {
     await user.click(await screen.findByRole('button', { name: 'Review 10 cards' }));
     const session = await screen.findByRole('region', { name: 'Review session' });
     expect(within(session).getByText('你')).toBeInTheDocument();
-    await user.click(within(session).getByRole('button', { name: 'Show answer' }));
+    await user.click(within(session).getByRole('button', { name: 'hello' }));
     expect(await within(session).findByText('hello')).toBeInTheDocument();
     expect(within(session).getByText('nei5').closest('ruby')).toHaveClass('t5');
   });
@@ -118,7 +147,8 @@ describe('review', () => {
     await user.click(await screen.findByRole('button', { name: 'Review 4 cards' }));
     const session = await screen.findByRole('region', { name: 'Review session' });
     for (let i = 0; i < 4; i += 1) {
-      await user.click(await within(session).findByRole('button', { name: 'Show answer' }));
+      const meaning = ['I', 'to exist', 'China', 'you (informal)'][i] ?? '';
+      await user.click(await within(session).findByRole('button', { name: meaning }));
       await user.click(within(session).getByRole('button', { name: /^Easy/ }));
     }
     const done = await screen.findByRole('region', { name: 'Session done' });

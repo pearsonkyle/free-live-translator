@@ -25,3 +25,19 @@ it('ships a local illustration for each story, reading line and pictured word', 
     expect(existsSync('public/scenes/' + ((url ?? '').split('/').pop() ?? '')), word).toBe(true);
   }
 });
+
+it('includes narration for each character story in both languages', () => {
+  const cast = new Set<string>();
+  for (const story of COURSE.stories) {
+    if (!story.character) continue;
+    expect(story.id).toBe('lore-' + story.character.id);
+    cast.add(story.character.id);
+    for (const [index] of story.lines.entries()) {
+      for (const prefix of ['', 'hk-']) {
+        const file = 'public/scenes/audio/' + prefix + story.id + '-' + String(index) + '.mp3';
+        expect(existsSync(file), file).toBe(true);
+      }
+    }
+  }
+  expect(cast.size).toBeGreaterThanOrEqual(33);
+});

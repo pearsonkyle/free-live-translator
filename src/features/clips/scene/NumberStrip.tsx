@@ -2,6 +2,7 @@ import { useState, type JSX } from 'react';
 import { useLocale } from '../../../i18n/context';
 import { SpeakerGlyph } from '../../../design/SpeakerGlyph';
 import { useVoice } from '../../words/voiceContext';
+import { actorTake } from './WordReplay';
 
 const digits = Array.from('零一二三四五六七八九十');
 const reading = ['líng', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ', 'shí'];
@@ -20,7 +21,13 @@ const numbered = [
 ];
 
 /** Stop the episode before taking over its audio output for a short drill. */
-export function NumberStrip({ onListen }: { onListen: () => void }): JSX.Element {
+export function NumberStrip({
+  actor,
+  onListen,
+}: {
+  actor: 'lu' | 'mo';
+  onListen: () => void;
+}): JSX.Element {
   const voice = useVoice();
   const locale = useLocale();
   const [selected, setSelected] = useState(0);
@@ -44,8 +51,8 @@ export function NumberStrip({ onListen }: { onListen: () => void }): JSX.Element
             onClick={() => {
               onListen();
               setSelected(i);
-              const recording =
-                import.meta.env.BASE_URL + 'scenes/audio/digit-' + String(i) + '.mp3';
+              const file = actorTake(actor, d, reading[i] ?? '') ?? 'digit-' + String(i);
+              const recording = import.meta.env.BASE_URL + 'scenes/audio/' + file + '.mp3';
               voice.speak(
                 d,
                 'mandarin',

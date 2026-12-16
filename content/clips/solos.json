@@ -1,0 +1,264 @@
+{
+  "lu": {
+    "二|èr": "solo-lu-0",
+    "鱼|yú": "solo-lu-6",
+    "五|wǔ": "solo-lu-7",
+    "一|yī": "solo-lu-8",
+    "四|sì": "solo-lu-9",
+    "零|líng": "solo-lu-10",
+    "三|sān": "solo-lu-11",
+    "六|liù": "solo-lu-13",
+    "七|qī": "solo-lu-14",
+    "猫|māo": "solo-lu-16",
+    "八|bā": "solo-lu-18",
+    "等于|děng yú": "solo-lu-24",
+    "我们|wǒ men": "solo-lu-27",
+    "你|nǐ": "solo-lu-129",
+    "再|zài": "solo-lu-171",
+    "从|cóng": "solo-lu-172",
+    "是|shì": "solo-lu-180",
+    "这里|zhè lǐ": "solo-lu-201",
+    "能|néng": "solo-lu-243",
+    "负|fù": "solo-lu-244",
+    "加|jiā": "solo-lu-255",
+    "十|shí": "solo-lu-285",
+    "九|jiǔ": "solo-lu-284"
+  },
+  "mo": {
+    "鱼|yú": "solo-mo-1",
+    "一|yī": "solo-mo-2",
+    "二|èr": "solo-mo-3",
+    "三|sān": "solo-mo-4",
+    "九|jiǔ": "solo-mo-17",
+    "五|wǔ": "solo-mo-19",
+    "七|qī": "solo-mo-20",
+    "四|sì": "solo-mo-21",
+    "猫|māo": "solo-mo-22",
+    "等于|děng yú": "solo-mo-39",
+    "今天|jīn tiān": "solo-mo-49",
+    "快递|kuài dì": "solo-mo-50",
+    "是|shì": "solo-mo-127",
+    "两|liǎng": "solo-mo-148",
+    "这|zhè": "solo-mo-204",
+    "来|lái": "solo-mo-247",
+    "从|cóng": "solo-mo-257",
+    "我|wǒ": "solo-mo-258",
+    "零|líng": "solo-mo-280",
+    "六|liù": "solo-mo-281",
+    "八|bā": "solo-mo-282",
+    "十|shí": "solo-mo-283"
+  },
+  "rover": {
+    "还有|hái yǒu": "solo-rover-23",
+    "地图|dì tú": "solo-rover-25",
+    "我|wǒ": "solo-rover-128",
+    "你|nǐ": "solo-rover-130",
+    "有|yǒu": "solo-rover-152",
+    "是|shì": "solo-rover-173",
+    "在|zài": "solo-rover-174",
+    "让|ràng": "solo-rover-182",
+    "就|jiù": "solo-rover-183",
+    "去|qù": "solo-rover-184",
+    "你在|nǐ zài": "solo-rover-205",
+    "它|tā": "solo-rover-206",
+    "把|bǎ": "solo-rover-249",
+    "波|bō": "solo-rover-259"
+  },
+  "signal": {
+    "广告|guǎng gào": "solo-signal-26",
+    "可以|kě yǐ": "solo-signal-36",
+    "你|nǐ": "solo-signal-121",
+    "是|shì": "solo-signal-131",
+    "他|tā": "solo-signal-141",
+    "那|nà": "solo-signal-142",
+    "这|zhè": "solo-signal-144",
+    "我|wǒ": "solo-signal-149",
+    "里|lǐ": "solo-signal-153",
+    "给|gěi": "solo-signal-160",
+    "助手|zhù shǒu": "solo-signal-186",
+    "电话|diàn huà": "solo-signal-187",
+    "实验|shí yàn": "solo-signal-209",
+    "出来|chū lái": "solo-signal-210",
+    "会|huì": "solo-signal-212",
+    "写|xiě": "solo-signal-213",
+    "去|qù": "solo-signal-215",
+    "人|rén": "solo-signal-216",
+    "告诉|gào sù": "solo-signal-218",
+    "放|fàng": "solo-signal-263"
+  },
+  "android": {
+    "没有|méi yǒu": "solo-android-31",
+    "我|wǒ": "solo-android-123",
+    "他|tā": "solo-android-124",
+    "你|nǐ": "solo-android-133",
+    "那|nà": "solo-android-169",
+    "给|gěi": "solo-android-188",
+    "把|bǎ": "solo-android-189",
+    "留下|liú xià": "solo-android-219",
+    "等|děng": "solo-android-220",
+    "留给|liú gěi": "solo-android-221",
+    "雨|yǔ": "solo-android-222",
+    "已经|yǐ jīng": "solo-android-224",
+    "很|hěn": "solo-android-225",
+    "在|zài": "solo-android-264",
+    "也|yě": "solo-android-265"
+  },
+  "willow": {
+    "历史|lì shǐ": "solo-willow-32",
+    "老师|lǎo shī": "solo-willow-33",
+    "最后|zuì hòu": "solo-willow-37",
+    "你|nǐ": "solo-willow-122",
+    "我|wǒ": "solo-willow-138",
+    "有|yǒu": "solo-willow-146",
+    "在|zài": "solo-willow-156",
+    "等|děng": "solo-willow-157",
+    "那|nà": "solo-willow-178",
+    "书|shū": "solo-willow-192",
+    "你们|nǐ men": "solo-willow-233",
+    "接|jiē": "solo-willow-234",
+    "您|nín": "solo-willow-251",
+    "上|shàng": "solo-willow-252"
+  },
+  "child": {
+    "老师|lǎo shī": "solo-child-34",
+    "我还|wǒ hái": "solo-child-45",
+    "自己|zì jǐ": "solo-child-46",
+    "你|nǐ": "solo-child-126",
+    "我|wǒ": "solo-child-132",
+    "那|nà": "solo-child-143",
+    "我在|wǒ zài": "solo-child-237"
+  },
+  "princess": {
+    "船票|chuán piào": "solo-princess-41",
+    "地图|dì tú": "solo-princess-59",
+    "只想|zhǐ xiǎng": "solo-princess-76",
+    "你|nǐ": "solo-princess-145",
+    "我|wǒ": "solo-princess-161",
+    "在|zài": "solo-princess-191"
+  },
+  "hong": {
+    "我们|wǒ men": "solo-hong-42",
+    "饺子|jiǎo zi": "solo-hong-99"
+  },
+  "mum": {
+    "你是|nǐ shì": "solo-mum-47",
+    "早饭|zǎo fàn": "solo-mum-63"
+  },
+  "scholar": {
+    "名字|míng zì": "solo-scholar-51",
+    "我|wǒ": "solo-scholar-125",
+    "你|nǐ": "solo-scholar-139",
+    "给|gěi": "solo-scholar-159",
+    "书|shū": "solo-scholar-260",
+    "写|xiě": "solo-scholar-261"
+  },
+  "gardener": {
+    "孩子|hái zi": "solo-gardener-52",
+    "这里|zhè lǐ": "solo-gardener-80"
+  },
+  "coder": {
+    "最后|zuì hòu": "solo-coder-56",
+    "他|tā": "solo-coder-137",
+    "我|wǒ": "solo-coder-154"
+  },
+  "ming": {
+    "我们|wǒ men": "solo-ming-57",
+    "我要|wǒ yào": "solo-ming-74",
+    "是|shì": "solo-ming-190",
+    "这|zhè": "solo-ming-227",
+    "我|wǒ": "solo-ming-228",
+    "给|gěi": "solo-ming-229"
+  },
+  "merchant": {
+    "以前|yǐ qián": "solo-merchant-58"
+  },
+  "captain": {
+    "地图|dì tú": "solo-captain-60",
+    "看见|kàn jiàn": "solo-captain-77",
+    "几个|jǐ gè": "solo-captain-78",
+    "你|nǐ": "solo-captain-168",
+    "把|bǎ": "solo-captain-175",
+    "是|shì": "solo-captain-176",
+    "她|tā": "solo-captain-250"
+  },
+  "rival": {
+    "助手|zhù shǒu": "solo-rival-61",
+    "我|wǒ": "solo-rival-147",
+    "你|nǐ": "solo-rival-150",
+    "他|tā": "solo-rival-238",
+    "是|shì": "solo-rival-254"
+  },
+  "li": {
+    "阿姨|ā yí": "solo-li-62",
+    "我去|wǒ qù": "solo-li-82",
+    "我是|wǒ shì": "solo-li-83"
+  },
+  "david": {
+    "阿姨|ā yí": "solo-david-66",
+    "我是|wǒ shì": "solo-david-67",
+    "中国|zhōng guó": "solo-david-68",
+    "我|wǒ": "solo-david-158",
+    "你|nǐ": "solo-david-198",
+    "来|lái": "solo-david-199"
+  },
+  "auntie": {
+    "商店|shāng diàn": "solo-auntie-69",
+    "医院|yī yuàn": "solo-auntie-108",
+    "银行|yín háng": "solo-auntie-109"
+  },
+  "waiter": {
+    "你想|nǐ xiǎng": "solo-waiter-84",
+    "二十|èr shí": "solo-waiter-85",
+    "你好|nǐ hǎo": "solo-waiter-114"
+  },
+  "boss": {
+    "今天|jīn tiān": "solo-boss-86",
+    "电脑|diàn nǎo": "solo-boss-87",
+    "应该|yīng gāi": "solo-boss-88"
+  },
+  "wang": {
+    "今天|jīn tiān": "solo-wang-89",
+    "同事|tóng shì": "solo-wang-90"
+  },
+  "mark": {
+    "可以|kě yǐ": "solo-mark-96",
+    "这个|zhè ge": "solo-mark-97",
+    "哪个|nǎ ge": "solo-mark-98"
+  },
+  "mary": {
+    "今天|jīn tiān": "solo-mary-100",
+    "你|nǐ": "solo-mary-170"
+  },
+  "zhang": {
+    "雨伞|yǔ sǎn": "solo-zhang-104"
+  },
+  "clerk": {
+    "你想|nǐ xiǎng": "solo-clerk-106",
+    "你好|nǐ hǎo": "solo-clerk-118",
+    "红色|hóng sè": "solo-clerk-119"
+  },
+  "hex": {
+    "这里|zhè lǐ": "solo-hex-107",
+    "三瓶|sān píng": "solo-hex-110"
+  },
+  "driver": {
+    "你好|nǐ hǎo": "solo-driver-111",
+    "老师|lǎo shī": "solo-driver-113"
+  },
+  "lin": {
+    "我|wǒ": "solo-lin-165"
+  },
+  "anna": {
+    "买|mǎi": "solo-anna-197"
+  },
+  "teacher": {
+    "现在|xiàn zài": "solo-teacher-268",
+    "可以|kě yǐ": "solo-teacher-269",
+    "请|qǐng": "solo-teacher-271",
+    "写|xiě": "solo-teacher-272"
+  },
+  "doctor": {
+    "检查|jiǎn chá": "solo-doctor-273",
+    "喝水|hē shuǐ": "solo-doctor-276"
+  }
+}

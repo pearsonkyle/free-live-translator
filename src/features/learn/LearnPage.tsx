@@ -1,6 +1,7 @@
-import { useMemo, type JSX } from 'react';
+import { useMemo, useState, type JSX } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
+import { useLocale } from '../../i18n/context';
 import { useShellMessages } from '../../app/shellMessages';
 import type { Story } from '../../content/course';
 import type { ProgressRow } from '../../data/db';
@@ -76,6 +77,11 @@ function StoryRow({ story, done }: { story: Story; done: boolean }): JSX.Element
         </span>
         <span className="stack tight">
           <span className="field-label">
+            {story.character && (
+              <span className="mono-label">
+                {story.character.name} · {story.character.zh} ·{' '}
+              </span>
+            )}
             {story.title}{' '}
             <span className="hz" lang={language}>
               {language === story.lang ? story.zh : story.alternateTitle}
@@ -179,7 +185,18 @@ function Course(): JSX.Element {
   const progress = useLearnProgress();
   const units = useMemo(() => unitsFor(COURSE, track), [track]);
   const next = progress.ready ? nextLesson(units, progress.done, progress.start) : null;
-  const stories = COURSE.stories;
+  const locale = useLocale();
+  const stories = COURSE.stories.filter((s) => !s.character);
+  const castStories = COURSE.stories.filter((s) => s.character);
+  const [expanded, showAll] = useState(false);
+  const [filter, setFilter] = useState('');
+  const matches = castStories.filter((s) =>
+    [s.character?.name, s.character?.zh, s.title, s.zh, s.alternateTitle]
+      .join(' ')
+      .toLowerCase()
+      .includes(filter.trim().toLowerCase()),
+  );
+  const castTitle = locale === 'en' ? 'Character stories' : '角色故事';
   const groups = storyGroups(stories);
   const tests = units.flatMap((unit) => testsAfter(COURSE, unit.id));
   const started = progress.done.size > 0;
@@ -222,6 +239,73 @@ function Course(): JSX.Element {
 
       <TalkCard />
       <AnimeShorts track={track} rows={progress.rows} />
+      <section aria-labelledby="cast-stories" className="stack tight learn-cast">
+        <div className="row wrap">
+          <h2 className="section-title" id="cast-stories">
+            {castTitle}
+          </h2>
+          <button
+            className="btn ghost small-btn"
+            type="button"
+            aria-expanded={expanded}
+            aria-controls="character-books"
+            onClick={() => {
+              showAll(!expanded);
+              setFilter('');
+            }}
+          >
+            {expanded
+              ? locale === 'en'
+                ? 'Collapse'
+                : '收起'
+              : (locale === 'en' ? 'All ' : '全部 ') + String(castStories.length)}
+          </button>
+        </div>
+        {expanded && (
+          <input
+            type="search"
+            className="tool-search"
+            aria-label={castTitle}
+            placeholder={
+              locale === 'en'
+                ? 'Search by character or title'
+                : locale === 'zh-Hans'
+                  ? '搜索角色或标题'
+                  : '搜尋角色或標題'
+            }
+            value={filter}
+            onChange={(event) => {
+              setFilter(event.target.value);
+            }}
+          />
+        )}
+        <div id="character-books" className={expanded ? 'cast-shelf expanded' : 'cast-shelf'}>
+          {!matches.length && (
+            <p role="status">
+              {locale === 'en'
+                ? 'No matches. Try another name or title.'
+                : locale === 'zh-Hans'
+                  ? '没有结果，请换个名字或标题。'
+                  : '沒有結果，請換個名字或標題。'}
+            </p>
+          )}
+          {matches.map((story) => (
+            <Link className="cast-book" to={'/learn/story/' + story.id} key={story.id}>
+              <StoryCover story={story} width={192} />
+              <strong>
+                {story.character?.name} · {story.character?.zh}
+              </strong>
+              <span className="small">{story.title}</span>
+              {progress.rows.get(progressId.story(story.id))?.status === 'done' && (
+                <span className="chip">✓</span>
+              )}
+            </Link>
+          ))}
+        </div>
+        <a href="#learn-stories" className="small">
+          {locale === 'en' ? 'Browse stories by level' : t.stories} ↓
+        </a>
+      </section>
 
       <section className="stack learn-course" aria-labelledby="course-title">
         <h2 className="section-title" id="course-title">
@@ -260,14 +344,20 @@ function Course(): JSX.Element {
             <h2 className="section-title" id="learn-stories">
               {t.stories}
             </h2>
-            {groups.map((group) => (
+            {[
+              ...groups,
+              ...storyGroups(castStories).map((g) => ({ ...g, key: 'cast-' + g.key })),
+            ].map((group) => (
               <details
                 key={group.key}
                 className="story-group"
                 open={group.key === levelKey(next?.unit.level) || groups.length === 1}
               >
                 <summary className="field-label">
-                  {t.levels[group.key] ?? group.key} · {t.storyCount(group.stories.length)}
+                  {group.key.startsWith('cast-')
+                    ? castTitle + ' · ' + (t.levels[group.key.slice(5)] ?? group.key.slice(5))
+                    : (t.levels[group.key] ?? group.key)}{' '}
+                  · {t.storyCount(group.stories.length)}
                 </summary>
                 <ul className="link-list panel flush">
                   {group.stories.map((story) => (

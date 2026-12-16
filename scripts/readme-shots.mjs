@@ -138,7 +138,7 @@ try {
 
   await open(page, 'review');
   await page.getByRole('button', { name: /^Review \d+ cards?/ }).click();
-  await page.getByRole('button', { name: 'Show answer' }).click();
+  await page.locator('.review-options').waitFor();
   await shoot(page, 'review.png');
 
   await open(page, 'talk/cafe');

@@ -16,6 +16,7 @@ export type Recording =
   | string
   | {
       src: string;
+      solo?: string | undefined;
       first: number;
       last: number;
       total: number;

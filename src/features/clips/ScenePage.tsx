@@ -1,6 +1,6 @@
 import { numbered, transcript, onsets, type WordPlayback } from './scene/WordReplay';
 import { recordingFor } from './recordings';
-import { useMessages } from '../../i18n/context';
+import { useLocale, useMessages } from '../../i18n/context';
 import { deliveryFor, englishSpeaker, speakerId } from './cast';
 import { useCallback, useMemo, useState, type JSX } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -189,6 +189,7 @@ function SceneClip({
   const lesson = useLessonText(clip.lang);
   const [spoken, setSpoken] = useState<Spoken | null>(null);
   const [params, setParams] = useSearchParams();
+  const locale = useLocale();
   const languages = useMessages().voiceLanguages;
   const hasEnglish =
     useVoice().canSpeak('en') || clip.lines.every((line) => recordingFor(line, 'en'));
@@ -341,6 +342,17 @@ function SceneClip({
               to={'/clips?language=both&cast=' + encodeURIComponent(person.id)}
             >
               {lesson.display(person.zh)} · {person.name}
+            </Link>
+          ))}
+        </div>
+        <div className="row wrap">
+          {speakers.map((person) => (
+            <Link
+              className="btn ghost small-btn"
+              key={person.id}
+              to={'/learn/story/lore-' + person.id}
+            >
+              {locale === 'en' ? person.name + '’s story' : person.zh + '的故事'} →
             </Link>
           ))}
         </div>

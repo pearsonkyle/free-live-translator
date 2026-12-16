@@ -1,0 +1,1604 @@
+{
+  "stories": [
+    {
+      "id": "lore-mo",
+      "title": "My First Class",
+      "zh": "我的第一堂课",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "mo",
+        "name": "Mo",
+        "zh": "小墨",
+        "clip": "count-01"
+      },
+      "picture": "鱼",
+      "lines": [
+        {
+          "zh": "小时候，我住在鱼店后面。",
+          "en": "As a kitten I lived behind a fish shop.",
+          "picture": "鱼",
+          "alternate": "細個嗰陣，我住喺魚檔後面。"
+        },
+        {
+          "zh": "每天晚上，我帮老板数鱼。",
+          "en": "Every evening I helped the owner count the fish.",
+          "picture": "鱼",
+          "alternate": "晚晚我都幫老闆數魚。"
+        },
+        {
+          "zh": "有一天，少了一条鱼。",
+          "en": "One day a fish was missing.",
+          "picture": "吃",
+          "alternate": "有一日，少咗一條魚。"
+        },
+        {
+          "zh": "我只好一边吃，一边教他减法。",
+          "en": "I had to teach him subtraction while I ate.",
+          "picture": "老师",
+          "alternate": "我唯有一路食，一路教佢減數。"
+        }
+      ],
+      "alternateTitle": "我教嘅第一堂",
+      "questions": [
+        {
+          "prompt": "What did Mo teach?",
+          "choices": ["Addition", "Cooking", "Subtraction"],
+          "answer": "Subtraction"
+        }
+      ]
+    },
+    {
+      "id": "lore-lu",
+      "title": "The Map Inside My Hat",
+      "zh": "帽子里的地图",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "lu",
+        "name": "Lulu",
+        "zh": "露露",
+        "clip": "count-01"
+      },
+      "picture": "帽子",
+      "lines": [
+        {
+          "zh": "这顶大帽子是妈妈送我的。",
+          "en": "Mum gave me this big hat.",
+          "picture": "帽子",
+          "alternate": "呢頂大帽係媽媽送畀我嘅。"
+        },
+        {
+          "zh": "帽子里面有一张小地图。",
+          "en": "There's a little map inside it.",
+          "picture": "地图",
+          "alternate": "頂帽入面有張細地圖。"
+        },
+        {
+          "zh": "地图上画着一只黑猫。",
+          "en": "There's a black cat drawn on the map.",
+          "picture": "猫",
+          "alternate": "地圖上面畫咗隻黑貓。"
+        },
+        {
+          "zh": "我找到小墨那天，地图上多了一颗星。",
+          "en": "The day I found Mo, a new star appeared on it.",
+          "picture": "星星",
+          "alternate": "我搵到小墨嗰日，地圖上面多咗粒星。"
+        }
+      ],
+      "alternateTitle": "帽入面嘅地圖",
+      "questions": [
+        {
+          "prompt": "What appeared when Lulu found Mo?",
+          "choices": ["A second cat", "A star", "A fish"],
+          "answer": "A star"
+        }
+      ]
+    },
+    {
+      "id": "lore-hex",
+      "title": "My First Sale",
+      "zh": "第一笔生意",
+      "lang": "zh-Hans",
+      "level": 3,
+      "character": {
+        "id": "hex",
+        "name": "Granny Hex",
+        "zh": "巫医奶奶",
+        "clip": "count-03"
+      },
+      "picture": "树",
+      "lines": [
+        {
+          "zh": "我开的第一家店在一棵树下。",
+          "en": "My first shop was under a tree.",
+          "picture": "树",
+          "alternate": "我第一間舖頭開喺棵樹下面。"
+        },
+        {
+          "zh": "那年夏天，村里没有下雨。",
+          "en": "That summer it never rained in our village.",
+          "picture": "田",
+          "alternate": "嗰年夏天，村入面冇落過雨。"
+        },
+        {
+          "zh": "一个孩子用三颗糖买走了我的云。",
+          "en": "A child bought my cloud for three sweets.",
+          "picture": "孩子",
+          "alternate": "有個細路用三粒糖買走咗我嚿雲。"
+        },
+        {
+          "zh": "第二天，我的店被雨水冲走了。",
+          "en": "The next day the rain washed my shop away.",
+          "picture": "雨",
+          "alternate": "第二日，我間舖頭畀雨水沖走咗。"
+        }
+      ],
+      "alternateTitle": "第一單生意",
+      "questions": [
+        {
+          "prompt": "What was the price of the cloud?",
+          "choices": ["Three sweets", "Three coins", "An apple"],
+          "answer": "Three sweets"
+        }
+      ]
+    },
+    {
+      "id": "lore-rover",
+      "title": "The Price of the Moon",
+      "zh": "月亮的价钱",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "rover",
+        "name": "Ning",
+        "zh": "宁",
+        "clip": "orbit-01"
+      },
+      "picture": "爸爸",
+      "lines": [
+        {
+          "zh": "我十岁那年，爸爸教我做生意。",
+          "en": "Dad taught me how to do business when I was ten.",
+          "picture": "爸爸",
+          "alternate": "我十歲嗰年，爸爸教我做生意。"
+        },
+        {
+          "zh": "他指着月亮，问我能卖多少钱。",
+          "en": "He pointed at the moon and asked how much I could sell it for.",
+          "picture": "月亮",
+          "alternate": "佢指住個月光，問我可以賣幾多錢。"
+        },
+        {
+          "zh": "我说，月亮不卖，可以租。",
+          "en": "I said the moon wasn't for sale, but he could rent it.",
+          "picture": "钱",
+          "alternate": "我話，月光唔賣，可以租。"
+        },
+        {
+          "zh": "他笑了，把店里的钥匙给了我。",
+          "en": "He laughed and gave me the shop keys.",
+          "picture": "钥匙",
+          "alternate": "佢笑咗，將舖頭條鎖匙畀咗我。"
+        }
+      ],
+      "alternateTitle": "月光值幾多錢",
+      "questions": [
+        {
+          "prompt": "What was Ning willing to do with the moon?",
+          "choices": ["Sell it", "Give it away", "Rent it out"],
+          "answer": "Rent it out"
+        }
+      ]
+    },
+    {
+      "id": "lore-merchant",
+      "title": "Two Tickets",
+      "zh": "两张船票",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "merchant",
+        "name": "Bobo",
+        "zh": "波波",
+        "clip": "orbit-01"
+      },
+      "picture": "票",
+      "lines": [
+        {
+          "zh": "我第一次出门，买了两张船票。",
+          "en": "On my first trip I bought two tickets.",
+          "picture": "车票",
+          "alternate": "我第一次出遠門，買咗兩張船飛。"
+        },
+        {
+          "zh": "一张给我，一张给我的影子。",
+          "en": "One for me, one for my shadow.",
+          "picture": "太阳",
+          "alternate": "一張畀我，一張畀我個影。"
+        },
+        {
+          "zh": "到了下一站，影子不见了。",
+          "en": "At the next stop my shadow was gone.",
+          "picture": "船",
+          "alternate": "去到下一站，個影唔見咗。"
+        },
+        {
+          "zh": "从那天起，我只卖会回来的东西。",
+          "en": "Ever since, I only sell things that know how to come back.",
+          "picture": "商店",
+          "alternate": "由嗰日起，我淨係賣識得返嚟嘅嘢。"
+        }
+      ],
+      "alternateTitle": "兩張船飛",
+      "questions": [
+        {
+          "prompt": "Who was the second ticket for?",
+          "choices": ["The captain", "Bobo’s shadow", "A passenger"],
+          "answer": "Bobo’s shadow"
+        }
+      ]
+    },
+    {
+      "id": "lore-princess",
+      "title": "A Customer Without a Name",
+      "zh": "没有名字的客人",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "princess",
+        "name": "Princess Luo",
+        "zh": "罗公主",
+        "clip": "orbit-02"
+      },
+      "picture": "孩子",
+      "lines": [
+        {
+          "zh": "小时候，大家都叫我公主。",
+          "en": "When I was little, everyone called me Princess.",
+          "picture": "孩子",
+          "alternate": "細個嗰陣，人人都叫我公主。"
+        },
+        {
+          "zh": "有一天，我穿着旧衣服去了市场。",
+          "en": "One day I went to the market in old clothes.",
+          "picture": "衣服",
+          "alternate": "有一日，我着住舊衫去街市。"
+        },
+        {
+          "zh": "卖苹果的奶奶问我叫什么名字。",
+          "en": "An old woman selling apples asked me my name.",
+          "picture": "苹果",
+          "alternate": "賣蘋果個婆婆問我叫咩名。"
+        },
+        {
+          "zh": "那是第一次，有人等我自己回答。",
+          "en": "For the first time, someone waited for me to answer for myself.",
+          "picture": "说",
+          "alternate": "嗰次係第一次有人等我自己答。"
+        }
+      ],
+      "alternateTitle": "冇名嘅客人",
+      "questions": [
+        {
+          "prompt": "Who asked her name?",
+          "choices": ["An apple seller", "A guard", "A tailor"],
+          "answer": "An apple seller"
+        }
+      ]
+    },
+    {
+      "id": "lore-captain",
+      "title": "The Captain’s First Day",
+      "zh": "船长的第一天",
+      "lang": "zh-Hans",
+      "level": 3,
+      "character": {
+        "id": "captain",
+        "name": "Captain Lei",
+        "zh": "雷船长",
+        "clip": "orbit-04"
+      },
+      "picture": "信",
+      "lines": [
+        {
+          "zh": "我以前是个送信的。",
+          "en": "I used to deliver letters.",
+          "picture": "信",
+          "alternate": "我以前係送信嘅。"
+        },
+        {
+          "zh": "有一次，我收到一封没有地址的信。",
+          "en": "Once I got a letter with no address.",
+          "picture": "信",
+          "alternate": "有一次，我收到封冇地址嘅信。"
+        },
+        {
+          "zh": "信里只有一句话，请带我们回家。",
+          "en": "It said just one thing. Please take us home.",
+          "picture": "家",
+          "alternate": "封信得一句，請帶我哋返屋企。"
+        },
+        {
+          "zh": "我找了三年，终于找到了那条船。",
+          "en": "I searched for three years before I finally found that ship.",
+          "picture": "船",
+          "alternate": "我搵咗三年，終於搵到嗰隻船。"
+        }
+      ],
+      "alternateTitle": "船長嘅第一日",
+      "questions": [
+        {
+          "prompt": "What did the writers want?",
+          "choices": ["A new address", "Work on a ship", "A ride home"],
+          "answer": "A ride home"
+        }
+      ]
+    },
+    {
+      "id": "lore-willow",
+      "title": "The Borrowed Pencil",
+      "zh": "借来的铅笔",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "willow",
+        "name": "Tao",
+        "zh": "桃子",
+        "clip": "river-01"
+      },
+      "picture": "学校",
+      "lines": [
+        {
+          "zh": "开学那天，我忘了带笔。",
+          "en": "On the first day of school I forgot my pen.",
+          "picture": "学校",
+          "alternate": "開學嗰日，我唔記得帶筆。"
+        },
+        {
+          "zh": "一只冰凉的手递给我一支铅笔。",
+          "en": "An ice-cold hand offered me a pencil.",
+          "picture": "铅笔",
+          "alternate": "有隻冰凍嘅手遞咗支鉛筆畀我。"
+        },
+        {
+          "zh": "我用它写下了第一个历史问题。",
+          "en": "I used it to write my first history question.",
+          "picture": "写",
+          "alternate": "我用佢寫低咗第一條歷史問題。"
+        },
+        {
+          "zh": "放学时，整本书都在等我回答。",
+          "en": "By the end of the school day the whole book was waiting for my answer.",
+          "picture": "书",
+          "alternate": "放學嗰陣，成本書都等緊我答。"
+        }
+      ],
+      "alternateTitle": "借返嚟嘅鉛筆",
+      "questions": [
+        {
+          "prompt": "What was strange about the hand?",
+          "choices": ["It had six fingers", "It was ice cold", "It held a flower"],
+          "answer": "It was ice cold"
+        }
+      ]
+    },
+    {
+      "id": "lore-scholar",
+      "title": "The Last Name",
+      "zh": "最后一个名字",
+      "lang": "zh-Hans",
+      "level": 3,
+      "character": {
+        "id": "scholar",
+        "name": "Teacher Lin",
+        "zh": "林老师",
+        "clip": "river-01"
+      },
+      "picture": "老师",
+      "lines": [
+        {
+          "zh": "以前，我每天上课都要点名。",
+          "en": "I used to take attendance every day before class.",
+          "picture": "老师",
+          "alternate": "以前我日日上堂都要點名。"
+        },
+        {
+          "zh": "大水来了，我把学生送上了船。",
+          "en": "When the flood came, I got the students onto a boat.",
+          "picture": "船",
+          "alternate": "發大水嗰陣，我送咗啲學生上船。"
+        },
+        {
+          "zh": "后来，我一直觉得少了一个人。",
+          "en": "Afterwards I kept feeling that someone was missing.",
+          "picture": "学生",
+          "alternate": "之後我一路都覺得少咗個人。"
+        },
+        {
+          "zh": "昨天桃子说，老师，你忘了数自己。",
+          "en": "Yesterday Tao said, “Teacher, you forgot to count yourself.”",
+          "picture": "说",
+          "alternate": "琴日桃子話，老師，你唔記得數埋自己呀。"
+        }
+      ],
+      "alternateTitle": "最後一個名",
+      "questions": [
+        {
+          "prompt": "Who was missing from the count?",
+          "choices": ["Teacher Lin", "Tao", "The boatman"],
+          "answer": "Teacher Lin"
+        }
+      ]
+    },
+    {
+      "id": "lore-gardener",
+      "title": "Flowers Across the River",
+      "zh": "河边的花",
+      "lang": "zh-Hans",
+      "level": 3,
+      "character": {
+        "id": "gardener",
+        "name": "Grandma He",
+        "zh": "何奶奶",
+        "clip": "river-03"
+      },
+      "picture": "花",
+      "lines": [
+        {
+          "zh": "年轻的时候，我和妹妹在河边种花。",
+          "en": "When we were young, my little sister and I planted flowers by the river.",
+          "picture": "花",
+          "alternate": "後生嗰陣，我同細妹喺河邊種花。"
+        },
+        {
+          "zh": "她走的那天，花还没有开。",
+          "en": "They hadn't bloomed yet the day she left.",
+          "picture": "树",
+          "alternate": "佢走嗰日，啲花仲未開。"
+        },
+        {
+          "zh": "现在我每天都来这里等她。",
+          "en": "Now I come here every day to wait for her.",
+          "picture": "时间",
+          "alternate": "而家我日日都嚟呢度等佢。"
+        },
+        {
+          "zh": "今年春天，河对面也开了花。",
+          "en": "This spring, flowers bloomed on the opposite bank too.",
+          "picture": "花",
+          "alternate": "今年春天，對面岸都開咗花。"
+        }
+      ],
+      "alternateTitle": "河邊嘅花",
+      "questions": [
+        {
+          "prompt": "Where did the new flowers appear?",
+          "choices": ["On a boat", "Outside school", "Across the river"],
+          "answer": "Across the river"
+        }
+      ]
+    },
+    {
+      "id": "lore-child",
+      "title": "The Paper Boat",
+      "zh": "纸船的秘密",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "child",
+        "name": "Xiaoyu",
+        "zh": "小雨",
+        "clip": "river-04"
+      },
+      "picture": "报纸",
+      "lines": [
+        {
+          "zh": "哥哥教我用旧报纸做小船。",
+          "en": "My big brother taught me to make boats out of old newspapers.",
+          "picture": "报纸",
+          "alternate": "阿哥教我用舊報紙摺船仔。"
+        },
+        {
+          "zh": "我把自己的名字写在船上。",
+          "en": "I wrote my name on one.",
+          "picture": "写",
+          "alternate": "我喺隻船仔度寫低自己個名。"
+        },
+        {
+          "zh": "小船走了很远，我却留在这里。",
+          "en": "The boat travelled far, but I stayed here.",
+          "picture": "船",
+          "alternate": "船仔去咗好遠，我就留咗喺度。"
+        },
+        {
+          "zh": "昨天，它带着哥哥的名字回来了。",
+          "en": "Yesterday it came back with my brother's name on it.",
+          "picture": "船",
+          "alternate": "琴日，佢帶住阿哥個名返咗嚟。"
+        }
+      ],
+      "alternateTitle": "紙船嘅秘密",
+      "questions": [
+        {
+          "prompt": "What did Xiaoyu use to make the boat?",
+          "choices": ["A letter", "An old newspaper", "A map"],
+          "answer": "An old newspaper"
+        }
+      ]
+    },
+    {
+      "id": "lore-android",
+      "title": "The First Morning",
+      "zh": "第一个早晨",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "android",
+        "name": "Unit Seven",
+        "zh": "小七",
+        "clip": "echo-01"
+      },
+      "picture": "早上",
+      "lines": [
+        {
+          "zh": "博士教我的第一句话是早上好。",
+          "en": "The first thing the doctor taught me to say was “Good morning.”",
+          "picture": "早上",
+          "alternate": "博士教我講嘅第一句係早晨。"
+        },
+        {
+          "zh": "那天，我对他说了一百次。",
+          "en": "I said it to him a hundred times that day.",
+          "picture": "说",
+          "alternate": "嗰日我同佢講咗一百次。"
+        },
+        {
+          "zh": "他笑着说，明天再说吧。",
+          "en": "He laughed and said, “Say it again tomorrow.”",
+          "picture": "笑",
+          "alternate": "佢笑住話，聽日再講啦。"
+        },
+        {
+          "zh": "现在每天早上，我还是会说一次。",
+          "en": "I still say it once every morning.",
+          "picture": "早上",
+          "alternate": "而家我朝朝都仲會講一次。"
+        }
+      ],
+      "alternateTitle": "第一個朝早",
+      "questions": [
+        {
+          "prompt": "How often does Seven say it now?",
+          "choices": ["Once every morning", "A hundred times a day", "Only on birthdays"],
+          "answer": "Once every morning"
+        }
+      ]
+    },
+    {
+      "id": "lore-coder",
+      "title": "A Voice for Tomorrow",
+      "zh": "留给明天的声音",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "coder",
+        "name": "Qiao",
+        "zh": "小乔",
+        "clip": "echo-02"
+      },
+      "picture": "家",
+      "lines": [
+        {
+          "zh": "小时候，我怕一个人在家。",
+          "en": "When I was little, I was afraid to be home alone.",
+          "picture": "家",
+          "alternate": "細個嗰陣，我怕一個人喺屋企。"
+        },
+        {
+          "zh": "爸爸录下了自己讲故事的声音。",
+          "en": "Dad recorded himself telling stories.",
+          "picture": "爸爸",
+          "alternate": "爸爸錄低咗自己講故仔把聲。"
+        },
+        {
+          "zh": "后来，我给小七听了那段录音。",
+          "en": "Years later, I played the recording for Seven.",
+          "picture": "听",
+          "alternate": "後來我播嗰段錄音畀小七聽。"
+        },
+        {
+          "zh": "听完以后，他问我，你现在还怕吗？",
+          "en": "When it was over, he asked, “Are you still scared?”",
+          "picture": "心",
+          "alternate": "聽完之後，佢問我，而家你仲驚唔驚呀？"
+        }
+      ],
+      "alternateTitle": "留畀聽日嘅聲音",
+      "questions": [
+        {
+          "prompt": "Whose voice did Qiao play for Seven?",
+          "choices": ["Her own", "A teacher’s", "Her father’s"],
+          "answer": "Her father’s"
+        }
+      ]
+    },
+    {
+      "id": "lore-signal",
+      "title": "The Stopped Watch",
+      "zh": "停下来的表",
+      "lang": "zh-Hans",
+      "level": 3,
+      "character": {
+        "id": "signal",
+        "name": "Detective An",
+        "zh": "安探员",
+        "clip": "echo-01"
+      },
+      "picture": "手表",
+      "lines": [
+        {
+          "zh": "我第一次办案时，丢了一块手表。",
+          "en": "I lost a watch on my first case.",
+          "picture": "手表",
+          "alternate": "我第一次查案嗰陣，唔見咗隻手錶。"
+        },
+        {
+          "zh": "十年后，有人把它寄给了我。",
+          "en": "Ten years later someone mailed it back to me.",
+          "picture": "信",
+          "alternate": "十年後，有人寄返畀我。"
+        },
+        {
+          "zh": "表停在晚上九点。",
+          "en": "It had stopped at nine in the evening.",
+          "picture": "钟",
+          "alternate": "隻錶停咗喺夜晚九點。"
+        },
+        {
+          "zh": "那正是博士最后一次给我打电话的时间。",
+          "en": "That was the exact time the doctor last called me.",
+          "picture": "打电话",
+          "alternate": "嗰個就係博士最後一次打畀我嘅時間。"
+        }
+      ],
+      "alternateTitle": "停咗嘅手錶",
+      "questions": [
+        {
+          "prompt": "What happened at nine that evening?",
+          "choices": ["A letter arrived", "The doctor called An", "An lost the watch"],
+          "answer": "The doctor called An"
+        }
+      ]
+    },
+    {
+      "id": "lore-rival",
+      "title": "Second Place",
+      "zh": "第二名",
+      "lang": "zh-Hans",
+      "level": 3,
+      "character": {
+        "id": "rival",
+        "name": "Director Du",
+        "zh": "杜经理",
+        "clip": "echo-04"
+      },
+      "picture": "学习",
+      "lines": [
+        {
+          "zh": "我和博士以前坐在同一张桌子旁。",
+          "en": "The doctor and I used to sit at the same desk.",
+          "picture": "桌子",
+          "alternate": "我同博士以前坐喺同一張枱隔籬。"
+        },
+        {
+          "zh": "每次比赛，他都是第一名。",
+          "en": "He always came first in competitions.",
+          "picture": "学习",
+          "alternate": "次次比賽，佢都係第一名。"
+        },
+        {
+          "zh": "有一次，我终于赢了。",
+          "en": "One day I finally won.",
+          "picture": "高兴",
+          "alternate": "有一次，我終於贏咗。"
+        },
+        {
+          "zh": "他比我还高兴，我却一夜没睡。",
+          "en": "He was even happier than I was. I didn't sleep all night.",
+          "picture": "晚上",
+          "alternate": "佢仲開心過我，我就成晚瞓唔着。"
+        }
+      ],
+      "alternateTitle": "第二名",
+      "questions": [
+        {
+          "prompt": "How did the doctor react when Du won?",
+          "choices": ["He was delighted", "He demanded another round", "He refused to speak"],
+          "answer": "He was delighted"
+        }
+      ]
+    },
+    {
+      "id": "lore-ming",
+      "title": "Lessons Before Breakfast",
+      "zh": "早餐店的学生",
+      "lang": "zh-Hans",
+      "level": 1,
+      "character": {
+        "id": "ming",
+        "name": "Xiaoming",
+        "zh": "小明",
+        "clip": "family"
+      },
+      "picture": "学校",
+      "lines": [
+        {
+          "zh": "我小时候不爱上学。",
+          "en": "I hated going to school when I was little.",
+          "picture": "学校",
+          "alternate": "我細個唔鍾意返學。"
+        },
+        {
+          "zh": "妈妈让我在早餐店帮忙。",
+          "en": "Mum put me to work in her breakfast shop.",
+          "picture": "早饭",
+          "alternate": "媽媽叫我喺早餐店幫手。"
+        },
+        {
+          "zh": "每天早上，我都要算几十次钱。",
+          "en": "Every morning I had to add up dozens of bills.",
+          "picture": "钱",
+          "alternate": "朝朝我都要計幾十次數。"
+        },
+        {
+          "zh": "后来我才知道，妈妈就是我的第一个老师。",
+          "en": "It took me years to realise that Mum was my first teacher.",
+          "picture": "妈妈",
+          "alternate": "後來我先知，媽媽就係我第一個老師。"
+        }
+      ],
+      "alternateTitle": "早餐店嘅學生",
+      "questions": [
+        {
+          "prompt": "Where did Xiaoming practise maths?",
+          "choices": ["In a taxi", "At the bank", "At the breakfast shop"],
+          "answer": "At the breakfast shop"
+        }
+      ]
+    },
+    {
+      "id": "lore-mum",
+      "title": "One Extra Bun",
+      "zh": "多做一个包子",
+      "lang": "zh-Hans",
+      "level": 1,
+      "character": {
+        "id": "mum",
+        "name": "Xiaoming's mum",
+        "zh": "妈妈",
+        "clip": "family"
+      },
+      "picture": "包子",
+      "lines": [
+        {
+          "zh": "小明上学那年，我开了早餐店。",
+          "en": "I opened a breakfast shop the year Xiaoming started school.",
+          "picture": "早饭",
+          "alternate": "小明返學嗰年，我開咗間早餐店。"
+        },
+        {
+          "zh": "我每天都多做一个包子。",
+          "en": "I made one extra bun every day.",
+          "picture": "包子",
+          "alternate": "我日日都整多一個包。"
+        },
+        {
+          "zh": "一个男孩总是最后一个来。",
+          "en": "One boy always came in last.",
+          "picture": "孩子",
+          "alternate": "有個男仔成日都係最後一個嚟。"
+        },
+        {
+          "zh": "今天，他穿着白大衣，来给我看病了。",
+          "en": "Today he came to see me in a white coat, as my doctor.",
+          "picture": "医生",
+          "alternate": "今日，佢着住白袍嚟幫我睇病喇。"
+        }
+      ],
+      "alternateTitle": "多整一個包",
+      "questions": [
+        {
+          "prompt": "What did the boy grow up to be?",
+          "choices": ["A teacher", "A doctor", "A baker"],
+          "answer": "A doctor"
+        }
+      ]
+    },
+    {
+      "id": "lore-doctor",
+      "title": "A Breakfast Remembered",
+      "zh": "一顿早饭",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "doctor",
+        "name": "Doctor",
+        "zh": "医生",
+        "clip": "doctor"
+      },
+      "picture": "钱",
+      "lines": [
+        {
+          "zh": "我小时候常常没钱吃早饭。",
+          "en": "As a child I often couldn't afford breakfast.",
+          "picture": "钱",
+          "alternate": "我細個成日冇錢食早餐。"
+        },
+        {
+          "zh": "学校门口的阿姨每天给我一个包子。",
+          "en": "A woman at the school gate gave me a bun every day.",
+          "picture": "包子",
+          "alternate": "學校門口個姨姨日日畀個包我。"
+        },
+        {
+          "zh": "今天，她来我的医院看病。",
+          "en": "Today she came to my hospital as a patient.",
+          "picture": "医院",
+          "alternate": "今日，佢嚟我間醫院睇病。"
+        },
+        {
+          "zh": "我认出了她，她却问我吃饭了没有。",
+          "en": "I recognised her. The first thing she asked was whether I'd eaten.",
+          "picture": "吃",
+          "alternate": "我認得佢，佢反而問我食咗飯未。"
+        }
+      ],
+      "alternateTitle": "一餐早餐",
+      "questions": [
+        {
+          "prompt": "What did the woman give the young doctor?",
+          "choices": ["A bun", "A book", "A white coat"],
+          "answer": "A bun"
+        }
+      ]
+    },
+    {
+      "id": "lore-driver",
+      "title": "The Way Home",
+      "zh": "回家的路",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "driver",
+        "name": "The driver",
+        "zh": "司机",
+        "clip": "taxi"
+      },
+      "picture": "出租车",
+      "lines": [
+        {
+          "zh": "开出租车以前，我在外地工作。",
+          "en": "Before driving a taxi I worked far from home.",
+          "picture": "出租车",
+          "alternate": "揸的士之前，我喺外地做嘢。"
+        },
+        {
+          "zh": "每年回家，女儿都长高了一点。",
+          "en": "Each year when I came home my daughter had grown a little taller.",
+          "picture": "孩子",
+          "alternate": "每年返屋企，個女都高咗少少。"
+        },
+        {
+          "zh": "有一天，她叫我叔叔。",
+          "en": "One day she called me “Uncle.”",
+          "picture": "说",
+          "alternate": "有一日，佢叫我做叔叔。"
+        },
+        {
+          "zh": "第二天，我就回家找工作了。",
+          "en": "The next day I went back home to look for work.",
+          "picture": "家",
+          "alternate": "第二日，我就返屋企搵工。"
+        }
+      ],
+      "alternateTitle": "返屋企條路",
+      "questions": [
+        {
+          "prompt": "Why did the driver look for work back home?",
+          "choices": [
+            "He lost his car",
+            "His daughter became a driver",
+            "His daughter barely knew him"
+          ],
+          "answer": "His daughter barely knew him"
+        }
+      ]
+    },
+    {
+      "id": "lore-li",
+      "title": "The Wrong Bus",
+      "zh": "第一张车票",
+      "lang": "zh-Hans",
+      "level": 1,
+      "character": {
+        "id": "li",
+        "name": "Wang Li",
+        "zh": "王丽",
+        "clip": "taxi"
+      },
+      "picture": "公共汽车",
+      "lines": [
+        {
+          "zh": "第一次来北京，我坐错了车。",
+          "en": "When I first came to Beijing I got on the wrong bus.",
+          "picture": "公共汽车",
+          "alternate": "我第一次嚟北京，搭錯咗車。"
+        },
+        {
+          "zh": "我在最后一站下了车。",
+          "en": "I got off at the last stop.",
+          "picture": "车票",
+          "alternate": "我喺總站落車。"
+        },
+        {
+          "zh": "站旁边有一家小书店。",
+          "en": "There was a little bookshop next to the stop.",
+          "picture": "书",
+          "alternate": "車站隔籬有間細書店。"
+        },
+        {
+          "zh": "现在我在那家店工作。",
+          "en": "That's where I work now.",
+          "picture": "工作",
+          "alternate": "而家我喺嗰間舖頭返工。"
+        }
+      ],
+      "alternateTitle": "第一張車飛",
+      "questions": [
+        {
+          "prompt": "Where does Wang Li work?",
+          "choices": ["At a café", "At a bookshop", "At a bus station"],
+          "answer": "At a bookshop"
+        }
+      ]
+    },
+    {
+      "id": "lore-waiter",
+      "title": "Two Coffees",
+      "zh": "两杯咖啡",
+      "lang": "zh-Hans",
+      "level": 1,
+      "character": {
+        "id": "waiter",
+        "name": "Waiter",
+        "zh": "服务员",
+        "clip": "cafe"
+      },
+      "picture": "咖啡",
+      "lines": [
+        {
+          "zh": "我第一天上班，就送错了咖啡。",
+          "en": "On my first day at work I mixed up two coffees.",
+          "picture": "咖啡",
+          "alternate": "我第一日返工，就送錯咗咖啡。"
+        },
+        {
+          "zh": "两个客人换了杯子，聊了起来。",
+          "en": "The customers swapped cups and started talking.",
+          "picture": "说",
+          "alternate": "兩個客人交換咗杯咖啡，傾起偈嚟。"
+        },
+        {
+          "zh": "三年以后，他们又来了。",
+          "en": "Three years later they came back.",
+          "picture": "日历",
+          "alternate": "三年之後，佢哋又嚟咗。"
+        },
+        {
+          "zh": "这次，他们给了我一张结婚照片。",
+          "en": "This time they gave me a wedding photo.",
+          "picture": "照片",
+          "alternate": "今次，佢哋畀咗張結婚相我。"
+        }
+      ],
+      "alternateTitle": "兩杯咖啡",
+      "questions": [
+        {
+          "prompt": "What did the customers bring back?",
+          "choices": ["A wedding photo", "Two cups", "A coffee machine"],
+          "answer": "A wedding photo"
+        }
+      ]
+    },
+    {
+      "id": "lore-boss",
+      "title": "One Desk",
+      "zh": "一张桌子",
+      "lang": "zh-Hans",
+      "level": 3,
+      "character": {
+        "id": "boss",
+        "name": "The boss",
+        "zh": "老板",
+        "clip": "office"
+      },
+      "picture": "办公室",
+      "lines": [
+        {
+          "zh": "我开公司的时候，只有一张桌子。",
+          "en": "When I started my company I had just one desk.",
+          "picture": "桌子",
+          "alternate": "我開公司嗰時，得一張枱。"
+        },
+        {
+          "zh": "白天我在上面工作。",
+          "en": "During the day I worked on it.",
+          "picture": "工作",
+          "alternate": "日頭我喺枱面做嘢。"
+        },
+        {
+          "zh": "晚上我在下面睡觉。",
+          "en": "At night I slept under it.",
+          "picture": "睡觉",
+          "alternate": "夜晚我喺枱底瞓覺。"
+        },
+        {
+          "zh": "现在我有了办公室，却常常想起那张桌子。",
+          "en": "Now I have an office, but I still think about that desk.",
+          "picture": "办公室",
+          "alternate": "而家我有辦公室，但係成日諗起嗰張枱。"
+        }
+      ],
+      "alternateTitle": "一張枱",
+      "questions": [
+        {
+          "prompt": "Where did the boss sleep?",
+          "choices": ["On the desk", "In a hotel", "Under the desk"],
+          "answer": "Under the desk"
+        }
+      ]
+    },
+    {
+      "id": "lore-wang",
+      "title": "The Late Letter",
+      "zh": "迟到的信",
+      "lang": "zh-Hans",
+      "level": 1,
+      "character": {
+        "id": "wang",
+        "name": "Xiao Wang",
+        "zh": "小王",
+        "clip": "office"
+      },
+      "picture": "信",
+      "lines": [
+        {
+          "zh": "我写了十封信，想找一份工作。",
+          "en": "I wrote ten letters looking for a job.",
+          "picture": "信",
+          "alternate": "我寫咗十封信，想搵份工。"
+        },
+        {
+          "zh": "九家公司都说不行。",
+          "en": "Nine companies said no.",
+          "picture": "公司",
+          "alternate": "九間公司都話唔得。"
+        },
+        {
+          "zh": "最后一封信走了两个月。",
+          "en": "The last letter took two months to arrive.",
+          "picture": "日历",
+          "alternate": "最後嗰封信用咗兩個月先到。"
+        },
+        {
+          "zh": "老板说，他一直在等我。",
+          "en": "The boss said he'd been waiting for me all along.",
+          "picture": "老板",
+          "alternate": "老闆話，佢一路都等緊我。"
+        }
+      ],
+      "alternateTitle": "遲到嘅信",
+      "questions": [
+        {
+          "prompt": "How long did the last letter take?",
+          "choices": ["Ten weeks", "Two months", "Nine days"],
+          "answer": "Two months"
+        }
+      ]
+    },
+    {
+      "id": "lore-anna",
+      "title": "A Song in the Dark",
+      "zh": "生日歌",
+      "lang": "zh-Hans",
+      "level": 1,
+      "character": {
+        "id": "anna",
+        "name": "Anna",
+        "zh": "安娜",
+        "clip": "birthday"
+      },
+      "picture": "生日",
+      "lines": [
+        {
+          "zh": "小时候，我不喜欢过生日。",
+          "en": "I didn't like birthdays when I was little.",
+          "picture": "生日",
+          "alternate": "細個嗰陣，我唔鍾意過生日。"
+        },
+        {
+          "zh": "因为每次唱歌，大家都看着我。",
+          "en": "Whenever people sang, they all looked at me.",
+          "picture": "唱歌",
+          "alternate": "因為次次唱歌，個個都望住我。"
+        },
+        {
+          "zh": "有一年，大卫关了灯。",
+          "en": "One year David turned off the lights.",
+          "picture": "灯",
+          "alternate": "有一年，大衛熄咗燈。"
+        },
+        {
+          "zh": "那是我第一次跟大家一起唱。",
+          "en": "That was the first time I sang along.",
+          "picture": "音乐",
+          "alternate": "嗰次係我第一次跟住大家一齊唱。"
+        }
+      ],
+      "alternateTitle": "生日歌",
+      "questions": [
+        {
+          "prompt": "What helped Anna join in?",
+          "choices": [
+            "David turned off the lights",
+            "Everyone went home",
+            "Someone brought a cake"
+          ],
+          "answer": "David turned off the lights"
+        }
+      ]
+    },
+    {
+      "id": "lore-david",
+      "title": "Lost for Words",
+      "zh": "迷路的人",
+      "lang": "zh-Hans",
+      "level": 1,
+      "character": {
+        "id": "david",
+        "name": "David",
+        "zh": "大卫",
+        "clip": "directions"
+      },
+      "picture": "谢谢",
+      "lines": [
+        {
+          "zh": "刚来中国的时候，我只会说谢谢。",
+          "en": "When I first came to China all I could say was “Thank you.”",
+          "picture": "谢谢",
+          "alternate": "啱啱嚟中國嗰陣，我淨係識講多謝。"
+        },
+        {
+          "zh": "有一天，我找不到回家的路。",
+          "en": "One day I couldn't find my way home.",
+          "picture": "地图",
+          "alternate": "有一日，我搵唔到返屋企條路。"
+        },
+        {
+          "zh": "一位阿姨送我到了家门口。",
+          "en": "A kind woman walked me right to my door.",
+          "picture": "门",
+          "alternate": "有位姨姨送我返到屋企門口。"
+        },
+        {
+          "zh": "第二天，我学会了怎么问路。",
+          "en": "The next day I learned how to ask for directions.",
+          "picture": "学习",
+          "alternate": "第二日，我學識咗點樣問路。"
+        }
+      ],
+      "alternateTitle": "蕩失路嘅人",
+      "questions": [
+        {
+          "prompt": "What did David learn next?",
+          "choices": ["How to buy a ticket", "How to order tea", "How to ask for directions"],
+          "answer": "How to ask for directions"
+        }
+      ]
+    },
+    {
+      "id": "lore-auntie",
+      "title": "My Map",
+      "zh": "我的地图",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "auntie",
+        "name": "Passer-by",
+        "zh": "阿姨",
+        "clip": "directions"
+      },
+      "picture": "信",
+      "lines": [
+        {
+          "zh": "我以前在邮局工作。",
+          "en": "I used to work at the post office.",
+          "picture": "信",
+          "alternate": "我以前喺郵局做嘢。"
+        },
+        {
+          "zh": "这条街上的每一家人，我都认识。",
+          "en": "I knew every family on this street.",
+          "picture": "家",
+          "alternate": "呢條街戶戶人家我都識。"
+        },
+        {
+          "zh": "现在很多房子都不在了。",
+          "en": "Many of those houses are gone now.",
+          "picture": "房子",
+          "alternate": "而家好多間屋都唔喺度喇。"
+        },
+        {
+          "zh": "有人问路的时候，我还是喜欢带他走一走。",
+          "en": "When someone asks for directions I still like to walk with them for a while.",
+          "picture": "走",
+          "alternate": "有人問路嗰陣，我仲係鍾意陪佢行一段路。"
+        }
+      ],
+      "alternateTitle": "我嘅地圖",
+      "questions": [
+        {
+          "prompt": "Where did she used to work?",
+          "choices": ["At a hotel", "At the post office", "At a hospital"],
+          "answer": "At the post office"
+        }
+      ]
+    },
+    {
+      "id": "lore-lin",
+      "title": "The Secret to Getting Up Early",
+      "zh": "早起的秘密",
+      "lang": "zh-Hans",
+      "level": 1,
+      "character": {
+        "id": "lin",
+        "name": "Xiaolin",
+        "zh": "小林",
+        "clip": "morning"
+      },
+      "picture": "睡觉",
+      "lines": [
+        {
+          "zh": "我以前每天都睡到九点。",
+          "en": "I used to sleep until nine every day.",
+          "picture": "睡觉",
+          "alternate": "我以前日日都瞓到九點。"
+        },
+        {
+          "zh": "后来，楼下搬来了一位音乐老师。",
+          "en": "Then a music teacher moved in downstairs.",
+          "picture": "音乐",
+          "alternate": "後來，有個音樂老師搬咗嚟樓下。"
+        },
+        {
+          "zh": "每天六点，他就开始唱歌。",
+          "en": "He starts singing at six every morning.",
+          "picture": "唱歌",
+          "alternate": "佢朝朝六點就開始唱歌。"
+        },
+        {
+          "zh": "现在我五点半就出门跑步了。",
+          "en": "These days I'm out for a run by half past five.",
+          "picture": "跑",
+          "alternate": "而家我五點半就出門口跑步喇。"
+        }
+      ],
+      "alternateTitle": "早起身嘅秘密",
+      "questions": [
+        {
+          "prompt": "Why does Xiaolin run so early?",
+          "choices": [
+            "To get out before the singing starts",
+            "To catch a train",
+            "To meet her teacher"
+          ],
+          "answer": "To get out before the singing starts"
+        }
+      ]
+    },
+    {
+      "id": "lore-mark",
+      "title": "A Letter to Mum",
+      "zh": "写给妈妈的信",
+      "lang": "zh-Hans",
+      "level": 1,
+      "character": {
+        "id": "mark",
+        "name": "Mark",
+        "zh": "马克",
+        "clip": "canyou"
+      },
+      "picture": "写",
+      "lines": [
+        {
+          "zh": "我学会写的第一个汉字是人。",
+          "en": "The first Chinese character I learned to write was 人, meaning “person.”",
+          "picture": "写",
+          "alternate": "我學識寫嘅第一個中文字係人。"
+        },
+        {
+          "zh": "第二个字是大。",
+          "en": "The second was 大, meaning “big.”",
+          "picture": "大",
+          "alternate": "第二個字係大。"
+        },
+        {
+          "zh": "我把这两个字写在信里寄给妈妈。",
+          "en": "I wrote those two characters in a letter to Mum.",
+          "picture": "信",
+          "alternate": "我將呢兩個字寫喺信度寄畀媽媽。"
+        },
+        {
+          "zh": "她回信说，你真的长大了。",
+          "en": "She wrote back, “You really have grown up!”",
+          "picture": "妈妈",
+          "alternate": "佢回信話，你真係大個咗喇！"
+        }
+      ],
+      "alternateTitle": "寫畀媽媽嘅信",
+      "questions": [
+        {
+          "prompt": "Which character did Mark learn first?",
+          "choices": ["大", "妈", "人"],
+          "answer": "人"
+        }
+      ]
+    },
+    {
+      "id": "lore-teacher",
+      "title": "My First Blackboard",
+      "zh": "黑板上的字",
+      "lang": "zh-Hans",
+      "level": 3,
+      "character": {
+        "id": "teacher",
+        "name": "Teacher Wang",
+        "zh": "王老师",
+        "clip": "canyou"
+      },
+      "picture": "老师",
+      "lines": [
+        {
+          "zh": "我第一次当老师的时候，特别紧张。",
+          "en": "I was terribly nervous on my first day as a teacher.",
+          "picture": "老师",
+          "alternate": "我第一日做老師嗰陣，好緊張。"
+        },
+        {
+          "zh": "我在黑板上写错了自己的名字。",
+          "en": "I wrote my own name wrong on the board.",
+          "picture": "黑板",
+          "alternate": "我喺黑板上面寫錯咗自己個名。"
+        },
+        {
+          "zh": "一个学生举起了手。",
+          "en": "A student raised a hand.",
+          "picture": "手",
+          "alternate": "有個學生舉起隻手。"
+        },
+        {
+          "zh": "从那以后，我每年都请学生教我一个字。",
+          "en": "Ever since then I ask my students to teach me one character every year.",
+          "picture": "学生",
+          "alternate": "由嗰陣開始，我年年都請學生教我一個字。"
+        }
+      ],
+      "alternateTitle": "黑板上面嘅字",
+      "questions": [
+        {
+          "prompt": "What did the teacher write incorrectly?",
+          "choices": ["A student's name", "His own name", "The date"],
+          "answer": "His own name"
+        }
+      ]
+    },
+    {
+      "id": "lore-hong",
+      "title": "The Smiling Dumpling",
+      "zh": "会笑的饺子",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "hong",
+        "name": "Xiaohong",
+        "zh": "小红",
+        "clip": "dumplings"
+      },
+      "picture": "饺子",
+      "lines": [
+        {
+          "zh": "奶奶教我包饺子的时候，我才六岁。",
+          "en": "I was only six when Grandma taught me to make dumplings.",
+          "picture": "饺子",
+          "alternate": "嫲嫲教我包餃子嗰陣，我得六歲。"
+        },
+        {
+          "zh": "我包的饺子总是张着嘴。",
+          "en": "Mine always had their mouths open.",
+          "picture": "嘴",
+          "alternate": "我包嘅餃子成日都擘大個口。"
+        },
+        {
+          "zh": "奶奶说，它们在笑。",
+          "en": "Grandma said they were smiling.",
+          "picture": "笑",
+          "alternate": "嫲嫲話，佢哋笑緊呀。"
+        },
+        {
+          "zh": "现在我每次包饺子，都留下一个会笑的。",
+          "en": "Now every time I make dumplings I leave one smiling.",
+          "picture": "饺子",
+          "alternate": "而家我次次包餃子，都會留低一隻識笑嘅。"
+        }
+      ],
+      "alternateTitle": "識笑嘅餃子",
+      "questions": [
+        {
+          "prompt": "Why did the dumplings look happy?",
+          "choices": [
+            "Their edges stayed open",
+            "They had eyes made of peas",
+            "They were painted red"
+          ],
+          "answer": "Their edges stayed open"
+        }
+      ]
+    },
+    {
+      "id": "lore-mary",
+      "title": "The Red Umbrella",
+      "zh": "红雨伞",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "mary",
+        "name": "Mary",
+        "zh": "玛丽",
+        "clip": "rain"
+      },
+      "picture": "雨",
+      "lines": [
+        {
+          "zh": "我来这里的第一天就下雨了。",
+          "en": "It rained the day I arrived here.",
+          "picture": "雨",
+          "alternate": "我嚟呢度第一日就落雨喇。"
+        },
+        {
+          "zh": "一个女孩把红雨伞借给了我。",
+          "en": "A girl lent me a red umbrella.",
+          "picture": "雨伞",
+          "alternate": "有個女仔借咗把紅遮畀我。"
+        },
+        {
+          "zh": "我忘了问她的名字。",
+          "en": "I forgot to ask her name.",
+          "picture": "说",
+          "alternate": "我唔記得問佢叫咩名。"
+        },
+        {
+          "zh": "所以每次下雨，我都带着那把伞去公园。",
+          "en": "So whenever it rains I take that umbrella to the park.",
+          "picture": "树",
+          "alternate": "所以次次落雨，我都帶住嗰把遮去公園。"
+        }
+      ],
+      "alternateTitle": "紅遮",
+      "questions": [
+        {
+          "prompt": "Who is Mary hoping to meet?",
+          "choices": ["A teacher", "A shopkeeper", "The girl who lent her the umbrella"],
+          "answer": "The girl who lent her the umbrella"
+        }
+      ]
+    },
+    {
+      "id": "lore-zhang",
+      "title": "A Photograph in the Rain",
+      "zh": "雨中的照片",
+      "lang": "zh-Hans",
+      "level": 2,
+      "character": {
+        "id": "zhang",
+        "name": "Xiaozhang",
+        "zh": "小张",
+        "clip": "rain"
+      },
+      "picture": "照片",
+      "lines": [
+        {
+          "zh": "姐姐走以前，送给我一台相机。",
+          "en": "Before my big sister left she gave me a camera.",
+          "picture": "相机",
+          "alternate": "家姐走之前，送咗部相機畀我。"
+        },
+        {
+          "zh": "她说，下雨的时候，城市最美。",
+          "en": "She said the city was at its most beautiful in the rain.",
+          "picture": "城市",
+          "alternate": "佢話，落雨嗰陣個城市最靚。"
+        },
+        {
+          "zh": "我拍的第一张照片里，有一把红雨伞。",
+          "en": "There was a red umbrella in the first photo I took.",
+          "picture": "雨伞",
+          "alternate": "我影嘅第一張相入面，有把紅遮。"
+        },
+        {
+          "zh": "后来，我认识了照片里的玛丽。",
+          "en": "Later I got to know Mary, the woman in the photo.",
+          "picture": "照片",
+          "alternate": "後來，我識咗相入面嘅瑪麗。"
+        }
+      ],
+      "alternateTitle": "雨中嘅相",
+      "questions": [
+        {
+          "prompt": "What was in Xiaozhang’s first photo?",
+          "choices": ["A bicycle", "A red umbrella", "A blue coat"],
+          "answer": "A red umbrella"
+        }
+      ]
+    },
+    {
+      "id": "lore-clerk",
+      "title": "The Blue Coat",
+      "zh": "蓝大衣",
+      "lang": "zh-Hans",
+      "level": 3,
+      "character": {
+        "id": "clerk",
+        "name": "Shop assistant",
+        "zh": "服务员",
+        "clip": "coat"
+      },
+      "picture": "衣服",
+      "lines": [
+        {
+          "zh": "爸爸以前会做衣服。",
+          "en": "Dad used to make clothes.",
+          "picture": "衣服",
+          "alternate": "爸爸以前識整衫。"
+        },
+        {
+          "zh": "我十二岁那年，他给我做了一件蓝大衣。",
+          "en": "When I was twelve he made me a blue coat.",
+          "picture": "大衣",
+          "alternate": "我十二歲嗰年，佢整咗件藍色大褸畀我。"
+        },
+        {
+          "zh": "那件大衣太大了，我穿了十年。",
+          "en": "It was so big I wore it for ten years.",
+          "picture": "时间",
+          "alternate": "件大褸太大，我着咗十年。"
+        },
+        {
+          "zh": "现在我帮客人买衣服，总要问一句，明年还穿吗？",
+          "en": "Now when I help a customer choose clothes I always ask, “Will you wear it next year too?”",
+          "picture": "商店",
+          "alternate": "而家我幫客人揀衫，總會問句，出年仲着唔着呀？"
+        }
+      ],
+      "alternateTitle": "藍色大褸",
+      "questions": [
+        {
+          "prompt": "Why did the coat last so long?",
+          "choices": ["It left room to grow", "It was never worn", "Dad made a new one each year"],
+          "answer": "It left room to grow"
+        }
+      ]
+    }
+  ]
+}

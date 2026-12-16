@@ -10,7 +10,7 @@ No account, no ads, no tracking. Download the language packs once, then use the 
 <p align="center">
   <img src="docs/images/learn.png" alt="Learn: the next lesson, the year plan and the course by level" width="195">
   <img src="docs/images/lesson.png" alt="A lesson question: what does 爸爸 mean? dad is picked and marked right" width="195">
-  <img src="docs/images/review.png" alt="A review card for 什么 with its readings, meanings and the Again, Hard, Good and Easy buttons" width="195">
+  <img src="docs/images/review.png" alt="Choosing the meaning of 了 from four options during review" width="195">
   <img src="docs/images/talk.png" alt="Talk: ordering coffee from a barista, with Speak, Help me say it and Type instead" width="195">
 </p>
 
@@ -18,7 +18,7 @@ No account, no ads, no tracking. Download the language packs once, then use the 
 
 Open **Explore** from the bottom bar on a phone or the sidebar on a computer.
 Choose a tool directly or search for a goal like “pronunciation”, “writing”
-or “download”. The **For you** feed lives here too.
+or “download”. On a phone, open **Explore → For you**. On a computer, choose **For you** directly from the sidebar.
 
 <p align="center">
   <img src="docs/images/explore.png" alt="Explore with a search field and practice tools grouped by task" width="195">
@@ -33,7 +33,7 @@ or “download”. The **For you** feed lives here too.
   and all 2,237 HSK 1–3 words. A year plan tells you what to do each week.
 - **Hear every word clearly.** Each HSK 1–3 word and each syllable has a
   recording with the right tones. Play a word sound by sound, slowly.
-- **Review.** Flashcards that come back just before you forget them.
+- **Review.** Choose an answer before revealing the card. A miss or **I don’t know** leaves only **Again** available. The session summary shows how many you got right. Writing cards and cards without enough distinct choices keep their usual practice format.
 - **Speak.** Practise tones and see your pitch as a line. Have short
   conversations (32 role-plays) by speaking or typing.
 - **Write.** Draw characters with your finger and get a score.
@@ -72,11 +72,18 @@ text and meaning before adding it to My words.
 
 ## Read an illustrated story
 
-Open **Learn → Stories** and pick one of 31 short stories. Switch between Mandarin
+Open **Learn → Stories** and pick one of 64 short stories. Switch between Mandarin
 and Cantonese, show Pinyin or Jyutping, and turn English translations on or off.
 The reader remembers both display choices. Tap a speaker to hear one line, or
 choose **Read aloud** to listen at the selected speed. Vocabulary and questions
 follow the original course language. [See the larger desktop readings](docs/images/story-work.png).
+
+For a character’s backstory, open **Learn → Character stories → All 33** and
+search by name or title in English or Chinese. Start with
+[Mo’s first class](https://pearsonkyle.github.io/free-live-translator/learn/story/lore-mo)
+to find out how a fish shop taught a cat to count. Listen to the character
+narrate in either language, then use **Watch clip** to see them in action.
+[Browse the cast](docs/images/character-stories.png) · [Preview the reader](docs/images/character-reader.png)
 
 **Explore → Shadowing** shows Pinyin or Jyutping above the prompt, even when
 readings are hidden elsewhere. [Preview speaking practice](docs/images/shadowing.png).
@@ -230,7 +237,7 @@ keep its meaning and pronunciation with the example sentence.
 
 The pronunciation under the picture stays visible on pause. Tap an underlined
 word in either pronunciation row to pause and hear it with the animation.
-Mandarin uses a matching standalone recording when available. Other words
+Mandarin checks for a standalone recording matching the actor, word and pronunciation. Other words
 replay a slowed excerpt from the conversation. The line card groups Chinese, pinyin (Jyutping for Cantonese)
 and English. Word cuts follow estimated syllable boundaries and can include
 a little of the next sound in fast speech.

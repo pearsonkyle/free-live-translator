@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 import readings from '../../../../content/clips/readings.json';
+import solos from '../../../../content/clips/solos.json';
 import starts from '../../../../content/clips/starts.json';
 import { speechChars } from '../../../engines/align/align';
 import { readSyllable } from '../../../engines/romanise/pinyin';
@@ -8,8 +9,17 @@ import type { ClipLine } from '../../../content/clips';
 import type { LessonText } from '../../learn/useLearn';
 import { waveLine, type WaveLine } from '../../talk/waveLine';
 import { useVoice } from '../../words/voiceContext';
+import { speakerId, deliveryFor } from '../cast';
 import { recordingFor } from '../recordings';
 
+const actorWords: Readonly<Record<string, Readonly<Record<string, string>>>> = solos;
+export function actorTake(
+  actor: string | undefined,
+  word: string,
+  reading: string,
+): string | undefined {
+  return actor ? actorWords[actor]?.[word + '|' + reading] : undefined;
+}
 export const transcript: Readonly<Record<string, string>> = readings;
 export const onsets: Readonly<Record<string, number[]>> = starts;
 
@@ -66,6 +76,8 @@ export function useWordReplay({
   if (!line || !file || !script) return null;
   const text = lesson.display(line.zh);
   const chars = speechChars(text);
+  const actor = line.speaker;
+  const original = speechChars(line.zh);
   const { groups, sounds, offsets } = wordSlots(script);
   const action = locale === 'en' ? 'Replay word' : locale === 'zh-Hans' ? '重听' : '重聽';
   function play(start: number, end: number, show?: () => void): void {
@@ -86,27 +98,30 @@ export function useWordReplay({
     const syllables = sounds.slice(first, final + 1);
     const reading = lesson.voice === 'mandarin' ? syllables.map(numbered) : syllables;
     const key = reading.join(' ');
-    const isolated = lesson.voice === 'mandarin' && voice.hasRecording(name, key);
+    const solo =
+      lesson.voice === 'mandarin'
+        ? actorTake(actor, original.slice(start, end).join(''), syllables.join(' '))
+        : undefined;
+    const base = import.meta.env.BASE_URL + 'scenes/audio/';
     voice.speak(
       name,
       lesson.voice,
-      Math.min(rate, 0.92),
+      rate,
       done,
       (timing) => {
         animate({ offset: start, wave: waveLine(reading, lesson.kind, timing) });
       },
       key,
-      1,
-      undefined,
-      isolated
-        ? undefined
-        : {
-            src: import.meta.env.BASE_URL + 'scenes/audio/' + file + '.mp3',
-            first,
-            last: final + 1,
-            total: sounds.length,
-            starts: onsets[file],
-          },
+      deliveryFor(actor)[1],
+      lesson.voice === 'mandarin' ? speakerId(actor) : undefined,
+      {
+        src: base + file + '.mp3',
+        solo: solo ? base + solo + '.mp3' : undefined,
+        first,
+        last: final + 1,
+        total: sounds.length,
+        starts: onsets[file],
+      },
       done,
     );
   }
