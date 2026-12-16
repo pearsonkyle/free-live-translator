@@ -24,39 +24,57 @@
       "lines": [
         {
           "zh": "今天十月十七号，星期五。",
-          "en": "Today is Friday, 17 October."
+          "en": "Today is Friday, 17 October.",
+          "picture": "日历",
+          "alternate": "今日十月十七號，星期五。"
         },
         {
           "zh": "安娜问小林：“你明天有时间吗？”",
-          "en": "Anna asks Xiaolin: \"Are you free tomorrow?\""
+          "en": "Anna asks Xiaolin, “Are you free tomorrow?”",
+          "picture": "朋友",
+          "alternate": "安娜問小林：「你聽日得唔得閒呀？」"
         },
         {
           "zh": "小林说：“有。明天星期六，我休息。”",
-          "en": "Xiaolin says: \"Yes. Tomorrow is Saturday, I'm off.\""
+          "en": "Xiaolin says, “Yes. It’s Saturday tomorrow, so I have the day off.”",
+          "picture": "家",
+          "alternate": "小林話：「得閒。聽日星期六，我放假。」"
         },
         {
           "zh": "安娜问：“明天几号？”",
-          "en": "Anna asks: \"What's the date tomorrow?\""
+          "en": "Anna asks, “What's the date tomorrow?”",
+          "picture": "日历",
+          "alternate": "安娜問：「聽日幾多號？」"
         },
         {
           "zh": "小林说：“明天……十月十八号。”",
-          "en": "Xiaolin says: \"Tomorrow is… 18 October.\""
+          "en": "Xiaolin says, “Tomorrow is… 18 October.”",
+          "picture": "日历",
+          "alternate": "小林話：「聽日……十月十八號。」"
         },
         {
           "zh": "安娜问：“十月十八号是谁的生日？”",
-          "en": "Anna asks: \"Whose birthday is 18 October?\""
+          "en": "Anna asks, “Whose birthday is on 18 October?”",
+          "picture": "生日",
+          "alternate": "安娜問：「十月十八號係邊個生日呀？」"
         },
         {
           "zh": "小林说：“是我的生日！”",
-          "en": "Xiaolin says: \"It's my birthday!\""
+          "en": "Xiaolin says, “It's my birthday!”",
+          "picture": "蛋糕",
+          "alternate": "小林話：「係我生日呀！」"
         },
         {
           "zh": "安娜说：“明天晚上七点，我们一起吃饭吧！”",
-          "en": "Anna says: \"Let's have dinner together tomorrow at seven in the evening!\""
+          "en": "Anna says, “Let’s have dinner together at seven tomorrow evening!”",
+          "picture": "饭",
+          "alternate": "安娜話：「聽晚七點，我哋一齊食飯啦！」"
         },
         {
           "zh": "小林很高兴。",
-          "en": "Xiaolin is very happy."
+          "en": "Xiaolin is very happy.",
+          "picture": "高兴",
+          "alternate": "小林好開心。"
         }
       ],
       "questions": [
@@ -75,7 +93,8 @@
           "choices": ["Saturday at 7 p.m.", "Friday at 7 p.m.", "Saturday at noon"],
           "answer": "Saturday at 7 p.m."
         }
-      ]
+      ],
+      "alternateTitle": "聽日幾多號？"
     },
     {
       "id": "hsk1-phone",
@@ -88,43 +107,63 @@
       "lines": [
         {
           "zh": "早上八点，小明要去上班。",
-          "en": "It's eight in the morning, and Xiaoming is about to go to work."
+          "en": "It's eight in the morning, and Xiaoming is about to go to work.",
+          "picture": "上班",
+          "alternate": "朝早八點，小明準備返工。"
         },
         {
           "zh": "他问大卫：“我的手机在哪儿？”",
-          "en": "He asks David: \"Where's my phone?\""
+          "en": "He asks David, “Where's my phone?”",
+          "picture": "手机",
+          "alternate": "佢問大衛：「我部手機喺邊呀？」"
         },
         {
           "zh": "大卫说：“在桌子上吗？”",
-          "en": "David says: \"Is it on the table?\""
+          "en": "David says, “Is it on the table?”",
+          "picture": "桌子",
+          "alternate": "大衛話：「喺唔喺張枱上面呀？」"
         },
         {
           "zh": "桌子上有一本书和一杯茶，没有手机。",
-          "en": "On the table there's a book and a cup of tea, but no phone."
+          "en": "There’s a book and a cup of tea on the table, but no phone.",
+          "picture": "茶",
+          "alternate": "枱面有本書同一杯茶，冇手機。"
         },
         {
           "zh": "床上也没有。",
-          "en": "It isn't on the bed either."
+          "en": "It isn't on the bed either.",
+          "picture": "床",
+          "alternate": "床上面都冇。"
         },
         {
           "zh": "大卫问：“在你的包里吗？”",
-          "en": "David asks: \"Is it in your bag?\""
+          "en": "David asks, “Is it in your bag?”",
+          "picture": "包",
+          "alternate": "大衛問：「喺唔喺你個袋入面呀？」"
         },
         {
           "zh": "包里也没有。",
-          "en": "It isn't in the bag either."
+          "en": "It isn't in the bag either.",
+          "picture": "包",
+          "alternate": "袋入面都冇。"
         },
         {
           "zh": "小明说：“我的手机不在房间里！”",
-          "en": "Xiaoming says: \"My phone isn't in the room!\""
+          "en": "Xiaoming says, “My phone isn't in the room!”",
+          "picture": "房间",
+          "alternate": "小明話：「我部手機唔喺間房度！」"
         },
         {
           "zh": "大卫笑着说：“你看你的手！”",
-          "en": "David laughs and says: \"Look at your hand!\""
+          "en": "David laughs. “Look at your hand!”",
+          "picture": "手",
+          "alternate": "大衛笑住話：「你睇吓你隻手！」"
         },
         {
           "zh": "手机在小明手里。",
-          "en": "The phone is in Xiaoming's hand."
+          "en": "The phone is in Xiaoming's hand.",
+          "picture": "手机",
+          "alternate": "部手機就喺小明手上面。"
         }
       ],
       "questions": [
@@ -138,7 +177,8 @@
           "choices": ["In Xiaoming's hand", "In the bag", "On the bed"],
           "answer": "In Xiaoming's hand"
         }
-      ]
+      ],
+      "alternateTitle": "我部手機喺邊？"
     },
     {
       "id": "hsk1-saturday",
@@ -151,43 +191,63 @@
       "lines": [
         {
           "zh": "小红每天早上七点起床。",
-          "en": "Xiaohong gets up at seven every morning."
+          "en": "Xiaohong gets up at seven every morning.",
+          "picture": "闹钟",
+          "alternate": "小紅日日朝早七點起身。"
         },
         {
           "zh": "今天她八点半起床了！",
-          "en": "Today she got up at half past eight!"
+          "en": "Today she didn’t get up until half past eight!",
+          "picture": "钟",
+          "alternate": "今日佢八點半先至起身！"
         },
         {
           "zh": "她没洗澡，也没吃早饭。",
-          "en": "She didn't have a shower, and she didn't have breakfast."
+          "en": "She skipped her shower and breakfast.",
+          "picture": "早饭",
+          "alternate": "佢冇沖涼，亦都冇食早餐。"
         },
         {
           "zh": "她走路去学校。",
-          "en": "She walks to school."
+          "en": "She walked to school.",
+          "picture": "走",
+          "alternate": "佢行路返學。"
         },
         {
           "zh": "学校门口没有人。",
-          "en": "There's nobody at the school gate."
+          "en": "There was nobody at the school gate.",
+          "picture": "校门",
+          "alternate": "學校門口一個人都冇。"
         },
         {
           "zh": "里边也没有老师和学生。",
-          "en": "There are no teachers or students inside either."
+          "en": "There weren’t any teachers or students inside either.",
+          "picture": "学校",
+          "alternate": "入面都冇老師同學生。"
         },
         {
           "zh": "小红给妈妈打电话。",
-          "en": "Xiaohong phones her mum."
+          "en": "Xiaohong called her mum.",
+          "picture": "打电话",
+          "alternate": "小紅打電話畀媽媽。"
         },
         {
           "zh": "妈妈笑着说：“今天星期六！”",
-          "en": "Her mum laughs and says: \"Today is Saturday!\""
+          "en": "Her mum laughed. “It’s Saturday today!”",
+          "picture": "笑",
+          "alternate": "媽媽笑住話：「今日星期六呀！」"
         },
         {
           "zh": "小红回家了。",
-          "en": "Xiaohong went home."
+          "en": "Xiaohong went home.",
+          "picture": "家",
+          "alternate": "小紅返咗屋企。"
         },
         {
           "zh": "她先吃早饭，然后去睡觉。",
-          "en": "First she has breakfast, then she goes back to bed."
+          "en": "She had breakfast first, then went back to bed.",
+          "picture": "床",
+          "alternate": "佢食完早餐就返去瞓覺。"
         }
       ],
       "questions": [
@@ -206,7 +266,8 @@
           "choices": ["Has breakfast, then sleeps", "Does her homework", "Goes online"],
           "answer": "Has breakfast, then sleeps"
         }
-      ]
+      ],
+      "alternateTitle": "今日要返學？"
     },
     {
       "id": "hsk1-talent",
@@ -226,43 +287,63 @@
       "lines": [
         {
           "zh": "星期五晚上，学生们在学校唱歌、跳舞。",
-          "en": "On Friday evening the students are singing and dancing at school."
+          "en": "On Friday evening, the students sing and dance at school.",
+          "picture": "唱歌",
+          "alternate": "星期五晚，啲學生喺學校唱歌跳舞。"
         },
         {
           "zh": "今天也是王老师的生日。",
-          "en": "Today is also Teacher Wang's birthday."
+          "en": "Today is also Teacher Wang's birthday.",
+          "picture": "生日",
+          "alternate": "今日亦都係王老師生日。"
         },
         {
           "zh": "王老师问安娜：“你会唱中文歌吗？”",
-          "en": "Teacher Wang asks Anna: \"Can you sing a Chinese song?\""
+          "en": "Teacher Wang asks Anna, “Can you sing a song in Chinese?”",
+          "picture": "音乐",
+          "alternate": "王老師問安娜：「你識唔識唱中文歌呀？」"
         },
         {
           "zh": "安娜说：“对不起，我不会唱歌。”",
-          "en": "Anna says: \"Sorry, I can't sing.\""
+          "en": "Anna says, “Sorry, I can't sing.”",
+          "picture": "对不起",
+          "alternate": "安娜話：「對唔住，我唔識唱歌。」"
         },
         {
           "zh": "王老师问：“你会跳舞吗？”",
-          "en": "Teacher Wang asks: \"Can you dance?\""
+          "en": "Teacher Wang asks, “Can you dance?”",
+          "picture": "跳舞",
+          "alternate": "王老師問：「你識唔識跳舞呀？」"
         },
         {
           "zh": "安娜说：“我也不会跳舞。”",
-          "en": "Anna says: \"I can't dance either.\""
+          "en": "Anna says, “I can't dance either.”",
+          "picture": "跳舞",
+          "alternate": "安娜話：「我都唔識跳舞。」"
         },
         {
           "zh": "王老师笑着问：“那你会什么？”",
-          "en": "Teacher Wang smiles and asks: \"Then what can you do?\""
+          "en": "Teacher Wang smiles and asks, “Then what can you do?”",
+          "picture": "笑",
+          "alternate": "王老師笑住問：「噉你識做啲咩呀？」"
         },
         {
           "zh": "安娜说：“我会写汉字！”",
-          "en": "Anna says: \"I can write Chinese characters!\""
+          "en": "Anna says, “I can write Chinese characters!”",
+          "picture": "写",
+          "alternate": "安娜話：「我識寫中文字！」"
         },
         {
           "zh": "她写了四个大字：“生日快乐！”",
-          "en": "She writes four big characters: \"Happy birthday!\""
+          "en": "She writes four big characters, “Happy birthday!”",
+          "picture": "毛笔",
+          "alternate": "佢寫咗四個大字：「生日快樂！」"
         },
         {
           "zh": "王老师很高兴。",
-          "en": "Teacher Wang is very happy."
+          "en": "Teacher Wang is very happy.",
+          "picture": "高兴",
+          "alternate": "王老師好開心。"
         }
       ],
       "questions": [
@@ -281,7 +362,8 @@
           "choices": ["Teacher Wang's", "Anna's", "A student's"],
           "answer": "Teacher Wang's"
         }
-      ]
+      ],
+      "alternateTitle": "你識做啲咩？"
     }
   ]
 }

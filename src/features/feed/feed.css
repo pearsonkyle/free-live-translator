@@ -53,9 +53,9 @@ html:has(.feed-page) {
   color: var(--c-soft);
 }
 
-/* A scene is cut to a wide strip in the feed; the clip itself shows all of it. */
+/* Keep the full camera frame, including hats, gestures and lower captions. */
 .feed-card .scene-art {
-  aspect-ratio: 9 / 4;
+  aspect-ratio: 18 / 11;
 }
 
 .feed-head {

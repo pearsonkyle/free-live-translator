@@ -1,4 +1,4 @@
-import { syllableSpans } from '../../engines/voice/timing';
+import { wordWindow } from '../../engines/voice/timing';
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
 import { contentStore } from '../../content/store';
 import type { WordSounds } from '../../engines/sounds/wordSounds';
@@ -212,9 +212,9 @@ export function VoiceProvider({
             const sampleRate = 24000;
             let samples = await decode(await response.arrayBuffer(), sampleRate);
             if (typeof recording !== 'string') {
-              const spans = syllableSpans(samples, sampleRate, recording.total);
-              const start = spans[recording.first]?.start;
-              const end = spans[recording.last - 1]?.end;
+              const span = wordWindow(samples, sampleRate, recording);
+              const start = span?.start;
+              const end = span?.end;
               if (start === undefined || end === undefined || end <= start)
                 throw new Error('No spoken word');
               samples = samples.slice(Math.floor(start * sampleRate), Math.ceil(end * sampleRate));
@@ -226,7 +226,11 @@ export function VoiceProvider({
                 samples[j] = ((samples[j] ?? 0) * i) / fade;
               }
             }
-            return { samples: timeStretch(samples, sampleRate, rate), sampleRate };
+            const speed =
+              typeof recording === 'string'
+                ? rate
+                : Math.min(rate, Math.max(0.62, samples.length / (sampleRate * 0.36)));
+            return { samples: timeStretch(samples, sampleRate, speed), sampleRate };
           } catch {
             // A stopped line must never restart after a late decode failure.
             if (pendingRef.current?.key === key) fallback();

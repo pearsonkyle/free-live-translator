@@ -4,6 +4,7 @@ import type { Locale } from '../../i18n/locale';
 export interface FeedMessages {
   title: string;
   lead: string;
+  shuffle: string;
   forYou: string;
   myWords: string;
   tabs: string;
@@ -36,6 +37,7 @@ export interface FeedMessages {
 const en: FeedMessages = {
   title: 'For you',
   lead: 'Short scenes, words and quick quizzes. Nothing plays by itself.',
+  shuffle: 'Shuffle',
   forYou: 'For you',
   myWords: 'My words',
   tabs: 'Feed',
@@ -69,6 +71,7 @@ const en: FeedMessages = {
 const zhHans: FeedMessages = {
   title: '推荐',
   lead: '小场景、生词和小测验。不会自动播放。',
+  shuffle: '换一批',
   forYou: '推荐',
   myWords: '我的生词',
   tabs: '推荐内容',
@@ -101,6 +104,7 @@ const zhHans: FeedMessages = {
 const zhHant: FeedMessages = {
   title: '推薦',
   lead: '小場景、生詞和小測驗。不會自動播放。',
+  shuffle: '換一批',
   forYou: '推薦',
   myWords: '我的生詞',
   tabs: '推薦內容',

@@ -13,8 +13,6 @@ import { normaliseBaseUrl } from '../../ai/client';
 import { type AiConfig, useAi } from '../../ai/config';
 import { type AiMessages, useAiMessages } from '../../ai/messages';
 import { ClearActivity } from '../habits/ClearActivity';
-import { SceneArt } from '../clips/scene/SceneArt';
-import type { Speaker } from '../../content/clips';
 import { SettingLink } from './SettingLink';
 
 const LOCALE_NAMES: Record<Locale, string> = {
@@ -138,12 +136,6 @@ function Preview({ settings }: { settings: Settings }): JSX.Element {
   );
 }
 
-/** The café, for showing the chosen scene style. */
-const PREVIEW_SPEAKERS: readonly Speaker[] = [
-  { id: 'ming', name: 'Xiaoming', zh: '小明', spot: 'left', look: { hair: 'short', top: 1 } },
-  { id: 'waiter', name: 'Waiter', zh: '服务员', spot: 'right', look: { hair: 'cap', top: 4 } },
-];
-
 const SECTIONS = ['appearance', 'learning', 'voice', 'ai', 'offline', 'data', 'language'] as const;
 
 /**
@@ -213,22 +205,6 @@ export default function SettingsPage(): JSX.Element {
                 update({ motion });
               }}
             />
-            <PillField
-              label={t.sceneStyle}
-              detail={t.sceneStyleDetail}
-              value={settings.sceneStyle}
-              options={[
-                { value: 'retro', label: t.sceneRetro },
-                { value: 'flat', label: t.sceneFlat },
-                { value: 'storybook', label: t.sceneStorybook },
-              ]}
-              onChange={(sceneStyle) => {
-                update({ sceneStyle });
-              }}
-            />
-            <div className="scene-style-preview">
-              <SceneArt scene="cafe" speakers={PREVIEW_SPEAKERS} speaking={null} still />
-            </div>
             <div className="grid-2 sizes">
               <PillField
                 label={t.textSize}

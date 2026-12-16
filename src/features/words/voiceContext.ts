@@ -12,7 +12,15 @@ export type SpeechTiming =
   | { kind: 'system'; rate: number; startedAt: number };
 
 // Syllable offsets are relative to the exact take, with an exclusive end.
-export type Recording = string | { src: string; first: number; last: number; total: number };
+export type Recording =
+  | string
+  | {
+      src: string;
+      first: number;
+      last: number;
+      total: number;
+      starts?: readonly number[] | undefined;
+    };
 
 export interface VoiceApi {
   castReady?: boolean;

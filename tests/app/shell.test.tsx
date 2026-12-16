@@ -135,21 +135,11 @@ describe('Settings', () => {
     expect(screen.getByText('gung1')).toBeInTheDocument();
   });
 
-  it('switches the scenes between the flat and storybook looks', async () => {
-    const user = userEvent.setup();
+  it('keeps motion settings without a scene style picker', async () => {
     renderApp('/me/settings');
-    const style = await screen.findByRole('group', { name: 'Scene style' });
-    expect(within(style).getByRole('button', { name: 'Retro anime' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    const preview = document.querySelector('.scene-style-preview svg');
-    expect(preview).toHaveClass('retro');
-    await user.click(within(style).getByRole('button', { name: 'Storybook' }));
-    expect(document.querySelector('.scene-style-preview svg')).toHaveClass('storybook');
-    expect(readSettings(localStorage).sceneStyle).toBe('storybook');
+    await screen.findByRole('group', { name: 'Daily goal' });
+    expect(screen.queryByText('Scene style')).toBeNull();
   });
-
   it('hides the daily goal in the classic style', async () => {
     const user = userEvent.setup();
     renderApp('/me/settings');

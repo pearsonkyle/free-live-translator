@@ -11,47 +11,69 @@
       "lines": [
         {
           "zh": "今天小林搬家。",
-          "en": "Xiao Lin is moving house today."
+          "en": "Xiao Lin is moving house today.",
+          "picture": "箱子",
+          "alternate": "小林今日搬屋。"
         },
         {
           "zh": "新房子在六楼，可是电梯坏了。",
-          "en": "The new flat is on the sixth floor, but the lift is broken."
+          "en": "The new flat is on the sixth floor, but the lift is broken.",
+          "picture": "电梯",
+          "alternate": "新屋喺六樓，但係部𨋢壞咗。"
         },
         {
           "zh": "小林和朋友把箱子一个一个搬上去。",
-          "en": "Xiao Lin and his friends carry the boxes up one by one."
+          "en": "Xiao Lin and his friends carry the boxes up one by one.",
+          "picture": "箱子",
+          "alternate": "小林同朋友將啲箱逐個搬上去。"
         },
         {
           "zh": "朋友问：“这个箱子放在哪儿？”",
-          "en": "A friend asks: \"Where does this box go?\""
+          "en": "A friend asks, “Where does this box go?”",
+          "picture": "箱子",
+          "alternate": "朋友問：「呢個箱擺喺邊呀？」"
         },
         {
           "zh": "小林说：“把它放在书架旁边吧。”",
-          "en": "Xiao Lin says: \"Put it next to the bookshelf.\""
+          "en": "Xiao Lin says, “Put it next to the bookshelf.”",
+          "picture": "书架",
+          "alternate": "小林話：「擺喺書架隔籬啦。」"
         },
         {
           "zh": "他们把沙发放在电视对面。",
-          "en": "They put the sofa opposite the TV."
+          "en": "They put the sofa opposite the TV.",
+          "picture": "电视",
+          "alternate": "佢哋將張梳化擺喺電視對面。"
         },
         {
           "zh": "晚上，房子里很乱。",
-          "en": "In the evening, the flat is a mess."
+          "en": "In the evening, the flat is a mess.",
+          "picture": "房间",
+          "alternate": "夜晚，間屋好亂。"
         },
         {
           "zh": "小林把衣服挂好，把书放到书架上。",
-          "en": "Xiao Lin hangs up his clothes and puts his books on the shelf."
+          "en": "Xiao Lin hangs up his clothes and puts his books on the shelf.",
+          "picture": "书",
+          "alternate": "小林掛好啲衫，將啲書擺上書架。"
         },
         {
           "zh": "这时候，房东来了。",
-          "en": "Just then, the landlord comes."
+          "en": "Just then, the landlord arrives.",
+          "picture": "门",
+          "alternate": "呢個時候，業主嚟咗。"
         },
         {
           "zh": "房东说：“对不起，电梯明天才能修好。”",
-          "en": "The landlord says: \"Sorry, the lift won't be fixed until tomorrow.\""
+          "en": "The landlord says, “Sorry, the lift won't be fixed until tomorrow.”",
+          "picture": "电梯",
+          "alternate": "業主話：「唔好意思，部𨋢聽日先整得好。」"
         },
         {
           "zh": "小林笑了：“没关系，东西都已经搬完了！”",
-          "en": "Xiao Lin laughs: \"Never mind, everything's already moved in!\""
+          "en": "Xiao Lin laughs. “That’s fine. We’ve already moved everything in!”",
+          "picture": "笑",
+          "alternate": "小林笑住話：「唔緊要，啲嘢都搬晒喇！」"
         }
       ],
       "questions": [
@@ -70,7 +92,8 @@
           "choices": ["Tomorrow", "Tonight", "Next week"],
           "answer": "Tomorrow"
         }
-      ]
+      ],
+      "alternateTitle": "搬屋"
     },
     {
       "id": "hsk3-bad-day",
@@ -83,47 +106,69 @@
       "lines": [
         {
           "zh": "今天小王很倒霉。",
-          "en": "Xiao Wang is having a bad day."
+          "en": "Xiao Wang had a terrible day.",
+          "picture": "哭",
+          "alternate": "小王今日好唔好彩。"
         },
         {
           "zh": "早上，他的自行车被偷了。",
-          "en": "In the morning, his bike was stolen."
+          "en": "In the morning, his bike was stolen.",
+          "picture": "自行车",
+          "alternate": "朝早，佢架單車畀人偷咗。"
         },
         {
           "zh": "他走路去公司，来晚了。",
-          "en": "He walked to work and got there late."
+          "en": "He walked to work and got there late.",
+          "picture": "走",
+          "alternate": "佢行路返公司，遲咗到。"
         },
         {
           "zh": "老板很生气，小王被老板批评了。",
-          "en": "The boss was angry, and Xiao Wang got told off."
+          "en": "His boss was angry and told him off.",
+          "picture": "老板",
+          "alternate": "老細好嬲，鬧咗小王一餐。"
         },
         {
           "zh": "中午，他的杯子被同事打破了。",
-          "en": "At noon, a colleague broke his cup."
+          "en": "At noon, a colleague broke his cup.",
+          "picture": "碎杯",
+          "alternate": "中午，同事打爛咗佢隻杯。"
         },
         {
           "zh": "下班的时候，突然下雨了。",
-          "en": "When he finished work, it suddenly started to rain."
+          "en": "When he finished work, it suddenly started to rain.",
+          "picture": "雨",
+          "alternate": "放工嗰陣，突然間落雨。"
         },
         {
           "zh": "他的雨伞叫人拿走了，衣服都被雨淋湿了。",
-          "en": "Someone had taken his umbrella, and his clothes got soaked."
+          "en": "Someone had taken his umbrella, and his clothes got soaked.",
+          "picture": "雨伞",
+          "alternate": "佢把遮畀人攞咗，啲衫都濕晒。"
         },
         {
           "zh": "回到家，他发现钥匙也丢了！",
-          "en": "When he got home, he found he'd lost his keys too!"
+          "en": "When he got home, he found he'd lost his keys too!",
+          "picture": "钥匙",
+          "alternate": "返到屋企，佢發現連鎖匙都唔見埋！"
         },
         {
           "zh": "这时候，门开了，是他的女朋友。",
-          "en": "Just then, the door opened. It was his girlfriend."
+          "en": "Just then, the door opened. It was his girlfriend.",
+          "picture": "门",
+          "alternate": "呢個時候，門開咗，係佢女朋友。"
         },
         {
           "zh": "她笑着说：“你的钥匙没丢，早上你把它放在我这儿了。”",
-          "en": "She smiled and said: \"Your keys aren't lost. You left them with me this morning.\""
+          "en": "She smiled and said, “Your keys aren't lost. You left them with me this morning.”",
+          "picture": "钥匙",
+          "alternate": "佢笑住話：「你冇唔見鎖匙，朝早你擺咗喺我度呀。」"
         },
         {
           "zh": "小王说：“太好了！今天还有一件好事！”",
-          "en": "Xiao Wang said: \"Great! At least one good thing happened today!\""
+          "en": "Xiao Wang said, “Great! At least one good thing happened today!”",
+          "picture": "高兴",
+          "alternate": "小王話：「太好喇！今日總算有件好事！」"
         }
       ],
       "questions": [
@@ -142,7 +187,8 @@
           "choices": ["With his girlfriend", "At the office", "Under the umbrella"],
           "answer": "With his girlfriend"
         }
-      ]
+      ],
+      "alternateTitle": "唔好彩嘅一日"
     },
     {
       "id": "hsk3-homework",
@@ -155,43 +201,63 @@
       "lines": [
         {
           "zh": "晚上九点，小明还没写完作业。",
-          "en": "At nine in the evening, Xiao Ming still hasn't finished his homework."
+          "en": "At nine in the evening, Xiao Ming still hasn't finished his homework.",
+          "picture": "本子",
+          "alternate": "夜晚九點，小明仲未做完功課。"
         },
         {
           "zh": "最后一道题很难，他看了三遍，还是没看懂。",
-          "en": "The last question is hard. He has read it three times and still doesn't understand it."
+          "en": "The last question is hard. He has read it three times and still doesn't understand it.",
+          "picture": "书",
+          "alternate": "最後一條題目好難，佢睇咗三次都仲未睇得明。"
         },
         {
           "zh": "他想给小红打电话，可是手机找了半天也没找到。",
-          "en": "He wants to call Xiao Hong, but he looks for his phone for ages and can't find it."
+          "en": "He wants to call Xiao Hong, but he looks for his phone for ages and can't find it.",
+          "picture": "手机",
+          "alternate": "佢想打畀小紅，但係搵咗好耐都搵唔到部手機。"
         },
         {
           "zh": "他在桌子下面、沙发后面都找了。",
-          "en": "He looks under the desk and behind the sofa."
+          "en": "He looks under the desk and behind the sofa.",
+          "picture": "桌子",
+          "alternate": "佢搵過張枱底同梳化後面。"
         },
         {
           "zh": "最后，妈妈在他的书包里找到了。",
-          "en": "In the end, his mum finds it in his schoolbag."
+          "en": "In the end, his mum finds it in his schoolbag.",
+          "picture": "包",
+          "alternate": "最後，媽媽喺佢個書包入面搵到。"
         },
         {
           "zh": "小红在电话里说得很清楚。",
-          "en": "On the phone, Xiao Hong explains it very clearly."
+          "en": "On the phone, Xiao Hong explains it very clearly.",
+          "picture": "打电话",
+          "alternate": "小紅喺電話度講得好清楚。"
         },
         {
           "zh": "这次他听懂了。",
-          "en": "This time he understands."
+          "en": "This time he understands.",
+          "picture": "听",
+          "alternate": "今次佢聽明喇。"
         },
         {
           "zh": "十点，他终于把作业写完了。",
-          "en": "At ten, he finally finishes his homework."
+          "en": "At ten, he finally finishes his homework.",
+          "picture": "钟",
+          "alternate": "十點，佢終於做晒功課。"
         },
         {
           "zh": "第二天，老师说：“这道题很多同学都做错了，小明做对了！”",
-          "en": "The next day the teacher says: \"Lots of you got this question wrong, but Xiao Ming got it right!\""
+          "en": "The next day the teacher says, “Lots of you got this question wrong, but Xiao Ming got it right!”",
+          "picture": "老师",
+          "alternate": "第二日，老師話：「呢條題目好多同學都做錯咗，小明做啱咗！」"
         },
         {
           "zh": "小明想：“其实，是小红教得好。”",
-          "en": "Xiao Ming thinks: \"Actually, it's because Xiao Hong explains things well.\""
+          "en": "Xiao Ming thinks, “Really, it’s all thanks to Xiao Hong’s explanation.”",
+          "picture": "笑",
+          "alternate": "小明諗：「其實係小紅教得好。」"
         }
       ],
       "questions": [
@@ -210,7 +276,8 @@
           "choices": ["He got it right", "He got it wrong", "He didn't answer it"],
           "answer": "He got it right"
         }
-      ]
+      ],
+      "alternateTitle": "最後一條題目"
     },
     {
       "id": "hsk3-train-home",
@@ -223,43 +290,63 @@
       "lines": [
         {
           "zh": "春节快到了，小李想坐高铁回家。",
-          "en": "Spring Festival is coming, and Xiao Li wants to take the high-speed train home."
+          "en": "Spring Festival is coming, and Xiao Li wants to take the high-speed train home.",
+          "picture": "高铁",
+          "alternate": "就快過年，小李想搭高鐵返屋企。"
         },
         {
           "zh": "可是网上的票都卖完了。",
-          "en": "But the tickets online are all sold out."
+          "en": "But the tickets online are all sold out.",
+          "picture": "车票",
+          "alternate": "但係網上嘅飛都賣晒。"
         },
         {
           "zh": "她给妈妈打电话：“我买不到票，回不去了！”",
-          "en": "She calls her mum: \"I can't get a ticket. I can't come home!\""
+          "en": "She calls her mum, “I can't get a ticket. I can't come home!”",
+          "picture": "打电话",
+          "alternate": "佢打畀媽媽：「我買唔到飛，返唔到嚟喇！」"
         },
         {
           "zh": "妈妈说：“别着急，再等等吧。”",
-          "en": "Her mum says: \"Don't worry, wait a bit longer.\""
+          "en": "Her mum says, “Don’t worry. Give it a little more time.”",
+          "picture": "妈妈",
+          "alternate": "媽媽話：「唔使急，再等吓啦。」"
         },
         {
           "zh": "第二天早上，有人把票退了。",
-          "en": "The next morning, someone returns a ticket."
+          "en": "The next morning, someone returns a ticket.",
+          "picture": "票",
+          "alternate": "第二朝，有人退咗張飛。"
         },
         {
           "zh": "小李马上订了这张票。",
-          "en": "Xiao Li books it straight away."
+          "en": "Xiao Li books it straight away.",
+          "picture": "车票",
+          "alternate": "小李即刻訂咗呢張飛。"
         },
         {
           "zh": "火车十点开，她九点才出门。",
-          "en": "The train leaves at ten, but she doesn't leave home until nine."
+          "en": "The train leaves at ten, but she doesn't leave home until nine.",
+          "picture": "钟",
+          "alternate": "火車十點開，佢九點先出門口。"
         },
         {
           "zh": "路上堵车，她很着急：“来不及了！”",
-          "en": "There's a traffic jam, and she panics: \"I'm not going to make it!\""
+          "en": "There's a traffic jam, and she panics, “I'm not going to make it!”",
+          "picture": "堵车",
+          "alternate": "路上塞車，佢好心急：「趕唔切喇！」"
         },
         {
           "zh": "到了车站，她听见广播说：“火车晚点了。”",
-          "en": "At the station she hears an announcement: \"The train is delayed.\""
+          "en": "At the station she hears an announcement, “The train is delayed.”",
+          "picture": "高铁",
+          "alternate": "去到車站，佢聽到廣播話：「火車會遲開。」"
         },
         {
           "zh": "小李笑了：“太好了，来得及！”",
-          "en": "Xiao Li laughs: \"Great, I'll make it!\""
+          "en": "Xiao Li laughs, “Great, I'll make it!”",
+          "picture": "高兴",
+          "alternate": "小李笑咗：「太好喇，趕得切！」"
         }
       ],
       "questions": [
@@ -282,7 +369,8 @@
           "choices": ["The train was delayed", "There was no traffic", "She left home early"],
           "answer": "The train was delayed"
         }
-      ]
+      ],
+      "alternateTitle": "搭高鐵返屋企"
     },
     {
       "id": "hsk3-how-we-met",
@@ -295,43 +383,63 @@
       "lines": [
         {
           "zh": "马克和安娜结婚两年了。",
-          "en": "Mark and Anna have been married for two years."
+          "en": "Mark and Anna have been married for two years.",
+          "picture": "心",
+          "alternate": "馬克同安娜結咗婚兩年喇。"
         },
         {
           "zh": "他们的朋友常常问：“你们是怎么认识的？”",
-          "en": "Their friends often ask: \"How did you two meet?\""
+          "en": "Their friends often ask, “How did you two meet?”",
+          "picture": "朋友",
+          "alternate": "朋友成日問：「你哋點識㗎？」"
         },
         {
           "zh": "马克是三年前来中国留学的。",
-          "en": "Mark came to China to study three years ago."
+          "en": "Mark came to China to study three years ago.",
+          "picture": "书",
+          "alternate": "馬克係三年前嚟中國留學嘅。"
         },
         {
           "zh": "有一天，他去朋友家参加聚会。",
-          "en": "One day, he went to a party at a friend's place."
+          "en": "One day, he went to a party at a friend's place.",
+          "picture": "家",
+          "alternate": "有一日，佢去朋友屋企參加聚會。"
         },
         {
           "zh": "他在门口遇到了一个姑娘，她就是安娜。",
-          "en": "At the door he ran into a young woman. That was Anna."
+          "en": "At the door he met a young woman. It was Anna.",
+          "picture": "门",
+          "alternate": "佢喺門口撞到個女仔，就係安娜。"
         },
         {
           "zh": "安娜是一个人来的，她也不认识别人。",
-          "en": "Anna had come on her own, and she didn't know anyone else either."
+          "en": "Anna had come on her own, and she didn't know anyone else either.",
+          "picture": "女人",
+          "alternate": "安娜自己一個嚟，都唔識其他人。"
         },
         {
           "zh": "那天晚上，他们一直在说话。",
-          "en": "That evening, they talked the whole time."
+          "en": "That evening, they talked the whole time.",
+          "picture": "说",
+          "alternate": "嗰晚佢哋一路傾偈。"
         },
         {
           "zh": "安娜笑着说：“我们不是在网上认识的，是在聚会上认识的。”",
-          "en": "Anna laughs: \"We didn't meet online. We met at a party.\""
+          "en": "Anna laughs, “We didn't meet online. We met at a party.”",
+          "picture": "笑",
+          "alternate": "安娜笑住話：「我哋唔係上網識嘅，係喺聚會度識嘅。」"
         },
         {
           "zh": "马克说：“对，而且是她先跟我说话的！”",
-          "en": "Mark says: \"Yes, and she was the one who spoke to me first!\""
+          "en": "Mark says, “Yes, and she was the one who spoke to me first!”",
+          "picture": "说",
+          "alternate": "馬克話：「係呀，仲係佢先同我講嘢㗎！」"
         },
         {
           "zh": "安娜说：“不对，是你先跟我说话的！”",
-          "en": "Anna says: \"No, you spoke to me first!\""
+          "en": "Anna says, “No, you spoke to me first!”",
+          "picture": "笑",
+          "alternate": "安娜話：「唔係，係你先同我講嘢㗎！」"
         }
       ],
       "questions": [
@@ -350,7 +458,8 @@
           "choices": ["Who spoke first", "Where they met", "When Mark came to China"],
           "answer": "Who spoke first"
         }
-      ]
+      ],
+      "alternateTitle": "我哋點識㗎？"
     },
     {
       "id": "hsk3-hometown",
@@ -363,43 +472,63 @@
       "lines": [
         {
           "zh": "小张十年没回家乡了。",
-          "en": "Xiao Zhang hasn't been back to her hometown for ten years."
+          "en": "Xiao Zhang hasn't been back to her hometown for ten years.",
+          "picture": "家",
+          "alternate": "小張十年冇返過鄉下喇。"
         },
         {
           "zh": "下了高铁，她发现家乡的变化太大了。",
-          "en": "Getting off the high-speed train, she finds her hometown has changed enormously."
+          "en": "Getting off the high-speed train, she finds her hometown has changed enormously.",
+          "picture": "高铁",
+          "alternate": "落咗高鐵，佢發覺鄉下變咗好多。"
         },
         {
           "zh": "从前这里是农村，现在到处都是高楼。",
-          "en": "This used to be countryside. Now there are tall buildings everywhere."
+          "en": "This used to be countryside. Now there are tall buildings everywhere.",
+          "picture": "城市",
+          "alternate": "以前呢度係農村，而家周圍都係高樓大廈。"
         },
         {
           "zh": "马路越来越多，车也越来越多。",
-          "en": "There are more and more roads, and more and more cars."
+          "en": "There are more and more roads, and more and more cars.",
+          "picture": "车",
+          "alternate": "馬路越嚟越多，車都越嚟越多。"
         },
         {
           "zh": "奶奶家旁边还建了一个地铁站。",
-          "en": "They've even built a subway station next to Grandma's home."
+          "en": "They've even built a subway station next to Grandma's home.",
+          "picture": "地铁",
+          "alternate": "嫲嫲屋企隔籬仲起咗個地鐵站。"
         },
         {
           "zh": "奶奶七十多岁了，可是她也会用手机买东西。",
-          "en": "Grandma is over seventy, but she can shop on her phone too."
+          "en": "Grandma is over seventy, but she can shop on her phone too.",
+          "picture": "手机",
+          "alternate": "嫲嫲七十幾歲，但係佢都識用手機買嘢。"
         },
         {
           "zh": "奶奶说：“开始我不习惯，现在越用越觉得方便。”",
-          "en": "Grandma says: \"At first I wasn't used to it. Now the more I use it, the handier it seems.\""
+          "en": "Grandma says, “At first I wasn't used to it. Now the more I use it, the handier it seems.”",
+          "picture": "买",
+          "alternate": "嫲嫲話：「初頭我唔慣，而家越用越覺得方便。」"
         },
         {
           "zh": "晚上，奶奶给她做了饺子。",
-          "en": "In the evening, Grandma makes her dumplings."
+          "en": "That evening, Grandma makes dumplings for her.",
+          "picture": "饺子",
+          "alternate": "夜晚，嫲嫲整咗餃子畀佢食。"
         },
         {
           "zh": "小张吃了一个，笑了。",
-          "en": "Xiao Zhang eats one and smiles."
+          "en": "Xiao Zhang eats one and smiles.",
+          "picture": "笑",
+          "alternate": "小張食咗一隻，笑咗。"
         },
         {
           "zh": "家乡变了很多，可是奶奶的饺子没变，还是从前的味道。",
-          "en": "Her hometown has changed a lot, but Grandma's dumplings haven't. They taste just like before."
+          "en": "Her hometown has changed a lot, but Grandma's dumplings haven't. They taste just like before.",
+          "picture": "饺子",
+          "alternate": "鄉下變咗好多，但係嫲嫲嘅餃子冇變，仲係以前嗰陣味。"
         }
       ],
       "questions": [
@@ -418,7 +547,8 @@
           "choices": ["Grandma's dumplings", "The roads", "Grandma's home"],
           "answer": "Grandma's dumplings"
         }
-      ]
+      ],
+      "alternateTitle": "家鄉變咗"
     }
   ]
 }

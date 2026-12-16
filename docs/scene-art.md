@@ -37,4 +37,21 @@ Each portrait-based episode has one line with a `cutaway` chosen from the scene 
 - Remove the original mouth ink with nearby skin texture before exporting. The lips are a separate drawing, including at rest. A flat patch behind them will stand out when the face moves.
 - Save the image under [public/scenes](../public/scenes/) and register the original pixel coordinates in [portraits.ts](../src/features/clips/scene/portraits.ts). Record the mouth centre, rotation, scale and both eyelids. Check the mirrored view as well.
 - Assign an unused Mandarin speaker ID and set pace and pitch in [cast.ts](../src/features/clips/cast.ts). Cantonese uses pace and register variations of Xiaomai. Listen for intelligibility and tone accuracy. Keep reference audio for pronunciation drills unchanged.
-- Keep the vector appearance in the scene data for Flat and Storybook. Run the clip tests and the production offline test. The latter also decodes the artwork for both languages with the network disabled.
+- Use retro anime artwork for new scenes, reader covers and vocabulary. Run the clip tests and the production offline test. The latter also decodes the artwork for both languages with the network disabled.
+
+## Reusable props and icons
+
+The 48 transparent WebP cutouts in [public/scenes](../public/scenes) use the
+filename pattern `prop-<name>.webp`. Use the original file as an image editing
+reference or composite it directly over a scene. Preserve its aspect ratio and
+alpha channel. [Explore](../src/app/Explore.tsx) maps the tools to 21 icons.
+The 30 [clip props](../src/content/clips.ts) share the book, calendar and bag
+with Explore. For a new close-up, set the beat's `prop` to its filename stem
+without the prefix. The player animates the card and shows the reading.
+
+<p>
+  <img src="../public/scenes/prop-radio.webp" width="95" alt="Red walkie-talkie">
+  <img src="../public/scenes/prop-bag.webp" width="95" alt="School bag">
+  <img src="../public/scenes/prop-dumplings.webp" width="95" alt="Dumplings">
+  <img src="../public/scenes/prop-robot.webp" width="95" alt="Robot">
+</p>

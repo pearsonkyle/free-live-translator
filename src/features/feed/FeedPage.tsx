@@ -1,26 +1,28 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useSettings } from '../../app/settings';
 import type { LessonLang } from '../../content/course';
 import { db } from '../../data/db';
 import { PageHeader } from '../../design/controls';
 import { feedTaste, TASTE_DAYS, type Taste } from '../../engines/feed/taste';
 import { cardKey, nextLesson, unitsFor } from '../../engines/lesson/course';
-import { dayKey } from '../../engines/progress/days';
+
 import { queueCounts } from '../../engines/srs/queue';
 import { CONFUSABLES } from '../../engines/shapes/confusables';
 import { clock } from '../../lib/clock';
 import { scenesFor, findSceneClip } from '../clips/clipData';
 import { SceneArt } from '../clips/scene/SceneArt';
 import { COURSE, WORDS } from '../learn/courseData';
+import { StoryCover } from '../learn/StoryCover';
 import { SpeakButton, WordFace, WordPicture } from '../learn/parts';
-import { learnTrack, useLearnProgress, useLessonText } from '../learn/useLearn';
+import { useStoryLanguage, learnTrack, useLearnProgress, useLessonText } from '../learn/useLearn';
 import { drillQuestions, firstMeaning } from '../lookalikes/drill';
 import { Inbox } from '../review/Inbox';
 import { inboxWords, isSaved, saveWord, unsaveWord, useCards, useSavedWords } from '../words/saved';
 import { displayPinyin } from '../words/reading';
-import { useChars, usePictures, useShapes, valueOf } from '../words/useContent';
+import { wordIllustration } from '../words/art';
+import { useChars, useShapes, valueOf } from '../words/useContent';
 import { feedItems, type FeedItem } from './feedItems';
 import { useFeedMessages } from './messages';
 import '../../design/learn.css';
@@ -28,6 +30,7 @@ import '../clips/clips.css';
 import './feed.css';
 
 /** Tells the activity log that the learner came from the feed (see useActivity). */
+const firstVisit = String(clock.now());
 const FROM_FEED = { from: 'feed' } as const;
 
 type Tab = 'feed' | 'words';
@@ -91,7 +94,7 @@ function ClipItem({ id }: { id: string }): JSX.Element | null {
         scene={clip.source.scene}
         speakers={clip.source.speakers}
         speaking={first?.speaker ?? null}
-        fill
+        still
       />
       <h2 className="feed-title">
         {clip.title}{' '}
@@ -225,7 +228,8 @@ function LookAlikeItem({
 function StoryItem({ id }: { id: string }): JSX.Element | null {
   const t = useFeedMessages();
   const story = COURSE.stories.find((one) => one.id === id);
-  const lesson = useLessonText(story?.lang ?? 'zh-Hans');
+  const language = useStoryLanguage(story?.lang ?? 'zh-Hans');
+  const lesson = useLessonText(language);
   if (!story) {
     return null;
   }
@@ -240,18 +244,18 @@ function StoryItem({ id }: { id: string }): JSX.Element | null {
       }
     >
       <div className="row feed-head">
-        <WordPicture word={{ word: story.picture, gloss: story.title }} size={64} />
+        <StoryCover story={story} width={108} />
         <h2 className="feed-title">
           {story.title}{' '}
           <span className="hz" lang={lesson.markup}>
-            {lesson.display(story.zh)}
+            {lesson.display(language === story.lang ? story.zh : story.alternateTitle)}
           </span>
         </h2>
       </div>
       {first && (
         <p className="feed-line">
           <span className="hz" lang={lesson.markup}>
-            {lesson.display(first.zh)}
+            {lesson.display(language === story.lang ? first.zh : first.alternate)}
           </span>
           <span className="muted small">{first.en}</span>
         </p>
@@ -399,13 +403,15 @@ export default function FeedPage(): JSX.Element {
   const [pages, setPages] = useState(2);
   const saved = useSavedWords();
   const cards = useCards();
-  const pictures = valueOf(usePictures());
+
   const shapes = valueOf(useShapes());
   const chars = valueOf(useChars());
   const langs = trackLangs(settings.track);
   const mainLang = langs[0] ?? 'zh-Hans';
   const inbox = inboxWords(saved).length;
-  const [seed] = useState(() => dayKey(clock.now()));
+  const location = useLocation();
+  const navigate = useNavigate();
+  const seed = location.key === 'default' ? firstVisit : location.key;
   const taste = useTaste();
   const progress = useLearnProgress();
   const track = learnTrack(settings.track);
@@ -439,9 +445,9 @@ export default function FeedPage(): JSX.Element {
     () =>
       [...WORDS.entries()]
         .filter(([, ref]) => langs.includes(ref.lang))
-        .filter(([, ref]) => !pictures || pictures.words[cardKey(ref.word)] !== undefined)
+        .filter(([, ref]) => wordIllustration(cardKey(ref.word)) !== undefined)
         .map(([id]) => id),
-    [langs, pictures],
+    [langs],
   );
 
   const glosses = useMemo(() => {
@@ -482,7 +488,7 @@ export default function FeedPage(): JSX.Element {
         {
           clips: scenesFor(settings.track).map((clip) => clip.id),
           words,
-          stories: COURSE.stories.filter((story) => langs.includes(story.lang)).map((s) => s.id),
+          stories: COURSE.stories.map((s) => s.id),
           lookalikes,
           due,
           inbox,
@@ -492,7 +498,7 @@ export default function FeedPage(): JSX.Element {
         },
         pages,
       ),
-    [settings.track, words, langs, lookalikes, due, inbox, next?.id, taste, seed, pages],
+    [settings.track, words, lookalikes, due, inbox, next?.id, taste, seed, pages],
   );
 
   const more = (): void => {
@@ -504,36 +510,50 @@ export default function FeedPage(): JSX.Element {
   return (
     <main className="page narrow feed-page">
       <PageHeader title={t.title} lead={t.lead} />
-      <div className="pills feed-tabs" role="tablist" aria-label={t.tabs}>
-        <button
-          type="button"
-          role="tab"
-          className="pill"
-          id="feed-tab-feed"
-          aria-controls="feed-panel-feed"
-          aria-selected={tab === 'feed'}
-          onClick={() => {
-            setTab('feed');
-          }}
-        >
-          {t.forYou}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          className="pill"
-          id="feed-tab-words"
-          aria-controls="feed-panel-words"
-          aria-selected={tab === 'words'}
-          onClick={() => {
-            setTab('words');
-          }}
-        >
-          {t.myWords}
-          {inbox > 0 && <span className="chip new feed-badge">{inbox}</span>}
-        </button>
-      </div>
+      <div className="row wrap">
+        <div className="pills feed-tabs" role="tablist" aria-label={t.tabs}>
+          <button
+            type="button"
+            role="tab"
+            className="pill"
+            id="feed-tab-feed"
+            aria-controls="feed-panel-feed"
+            aria-selected={tab === 'feed'}
+            onClick={() => {
+              setTab('feed');
+            }}
+          >
+            {t.forYou}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="pill"
+            id="feed-tab-words"
+            aria-controls="feed-panel-words"
+            aria-selected={tab === 'words'}
+            onClick={() => {
+              setTab('words');
+            }}
+          >
+            {t.myWords}
+            {inbox > 0 && <span className="chip new feed-badge">{inbox}</span>}
+          </button>
+        </div>
 
+        {tab === 'feed' && (
+          <button
+            type="button"
+            className="btn ghost small-btn"
+            onClick={() => {
+              setPages(2);
+              void navigate(location.pathname + location.search, { replace: true });
+            }}
+          >
+            {t.shuffle}
+          </button>
+        )}
+      </div>
       {tab === 'feed' ? (
         <section
           id="feed-panel-feed"

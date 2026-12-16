@@ -266,7 +266,8 @@ try {
     );
   // Some story reactions only appear at the end of a worked example.
   for (const file of readdirSync('dist/scenes')) {
-    if (/^mo-.*\.webp$/u.test(file)) pictures.push(BASE + 'scenes/' + file);
+    if (/^(?:mo-|math-|story-|word-|prop-).*\.webp$/u.test(file))
+      pictures.push(BASE + 'scenes/' + file);
   }
   await page.evaluate(async (paths) => {
     await Promise.all(

@@ -5,8 +5,7 @@ import { shuffled } from '../../engines/lesson/random';
  * The For-you feed: an endless mix of short things to look at, worked out
  * from what the learner has (scenes, course words with pictures, look-alike
  * quizzes, stories) and nudges to review, the next lesson and the saved
- * words. The order is fixed for a day, so the feed is the same when the
- * page is opened again. Once the learner has some history, the mix leans
+ * words. Each visit has its own seed, so Back restores the same mix. Once the learner has some history, the mix leans
  * towards what they finish (engines/feed/taste.ts), and two places in every
  * page go to what they do least.
  */

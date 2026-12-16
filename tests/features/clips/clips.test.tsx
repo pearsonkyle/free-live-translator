@@ -136,15 +136,13 @@ describe('scene clips', () => {
       <SceneArt
         scene={source.scene}
         speakers={source.speakers}
-        style="flat"
         speaking="wang"
         label="At work: Xiao Wang is speaking"
       />,
     );
     expect(screen.getByRole('img', { name: 'At work: Xiao Wang is speaking' })).toBeTruthy();
-    expect(container.querySelectorAll('.scene-person')).toHaveLength(2);
-    expect(container.querySelectorAll('.scene-person.speaking')).toHaveLength(1);
-    expect(container.querySelectorAll('.scene-spot')).toHaveLength(1);
+    expect(container.querySelectorAll('.cel-actor')).toHaveLength(2);
+    expect(container.querySelectorAll('.cel-actor.talking')).toHaveLength(1);
   });
 
   it('gives every bundled speaker a painted layer and animates one voice at a time', () => {
@@ -156,7 +154,6 @@ describe('scene clips', () => {
           scene={clip.scene}
           speakers={clip.speakers}
           speaking={clip.speakers[0]?.id ?? null}
-          style="retro"
           live={{ mouth: 'open', playing: true, gesture: 'nod', face: 'happy', closeUp: null }}
         />,
       );
@@ -556,7 +553,7 @@ it('reveals answers and calculation steps at the matching point in the lesson', 
   expect(board('count-13', 9)).not.toContain('?');
 });
 
-it('animates only Professor Mo’s lines and bundles every counting sound', () => {
+it('animates the current maths speaker and bundles every counting sound', () => {
   const episode = SCENE_CLIPS.find((c) => c.id === 'count-07');
   if (!episode) throw new Error('Missing classroom lesson');
   const stage = (speaking: string) => (
@@ -566,14 +563,13 @@ it('animates only Professor Mo’s lines and bundles every counting sound', () =
       scene={episode.scene}
       speakers={episode.speakers}
       speaking={speaking}
-      style="retro"
       live={{ mouth: 'open', playing: true, gesture: null, face: 'happy', closeUp: null }}
     />
   );
   const { container, rerender } = render(stage('mo'));
   expect(container.querySelectorAll('[data-mouth=open]')).toHaveLength(1);
   rerender(stage('lu'));
-  expect(container.querySelectorAll('[data-mouth=open]')).toHaveLength(0);
+  expect(container.querySelectorAll('[data-speaker=lu] [data-mouth=open]')).toHaveLength(1);
   for (let i = 0; i <= 10; i++)
     expect(existsSync(resolve('public/scenes/audio', 'digit-' + String(i) + '.mp3'))).toBe(true);
 });

@@ -39,7 +39,7 @@ or “download”. The **For you** feed lives here too.
 - **Write.** Draw characters with your finger and get a score.
 - **Watch and read.** 82 illustrated conversations, graded stories, a dictionary and
   a reader for any Chinese text. You can study your own videos too.
-- **For you.** A feed of scenes, words and quick quizzes. Nothing plays by itself.
+- **For you.** Each visit mixes scenes, words and quick quizzes. Tap **Shuffle** for a fresh selection. Back returns to the same mix. Nothing plays by itself.
 - **Translate.** Choose Mandarin or Cantonese for English replies. Speak
   English, Mandarin or Cantonese to see both sides of the conversation.
   Replay the Chinese at normal or slow speed, then check and save a phrase
@@ -50,7 +50,7 @@ or “download”. The **For you** feed lives here too.
 
 <p align="center">
   <img src="docs/images/clip.png" alt="A café conversation with animated speakers and tone colours" width="195">
-  <img src="docs/images/feed.png" alt="For you: a picture word with a Save button, the next lesson and a school scene" width="195">
+  <img src="docs/images/feed.png" alt="For you: an illustrated word with a Save button, the next lesson and a scene" width="195">
   <img src="docs/images/me.png" alt="Me: days studied, words and characters known, minutes, the daily goal and a study calendar" width="195">
   <img src="docs/images/app.png" alt="The translator: Mandarin and Cantonese speech with English under it, and a typed English sentence shown in Chinese" width="195">
 </p>
@@ -69,6 +69,22 @@ Recordings stay in memory for the current attempt.
 In Translate, hover over or tap a reading for a short definition. Tap the
 characters to open the word sheet. Choose **Save phrase** to correct the
 text and meaning before adding it to My words.
+
+## Read an illustrated story
+
+Open **Learn → Stories** and pick one of 31 short stories. Switch between Mandarin
+and Cantonese, show Pinyin or Jyutping, and turn English translations on or off.
+The reader remembers both display choices. Tap a speaker to hear one line, or
+choose **Read aloud** to listen at the selected speed. Vocabulary and questions
+follow the original course language. [See the larger desktop readings](docs/images/story-work.png).
+
+**Explore → Shadowing** shows Pinyin or Jyutping above the prompt, even when
+readings are hidden elsewhere. [Preview speaking practice](docs/images/shadowing.png).
+
+<p align="center">
+  <img src="docs/images/story.png" alt="A school day with Pinyin, English and illustrated lines" width="245">
+  <img src="docs/images/story-yue.png" alt="The same story in Cantonese with Jyutping" width="245">
+</p>
 
 ## Follow a character through the clips
 
@@ -213,8 +229,9 @@ keep its meaning and pronunciation with the example sentence.
 </p>
 
 The pronunciation under the picture stays visible on pause. Tap an underlined
-word in either pronunciation row to pause and replay that part of the original
-Chinese recording. The line card groups Chinese, pinyin (Jyutping for Cantonese)
+word in either pronunciation row to pause and hear it with the animation.
+Mandarin uses a matching standalone recording when available. Other words
+replay a slowed excerpt from the conversation. The line card groups Chinese, pinyin (Jyutping for Cantonese)
 and English. Word cuts follow estimated syllable boundaries and can include
 a little of the next sound in fast speech.
 Use **Hide translation** to practise with Chinese alone. All 33 characters have
@@ -223,7 +240,7 @@ voice model with different delivery, pace or pitch. [See the paused clinic scene
 
 The browser draws the animation over local illustrations. The characters
 blink, shape vowels and turn their heads while their shoulders stay in place.
-Reduced motion keeps the scene still. Change the look in **Me → Settings → Scene style**.
+Reduced motion keeps the scene still. All scenes use the retro anime renderer.
 
 <p align="center">
   <img src="docs/images/clips-family.png" alt="A three-person family scene" width="245">

@@ -1,18 +1,9 @@
 import type { JSX } from 'react';
-import type { SceneLine } from '../../../content/clips';
+import { TalkingMouth } from './MathSpeaker';
+import type { Face } from '../../../content/clips';
 import type { Mouth } from './timing';
 
-type Shot = NonNullable<NonNullable<SceneLine['math']>['shot']>;
-
-// Coordinates in the cropped cels. Cover just the painted open jaw when
-// the waveform falls, leaving the original whiskers and fur intact.
-const jaws: Partial<Record<Shot, [string, string]>> = {
-  professor: ['translate(215 117) rotate(6)', '#1c181a'],
-  demand: ['translate(135 147) rotate(40) scale(1 1.26)', '#191518'],
-  star: ['translate(166 145) scale(.73 .9)', '#1b1614'],
-  birthday: ['translate(207 95) rotate(6) scale(1.2 1.3)', '#281c19'],
-  bill: ['translate(193 82) rotate(6) scale(1.15 1.50)', '#181517'],
-};
+import { jaws, lulu, type Shot } from './shotMouth';
 const glints: Partial<Record<Shot, [number, number]>> = {
   professor: [68, 75],
   star: [96, 45],
@@ -32,8 +23,20 @@ const wide = new Set<Shot>([
   'feast',
 ]);
 
-export function StarCatShot({ shot, mouth }: { shot: Shot; mouth: Mouth }): JSX.Element {
+export function StarCatShot({
+  shot,
+  mouth,
+  speaker,
+  face = 'neutral',
+}: {
+  shot: Shot;
+  mouth: Mouth;
+  speaker?: string | null;
+  face?: Face;
+}): JSX.Element {
   const jaw = jaws[shot];
+  const moMouth = speaker === 'mo' ? mouth : 'closed';
+  const lu = lulu[shot];
   const glint = glints[shot];
   const width = wide.has(shot) ? 518 : 386;
   const height = wide.has(shot) ? 318 : 236;
@@ -52,9 +55,20 @@ export function StarCatShot({ shot, mouth }: { shot: Shot; mouth: Mouth }): JSX.
         width={width}
         height={height}
       />
+      {lu && speaker === 'lu' && (
+        <g transform={lu}>
+          <ellipse
+            rx="16"
+            cy="11"
+            ry={shot === 'box' ? 9 : 24}
+            fill={shot === 'box' ? '#efad76' : '#ffbc85'}
+          />
+          <TalkingMouth mouth={mouth} face={face} />
+        </g>
+      )}
       {jaw && (
-        <g transform={jaw[0]} data-mouth={mouth}>
-          {mouth !== 'open' && (
+        <g transform={jaw[0]} data-mouth={moMouth}>
+          {moMouth !== 'open' && (
             <>
               <path
                 d={
@@ -65,7 +79,7 @@ export function StarCatShot({ shot, mouth }: { shot: Shot; mouth: Mouth }): JSX.
                 fill={jaw[1]}
               />
               <path d="M-12 0Q-5 4 0 0Q5 4 12 0" stroke="#100e14" strokeWidth="1.8" fill="none" />
-              {mouth === 'mid' && (
+              {moMouth === 'mid' && (
                 <path
                   d="M-10 1Q0 -1 10 1Q0 21 -10 1"
                   fill="#c35a55"
@@ -78,9 +92,9 @@ export function StarCatShot({ shot, mouth }: { shot: Shot; mouth: Mouth }): JSX.
         </g>
       )}
       {shot === 'roof' && (
-        <g data-mouth={mouth} transform="translate(219 72) rotate(-13)">
-          {mouth !== 'closed' && (
-            <g transform={mouth === 'mid' ? 'scale(1 .48)' : undefined}>
+        <g data-mouth={moMouth} transform="translate(219 72) rotate(-13)">
+          {moMouth !== 'closed' && (
+            <g transform={moMouth === 'mid' ? 'scale(1 .48)' : undefined}>
               <path
                 d="M-15 5 Q-6 2 5 0 L17 5 Q9 24 0 22 Q-10 20 -15 5"
                 fill="#59252a"

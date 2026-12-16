@@ -85,3 +85,8 @@ export function useLessonText(lang: LessonLang): LessonText {
     [lang, convert, toHant, dictionary],
   );
 }
+
+export function useStoryLanguage(original: LessonLang): LessonLang {
+  const track = useSettings((s) => s.track);
+  return track === 'both' ? original : track === 'cantonese' ? 'zh-HK' : 'zh-Hans';
+}

@@ -5,6 +5,29 @@ import { useShellMessages } from './shellMessages';
 import { PageHeader } from '../design/controls';
 import { ChevronIcon } from '../design/navIcons';
 
+const icons: Record<string, string> = {
+  '/clips': 'clapper',
+  '/feed': 'tv',
+  '/tones?sounds': 'mic',
+  '/tones': 'tuning',
+  '/talk': 'radio',
+  '/speak': 'headphones',
+  '/dictionary': 'dictionary',
+  '/read': 'book',
+  '/practice/lookalikes': 'lens',
+  '/learn': 'bag',
+  '/learn/placement': 'clipboard',
+  '/plan': 'calendar',
+  '/review': 'cards',
+  '/notes': 'notebook',
+  '/me/offline': 'disk',
+  '/me/settings': 'gear',
+  '/me/habits': 'hourglass',
+  '/me/transfer': 'transfer',
+  '/me/ai': 'robot',
+  '/me/achievements': 'trophy',
+  '/about': 'help',
+};
 const chinese: Record<string, string> = {
   '/clips': '动画短片',
   '/feed': '为你推荐',
@@ -139,9 +162,12 @@ export default function Explore(): JSX.Element {
           <div className="explore-grid">
             {items.map(([to, name]) => (
               <Link key={to} className="panel" to={to}>
-                {to === '/clips' && (
-                  <img alt="" src={import.meta.env.BASE_URL + 'scenes/thumbnail.webp'} />
-                )}
+                <img
+                  alt=""
+                  src={import.meta.env.BASE_URL + 'scenes/prop-' + (icons[to] ?? 'help') + '.webp'}
+                  width="48"
+                  height="48"
+                />
                 <span>
                   {name}
                   {locale === 'en' && (

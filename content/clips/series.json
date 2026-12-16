@@ -258,7 +258,7 @@
           "speaker": "merchant",
           "zh": "这种墨水禁止买卖。",
           "en": "Trading this kind of ink is forbidden.",
-          "face": "happy",
+          "face": "neutral",
           "focus": "禁止",
           "beat": {
             "word": "禁止",
@@ -304,7 +304,7 @@
           "speaker": "merchant",
           "zh": "先查清楚是谁画的。",
           "en": "First find out who drew it.",
-          "face": "happy"
+          "face": "neutral"
         },
         {
           "speaker": "rover",
@@ -564,7 +564,7 @@
           "speaker": "captain",
           "zh": "我没卖。上星期它不见了。",
           "en": "I didn't. It went missing last week.",
-          "face": "happy"
+          "face": "sad"
         },
         {
           "speaker": "rover",
@@ -1106,7 +1106,7 @@
           "speaker": "rover",
           "zh": "这里以前有一条河。",
           "en": "There used to be a river here.",
-          "face": "happy",
+          "face": "neutral",
           "focus": "以前",
           "beat": {
             "word": "以前",
@@ -1121,7 +1121,7 @@
           "speaker": "merchant",
           "zh": "现在只有沙子。",
           "en": "Now there's only sand.",
-          "face": "happy"
+          "face": "sad"
         },
         {
           "speaker": "merchant",
@@ -1456,7 +1456,7 @@
           "speaker": "scholar",
           "zh": "是个忘了名字的鬼。",
           "en": "A ghost who forgot his name.",
-          "face": "happy"
+          "face": "sad"
         },
         {
           "speaker": "willow",
@@ -1728,7 +1728,7 @@
           "speaker": "child",
           "zh": "不，我在等老师回来。",
           "en": "No. I'm waiting for my teacher to return.",
-          "face": "happy",
+          "face": "sad",
           "wide": "branches"
         },
         {
@@ -1893,7 +1893,7 @@
           "speaker": "gardener",
           "zh": "石头上写着一九三六年。",
           "en": "The stone says 1936.",
-          "face": "happy"
+          "face": "neutral"
         },
         {
           "speaker": "willow",
@@ -1906,7 +1906,7 @@
           "speaker": "gardener",
           "zh": "那是第一位船夫的记号。",
           "en": "That was the first boatman's mark.",
-          "face": "happy"
+          "face": "neutral"
         },
         {
           "speaker": "willow",
@@ -2077,7 +2077,7 @@
           "speaker": "willow",
           "zh": "照片背面有一句话。",
           "en": "There's a sentence on the back of the photo.",
-          "face": "happy",
+          "face": "neutral",
           "focus": "背面",
           "beat": {
             "word": "背面",
@@ -2092,7 +2092,7 @@
           "speaker": "scholar",
           "zh": "请你念给我听。",
           "en": "Please read it to me.",
-          "face": "happy"
+          "face": "asking"
         },
         {
           "speaker": "willow",
@@ -2105,7 +2105,7 @@
           "speaker": "scholar",
           "zh": "这好像是我的字。",
           "en": "That looks like my handwriting.",
-          "face": "happy"
+          "face": "surprised"
         },
         {
           "speaker": "willow",
@@ -2188,7 +2188,7 @@
           "speaker": "gardener",
           "zh": "是啊，河水涨得很快。",
           "en": "Yes, the river rose very quickly.",
-          "face": "happy"
+          "face": "sad"
         },
         {
           "speaker": "willow",
@@ -2212,7 +2212,7 @@
           "speaker": "gardener",
           "zh": "老师把教室搬到了山上。",
           "en": "The teacher moved the classroom up the hill.",
-          "face": "happy",
+          "face": "neutral",
           "wide": "hill"
         },
         {
@@ -4193,23 +4193,27 @@
           "hint": {
             "reading": "gei2 dim2",
             "meaning": "what time"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "merchant",
           "zh": "今晚八點，咩事呀？",
-          "en": "Eight tonight. What is it?"
+          "en": "Eight tonight. What is it?",
+          "face": "asking"
         },
         {
           "speaker": "rover",
           "zh": "我想換張船飛。",
           "en": "I want to exchange a ferry ticket.",
-          "cutaway": "ship"
+          "cutaway": "ship",
+          "face": "neutral"
         },
         {
           "speaker": "merchant",
           "zh": "得，聽朝九點開船。",
-          "en": "Sure. The ferry leaves at nine tomorrow morning."
+          "en": "Sure. The ferry leaves at nine tomorrow morning.",
+          "face": "neutral"
         },
         {
           "speaker": "rover",
@@ -4281,12 +4285,14 @@
           "hint": {
             "reading": "bun2 syu1",
             "meaning": "the book"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "scholar",
           "zh": "係我嘅，你睇完未呀？",
-          "en": "Mine. Have you finished reading it?"
+          "en": "Mine. Have you finished reading it?",
+          "face": "asking"
         },
         {
           "speaker": "willow",
@@ -4328,12 +4334,14 @@
         {
           "speaker": "willow",
           "zh": "睇完喇，多謝你。",
-          "en": "I did. Thank you."
+          "en": "I did. Thank you.",
+          "face": "neutral"
         },
         {
           "speaker": "scholar",
           "zh": "唔使客氣，下次再借畀你。",
-          "en": "You’re welcome. I’ll lend it to you again next time."
+          "en": "You’re welcome. I’ll lend it to you again next time.",
+          "face": "neutral"
         }
       ]
     },
@@ -4368,12 +4376,14 @@
           "hint": {
             "reading": "ji1 jyun2",
             "meaning": "hospital"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "android",
           "zh": "過咗馬路就轉左。",
-          "en": "Cross the road and turn left."
+          "en": "Cross the road and turn left.",
+          "face": "neutral"
         },
         {
           "speaker": "signal",
@@ -4390,12 +4400,14 @@
         {
           "speaker": "signal",
           "zh": "行幾耐先到呀？",
-          "en": "How long does it take on foot?"
+          "en": "How long does it take on foot?",
+          "face": "asking"
         },
         {
           "speaker": "android",
           "zh": "大概五分鐘。",
-          "en": "About five minutes."
+          "en": "About five minutes.",
+          "face": "neutral"
         },
         {
           "speaker": "signal",
@@ -4462,7 +4474,8 @@
           },
           "meanings": {
             "只": "measure word for animals"
-          }
+          },
+          "face": "sad"
         },
         {
           "speaker": "mo",
@@ -4480,7 +4493,8 @@
           },
           "meanings": {
             "只": "measure word for animals"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -4490,7 +4504,8 @@
             "panel": 2,
             "label": "2",
             "shot": "search"
-          }
+          },
+          "face": "surprised"
         },
         {
           "speaker": "mo",
@@ -4505,7 +4520,8 @@
           "hint": {
             "reading": "zǒu diū",
             "meaning": "get lost"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -4522,7 +4538,8 @@
           },
           "meanings": {
             "条": "measure word for fish and long objects"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -4531,7 +4548,8 @@
           "math": {
             "panel": 3,
             "label": "1  2  3"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -4549,7 +4567,8 @@
           "meanings": {
             "条": "measure word for fish and long objects",
             "还": "still"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -4566,7 +4585,8 @@
           },
           "meanings": {
             "加": "plus"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -4576,7 +4596,8 @@
             "panel": 4,
             "label": "5 − 5 = ?",
             "shot": "basket"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -4596,7 +4617,8 @@
           "hint": {
             "reading": "zǒu diū",
             "meaning": "get lost"
-          }
+          },
+          "face": "happy"
         }
       ]
     },
@@ -4629,7 +4651,8 @@
           "math": {
             "panel": 1,
             "label": "6  7  8"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -4643,7 +4666,8 @@
           "hint": {
             "reading": "pán zi",
             "meaning": "plate"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -4660,7 +4684,8 @@
           },
           "meanings": {
             "加": "plus"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -4669,7 +4694,8 @@
           "math": {
             "panel": 2,
             "label": "10"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -4686,7 +4712,8 @@
           },
           "meanings": {
             "块": "yuan"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -4703,7 +4730,8 @@
           },
           "meanings": {
             "块": "yuan"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -4721,7 +4749,8 @@
           "meanings": {
             "块": "yuan",
             "只": "only"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -4738,7 +4767,8 @@
           },
           "meanings": {
             "减": "minus"
-          }
+          },
+          "face": "sad"
         },
         {
           "speaker": "lu",
@@ -4758,7 +4788,8 @@
             "块": "yuan",
             "差": "short by",
             "还": "still"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -4775,7 +4806,8 @@
           },
           "meanings": {
             "只": "only"
-          }
+          },
+          "face": "happy"
         }
       ]
     },
@@ -4820,7 +4852,8 @@
           "hint": {
             "reading": "mó fǎ",
             "meaning": "magic"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "hex",
@@ -4834,7 +4867,8 @@
           "hint": {
             "reading": "mó fǎ",
             "meaning": "magic"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -4848,7 +4882,8 @@
           "hint": {
             "reading": "pán zi",
             "meaning": "plate"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "hex",
@@ -4866,7 +4901,8 @@
           "meanings": {
             "块": "yuan",
             "颗": "measure word for small round objects or planets"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -4880,7 +4916,8 @@
           "hint": {
             "reading": "pián yi",
             "meaning": "cheap"
-          }
+          },
+          "face": "sad"
         },
         {
           "speaker": "hex",
@@ -4897,7 +4934,8 @@
           },
           "meanings": {
             "块": "yuan"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -4914,7 +4952,8 @@
           },
           "meanings": {
             "块": "yuan"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "hex",
@@ -4931,7 +4970,8 @@
           },
           "meanings": {
             "块": "yuan"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -4949,7 +4989,8 @@
           "meanings": {
             "块": "yuan",
             "颗": "measure word for small round objects or planets"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "hex",
@@ -4973,7 +5014,8 @@
           "meanings": {
             "块": "yuan",
             "颗": "measure word for small round objects or planets"
-          }
+          },
+          "face": "surprised"
         }
       ]
     },
@@ -5020,7 +5062,8 @@
           },
           "meanings": {
             "瓶": "bottle"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5038,7 +5081,8 @@
           "meanings": {
             "颗": "measure word for small round objects or planets",
             "瓶": "bottle"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "hex",
@@ -5056,7 +5100,8 @@
           "meanings": {
             "颗": "measure word for small round objects or planets",
             "瓶": "bottle"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5069,7 +5114,8 @@
           "meanings": {
             "加": "plus",
             "颗": "measure word for small round objects or planets"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -5086,7 +5132,8 @@
           },
           "meanings": {
             "乘": "times"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "hex",
@@ -5104,7 +5151,8 @@
           "meanings": {
             "瓶": "bottle",
             "滴": "drop"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -5123,7 +5171,8 @@
             "除以": "divided by",
             "瓶": "bottle",
             "滴": "drop"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5140,7 +5189,8 @@
           },
           "meanings": {
             "滴": "drop"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -5153,7 +5203,8 @@
           "meanings": {
             "滴": "drop",
             "还": "still"
-          }
+          },
+          "face": "surprised"
         },
         {
           "speaker": "hex",
@@ -5173,7 +5224,8 @@
           "hint": {
             "reading": "pán zi",
             "meaning": "plate"
-          }
+          },
+          "face": "surprised"
         }
       ]
     },
@@ -5212,7 +5264,8 @@
           "hint": {
             "reading": "yuán quān",
             "meaning": "circle"
-          }
+          },
+          "face": "surprised"
         },
         {
           "speaker": "mo",
@@ -5227,7 +5280,8 @@
           "hint": {
             "reading": "pán zi",
             "meaning": "plate"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -5241,7 +5295,8 @@
           "hint": {
             "reading": "wàng yuǎn jìng",
             "meaning": "telescope"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -5258,7 +5313,8 @@
           },
           "meanings": {
             "颗": "measure word for small round objects or planets"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -5272,7 +5328,8 @@
           "hint": {
             "reading": "zhí jìng",
             "meaning": "diameter"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -5286,7 +5343,8 @@
           "hint": {
             "reading": "zhí jìng",
             "meaning": "diameter"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -5303,7 +5361,8 @@
           },
           "meanings": {
             "穿过": "to pass through"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5317,7 +5376,8 @@
           "hint": {
             "reading": "lí mǐ",
             "meaning": "centimetre"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5331,7 +5391,8 @@
           "hint": {
             "reading": "lí mǐ",
             "meaning": "centimetre"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5348,7 +5409,8 @@
           },
           "meanings": {
             "除以": "divided by"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5365,7 +5427,8 @@
           },
           "meanings": {
             "倍": "times as much"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -5380,7 +5443,8 @@
               "answer": "2"
             },
             "shot": "worlds"
-          }
+          },
+          "face": "happy"
         }
       ]
     },
@@ -5421,7 +5485,8 @@
           },
           "meanings": {
             "颗": "measure word for small round objects or planets"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5435,7 +5500,8 @@
           "hint": {
             "reading": "xì wài xíng xīng",
             "meaning": "exoplanet"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -5449,7 +5515,8 @@
           "hint": {
             "reading": "tài yáng xì",
             "meaning": "Solar System"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5463,7 +5530,8 @@
           "hint": {
             "reading": "héng xīng",
             "meaning": "star"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -5475,7 +5543,8 @@
           },
           "meanings": {
             "挡住": "to block"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5489,7 +5558,8 @@
           "hint": {
             "reading": "líng xīng",
             "meaning": "transit across a star"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5503,7 +5573,8 @@
           "hint": {
             "reading": "liàng dù",
             "meaning": "brightness"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -5517,7 +5588,8 @@
           "hint": {
             "reading": "bǎi fēn zhī yī",
             "meaning": "one percent"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -5531,7 +5603,8 @@
           "hint": {
             "reading": "xíng xīng",
             "meaning": "planet"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5546,7 +5619,8 @@
           "hint": {
             "reading": "zhuǎ zi",
             "meaning": "paw"
-          }
+          },
+          "face": "surprised"
         },
         {
           "speaker": "mo",
@@ -5565,7 +5639,8 @@
           "meanings": {
             "颗": "measure word for small round objects or planets",
             "条": "measure word for fish and long objects"
-          }
+          },
+          "face": "surprised"
         },
         {
           "speaker": "lu",
@@ -5584,7 +5659,8 @@
           "meanings": {
             "条": "measure word for fish and long objects",
             "还": "still"
-          }
+          },
+          "face": "happy"
         }
       ]
     },
@@ -5623,7 +5699,8 @@
           "hint": {
             "reading": "lǎo shī",
             "meaning": "teacher"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -5638,7 +5715,8 @@
           "hint": {
             "reading": "shū",
             "meaning": "book"
-          }
+          },
+          "face": "surprised"
         },
         {
           "speaker": "mo",
@@ -5653,7 +5731,8 @@
           "hint": {
             "reading": "gāo",
             "meaning": "tall"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -5667,7 +5746,8 @@
           "hint": {
             "reading": "zuǒ bian",
             "meaning": "left side"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5681,7 +5761,8 @@
           "hint": {
             "reading": "yòu bian",
             "meaning": "right side"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5695,7 +5776,8 @@
           "hint": {
             "reading": "jiā",
             "meaning": "plus"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -5709,7 +5791,8 @@
           "hint": {
             "reading": "shí yī",
             "meaning": "eleven"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5723,7 +5806,8 @@
           "hint": {
             "reading": "zài",
             "meaning": "again"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -5737,7 +5821,8 @@
           "hint": {
             "reading": "shí èr",
             "meaning": "twelve"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -5752,7 +5837,8 @@
           "hint": {
             "reading": "zuò yè",
             "meaning": "homework"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -5767,7 +5853,8 @@
           "hint": {
             "reading": "běn zi",
             "meaning": "notebook"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -5787,7 +5874,8 @@
           "hint": {
             "reading": "yú",
             "meaning": "fish"
-          }
+          },
+          "face": "happy"
         }
       ]
     },
@@ -5826,7 +5914,8 @@
           "hint": {
             "reading": "fēn shù",
             "meaning": "fraction"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5841,7 +5930,8 @@
           "hint": {
             "reading": "yí ge",
             "meaning": "one"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5855,7 +5945,8 @@
           "hint": {
             "reading": "zhōng jiān",
             "meaning": "middle"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5869,7 +5960,8 @@
           "hint": {
             "reading": "píng jūn fēn",
             "meaning": "divide equally"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5883,7 +5975,8 @@
           "hint": {
             "reading": "yí bàn",
             "meaning": "half"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -5897,7 +5990,8 @@
           "hint": {
             "reading": "èr fēn zhī yī",
             "meaning": "one half"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5911,7 +6005,8 @@
           "hint": {
             "reading": "měi",
             "meaning": "each"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -5925,7 +6020,8 @@
           "hint": {
             "reading": "sì fēn zhī yī",
             "meaning": "one quarter"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -5939,7 +6035,8 @@
           "hint": {
             "reading": "liǎng fèn",
             "meaning": "two portions"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -5954,7 +6051,8 @@
           "hint": {
             "reading": "zuǒ bian",
             "meaning": "left side"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -5969,7 +6067,8 @@
           "hint": {
             "reading": "yòu bian",
             "meaning": "right side"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -5989,7 +6088,8 @@
           "hint": {
             "reading": "míng tiān",
             "meaning": "tomorrow"
-          }
+          },
+          "face": "happy"
         }
       ]
     },
@@ -6028,7 +6128,8 @@
           "hint": {
             "reading": "tài kōng",
             "meaning": "outer space"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -6043,7 +6144,8 @@
           "hint": {
             "reading": "liàng diǎn",
             "meaning": "bright spot"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -6058,7 +6160,8 @@
           "hint": {
             "reading": "xíng xīng",
             "meaning": "planet"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -6072,7 +6175,8 @@
           "hint": {
             "reading": "rào zhe",
             "meaning": "around"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -6086,7 +6190,8 @@
           "hint": {
             "reading": "gōng zhuàn zhōu qī",
             "meaning": "orbital period"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -6100,7 +6205,8 @@
           "hint": {
             "reading": "sān tiān",
             "meaning": "three days"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -6114,7 +6220,8 @@
           "hint": {
             "reading": "liù tiān",
             "meaning": "six days"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -6128,7 +6235,8 @@
           "hint": {
             "reading": "liǎng quān",
             "meaning": "two orbits"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -6142,7 +6250,8 @@
           "hint": {
             "reading": "yì nián",
             "meaning": "one year"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -6156,7 +6265,8 @@
           "hint": {
             "reading": "shēng rì",
             "meaning": "birthday"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -6171,7 +6281,8 @@
           "hint": {
             "reading": "xíng li",
             "meaning": "luggage"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -6191,7 +6302,8 @@
           "hint": {
             "reading": "dàn gāo",
             "meaning": "cake"
-          }
+          },
+          "face": "happy"
         }
       ]
     },
@@ -6663,7 +6775,7 @@
           "zh": "石碑上写着，一九三六年重建。",
           "en": "The stone says it was rebuilt in 1936.",
           "focus": "重建",
-          "face": "happy",
+          "face": "neutral",
           "frame": 1,
           "hint": {
             "reading": "chóng jiàn",
@@ -6698,7 +6810,7 @@
           "zh": "这次换我请你帮忙。旧桥下有一口钟。",
           "en": "Now I need your help. There's a bell under the old bridge.",
           "focus": "帮忙",
-          "face": "happy",
+          "face": "neutral",
           "frame": 2,
           "hint": {
             "reading": "bāng máng",
@@ -6902,7 +7014,7 @@
           "zh": "钟响了。我的作业上又多了一行字。",
           "en": "The bell rang. There's a new line on my homework.",
           "focus": "作业",
-          "face": "happy",
+          "face": "surprised",
           "beat": {
             "word": "作业",
             "gesture": "wave"
@@ -7049,7 +7161,7 @@
           "zh": "他造我，是为了照顾病人。",
           "en": "He built me to care for patients.",
           "focus": "照顾",
-          "face": "happy",
+          "face": "sad",
           "hint": {
             "reading": "zhào gù",
             "meaning": "care for"
@@ -7084,7 +7196,7 @@
           "zh": "三家医院都在找他。",
           "en": "Three hospitals are looking for him.",
           "focus": "医院",
-          "face": "happy",
+          "face": "neutral",
           "hint": {
             "reading": "yī yuàn",
             "meaning": "hospital"
@@ -7194,7 +7306,7 @@
           "zh": "我在实验室找到了他留下的工具。",
           "en": "I found the tools he left in the lab.",
           "focus": "工具",
-          "face": "sad",
+          "face": "neutral",
           "frame": 3,
           "hint": {
             "reading": "gōng jù",
@@ -7206,7 +7318,7 @@
           "zh": "我修好了自己的程序，也加强了保护。",
           "en": "I repaired my software and strengthened my safeguards.",
           "focus": "程序",
-          "face": "sad",
+          "face": "neutral",
           "frame": 3,
           "hint": {
             "reading": "chéng xù",
@@ -7402,7 +7514,8 @@
           "hint": {
             "reading": "bīng xiāng",
             "meaning": "fridge"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -7417,7 +7530,8 @@
           "hint": {
             "reading": "cáng",
             "meaning": "hide"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -7431,7 +7545,8 @@
           "hint": {
             "reading": "shù zhóu",
             "meaning": "number line"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7445,7 +7560,8 @@
           "hint": {
             "reading": "wǎng yòu",
             "meaning": "to the right"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -7459,7 +7575,8 @@
           "hint": {
             "reading": "wǎng zuǒ",
             "meaning": "to the left"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -7473,7 +7590,8 @@
           "hint": {
             "reading": "fù yī",
             "meaning": "negative one"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -7487,7 +7605,8 @@
           "hint": {
             "reading": "fù sān",
             "meaning": "negative three"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7501,7 +7620,8 @@
           "hint": {
             "reading": "dà",
             "meaning": "greater"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -7515,7 +7635,8 @@
           "hint": {
             "reading": "yòu biān",
             "meaning": "right side"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -7529,7 +7650,8 @@
           "hint": {
             "reading": "shēng gāo",
             "meaning": "rise"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -7543,7 +7665,8 @@
           "hint": {
             "reading": "sān bù",
             "meaning": "three steps"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -7557,7 +7680,8 @@
           "hint": {
             "reading": "liǎng dù",
             "meaning": "two degrees"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mo",
@@ -7572,7 +7696,8 @@
           "hint": {
             "reading": "wēn dù jì",
             "meaning": "thermometer"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -7587,7 +7712,8 @@
           "hint": {
             "reading": "gǔ tou",
             "meaning": "bone"
-          }
+          },
+          "face": "surprised"
         },
         {
           "speaker": "mo",
@@ -7607,7 +7733,8 @@
           "hint": {
             "reading": "qiàn",
             "meaning": "owe"
-          }
+          },
+          "face": "asking"
         }
       ]
     },
@@ -7646,7 +7773,8 @@
           "hint": {
             "reading": "fāng chéng",
             "meaning": "equation"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -7661,7 +7789,8 @@
           "hint": {
             "reading": "hé zi",
             "meaning": "box"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -7675,7 +7804,8 @@
           "hint": {
             "reading": "wèi zhī shù",
             "meaning": "unknown quantity"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7689,7 +7819,8 @@
           "hint": {
             "reading": "zì mǔ",
             "meaning": "letter"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -7703,7 +7834,8 @@
           "hint": {
             "reading": "páng biān",
             "meaning": "beside"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7717,7 +7849,8 @@
           "hint": {
             "reading": "yī gòng",
             "meaning": "in total"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -7731,7 +7864,8 @@
           "hint": {
             "reading": "děng hào",
             "meaning": "equals sign"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7745,7 +7879,8 @@
           "hint": {
             "reading": "shèng xià",
             "meaning": "be left over"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -7759,7 +7894,8 @@
           "hint": {
             "reading": "jiǎn",
             "meaning": "subtract"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7773,7 +7909,8 @@
           "hint": {
             "reading": "xiāng děng",
             "meaning": "equal in value"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -7787,7 +7924,8 @@
           "hint": {
             "reading": "děng yú",
             "meaning": "equals"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7801,7 +7939,8 @@
           "hint": {
             "reading": "jiǎn chá",
             "meaning": "check"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "lu",
@@ -7815,7 +7954,8 @@
           "hint": {
             "reading": "jiā",
             "meaning": "add"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -7830,7 +7970,8 @@
           "hint": {
             "reading": "māo",
             "meaning": "cat"
-          }
+          },
+          "face": "surprised"
         },
         {
           "speaker": "mo",
@@ -7850,7 +7991,8 @@
           "hint": {
             "reading": "dù zi",
             "meaning": "belly"
-          }
+          },
+          "face": "happy"
         }
       ]
     },
@@ -7889,7 +8031,8 @@
           "hint": {
             "reading": "xiàng liàng",
             "meaning": "vector"
-          }
+          },
+          "face": "sad"
         },
         {
           "speaker": "lu",
@@ -7904,7 +8047,8 @@
           "hint": {
             "reading": "chū fā",
             "meaning": "set off"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -7918,7 +8062,8 @@
           "hint": {
             "reading": "yuán diǎn",
             "meaning": "origin"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7932,7 +8077,8 @@
           "hint": {
             "reading": "zhèng",
             "meaning": "positive"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -7946,7 +8092,8 @@
           "hint": {
             "reading": "xiàng yòu",
             "meaning": "to the right"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7960,7 +8107,8 @@
           "hint": {
             "reading": "xiàng shàng",
             "meaning": "upward"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -7974,7 +8122,8 @@
           "hint": {
             "reading": "jiàn tóu",
             "meaning": "arrow"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -7988,7 +8137,8 @@
           "hint": {
             "reading": "dì yí ge",
             "meaning": "first"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -8002,7 +8152,8 @@
           "hint": {
             "reading": "dì èr gè",
             "meaning": "second"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -8016,7 +8167,8 @@
           "hint": {
             "reading": "xiàng zuǒ",
             "meaning": "to the left"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -8030,7 +8182,8 @@
           "hint": {
             "reading": "fēn liàng",
             "meaning": "component of a vector"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -8044,7 +8197,8 @@
           "hint": {
             "reading": "fù yī",
             "meaning": "negative one"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -8058,7 +8212,8 @@
           "hint": {
             "reading": "sān",
             "meaning": "three"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -8072,7 +8227,8 @@
           "hint": {
             "reading": "suǒ yǐ",
             "meaning": "therefore"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -8087,7 +8243,8 @@
           "hint": {
             "reading": "jiā",
             "meaning": "home"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -8107,7 +8264,8 @@
           "hint": {
             "reading": "zhàng dān",
             "meaning": "bill"
-          }
+          },
+          "face": "surprised"
         }
       ]
     },
@@ -8146,7 +8304,8 @@
           "hint": {
             "reading": "jǔ zhèn",
             "meaning": "matrix"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -8160,7 +8319,8 @@
           "hint": {
             "reading": "liǎng háng",
             "meaning": "two rows"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -8174,7 +8334,8 @@
           "hint": {
             "reading": "liè",
             "meaning": "column"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -8188,7 +8349,8 @@
           "hint": {
             "reading": "dì yī háng",
             "meaning": "first row"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -8202,7 +8364,8 @@
           "hint": {
             "reading": "fēn liàng",
             "meaning": "component of a vector"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -8216,7 +8379,8 @@
           "hint": {
             "reading": "xiāng jiā",
             "meaning": "add together"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -8230,7 +8394,8 @@
           "hint": {
             "reading": "chéng",
             "meaning": "multiply"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -8244,7 +8409,8 @@
           "hint": {
             "reading": "héng zuò biāo",
             "meaning": "horizontal coordinate"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -8258,7 +8424,8 @@
           "hint": {
             "reading": "dì èr háng",
             "meaning": "second row"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -8272,7 +8439,8 @@
           "hint": {
             "reading": "děng yú",
             "meaning": "equals"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -8286,7 +8454,8 @@
           "hint": {
             "reading": "liè xiàng liàng",
             "meaning": "column vector"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mo",
@@ -8300,7 +8469,8 @@
           "hint": {
             "reading": "zòng zuò biāo",
             "meaning": "vertical coordinate"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "lu",
@@ -8314,7 +8484,8 @@
           "hint": {
             "reading": "biàn huàn",
             "meaning": "transform"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "mo",
@@ -8328,7 +8499,8 @@
           "hint": {
             "reading": "tuǒ yuán",
             "meaning": "ellipse"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "lu",
@@ -8343,7 +8515,8 @@
           "hint": {
             "reading": "lā cháng",
             "meaning": "stretch"
-          }
+          },
+          "face": "surprised"
         },
         {
           "speaker": "mo",
@@ -8363,7 +8536,8 @@
           "hint": {
             "reading": "liǎng tiáo",
             "meaning": "two, for long objects"
-          }
+          },
+          "face": "happy"
         }
       ]
     }

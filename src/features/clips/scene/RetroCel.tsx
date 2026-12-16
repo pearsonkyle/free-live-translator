@@ -20,9 +20,15 @@ function Lips({ actor, live }: { actor: Actor; live: SceneLive | undefined }): J
         {shape === 'closed' ? (
           <path
             fill="none"
-            d={live?.face === 'sad' ? 'M-15 3 Q0 -3 15 3' : 'M-18 -2 Q-1 4 17 -2'}
+            d={
+              live?.face === 'sad'
+                ? 'M-15 3 Q0 -5 15 3'
+                : live?.face === 'happy'
+                  ? 'M-18 -4 Q0 10 17 -4'
+                  : 'M-16 0 Q0 2 16 0'
+            }
           />
-        ) : rounded ? (
+        ) : rounded || live?.face === 'surprised' ? (
           <ellipse
             fill="#772f2c"
             cy="1"

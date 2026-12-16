@@ -197,6 +197,7 @@ export default function ShadowPage(): JSX.Element {
                 text={text.display(line.zh)}
                 dictionary={text.dictionary}
                 source="shadowing"
+                readingsVisible
                 translation={line.en}
                 lang={text.markup}
                 kind={text.kind}

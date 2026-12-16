@@ -1,3 +1,4 @@
+import { numbered, transcript, onsets, type WordPlayback } from './scene/WordReplay';
 import { recordingFor } from './recordings';
 import { useMessages } from '../../i18n/context';
 import { deliveryFor, englishSpeaker, speakerId } from './cast';
@@ -39,7 +40,7 @@ function useScenePlayer(
   clip: Clip,
   lesson: LessonText,
   english: boolean,
-  onStart: (index: number, text: string, timing: SpeechTiming) => void,
+  onStart: (index: number, text: string, timing: SpeechTiming, rate: number) => void,
 ): LinePlayer {
   const voice = useVoice();
   const language = english ? 'en' : lesson.voice;
@@ -62,7 +63,7 @@ function useScenePlayer(
         file ? rate : rate * pace,
         onEnd,
         (timing) => {
-          onStart(index, lesson.display(line.zh), timing);
+          onStart(index, lesson.display(line.zh), timing, rate);
         },
         undefined,
         pitch,
@@ -85,6 +86,7 @@ function SceneStage({
   line,
   playing,
   touched,
+  replayWord,
   english,
   spoken,
   lesson,
@@ -97,6 +99,7 @@ function SceneStage({
   line: ClipLine | undefined;
   playing: boolean;
   touched: boolean;
+  replayWord: WordPlayback | null;
   english: boolean;
   spoken: Spoken | null;
   lesson: LessonText;
@@ -106,7 +109,8 @@ function SceneStage({
   const still = useReducedMotion();
   const started = spoken?.index === index;
   const wave = playing && started ? spoken.wave : null;
-  const moment = useSceneLine(wave, still);
+  const moment = useSceneLine(replayWord?.wave ?? wave, still);
+  const position = moment.syllable < 0 ? -1 : moment.syllable + (replayWord?.offset ?? 0);
   const text = line ? lesson.display(line.zh) : '';
   const syllables = useMemo<WaveSyllable[]>(
     () =>
@@ -118,12 +122,14 @@ function SceneStage({
   const beatAt = line ? beatSyllable(line.zh, beat) : -1;
   const landed = !english && wave !== null && beatAt >= 0 && moment.reached > beatAt;
   const live: SceneLive = {
-    frame: line?.frame,
-    playing,
+    frame: replayWord ? undefined : line?.frame,
+    playing: playing || !!replayWord,
     mouth: moment.mouth,
-    wide: started ? line?.wide : undefined,
+    wide: !replayWord && started ? line?.wide : undefined,
     cutaway: wave && !moment.done ? line?.cutaway : undefined,
-    reading: english ? '' : (syllables[moment.syllable]?.reading ?? ''),
+    reading:
+      replayWord?.wave.syllables[moment.syllable]?.reading ??
+      (english ? '' : (syllables[moment.syllable]?.reading ?? '')),
     face: line?.face ?? 'neutral',
     gesture: landed && !moment.done ? (beat?.gesture ?? null) : null,
     closeUp:
@@ -154,7 +160,7 @@ function SceneStage({
           text={text}
           syllables={syllables}
           reached={playing && !english ? moment.reached : syllables.length}
-          current={wave && !english ? moment.syllable : -1}
+          current={replayWord || (wave && !english) ? position : -1}
           toneColours={settings.toneColours}
           readings={false}
           lang={lesson.markup}
@@ -182,17 +188,39 @@ function SceneClip({
   const t = messages.player;
   const lesson = useLessonText(clip.lang);
   const [spoken, setSpoken] = useState<Spoken | null>(null);
-  const onStart = useCallback(
-    (index: number, text: string, timing: SpeechTiming) => {
-      setSpoken({ index, wave: waveLine(sounds(text, lesson), lesson.kind, timing) });
-    },
-    [lesson],
-  );
   const [params, setParams] = useSearchParams();
   const languages = useMessages().voiceLanguages;
   const hasEnglish =
     useVoice().canSpeak('en') || clip.lines.every((line) => recordingFor(line, 'en'));
   const english = hasEnglish && params.get('audio') === 'en';
+  const onStart = useCallback(
+    (index: number, text: string, timing: SpeechTiming, rate: number) => {
+      const line = clip.lines[index];
+      const file = line && recordingFor(line, lesson.voice);
+      const script = file && transcript[file];
+      const readings = script
+        ? script.split(/[ |]/).map((part) => (lesson.kind === 'pinyin' ? numbered(part) : part))
+        : sounds(text, lesson);
+      const wave = waveLine(readings, lesson.kind, timing);
+      const marks = file && onsets[file];
+      // A dub has its own rhythm. Only apply the original recording's
+      // timestamps to the same language and the same character count.
+      if (marks && marks.length === wave.syllables.length && timing.kind === 'audio' && !english) {
+        wave.syllables.forEach((slot, i) => {
+          const start = (marks[i] ?? 0) / 1000 / rate;
+          const next = marks[i + 1];
+          slot.start = start;
+          slot.end = Math.min(
+            wave.duration,
+            start + 0.36 / rate,
+            next === undefined ? wave.duration : next / 1000 / rate,
+          );
+        });
+      }
+      setSpoken({ index, wave });
+    },
+    [clip.lines, lesson, english],
+  );
   const player = useScenePlayer(clip, lesson, english, onStart);
   const source = clip.source;
   const speakers = source.kind === 'scene' ? source.speakers : [];
@@ -278,7 +306,7 @@ function SceneClip({
             : undefined
         }
         speakerName={name}
-        stage={({ index, line, playing, touched }) =>
+        stage={({ index, line, playing, touched, replayWord }) =>
           source.kind === 'scene' ? (
             <SceneStage
               clip={clip}
@@ -288,6 +316,7 @@ function SceneClip({
               line={line}
               playing={playing}
               touched={touched}
+              replayWord={replayWord}
               english={english}
               spoken={spoken}
               lesson={lesson}

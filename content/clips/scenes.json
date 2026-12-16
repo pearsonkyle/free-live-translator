@@ -47,7 +47,8 @@
           "beat": {
             "word": "学校",
             "prop": "book"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "driver",
@@ -64,7 +65,8 @@
           "beat": {
             "word": "不是",
             "gesture": "shrug"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "driver",
@@ -74,7 +76,8 @@
           "beat": {
             "word": "块",
             "prop": "money"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "li",
@@ -163,7 +166,8 @@
           "speaker": "li",
           "zh": "我家有四口人：爸爸、妈妈、姐姐和我。",
           "en": "There are four of us: my dad, my mum, my older sister and me.",
-          "focus": "口"
+          "focus": "口",
+          "face": "neutral"
         },
         {
           "speaker": "mum",
@@ -235,7 +239,8 @@
           "beat": {
             "word": "咖啡",
             "prop": "coffee"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "waiter",
@@ -263,7 +268,8 @@
           "beat": {
             "word": "二十",
             "gesture": "hold"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "ming",
@@ -321,7 +327,8 @@
           "speaker": "wang",
           "zh": "很忙。我今天要开会。",
           "en": "Very busy. I have a meeting today.",
-          "focus": "开会"
+          "focus": "开会",
+          "face": "neutral"
         },
         {
           "speaker": "boss",
@@ -338,7 +345,8 @@
           "speaker": "wang",
           "zh": "十点，在办公室。",
           "en": "At ten, in the office.",
-          "focus": "办公室"
+          "focus": "办公室",
+          "face": "neutral"
         },
         {
           "speaker": "boss",
@@ -359,7 +367,8 @@
           "beat": {
             "word": "这儿",
             "gesture": "point"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "boss",
@@ -417,7 +426,8 @@
           "speaker": "anna",
           "zh": "今天九月八号，星期五。",
           "en": "Today is September 8th, a Friday.",
-          "focus": "星期"
+          "focus": "星期",
+          "face": "neutral"
         },
         {
           "speaker": "ming",
@@ -437,7 +447,8 @@
           "speaker": "ming",
           "zh": "我今年二十岁。",
           "en": "I'm turning twenty.",
-          "focus": "岁"
+          "focus": "岁",
+          "face": "neutral"
         },
         {
           "speaker": "anna",
@@ -518,7 +529,8 @@
           "beat": {
             "word": "旁边",
             "gesture": "point"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "david",
@@ -535,13 +547,15 @@
           "beat": {
             "word": "那儿",
             "gesture": "point"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "auntie",
           "zh": "银行在商店后边。",
           "en": "The bank is behind the shop.",
-          "focus": "后边"
+          "focus": "后边",
+          "face": "neutral"
         },
         {
           "speaker": "david",
@@ -554,7 +568,8 @@
           "speaker": "auntie",
           "zh": "不远。医院前边有一个超市。",
           "en": "Not far. There's a supermarket in front of the hospital.",
-          "focus": "前边"
+          "focus": "前边",
+          "face": "neutral"
         },
         {
           "speaker": "david",
@@ -633,13 +648,15 @@
           "speaker": "lin",
           "zh": "还没吃。我先去洗手间。",
           "en": "Not yet. I'm going to the bathroom first.",
-          "focus": "先"
+          "focus": "先",
+          "face": "neutral"
         },
         {
           "speaker": "mum",
           "zh": "八点上课！快吃早饭。",
           "en": "Class is at eight! Eat your breakfast, quick.",
-          "focus": "上课"
+          "focus": "上课",
+          "face": "happy"
         },
         {
           "speaker": "lin",
@@ -652,7 +669,8 @@
           "speaker": "mum",
           "zh": "以后先做作业，然后看电视！",
           "en": "From now on, homework first, then TV!",
-          "focus": "以后"
+          "focus": "以后",
+          "face": "happy"
         },
         {
           "speaker": "lin",
@@ -716,7 +734,8 @@
           "beat": {
             "word": "一点儿",
             "gesture": "shrug"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "teacher",
@@ -733,7 +752,8 @@
           "speaker": "mark",
           "zh": "我会写我的名字。",
           "en": "I can write my name.",
-          "focus": "写"
+          "focus": "写",
+          "face": "neutral"
         },
         {
           "speaker": "teacher",
@@ -750,13 +770,15 @@
           "beat": {
             "word": "这个",
             "gesture": "point"
-          }
+          },
+          "face": "asking"
         },
         {
           "speaker": "teacher",
           "zh": "可以，请写。",
           "en": "Yes, go ahead.",
-          "focus": "请"
+          "focus": "请",
+          "face": "neutral"
         },
         {
           "speaker": "mark",
@@ -839,7 +861,8 @@
           "speaker": "hong",
           "zh": "去过两次，很有意思！",
           "en": "Twice. It's really interesting!",
-          "focus": "次"
+          "focus": "次",
+          "face": "happy"
         },
         {
           "speaker": "david",
@@ -920,13 +943,15 @@
           "beat": {
             "word": "天",
             "gesture": "point"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "zhang",
           "zh": "要下雨了。",
           "en": "It's going to rain.",
-          "focus": "下雨"
+          "focus": "下雨",
+          "face": "neutral"
         },
         {
           "speaker": "mary",
@@ -947,19 +972,22 @@
           "beat": {
             "word": "带",
             "gesture": "hold"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mary",
           "zh": "天气越来越冷了。",
           "en": "It's getting colder and colder.",
-          "focus": "越来越"
+          "focus": "越来越",
+          "face": "neutral"
         },
         {
           "speaker": "zhang",
           "zh": "是啊，快要冬天了。",
           "en": "Yes, it'll be winter soon.",
-          "focus": "冬天"
+          "focus": "冬天",
+          "face": "neutral"
         },
         {
           "speaker": "mary",
@@ -1017,7 +1045,8 @@
           "beat": {
             "word": "篮球",
             "prop": "ball"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mary",
@@ -1052,7 +1081,8 @@
           "beat": {
             "word": "球场",
             "gesture": "point"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mary",
@@ -1130,13 +1160,15 @@
           "beat": {
             "word": "检查",
             "prop": "thermometer"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "doctor",
           "zh": "你发烧了，三十八度。",
           "en": "You have a fever. Thirty-eight degrees Celsius.",
-          "focus": "发烧"
+          "focus": "发烧",
+          "face": "neutral"
         },
         {
           "speaker": "wang",
@@ -1149,7 +1181,8 @@
           "speaker": "doctor",
           "zh": "原因有很多。我再检查一下。",
           "en": "There are several possible causes. Let me check a little more.",
-          "focus": "原因"
+          "focus": "原因",
+          "face": "neutral"
         },
         {
           "speaker": "doctor",
@@ -1159,7 +1192,8 @@
           "beat": {
             "word": "水",
             "prop": "water"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "doctor",
@@ -1169,7 +1203,8 @@
           "beat": {
             "word": "药",
             "prop": "medicine"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "wang",
@@ -1227,7 +1262,8 @@
           "beat": {
             "word": "大衣",
             "prop": "clothes"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "clerk",
@@ -1261,13 +1297,15 @@
           "beat": {
             "word": "这件",
             "gesture": "hold"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "anna",
           "zh": "这件很合适。多少钱？",
           "en": "This one fits well. How much is it?",
-          "focus": "合适"
+          "focus": "合适",
+          "face": "asking"
         },
         {
           "speaker": "clerk",
@@ -1277,7 +1315,8 @@
           "beat": {
             "word": "块",
             "prop": "money"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "anna",
@@ -1334,7 +1373,8 @@
           "beat": {
             "word": "地铁",
             "prop": "train"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "li",
@@ -1344,7 +1384,8 @@
           "beat": {
             "word": "对面",
             "gesture": "point"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mark",
@@ -1361,7 +1402,8 @@
           "speaker": "li",
           "zh": "要，在入口买。",
           "en": "Yes, buy one at the entrance.",
-          "focus": "入口"
+          "focus": "入口",
+          "face": "neutral"
         },
         {
           "speaker": "mark",
@@ -1378,7 +1420,8 @@
           "beat": {
             "word": "出口",
             "prop": "map"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mark",
@@ -1442,7 +1485,8 @@
           "beat": {
             "word": "厨房",
             "gesture": "point"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "hong",
@@ -1458,7 +1502,8 @@
           "speaker": "ming",
           "zh": "把书放在书架上。",
           "en": "Put the books on the bookshelf.",
-          "focus": "书架"
+          "focus": "书架",
+          "face": "neutral"
         },
         {
           "speaker": "hong",
@@ -1471,7 +1516,8 @@
           "speaker": "ming",
           "zh": "别搬，等一下房东来帮我们。",
           "en": "Leave it for now. The landlord will help us in a minute.",
-          "focus": "房东"
+          "focus": "房东",
+          "face": "neutral"
         },
         {
           "speaker": "hong",
@@ -1481,7 +1527,8 @@
           "beat": {
             "word": "钥匙",
             "prop": "key"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "ming",
@@ -1629,7 +1676,8 @@
           "speaker": "lin",
           "zh": "你好，我要去火车站。",
           "en": "Hello, I need to go to the railway station.",
-          "focus": "火车站"
+          "focus": "火车站",
+          "face": "neutral"
         },
         {
           "speaker": "driver",
@@ -1652,7 +1700,8 @@
           "speaker": "driver",
           "zh": "现在堵车，可能来不及。",
           "en": "We're stuck in traffic. We might not make it.",
-          "focus": "堵车"
+          "focus": "堵车",
+          "face": "neutral"
         },
         {
           "speaker": "lin",
@@ -1665,7 +1714,8 @@
           "speaker": "driver",
           "zh": "别着急，我走小路。",
           "en": "Don't worry, I'll take the back streets.",
-          "focus": "小路"
+          "focus": "小路",
+          "face": "neutral"
         },
         {
           "speaker": "driver",
@@ -1751,7 +1801,8 @@
           "beat": {
             "word": "地铁",
             "prop": "train"
-          }
+          },
+          "face": "happy"
         },
         {
           "speaker": "mum",
@@ -1764,7 +1815,8 @@
           "speaker": "david",
           "zh": "我是去年九月来的，来中国留学。",
           "en": "I came last September, to study in China.",
-          "focus": "留学"
+          "focus": "留学",
+          "face": "neutral"
         },
         {
           "speaker": "hong",
@@ -1774,7 +1826,8 @@
           "beat": {
             "word": "我们",
             "gesture": "point"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "mum",
@@ -1787,7 +1840,8 @@
           "speaker": "david",
           "zh": "在美国。我父母都在那儿。",
           "en": "In America. My parents are both there.",
-          "focus": "父母"
+          "focus": "父母",
+          "face": "neutral"
         },
         {
           "speaker": "hong",
@@ -1864,13 +1918,15 @@
           "speaker": "wang",
           "zh": "可是路上一直堵车。",
           "en": "But I was stuck in traffic the whole way.",
-          "focus": "一直"
+          "focus": "一直",
+          "face": "neutral"
         },
         {
           "speaker": "boss",
           "zh": "你应该提前出发。",
           "en": "You should set off earlier.",
-          "focus": "提前"
+          "focus": "提前",
+          "face": "neutral"
         },
         {
           "speaker": "wang",
@@ -1880,13 +1936,15 @@
           "beat": {
             "word": "工作",
             "prop": "computer"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "boss",
           "zh": "好。十点半开会，别迟到！",
           "en": "All right. The meeting is at half past ten: don't be late!",
-          "focus": "迟到"
+          "focus": "迟到",
+          "face": "happy"
         },
         {
           "speaker": "wang",
@@ -1962,7 +2020,8 @@
           "beat": {
             "word": "支持",
             "gesture": "nod"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "david",
@@ -1979,13 +2038,15 @@
           "beat": {
             "word": "学习",
             "prop": "book"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "hong",
           "zh": "我的目标是当老师。",
           "en": "My goal is to become a teacher.",
-          "focus": "目标"
+          "focus": "目标",
+          "face": "neutral"
         },
         {
           "speaker": "david",
@@ -2047,7 +2108,8 @@
           "speaker": "ming",
           "zh": "兩位，唔該。",
           "en": "Two, please.",
-          "focus": "唔該"
+          "focus": "唔該",
+          "face": "neutral"
         },
         {
           "speaker": "waiter",
@@ -2068,7 +2130,8 @@
           "beat": {
             "word": "蝦餃",
             "prop": "dumplings"
-          }
+          },
+          "face": "neutral"
         },
         {
           "speaker": "waiter",
@@ -2096,7 +2159,8 @@
           "speaker": "waiter",
           "zh": "八十蚊。",
           "en": "Eighty dollars.",
-          "focus": "蚊"
+          "focus": "蚊",
+          "face": "neutral"
         },
         {
           "speaker": "ming",

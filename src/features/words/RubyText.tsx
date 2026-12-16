@@ -27,6 +27,8 @@ export function RubyText({
   sentence,
   translation,
   lang,
+  readingsVisible,
+  replayBeforeOpen,
   onOpenWord,
   preview,
   kind: kindOverride,
@@ -40,7 +42,10 @@ export function RubyText({
   translation?: string | undefined;
   lang: string;
   preview?: WordPreview | undefined;
+  /** Leave the animated speaker visible until a clip word finishes. */
+  replayBeforeOpen?: ((word: string, offset: number, open: () => void) => void) | undefined;
   /** Called before the sheet opens, e.g. to pause reading aloud. */
+  readingsVisible?: boolean | undefined;
   onOpenWord?: (() => void) | undefined;
   /** Pinyin or Jyutping regardless of the learner's track, e.g. in a Cantonese lesson. */
   kind?: ReadingKind | undefined;
@@ -50,7 +55,7 @@ export function RubyText({
   const tokens = useMemo(() => segment(text, dictionary), [text, dictionary]);
   const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
   const kind = kindOverride ?? readingKind(settings.track);
-  const showReadings = settings.romanisation === 'always';
+  const showReadings = readingsVisible ?? settings.romanisation === 'always';
   const underline = settings.statusUnderlines;
 
   const cancelPress = (): void => {
@@ -116,8 +121,14 @@ export function RubyText({
             press.current = null;
             return;
           }
-          onOpenWord?.();
-          words.open({ word: token.text, sentence: sentence ?? text, translation, source });
+          const open = () => {
+            words.open({ word: token.text, sentence: sentence ?? text, translation, source });
+          };
+          if (replayBeforeOpen) replayBeforeOpen(token.text, token.start, open);
+          else {
+            onOpenWord?.();
+            open();
+          }
         }}
       >
         {parts.map((part, i) => {
@@ -156,9 +167,23 @@ export function RubyText({
         }
       }}
     >
-      {tokens.map((token) =>
-        token.han ? renderWord(token) : <span key={token.start}>{token.text}</span>,
-      )}
+      {tokens.map((token, i) => {
+        // A button creates a line-break opportunity even before a full stop.
+        // Keep trailing punctuation attached to its word in illustrated readers.
+        if (readingsVisible !== undefined) {
+          const next = tokens[i + 1];
+          const closing = (value: string) => /^[。，！？、；：」”）…]+$/u.test(value);
+          if (token.han && next && !next.han && closing(next.text))
+            return (
+              <span key={token.start} className="word-ending">
+                {renderWord(token)}
+                {next.text}
+              </span>
+            );
+          if (!token.han && tokens[i - 1]?.han && closing(token.text)) return null;
+        }
+        return token.han ? renderWord(token) : <span key={token.start}>{token.text}</span>;
+      })}
     </span>
   );
 }

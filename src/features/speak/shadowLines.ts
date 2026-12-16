@@ -35,14 +35,18 @@ function unique(lines: Example[]): Example[] {
 }
 
 export function shadowGroups(course: Course, lang: LessonLang, track: LearnTrack): ShadowGroup[] {
-  const stories = course.stories
-    .filter((story) => story.lang === lang)
-    .map((story) => ({
+  const stories = course.stories.map((story) => {
+    const native = story.lang === lang;
+    const lines = native
+      ? story.lines
+      : story.lines.map((line) => ({ zh: line.alternate, en: line.en }));
+    return {
       id: `story:${story.id}`,
       title: story.title,
-      zh: story.zh,
-      lines: unique(story.lines.filter(sayable)),
-    }));
+      zh: native ? story.zh : story.alternateTitle,
+      lines: unique(lines.filter(sayable)),
+    };
+  });
   const units = unitsFor(course, track).map((unit) => {
     const lines = unit.lessons
       .filter((lesson) => lesson.lang === lang)

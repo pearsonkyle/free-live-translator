@@ -484,7 +484,7 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
+  width: 70px;
   height: 44px;
 }
 
@@ -990,40 +990,86 @@ h2.prompt-word {
 
 /* Stories */
 
-.story-hero {
-  display: grid;
-  place-items: center;
-  padding: 6px;
-  background: var(--c-paper);
-  border-radius: var(--radius);
+.story-picture {
+  width: clamp(52px, 13vw, 82px);
+  height: auto;
+  flex: none;
+  border-radius: var(--radius-s);
+}
+.story-line > .stack {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.story-line > button {
+  order: 1;
+  margin-inline-start: auto;
+  flex: none;
+}
+.story-bar > .row {
+  width: 100%;
+  justify-content: space-between;
 }
 
+.story-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(304px, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.story-hero img {
+  display: block;
+  margin: auto;
+}
 .story-bar {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px;
   align-items: center;
-  gap: 10px;
+  padding: 10px;
 }
-
-/* Kept in view while reading, where there is room for it. */
-@media (min-width: 600px) {
-  .story-bar {
-    position: sticky;
-    top: 8px;
-    z-index: 2;
-  }
+.story-bar > .pills {
+  width: 100%;
 }
-
-.story-bar .pills {
-  flex: none;
-}
-
 .story-bar > .pill {
-  flex: none;
+  flex: 1;
   min-height: 44px;
   border: var(--bw) solid var(--c-border);
 }
-
+.story-bar .pill {
+  padding-inline: 7px;
+}
+.story-bar > .row {
+  gap: 4px;
+}
+.story-bar .btn {
+  padding-inline: 10px;
+}
+@media (max-width: 720px) {
+  .story-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story-hero img {
+    width: min(100%, 300px);
+  }
+  .story-line {
+    gap: 6px;
+    padding-inline: 0;
+  }
+  .story-lines.panel {
+    padding: 8px;
+  }
+}
+.story-line .ruby-text {
+  line-break: strict;
+  overflow-wrap: normal;
+}
+.story-line .ruby-text.with-readings {
+  line-height: 2.2;
+}
+.story-line .word-ending {
+  display: inline-block;
+  max-width: 100%;
+}
 .story-lines {
   display: grid;
   gap: 4px;
@@ -1039,6 +1085,21 @@ h2.prompt-word {
   line-height: 1.6;
 }
 
+@media (min-width: 800px) {
+  .story-line .hz {
+    font-size: calc(1.8rem * var(--hanzi-scale, 1));
+  }
+  .story-line .ruby-text rt {
+    font-size: 0.6em;
+  }
+  .story-lines .story-line {
+    padding: 16px 8px;
+    gap: 16px;
+  }
+  .story-line .stack {
+    gap: 6px;
+  }
+}
 .story-line.reading {
   background: var(--c-paper);
   box-shadow: inset 4px 0 0 var(--c-accent);

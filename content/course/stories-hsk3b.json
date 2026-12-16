@@ -11,47 +11,69 @@
       "lines": [
         {
           "zh": "小林通常七点就起床。",
-          "en": "Xiao Lin usually gets up at seven."
+          "en": "Xiao Lin usually gets up at seven.",
+          "picture": "闹钟",
+          "alternate": "小林通常七點就起身。"
         },
         {
           "zh": "她一起床就去跑步。",
-          "en": "As soon as she gets up, she goes running."
+          "en": "As soon as she gets up, she goes running.",
+          "picture": "跑",
+          "alternate": "佢一起身就去跑步。"
         },
         {
           "zh": "可是昨天晚上她的手机没电了。",
-          "en": "But last night her phone ran out of battery."
+          "en": "But last night her phone ran out of battery.",
+          "picture": "没电",
+          "alternate": "但係尋晚佢部手機冇電。"
         },
         {
           "zh": "今天早上她醒的时候，已经八点半了！",
-          "en": "When she woke up this morning, it was already half past eight!"
+          "en": "When she woke up this morning, it was already half past eight!",
+          "picture": "钟",
+          "alternate": "今朝佢瞓醒嗰時，已經八點半喇！"
         },
         {
           "zh": "她赶紧出门，可是路上堵车。",
-          "en": "She hurried out, but there was a traffic jam."
+          "en": "She hurried out, but there was a traffic jam.",
+          "picture": "堵车",
+          "alternate": "佢即刻出門口，點知路上塞車。"
         },
         {
           "zh": "她在车上坐了整整一个小时，十点才到公司。",
-          "en": "She sat in the car for a whole hour and didn't get to the office until ten."
+          "en": "She sat in the car for a whole hour and didn't get to the office until ten.",
+          "picture": "车",
+          "alternate": "佢喺車度坐咗成個鐘，十點先返到公司。"
         },
         {
           "zh": "老板问她：“你怎么才来？”",
-          "en": "The boss asked her: \"Why are you only getting here now?\""
+          "en": "Her boss asked, “Why are you so late?”",
+          "picture": "老板",
+          "alternate": "老闆問佢：「你點解而家先嚟？」"
         },
         {
           "zh": "小林说：“对不起，我的手机没电了，路上又堵车。”",
-          "en": "Xiao Lin said: \"Sorry, my phone ran out of battery, and then there was traffic.\""
+          "en": "Xiao Lin said, “Sorry, my phone ran out of battery, and then there was traffic.”",
+          "picture": "对不起",
+          "alternate": "小林話：「唔好意思，我部手機冇電，路上又塞車。」"
         },
         {
           "zh": "老板笑了：“没关系，我也刚到。”",
-          "en": "The boss laughed: \"That's all right, I just got here too.\""
+          "en": "The boss laughed, “That's all right, I just got here too.”",
+          "picture": "笑",
+          "alternate": "老闆笑咗：「唔緊要，我都啱啱到。」"
         },
         {
           "zh": "小林问：“您也堵车了吗？”",
-          "en": "Xiao Lin asked: \"Were you stuck in traffic too?\""
+          "en": "Xiao Lin asked, “Were you stuck in traffic too?”",
+          "picture": "车",
+          "alternate": "小林問：「你都塞車呀？」"
         },
         {
           "zh": "老板说：“不是，我的手机也没电了！”",
-          "en": "The boss said: \"No, my phone ran out of battery too!\""
+          "en": "The boss said, “No, my phone ran out of battery too!”",
+          "picture": "没电",
+          "alternate": "老闆話：「唔係，我部手機都冇電！」"
         }
       ],
       "questions": [
@@ -74,7 +96,8 @@
           ],
           "answer": "His phone ran out of battery too"
         }
-      ]
+      ],
+      "alternateTitle": "遲到"
     },
     {
       "id": "hsk3-rain",
@@ -87,47 +110,69 @@
       "lines": [
         {
           "zh": "小王和朋友们打算星期六去爬山。",
-          "en": "Xiao Wang and his friends plan to go hiking on Saturday."
+          "en": "Xiao Wang and his friends planned to go hiking on Saturday.",
+          "picture": "山",
+          "alternate": "小王同朋友打算星期六去行山。"
         },
         {
           "zh": "可是天气预报说，星期六可能下雨。",
-          "en": "But the weather forecast says it might rain on Saturday."
+          "en": "But the forecast said it might rain that day.",
+          "picture": "天气",
+          "alternate": "但係天氣預報話星期六可能落雨。"
         },
         {
           "zh": "安娜说：“要是下雨，我就不去了。”",
-          "en": "Anna said: \"If it rains, I'm not going.\""
+          "en": "Anna said, “If it rains, I'm not going.”",
+          "picture": "下雨",
+          "alternate": "安娜話：「如果落雨，我就唔去喇。」"
         },
         {
           "zh": "小王说：“只要不下大雨，我们就去。”",
-          "en": "Xiao Wang said: \"As long as it doesn't pour, we're going.\""
+          "en": "Xiao Wang said, “As long as it doesn't pour, we're going.”",
+          "picture": "雨伞",
+          "alternate": "小王話：「只要唔落大雨，我哋就去。」"
         },
         {
           "zh": "星期六早上，下起了小雨。",
-          "en": "On Saturday morning it started to drizzle."
+          "en": "On Saturday morning it started to drizzle.",
+          "picture": "雨",
+          "alternate": "星期六朝早，開始落毛毛雨。"
         },
         {
           "zh": "安娜给小王打电话：“我们取消吧？”",
-          "en": "Anna called Xiao Wang: \"Shall we cancel?\""
+          "en": "Anna called Xiao Wang, “Shall we cancel?”",
+          "picture": "打电话",
+          "alternate": "安娜打畀小王：「不如取消啦？」"
         },
         {
           "zh": "小王说：“别取消！反正我们有伞。”",
-          "en": "Xiao Wang said: \"Don't cancel! We've got umbrellas anyway.\""
+          "en": "Xiao Wang said, “Don't cancel! We've got umbrellas anyway.”",
+          "picture": "雨伞",
+          "alternate": "小王話：「唔好取消！橫掂我哋有遮。」"
         },
         {
           "zh": "马克说：“我恐怕不能去了，我感冒了。”",
-          "en": "Mark said: \"I'm afraid I can't come, I've caught a cold.\""
+          "en": "Mark said, “I’m afraid I can’t come. I’ve caught a cold.”",
+          "picture": "药",
+          "alternate": "馬克話：「我恐怕去唔到喇，我感冒呀。」"
         },
         {
           "zh": "最后，只有小王和安娜去了。",
-          "en": "In the end, only Xiao Wang and Anna went."
+          "en": "In the end, only Xiao Wang and Anna went.",
+          "picture": "山",
+          "alternate": "最後，得小王同安娜去咗。"
         },
         {
           "zh": "他们一到山上，雨就停了，太阳也出来了。",
-          "en": "As soon as they got up the mountain, the rain stopped and the sun came out."
+          "en": "As soon as they got up the mountain, the rain stopped and the sun came out.",
+          "picture": "太阳",
+          "alternate": "佢哋一上到山，雨就停咗，太陽都出埋嚟。"
         },
         {
           "zh": "安娜笑着说：“只有坚持的人，才能看到这么漂亮的山！”",
-          "en": "Anna said with a smile: \"Only people who keep going get to see a mountain this beautiful!\""
+          "en": "Anna said with a smile, “Only people who keep going get to see a mountain this beautiful!”",
+          "picture": "山",
+          "alternate": "安娜笑住話：「要堅持先至睇到咁靚嘅山景！」"
         }
       ],
       "questions": [
@@ -146,7 +191,8 @@
           "choices": ["The rain stopped", "It rained harder", "They went straight home"],
           "answer": "The rain stopped"
         }
-      ]
+      ],
+      "alternateTitle": "落雨都去行山"
     },
     {
       "id": "hsk3-busy",
@@ -159,43 +205,63 @@
       "lines": [
         {
           "zh": "这个星期大卫特别忙。",
-          "en": "David was especially busy this week."
+          "en": "David was especially busy this week.",
+          "picture": "忙",
+          "alternate": "大衛今個星期特別忙。"
         },
         {
           "zh": "除了开会以外，他还要写报告、回邮件。",
-          "en": "Besides meetings, he also had to write reports and answer emails."
+          "en": "Besides meetings, he also had to write reports and answer emails.",
+          "picture": "开会",
+          "alternate": "除咗開會，佢仲要寫報告、覆電郵。"
         },
         {
           "zh": "他晚上也在公司加班，有时候连饭都没时间吃。",
-          "en": "He worked late at the office in the evenings too, and sometimes he didn't even have time to eat."
+          "en": "He worked late at the office in the evenings too, and sometimes he didn't even have time to eat.",
+          "picture": "办公室",
+          "alternate": "佢夜晚都喺公司加班，有時連飯都冇時間食。"
         },
         {
           "zh": "星期五，同事小李问他：“周末我们去看足球比赛，你去吗？”",
-          "en": "On Friday his colleague Xiao Li asked him: \"We're going to a football match at the weekend. Are you coming?\""
+          "en": "On Friday his colleague Xiao Li asked him, “We're going to a football match at the weekend. Are you coming?”",
+          "picture": "足球",
+          "alternate": "星期五，同事小李問佢：「週末我哋去睇波，你去唔去？」"
         },
         {
           "zh": "大卫说：“除了星期天以外，别的时间我都要工作。”",
-          "en": "David said: \"Except for Sunday, I have to work the whole time.\""
+          "en": "David said, “I have to work every day except Sunday.”",
+          "picture": "日历",
+          "alternate": "大衛話：「除咗星期日，我其他時間都要返工。」"
         },
         {
           "zh": "小李说：“那我们星期天去吧！比赛以后，我们去吃牛肉面。”",
-          "en": "Xiao Li said: \"Then let's go on Sunday! After the match we'll go for beef noodles.\""
+          "en": "Xiao Li said, “Then let's go on Sunday! After the match we'll go for beef noodles.”",
+          "picture": "牛肉面",
+          "alternate": "小李話：「咁我哋星期日去啦！睇完波去食牛肉麵。」"
         },
         {
           "zh": "星期天的比赛特别好看，大卫也成了球迷。",
-          "en": "Sunday's match was really exciting, and David became a fan too."
+          "en": "Sunday's match was really exciting, and David became a fan too.",
+          "picture": "足球",
+          "alternate": "星期日場波特別好睇，大衛都變咗球迷。"
         },
         {
           "zh": "然后他们去吃牛肉面，大卫连汤都喝完了。",
-          "en": "Then they went for beef noodles, and David even finished the soup."
+          "en": "Then they went for beef noodles, and David even finished the soup.",
+          "picture": "汤",
+          "alternate": "之後佢哋去食牛肉麵，大衛連湯都飲晒。"
         },
         {
           "zh": "大卫说：“这是我这个星期吃得最香的一顿饭！”",
-          "en": "David said: \"That's the meal I've enjoyed most all week!\""
+          "en": "David said, “That's the meal I've enjoyed most all week!”",
+          "picture": "饭",
+          "alternate": "大衛話：「呢餐係我今個星期食得最滋味嘅一餐！」"
         },
         {
           "zh": "小李笑了：“那下个周末除了看比赛以外，我们还去看京剧吧！”",
-          "en": "Xiao Li laughed: \"Then next weekend, besides a match, let's see some Peking opera too!\""
+          "en": "Xiao Li laughed. “Next weekend, let’s see some Peking opera as well as a match!”",
+          "picture": "京剧",
+          "alternate": "小李笑咗：「咁下個週末除咗睇波，我哋仲去睇京劇啦！」"
         }
       ],
       "questions": [
@@ -214,7 +280,8 @@
           "choices": ["Beef noodles", "Dumplings", "Rice and soup"],
           "answer": "Beef noodles"
         }
-      ]
+      ],
+      "alternateTitle": "忙碌嘅一個星期"
     },
     {
       "id": "hsk3-phone",
@@ -227,47 +294,69 @@
       "lines": [
         {
           "zh": "玛丽的手机太旧了，用起来特别慢。",
-          "en": "Mary's phone was too old and really slow to use."
+          "en": "Mary's phone was too old and really slow to use.",
+          "picture": "手机",
+          "alternate": "瑪麗部手機太舊，用起上嚟特別慢。"
         },
         {
           "zh": "她问同事小张：“你能给我推荐一个手机吗？”",
-          "en": "She asked her colleague Xiao Zhang: \"Can you recommend a phone?\""
+          "en": "She asked her colleague Xiao Zhang, “Can you recommend a phone?”",
+          "picture": "同事",
+          "alternate": "佢問同事小張：「你可唔可以介紹部手機畀我？」"
         },
         {
           "zh": "小张说：“我推荐这个牌子。它不但价格便宜，而且功能很多。”",
-          "en": "Xiao Zhang said: \"I recommend this brand. It's not only cheap but has lots of features too.\""
+          "en": "Xiao Zhang said, “I recommend this brand. It's not only cheap but has lots of features too.”",
+          "picture": "手机",
+          "alternate": "小張話：「我推薦呢個牌子。唔單止平，功能仲好多。」"
         },
         {
           "zh": "“另外，它拍的照片也很好看。”",
-          "en": "\"Also, the photos it takes are good.\""
+          "en": "\"Also, the photos it takes are good.\"",
+          "picture": "照片",
+          "alternate": "「另外，影相都好靚。」"
         },
         {
           "zh": "周末，玛丽去了商店。",
-          "en": "At the weekend, Mary went to the shop."
+          "en": "At the weekend, Mary went to the shop.",
+          "picture": "商店",
+          "alternate": "週末，瑪麗去咗間舖頭。"
         },
         {
           "zh": "服务员给她介绍了另外一个手机：“这个拍的照片更好看！”",
-          "en": "The assistant showed her another phone: \"This one takes even better photos!\""
+          "en": "The assistant showed her another phone, “This one takes even better photos!”",
+          "picture": "相机",
+          "alternate": "店員介紹咗另一部手機畀佢：「呢部影相仲靚！」"
         },
         {
           "zh": "玛丽问：“它有什么缺点？”",
-          "en": "Mary asked: \"What are its weak points?\""
+          "en": "Mary asked, “What are the drawbacks?”",
+          "picture": "说",
+          "alternate": "瑪麗問：「有咩缺點呀？」"
         },
         {
           "zh": "服务员说：“没有缺点！可是价格有点儿高。”",
-          "en": "The assistant said: \"It has none! But the price is a bit high.\""
+          "en": "The assistant said, “It has none! But the price is a bit high.”",
+          "picture": "钱",
+          "alternate": "店員話：「冇缺點！不過貴咗少少。」"
         },
         {
           "zh": "最后，玛丽还是买了小张推荐的手机。",
-          "en": "In the end, Mary bought the phone Xiao Zhang recommended after all."
+          "en": "In the end, Mary bought the phone Xiao Zhang recommended after all.",
+          "picture": "手机",
+          "alternate": "最後，瑪麗都係買咗小張推薦嗰部手機。"
         },
         {
           "zh": "星期一，她对小张说：“谢谢你！这个手机真不错。”",
-          "en": "On Monday she said to Xiao Zhang: \"Thank you! This phone is really good.\""
+          "en": "On Monday she said to Xiao Zhang, “Thank you! This phone is really good.”",
+          "picture": "谢谢",
+          "alternate": "星期一，佢同小張講：「多謝你！呢部手機真係幾好。」"
         },
         {
           "zh": "小张笑着说：“不客气！我就在这家公司工作。”",
-          "en": "Xiao Zhang smiled: \"You're welcome! I work for that company, you know.\""
+          "en": "Xiao Zhang smiled. “You’re welcome! I actually work for that company.”",
+          "picture": "公司",
+          "alternate": "小張笑住話：「唔使客氣！我就喺呢間公司做嘢。」"
         }
       ],
       "questions": [
@@ -290,7 +379,8 @@
           ],
           "answer": "At the company that makes Mary's new phone"
         }
-      ]
+      ],
+      "alternateTitle": "買新手機"
     },
     {
       "id": "hsk3-market",
@@ -303,47 +393,69 @@
       "lines": [
         {
           "zh": "星期天早上，小明想在家好好休息休息。",
-          "en": "On Sunday morning, Xiao Ming wanted a good rest at home."
+          "en": "On Sunday morning, Xiao Ming wanted a good rest at home.",
+          "picture": "睡觉",
+          "alternate": "星期日朝早，小明想喺屋企好好休息吓。"
         },
         {
           "zh": "可是奶奶说：“别躺着了，跟我去市场逛逛吧！”",
-          "en": "But Grandma said: \"Stop lying around, come to the market with me!\""
+          "en": "But Grandma said, “Stop lying around, come to the market with me!”",
+          "picture": "买",
+          "alternate": "但係嫲嫲話：「唔好再瞓喺度喇，陪我去行吓街市啦！」"
         },
         {
           "zh": "奶奶天天都去市场买菜。",
-          "en": "Grandma goes to the market for groceries every day."
+          "en": "Grandma goes to the market for groceries every day.",
+          "picture": "菜",
+          "alternate": "嫲嫲日日都去街市買餸。"
         },
         {
           "zh": "市场里人很多，热热闹闹的。",
-          "en": "The market was crowded and full of life."
+          "en": "The market was crowded and full of life.",
+          "picture": "人",
+          "alternate": "街市好多人，好熱鬧。"
         },
         {
           "zh": "奶奶看看白菜，又尝尝水果，慢慢地挑。",
-          "en": "Grandma looked at the cabbages, tasted some fruit, and took her time choosing."
+          "en": "Grandma looked at the cabbages, tasted some fruit, and took her time choosing.",
+          "picture": "菜",
+          "alternate": "嫲嫲睇吓白菜，又試吓啲生果，慢慢揀。"
         },
         {
           "zh": "卖菜的人个个都认识奶奶。",
-          "en": "Every one of the stallholders knew Grandma."
+          "en": "Every one of the stallholders knew Grandma.",
+          "picture": "说",
+          "alternate": "賣菜嘅人個個都識嫲嫲。"
         },
         {
           "zh": "一个人说：“奶奶，今天的香蕉特别新鲜，您尝尝！”",
-          "en": "One of them said: \"Grandma, the bananas are really fresh today, have a taste!\""
+          "en": "One vendor said, “The bananas are especially fresh today. Try one, Grandma!”",
+          "picture": "香蕉",
+          "alternate": "有個人話：「婆婆，今日啲香蕉特別新鮮，試吓啦！」"
         },
         {
           "zh": "奶奶想了想，买了两斤香蕉。",
-          "en": "Grandma thought for a moment and bought two jin of bananas."
+          "en": "Grandma thought it over and bought two jin of bananas (one kilogram).",
+          "picture": "香蕉",
+          "alternate": "嫲嫲諗咗諗，買咗兩斤香蕉。"
         },
         {
           "zh": "回家的路上，小明问：“奶奶，您为什么天天来市场？”",
-          "en": "On the way home, Xiao Ming asked: \"Grandma, why do you come to the market every day?\""
+          "en": "On the way home, Xiao Ming asked, “Grandma, why do you come to the market every day?”",
+          "picture": "走",
+          "alternate": "返屋企途中，小明問：「嫲嫲，你點解日日都嚟街市嘅？」"
         },
         {
           "zh": "奶奶笑着说：“在这儿走走、聊聊天，比在家躺着舒服多了！”",
-          "en": "Grandma smiled: \"Walking around and chatting here is much nicer than lying at home!\""
+          "en": "Grandma smiled, “Walking around and chatting here is much nicer than lying at home!”",
+          "picture": "笑",
+          "alternate": "嫲嫲笑住話：「喺度行吓、傾吓偈，舒服過喺屋企瞓喺度好多！」"
         },
         {
           "zh": "小明想了想，说：“明天我也跟您来。”",
-          "en": "Xiao Ming thought for a moment and said: \"I'll come with you tomorrow too.\""
+          "en": "Xiao Ming thought for a moment and said, “I'll come with you tomorrow too.”",
+          "picture": "高兴",
+          "alternate": "小明諗咗諗，話：「聽日我都跟你嚟。」"
         }
       ],
       "questions": [
@@ -366,7 +478,8 @@
           ],
           "answer": "Walking and chatting there is nicer than lying at home"
         }
-      ]
+      ],
+      "alternateTitle": "陪嫲嫲行街市"
     },
     {
       "id": "hsk3-next-year",
@@ -379,47 +492,69 @@
       "lines": [
         {
           "zh": "年底了，大卫和朋友们一起吃饭，庆祝新年。",
-          "en": "It was the end of the year, and David and his friends had dinner together to celebrate the New Year."
+          "en": "It was the end of the year, and David and his friends had dinner together to celebrate the New Year.",
+          "picture": "饭",
+          "alternate": "年尾喇，大衛同朋友一齊食飯慶祝新年。"
         },
         {
           "zh": "安娜问：“你们明年有什么打算？”",
-          "en": "Anna asked: \"What are your plans for next year?\""
+          "en": "Anna asked, “What are your plans for next year?”",
+          "picture": "日历",
+          "alternate": "安娜問：「你哋出年有咩打算？」"
         },
         {
           "zh": "马克说：“我决定换个工作。我觉得现在的工作压力太大了。”",
-          "en": "Mark said: \"I've decided to change jobs. I think there's too much pressure in my job now.\""
+          "en": "Mark said, “I've decided to change jobs. I think there's too much pressure in my job now.”",
+          "picture": "工作",
+          "alternate": "馬克話：「我決定轉工。我覺得而家份工壓力太大。」"
         },
         {
           "zh": "安娜说：“我希望明年能去中国，看看长城。”",
-          "en": "Anna said: \"I hope I can go to China next year and see the Great Wall.\""
+          "en": "Anna said, “I hope I can go to China next year and see the Great Wall.”",
+          "picture": "长城",
+          "alternate": "安娜話：「我希望出年可以去中國睇吓長城。」"
         },
         {
           "zh": "小林说：“我打算每个月存一些钱，年底去旅行。”",
-          "en": "Xiao Lin said: \"I plan to save some money every month and go travelling at the end of the year.\""
+          "en": "Xiao Lin said, “I plan to save some money every month and go travelling at the end of the year.”",
+          "picture": "钱",
+          "alternate": "小林話：「我打算每個月儲啲錢，年尾去旅行。」"
         },
         {
           "zh": "大家都问大卫：“你呢？”",
-          "en": "Everyone asked David: \"What about you?\""
+          "en": "Everyone asked David, “What about you?”",
+          "picture": "朋友",
+          "alternate": "大家都問大衛：「你呢？」"
         },
         {
           "zh": "大卫笑着说：“我的目标是继续学汉语。”",
-          "en": "David smiled: \"My goal is to keep learning Chinese.\""
+          "en": "David smiled, “My goal is to keep learning Chinese.”",
+          "picture": "学习",
+          "alternate": "大衛笑住話：「我嘅目標係繼續學中文。」"
         },
         {
           "zh": "“今天我刚收到HSK三级的成绩，我通过了！”",
-          "en": "\"I got my HSK 3 results just today, and I passed!\""
+          "en": "\"I got my HSK 3 results just today, and I passed!\"",
+          "picture": "书",
+          "alternate": "「今日我啱啱收到HSK三級嘅成績，我合格喇！」"
         },
         {
           "zh": "朋友们都高高兴兴地说：“太好了！为你干杯！”",
-          "en": "His friends all said happily: \"That's great! Here's to you!\""
+          "en": "His friends all said happily, “That's great! Here's to you!”",
+          "picture": "高兴",
+          "alternate": "朋友個個都好開心噉話：「太好喇！為你乾杯！」"
         },
         {
           "zh": "安娜说：“我认为你明年肯定会说得更好。”",
-          "en": "Anna said: \"I think you'll definitely speak even better next year.\""
+          "en": "Anna said, “I’m sure your Chinese will be even better next year.”",
+          "picture": "笑",
+          "alternate": "安娜話：「我覺得你出年一定會講得更加好。」"
         },
         {
           "zh": "大卫说：“谢谢！祝大家新年快乐，愿望都能实现！”",
-          "en": "David said: \"Thanks! Happy New Year, everyone, and may all your wishes come true!\""
+          "en": "David said, “Thanks! Happy New Year, everyone, and may all your wishes come true!”",
+          "picture": "春节",
+          "alternate": "大衛話：「多謝！祝大家新年快樂，心想事成！」"
         }
       ],
       "questions": [
@@ -438,7 +573,8 @@
           "choices": ["He passed HSK 3", "He got a new job", "He's moving to China"],
           "answer": "He passed HSK 3"
         }
-      ]
+      ],
+      "alternateTitle": "出年嘅打算"
     }
   ]
 }

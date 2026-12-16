@@ -1,5 +1,4 @@
-import type { Beat, Hair, Look, Speaker } from '../../../content/clips';
-import { HAIR } from '../../../content/clips';
+import type { Beat } from '../../../content/clips';
 import { speechChars } from '../../../engines/align/align';
 import type { WaveSyllable } from '../../talk/waveLine';
 
@@ -42,33 +41,4 @@ export function beatSyllable(zh: string, beat: Beat | undefined): number {
   }
   const at = zh.indexOf(beat.word);
   return at < 0 ? -1 : speechChars(zh.slice(0, at)).length;
-}
-
-/** A small, repeatable number from a speaker's id. */
-function hash(text: string): number {
-  let value = 2166136261;
-  for (const char of text) {
-    value ^= char.codePointAt(0) ?? 0;
-    value = Math.imul(value, 16777619);
-  }
-  return value >>> 0;
-}
-
-export type FullLook = { [K in keyof Look]-?: NonNullable<Look[K]> };
-
-/** Hair a speaker gets by default: not caps or none, which are kept for when a clip asks. */
-const EVERYDAY_HAIR: readonly Hair[] = HAIR.filter((one) => one !== 'cap' && one !== 'none');
-
-/** How a speaker looks: what their clip says, and the rest picked from their id. */
-export function lookOf(speaker: Pick<Speaker, 'id' | 'look'>, index: number): FullLook {
-  const seed = hash(speaker.id);
-  const given = speaker.look ?? {};
-  return {
-    hair: given.hair ?? EVERYDAY_HAIR[seed % EVERYDAY_HAIR.length] ?? 'short',
-    skin: given.skin ?? 1 + ((seed >>> 4) % 4),
-    // Neighbours wear different colours, so that speakers are easy to tell apart.
-    top: given.top ?? 1 + ((index * 2 + (seed >>> 8)) % 6),
-    age: given.age ?? 'adult',
-    glasses: given.glasses ?? (seed >>> 12) % 5 === 0,
-  };
 }

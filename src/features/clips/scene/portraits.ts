@@ -1,4 +1,3 @@
-import type { Speaker } from '../../../content/clips';
 /** Hand registered drawing coordinates in each original cel. */
 type Eye = [x: number, y: number, width: number, height: number, angle: number];
 export interface Actor {
@@ -416,6 +415,3 @@ const portraits: Portrait[] = [
   },
 ];
 export const cast = new Map(portraits.map((actor) => [actor.id, actor]));
-export function hasPortraits(speakers: readonly Speaker[]): boolean {
-  return speakers.length > 0 && speakers.every((person) => cast.has(person.id));
-}

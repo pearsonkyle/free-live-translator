@@ -11,43 +11,63 @@
       "lines": [
         {
           "zh": "安娜很喜欢旅游。",
-          "en": "Anna loves travelling."
+          "en": "Anna loves travelling.",
+          "picture": "相机",
+          "alternate": "安娜好鍾意去旅行。"
         },
         {
           "zh": "她去过很多地方，但她没去过长城。",
-          "en": "She has been to lots of places, but she has never been to the Great Wall."
+          "en": "She has been to lots of places, but she has never been to the Great Wall.",
+          "picture": "长城",
+          "alternate": "佢去過好多地方，但係未去過長城。"
         },
         {
           "zh": "小明说：“我去过三次长城，长城很有意思。”",
-          "en": "Xiaoming says: \"I've been to the Great Wall three times. It's really interesting.\""
+          "en": "Xiaoming says, “I've been to the Great Wall three times. It's really interesting.”",
+          "picture": "山",
+          "alternate": "小明話：「我去過三次長城，長城好有趣。」"
         },
         {
           "zh": "“这个星期六我们一起去吧！”",
-          "en": "\"Let's go together this Saturday!\""
+          "en": "\"Let's go together this Saturday!\"",
+          "picture": "朋友",
+          "alternate": "「今個星期六我哋一齊去啦！」"
         },
         {
           "zh": "星期六早上，他们坐车去长城。",
-          "en": "On Saturday morning they go to the Great Wall by car."
+          "en": "On Saturday morning they go to the Great Wall by car.",
+          "picture": "车",
+          "alternate": "星期六朝早，佢哋搭車去長城。"
         },
         {
           "zh": "长城上有很多游客。",
-          "en": "There are lots of tourists on the Great Wall."
+          "en": "There are lots of tourists on the Great Wall.",
+          "picture": "长城",
+          "alternate": "長城上面有好多遊客。"
         },
         {
           "zh": "安娜在长城上照相。",
-          "en": "Anna takes photos on the Wall."
+          "en": "Anna takes photos on the Wall.",
+          "picture": "相机",
+          "alternate": "安娜喺長城影相。"
         },
         {
           "zh": "她说：“爬长城很累，也很有意思！”",
-          "en": "She says: \"Climbing the Great Wall is tiring, and it's great fun too!\""
+          "en": "“Climbing the Great Wall is exhausting,” she says, “but it’s fun too!”",
+          "picture": "山",
+          "alternate": "佢話：「行長城好攰，不過都好好玩！」"
         },
         {
           "zh": "小明笑了：“这是我第四次来长城。”",
-          "en": "Xiaoming laughs: \"This is my fourth time at the Great Wall.\""
+          "en": "Xiaoming laughs, “This is my fourth time at the Great Wall.”",
+          "picture": "笑",
+          "alternate": "小明笑住話：「呢次係我第四次嚟長城。」"
         },
         {
           "zh": "安娜说：“以后有机会，我还想再来！”",
-          "en": "Anna says: \"If I get the chance, I want to come again!\""
+          "en": "Anna says, “If I get the chance, I want to come again!”",
+          "picture": "长城",
+          "alternate": "安娜話：「第時有機會，我仲想再嚟！」"
         }
       ],
       "questions": [
@@ -61,7 +81,8 @@
           "choices": ["Tiring but fun", "Boring", "Too far"],
           "answer": "Tiring but fun"
         }
-      ]
+      ],
+      "alternateTitle": "長城"
     },
     {
       "id": "hsk2-flats",
@@ -74,47 +95,69 @@
       "lines": [
         {
           "zh": "大卫要找新房子。",
-          "en": "David is looking for a new flat."
+          "en": "David is looking for a new flat.",
+          "picture": "房子",
+          "alternate": "大衛想搵間新屋。"
         },
         {
           "zh": "他看了两个房子。",
-          "en": "He looked at two flats."
+          "en": "He looks at two flats.",
+          "picture": "房间",
+          "alternate": "佢睇咗兩間屋。"
         },
         {
           "zh": "第一个房子很大，也很便宜。",
-          "en": "The first flat is big, and cheap too."
+          "en": "The first flat is spacious and inexpensive.",
+          "picture": "大",
+          "alternate": "第一間屋又大又平。"
         },
         {
           "zh": "可是那儿离公司很远。",
-          "en": "But it's far from his office."
+          "en": "But it's far from his office.",
+          "picture": "办公室",
+          "alternate": "不過嗰度離公司好遠。"
         },
         {
           "zh": "第二个房子没有第一个那么大。",
-          "en": "The second flat isn't as big as the first."
+          "en": "The second flat isn't as big as the first.",
+          "picture": "小",
+          "alternate": "第二間屋冇第一間咁大。"
         },
         {
           "zh": "也比第一个贵五百块。",
-          "en": "And it's five hundred yuan more expensive."
+          "en": "It also costs 500 yuan more.",
+          "picture": "钱",
+          "alternate": "仲貴五百蚊。"
         },
         {
           "zh": "可是第二个房子离公司很近。",
-          "en": "But the second flat is close to his office."
+          "en": "But the second flat is close to his office.",
+          "picture": "公司",
+          "alternate": "不過第二間屋好近公司。"
         },
         {
           "zh": "那儿也比第一个安静。",
-          "en": "And it's quieter than the first one."
+          "en": "And it's quieter than the first one.",
+          "picture": "床",
+          "alternate": "嗰度亦都靜過第一間。"
         },
         {
           "zh": "大卫想：“哪个更好呢？”",
-          "en": "David wonders: \"Which one is better?\""
+          "en": "David wonders, “Which one is better?”",
+          "picture": "房子",
+          "alternate": "大衛諗：「邊間好啲呢？」"
         },
         {
           "zh": "最后，他选了第二个。",
-          "en": "In the end, he chose the second one."
+          "en": "In the end, he chooses the second flat.",
+          "picture": "门",
+          "alternate": "最後佢揀咗第二間。"
         },
         {
           "zh": "他说：“贵一点儿没关系，我早上能多睡一会儿！”",
-          "en": "He says: \"It doesn't matter that it's a bit more expensive. I can sleep a little longer in the morning!\""
+          "en": "He says, “I don’t mind paying a little more. I can sleep in a bit longer!”",
+          "picture": "睡觉",
+          "alternate": "佢話：「貴少少唔緊要，朝早可以瞓耐啲！」"
         }
       ],
       "questions": [
@@ -132,7 +175,8 @@
           ],
           "answer": "The second: it's close to work"
         }
-      ]
+      ],
+      "alternateTitle": "兩間屋"
     },
     {
       "id": "hsk2-snow",
@@ -145,43 +189,63 @@
       "lines": [
         {
           "zh": "小林是南方人。",
-          "en": "Xiaolin is from the south."
+          "en": "Xiaolin is from the south.",
+          "picture": "山",
+          "alternate": "小林係南方人。"
         },
         {
           "zh": "他以前没见过雪。",
-          "en": "He had never seen snow."
+          "en": "He had never seen snow.",
+          "picture": "雪",
+          "alternate": "佢以前未見過雪。"
         },
         {
           "zh": "今年冬天，他来北京工作了。",
-          "en": "This winter he came to Beijing to work."
+          "en": "This winter he came to Beijing to work.",
+          "picture": "公司",
+          "alternate": "今年冬天，佢嚟咗北京做嘢。"
         },
         {
           "zh": "十二月了，天越来越冷。",
-          "en": "It's December now, and it's getting colder and colder."
+          "en": "It's December now, and it's getting colder and colder.",
+          "picture": "冷",
+          "alternate": "十二月喇，天氣越嚟越凍。"
         },
         {
           "zh": "早上气温零下五度。",
-          "en": "In the morning it's minus five."
+          "en": "In the morning, it’s five degrees below zero.",
+          "picture": "冷",
+          "alternate": "朝早氣溫係零下五度。"
         },
         {
           "zh": "同事说：“快下雪了。”",
-          "en": "A colleague says: \"It's going to snow soon.\""
+          "en": "A colleague says, “It's going to snow soon.”",
+          "picture": "同事",
+          "alternate": "同事話：「就嚟落雪喇。」"
         },
         {
           "zh": "晚上，小林看外边：下雪了！",
-          "en": "In the evening Xiaolin looks outside: it's snowing!"
+          "en": "In the evening Xiaolin looks outside: it's snowing!",
+          "picture": "雪",
+          "alternate": "夜晚，小林望出面，落雪喇！"
         },
         {
           "zh": "他马上出门，在雪里照相。",
-          "en": "He goes straight out and takes photos in the snow."
+          "en": "He goes straight out and takes photos in the snow.",
+          "picture": "相机",
+          "alternate": "佢即刻出門口喺雪地影相。"
         },
         {
           "zh": "他给妈妈打电话：“妈妈，下雪了！北京太漂亮了！”",
-          "en": "He calls his mum: \"Mum, it's snowing! Beijing is so beautiful!\""
+          "en": "He calls his mum, “Mum, it's snowing! Beijing is so beautiful!”",
+          "picture": "打电话",
+          "alternate": "佢打電話畀媽媽：「媽，落雪喇！北京真係好靚！」"
         },
         {
           "zh": "妈妈说：“多穿一点儿衣服，别生病了！”",
-          "en": "His mum says: \"Put on more clothes, don't get ill!\""
+          "en": "His mum says, “Wrap up warm so you don’t get sick!”",
+          "picture": "衣服",
+          "alternate": "媽媽話：「着多啲衫，唔好病呀！」"
         }
       ],
       "questions": [
@@ -199,7 +263,8 @@
           "choices": ["To put on more clothes", "To come home", "To take more photos"],
           "answer": "To put on more clothes"
         }
-      ]
+      ],
+      "alternateTitle": "第一場雪"
     },
     {
       "id": "hsk2-team",
@@ -209,52 +274,79 @@
       "level": 2,
       "picture": "篮球",
       "words": [
-        { "word": "队长", "traditional": "隊長", "pinyin": "dui4 zhang3", "gloss": "team captain" }
+        {
+          "word": "队长",
+          "traditional": "隊長",
+          "pinyin": "dui4 zhang3",
+          "gloss": "team captain"
+        }
       ],
       "lines": [
         {
           "zh": "马克个子很高，他很喜欢打篮球。",
-          "en": "Mark is tall, and he loves playing basketball."
+          "en": "Mark is tall, and he loves playing basketball.",
+          "picture": "篮球",
+          "alternate": "馬克好高，好鍾意打籃球。"
         },
         {
           "zh": "可是他打得不太好。",
-          "en": "But he doesn't play very well."
+          "en": "But he doesn't play very well.",
+          "picture": "球",
+          "alternate": "不過佢打得唔係幾好。"
         },
         {
           "zh": "他跑得很慢，也跳得不高。",
-          "en": "He runs slowly, and he doesn't jump high."
+          "en": "He runs slowly and can’t jump very high.",
+          "picture": "跑",
+          "alternate": "佢跑得好慢，又跳得唔高。"
         },
         {
           "zh": "他想参加学校的球队。",
-          "en": "He wants to join the school team."
+          "en": "He wants to join the school team.",
+          "picture": "学校",
+          "alternate": "佢想入校隊。"
         },
         {
           "zh": "队长说：“你个子很高，可是水平一般。”",
-          "en": "The captain says: \"You're tall, but you're only an average player.\""
+          "en": "The captain says, “You're tall, but you're only an average player.”",
+          "picture": "说",
+          "alternate": "隊長話：「你係好高，不過球技就一般。」"
         },
         {
           "zh": "马克每天下课以后去球场练习。",
-          "en": "Every day after class, Mark goes to the court to practise."
+          "en": "Every day after class, Mark goes to the court to practise.",
+          "picture": "篮球",
+          "alternate": "馬克每日放學都去球場練波。"
         },
         {
           "zh": "他练得很努力。",
-          "en": "He trains very hard."
+          "en": "He trains very hard.",
+          "picture": "跑",
+          "alternate": "佢練得好勤力。"
         },
         {
           "zh": "三个月以后，他跑得快了，也打得好多了。",
-          "en": "Three months later he runs faster, and plays much better."
+          "en": "Three months later, he runs faster and plays much better.",
+          "picture": "跑",
+          "alternate": "三個月之後，佢跑快咗，波亦都打得好咗好多。"
         },
         {
           "zh": "这个星期六，他们队有一场比赛。",
-          "en": "This Saturday the team has a match."
+          "en": "This Saturday the team has a match.",
+          "picture": "日历",
+          "alternate": "今個星期六，佢哋隊波有場比賽。"
         },
         {
           "zh": "马克打得非常好，大家都说：“马克，加油！”",
-          "en": "Mark plays really well, and everyone shouts: \"Come on, Mark!\""
+          "en": "Mark plays really well, and everyone shouts, “Come on, Mark!”",
+          "picture": "篮球",
+          "alternate": "馬克打得好好，大家都嗌：「馬克，加油！」"
         },
         {
           "zh": "他们赢了！",
-          "en": "They win!"
+          "en": "They win!",
+          "picture": "高兴",
+          "alternate": "佢哋贏咗！"
         }
       ],
       "questions": [
@@ -276,7 +368,8 @@
           ],
           "answer": "He practised every day after class"
         }
-      ]
+      ],
+      "alternateTitle": "馬克入球隊"
     },
     {
       "id": "hsk2-doctor",
@@ -289,43 +382,63 @@
       "lines": [
         {
           "zh": "小王今天很不舒服。",
-          "en": "Xiao Wang doesn't feel well today."
+          "en": "Xiao Wang doesn't feel well today.",
+          "picture": "药箱",
+          "alternate": "小王今日好唔舒服。"
         },
         {
           "zh": "他头疼，眼睛也疼。",
-          "en": "His head hurts, and so do his eyes."
+          "en": "His head hurts, and so do his eyes.",
+          "picture": "眼睛",
+          "alternate": "佢頭痛，對眼都痛。"
         },
         {
           "zh": "他去医院看病。",
-          "en": "He goes to the hospital to see a doctor."
+          "en": "He goes to the hospital to see a doctor.",
+          "picture": "医院",
+          "alternate": "佢去醫院睇醫生。"
         },
         {
           "zh": "医生问：“你昨天晚上几点睡觉？”",
-          "en": "The doctor asks: \"What time did you go to bed last night?\""
+          "en": "The doctor asks, “What time did you go to bed last night?”",
+          "picture": "钟",
+          "alternate": "醫生問：「你琴晚幾點瞓呀？」"
         },
         {
           "zh": "小王说：“两点。因为我晚上玩儿手机，所以睡得很晚。”",
-          "en": "Xiao Wang says: \"At two. I was on my phone, so I went to bed very late.\""
+          "en": "Xiao Wang says, “At two. I was on my phone, so I went to bed very late.”",
+          "picture": "手机",
+          "alternate": "小王話：「兩點。我夜晚玩手機，所以好夜先瞓。」"
         },
         {
           "zh": "医生给他检查了一下。",
-          "en": "The doctor examines him."
+          "en": "The doctor examines him.",
+          "picture": "医生",
+          "alternate": "醫生幫佢檢查咗一下。"
         },
         {
           "zh": "医生说：“你没病。你应该早一点儿睡觉。”",
-          "en": "The doctor says: \"You're not ill. You should go to bed earlier.\""
+          "en": "The doctor says, “You're not ill. You should go to bed earlier.”",
+          "picture": "床",
+          "alternate": "醫生話：「你冇病。你應該早啲瞓。」"
         },
         {
           "zh": "“晚上最好别玩儿手机。”",
-          "en": "\"And you'd better not use your phone at night.\""
+          "en": "\"And you'd better not use your phone at night.\"",
+          "picture": "晚上",
+          "alternate": "「夜晚最好唔好玩手機。」"
         },
         {
           "zh": "小王说：“好的，我不玩儿了。”",
-          "en": "Xiao Wang says: \"OK, I'll stop.\""
+          "en": "Xiao Wang says, “OK, I'll stop.”",
+          "picture": "说",
+          "alternate": "小王話：「好，我唔玩喇。」"
         },
         {
           "zh": "可是那天晚上，他又玩儿到一点。",
-          "en": "But that night, he was on his phone until one again."
+          "en": "But that night he’s back on his phone until one in the morning.",
+          "picture": "手机",
+          "alternate": "點知嗰晚佢又玩到一點。"
         }
       ],
       "questions": [
@@ -344,7 +457,8 @@
           "choices": ["No, he stays up late again", "Yes, he sleeps at ten", "He doesn't say"],
           "answer": "No, he stays up late again"
         }
-      ]
+      ],
+      "alternateTitle": "點解會頭痛？"
     },
     {
       "id": "hsk2-coat",
@@ -357,43 +471,63 @@
       "lines": [
         {
           "zh": "冬天快到了，安娜想买一件大衣。",
-          "en": "Winter is nearly here, and Anna wants to buy a coat."
+          "en": "Winter is nearly here, and Anna wants to buy a coat.",
+          "picture": "大衣",
+          "alternate": "就嚟到冬天，安娜想買件大褸。"
         },
         {
           "zh": "她和小红一起去商店。",
-          "en": "She goes to the shops with Xiaohong."
+          "en": "She goes to the shops with Xiaohong.",
+          "picture": "商店",
+          "alternate": "佢同小紅一齊去行舖頭。"
         },
         {
           "zh": "安娜很喜欢一件红色的大衣。",
-          "en": "Anna really likes a red coat."
+          "en": "Anna really likes a red coat.",
+          "picture": "大衣",
+          "alternate": "安娜好鍾意一件紅色大褸。"
         },
         {
           "zh": "她试了一下，有点儿大。",
-          "en": "She tries it on. It's a bit big."
+          "en": "She tries it on. It's a bit big.",
+          "picture": "大",
+          "alternate": "佢試咗吓，大咗少少。"
         },
         {
           "zh": "服务员说：“这件小一点儿，你试试。”",
-          "en": "The assistant says: \"This one is a bit smaller. Try it.\""
+          "en": "The assistant says, “This one is a bit smaller. Try it.”",
+          "picture": "小",
+          "alternate": "店員話：「呢件細啲，你試吓。」"
         },
         {
           "zh": "这件很合适，可是有点儿贵。",
-          "en": "This one fits well, but it's a bit expensive."
+          "en": "This one fits well, but it's a bit expensive.",
+          "picture": "钱",
+          "alternate": "呢件好啱身，不過貴咗少少。"
         },
         {
           "zh": "小红说：“便宜一点儿吧！”",
-          "en": "Xiaohong says: \"Make it a bit cheaper!\""
+          "en": "Xiaohong asks, “Could you lower the price a little?”",
+          "picture": "说",
+          "alternate": "小紅話：「平啲啦！」"
         },
         {
           "zh": "服务员说：“好吧，一共九百块。”",
-          "en": "The assistant says: \"All right, nine hundred yuan altogether.\""
+          "en": "The assistant says, “All right, nine hundred yuan altogether.”",
+          "picture": "钱",
+          "alternate": "店員話：「好啦，總共九百蚊。」"
         },
         {
           "zh": "安娜很满意，她用信用卡买了大衣。",
-          "en": "Anna is pleased, and she pays for the coat by credit card."
+          "en": "Anna is pleased, and she pays for the coat by credit card.",
+          "picture": "信用卡",
+          "alternate": "安娜好滿意，碌信用卡買咗件大褸。"
         },
         {
           "zh": "她还给妈妈买了一条黑色的裙子。",
-          "en": "She also buys a black skirt for her mother."
+          "en": "She also buys a black skirt for her mother.",
+          "picture": "裙子",
+          "alternate": "佢仲買咗條黑色裙畀媽媽。"
         }
       ],
       "questions": [
@@ -412,7 +546,8 @@
           "choices": ["A black skirt", "A red coat", "A pair of shoes"],
           "answer": "A black skirt"
         }
-      ]
+      ],
+      "alternateTitle": "買件大褸過冬"
     },
     {
       "id": "hsk2-metro",
@@ -425,43 +560,63 @@
       "lines": [
         {
           "zh": "马克第一次坐北京的地铁。",
-          "en": "Mark is taking the Beijing metro for the first time."
+          "en": "Mark is taking the Beijing metro for the first time.",
+          "picture": "地铁",
+          "alternate": "馬克第一次搭北京地鐵。"
         },
         {
           "zh": "地铁站里人很多，大家都在排队。",
-          "en": "The station is crowded, and everyone is queueing."
+          "en": "The station is crowded, and everyone is queueing.",
+          "picture": "人",
+          "alternate": "地鐵站好多人，個個都排緊隊。"
         },
         {
           "zh": "车门开了，人们走出来，马克走进去。",
-          "en": "The doors open, people come out, and Mark goes in."
+          "en": "The doors open. People get off and Mark gets on.",
+          "picture": "门",
+          "alternate": "車門開咗，啲人行出嚟，馬克行入去。"
         },
         {
           "zh": "车上没有座位，他站了半个小时。",
-          "en": "There are no seats, so he stands for half an hour."
+          "en": "There are no seats, so he stands for half an hour.",
+          "picture": "地铁",
+          "alternate": "車上面冇位坐，佢企咗半個鐘。"
         },
         {
           "zh": "他从出口走出来，可是不知道朋友家在哪儿。",
-          "en": "He comes out of the exit, but he doesn't know where his friend lives."
+          "en": "He leaves the station but doesn’t know where his friend’s home is.",
+          "picture": "房子",
+          "alternate": "佢行出個出口，但係唔知朋友屋企喺邊。"
         },
         {
           "zh": "他问路：“请问，学院街怎么走？”",
-          "en": "He asks the way: \"Excuse me, how do I get to Xueyuan Street?\""
+          "en": "He asks the way, “Excuse me, how do I get to Xueyuan Street?”",
+          "picture": "地图",
+          "alternate": "佢問路：「唔該，學院街點行呀？」"
         },
         {
           "zh": "一个老人说：“往前走，过马路，就在对面。”",
-          "en": "An old man says: \"Go straight ahead and cross the road. It's on the other side.\""
+          "en": "An old man says, “Go straight ahead and cross the road. It's on the other side.”",
+          "picture": "走",
+          "alternate": "個伯伯話：「向前行，過埋馬路，就喺對面。」"
         },
         {
           "zh": "马克走过马路，给朋友打电话。",
-          "en": "Mark crosses the road and calls his friend."
+          "en": "Mark crosses the road and calls his friend.",
+          "picture": "打电话",
+          "alternate": "馬克過咗馬路，打電話畀朋友。"
         },
         {
           "zh": "朋友说：“我在楼上，你上来吧！我家在八楼。”",
-          "en": "His friend says: \"I'm upstairs. Come on up! I'm on the eighth floor.\""
+          "en": "His friend says, “I'm upstairs. Come on up! I'm on the eighth floor.”",
+          "picture": "房子",
+          "alternate": "朋友話：「我喺樓上，你上嚟啦！我屋企喺八樓。」"
         },
         {
           "zh": "马克说：“好，我马上上去！”",
-          "en": "Mark says: \"OK, I'm coming up right now!\""
+          "en": "Mark says, “OK, I'm coming up right now!”",
+          "picture": "高兴",
+          "alternate": "馬克話：「好，我即刻上嚟！」"
         }
       ],
       "questions": [
@@ -479,7 +634,8 @@
           ],
           "answer": "The friend is upstairs and Mark is downstairs"
         }
-      ]
+      ],
+      "alternateTitle": "上嚟啦！"
     },
     {
       "id": "hsk2-painter",
@@ -492,43 +648,63 @@
       "lines": [
         {
           "zh": "小红的爷爷今年七十岁了。",
-          "en": "Xiaohong's grandpa is seventy this year."
+          "en": "Xiaohong's grandpa is seventy this year.",
+          "picture": "画",
+          "alternate": "小紅嘅爺爺今年七十歲。"
         },
         {
           "zh": "他从小就喜欢画画儿。",
-          "en": "He has loved painting since he was a little boy."
+          "en": "He has loved painting since he was a little boy.",
+          "picture": "毛笔",
+          "alternate": "佢由細就鍾意畫畫。"
         },
         {
           "zh": "可是他年轻的时候工作很忙，没有时间画。",
-          "en": "But when he was young he was busy with work and had no time to paint."
+          "en": "But when he was young he was busy with work and had no time to paint.",
+          "picture": "忙",
+          "alternate": "不過佢後生嗰陣返工好忙，冇時間畫。"
         },
         {
           "zh": "五年前，他开始学画画儿。",
-          "en": "Five years ago, he started learning to paint."
+          "en": "Five years ago, he started learning to paint.",
+          "picture": "画",
+          "alternate": "五年前，佢開始學畫畫。"
         },
         {
           "zh": "他每天画两个小时。",
-          "en": "He paints for two hours every day."
+          "en": "He paints for two hours every day.",
+          "picture": "时间",
+          "alternate": "佢每日畫兩個鐘。"
         },
         {
           "zh": "他已经画了五年了。",
-          "en": "He has been painting for five years now."
+          "en": "He has been painting for five years now.",
+          "picture": "画",
+          "alternate": "佢已經畫咗五年喇。"
         },
         {
           "zh": "他一直很努力，画得越来越好。",
-          "en": "He has always worked hard, and he paints better and better."
+          "en": "He keeps working hard and his paintings keep getting better.",
+          "picture": "毛笔",
+          "alternate": "佢一路都好努力，越畫越好。"
         },
         {
           "zh": "很多人去看他的画儿。",
-          "en": "Lots of people go to see his paintings."
+          "en": "Lots of people go to see his paintings.",
+          "picture": "看",
+          "alternate": "好多人去睇佢啲畫。"
         },
         {
           "zh": "有人问他：“您画了多长时间了？”",
-          "en": "Someone asks him: \"How long have you been painting?\""
+          "en": "Someone asks him, “How long have you been painting?”",
+          "picture": "说",
+          "alternate": "有人問佢：「你畫咗幾耐喇？」"
         },
         {
           "zh": "爷爷笑着说：“五年。可是我想画画儿，已经想了六十年了！”",
-          "en": "Grandpa smiles and says: \"Five years. But I've wanted to paint for sixty years!\""
+          "en": "Grandpa smiles and says, “Five years. But I've wanted to paint for sixty years!”",
+          "picture": "笑",
+          "alternate": "爺爺笑住話：「五年。不過我想畫畫，已經想咗六十年喇！」"
         }
       ],
       "questions": [
@@ -542,7 +718,8 @@
           "choices": ["He was busy with work", "He didn't like painting", "He had no paper"],
           "answer": "He was busy with work"
         }
-      ]
+      ],
+      "alternateTitle": "爺爺嘅畫"
     },
     {
       "id": "hsk2-old-photo",
@@ -555,43 +732,63 @@
       "lines": [
         {
           "zh": "小明在奶奶家看到一张老照片。",
-          "en": "At his grandma's, Xiaoming finds an old photo."
+          "en": "At his grandma's, Xiaoming finds an old photo.",
+          "picture": "照片",
+          "alternate": "小明喺嫲嫲屋企見到一張舊相。"
         },
         {
           "zh": "照片上有一个小院子，院子里有很多花。",
-          "en": "In the photo there's a little courtyard full of flowers."
+          "en": "In the photo there's a little courtyard full of flowers.",
+          "picture": "花",
+          "alternate": "相入面有個細院，種咗好多花。"
         },
         {
           "zh": "门口停着一辆自行车。",
-          "en": "A bike is parked by the door."
+          "en": "A bike is parked by the door.",
+          "picture": "自行车",
+          "alternate": "門口泊咗架單車。"
         },
         {
           "zh": "一个年轻的女孩儿坐在树下，笑着看书。",
-          "en": "A young girl is sitting under a tree, smiling as she reads."
+          "en": "A young woman sits under a tree, smiling as she reads.",
+          "picture": "书",
+          "alternate": "有個後生女仔坐喺樹下，笑住睇書。"
         },
         {
           "zh": "她穿着一条白色的裙子。",
-          "en": "She's wearing a white dress."
+          "en": "She's wearing a white dress.",
+          "picture": "裙子",
+          "alternate": "佢着住條白裙。"
         },
         {
           "zh": "她身边站着一个男孩儿，手里提着一个包。",
-          "en": "Beside her stands a boy with a bag in his hand."
+          "en": "Beside her stands a boy with a bag in his hand.",
+          "picture": "包",
+          "alternate": "佢隔籬企咗個男仔，手上拎住個袋。"
         },
         {
           "zh": "小明问：“奶奶，这个女孩儿是谁？”",
-          "en": "Xiaoming asks: \"Grandma, who's this girl?\""
+          "en": "Xiaoming asks, “Grandma, who's this girl?”",
+          "picture": "照片",
+          "alternate": "小明問：「嫲嫲，呢個女仔係邊個呀？」"
         },
         {
           "zh": "奶奶笑着说：“是我啊！那个男孩儿是你爷爷。”",
-          "en": "Grandma smiles: \"It's me! And that boy is your grandpa.\""
+          "en": "Grandma smiles, “It's me! And that boy is your grandpa.”",
+          "picture": "笑",
+          "alternate": "嫲嫲笑住話：「係我呀！嗰個男仔就係你爺爺。」"
         },
         {
           "zh": "“那时候我们十八岁。他每天骑着自行车来看我。”",
-          "en": "\"We were eighteen then. He came to see me on his bike every day.\""
+          "en": "\"We were eighteen then. He came to see me on his bike every day.\"",
+          "picture": "自行车",
+          "alternate": "「嗰陣我哋十八歲。佢日日都踩單車嚟探我。」"
         },
         {
           "zh": "小明说：“爷爷那时候真年轻！”",
-          "en": "Xiaoming says: \"Grandpa looked so young then!\""
+          "en": "Xiaoming says, “Grandpa looked so young then!”",
+          "picture": "照片",
+          "alternate": "小明話：「爺爺嗰陣真係好後生！」"
         }
       ],
       "questions": [
@@ -605,7 +802,8 @@
           "choices": ["By bike", "On foot", "By bus"],
           "answer": "By bike"
         }
-      ]
+      ],
+      "alternateTitle": "一張舊相"
     },
     {
       "id": "hsk2-weekend",
@@ -618,43 +816,63 @@
       "lines": [
         {
           "zh": "星期五晚上，小林和朋友们商量周末的计划。",
-          "en": "On Friday evening, Xiaolin and his friends talk over their weekend plans."
+          "en": "On Friday evening, Xiaolin and his friends talk over their weekend plans.",
+          "picture": "朋友",
+          "alternate": "星期五晚，小林同朋友傾週末有咩節目。"
         },
         {
           "zh": "小林说：“咱们去爬山还是去公园？”",
-          "en": "Xiaolin says: \"Shall we go hiking, or to the park?\""
+          "en": "Xiaolin says, “Shall we go hiking, or to the park?”",
+          "picture": "山",
+          "alternate": "小林話：「我哋去行山定去公園呀？」"
         },
         {
           "zh": "玛丽说：“爬山虽然很累，但是很有意思。”",
-          "en": "Mary says: \"Hiking is tiring, but it's fun.\""
+          "en": "Mary says, “Hiking is tiring, but it's fun.”",
+          "picture": "山",
+          "alternate": "瑪麗話：「行山雖然好攰，但係好好玩。」"
         },
         {
           "zh": "大卫说：“山离这儿太远了，不过我也想去。”",
-          "en": "David says: \"The mountain is a long way from here, but I want to go too.\""
+          "en": "David says, “The mountain is a long way from here, but I want to go too.”",
+          "picture": "地图",
+          "alternate": "大衛話：「座山離呢度好遠，不過我都想去。」"
         },
         {
           "zh": "大家都想去爬山。",
-          "en": "Everyone wants to go hiking."
+          "en": "Everyone wants to go hiking.",
+          "picture": "山",
+          "alternate": "個個都想去行山。"
         },
         {
           "zh": "星期六早上，下雨了。",
-          "en": "On Saturday morning, it starts to rain."
+          "en": "On Saturday morning, it starts to rain.",
+          "picture": "下雨",
+          "alternate": "星期六朝早，落雨喇。"
         },
         {
           "zh": "他们不能去爬山了，所以在家里一起做饭。",
-          "en": "They can't go hiking any more, so they cook together at home."
+          "en": "They can't go hiking any more, so they cook together at home.",
+          "picture": "厨房",
+          "alternate": "佢哋去唔到行山，所以留喺屋企一齊煮飯。"
         },
         {
           "zh": "大卫做饭做得很好吃，玛丽开心地唱歌。",
-          "en": "David's cooking is delicious, and Mary sings happily."
+          "en": "David's cooking is delicious, and Mary sings happily.",
+          "picture": "唱歌",
+          "alternate": "大衛煮嘅飯好好食，瑪麗開心噉唱歌。"
         },
         {
           "zh": "虽然没去爬山，但是大家玩儿得很开心。",
-          "en": "They didn't go hiking, but everyone had a great time."
+          "en": "Even though they can’t go hiking, everyone has a great time.",
+          "picture": "高兴",
+          "alternate": "雖然冇去行山，但係大家都玩得好開心。"
         },
         {
           "zh": "小林说：“下个星期，咱们再去爬山吧！”",
-          "en": "Xiaolin says: \"Let's go hiking next week instead!\""
+          "en": "Xiaolin says, “Let's go hiking next week instead!”",
+          "picture": "日历",
+          "alternate": "小林話：「我哋下個禮拜再去行山啦！」"
         }
       ],
       "questions": [
@@ -673,7 +891,8 @@
           "choices": ["Cooked at home together", "Went to the cinema", "Did their homework"],
           "answer": "Cooked at home together"
         }
-      ]
+      ],
+      "alternateTitle": "週末去邊？"
     }
   ]
 }

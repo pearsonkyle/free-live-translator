@@ -171,3 +171,43 @@ function onsetAfter(values: Float32Array, from: number, to: number): number {
 export function syllableSpans(samples: Float32Array, sampleRate: number, count: number): Span[] {
   return spansFromEnvelope(envelope(samples, sampleRate), count);
 }
+
+/** Preserve the quiet attack before a vowel and the release after it. The
+ * transcript offsets are milliseconds in the original recording, before stretch. */
+export function wordWindow(
+  samples: Float32Array,
+  sampleRate: number,
+  range: { first: number; last: number; total: number; starts?: readonly number[] | undefined },
+): Span | null {
+  const { first, last, total, starts } = range;
+  if (first < 0 || last <= first || last > total) return null;
+  const duration = samples.length / sampleRate;
+  const aligned = starts?.length === total ? starts : undefined;
+  const spans = aligned ? null : syllableSpans(samples, sampleRate, total);
+  const onset = (i: number) => {
+    const ms = aligned?.[i];
+    return ms === undefined ? (spans?.[i]?.start ?? duration) : ms / 1000;
+  };
+  const from = onset(first);
+  const until = last === total ? duration : onset(last);
+  // Keep a short lead-in for unvoiced consonants. At a shared boundary,
+  // favour the quietest point near the next attack over its loud vowel.
+  const lead =
+    first === 0 ? 0 : Math.max(0, from - Math.min(0.085, (from - onset(first - 1)) * 0.32));
+  let end = until;
+  if (last < total) {
+    const shape = envelope(samples, sampleRate, 0.005);
+    const low = Math.max(onset(last - 1) + 0.085, until - 0.055);
+    const high = Math.min(duration, until + 0.03);
+    let score = Infinity;
+    for (let i = Math.ceil(low / shape.step); i <= Math.floor(high / shape.step); i++) {
+      const at = i * shape.step;
+      const cost = (shape.values[i] ?? 1) + Math.abs(at - until) * 2;
+      if (cost < score) {
+        score = cost;
+        end = at;
+      }
+    }
+  }
+  return { start: lead, end: Math.min(duration, Math.max(end, lead + 0.18)) };
+}

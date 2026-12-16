@@ -1,3 +1,6 @@
+import type { Face } from '../../../content/clips';
+import { MathSpeaker } from './MathSpeaker';
+import { onCamera } from './shotMouth';
 import { StarCatShot } from './StarCatShot';
 import { SCENE_CLIPS } from '../clipData';
 import { CatPanel } from './ProfessorMo';
@@ -121,6 +124,7 @@ export function NumberCheck({ quiz, onAnswer }: { quiz: Quiz; onAnswer: () => vo
 // Each chapter is a single contact sheet. Sample inside the gutters so
 // neighbouring panels never bleed into the frame during a cut.
 function Panel({
+  student = false,
   episode,
   panel,
   mouth,
@@ -130,10 +134,13 @@ function Panel({
   panel: number;
   mouth: Mouth;
   caption: string;
+  student?: boolean;
 }): JSX.Element {
   const maskId = useId();
   if (episode === 'count-01' || isClass(episode))
-    return <CatPanel episode={episode} panel={panel} mouth={mouth} label={caption} />;
+    return (
+      <CatPanel student={student} episode={episode} panel={panel} mouth={mouth} label={caption} />
+    );
   const href = import.meta.env.BASE_URL + 'scenes/' + episode + '.webp';
   // Fit two crops of the painted worlds to the lesson's exact diameter ratio.
   if (episode === 'count-05' && panel === 3)
@@ -277,6 +284,8 @@ function Diagram({ episode, label }: { episode: string; label: string }): JSX.El
 }
 
 export function Manga({
+  speaker,
+  face,
   mouth,
   episode,
   math,
@@ -286,6 +295,8 @@ export function Manga({
   episode: string;
   mouth: Mouth;
   math: Cue | undefined;
+  speaker: string | null;
+  face: Face;
   label: string | undefined;
   playing: boolean;
 }): JSX.Element {
@@ -294,6 +305,13 @@ export function Manga({
   const opening = openings.get(episode);
   const shot = math ? math.shot : opening;
   const caption = math?.label ?? '';
+  const board = !shot && isClass(episode) && !recap;
+  const student = board && speaker === 'lu';
+  const visible = shot
+    ? onCamera(shot, speaker)
+    : speaker === 'mo' && (board || episode === 'count-01');
+  const insetSpeaker = speaker && math && !visible;
+  const moMouth = speaker === 'mo' ? mouth : 'closed';
   const width = Math.max(47, caption.length * 11 + 24);
   return (
     <svg
@@ -314,13 +332,18 @@ export function Manga({
                 <rect x="-1" y="-1" width="177" height="107" fill="white" />
                 <svg width="175" height="105">
                   {inset ? (
-                    <StarCatShot shot={inset} mouth={n === 4 ? mouth : 'closed'} />
+                    <StarCatShot
+                      shot={inset}
+                      speaker={n === 4 ? speaker : null}
+                      face={face}
+                      mouth={n === 4 ? mouth : 'closed'}
+                    />
                   ) : (
                     <Panel
                       episode={episode}
                       panel={n}
                       caption={episode === 'count-01' && n === 1 ? '0' : ''}
-                      mouth={n === 4 ? mouth : 'closed'}
+                      mouth={n === 4 ? moMouth : 'closed'}
                     />
                   )}
                 </svg>
@@ -331,9 +354,15 @@ export function Manga({
       ) : (
         <g key={shot ?? panel} className="manga-panel">
           {shot ? (
-            <StarCatShot shot={shot} mouth={mouth} />
+            <StarCatShot shot={shot} speaker={speaker} face={face} mouth={mouth} />
           ) : (
-            <Panel episode={episode} panel={panel} caption={caption} mouth={mouth} />
+            <Panel
+              student={student}
+              episode={episode}
+              panel={panel}
+              caption={caption}
+              mouth={moMouth}
+            />
           )}
         </g>
       )}
@@ -367,8 +396,18 @@ export function Manga({
       )}
       {recap && shot && (
         <g className="mo-finale">
-          <StarCatShot shot={shot} mouth={mouth} />
+          <StarCatShot shot={shot} speaker={speaker} face={face} mouth={mouth} />
         </g>
+      )}
+      {insetSpeaker && (
+        <MathSpeaker
+          speaker={speaker}
+          face={face}
+          mouth={mouth}
+          x={student ? 277 : episode === 'count-04' && !recap ? 45 : 315}
+          y={student ? 93 : recap ? 168 : episode === 'count-01' && !shot ? 44 : 171}
+          radius={student ? 62 : recap ? 32 : 37}
+        />
       )}
     </svg>
   );

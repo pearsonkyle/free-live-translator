@@ -2,7 +2,7 @@ import { useMemo, type JSX } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
 import { useShellMessages } from '../../app/shellMessages';
-import type { LessonLang, Story } from '../../content/course';
+import type { Story } from '../../content/course';
 import type { ProgressRow } from '../../data/db';
 import { PageHeader } from '../../design/controls';
 import { ChevronIcon } from '../../design/navIcons';
@@ -22,8 +22,8 @@ import { COURSE } from './courseData';
 import { Contents, PathMap } from './CourseMap';
 import { useLearnMessages } from './messages';
 import { Onboarding } from './Onboarding';
-import { WordPicture } from './parts';
-import { learnTrack, useLearnProgress } from './useLearn';
+import { StoryCover } from './StoryCover';
+import { useStoryLanguage, learnTrack, useLearnProgress } from './useLearn';
 import { useTalkMessages } from '../talk/messages';
 import { WaveGlyph } from '../talk/VoiceWave';
 import '../../design/learn.css';
@@ -65,26 +65,20 @@ function TalkCard(): JSX.Element {
   );
 }
 
-function trackLangs(track: LearnTrack): readonly LessonLang[] {
-  if (track === 'both') {
-    return ['zh-Hans', 'zh-HK'];
-  }
-  return track === 'cantonese' ? ['zh-HK'] : ['zh-Hans'];
-}
-
 function StoryRow({ story, done }: { story: Story; done: boolean }): JSX.Element {
+  const language = useStoryLanguage(story.lang);
   const t = useLearnMessages().page;
   return (
     <li>
       <Link className="link-row story-row" to={`/learn/story/${story.id}`}>
         <span className="story-thumb" aria-hidden="true">
-          <WordPicture word={{ word: story.picture, gloss: story.title }} size={40} />
+          <StoryCover story={story} width={70} />
         </span>
         <span className="stack tight">
           <span className="field-label">
             {story.title}{' '}
-            <span className="hz" lang={story.lang}>
-              {story.zh}
+            <span className="hz" lang={language}>
+              {language === story.lang ? story.zh : story.alternateTitle}
             </span>
           </span>
           {/* The level is the heading of the group this row sits in. */}
@@ -185,8 +179,7 @@ function Course(): JSX.Element {
   const progress = useLearnProgress();
   const units = useMemo(() => unitsFor(COURSE, track), [track]);
   const next = progress.ready ? nextLesson(units, progress.done, progress.start) : null;
-  const langs = trackLangs(track);
-  const stories = COURSE.stories.filter((story) => langs.includes(story.lang));
+  const stories = COURSE.stories;
   const groups = storyGroups(stories);
   const tests = units.flatMap((unit) => testsAfter(COURSE, unit.id));
   const started = progress.done.size > 0;

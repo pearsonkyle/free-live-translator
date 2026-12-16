@@ -455,3 +455,16 @@ describe('placement', () => {
     );
   });
 });
+
+it('switches the same illustrated story between languages and remembers reading aids', async () => {
+  const user = userEvent.setup();
+  renderApp('/learn/story/hsk1-saturday');
+  const pinyin = await screen.findByRole('button', { name: 'Pinyin' });
+  await user.click(pinyin);
+  expect(pinyin).toHaveAttribute('aria-pressed', 'false');
+  await user.click(screen.getByRole('button', { name: 'Translations' }));
+  await user.click(screen.getByText('Cantonese'));
+  expect(screen.getByRole('button', { name: 'Jyutping' })).toHaveAttribute('aria-pressed', 'false');
+  expect(screen.getByText('Xiaohong gets up at seven every morning.')).toBeInTheDocument();
+  expect(useSettings.getState().storyTranslations).toBe(true);
+});

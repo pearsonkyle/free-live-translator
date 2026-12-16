@@ -154,6 +154,13 @@
   line-height: 1.5;
 }
 
+.shadow-line .ruby-text rt {
+  font-size: 0.62em;
+}
+.shadow-line .word-ending {
+  display: inline-block;
+  max-width: 100%;
+}
 .shadow-char {
   display: inline-block;
   padding: 0 1px;

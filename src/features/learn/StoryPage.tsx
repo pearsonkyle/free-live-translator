@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { Link, useParams } from 'react-router';
 import { useSettings } from '../../app/settings';
-import type { Exercise, Story } from '../../content/course';
+import type { Exercise, Story, LessonLang } from '../../content/course';
 import { db } from '../../data/db';
 import { outcomeTally } from '../../data/activity';
 import { activitySeconds, finishActivity } from '../../data/lessons';
@@ -14,9 +14,12 @@ import { useActivity } from '../activity/useActivity';
 import { useVoice } from '../words/voiceContext';
 import { COURSE } from './courseData';
 import { useLearnMessages } from './messages';
-import { ChineseLine, SpeakButton, WordPicture, WordTable } from './parts';
+import { useLocale } from '../../i18n/context';
+import { StoryCover } from './StoryCover';
+import { wordIllustration } from '../words/art';
+import { ChineseLine, SpeakButton, WordTable } from './parts';
 import { Practice } from './Practice';
-import { useLessonText } from './useLearn';
+import { useStoryLanguage, useLessonText } from './useLearn';
 import '../../design/learn.css';
 
 const SPEEDS = [0.75, 1, 1.25] as const;
@@ -27,11 +30,21 @@ type Stage = { kind: 'read' } | { kind: 'questions' } | { kind: 'done'; right: n
 function StoryRun({ story }: { story: Story }): JSX.Element {
   const messages = useLearnMessages();
   const t = messages.story;
-  const lesson = useLessonText(story.lang);
+  const initial = useStoryLanguage(story.lang);
+  const [language, setLanguage] = useState<LessonLang>(initial);
+  const lesson = useLessonText(language);
+  const original = useLessonText(story.lang);
+  const locale = useLocale();
+  const en = locale === 'en';
+  const traditional = locale === 'zh-Hant';
+  const { storyTranslations: translations, storyReadings, romanisation, update } = useSettings();
+  const readings =
+    storyReadings === 'default' ? romanisation === 'always' : storyReadings === 'show';
+  const alternate = story.lang !== language;
   const voice = useVoice();
   const goal = useSettings((settings) => settings.dailyGoal);
   const [stage, setStage] = useState<Stage>({ kind: 'read' });
-  const [translations, setTranslations] = useState(false);
+
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
   const [speed, setSpeed] = useState<Speed>(1);
@@ -48,7 +61,14 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
 
   // While reading aloud, speak the current line; when it ends by itself, go on to the next.
   const { speak, stop } = voice;
-  const lines = story.lines;
+  const lines = useMemo(
+    () => (alternate ? story.lines.map((l) => ({ ...l, zh: l.alternate })) : story.lines),
+    [story, alternate],
+  );
+  const interrupt = () => {
+    setPlaying(false);
+    stop();
+  };
   useEffect(() => {
     if (!playing) {
       return;
@@ -100,69 +120,99 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
           <>
             {story.title}{' '}
             <span className="hz" lang={lesson.markup}>
-              {lesson.display(story.zh)}
+              {lesson.display(alternate ? story.alternateTitle : story.zh)}
             </span>
           </>
         }
         tabTitle={story.title}
-        lead={t.lead}
       >
         <Link className="btn ghost small-btn" to="/learn">
           {messages.lesson.backToLearn}
         </Link>
       </PageHeader>
-
-      <div className="story-hero" aria-hidden="true">
-        <WordPicture word={{ word: story.picture, gloss: story.title }} size={72} />
-      </div>
-
-      <div className="story-bar panel">
-        {playing ? (
-          <button
-            type="button"
-            className="btn primary"
-            onClick={() => {
-              setPlaying(false);
-              stop();
+      <div className="story-tools">
+        <div className="story-hero" aria-hidden="true">
+          <StoryCover story={story} width={384} />
+        </div>
+        <div className="story-bar panel">
+          <Pills<LessonLang>
+            label={en ? 'Story language' : traditional ? '故事語言' : '故事语言'}
+            value={language}
+            options={[
+              { value: 'zh-Hans', label: en ? 'Mandarin' : traditional ? '普通話' : '普通话' },
+              { value: 'zh-HK', label: en ? 'Cantonese' : traditional ? '廣東話' : '粤语' },
+            ]}
+            onChange={(value) => {
+              interrupt();
+              setLanguage(value);
             }}
-          >
-            {t.stop}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn primary"
-            disabled={!canSpeak}
-            onClick={() => {
-              setCurrent(0);
-              setPlaying(true);
-            }}
-          >
-            {t.readAll}
-          </button>
-        )}
-        <button
-          type="button"
-          className="pill"
-          aria-pressed={translations}
-          onClick={() => {
-            setTranslations(!translations);
-          }}
-        >
-          {t.translations}
-        </button>
-        <span className="row tight">
-          <span className="mono-label">{t.speed}</span>
-          <Pills
-            label={t.speed}
-            value={speed}
-            options={SPEEDS.map((value) => ({ value, label: `${String(value)}×` }))}
-            onChange={setSpeed}
           />
-        </span>
+          <button
+            type="button"
+            className="pill"
+            aria-pressed={readings}
+            onClick={() => {
+              update({ storyReadings: readings ? 'hide' : 'show' });
+            }}
+          >
+            {language === 'zh-HK'
+              ? en
+                ? 'Jyutping'
+                : traditional
+                  ? '粵拼'
+                  : '粤拼'
+              : en
+                ? 'Pinyin'
+                : '拼音'}
+          </button>
+          <button
+            type="button"
+            className="pill"
+            aria-pressed={translations}
+            onClick={() => {
+              update({ storyTranslations: !translations });
+            }}
+          >
+            {t.translations}
+          </button>
+          <div className="row wrap">
+            {playing ? (
+              <button
+                type="button"
+                className="btn primary"
+                onClick={() => {
+                  setPlaying(false);
+                  stop();
+                }}
+              >
+                {t.stop}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn primary"
+                disabled={!canSpeak}
+                onClick={() => {
+                  setCurrent(0);
+                  setPlaying(true);
+                }}
+              >
+                {t.readAll}
+              </button>
+            )}
+
+            <span className="row tight">
+              <Pills
+                label={t.speed}
+                value={speed}
+                options={SPEEDS.map((value) => ({ value, label: `${String(value)}×` }))}
+                onChange={setSpeed}
+              />
+            </span>
+          </div>
+        </div>
       </div>
       {!canSpeak && <p className="muted small">{t.noVoice}</p>}
-
       <ol className="story-lines panel">
         {lines.map((line, i) => (
           <li
@@ -170,29 +220,43 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
             className={playing && i === current ? 'story-line reading' : 'story-line'}
             aria-current={playing && i === current ? 'true' : undefined}
           >
+            <img
+              className="story-picture"
+              loading="lazy"
+              width={82}
+              height={82}
+              alt=""
+              src={wordIllustration(line.picture)}
+            />
             <SpeakButton
+              beforePlay={interrupt}
               text={lesson.display(line.zh)}
               lesson={lesson}
               label={t.playLine(i + 1)}
               rate={speed}
             />
             <span className="stack tight">
-              <ChineseLine text={line.zh} lesson={lesson} source={source} translation={line.en} />
+              <ChineseLine
+                onOpenWord={interrupt}
+                readingsVisible={readings}
+                text={line.zh}
+                lesson={lesson}
+                source={source}
+                translation={line.en}
+              />
               {translations && <span className="muted">{line.en}</span>}
             </span>
           </li>
         ))}
       </ol>
-
       {story.words.length > 0 && (
         <section className="stack tight" aria-labelledby="story-words">
           <h2 className="section-title" id="story-words">
             {t.newWords}
           </h2>
-          <WordTable words={story.words} lesson={lesson} />
+          <WordTable words={story.words} lesson={original} />
         </section>
       )}
-
       <section className="stack" aria-labelledby="story-questions">
         <h2 className="section-title" id="story-questions">
           {t.questions}
@@ -213,7 +277,7 @@ function StoryRun({ story }: { story: Story }): JSX.Element {
         {stage.kind === 'questions' && (
           <Practice
             exercises={exercises}
-            lesson={lesson}
+            lesson={original}
             pool={pool}
             seed={story.id}
             retryMissed={false}

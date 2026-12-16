@@ -42,14 +42,10 @@ describe('settings', () => {
     expect(parseSettings(JSON.stringify({ theme: 'auto' })).theme).toBe('auto');
   });
 
-  it('uses retro scenes by default, and falls back from an unknown style', () => {
-    expect(DEFAULT_SETTINGS.sceneStyle).toBe('retro');
-    expect(parseSettings(JSON.stringify({ sceneStyle: 'storybook' })).sceneStyle).toBe('storybook');
-    expect(parseSettings(JSON.stringify({ sceneStyle: 'neon' })).sceneStyle).toBe('retro');
-    // Settings saved before the choice existed get the new default.
-    expect(parseSettings(JSON.stringify({ theme: 'ink', calm: true })).sceneStyle).toBe('retro');
+  it('drops obsolete scene preferences from saved settings', () => {
+    for (const sceneStyle of ['flat', 'storybook', 'retro'])
+      expect(parseSettings(JSON.stringify({ sceneStyle }))).not.toHaveProperty('sceneStyle');
   });
-
   it('ignores fields it does not know', () => {
     const parsed = parseSettings(JSON.stringify({ theme: 'ink', secret: 'x' }));
     expect(parsed).not.toHaveProperty('secret');

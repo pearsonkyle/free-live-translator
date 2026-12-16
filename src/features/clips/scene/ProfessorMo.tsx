@@ -194,6 +194,7 @@ function Blackboard({
 }
 
 export function CatPanel({
+  student = false,
   episode,
   panel,
   label,
@@ -203,6 +204,7 @@ export function CatPanel({
   panel: number;
   label: string;
   mouth: Mouth;
+  student?: boolean;
 }): JSX.Element {
   const sky = useId();
   const teacher = episode !== 'count-01';
@@ -243,9 +245,11 @@ export function CatPanel({
               strokeWidth="4"
             />
           ))}
-          <g transform="translate(279 32) scale(.87)">
-            <Mo mouth={mouth} teacher />
-          </g>
+          {!student && (
+            <g transform="translate(279 32) scale(.87)">
+              <Mo mouth={mouth} teacher />
+            </g>
+          )}
         </>
       ) : (
         <>

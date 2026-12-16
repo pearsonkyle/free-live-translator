@@ -1,4 +1,4 @@
-import { WordReplay } from './scene/WordReplay';
+import { useWordReplay, type WordPlayback } from './scene/WordReplay';
 import { useEffect, useEffectEvent, useRef, useState, type JSX, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
@@ -47,6 +47,7 @@ export interface Continuation {
   hideTranslation: boolean;
 }
 export interface StageProps {
+  replayWord: WordPlayback | null;
   index: number;
   /** None while a clip has no lines yet (online video before its subtitles). */
   line: ClipLine | undefined;
@@ -134,6 +135,7 @@ export function ClipPlayer({
   // Visiting the last line (or pausing it) isn't the same as reaching its end.
   const [ended, setEnded] = useState<false | 'run' | 'once'>(false);
   const teaching = !!lines[0]?.math;
+  const [wordAudio, animateWord] = useState<WordPlayback | null>(null);
   const [selectedWord, selectWord] = useState<number | null>(null);
   const [rate, setRate] = useState<Rate>(continuation?.rate ?? (teaching ? 0.85 : 1));
   const [loop, setLoop] = useState(false);
@@ -155,6 +157,8 @@ export function ClipPlayer({
     setTouched(true);
     setEnded(false);
     const target = Math.max(0, Math.min(lines.length - 1, index));
+    if (selectedWord !== null) player.stop();
+    animateWord(null);
     selectWord(null);
     setPreviewWord(null);
     setUnavailable(false);
@@ -241,6 +245,8 @@ export function ClipPlayer({
     if (queued) setEnded('once');
   };
   const pause = (): void => {
+    animateWord(null);
+    selectWord(null);
     cancelAdvance();
     setPlaying(false);
     stop();
@@ -359,17 +365,19 @@ export function ClipPlayer({
       ? focusSave(clip.id, line, focus, lesson.dictionary, lesson.kind, clip.lang)
       : null;
   const focusSaved = focusRequest ? isSaved(saved?.get(focusRequest.word)) : false;
-  const pronunciation =
-    clip.source.kind === 'scene' && line ? (
-      <WordReplay
-        line={line}
-        lesson={lesson}
-        pause={pause}
-        rate={rate}
-        selected={selectedWord}
-        select={selectWord}
-      />
-    ) : null;
+  const replayControl = useWordReplay({
+    line: clip.source.kind === 'scene' ? line : undefined,
+    lesson,
+    pause,
+    rate,
+    selected: selectedWord,
+    select: (start) => {
+      if (start !== null) setTouched(true);
+      selectWord(start);
+    },
+    animate: animateWord,
+  });
+  const pronunciation = replayControl?.buttons;
   const speaker = line ? (speakerName?.(line) ?? null) : null;
 
   return (
@@ -404,7 +412,13 @@ export function ClipPlayer({
         </ol>
         <div className="clip-media">
           {unavailable && <p role="alert">{t.noVoice}</p>}
-          {stage({ index: current, line, playing: playing !== false, touched })}
+          {stage({
+            index: current,
+            line,
+            playing: playing !== false,
+            touched: touched || !!wordAudio,
+            replayWord: selectedWord === null || playing ? null : wordAudio,
+          })}
           {pronunciation}
         </div>
         <div className="clip-rail" role="toolbar" aria-label={t.controls}>
@@ -471,6 +485,7 @@ export function ClipPlayer({
               translation={line.en}
               preview={preview}
               onOpenWord={pause}
+              replayBeforeOpen={replayControl?.open}
             />
           </p>
           {pronunciation}

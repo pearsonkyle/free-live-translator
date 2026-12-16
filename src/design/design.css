@@ -1043,10 +1043,6 @@ rt {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
-.scene-style-preview {
-  width: min(100%, 320px);
-}
-
 .preview {
   display: flex;
   flex-direction: column;
@@ -1380,15 +1376,25 @@ input:focus-visible + .file-button,
   border-color: currentColor;
 }
 .explore-grid img {
+  flex: none;
   width: 48px;
-  height: 42px;
-  object-fit: cover;
-  border-radius: 8px;
+  height: 48px;
+  object-fit: contain;
+  margin-inline-end: 4px;
 }
 @media (max-width: 550px) {
   .explore-grid img {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+  .explore-grid svg {
     display: none;
   }
+  .explore-grid a.panel {
+    padding: 0.6rem 0.42rem;
+  }
+
   .explore-grid a {
     font-size: 0.93rem;
     padding: 0.65rem;

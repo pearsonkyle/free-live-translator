@@ -259,3 +259,31 @@
     opacity: 0;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .manga.playing .speaker-pose {
+    transform-origin: 0 0;
+    animation: speaker-nod 1.9s ease-in-out infinite alternate;
+  }
+  .math-speaker[data-face='asking'] {
+    --incline: -5deg;
+  }
+  .math-speaker[data-face='happy'] {
+    --incline: 4deg;
+  }
+  .math-speaker[data-face='surprised'] {
+    --lean: 1.12;
+  }
+  .math-speaker[data-face='sad'] {
+    --incline: 3deg;
+    --lean: 1.01;
+  }
+}
+@keyframes speaker-nod {
+  from {
+    transform: rotate(var(--incline, -1deg)) scale(var(--lean, 1.045));
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+  }
+}

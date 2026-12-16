@@ -1,17 +1,12 @@
-import { act, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, useSettings } from '../../../src/app/settings';
+import { wordWindow } from '../../../src/engines/voice/timing';
+import { wordSlots, onsets, transcript } from '../../../src/features/clips/scene/WordReplay';
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import scenes from '../../../content/clips/scenes.json';
-import { SCENES, sceneClipSchema } from '../../../src/content/clips';
-import { SETS } from '../../../src/features/clips/scene/backdrops';
+import { sceneClipSchema } from '../../../src/content/clips';
 import { SceneArt } from '../../../src/features/clips/scene/SceneArt';
 import { SceneCaption } from '../../../src/features/clips/scene/SceneCaption';
-import {
-  beatSyllable,
-  lookOf,
-  mouthAt,
-  syllableAt,
-} from '../../../src/features/clips/scene/timing';
+import { beatSyllable, mouthAt, syllableAt } from '../../../src/features/clips/scene/timing';
 import { momentAt } from '../../../src/features/clips/scene/useSceneLine';
 import type { WaveLine, WaveSyllable } from '../../../src/features/talk/waveLine';
 
@@ -51,20 +46,6 @@ describe('scene timing', () => {
     expect(beatSyllable('你好！', undefined)).toBe(-1);
     expect(beatSyllable('你好！', { word: '再见', gesture: 'wave' })).toBe(-1);
   });
-
-  it('gives each speaker the same look every time, keeping what the clip asks for', () => {
-    const picked = lookOf({ id: 'ming', look: undefined }, 0);
-    expect(lookOf({ id: 'ming', look: undefined }, 0)).toEqual(picked);
-    expect(picked.hair).not.toBe('cap');
-    expect(lookOf({ id: 'ming', look: { hair: 'cap', age: 'child' } }, 0)).toMatchObject({
-      hair: 'cap',
-      age: 'child',
-    });
-    // Neighbours wear different colours.
-    expect(lookOf({ id: 'a', look: undefined }, 0).top).not.toBe(
-      lookOf({ id: 'a', look: undefined }, 1).top,
-    );
-  });
 });
 
 describe('scene beats', () => {
@@ -87,22 +68,12 @@ describe('scene beats', () => {
     const empty = { ...base, lines: [{ ...first, beat: { word: '你好' } }, ...base.lines] };
     expect(sceneClipSchema.safeParse(empty).success).toBe(false);
   });
-
-  it('have a drawing for every place', () => {
-    for (const scene of SCENES) {
-      expect(SETS[scene]).toBeDefined();
-    }
-  });
 });
 
 describe('scene picture', () => {
-  afterEach(() => {
-    useSettings.getState().replace(DEFAULT_SETTINGS);
-  });
-
   const speakers = [
-    { id: 'a', name: 'A', zh: '甲', spot: 'left' as const },
-    { id: 'b', name: 'B', zh: '乙', spot: 'right' as const },
+    { id: 'ming', name: 'A', zh: '甲', spot: 'left' as const },
+    { id: 'wang', name: 'B', zh: '乙', spot: 'right' as const },
   ];
 
   it('cuts in to the thing being talked about, with its word and reading', () => {
@@ -110,7 +81,7 @@ describe('scene picture', () => {
       <SceneArt
         scene="cafe"
         speakers={speakers}
-        speaking="a"
+        speaking="ming"
         live={{
           playing: true,
           mouth: 'open',
@@ -123,13 +94,13 @@ describe('scene picture', () => {
     const closeUp = container.querySelector('.scene-closeup');
     expect(closeUp?.textContent).toContain('咖啡');
     expect(closeUp?.textContent).toContain('kāfēi');
-    expect(container.querySelectorAll('.scene-person.speaking')).toHaveLength(1);
+    expect(container.querySelectorAll('.cel-actor.talking')).toHaveLength(1);
     // The animated card must not carry the placing transform (CSS would replace it).
     expect(closeUp?.getAttribute('transform')).toBeNull();
     expect(closeUp?.parentElement?.getAttribute('transform')).toBe('translate(134 5)');
-    // Blinking and the speaker's hop run only while the clip plays.
+    // Each portrait has its own blink layer.
     expect(container.querySelector('svg')?.classList.contains('playing')).toBe(true);
-    expect(container.querySelectorAll('.scene-blink')).toHaveLength(2);
+    expect(container.querySelectorAll('.cel-lids')).toHaveLength(2);
   });
 
   it('animates just the speaking painted face and respects reduced motion', () => {
@@ -140,7 +111,6 @@ describe('scene picture', () => {
     const scene = (still: boolean) => (
       <SceneArt
         scene="metro"
-        style="retro"
         speakers={people}
         speaking="mark"
         still={still}
@@ -167,7 +137,7 @@ describe('scene picture', () => {
       <SceneArt
         scene="family"
         speakers={three}
-        speaking="a"
+        speaking="ming"
         live={{
           playing: true,
           mouth: 'open',
@@ -181,47 +151,19 @@ describe('scene picture', () => {
     expect(place?.getAttribute('transform')).toBe('translate(260 5)');
   });
 
-  it('smiles with closed eyes, and is not playing before Play', () => {
-    const { container } = render(
-      <SceneArt
-        scene="home"
-        speakers={speakers}
-        speaking="a"
-        live={{ playing: false, mouth: 'closed', face: 'happy', gesture: null, closeUp: null }}
-      />,
-    );
-    expect(container.querySelector('svg')?.classList.contains('playing')).toBe(false);
-    const speaker = container.querySelector('.scene-person.speaking');
-    expect(speaker?.querySelectorAll('.scene-eye')).toHaveLength(0);
-    expect(container.querySelectorAll('.scene-eye')).toHaveLength(2);
-  });
-
-  it('is drawn in retro style by default, in the style chosen in Settings, or as asked', () => {
-    const picture = (): SVGSVGElement | null => document.querySelector('svg.scene-art');
-    const { rerender } = render(<SceneArt scene="cafe" speakers={speakers} speaking={null} />);
-    expect(picture()?.classList.contains('retro')).toBe(true);
-    act(() => {
-      useSettings.getState().update({ sceneStyle: 'storybook' });
-    });
-    expect(picture()?.classList.contains('flat')).toBe(false);
-    expect(picture()?.classList.contains('storybook')).toBe(true);
-    rerender(<SceneArt scene="cafe" speakers={speakers} speaking={null} style="flat" />);
-    expect(picture()?.classList.contains('flat')).toBe(true);
-  });
-
   it('keeps still with reduced motion: no moving mouth', () => {
     const { container } = render(
       <SceneArt
         scene="park"
         speakers={speakers}
-        speaking="a"
+        speaking="ming"
         still
         live={{ playing: true, mouth: 'open', face: 'neutral', gesture: null, closeUp: null }}
       />,
     );
     expect(container.querySelector('svg')?.classList.contains('still')).toBe(true);
     expect(container.querySelector('svg')?.classList.contains('playing')).toBe(false);
-    expect(container.querySelector('.scene-tongue')).toBeNull();
+    expect(container.querySelector('[data-mouth=open]')).toBeNull();
   });
 });
 
@@ -261,4 +203,25 @@ describe('scene caption', () => {
     expect(chars).toHaveLength(2);
     expect(chars[0]?.className).not.toContain('t3');
   });
+});
+
+it('keeps recorded syllable boundaries aligned with the replay buttons', () => {
+  for (const [file, marks] of Object.entries(onsets)) {
+    const script = transcript[file];
+    expect(script, file).toBeTruthy();
+    expect(marks, file).toHaveLength(wordSlots(script ?? '').sounds.length);
+    expect(
+      marks.every((ms, i) => ms > (marks[i - 1] ?? -1)),
+      file,
+    ).toBe(true);
+  }
+});
+it('keeps the consonant lead-in and the final release of a replay', () => {
+  const samples = new Float32Array(1000);
+  const range = { first: 1, last: 2, total: 3, starts: [50, 350, 600] };
+  const excerpt = wordWindow(samples, 1000, range);
+  expect(excerpt?.start).toBeLessThan(0.35);
+  expect(excerpt?.end).toBeCloseTo(0.6);
+  expect(wordWindow(samples, 1000, { ...range, last: 3 })?.end).toBe(1);
+  expect(wordWindow(samples, 1000, { ...range, last: 4 })).toBeNull();
 });

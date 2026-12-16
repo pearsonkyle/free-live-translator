@@ -182,7 +182,8 @@ export const storySchema = z.object({
   picture: text,
   /** Words the story uses that the lessons have not taught. */
   words: z.array(courseWordSchema).default([]),
-  lines: z.array(example).min(4),
+  alternateTitle: text,
+  lines: z.array(example.extend({ picture: text, alternate: text })).min(4),
   questions: z.array(choice.omit({ type: true })).min(1),
 });
 export type Story = z.infer<typeof storySchema>;
