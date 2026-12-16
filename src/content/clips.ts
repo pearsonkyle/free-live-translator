@@ -121,7 +121,38 @@ const quiz = z
 const line = z.object({
   frame: z.number().int().min(1).max(4).optional(),
   math: z
-    .object({ panel: z.number().int().min(1).max(4), label: text, quiz: quiz.optional() })
+    .object({
+      panel: z.number().int().min(1).max(4),
+      label: text,
+      quiz: quiz.optional(),
+      shot: z
+        .enum([
+          'search',
+          'roof',
+          'professor',
+          'demand',
+          'cake',
+          'hug',
+          'star',
+          'birthday',
+          'cold',
+          'bones',
+          'box',
+          'surprise',
+          'map',
+          'bill',
+          'inspect',
+          'basket',
+          'dishes',
+          'crystal',
+          'flight',
+          'worlds',
+          'paw',
+          'stretch',
+          'feast',
+        ])
+        .optional(),
+    })
     .optional(),
   cutaway: cutaway.optional(),
   wide: z

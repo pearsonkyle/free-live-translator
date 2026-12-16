@@ -264,6 +264,10 @@ try {
     .evaluateAll((layers) =>
       Array.from(new Set(layers.map((layer) => layer.getAttribute('href')))),
     );
+  // Some story reactions only appear at the end of a worked example.
+  for (const file of readdirSync('dist/scenes')) {
+    if (/^mo-.*\.webp$/u.test(file)) pictures.push(BASE + 'scenes/' + file);
+  }
   await page.evaluate(async (paths) => {
     await Promise.all(
       paths.map(async (path) => {

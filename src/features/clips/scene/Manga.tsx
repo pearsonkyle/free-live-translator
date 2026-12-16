@@ -1,3 +1,5 @@
+import { StarCatShot } from './StarCatShot';
+import { SCENE_CLIPS } from '../clipData';
 import { CatPanel } from './ProfessorMo';
 import type { Mouth } from './timing';
 import { useId, useState, type JSX } from 'react';
@@ -6,6 +8,7 @@ import { useLocale } from '../../../i18n/context';
 import './manga.css';
 
 type Cue = NonNullable<SceneLine['math']>;
+const openings = new Map(SCENE_CLIPS.map((c) => [c.id, c.lines[0]?.math?.shot]));
 const isClass = (id: string) => id.startsWith('count-') && Number(id.slice(6)) >= 7;
 type Quiz = NonNullable<Cue['quiz']>;
 
@@ -288,6 +291,8 @@ export function Manga({
 }): JSX.Element {
   const panel = math?.panel ?? 1;
   const recap = !!math?.quiz;
+  const opening = openings.get(episode);
+  const shot = math ? math.shot : opening;
   const caption = math?.label ?? '';
   const width = Math.max(47, caption.length * 11 + 24);
   return (
@@ -298,33 +303,44 @@ export function Manga({
     >
       <rect width="360" height="220" fill="#191728" />
       {recap ? (
-        [1, 2, 3, 4].map((n, i) => (
-          <g
-            key={n}
-            transform={`translate(${String((i % 2) * 179 + 3)} ${String(Math.floor(i / 2) * 109 + 3)})`}
-          >
-            <g className="recap-frame" style={{ animationDelay: String(i * 0.105) + 's' }}>
-              <rect x="-1" y="-1" width="177" height="107" fill="white" />
-              <svg width="175" height="105">
-                <Panel
-                  episode={episode}
-                  panel={n}
-                  caption={episode === 'count-01' && n === 1 ? '0' : ''}
-                  mouth={n === 4 ? mouth : 'closed'}
-                />
-              </svg>
+        [1, 2, 3, 4].map((n, i) => {
+          const inset = n === 1 ? opening : n === 4 ? shot : undefined;
+          return (
+            <g
+              key={n}
+              transform={`translate(${String((i % 2) * 179 + 3)} ${String(Math.floor(i / 2) * 109 + 3)})`}
+            >
+              <g className="recap-frame" style={{ animationDelay: String(i * 0.105) + 's' }}>
+                <rect x="-1" y="-1" width="177" height="107" fill="white" />
+                <svg width="175" height="105">
+                  {inset ? (
+                    <StarCatShot shot={inset} mouth={n === 4 ? mouth : 'closed'} />
+                  ) : (
+                    <Panel
+                      episode={episode}
+                      panel={n}
+                      caption={episode === 'count-01' && n === 1 ? '0' : ''}
+                      mouth={n === 4 ? mouth : 'closed'}
+                    />
+                  )}
+                </svg>
+              </g>
             </g>
-          </g>
-        ))
+          );
+        })
       ) : (
-        <g key={panel} className="manga-panel">
-          <Panel episode={episode} panel={panel} caption={caption} mouth={mouth} />
+        <g key={shot ?? panel} className="manga-panel">
+          {shot ? (
+            <StarCatShot shot={shot} mouth={mouth} />
+          ) : (
+            <Panel episode={episode} panel={panel} caption={caption} mouth={mouth} />
+          )}
         </g>
       )}
-      {math && !recap && !isClass(episode) && (
+      {math && !recap && !shot && !isClass(episode) && (
         <Diagram key={caption} episode={episode} label={caption} />
       )}
-      {math && (
+      {math && (recap || !shot || episode === 'count-01') && (
         <g transform={recap ? `translate(${String(180 - width / 2)},92)` : 'translate(12 172)'}>
           <g key={caption} className="math-burst">
             <rect x="3" y="4" rx="6" width={width} height="35" fill="#21182b" />
@@ -347,6 +363,11 @@ export function Manga({
               {caption}
             </text>
           </g>
+        </g>
+      )}
+      {recap && shot && (
+        <g className="mo-finale">
+          <StarCatShot shot={shot} mouth={mouth} />
         </g>
       )}
     </svg>

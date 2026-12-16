@@ -128,6 +128,15 @@ seconds to think after questions. Use the speed button to cycle through
 
 ### Professor Mo’s classroom
 
+The 13 lessons use 23 painted story shots. Mo takes you to the board for
+the calculation, then back into the story for the payoff. In the last
+lesson, stretching a circle gives Mo room for a second fish.
+
+<p align="center">
+  <img src="docs/images/mo-stargazing.png" alt="Lulu and Mo spot a planet from the observatory" width="310">
+  <img src="docs/images/mo-feast.png" alt="The oval plate holds two fish after the matrix transformation" width="310">
+</p>
+
 In chapters 7–9, Mo stands on Lulu’s books to reach the board. Count past ten
 with fish, split a fish cake into halves and quarters, then use the length of a
 year to work out how many birthdays Mo could celebrate on another planet.

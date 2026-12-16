@@ -483,6 +483,11 @@ it('keeps distinct voice identities and complete story tracks', () => {
           expect(existsSync(resolve('public/scenes', chapter.id + '.webp'))).toBe(true);
         expect(new Set(chapter.lines.map((l) => l.math?.panel))).toEqual(new Set([1, 2, 3, 4]));
         expect(chapter.lines.at(-1)?.math?.quiz).toBeDefined();
+        const shots = chapter.lines.flatMap((line) => (line.math?.shot ? [line.math.shot] : []));
+        expect(shots.length, chapter.id).toBeGreaterThan(0);
+        for (const shot of shots)
+          expect(existsSync(resolve('public/scenes', 'mo-' + shot + '.webp')), shot).toBe(true);
+        expect(chapter.lines.some((line) => !line.math?.shot && !line.math?.quiz)).toBe(true);
       }
       expect(nextSceneClip('count-13')).toBeNull();
       continue;
