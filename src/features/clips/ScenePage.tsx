@@ -2,7 +2,7 @@ import takes from '../../../content/clips/takes.json';
 import { useMessages } from '../../i18n/context';
 import { deliveryFor, englishSpeaker, speakerId } from './cast';
 import { useCallback, useMemo, useState, type JSX } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useReducedMotion } from '../../app/motion';
 import { useSettings } from '../../app/settings';
 import type { Clip, ClipLine, Speaker } from '../../content/clips';
@@ -12,7 +12,7 @@ import { useLessonText, type LessonText } from '../learn/useLearn';
 import { lineSounds } from '../speak/shadowLines';
 import { readingOf, waveLine, type WaveLine, type WaveSyllable } from '../talk/waveLine';
 import { useVoice, type SpeechTiming } from '../words/voiceContext';
-import { ClipPlayer } from './ClipPlayer';
+import { ClipPlayer, type Continuation } from './ClipPlayer';
 import { chipReading } from './player';
 import { findSceneClip, nextSceneClip, seriesOf } from './clipData';
 import { useClipMessages } from './messages';
@@ -134,6 +134,7 @@ function SceneStage({
   const live: SceneLive = {
     playing,
     mouth: moment.mouth,
+    wide: started ? line?.wide : undefined,
     cutaway: wave && !moment.done ? line?.cutaway : undefined,
     reading: english ? '' : (syllables[moment.syllable]?.reading ?? ''),
     face: line?.face ?? 'neutral',
@@ -178,7 +179,16 @@ function speakerOf(speakers: readonly Speaker[], line: ClipLine): Speaker | null
   return speakers.find((one) => one.id === line.speaker) ?? null;
 }
 
-function SceneClip({ clip }: { clip: Clip }): JSX.Element {
+function SceneClip({
+  clip,
+  continuation,
+  onAdvance,
+}: {
+  clip: Clip;
+  continuation: Continuation | undefined;
+  onAdvance: (id: string, settings: Continuation, english: boolean) => void;
+}): JSX.Element {
+  const [autoplay, setAutoplay] = useState(Boolean(continuation));
   const messages = useClipMessages();
   const t = messages.player;
   const lesson = useLessonText(clip.lang);
@@ -240,6 +250,18 @@ function SceneClip({ clip }: { clip: Clip }): JSX.Element {
             </select>
           </label>
         )}
+        {collection && following && (
+          <label className="episode-toggle small">
+            <input
+              type="checkbox"
+              checked={autoplay}
+              onChange={(e) => {
+                setAutoplay(e.target.checked);
+              }}
+            />
+            {t.autoplay}
+          </label>
+        )}
         {collection && (
           <Link
             className="series-number"
@@ -257,6 +279,14 @@ function SceneClip({ clip }: { clip: Clip }): JSX.Element {
       <ClipPlayer
         clip={clip}
         player={player}
+        continuation={continuation}
+        advance={
+          autoplay && collection && following
+            ? (settings) => {
+                onAdvance(following.id, settings, english);
+              }
+            : undefined
+        }
         speakerName={name}
         stage={({ index, line, playing, touched }) =>
           source.kind === 'scene' ? (
@@ -302,6 +332,9 @@ function SceneClip({ clip }: { clip: Clip }): JSX.Element {
 
 export default function ScenePage(): JSX.Element {
   const { id = '' } = useParams();
+  const navigate = useNavigate();
+  // A deliberate opt-in lasts only for this run, never on a fresh visit.
+  const [queued, setQueued] = useState<{ id: string; settings: Continuation } | null>(null);
   const t = useClipMessages().player;
   const clip = findSceneClip(id);
   if (!clip) {
@@ -317,5 +350,15 @@ export default function ScenePage(): JSX.Element {
     );
   }
   // Keyed so that moving to the next clip starts it afresh.
-  return <SceneClip key={clip.id} clip={clip} />;
+  return (
+    <SceneClip
+      key={clip.id}
+      clip={clip}
+      continuation={queued?.id === id ? queued.settings : undefined}
+      onAdvance={(target, settings, english) => {
+        setQueued({ id: target, settings });
+        void navigate('/clips/' + target + (english ? '?audio=en' : ''), { replace: true });
+      }}
+    />
+  );
 }

@@ -261,6 +261,18 @@ try {
   ) {
     throw new Error('A paused scene needs a still picture and a visible caption');
   }
+  await page.locator('.scene-english').waitFor({ state: 'visible' });
+  if (REAL_MODELS) {
+    log.at('continuous episode playback');
+    await page.goto(BASE + 'clips/river-01');
+    await page.getByRole('checkbox', { name: 'Play next episode' }).check();
+    const nextLine = page.getByRole('button', { name: 'Next line', exact: true });
+    for (let i = 0; i < 16 && (await nextLine.isEnabled()); i++) await nextLine.click();
+    await page.getByRole('button', { name: 'Play', exact: true }).first().click();
+    await page.waitForURL('**/clips/river-02', { timeout: 60_000 });
+    await page.waitForFunction(() => window.__played.length >= 2);
+    await page.getByRole('button', { name: 'Pause', exact: true }).first().click();
+  }
   log.at('painted vocabulary');
   await page.goto(BASE + 'dictionary/' + encodeURIComponent('咖啡'));
   await page

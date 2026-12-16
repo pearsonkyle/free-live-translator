@@ -41,6 +41,7 @@ export interface SceneLive {
   mouth: Mouth;
   reading?: string;
   cutaway?: SceneLine['cutaway'];
+  wide?: SceneLine['wide'];
   face: Face;
   gesture: Gesture | null;
   /** The thing the picture cuts in to, with its word, once that word has been said. */
@@ -105,6 +106,66 @@ function Cutaway({
       </g>
       <path d={edge} stroke="#1f1727" strokeWidth="6" />
       <path d={edge} stroke="#fff6dc" strokeWidth="3" />
+    </g>
+  );
+}
+
+function Landscape({ shot }: { shot: NonNullable<SceneLine['wide']> }): JSX.Element {
+  const spectral = ['notebook', 'branches', 'ferry', 'hill'].includes(shot);
+  const rain = shot === 'skyline' || shot === 'midnight';
+  return (
+    <g className="story-wide" aria-hidden="true">
+      <image
+        href={import.meta.env.BASE_URL + 'scenes/wide-' + shot + '.webp'}
+        width={WIDTH}
+        height={HEIGHT}
+        preserveAspectRatio="xMidYMid slice"
+      />
+      {Array.from({ length: 18 }, (_, i) => (
+        <g key={i} transform={`translate(${String((i * 89) % 360)},${String((i * 43) % 220)})`}>
+          {rain ? (
+            <path
+              className="rainfall"
+              d="M0 -10L-3 8"
+              stroke="#b5daff"
+              strokeWidth=".8"
+              style={{ animationDelay: String(-i * 0.27) + 's' }}
+            />
+          ) : (
+            <circle
+              r={spectral ? 1.8 : 1}
+              fill={spectral ? '#9bfffc' : '#ffeba2'}
+              className={spectral ? 'mist-seed' : 'glint'}
+              style={{ animationDelay: String(-i * 0.46) + 's' }}
+            />
+          )}
+        </g>
+      ))}
+      {shot === 'route' && (
+        <path
+          d="M5 184 Q149 49 350 127"
+          className="flight-path"
+          fill="none"
+          stroke="#fff4a8"
+          strokeWidth="2"
+          strokeDasharray="6 8"
+        />
+      )}
+      {shot === 'tape' && (
+        <g transform="translate(78,76)">
+          {Array.from({ length: 21 }, (_, i) => (
+            <rect
+              key={i}
+              x={i * 10}
+              width="5"
+              height={10 + ((i * 19) % 55)}
+              fill="#5afff2"
+              className="equalizer-bar"
+              style={{ animationDelay: String(-i * 0.14) + 's' }}
+            />
+          ))}
+        </g>
+      )}
     </g>
   );
 }
@@ -307,6 +368,7 @@ export function SceneArt({
         {drawn === 'retro' && live?.playing && !still && live.cutaway && speaker && (
           <Cutaway key={live.cutaway} art={live.cutaway} left={speaker.spot === 'right'} />
         )}
+        {drawn === 'retro' && !still && live?.wide && <Landscape shot={live.wide} />}
         {live?.closeUp && (
           <CloseUp key={live.closeUp.word} closeUp={live.closeUp} x={closeUpX(speakers, speaker)} />
         )}

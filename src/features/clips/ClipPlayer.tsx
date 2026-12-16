@@ -38,6 +38,10 @@ import './clips.css';
 /** Playing on until the end, or one line only (Replay). */
 type Playing = false | 'run' | 'once';
 
+export interface Continuation {
+  rate: Rate;
+  hideTranslation: boolean;
+}
 export interface StageProps {
   index: number;
   /** None while a clip has no lines yet (online video before its subtitles). */
@@ -96,6 +100,8 @@ export function ClipPlayer({
   speakerName,
   note,
   empty,
+  continuation,
+  advance,
   next,
 }: {
   clip: Clip;
@@ -107,6 +113,8 @@ export function ClipPlayer({
   note?: ReactNode;
   /** Shown in place of the line while there are none. */
   empty?: string | undefined;
+  continuation?: Continuation | undefined;
+  advance?: ((settings: Continuation) => void) | undefined;
   next?: { to: string; title: string } | null;
 }): JSX.Element {
   const t = useClipMessages().player;
@@ -116,10 +124,12 @@ export function ClipPlayer({
   const lines = clip.lines;
   const [current, setCurrent] = useState(0);
   const [visited, setVisited] = useState<ReadonlySet<number>>(() => new Set([0]));
-  const [playing, setPlaying] = useState<Playing>(false);
-  const [rate, setRate] = useState<Rate>(1);
+  const [playing, setPlaying] = useState<Playing>(continuation ? 'run' : false);
+  // Visiting the last line (or pausing it) isn't the same as reaching its end.
+  const [ended, setEnded] = useState<false | 'run' | 'once'>(false);
+  const [rate, setRate] = useState<Rate>(continuation?.rate ?? 1);
   const [loop, setLoop] = useState(false);
-  const [hideTranslation, setHideTranslation] = useState(false);
+  const [hideTranslation, setHideTranslation] = useState(continuation?.hideTranslation ?? false);
   const [showLines, setShowLines] = useState(false);
   /** Bumped to play the current line again. */
   const [cycle, setCycle] = useState(0);
@@ -130,22 +140,25 @@ export function ClipPlayer({
   const activity = useActivity('clip', clip.id);
   const line: ClipLine | undefined = lines[current];
   /** Set by the first play or move, so a clip is not finished just by opening it. */
-  const [touched, setTouched] = useState(false);
+  const [touched, setTouched] = useState(Boolean(continuation));
   const finished = touched && lines.length > 0 && visited.size >= lines.length && playing === false;
 
   const go = (index: number): void => {
     setTouched(true);
+    setEnded(false);
     const target = Math.max(0, Math.min(lines.length - 1, index));
     setCurrent(target);
     setVisited((before) => (before.has(target) ? before : new Set([...before, target])));
   };
 
   const lineEnded = useEffectEvent((index: number) => {
+    if (!playing || index !== current) return;
     if (loop) {
       setCycle((count) => count + 1);
       return;
     }
     if (playing === 'once' || index + 1 >= lines.length) {
+      if (index + 1 >= lines.length) setEnded(playing);
       setPlaying(false);
       return;
     }
@@ -161,9 +174,13 @@ export function ClipPlayer({
     if (!playingLine) {
       return;
     }
+    let active = true;
     play(playingLine, current, rate, () => {
-      lineEnded(current);
+      if (active) lineEnded(current);
     });
+    return () => {
+      active = false;
+    };
   }, [playing, current, rate, cycle, lines, play]);
 
   useEffect(
@@ -173,6 +190,20 @@ export function ClipPlayer({
     [stop],
   );
 
+  const advanceNow = useEffectEvent(() => {
+    advance?.({ rate, hideTranslation });
+  });
+  const queued = ended === 'run' && !!advance;
+  useEffect(() => {
+    if (!queued) return;
+    const timer = window.setTimeout(() => {
+      advanceNow();
+    }, 1800);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [queued]);
+
   const pause = (): void => {
     setPlaying(false);
     stop();
@@ -181,6 +212,7 @@ export function ClipPlayer({
   const toggle = (): void => {
     if (playing === false) {
       if (player.ready && lines.length > 0) {
+        if (ended) go(0);
         setTouched(true);
         setPlaying('run');
       }
@@ -194,6 +226,7 @@ export function ClipPlayer({
       return;
     }
     setTouched(true);
+    setEnded(false);
     setPlaying('once');
     setCycle((count) => count + 1);
   };
@@ -293,6 +326,11 @@ export function ClipPlayer({
         </ol>
         <div className="clip-media">
           {stage({ index: current, line, playing: playing !== false, touched })}
+          {clip.source.kind === 'scene' && !hideTranslation && line?.en && (
+            <p lang="en" className="scene-english">
+              {line.en}
+            </p>
+          )}
         </div>
         <div className="clip-rail" role="toolbar" aria-label={t.controls}>
           <RailButton
@@ -301,7 +339,7 @@ export function ClipPlayer({
             onClick={toggle}
             disabled={(!player.ready || lines.length === 0) && playing === false}
           >
-            {playing === false ? <PlayIcon /> : <PauseIcon />}
+            {playing === false ? ended ? <ReplayIcon /> : <PlayIcon /> : <PauseIcon />}
           </RailButton>
           <RailButton
             label={t.lines}
@@ -331,7 +369,7 @@ export function ClipPlayer({
             <LoopIcon />
           </RailButton>
           <RailButton
-            label={t.translation}
+            label={hideTranslation ? t.showTranslation : t.translation}
             pressed={hideTranslation}
             onClick={() => {
               setHideTranslation(!hideTranslation);
@@ -383,8 +421,24 @@ export function ClipPlayer({
               </button>
             </div>
           )}
-          {!hideTranslation && line.en !== '' && <p className="clip-translation">{line.en}</p>}
+          {clip.source.kind !== 'scene' && !hideTranslation && line.en !== '' && (
+            <p className="clip-translation">{line.en}</p>
+          )}
           <div className="clip-steps">
+            {current > 0 && (
+              <button
+                className="btn ghost restart-clip"
+                type="button"
+                disabled={!player.ready}
+                onClick={() => {
+                  go(0);
+                  setLoop(false);
+                  setPlaying('run');
+                }}
+              >
+                {t.restart}
+              </button>
+            )}
             <button
               type="button"
               className="btn ghost"

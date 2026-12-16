@@ -45,6 +45,31 @@
         },
         {
           "speaker": "rover",
+          "zh": "以前我也收东西。",
+          "en": "I used to collect things too.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "客人自己送来的吗？",
+          "en": "Did people bring them to you?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "有时候要追他们一段路。",
+          "en": "Sometimes I had to chase them a little.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "等一下，你以前做什么的？",
+          "en": "Hang on. What did you do?",
+          "face": "asking",
+          "wide": "pawn"
+        },
+        {
+          "speaker": "rover",
           "zh": "我当过海盗，会看地图。",
           "en": "I used to be a pirate. I can read maps.",
           "face": "happy",
@@ -55,6 +80,18 @@
           "zh": "很好，第一件货就是地图。",
           "en": "Perfect. Our first item is a map.",
           "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "怎么还有我的画像？",
+          "en": "Why is there a picture of me on it?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "那是通缉令。背面才是地图。",
+          "en": "That's a wanted poster. The map's on the back.",
+          "face": "neutral"
         }
       ]
     },
@@ -104,6 +141,31 @@
         },
         {
           "speaker": "rover",
+          "zh": "这块表能让时间倒着走。",
+          "en": "This watch can turn back time.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "princess",
+          "zh": "真的？那你怎么还迟到？",
+          "en": "Really? Then why are you still late?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "我把它调反了。",
+          "en": "I set it the wrong way round.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "princess",
+          "zh": "我只想在天黑以前离开这里。",
+          "en": "I just want to leave before dark.",
+          "face": "sad",
+          "wide": "pawn"
+        },
+        {
+          "speaker": "rover",
           "zh": "你想换什么？",
           "en": "What do you want in return?",
           "face": "asking"
@@ -113,6 +175,18 @@
           "zh": "一张回家的船票。",
           "en": "A ticket home.",
           "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "去哪里？",
+          "en": "Where to?",
+          "face": "asking"
+        },
+        {
+          "speaker": "princess",
+          "zh": "地图上那颗蓝色的星球。",
+          "en": "The blue planet on the map.",
+          "face": "neutral"
         }
       ]
     },
@@ -162,6 +236,31 @@
         },
         {
           "speaker": "rover",
+          "zh": "那我把它擦掉。",
+          "en": "I'll wipe it off, then.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "别碰！上一张地图把柜台吃了。",
+          "en": "Don't touch it! The last map ate the counter.",
+          "face": "surprised"
+        },
+        {
+          "speaker": "rover",
+          "zh": "难怪你在地上算账。",
+          "en": "So that's why you're doing the accounts on the floor.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "看，角落里有个名字。",
+          "en": "Look, there's a name in the corner.",
+          "face": "neutral",
+          "wide": "pawn"
+        },
+        {
+          "speaker": "rover",
           "zh": "那怎么处理？",
           "en": "What should we do with it, then?",
           "face": "asking"
@@ -171,6 +270,18 @@
           "zh": "先查清楚是谁画的。",
           "en": "First find out who drew it.",
           "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "雷船长？他还欠我一艘船。",
+          "en": "Captain Lei? He still owes me a ship.",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "太好了，顺便帮我收房租。",
+          "en": "Perfect. Collect his rent for me too.",
+          "face": "neutral"
         }
       ]
     },
@@ -229,6 +340,43 @@
           "zh": "朝小的那个飞。",
           "en": "Fly toward the small one.",
           "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "可它们看起来一样大了。",
+          "en": "But now they look the same size.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "你是不是又把地图拿反了？",
+          "en": "Are you holding the map upside down again?",
+          "face": "asking",
+          "wide": "port"
+        },
+        {
+          "speaker": "rover",
+          "zh": "我把望远镜拿反了。",
+          "en": "It's the telescope that's backwards.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "快看，沙子下面有一道蓝光。",
+          "en": "Look! There's a blue light under the sand.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "跟地图上的线一模一样。",
+          "en": "Exactly like the line on the map.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "那条线以前是河。",
+          "en": "That line used to be a river.",
+          "face": "neutral"
         }
       ]
     },
@@ -278,6 +426,18 @@
         },
         {
           "speaker": "rover",
+          "zh": "你先告诉我一杯多少钱。",
+          "en": "Tell me how much a cup costs first.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "一只眼睛一块钱。",
+          "en": "One coin per eye.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
           "zh": "两只。怎么了？",
           "en": "Two. Why?",
           "face": "asking"
@@ -286,7 +446,32 @@
           "speaker": "merchant",
           "zh": "这里按眼睛的数量收费！",
           "en": "They charge by the number of eyes here!",
+          "face": "surprised",
+          "wide": "port"
+        },
+        {
+          "speaker": "rover",
+          "zh": "那我闭上一只呢？",
+          "en": "What if I close one?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "半价。不过你得自己找杯子。",
+          "en": "Half price. But you have to find the cup yourself.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "糟了，水洒在地图上了！",
+          "en": "Oh no, I spilled water on the map!",
           "face": "surprised"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "你看，红字变成了一个签名。",
+          "en": "Look, the red writing turned into a signature.",
+          "face": "neutral"
         }
       ]
     },
@@ -345,6 +530,43 @@
           "zh": "我没卖。上星期它不见了。",
           "en": "I didn't. It went missing last week.",
           "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "最后一次见到它是在哪里？",
+          "en": "Where did you last see it?",
+          "face": "asking"
+        },
+        {
+          "speaker": "captain",
+          "zh": "三号港口。我在那里等一个人。",
+          "en": "Port Three. I was waiting for someone.",
+          "face": "neutral",
+          "wide": "route"
+        },
+        {
+          "speaker": "rover",
+          "zh": "谁？",
+          "en": "Who?",
+          "face": "asking"
+        },
+        {
+          "speaker": "captain",
+          "zh": "一个提着箱子的小姑娘。",
+          "en": "A young woman carrying a case.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "你怎么知道是她？",
+          "en": "How did you recognize her?",
+          "face": "asking"
+        },
+        {
+          "speaker": "captain",
+          "zh": "整个港口只有她的行李在唱歌。",
+          "en": "Hers was the only luggage in the port that sang.",
+          "face": "neutral"
         }
       ]
     },
@@ -393,6 +615,31 @@
         },
         {
           "speaker": "rover",
+          "zh": "你怎么会去那里？",
+          "en": "What took you there?",
+          "face": "asking"
+        },
+        {
+          "speaker": "princess",
+          "zh": "我错过了最后一班船。",
+          "en": "I missed the last ship.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "我也是。那条长椅睡起来很硬。",
+          "en": "Me too. That's a hard bench to sleep on.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "princess",
+          "zh": "我找船票的时候看见了地图。",
+          "en": "I saw the map while looking for my ticket.",
+          "face": "neutral",
+          "wide": "port"
+        },
+        {
+          "speaker": "rover",
           "zh": "旁边还有什么？",
           "en": "What else was nearby?",
           "face": "asking"
@@ -403,6 +650,18 @@
           "en": "A suitcase that could sing.",
           "face": "happy",
           "cutaway": "chest"
+        },
+        {
+          "speaker": "rover",
+          "zh": "箱子现在在哪儿？",
+          "en": "Where's the case now?",
+          "face": "asking"
+        },
+        {
+          "speaker": "princess",
+          "zh": "在你店里。它说自己值很多钱。",
+          "en": "In your shop. It said it was worth a fortune.",
+          "face": "neutral"
         }
       ]
     },
@@ -461,6 +720,43 @@
           "zh": "是我的！箱子怎么知道？",
           "en": "Mine! How does the suitcase know?",
           "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "唱完了。你要许个愿吗？",
+          "en": "The song's over. Want to make a wish?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "我想再见妹妹一面。",
+          "en": "I'd like to see my little sister again.",
+          "face": "sad",
+          "wide": "pawn"
+        },
+        {
+          "speaker": "rover",
+          "zh": "你上次见她是什么时候？",
+          "en": "When did you last see her?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "河干了那天。我们坐上了不同的船。",
+          "en": "The day the river dried up. We got on different ships.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "箱子开了，里面有两张船票。",
+          "en": "The case opened. There are two tickets inside.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "一张是我的。另一张写着你的名字。",
+          "en": "One's mine. The other has your name on it.",
+          "face": "neutral"
         }
       ]
     },
@@ -509,6 +805,31 @@
           "face": "asking"
         },
         {
+          "speaker": "merchant",
+          "zh": "我给她写了好多信。",
+          "en": "I wrote her so many letters.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "是不是每封信都退回来了？",
+          "en": "Did every one come back?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "对，连我寄的蛋糕也回来了。",
+          "en": "Yes. Even the cake I sent came back.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "地址错了。她早就搬家了。",
+          "en": "Wrong address. She moved ages ago.",
+          "face": "neutral",
+          "wide": "route"
+        },
+        {
           "speaker": "captain",
           "zh": "她搬到第七星区了。",
           "en": "She moved to Sector Seven.",
@@ -519,6 +840,18 @@
           "zh": "难怪我一直找不到她。",
           "en": "No wonder I couldn't find her.",
           "face": "happy"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "她怎么认识宁的？",
+          "en": "How does she know Ning?",
+          "face": "asking"
+        },
+        {
+          "speaker": "captain",
+          "zh": "那年是宁把她从河里救上来的。",
+          "en": "Ning pulled her out of the river that year.",
+          "face": "neutral"
         }
       ]
     },
@@ -577,6 +910,43 @@
           "zh": "那你怎么回去？",
           "en": "Then how will you get back?",
           "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "我有票，可以等下一班。",
+          "en": "I have a ticket. I can wait for the next one.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "下一班要等三年。",
+          "en": "The next one's in three years.",
+          "face": "neutral",
+          "wide": "port"
+        },
+        {
+          "speaker": "rover",
+          "zh": "那我还有时间吃早饭。",
+          "en": "Then I've got time for breakfast.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "宁，你总是把座位让给别人。",
+          "en": "Ning, you always give up your seat.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "以前有人也把座位让给了我。",
+          "en": "Someone once did that for me.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "我记得。那天你还不会游泳。",
+          "en": "I remember. You couldn't swim yet that day.",
+          "face": "neutral"
         }
       ]
     },
@@ -619,22 +989,59 @@
         },
         {
           "speaker": "princess",
+          "zh": "你手里的水是干什么用的？",
+          "en": "What's the water in your hand for?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "一滴就够了。往后站。",
+          "en": "One drop is enough. Stand back.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "princess",
           "zh": "怎么变成船了？",
           "en": "How did it turn into a ship?",
           "face": "asking",
           "cutaway": "ship"
         },
         {
+          "speaker": "princess",
+          "zh": "这么小，坐得下吗？",
+          "en": "It's so small. Can we fit?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "再加两滴。",
+          "en": "Two more drops.",
+          "face": "neutral"
+        },
+        {
           "speaker": "rover",
           "zh": "遇到水，墨水就会变。",
           "en": "The ink changes when it touches water.",
-          "face": "happy"
+          "face": "happy",
+          "wide": "route"
         },
         {
           "speaker": "princess",
           "zh": "原来你早就有船票了！",
           "en": "So you had your ticket all along!",
           "face": "surprised"
+        },
+        {
+          "speaker": "princess",
+          "zh": "那一整杯水会怎么样？",
+          "en": "What happens if we use the whole cup?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "上次我试过。那条街现在是码头。",
+          "en": "I tried it once. That street's a dock now.",
+          "face": "neutral"
         }
       ]
     },
@@ -682,6 +1089,30 @@
           "face": "happy"
         },
         {
+          "speaker": "merchant",
+          "zh": "我妹妹以前就住在对面。",
+          "en": "My sister used to live across the river.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "那边还有人吗？",
+          "en": "Is anyone still over there?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "每天晚上都有一盏灯亮着。",
+          "en": "A light comes on every night.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "地图上也有一盏。",
+          "en": "There's a light on the map too.",
+          "face": "neutral"
+        },
+        {
           "speaker": "rover",
           "zh": "把地图放在地上试试。",
           "en": "Try putting the map on the ground.",
@@ -693,6 +1124,19 @@
           "en": "Look, the water's coming back!",
           "face": "surprised",
           "cutaway": "suns"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "有人在对岸向我招手！",
+          "en": "Someone's waving to me from the other side!",
+          "face": "surprised",
+          "wide": "flood"
+        },
+        {
+          "speaker": "rover",
+          "zh": "快去吧，这次你们坐同一条船。",
+          "en": "Go on. This time you can take the same boat.",
+          "face": "neutral"
         }
       ]
     },
@@ -751,6 +1195,43 @@
           "zh": "我只是替大家保管。",
           "en": "I was just keeping it safe for everyone.",
           "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "那你为什么在港口等她？",
+          "en": "So why were you waiting for her at the port?",
+          "face": "asking"
+        },
+        {
+          "speaker": "captain",
+          "zh": "她知道怎么把河送回家。",
+          "en": "She knew how to bring the river home.",
+          "face": "neutral",
+          "wide": "flood"
+        },
+        {
+          "speaker": "rover",
+          "zh": "原来她故意把箱子留在那里。",
+          "en": "So she left the case there on purpose.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "她说海盗最会找宝贝。",
+          "en": "She said pirates are the best at finding treasure.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "我连自己的工资都找不到。",
+          "en": "I can't even find my own pay.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "captain",
+          "zh": "翻过来。收据背面还有一行字。",
+          "en": "Turn it over. There's another line on the back.",
+          "face": "neutral"
         }
       ]
     },
@@ -776,6 +1257,30 @@
         }
       ],
       "lines": [
+        {
+          "speaker": "rover",
+          "zh": "收据上写着，欠宁一艘船。",
+          "en": "The receipt says someone owes Ning a ship.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "船长把它送来了。去窗边看看。",
+          "en": "The captain delivered it. Look out the window.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rover",
+          "zh": "怎么只有一个纸盒子？",
+          "en": "Why is there just a cardboard box?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "下雨的时候你就知道了。",
+          "en": "You'll see when it rains.",
+          "face": "neutral"
+        },
         {
           "speaker": "rover",
           "zh": "明天我还来上班吗？",
@@ -809,6 +1314,31 @@
           "en": "Deal! Next stop, the moon.",
           "face": "surprised",
           "cutaway": "ship"
+        },
+        {
+          "speaker": "rover",
+          "zh": "你妹妹呢？",
+          "en": "Where's your sister?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "她在船上等我们。",
+          "en": "She's waiting for us on board.",
+          "face": "neutral",
+          "wide": "route"
+        },
+        {
+          "speaker": "rover",
+          "zh": "波波，你有没有听见什么声音？",
+          "en": "Bobo, do you hear something?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "是船在唱歌。今天轮到你过生日了。",
+          "en": "The ship's singing. Today it's your birthday.",
+          "face": "neutral"
         }
       ]
     },
@@ -858,6 +1388,31 @@
         },
         {
           "speaker": "willow",
+          "zh": "你把我的答案改了？",
+          "en": "Did you change my answers?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "只改了一个字。",
+          "en": "Just one character.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "可你连红笔都拿不起来。",
+          "en": "But you can't even pick up the red pen.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "我用的是月光。",
+          "en": "I write with moonlight.",
+          "face": "neutral",
+          "wide": "notebook"
+        },
+        {
+          "speaker": "willow",
           "zh": "你是鬼吗？",
           "en": "Are you a ghost?",
           "face": "asking"
@@ -867,6 +1422,18 @@
           "zh": "是个忘了名字的鬼。",
           "en": "A ghost who forgot his name.",
           "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "那我怎么称呼你？",
+          "en": "Then what should I call you?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "先叫我老师吧。你写错了三个字。",
+          "en": "Call me Teacher for now. You've got three characters wrong.",
+          "face": "neutral"
         }
       ]
     },
@@ -925,6 +1492,43 @@
           "zh": "一言为定。",
           "en": "It's a deal.",
           "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "第一页怎么是空白的？",
+          "en": "Why is the first page blank?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "把书放到窗边。",
+          "en": "Put the book by the window.",
+          "face": "neutral",
+          "wide": "notebook"
+        },
+        {
+          "speaker": "willow",
+          "zh": "有一棵树！树下还站着一排人。",
+          "en": "A tree! And a row of people standing under it.",
+          "face": "surprised"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "谁站在最后面？",
+          "en": "Who's at the back?",
+          "face": "asking"
+        },
+        {
+          "speaker": "willow",
+          "zh": "我看不清。你把脸凑得太近了。",
+          "en": "I can't see. Your face is too close.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "对不起。我忘了自己也会挡住月光。",
+          "en": "Sorry. I forgot even I can block the moonlight.",
+          "face": "sad"
         }
       ]
     },
@@ -973,6 +1577,18 @@
         },
         {
           "speaker": "willow",
+          "zh": "何奶奶，您以前在这里上学吗？",
+          "en": "Grandma He, did you go to school here?",
+          "face": "asking"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "对，这棵树就是我们的教室。",
+          "en": "Yes. This tree was our classroom.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
           "zh": "树上的字是谁写的？",
           "en": "Who wrote the words on the tree?",
           "face": "asking",
@@ -982,7 +1598,32 @@
           "speaker": "gardener",
           "zh": "一个教书的年轻人。",
           "en": "A young teacher.",
-          "face": "happy"
+          "face": "happy",
+          "wide": "branches"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "他让每个孩子在这里写下名字。",
+          "en": "He had every child write their name here.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "可是最下面那个名字只写了一半。",
+          "en": "But the name at the bottom is only half finished.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "那孩子怕打雷，一下雨就往家跑。",
+          "en": "That child feared thunder and ran home whenever it rained.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "树上那根红线还在动。",
+          "en": "That red string in the tree is still moving.",
+          "face": "neutral"
         }
       ]
     },
@@ -1032,6 +1673,18 @@
         },
         {
           "speaker": "willow",
+          "zh": "你的手怎么穿过树枝了？",
+          "en": "How did your hand go right through that branch?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "你别笑，我还穿过自己的鞋呢。",
+          "en": "Don't laugh. I slip through my own shoes too.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
           "zh": "看得见。你也住在书里吗？",
           "en": "Yes. Do you live in a book too?",
           "face": "asking"
@@ -1040,7 +1693,32 @@
           "speaker": "child",
           "zh": "不，我在等老师回来。",
           "en": "No. I'm waiting for my teacher to return.",
-          "face": "happy"
+          "face": "happy",
+          "wide": "branches"
+        },
+        {
+          "speaker": "willow",
+          "zh": "你等了多久？",
+          "en": "How long have you been waiting?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "树上的叶子掉了好多次。",
+          "en": "The tree has lost its leaves so many times.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "我陪你等。",
+          "en": "I'll wait with you.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "child",
+          "zh": "那你坐近一点。我有点怕打雷。",
+          "en": "Sit a little closer, then. I'm a bit afraid of thunder.",
+          "face": "neutral"
         }
       ]
     },
@@ -1099,6 +1777,43 @@
           "en": "Someone rowed over to pick me up every morning.",
           "face": "happy",
           "cutaway": "bridge"
+        },
+        {
+          "speaker": "willow",
+          "zh": "那个人长什么样？",
+          "en": "What did that person look like?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "看不清。我只记得船头有盏灯。",
+          "en": "I can't see a face. I only remember a lantern on the bow.",
+          "face": "neutral",
+          "wide": "ferry"
+        },
+        {
+          "speaker": "willow",
+          "zh": "你闭上眼睛，还能听见什么？",
+          "en": "Close your eyes. What else can you hear?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "有人在数，一、二、三。",
+          "en": "Someone counting. One, two, three.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "在数船上的孩子吗？",
+          "en": "Counting the children on board?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "数到十二就停了。我总觉得少了一个。",
+          "en": "It stopped at twelve. I keep thinking someone's missing.",
+          "face": "neutral"
         }
       ]
     },
@@ -1157,6 +1872,43 @@
           "zh": "那是第一位船夫的记号。",
           "en": "That was the first boatman's mark.",
           "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "船夫为什么要在桥上做记号？",
+          "en": "Why would a boatman leave his mark on a bridge?",
+          "face": "asking"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "桥修好了，孩子们就不用坐船了。",
+          "en": "Once the bridge was built, the children didn't need the boat.",
+          "face": "neutral",
+          "wide": "ferry"
+        },
+        {
+          "speaker": "willow",
+          "zh": "他不怕没工作吗？",
+          "en": "Wasn't he worried about losing his job?",
+          "face": "asking"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "他笑得比谁都开心。",
+          "en": "He smiled more than anyone.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "看，这是开桥那天的照片。",
+          "en": "Look, here's a photo from opening day.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "十二个孩子。还有一根红线。",
+          "en": "Twelve children. And a red string.",
+          "face": "neutral"
         }
       ]
     },
@@ -1206,6 +1958,18 @@
         },
         {
           "speaker": "willow",
+          "zh": "你的脚怎么没碰到地？",
+          "en": "Why aren't your feet touching the ground?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "那时候我还不是鬼。我在跳呢！",
+          "en": "I wasn't a ghost yet. I was jumping!",
+          "face": "surprised"
+        },
+        {
+          "speaker": "willow",
           "zh": "老师为什么没在里面？",
           "en": "Why isn't the teacher in it?",
           "face": "asking"
@@ -1223,7 +1987,32 @@
           "hint": {
             "reading": "zhào piàn",
             "meaning": "photo"
-          }
+          },
+          "wide": "branches"
+        },
+        {
+          "speaker": "willow",
+          "zh": "你手里还拿着什么？",
+          "en": "What else are you holding?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "一支红笔。老师让我替他保管。",
+          "en": "A red pen. Teacher asked me to look after it.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "照片后面好像有字。",
+          "en": "I think there's writing on the back.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "child",
+          "zh": "别用手擦。对着月亮看。",
+          "en": "Don't rub it. Hold it up to the moon.",
+          "face": "neutral"
         }
       ]
     },
@@ -1282,6 +2071,43 @@
           "zh": "这好像是我的字。",
           "en": "That looks like my handwriting.",
           "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "最后两个字怎么没了？",
+          "en": "Why are the last two characters gone?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "纸湿了。那天的雨一直没停。",
+          "en": "The paper got wet. The rain never stopped that day.",
+          "face": "neutral",
+          "wide": "notebook"
+        },
+        {
+          "speaker": "willow",
+          "zh": "奇怪，照片里明明有太阳。",
+          "en": "That's strange. The sun's out in the photo.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "我是在很多年以后才写的。",
+          "en": "I wrote it many years later.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "写给谁的？",
+          "en": "Who was it for?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "一个一直没来拿照片的学生。",
+          "en": "A student who never came to get her photo.",
+          "face": "neutral"
         }
       ]
     },
@@ -1331,6 +2157,18 @@
         },
         {
           "speaker": "willow",
+          "zh": "水有多深？",
+          "en": "How deep was the water?",
+          "face": "asking"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "我家二楼的窗户都看不见了。",
+          "en": "Even our upstairs windows disappeared.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
           "zh": "孩子们怎么上学？",
           "en": "How did the children get to school?",
           "face": "asking"
@@ -1339,7 +2177,32 @@
           "speaker": "gardener",
           "zh": "老师把教室搬到了山上。",
           "en": "The teacher moved the classroom up the hill.",
-          "face": "happy"
+          "face": "happy",
+          "wide": "hill"
+        },
+        {
+          "speaker": "willow",
+          "zh": "那天来了几个学生？",
+          "en": "How many students made it that day?",
+          "face": "asking"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "十二个，一个都没少。",
+          "en": "Twelve. Every single one.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "可是老师一直在找第十三个人。",
+          "en": "But Teacher keeps looking for a thirteenth person.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "他呀，每次点名都忘了算自己。",
+          "en": "That man always forgot to count himself.",
+          "face": "sad"
         }
       ]
     },
@@ -1388,6 +2251,31 @@
         },
         {
           "speaker": "willow",
+          "zh": "后来呢？",
+          "en": "And then?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "第二天，学校搬走了。",
+          "en": "The next day, the school moved away.",
+          "face": "sad"
+        },
+        {
+          "speaker": "willow",
+          "zh": "你没跟大家一起走吗？",
+          "en": "Didn't you go with everyone else?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "我去了，可那支笔留在了树下。",
+          "en": "I did, but the pen stayed under the tree.",
+          "face": "neutral",
+          "wide": "branches"
+        },
+        {
+          "speaker": "willow",
           "zh": "你叫什么？",
           "en": "What's your name?",
           "face": "asking"
@@ -1398,6 +2286,18 @@
           "en": "Xiaoyu. Yu as in rain.",
           "face": "happy",
           "cutaway": "rain"
+        },
+        {
+          "speaker": "willow",
+          "zh": "我找到那支笔了。",
+          "en": "I found the pen.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "child",
+          "zh": "那你帮我问问老师，明天到了吗？",
+          "en": "Then ask Teacher for me. Has tomorrow come yet?",
+          "face": "asking"
         }
       ]
     },
@@ -1456,6 +2356,43 @@
           "en": "Like the rain outside. And like my student Xiaoyu.",
           "face": "happy",
           "cutaway": "rain"
+        },
+        {
+          "speaker": "willow",
+          "zh": "她一直在等你教她。",
+          "en": "She's still waiting for you to teach her.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "这么多年了，她还记得？",
+          "en": "After all these years, she remembers?",
+          "face": "asking"
+        },
+        {
+          "speaker": "willow",
+          "zh": "她说，明天到了吗？",
+          "en": "She asked if tomorrow had come.",
+          "face": "asking",
+          "wide": "notebook"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "我一直以为明天还很远。",
+          "en": "I thought tomorrow was still a long way away.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "窗外天亮了。",
+          "en": "It's getting light outside.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "把书带到树下吧。今天上课。",
+          "en": "Take the book under the tree. Class is today.",
+          "face": "neutral"
         }
       ]
     },
@@ -1523,6 +2460,43 @@
           "en": "Teacher, you're finally here to teach us.",
           "face": "happy",
           "cutaway": "book"
+        },
+        {
+          "speaker": "child",
+          "zh": "老师，我的手拿不住笔。",
+          "en": "Teacher, my hand can't hold the pen.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "用手指在雾里写。慢慢来。",
+          "en": "Write in the mist with your finger. Take it slowly.",
+          "face": "neutral",
+          "wide": "branches"
+        },
+        {
+          "speaker": "child",
+          "zh": "小，雨。你看，我写完了！",
+          "en": "Xiao. Yu. Look, I finished it!",
+          "face": "surprised"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "我看见了。这次我得给你满分。",
+          "en": "I see it. Full marks this time.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "child",
+          "zh": "老师，你还没点名呢。",
+          "en": "Teacher, you haven't called the roll yet.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "小雨。林老师。今天我们都到了。",
+          "en": "Xiaoyu. Teacher Lin. We're both here today.",
+          "face": "neutral"
         }
       ]
     },
@@ -1572,6 +2546,31 @@
         },
         {
           "speaker": "willow",
+          "zh": "你说每天有人来接你。",
+          "en": "You said someone picked you up every morning.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "是孩子们。他们在对岸喊我的名字。",
+          "en": "The children. They called my name from the other bank.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "所以你才一直往回划。",
+          "en": "So that's why you kept rowing back.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "这次我可以把船停下了。",
+          "en": "This time I can put the boat to rest.",
+          "face": "neutral",
+          "wide": "ferry"
+        },
+        {
+          "speaker": "willow",
           "zh": "难怪书里总有水的味道。",
           "en": "That explains why the book always smells of water.",
           "face": "happy"
@@ -1581,6 +2580,18 @@
           "zh": "谢谢你让我想起来。",
           "en": "Thank you for helping me remember.",
           "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "那我明天还能见到你吗？",
+          "en": "Will I still see you tomorrow?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "翻开书吧。我给你留了一道题。",
+          "en": "Open the book. I left you a question.",
+          "face": "neutral"
         }
       ]
     },
@@ -1629,6 +2640,43 @@
         },
         {
           "speaker": "willow",
+          "zh": "最后一道题是，谁把故事带过了河？",
+          "en": "The last question was, who carried the story across the river?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "船夫？",
+          "en": "The boatman?",
+          "face": "asking"
+        },
+        {
+          "speaker": "willow",
+          "zh": "我也这么写。早上起来，答案又被改了。",
+          "en": "That's what I wrote. This morning my answer had changed again.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "child",
+          "zh": "这次改成了什么？",
+          "en": "What did it say this time?",
+          "face": "asking",
+          "wide": "hill"
+        },
+        {
+          "speaker": "willow",
+          "zh": "他写的是，读这本书的人。",
+          "en": "He wrote, the person reading this book.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "child",
+          "zh": "那现在轮到你了。",
+          "en": "Then it's your turn now.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
           "zh": "写了你和林老师的故事。",
           "en": "Yours and Teacher Lin's.",
           "face": "happy"
@@ -1639,6 +2687,18 @@
           "en": "Then I can go fly my kite in peace.",
           "face": "happy",
           "cutaway": "kite"
+        },
+        {
+          "speaker": "willow",
+          "zh": "你的风筝线还在我手里！",
+          "en": "I'm still holding your kite string!",
+          "face": "surprised"
+        },
+        {
+          "speaker": "child",
+          "zh": "松手吧。我知道回家的路了。",
+          "en": "Let go. I know my way home now.",
+          "face": "neutral"
         }
       ]
     },
@@ -1688,6 +2748,31 @@
         },
         {
           "speaker": "signal",
+          "zh": "他下班前一般会做什么？",
+          "en": "What would he usually do before leaving?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "关灯，把杯子放在我左边。",
+          "en": "Turn off the lights and put his cup on my left.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "为什么是左边？",
+          "en": "Why the left?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "右边留给我写字。他说我也需要空间。",
+          "en": "The right was for my writing. He said I needed space too.",
+          "face": "neutral",
+          "wide": "midnight"
+        },
+        {
+          "speaker": "signal",
           "zh": "他被人杀害了。你知道吗？",
           "en": "He was murdered. Did you know?",
           "face": "asking"
@@ -1696,6 +2781,18 @@
           "speaker": "android",
           "zh": "我只知道他没有说晚安。",
           "en": "All I know is he never said good night.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "他的杯子呢？",
+          "en": "Where's his cup?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "还在我右边。",
+          "en": "Still on my right.",
           "face": "neutral"
         }
       ]
@@ -1745,6 +2842,31 @@
         },
         {
           "speaker": "signal",
+          "zh": "他为什么教它写字？",
+          "en": "Why did he teach it to write?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "有位老人听不见了。",
+          "en": "One of the patients lost her hearing.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "所以它学会了给她写便条？",
+          "en": "So it learned to write her notes?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "第一张写的是，您的猫又胖了。",
+          "en": "The first one said, your cat's put on weight again.",
+          "face": "neutral",
+          "wide": "midnight"
+        },
+        {
+          "speaker": "signal",
           "zh": "那它为什么在实验室？",
           "en": "Then why was it in the lab?",
           "face": "asking",
@@ -1754,6 +2876,18 @@
           "speaker": "coder",
           "zh": "昨晚是最后一次测试。",
           "en": "Last night was its final test.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "测试什么？",
+          "en": "What were they testing?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "如果有人要看病人的秘密，它会不会说不。",
+          "en": "Whether it could say no to someone asking for a patient's secrets.",
           "face": "neutral"
         }
       ]
@@ -1803,6 +2937,18 @@
         },
         {
           "speaker": "signal",
+          "zh": "那时候你在做什么？",
+          "en": "What were you doing then?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "给一位病人写明天的天气。",
+          "en": "Writing tomorrow's weather forecast for a patient.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
           "zh": "什么时候重新开始的？",
           "en": "When did you start again?",
           "face": "asking"
@@ -1813,6 +2959,31 @@
           "en": "Nine twenty. Where did those ten minutes go?",
           "face": "asking",
           "cutaway": "chip"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你写完了吗？",
+          "en": "Did you finish?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "只写了半个雨字。",
+          "en": "I only got halfway through the character for rain.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "这张纸上为什么有两个时间？",
+          "en": "Why are there two times on this paper?",
+          "face": "asking",
+          "wide": "tape"
+        },
+        {
+          "speaker": "android",
+          "zh": "前一个是我写的。后一个不是。",
+          "en": "I wrote the first one. The second isn't mine.",
+          "face": "neutral"
         }
       ]
     },
@@ -1871,6 +3042,43 @@
           "en": "He said memories aren't for sale.",
           "face": "neutral",
           "cutaway": "chip"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你们开了多少钱？",
+          "en": "How much did you offer?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rival",
+          "zh": "够他再建十个实验室。",
+          "en": "Enough for ten more labs.",
+          "face": "neutral",
+          "wide": "skyline"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你亲自去找过他吗？",
+          "en": "Did you ever go to see him yourself?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rival",
+          "zh": "没有。我们连面都没见过。",
+          "en": "No. We never even met.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "这张照片里的人是谁？",
+          "en": "Who's the person in this photograph?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rival",
+          "zh": "雨太大了。我只看得见一把伞。",
+          "en": "The rain's too heavy. All I can see is an umbrella.",
+          "face": "neutral"
         }
       ]
     },
@@ -1929,6 +3137,43 @@
           "zh": "可以。可是我怕你不相信我。",
           "en": "Yes. But I'm afraid you won't believe me.",
           "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你先唱给我听。",
+          "en": "Sing it for me first.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "叮，叮，咚。最后一个音低一点。",
+          "en": "Ding, ding, dong. The last note goes down.",
+          "face": "neutral",
+          "wide": "tape"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你还记得声音是从哪儿来的吗？",
+          "en": "Do you remember where the sound came from?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "那把伞下面。",
+          "en": "Under that umbrella.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你看见拿伞的人了吗？",
+          "en": "Did you see who was holding it?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "没有，可是伞收起来以后，音乐也停了。",
+          "en": "No, but when the umbrella closed, the music stopped too.",
+          "face": "neutral"
         }
       ]
     },
@@ -1978,6 +3223,18 @@
         },
         {
           "speaker": "signal",
+          "zh": "我今天已经听了十七遍。",
+          "en": "I've heard it seventeen times today.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "coder",
+          "zh": "你也坐地铁来的吗？",
+          "en": "Did you take the subway too?",
+          "face": "asking"
+        },
+        {
+          "speaker": "signal",
           "zh": "实验室附近有广告牌吗？",
           "en": "Are there any billboards near the lab?",
           "face": "asking",
@@ -1995,7 +3252,32 @@
           "speaker": "coder",
           "zh": "最近的也在两公里外。",
           "en": "Even the nearest one is two kilometres away.",
+          "face": "neutral",
+          "wide": "skyline"
+        },
+        {
+          "speaker": "signal",
+          "zh": "除了广告牌，还有什么会响？",
+          "en": "What else plays that tune besides a billboard?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "北辰去年的礼物。一把会唱歌的伞。",
+          "en": "Last year's gift from Beichen. A singing umbrella.",
           "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "谁会把广告写进雨伞里？",
+          "en": "Who puts an advert in an umbrella?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "一个很怕别人忘了他的人。",
+          "en": "Someone who really hates being forgotten.",
+          "face": "sad"
         }
       ]
     },
@@ -2038,6 +3320,18 @@
         },
         {
           "speaker": "signal",
+          "zh": "那我带你去楼顶看看。",
+          "en": "Then let me show you the roof.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rival",
+          "zh": "今天还在漏水，我不想再弄湿鞋子。",
+          "en": "It's still leaking today. I don't want to get my shoes wet again.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
           "zh": "那你怎么知道楼顶漏水？",
           "en": "Then how do you know the roof leaks?",
           "face": "asking",
@@ -2053,7 +3347,32 @@
           "speaker": "signal",
           "zh": "你刚才说你们没见过面。",
           "en": "You just said you'd never met.",
+          "face": "neutral",
+          "wide": "skyline"
+        },
+        {
+          "speaker": "rival",
+          "zh": "我们通过电话。你也可以问那个助手。",
+          "en": "We spoke on the phone. Ask the assistant.",
           "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "我还没告诉你，房间里有个助手。",
+          "en": "I haven't told you there was an assistant in that room.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rival",
+          "zh": "我想先喝杯水。",
+          "en": "I'd like a glass of water first.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "好。杯子放左边，还是右边？",
+          "en": "Of course. Shall I put it on the left or the right?",
+          "face": "asking"
         }
       ]
     },
@@ -2102,6 +3421,18 @@
           "cutaway": "wave"
         },
         {
+          "speaker": "android",
+          "zh": "你听见我怎么称呼他了吗？",
+          "en": "Did you hear what I called him?",
+          "face": "asking"
+        },
+        {
+          "speaker": "signal",
+          "zh": "我再听一遍。",
+          "en": "I'll listen again.",
+          "face": "neutral"
+        },
+        {
           "speaker": "signal",
           "zh": "对，但你叫他陈先生。",
           "en": "Yes, but you called him Mr Chen.",
@@ -2111,6 +3442,31 @@
           "speaker": "android",
           "zh": "我一直叫他老师。",
           "en": "I've always called him Teacher.",
+          "face": "neutral",
+          "wide": "tape"
+        },
+        {
+          "speaker": "signal",
+          "zh": "电话里还有一声咳嗽。",
+          "en": "There's a cough on the call too.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "我没有肺。",
+          "en": "I don't have lungs.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "那是谁在咳嗽？",
+          "en": "Then who's coughing?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "三个月前，老师感冒了。",
+          "en": "Three months ago, Teacher had a cold.",
           "face": "neutral"
         }
       ]
@@ -2179,6 +3535,43 @@
           "zh": "三个月前，公开演示的时候。",
           "en": "Three months ago, during the public demo.",
           "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "当时谁坐在第一排？",
+          "en": "Who was in the front row?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "北辰的杜经理。他还问了一个问题。",
+          "en": "Director Du from Beichen. He even asked a question.",
+          "face": "neutral",
+          "wide": "tape"
+        },
+        {
+          "speaker": "signal",
+          "zh": "他说了什么？",
+          "en": "What did he say?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "他说，能不能只买声音？",
+          "en": "He asked if he could buy just the voice.",
+          "face": "asking"
+        },
+        {
+          "speaker": "signal",
+          "zh": "陈博士怎么回答？",
+          "en": "What did Dr Chen say?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "他说，你得问声音的主人。",
+          "en": "He said, you'll have to ask the owner of the voice.",
+          "face": "neutral"
         }
       ]
     },
@@ -2237,6 +3630,31 @@
         },
         {
           "speaker": "signal",
+          "zh": "你可以拒绝。",
+          "en": "You can say no.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "你不会把我关掉吗？",
+          "en": "You won't switch me off?",
+          "face": "asking"
+        },
+        {
+          "speaker": "signal",
+          "zh": "不会。我也有不想给别人看的东西。",
+          "en": "No. There are things I'd rather keep private too.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "那我们先说好，只看跟老师有关的部分。",
+          "en": "Then let's agree to look only at the part about Teacher.",
+          "face": "neutral",
+          "wide": "midnight"
+        },
+        {
+          "speaker": "signal",
           "zh": "那些记录由病人自己决定。",
           "en": "The patients decide about those records.",
           "face": "neutral"
@@ -2245,6 +3663,18 @@
           "speaker": "android",
           "zh": "那我给你看最后一条留言。",
           "en": "Then I'll show you the last message.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你准备好了再放。",
+          "en": "Play it when you're ready.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "请你坐近一点。我不想一个人听。",
+          "en": "Please sit closer. I don't want to hear it alone.",
           "face": "neutral"
         }
       ]
@@ -2295,15 +3725,52 @@
         },
         {
           "speaker": "android",
+          "zh": "他先叫了我的名字。",
+          "en": "He said my name first.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "coder",
+          "zh": "他怎么叫你的？",
+          "en": "What did he call you?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "小七。他第一次没叫我的号码。",
+          "en": "Seven. It was the first time he didn't use my serial number.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "coder",
+          "zh": "然后呢？",
+          "en": "And then?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
           "zh": "如果我没回来，就去找小乔。",
           "en": "“If I don't come back, go find Qiao.”",
-          "face": "neutral"
+          "face": "neutral",
+          "wide": "tape"
         },
         {
           "speaker": "coder",
           "zh": "我就是小乔。他把合同交给我了。",
           "en": "I'm Qiao. He gave me the contract.",
           "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "那他为什么没有回来？",
+          "en": "Then why didn't he come back?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "我也想问他。最后一班车我等了两次。",
+          "en": "I wish I could ask him. I waited for the last bus two nights in a row.",
+          "face": "sad"
         }
       ]
     },
@@ -2362,6 +3829,43 @@
           "en": "Right. That night I saw Beichen's manager enter the lab.",
           "face": "neutral",
           "cutaway": "lab"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你为什么今天才告诉我？",
+          "en": "Why wait until today to tell me?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "我怕你们先把小七关掉。",
+          "en": "I was afraid you'd switch Seven off first.",
+          "face": "neutral",
+          "wide": "midnight"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你有证据吗？",
+          "en": "Do you have proof?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "门口的照片。九点十分，他进去了。",
+          "en": "Photos from the entrance. He went in at nine ten.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "九点二十分呢？",
+          "en": "What about nine twenty?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "他一个人走了，手里多了陈博士的杯子。",
+          "en": "He left alone, carrying Dr Chen's cup.",
+          "face": "sad"
         }
       ]
     },
@@ -2419,6 +3923,31 @@
         },
         {
           "speaker": "signal",
+          "zh": "你拿走了他的杯子，为什么又送回来？",
+          "en": "You took his cup. Why bring it back?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rival",
+          "zh": "我以为放回原处，就没人会发现。",
+          "en": "I thought nobody would notice if I put it back.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "可你放错了地方。",
+          "en": "But you put it in the wrong place.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rival",
+          "zh": "那十分钟里，他一直说不。",
+          "en": "For those ten minutes, he kept saying no.",
+          "face": "neutral",
+          "wide": "skyline"
+        },
+        {
+          "speaker": "signal",
           "zh": "是你杀了他，还想让助手负责？",
           "en": "You killed him and tried to blame the assistant?",
           "face": "asking",
@@ -2428,6 +3957,36 @@
           "speaker": "rival",
           "zh": "是的。助手是无辜的。",
           "en": "Yes. The assistant is innocent.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "电话里的声音也是你们放的？",
+          "en": "Did your company play the voice on the call too?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rival",
+          "zh": "是。我们以为没人会听出区别。",
+          "en": "Yes. We thought nobody would hear the difference.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "有人听出来了。",
+          "en": "Someone did.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "rival",
+          "zh": "谁？",
+          "en": "Who?",
+          "face": "asking"
+        },
+        {
+          "speaker": "signal",
+          "zh": "一个每天等他说晚安的朋友。",
+          "en": "A friend who waited for him to say goodnight every day.",
           "face": "neutral"
         }
       ]
@@ -2477,6 +4036,31 @@
         },
         {
           "speaker": "signal",
+          "zh": "你可以自己决定。",
+          "en": "You can decide for yourself.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "这是老师留给我的最后一次测试吗？",
+          "en": "Is this Teacher's last test for me?",
+          "face": "asking"
+        },
+        {
+          "speaker": "signal",
+          "zh": "不是。今天没有考试。",
+          "en": "No. No tests today.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "那我可以先把那个雨字写完了。",
+          "en": "Then I can finish writing that character for rain.",
+          "face": "neutral",
+          "wide": "dawn"
+        },
+        {
+          "speaker": "signal",
           "zh": "当然。你想先去哪里？",
           "en": "Of course. Where do you want to go first?",
           "face": "asking",
@@ -2486,6 +4070,30 @@
           "speaker": "android",
           "zh": "去医院。有人在等我说早安。",
           "en": "To the hospital. Someone's waiting for me to say good morning.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "她听得见你说话吗？",
+          "en": "Can she hear you speak?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "听不见。所以我带了笔。",
+          "en": "No. That's why I brought a pen.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你在纸上画了什么？",
+          "en": "What did you draw on the paper?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "一只瘦了一点的猫。",
+          "en": "A slightly slimmer cat.",
           "face": "neutral"
         }
       ]
@@ -2537,6 +4145,43 @@
           "speaker": "merchant",
           "zh": "得，聽朝九點開船。",
           "en": "Sure. The ferry leaves at nine tomorrow morning."
+        },
+        {
+          "speaker": "rover",
+          "zh": "我張飛係尋日嘅，仲用唔用得？",
+          "en": "My ticket was for yesterday. Can I still use it?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "你做咩遲咗成日呀？",
+          "en": "How come you're a whole day late?",
+          "face": "asking",
+          "wide": "port"
+        },
+        {
+          "speaker": "rover",
+          "zh": "我搭錯船，去咗月球。",
+          "en": "I got on the wrong ship and went to the moon.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "有冇帶手信返嚟呀？",
+          "en": "Did you bring back a souvenir?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "得一舊石頭，得唔得呀？",
+          "en": "Just a rock. Will that do?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "得！我正想搵樣嘢頂住道門。",
+          "en": "Perfect! I need something to prop the door open.",
+          "face": "surprised"
         }
       ]
     },
@@ -2580,8 +4225,45 @@
         },
         {
           "speaker": "willow",
+          "zh": "睇完喇，不過有一頁唔見咗。",
+          "en": "Yes, but one page is missing.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "你睇吓窗邊。",
+          "en": "Look by the window.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "willow",
+          "zh": "張紙點解自己識飛嘅？",
+          "en": "How can that page fly by itself?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "佢都想出去玩吓嘛。",
+          "en": "It wants to play outside too.",
+          "face": "neutral",
+          "wide": "notebook"
+        },
+        {
+          "speaker": "willow",
+          "zh": "搵到喇！你想我而家還書呀？",
+          "en": "Found it! Should I return the book now?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "係呀，你睇完最後一頁未呀？",
+          "en": "Yes. Did you finish the last page?",
+          "face": "asking"
+        },
+        {
+          "speaker": "willow",
           "zh": "睇完喇，多謝你。",
-          "en": "Yes, thank you."
+          "en": "I did. Thank you."
         },
         {
           "speaker": "scholar",
@@ -2630,6 +4312,18 @@
         },
         {
           "speaker": "signal",
+          "zh": "我見到兩個路口，邊個先啱？",
+          "en": "I see two crossings. Which one?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "有間花舖嗰個。",
+          "en": "The one with the flower shop.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
           "zh": "行幾耐先到呀？",
           "en": "How long does it take on foot?"
         },
@@ -2637,6 +4331,31 @@
           "speaker": "android",
           "zh": "大概五分鐘。",
           "en": "About five minutes."
+        },
+        {
+          "speaker": "signal",
+          "zh": "我想買束花，仲夠唔夠時間呀？",
+          "en": "Do I have time to buy flowers?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "夠呀。你去探邊個呀？",
+          "en": "Sure. Who are you visiting?",
+          "face": "asking"
+        },
+        {
+          "speaker": "signal",
+          "zh": "一個教我寫字嘅朋友。",
+          "en": "A friend who taught me to write.",
+          "face": "neutral",
+          "wide": "dawn"
+        },
+        {
+          "speaker": "android",
+          "zh": "咁記得買埋張卡喇。",
+          "en": "Remember to get a card too, then.",
+          "face": "neutral"
         }
       ]
     }

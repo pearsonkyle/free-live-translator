@@ -115,6 +115,22 @@ const cutaway = z.enum([
 ]);
 const line = z.object({
   cutaway: cutaway.optional(),
+  wide: z
+    .enum([
+      'pawn',
+      'port',
+      'route',
+      'flood',
+      'notebook',
+      'branches',
+      'ferry',
+      'hill',
+      'midnight',
+      'skyline',
+      'tape',
+      'dawn',
+    ])
+    .optional(),
   speaker: text,
   zh: text,
   en: text,
@@ -153,7 +169,7 @@ export const sceneClipSchema = z
     /** The course unit the clip goes with. */
     unit: text.optional(),
     speakers: z.array(speaker).min(1).max(3),
-    lines: z.array(line).min(3).max(12),
+    lines: z.array(line).min(3).max(16),
   })
   .superRefine((clip, context) => {
     const ids = new Set(clip.speakers.map((one) => one.id));
@@ -176,6 +192,7 @@ export const clipsSchema = z.object({ clips: z.array(sceneClipSchema).min(1) });
 /** One line of any clip; times (seconds) when it plays from a recording. */
 export interface ClipLine {
   cutaway?: SceneLine['cutaway'];
+  wide?: SceneLine['wide'];
   zh: string;
   en: string;
   speaker?: string | undefined;

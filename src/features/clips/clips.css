@@ -458,3 +458,36 @@
   font-weight: 600;
   font-size: 0.86rem;
 }
+.scene-english {
+  margin: 8px auto 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.18rem);
+  line-height: 1.4;
+  color: var(--c-ink);
+  max-width: 48ch;
+}
+.episode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.episode-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--c-link);
+}
+@media (max-width: 375px) {
+  .clip-steps {
+    gap: 6px;
+  }
+  .clip-steps .btn {
+    padding-inline: 8px;
+    min-width: 44px;
+  }
+}
+.clip-steps .restart-clip {
+  flex-basis: 100%;
+}

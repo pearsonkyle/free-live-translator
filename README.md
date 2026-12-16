@@ -94,13 +94,26 @@ picture to change languages on the current line. The [Chinese caption stays visi
 
 <p align="center">
   <img src="docs/images/orbit-01.png" alt="A space pirate asks about work at an alien pawnshop" width="245">
-  <img src="docs/images/river-01.png" alt="A schoolgirl meets a ghost in a sunlit classroom" width="245">
+  <img src="docs/images/river-01.png" alt="A schoolgirl meets a ghost in a classroom" width="245">
   <img src="docs/images/echo-01.png" alt="Detective An interviews Unit Seven" width="245">
 </p>
 
-Once per episode, a second panel shows a clue from the dialogue. Reduced
-motion skips the cutaway. Save the highlighted word to keep its short meaning
-and pronunciation with the example sentence.
+The 45 story episodes have 10–13 lines each, with 459 lines in all. Press
+**Play** after the final line to start again. **Start over** jumps back during
+an episode. **Replay line** repeats just the current sentence. To keep watching,
+check **Play next episode**. The next chapter keeps your audio language, speed
+and caption choice. Playback stops at the end of the series in that language.
+
+Each chapter cuts to a wider view and shows a detail from the dialogue in a
+second panel. Reduced motion skips both cuts. [Teacher Lin and Xiaoyu](docs/images/river-12.png)
+keep their ghostly glow even with motion off. Save the highlighted word to
+keep its meaning and pronunciation with the example sentence.
+
+<p align="center">
+  <img src="docs/images/wide-orbit-04.png" alt="A view of the spaceport in Orbit Pawn" width="245">
+  <img src="docs/images/wide-river-01.png" alt="Ghost lights rise from a notebook in River of Names" width="245">
+  <img src="docs/images/wide-echo-03.png" alt="A recording from the investigation in Echo Protocol" width="245">
+</p>
 
 <p align="center">
   <img src="docs/images/cut-orbit-02.png" alt="Ning and the star map for sale" width="245">
@@ -108,7 +121,8 @@ and pronunciation with the example sentence.
   <img src="docs/images/cut-echo-01.png" alt="Unit Seven recalls the lab" width="245">
 </p>
 
-Pausing leaves the current caption below the picture. Each of the 30 characters
+Chinese and English captions stay below the picture when you pause.
+Use **Hide translation** to practise with Chinese alone. Each of the 30 characters
 has a Mandarin voice profile. Five roles also have [locally generated dialogue](docs/tts.md)
 for every Mandarin appearance. [See the paused clinic scene on a phone](docs/images/paused-390.png).
 
@@ -214,7 +228,7 @@ This app is built on open models and open data.
   [OpenCC](https://github.com/BYVoid/OpenCC) (Hong Kong characters) and Piper
   and VITS voices from
   [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
-  (reading aloud, see [docs/tts.md](docs/tts.md)). The 86 prerecorded scene lines were made
+  (reading aloud, see [docs/tts.md](docs/tts.md)). The 211 prerecorded scene lines were made
   locally with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS). The word recordings were made
   on a computer with the Matcha Baker voice from sherpa-onnx (Apache-2.0; its
   training data is for non-commercial use, see

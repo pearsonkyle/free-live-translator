@@ -37,17 +37,17 @@ checks do not establish intelligibility or replace native-speaker review.
 
 ### Prerecorded scene dialogue
 
-Five characters have complete Mandarin dialogue sets made with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS) on a local Mac. The browser downloads 86 mono MP3 files (24 kHz, about 1.7 MB total) with the app. It does not load Qwen's weights. The [recording index](../content/clips/takes.json) matches the exact speaker and Chinese line. A changed line or a failed decode falls back to browser synthesis. Speed changes preserve pitch.
+Five characters have complete Mandarin dialogue sets made with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS) on a local Mac. The browser downloads 211 mono MP3 files (24 kHz, about 4.1 MB total) with the app. It does not load Qwen's weights. The [recording index](../content/clips/takes.json) matches the exact speaker and Chinese line. A changed line or a failed decode falls back to browser synthesis. Speed changes preserve pitch.
 
 | Role         | Voice    | Lines | Estimated median pitch |
 | ------------ | -------- | ----- | ---------------------- |
 | Doctor       | Uncle Fu | 6     | 153 Hz                 |
-| Ning         | Vivian   | 26    | 250 Hz                 |
-| Teacher Lin  | Ryan     | 14    | 117 Hz                 |
-| Detective An | Serena   | 26    | 210 Hz                 |
-| Unit Seven   | Aiden    | 14    | 129 Hz                 |
+| Ning         | Vivian   | 66    | 250 Hz                 |
+| Teacher Lin  | Ryan     | 35    | 112 Hz                 |
+| Detective An | Serena   | 68    | 222 Hz                 |
+| Unit Seven   | Aiden    | 36    | 135 Hz                 |
 
-The audio pass checked duration, silences, levels and approximate pitch in voiced frames. The local SenseVoice recognizer transcribed the encoded takes. We compared the resulting Pinyin with the script and rerendered mismatches. All 86 final files passed this text comparison. A recognizer can infer a word from context, so this cannot certify individual tones. Two other trial roles stayed on the browser cast because their generated takes had inconsistent readings.
+The audio pass checked duration, silences, levels and approximate pitch in voiced frames. The local SenseVoice recognizer transcribed the encoded takes. We compared the resulting Pinyin with the script and rerendered mismatches. All 211 final files passed this text comparison. A recognizer can infer a word from context, so this cannot certify individual tones. Two other trial roles stayed on the browser cast because their generated takes had inconsistent readings.
 
 ### English scene playback
 

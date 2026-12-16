@@ -27,6 +27,8 @@ export interface ClipMessages {
     audio: string;
     play: string;
     pause: string;
+    restart: string;
+    autoplay: string;
     line: (at: number, total: number) => string;
     previous: string;
     next: string;
@@ -138,6 +140,8 @@ const en: ClipMessages = {
     audio: 'Audio',
     play: 'Play',
     pause: 'Pause',
+    restart: 'Start over',
+    autoplay: 'Play next episode',
     line: (at, total) => `Line ${String(at)} of ${String(total)}`,
     previous: 'Previous line',
     next: 'Next line',
@@ -258,6 +262,8 @@ const zhHans: ClipMessages = {
     audio: '配音',
     play: '播放',
     pause: '暂停',
+    restart: '从头播放',
+    autoplay: '自动连播',
     line: (at, total) => `第 ${String(at)} 句，共 ${String(total)} 句`,
     previous: '上一句',
     next: '下一句',
@@ -373,6 +379,8 @@ const zhHant: ClipMessages = {
     audio: '配音',
     play: '播放',
     pause: '暫停',
+    restart: '從頭播放',
+    autoplay: '自動連播',
     line: (at, total) => `第 ${String(at)} 句，共 ${String(total)} 句`,
     previous: '上一句',
     next: '下一句',

@@ -1210,3 +1210,87 @@
     transform: translateX(var(--enter));
   }
 }
+
+/* The veil stays visible in thumbnails and with reduced motion. */
+.ghost-ink {
+  filter: grayscale(0.54) sepia(0.26) hue-rotate(131deg) saturate(1.4) brightness(1.12)
+    drop-shadow(0 0 3px #bcffff) drop-shadow(0 0 10px #57fff1);
+}
+.mist-seed {
+  opacity: 0.72;
+}
+.story-wide {
+  transform-origin: 50% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-art.playing .spirit-light {
+    animation: spirit-drift 3.1s ease-in-out infinite alternate;
+  }
+  .scene-art.playing .mist-seed {
+    animation: mote-rise 4s linear infinite;
+  }
+  .scene-art:not(.playing) .story-wide {
+    animation-play-state: paused;
+  }
+  .scene-art .story-wide {
+    animation: memory-view 4.8s ease-out both;
+  }
+  .scene-art.playing .flight-path {
+    animation: route-trace 1.6s linear infinite;
+  }
+  .scene-art.playing .equalizer-bar {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: echo-level 0.37s ease-in-out infinite alternate;
+  }
+}
+@keyframes echo-level {
+  from {
+    transform: scaleY(0.12);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes route-trace {
+  to {
+    stroke-dashoffset: -84;
+  }
+}
+@keyframes memory-view {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  6% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.09);
+  }
+}
+@keyframes spirit-drift {
+  from {
+    opacity: 0.7;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-14px);
+  }
+}
+@keyframes mote-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(38px);
+  }
+  30%,
+  65% {
+    opacity: 0.86;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(7px, -60px);
+  }
+}

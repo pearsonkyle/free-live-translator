@@ -6,9 +6,15 @@ The [three series](../content/clips/series.json) add 45 conversations. Each seri
 
 The classroom and library use local Qwen Image Edit passes to clear background figures before placing the cast. Camera changes interpolate from the current view. The player's paused caption stays below the artwork. [Phone](images/paused-390.png) and [desktop](images/paused-1280.png) show the clinic after pausing.
 
+## Ghosts and wider shots
+
+Teacher Lin and Xiaoyu share a translucent gradient mask, cool highlights and floating lights. The mask fades the lower edge of each portrait while keeping the eyes and mouth readable. Check [their classroom scene](images/river-12.png) when adjusting the effect.
+
+Each chapter uses one of twelve local Qwen paintings for a full-frame shot. Place the `wide` cue on a different line from the detail panel. The corresponding `wide-*.webp` fills the frame when the voice starts. Select a line long enough to read the image. A paused shot stays visible. Reduced motion keeps the portraits in view.
+
 ## Illustrated cutaways
 
-Each optional episode has one line with a `cutaway` chosen from the scene schema. The player shows the matching `detail-*.webp` on the listener’s side. Leave space around the subject for the diagonal crop. Keep the speaker and the captions clear. Verify the paused view and reduced motion, which both hide the panel. A line’s optional `hint` supplies the short contextual reading and meaning used on screen and in saved words. The course audit checks character readings across all 343 lines. The unit progression checks apply to the course clips.
+Each optional episode has one line with a `cutaway` chosen from the scene schema. The player shows the matching `detail-*.webp` on the listener’s side. Leave space around the subject for the diagonal crop. Keep the speaker and the captions clear. Verify the paused view and reduced motion, which both hide the panel. A line’s optional `hint` supplies the short contextual reading and meaning used on screen and in saved words. The course audit checks character readings across all 622 lines. The unit progression checks apply to the course clips.
 
 ## Adding a conversation
 

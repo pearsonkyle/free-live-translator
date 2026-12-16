@@ -250,6 +250,73 @@ function Atmosphere({ world, setting }: { world: string; setting: string }): JSX
     </g>
   );
 }
+// The two spirits let scenery show through their sleeves, but their eyes
+// and lips stay opaque enough for speech practice.
+function Spirit({ children }: { children: JSX.Element }): JSX.Element {
+  const uid = useId();
+  return (
+    <g className="river-spirit">
+      <defs>
+        <linearGradient id={uid + 'mist'} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="white" stopOpacity=".78" />
+          <stop offset=".4" stopColor="white" stopOpacity=".96" />
+          <stop offset=".61" stopColor="white" stopOpacity=".75" />
+          <stop offset=".98" stopColor="white" stopOpacity=".08" />
+        </linearGradient>
+        <mask
+          id={uid + 'veil'}
+          maskUnits="userSpaceOnUse"
+          x="-500"
+          y="-380"
+          width="1000"
+          height="760"
+        >
+          <rect x="-500" y="-345" width="1000" height="630" fill={`url(#${uid}mist)`} />
+        </mask>
+        <radialGradient id={uid + 'light'}>
+          <stop stopColor="#edffff" />
+          <stop offset=".4" stopColor="#70fffa" stopOpacity=".86" />
+          <stop offset="1" stopColor="#16e3e8" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g className="ghost-ink" mask={`url(#${uid}veil)`}>
+        {children}
+      </g>
+      {[
+        [119, -148],
+        [-102, 123],
+        [195, 40],
+      ].map(([x, y], i) => (
+        <g
+          key={i}
+          transform={`translate(${String(x)},${String(y)}) scale(${String(i === 0 ? 1 : 0.64)})`}
+        >
+          <g className="spirit-light" style={{ animationDelay: String(-i * 1.25) + 's' }}>
+            <circle r="47" fill={`url(#${uid}light)`} />
+            <path
+              d="M-9 6 C-28 -12 9 -26 2 -49 C7 -31 30 -8 10 7 Q0 15 -9 6"
+              fill="#8afff5"
+              opacity=".85"
+            />
+            <path d="M-6 3 Q-9 -5 4 -24 Q15 9 0 8Z" fill="#f9fffc" />
+          </g>
+        </g>
+      ))}
+      {Array.from({ length: 11 }, (_, i) => (
+        <circle
+          key={i}
+          className="mist-seed"
+          style={{ animationDelay: String(-0.52 * i) + 's' }}
+          cx={((i * 77) % 345) - 136}
+          cy={50 + ((i * 53) % 148)}
+          r={(i % 3) + 1.6}
+          fill="#ccffff"
+        />
+      ))}
+    </g>
+  );
+}
+
 export function Ensemble({
   scene,
   speakers,
@@ -280,6 +347,9 @@ export function Ensemble({
         href={path + 'set-' + setting + '.webp'}
       />
       <rect width={WIDTH} height={HEIGHT} fill="#ffedca" opacity=".11" />
+      {speakers.some((s) => s.id === 'child' || s.id === 'scholar') && (
+        <rect width={WIDTH} height={HEIGHT} fill="#152a59" opacity=".29" />
+      )}
       {live?.playing && (world || setting === 'rain') && (
         <Atmosphere world={world} setting={setting} />
       )}
@@ -296,13 +366,15 @@ export function Ensemble({
           spot === 'middle' ? 113 : 126,
           HEIGHT + 3 - (actor.height - actor.mouth[1]) * scale,
         );
+        const portrait = <Rig actor={actor} live={live} active={active} />;
+        const ghost = id === 'child' || id === 'scholar';
         return (
           <g
             key={id}
             className={active ? 'cel-actor talking' : 'cel-actor'}
             transform={`translate(${String(x)} ${String(y)}) scale(${String(scale * facing * actor.facing)} ${String(scale)})`}
           >
-            <Rig actor={actor} live={live} active={active} />
+            {ghost ? <Spirit>{portrait}</Spirit> : portrait}
           </g>
         );
       })}

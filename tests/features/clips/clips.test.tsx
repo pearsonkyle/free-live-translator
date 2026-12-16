@@ -236,6 +236,41 @@ describe('the clip player', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
   });
 
+  it('restarts after the last line but preserves position on a pause or a manual seek', () => {
+    const { player, played } = fakePlayer();
+    renderPlayer(player);
+    const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+    click('Play');
+    for (let i = 0; i < 6; i++)
+      act(() => {
+        played.at(-1)?.onEnd();
+      });
+    click('Pause');
+    click('Play');
+    expect(played.at(-1)?.index).toBe(6);
+    act(() => {
+      played.at(-1)?.onEnd();
+    });
+    click('Replay line');
+    expect(played.at(-1)?.index).toBe(6);
+    act(() => {
+      played.at(-1)?.onEnd();
+    });
+    click('Play');
+    expect(played.at(-1)?.index).toBe(0);
+    act(() => {
+      played.at(-1)?.onEnd();
+    });
+    click('Start over');
+    expect(played.at(-1)?.index).toBe(0);
+    for (let i = 0; i < 7; i++)
+      act(() => {
+        played.at(-1)?.onEnd();
+      });
+    click('Play');
+    expect(played.at(-1)?.index).toBe(0);
+  });
+
   it('slows down, loops a line and replays it once', () => {
     const { player, played } = fakePlayer();
     renderPlayer(player);
@@ -275,7 +310,7 @@ describe('the clip player', () => {
 
     fireEvent.keyDown(window, { key: 't' });
     expect(screen.queryByText('Very busy. I have a meeting today.')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Hide translation' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show translation' }));
     expect(screen.getByText('Very busy. I have a meeting today.')).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Lines' }));
@@ -387,6 +422,12 @@ it('keeps distinct voice identities and complete story tracks', () => {
     expect(chapters.filter((c) => c.lang === 'zh-Hans')).toHaveLength(14);
     expect(chapters.filter((c) => c.lang === 'zh-HK')).toHaveLength(1);
     for (const chapter of chapters) {
+      expect(chapter.lines.length).toBeGreaterThanOrEqual(10);
+      expect(chapter.lines.some((l) => l.wide && l.cutaway)).toBe(false);
+      const wide = chapter.lines.flatMap((l) => (l.wide ? [l.wide] : []));
+      expect(wide).toHaveLength(1);
+      for (const id of wide)
+        expect(existsSync(resolve('public/scenes', 'wide-' + id + '.webp'))).toBe(true);
       const shots = chapter.lines.flatMap((l) => (l.cutaway ? [l.cutaway] : []));
       expect(shots).toHaveLength(1);
       for (const id of shots)
@@ -408,7 +449,7 @@ it('keeps each recorded Mandarin role complete and tied to the exact script', ()
       expect(existsSync(resolve('public/scenes/audio', file + '.mp3'))).toBe(true);
       audio.add(file);
     }
-  expect(audio.size).toBe(86);
+  expect(audio.size).toBe(211);
 });
 
 it('saves the same contextual pronunciation and short meaning shown in a story', () => {
