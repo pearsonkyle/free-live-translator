@@ -9,6 +9,7 @@ import { scenesFor, seriesOf, SERIES } from './clipData';
 import { FileImport, MyMedia } from './media/FileImport';
 import { useClipMessages } from './messages';
 import { clipProgressId } from './player';
+import { SeriesCover } from './SeriesCover';
 import { SceneArt } from './scene/SceneArt';
 import './clips.css';
 
@@ -128,11 +129,7 @@ export default function ClipsPage(): JSX.Element {
                 change('series', collection === s ? '' : s.id);
               }}
             >
-              <img src={import.meta.env.BASE_URL + 'scenes/set-' + s.id + '0.webp'} alt="" />
-              <span>
-                {s.name}
-                <small lang="zh-Hans">{s.zh}</small>
-              </span>
+              <SeriesCover series={s} />
             </button>
           ))}
         </div>

@@ -99,12 +99,28 @@ const speaker = z.object({
 });
 export type Speaker = z.infer<typeof speaker>;
 
+const cutaway = z.enum([
+  'map',
+  'suns',
+  'chest',
+  'ship',
+  'book',
+  'kite',
+  'bridge',
+  'rain',
+  'lab',
+  'chip',
+  'wave',
+  'door',
+]);
 const line = z.object({
+  cutaway: cutaway.optional(),
   speaker: text,
   zh: text,
   en: text,
   /** A word in the line worth saving, shown as a chip. */
   focus: text.optional(),
+  hint: z.object({ reading: text, meaning: text }).optional(),
   /** The speaker's face while they say the line. */
   face: z.enum(FACES).optional(),
   /**
@@ -159,10 +175,12 @@ export const clipsSchema = z.object({ clips: z.array(sceneClipSchema).min(1) });
 
 /** One line of any clip; times (seconds) when it plays from a recording. */
 export interface ClipLine {
+  cutaway?: SceneLine['cutaway'];
   zh: string;
   en: string;
   speaker?: string | undefined;
   focus?: string | undefined;
+  hint?: SceneLine['hint'];
   face?: Face | undefined;
   beat?: Beat | undefined;
   start?: number | undefined;

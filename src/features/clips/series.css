@@ -1,0 +1,82 @@
+.story-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.series-pick {
+  position: relative;
+  display: flex;
+  align-items: end;
+  text-align: left;
+  min-height: 138px;
+  text-decoration: none;
+  padding: 10px;
+  border: 0;
+  background: #16212b;
+  color: white;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.series-pick img,
+.series-pick::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 23% 30%;
+}
+.series-pick::after {
+  content: '';
+  background: linear-gradient(transparent 30%, #090f1bbb 60%, #090f1bfa);
+}
+.series-pick .series-name {
+  position: relative;
+  z-index: 1;
+  overflow-wrap: anywhere;
+}
+.series-pick small {
+  display: block;
+  margin-top: 0.3em;
+  font-weight: 500;
+}
+.series-pick[aria-pressed='true'],
+.series-pick:focus-visible {
+  outline: 3px solid var(--c-link);
+  outline-offset: 2px;
+}
+@media (max-width: 440px) {
+  .series-pick {
+    padding: 7px;
+    font-size: 0.88rem;
+  }
+  .series-pick small {
+    font-size: 0.8rem;
+  }
+}
+
+.series-pick .series-badge {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  right: 6px;
+  border-radius: 999px;
+  background: #141a2bea;
+  color: #fff;
+  font-size: 0.73rem;
+  padding: 4px 7px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .series-pick img {
+    transition: transform 280ms ease-out;
+  }
+  .series-pick:hover img,
+  .series-pick:focus-visible img {
+    transform: scale(1.06);
+  }
+}

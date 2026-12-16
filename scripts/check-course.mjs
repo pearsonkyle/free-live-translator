@@ -454,7 +454,9 @@ async function main() {
   const setsFile = join(courseDir, 'word-sets.json');
   const sets = existsSync(setsFile) ? JSON.parse(await readFile(setsFile, 'utf8')).sets : [];
   const scenarios = await loadTalk();
-  const clips = await loadClips();
+  const courseClips = await loadClips();
+  const episodes = await loadClips('series.json');
+  const clips = [...courseClips, ...episodes];
   let checked = 0;
 
   for (const { word, lang, where } of courseWords(course, sets)) {
@@ -557,11 +559,11 @@ async function main() {
     }
   }
 
-  // Clips: each goes with a unit of its language, every character has a reading (the
+  // Only course clips require a unit. Every character needs a reading (the
   // mouths and the caption go by it), and a word the picture cuts in to is in the dictionary.
   const unitLang = new Map(course.units.map((unit) => [unit.id, unit.lessons[0]?.lang ?? null]));
   let clipLines = 0;
-  for (const clip of clips) {
+  for (const clip of courseClips) {
     if (!clip.unit || !unitLang.has(clip.unit)) {
       problems.push(`clip/${clip.id}: unit ${clip.unit ?? '(none)'} is not in the course`);
     } else if (unitLang.get(clip.unit) !== clip.lang) {
@@ -569,6 +571,8 @@ async function main() {
         `clip/${clip.id}: ${clip.lang} clip with ${clip.unit}, a ${unitLang.get(clip.unit)} unit`,
       );
     }
+  }
+  for (const clip of clips) {
     for (const [i, line] of clip.lines.entries()) {
       clipLines += 1;
       for (const char of line.zh) {

@@ -31,6 +31,10 @@
           "beat": {
             "word": "当铺",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "dàng pù",
+            "meaning": "pawnshop"
           }
         },
         {
@@ -43,7 +47,8 @@
           "speaker": "rover",
           "zh": "我当过海盗，会看地图。",
           "en": "I used to be a pirate. I can read maps.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "map"
         },
         {
           "speaker": "merchant",
@@ -84,6 +89,11 @@
           "beat": {
             "word": "多少钱",
             "gesture": "point"
+          },
+          "cutaway": "map",
+          "hint": {
+            "reading": "duō shao qián",
+            "meaning": "how much"
           }
         },
         {
@@ -132,7 +142,8 @@
           "speaker": "rover",
           "zh": "地图上为什么有红字？",
           "en": "Why is there red writing on the map?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "map"
         },
         {
           "speaker": "merchant",
@@ -143,6 +154,10 @@
           "beat": {
             "word": "禁止",
             "gesture": "hold"
+          },
+          "hint": {
+            "reading": "jìn zhǐ",
+            "meaning": "forbidden"
           }
         },
         {
@@ -190,13 +205,18 @@
           "beat": {
             "word": "方向",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "fāng xiàng",
+            "meaning": "direction"
           }
         },
         {
           "speaker": "captain",
           "zh": "你看见几个太阳？",
           "en": "How many suns can you see?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "suns"
         },
         {
           "speaker": "rover",
@@ -243,6 +263,11 @@
           "beat": {
             "word": "便宜",
             "gesture": "nod"
+          },
+          "cutaway": "ship",
+          "hint": {
+            "reading": "pián yi",
+            "meaning": "cheap"
           }
         },
         {
@@ -296,6 +321,10 @@
           "beat": {
             "word": "认识",
             "gesture": "point"
+          },
+          "hint": {
+            "reading": "rèn shi",
+            "meaning": "recognize"
           }
         },
         {
@@ -308,7 +337,8 @@
           "speaker": "rover",
           "zh": "那你为什么把地图卖了？",
           "en": "Then why did you sell the map?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "map"
         },
         {
           "speaker": "captain",
@@ -349,6 +379,10 @@
           "beat": {
             "word": "捡到",
             "gesture": "hold"
+          },
+          "hint": {
+            "reading": "jiǎn dào",
+            "meaning": "find"
           }
         },
         {
@@ -367,7 +401,8 @@
           "speaker": "princess",
           "zh": "一只会唱歌的箱子。",
           "en": "A suitcase that could sing.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "chest"
         }
       ]
     },
@@ -402,13 +437,18 @@
           "beat": {
             "word": "声音",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "shēng yīn",
+            "meaning": "sound"
           }
         },
         {
           "speaker": "merchant",
           "zh": "有人在唱生日歌。",
           "en": "Someone's singing Happy Birthday.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "chest"
         },
         {
           "speaker": "rover",
@@ -455,6 +495,11 @@
           "beat": {
             "word": "礼物",
             "gesture": "nod"
+          },
+          "cutaway": "chest",
+          "hint": {
+            "reading": "lǐ wù",
+            "meaning": "gift"
           }
         },
         {
@@ -508,6 +553,11 @@
           "beat": {
             "word": "座位",
             "gesture": "point"
+          },
+          "cutaway": "ship",
+          "hint": {
+            "reading": "zuò wèi",
+            "meaning": "seat"
           }
         },
         {
@@ -561,13 +611,18 @@
           "beat": {
             "word": "打开",
             "gesture": "hold"
+          },
+          "hint": {
+            "reading": "dǎ kāi",
+            "meaning": "open"
           }
         },
         {
           "speaker": "princess",
           "zh": "怎么变成船了？",
           "en": "How did it turn into a ship?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "ship"
         },
         {
           "speaker": "rover",
@@ -614,6 +669,10 @@
           "beat": {
             "word": "以前",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "yǐ qián",
+            "meaning": "before"
           }
         },
         {
@@ -632,7 +691,8 @@
           "speaker": "merchant",
           "zh": "快看，河水回来了！",
           "en": "Look, the water's coming back!",
-          "face": "surprised"
+          "face": "surprised",
+          "cutaway": "suns"
         }
       ]
     },
@@ -667,13 +727,18 @@
           "beat": {
             "word": "归还",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "guī huán",
+            "meaning": "return"
           }
         },
         {
           "speaker": "captain",
           "zh": "对，地图属于这个星球。",
           "en": "Right. The map belongs to this planet.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "map"
         },
         {
           "speaker": "rover",
@@ -720,6 +785,10 @@
           "beat": {
             "word": "明天",
             "gesture": "point"
+          },
+          "hint": {
+            "reading": "míng tiān",
+            "meaning": "tomorrow"
           }
         },
         {
@@ -738,7 +807,8 @@
           "speaker": "merchant",
           "zh": "成交！下一站是月亮。",
           "en": "Deal! Next stop, the moon.",
-          "face": "surprised"
+          "face": "surprised",
+          "cutaway": "ship"
         }
       ]
     },
@@ -773,13 +843,18 @@
           "beat": {
             "word": "作业",
             "gesture": "hold"
+          },
+          "hint": {
+            "reading": "zuò yè",
+            "meaning": "homework"
           }
         },
         {
           "speaker": "scholar",
           "zh": "是我。我住在这本书里。",
           "en": "I am. I live in this book.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "book"
         },
         {
           "speaker": "willow",
@@ -826,6 +901,10 @@
           "beat": {
             "word": "帮忙",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "bāng máng",
+            "meaning": "help"
           }
         },
         {
@@ -838,7 +917,8 @@
           "speaker": "willow",
           "zh": "好，你教我村子的历史。",
           "en": "Okay. You teach me the history of our village.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "book"
         },
         {
           "speaker": "scholar",
@@ -879,6 +959,10 @@
           "beat": {
             "word": "多久",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "duō jiǔ",
+            "meaning": "how long"
           }
         },
         {
@@ -891,7 +975,8 @@
           "speaker": "willow",
           "zh": "树上的字是谁写的？",
           "en": "Who wrote the words on the tree?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "book"
         },
         {
           "speaker": "gardener",
@@ -932,6 +1017,11 @@
           "beat": {
             "word": "风筝",
             "gesture": "point"
+          },
+          "cutaway": "kite",
+          "hint": {
+            "reading": "fēng zheng",
+            "meaning": "kite"
           }
         },
         {
@@ -985,6 +1075,10 @@
           "beat": {
             "word": "对岸",
             "gesture": "hold"
+          },
+          "hint": {
+            "reading": "duì àn",
+            "meaning": "far bank"
           }
         },
         {
@@ -1003,7 +1097,8 @@
           "speaker": "scholar",
           "zh": "每天早上有人划船来接我。",
           "en": "Someone rowed over to pick me up every morning.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "bridge"
         }
       ]
     },
@@ -1038,6 +1133,10 @@
           "beat": {
             "word": "哪一年",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "nǎ yī nián",
+            "meaning": "what year"
           }
         },
         {
@@ -1050,7 +1149,8 @@
           "speaker": "willow",
           "zh": "旁边为什么有一条小船？",
           "en": "Why is there a little boat beside the date?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "bridge"
         },
         {
           "speaker": "gardener",
@@ -1091,13 +1191,18 @@
           "beat": {
             "word": "照片",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "zhào piàn",
+            "meaning": "photo"
           }
         },
         {
           "speaker": "child",
           "zh": "最后一排，拿风筝的那个。",
           "en": "Back row, the one holding the kite.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "kite"
         },
         {
           "speaker": "willow",
@@ -1114,6 +1219,10 @@
           "beat": {
             "word": "照片",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "zhào piàn",
+            "meaning": "photo"
           }
         }
       ]
@@ -1149,6 +1258,10 @@
           "beat": {
             "word": "背面",
             "gesture": "point"
+          },
+          "hint": {
+            "reading": "bèi miàn",
+            "meaning": "back side"
           }
         },
         {
@@ -1161,7 +1274,8 @@
           "speaker": "willow",
           "zh": "送给我的学生，愿你们平安。",
           "en": "“To my students. May you stay safe.”",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "book"
         },
         {
           "speaker": "scholar",
@@ -1202,6 +1316,11 @@
           "beat": {
             "word": "春天",
             "gesture": "hold"
+          },
+          "cutaway": "rain",
+          "hint": {
+            "reading": "chūn tiān",
+            "meaning": "spring"
           }
         },
         {
@@ -1255,6 +1374,10 @@
           "beat": {
             "word": "答应",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "dā ying",
+            "meaning": "promise"
           }
         },
         {
@@ -1273,7 +1396,8 @@
           "speaker": "child",
           "zh": "小雨。下雨的雨。",
           "en": "Xiaoyu. Yu as in rain.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "rain"
         }
       ]
     },
@@ -1308,6 +1432,10 @@
           "beat": {
             "word": "怎么写",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "zěn me xiě",
+            "meaning": "how to write"
           }
         },
         {
@@ -1326,7 +1454,8 @@
           "speaker": "scholar",
           "zh": "像窗外的小雨，也像我的学生。",
           "en": "Like the rain outside. And like my student Xiaoyu.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "rain"
         }
       ]
     },
@@ -1361,6 +1490,10 @@
           "beat": {
             "word": "记得",
             "gesture": "point"
+          },
+          "hint": {
+            "reading": "jì de",
+            "meaning": "remember"
           }
         },
         {
@@ -1372,6 +1505,10 @@
           "beat": {
             "word": "记得",
             "gesture": "point"
+          },
+          "hint": {
+            "reading": "jì de",
+            "meaning": "remember"
           }
         },
         {
@@ -1384,7 +1521,8 @@
           "speaker": "child",
           "zh": "老师，你终于来上课了。",
           "en": "Teacher, you're finally here to teach us.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "book"
         }
       ]
     },
@@ -1419,13 +1557,18 @@
           "beat": {
             "word": "既是",
             "gesture": "hold"
+          },
+          "hint": {
+            "reading": "jì shì",
+            "meaning": "both …"
           }
         },
         {
           "speaker": "scholar",
           "zh": "对，白天教书，放学后划船。",
           "en": "Yes. I taught by day and rowed after school.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "bridge"
         },
         {
           "speaker": "willow",
@@ -1472,6 +1615,10 @@
           "beat": {
             "word": "终于",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "zhōng yú",
+            "meaning": "finally"
           }
         },
         {
@@ -1490,7 +1637,8 @@
           "speaker": "child",
           "zh": "那我可以放心去放风筝了。",
           "en": "Then I can go fly my kite in peace.",
-          "face": "happy"
+          "face": "happy",
+          "cutaway": "kite"
         }
       ]
     },
@@ -1525,13 +1673,18 @@
           "beat": {
             "word": "昨晚",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "zuó wǎn",
+            "meaning": "last night"
           }
         },
         {
           "speaker": "android",
           "zh": "在实验室，陪陈博士工作。",
           "en": "In the lab, working with Dr Chen.",
-          "face": "neutral"
+          "face": "neutral",
+          "cutaway": "lab"
         },
         {
           "speaker": "signal",
@@ -1578,6 +1731,10 @@
           "beat": {
             "word": "任务",
             "gesture": "point"
+          },
+          "hint": {
+            "reading": "rèn wu",
+            "meaning": "task"
           }
         },
         {
@@ -1590,7 +1747,8 @@
           "speaker": "signal",
           "zh": "那它为什么在实验室？",
           "en": "Then why was it in the lab?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "lab"
         },
         {
           "speaker": "coder",
@@ -1631,6 +1789,10 @@
           "beat": {
             "word": "几点",
             "gesture": "hold"
+          },
+          "hint": {
+            "reading": "jǐ diǎn",
+            "meaning": "what time"
           }
         },
         {
@@ -1649,7 +1811,8 @@
           "speaker": "android",
           "zh": "九点二十分。十分钟去哪儿了？",
           "en": "Nine twenty. Where did those ten minutes go?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "chip"
         }
       ]
     },
@@ -1684,6 +1847,10 @@
           "beat": {
             "word": "公司",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "gōng sī",
+            "meaning": "company"
           }
         },
         {
@@ -1702,7 +1869,8 @@
           "speaker": "rival",
           "zh": "他说记忆不能卖。",
           "en": "He said memories aren't for sale.",
-          "face": "neutral"
+          "face": "neutral",
+          "cutaway": "chip"
         }
       ]
     },
@@ -1737,13 +1905,18 @@
           "beat": {
             "word": "除了",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "chú le",
+            "meaning": "besides"
           }
         },
         {
           "speaker": "android",
           "zh": "一段很短的音乐。",
           "en": "A very short piece of music.",
-          "face": "neutral"
+          "face": "neutral",
+          "cutaway": "wave"
         },
         {
           "speaker": "signal",
@@ -1790,6 +1963,11 @@
           "beat": {
             "word": "广告",
             "gesture": "point"
+          },
+          "cutaway": "wave",
+          "hint": {
+            "reading": "guǎng gào",
+            "meaning": "advert"
           }
         },
         {
@@ -1807,6 +1985,10 @@
           "beat": {
             "word": "广告",
             "gesture": "point"
+          },
+          "hint": {
+            "reading": "guǎng gào",
+            "meaning": "advert"
           }
         },
         {
@@ -1848,13 +2030,18 @@
           "beat": {
             "word": "从来",
             "gesture": "hold"
+          },
+          "hint": {
+            "reading": "cóng lái",
+            "meaning": "ever"
           }
         },
         {
           "speaker": "signal",
           "zh": "那你怎么知道楼顶漏水？",
           "en": "Then how do you know the roof leaks?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "door"
         },
         {
           "speaker": "rival",
@@ -1901,13 +2088,18 @@
           "beat": {
             "word": "以为",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "yǐ wéi",
+            "meaning": "assume"
           }
         },
         {
           "speaker": "android",
           "zh": "听起来像我，对吗？",
           "en": "It sounds like me, right?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "wave"
         },
         {
           "speaker": "signal",
@@ -1954,6 +2146,11 @@
           "beat": {
             "word": "一样",
             "gesture": "nod"
+          },
+          "cutaway": "wave",
+          "hint": {
+            "reading": "yí yàng",
+            "meaning": "identical"
           }
         },
         {
@@ -1965,6 +2162,10 @@
           "beat": {
             "word": "一样",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "yí yàng",
+            "meaning": "identical"
           }
         },
         {
@@ -2012,6 +2213,11 @@
           "beat": {
             "word": "愿意",
             "gesture": "point"
+          },
+          "cutaway": "chip",
+          "hint": {
+            "reading": "yuàn yì",
+            "meaning": "willing"
           }
         },
         {
@@ -2023,6 +2229,10 @@
           "beat": {
             "word": "愿意",
             "gesture": "point"
+          },
+          "hint": {
+            "reading": "yuàn yì",
+            "meaning": "willing"
           }
         },
         {
@@ -2070,6 +2280,11 @@
           "beat": {
             "word": "留下",
             "gesture": "hold"
+          },
+          "cutaway": "wave",
+          "hint": {
+            "reading": "liú xià",
+            "meaning": "leave behind"
           }
         },
         {
@@ -2123,6 +2338,10 @@
           "beat": {
             "word": "签名",
             "gesture": "wave"
+          },
+          "hint": {
+            "reading": "qiān míng",
+            "meaning": "signature"
           }
         },
         {
@@ -2141,7 +2360,8 @@
           "speaker": "coder",
           "zh": "对。那天晚上我看见北辰的经理进了实验室。",
           "en": "Right. That night I saw Beichen's manager enter the lab.",
-          "face": "neutral"
+          "face": "neutral",
+          "cutaway": "lab"
         }
       ]
     },
@@ -2176,6 +2396,10 @@
           "beat": {
             "word": "承认",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "chéng rèn",
+            "meaning": "admit"
           }
         },
         {
@@ -2187,13 +2411,18 @@
           "beat": {
             "word": "承认",
             "gesture": "nod"
+          },
+          "hint": {
+            "reading": "chéng rèn",
+            "meaning": "admit"
           }
         },
         {
           "speaker": "signal",
           "zh": "是你杀了他，还想让助手负责？",
           "en": "You killed him and tried to blame the assistant?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "door"
         },
         {
           "speaker": "rival",
@@ -2234,6 +2463,10 @@
           "beat": {
             "word": "以后",
             "gesture": "point"
+          },
+          "hint": {
+            "reading": "yǐ hòu",
+            "meaning": "from now on"
           }
         },
         {
@@ -2246,7 +2479,8 @@
           "speaker": "signal",
           "zh": "当然。你想先去哪里？",
           "en": "Of course. Where do you want to go first?",
-          "face": "asking"
+          "face": "asking",
+          "cutaway": "lab"
         },
         {
           "speaker": "android",
@@ -2282,7 +2516,11 @@
           "speaker": "rover",
           "zh": "你哋幾點收舖呀？",
           "en": "What time do you close?",
-          "focus": "幾點"
+          "focus": "幾點",
+          "hint": {
+            "reading": "gei2 dim2",
+            "meaning": "what time"
+          }
         },
         {
           "speaker": "merchant",
@@ -2292,7 +2530,8 @@
         {
           "speaker": "rover",
           "zh": "我想換張船飛。",
-          "en": "I want to exchange a ferry ticket."
+          "en": "I want to exchange a ferry ticket.",
+          "cutaway": "ship"
         },
         {
           "speaker": "merchant",
@@ -2327,7 +2566,12 @@
           "speaker": "willow",
           "zh": "呢本書係邊個嘅？",
           "en": "Whose book is this?",
-          "focus": "本書"
+          "focus": "本書",
+          "cutaway": "book",
+          "hint": {
+            "reading": "bun2 syu1",
+            "meaning": "the book"
+          }
         },
         {
           "speaker": "scholar",
@@ -2372,7 +2616,12 @@
           "speaker": "signal",
           "zh": "去醫院點行呀？",
           "en": "Which way to the hospital?",
-          "focus": "醫院"
+          "focus": "醫院",
+          "cutaway": "door",
+          "hint": {
+            "reading": "ji1 jyun2",
+            "meaning": "hospital"
+          }
         },
         {
           "speaker": "android",

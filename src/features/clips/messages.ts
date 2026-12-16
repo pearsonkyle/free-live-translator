@@ -6,6 +6,7 @@ export interface ClipMessages {
   list: {
     title: string;
     lead: string;
+    shorts: string;
     scenes: string;
     find: string;
     empty: string;
@@ -130,6 +131,7 @@ const en: ClipMessages = {
     lines: (count) => `${String(count)} lines`,
     done: 'Watched',
     level: (level) => (level === 0 ? 'Cantonese' : `HSK ${String(level)}`),
+    shorts: 'Anime shorts · 动画短片',
     unitLink: 'Watch the scene',
   },
   player: {
@@ -249,6 +251,7 @@ const zhHans: ClipMessages = {
     lines: (count) => `${String(count)} 句`,
     done: '看过了',
     level: (level) => (level === 0 ? '粤语' : `HSK ${String(level)} 级`),
+    shorts: '动画短片',
     unitLink: '看一段场景',
   },
   player: {
@@ -363,6 +366,7 @@ const zhHant: ClipMessages = {
     lines: (count) => `${String(count)} 句`,
     done: '看過了',
     level: (level) => (level === 0 ? '粵語' : `HSK ${String(level)} 級`),
+    shorts: '動畫短片',
     unitLink: '看一段場景',
   },
   player: {

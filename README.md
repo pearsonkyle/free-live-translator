@@ -72,6 +72,11 @@ text and meaning before adding it to My words.
 
 ## Follow a character through the clips
 
+**Learn → Anime shorts** opens the first unfinished episode of each series.
+The course, its graded reading stories and the 21 conversations linked to units
+remain available. Watching a short leaves the next HSK lesson unchanged.
+[See the desktop course and story shelf](docs/images/learn1280.png).
+
 Open **Explore → Anime clips**. Filter by language or search by scene or
 speaker. Choose a name under **Meet the cast** to see that character’s
 other appearances. Replay one line, slow it down, or hide the translation
@@ -91,6 +96,16 @@ picture to change languages on the current line. The [Chinese caption stays visi
   <img src="docs/images/orbit-01.png" alt="A space pirate asks about work at an alien pawnshop" width="245">
   <img src="docs/images/river-01.png" alt="A schoolgirl meets a ghost in a sunlit classroom" width="245">
   <img src="docs/images/echo-01.png" alt="Detective An interviews Unit Seven" width="245">
+</p>
+
+Once per episode, a second panel shows a clue from the dialogue. Reduced
+motion skips the cutaway. Save the highlighted word to keep its short meaning
+and pronunciation with the example sentence.
+
+<p align="center">
+  <img src="docs/images/cut-orbit-02.png" alt="Ning and the star map for sale" width="245">
+  <img src="docs/images/cut-river-04.png" alt="Tao asks about the red kite" width="245">
+  <img src="docs/images/cut-echo-01.png" alt="Unit Seven recalls the lab" width="245">
 </p>
 
 Pausing leaves the current caption below the picture. Each of the 30 characters

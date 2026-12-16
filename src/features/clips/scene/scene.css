@@ -1180,3 +1180,33 @@
     opacity: 0;
   }
 }
+
+/* A short, single panel reveal. The active portrait never crosses the gutter. */
+.story-insert {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-art.playing .story-insert {
+    --enter: 32px;
+    animation: reveal-panel 2.3s cubic-bezier(0.22, 0.66, 0.26, 1) both;
+  }
+  .scene-art.playing .story-insert.from-left {
+    --enter: -32px;
+  }
+}
+@keyframes reveal-panel {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--enter));
+  }
+  10%,
+  87% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--enter));
+  }
+}

@@ -510,10 +510,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
     /* The last row takes the side column's extra height, so the course never stretches. */
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto 1fr;
     grid-template-areas:
       'head head'
       'next talk'
+      'course shorts'
       'course more'
       'foot more';
     align-items: start;
@@ -531,6 +532,10 @@
   .learn-page > .learn-talk {
     grid-area: talk;
     align-self: stretch;
+  }
+
+  .learn-page > .anime-shorts {
+    grid-area: shorts;
   }
 
   .learn-page > .learn-course {

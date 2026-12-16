@@ -109,6 +109,19 @@ describe('onboarding', () => {
       screen.getByRole('link', { name: /F1\.1\s*Characters, syllables and words/ }),
     ).toHaveAttribute('href', '/learn/f1-l1');
     expect(screen.queryByRole('link', { name: /Y1\.1/ })).toBeNull();
+    // Optional stories do not replace the course, its next lesson or its tests.
+    expect(screen.getByRole('link', { name: /Orbit Pawn/ })).toHaveAttribute(
+      'href',
+      '/clips/orbit-01',
+    );
+    expect(screen.getByRole('link', { name: /River of Names/ })).toHaveAttribute(
+      'href',
+      '/clips/river-01',
+    );
+    expect(screen.getByRole('link', { name: /Echo Protocol/ })).toHaveAttribute(
+      'href',
+      '/clips/echo-01',
+    );
     // Offered after the last HSK 1 unit, and among the level checks.
     for (const link of screen.getAllByRole('link', { name: /HSK 1 readiness test/ })) {
       expect(link).toHaveAttribute('href', '/learn/test/hsk1');

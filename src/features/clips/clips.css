@@ -453,67 +453,8 @@
   flex-wrap: wrap;
 }
 
-.story-shelf {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 8px 0;
-}
-.series-pick {
-  position: relative;
-  display: flex;
-  align-items: end;
-  text-align: left;
-  min-height: 108px;
-  padding: 10px;
-  border: 0;
-  background: #16212b;
-  color: white;
-  border-radius: var(--radius-s);
-  overflow: hidden;
-  font: inherit;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-}
-.series-pick img,
-.series-pick::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.series-pick::after {
-  content: '';
-  background: linear-gradient(#0001, #0d101cee);
-}
-.series-pick span {
-  position: relative;
-  z-index: 1;
-  overflow-wrap: anywhere;
-}
-.series-pick small {
-  display: block;
-  margin-top: 0.3em;
-  font-weight: 500;
-}
-.series-pick[aria-pressed='true'],
-.series-pick:focus-visible {
-  outline: 3px solid var(--c-link);
-  outline-offset: 2px;
-}
 .series-number {
   color: var(--c-link);
   font-weight: 600;
   font-size: 0.86rem;
-}
-@media (max-width: 440px) {
-  .series-pick {
-    padding: 7px;
-    font-size: 0.88rem;
-  }
-  .series-pick small {
-    font-size: 0.8rem;
-  }
 }

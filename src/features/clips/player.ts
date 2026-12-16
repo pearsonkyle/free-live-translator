@@ -88,8 +88,8 @@ export function focusSave(
     : '';
   return {
     word: entry?.simplified ?? word,
-    romanisation,
-    gloss: entry ? entry.definitions.slice(0, 3).join('; ') : '',
+    romanisation: line.hint?.reading ?? romanisation,
+    gloss: line.hint?.meaning ?? (entry ? entry.definitions.slice(0, 3).join('; ') : ''),
     lang,
     sentence: line.zh,
     translation: line.en,

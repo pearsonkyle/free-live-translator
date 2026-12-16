@@ -13,6 +13,10 @@ import {
   unitsFor,
   type LearnTrack,
 } from '../../engines/lesson/course';
+import { scenesFor, SERIES, seriesOf } from '../clips/clipData';
+import { SeriesCover } from '../clips/SeriesCover';
+import { clipProgressId } from '../clips/player';
+import { useClipMessages } from '../clips/messages';
 import { PlanLine } from '../plan/PlanLine';
 import { COURSE } from './courseData';
 import { Contents, PathMap } from './CourseMap';
@@ -121,6 +125,49 @@ function storyGroups(stories: readonly Story[]): { key: string; stories: Story[]
   return groups;
 }
 
+function AnimeShorts({
+  track,
+  rows,
+}: {
+  track: LearnTrack;
+  rows: ReadonlyMap<string, ProgressRow>;
+}): JSX.Element {
+  const t = useClipMessages();
+  const episodes = scenesFor(track);
+  return (
+    <section className="anime-shorts" aria-labelledby="anime-shorts">
+      <div className="row wrap">
+        <h2 id="anime-shorts" className="section-title">
+          {t.list.shorts}
+        </h2>
+        <span className="spacer" />
+        <Link className="small" to="/clips">
+          {t.player.allClips} →
+        </Link>
+      </div>
+      <div className="story-shelf">
+        {SERIES.map((series) => {
+          const chapters = episodes.filter((clip) => seriesOf(clip.id) === series);
+          const next =
+            chapters.find((clip) => rows.get(clipProgressId(clip.id))?.status !== 'done') ??
+            chapters[0];
+          if (!next) return null;
+          return (
+            <Link
+              className="series-pick"
+              key={series.id}
+              to={'/clips/' + next.id}
+              title={next.title}
+            >
+              <SeriesCover series={series} episode={next.id.slice(-2).toUpperCase()} />
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 /** Learn: what to do next, the course, level checks and stories. */
 export default function LearnPage(): JSX.Element {
   const settings = useSettings();
@@ -181,6 +228,7 @@ function Course(): JSX.Element {
       )}
 
       <TalkCard />
+      <AnimeShorts track={track} rows={progress.rows} />
 
       <section className="stack learn-course" aria-labelledby="course-title">
         <h2 className="section-title" id="course-title">

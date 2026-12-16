@@ -386,6 +386,12 @@ it('keeps distinct voice identities and complete story tracks', () => {
     const chapters = SCENE_CLIPS.filter((c) => seriesOf(c.id) === series);
     expect(chapters.filter((c) => c.lang === 'zh-Hans')).toHaveLength(14);
     expect(chapters.filter((c) => c.lang === 'zh-HK')).toHaveLength(1);
+    for (const chapter of chapters) {
+      const shots = chapter.lines.flatMap((l) => (l.cutaway ? [l.cutaway] : []));
+      expect(shots).toHaveLength(1);
+      for (const id of shots)
+        expect(existsSync(resolve('public/scenes', 'detail-' + id + '.webp'))).toBe(true);
+    }
     expect(nextSceneClip(series.id + '-14')).toBeNull();
   }
 });
@@ -403,4 +409,15 @@ it('keeps each recorded Mandarin role complete and tied to the exact script', ()
       audio.add(file);
     }
   expect(audio.size).toBe(86);
+});
+
+it('saves the same contextual pronunciation and short meaning shown in a story', () => {
+  const clip = SCENE_CLIPS.find((item) => item.id === 'river-04');
+  const line = clip?.lines[0];
+  if (!clip || !line?.focus) throw new Error('Missing kite line');
+  expect(focusSave(clip.id, line, line.focus, null, 'pinyin', 'zh-Hans')).toMatchObject({
+    word: '风筝',
+    romanisation: 'fēng zheng',
+    gloss: 'kite',
+  });
 });

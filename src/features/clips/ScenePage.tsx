@@ -134,6 +134,7 @@ function SceneStage({
   const live: SceneLive = {
     playing,
     mouth: moment.mouth,
+    cutaway: wave && !moment.done ? line?.cutaway : undefined,
     reading: english ? '' : (syllables[moment.syllable]?.reading ?? ''),
     face: line?.face ?? 'neutral',
     gesture: landed && !moment.done ? (beat?.gesture ?? null) : null,

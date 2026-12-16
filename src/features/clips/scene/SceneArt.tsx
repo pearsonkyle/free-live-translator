@@ -1,5 +1,13 @@
 import { useEffect, useId, useRef, type JSX } from 'react';
-import type { Face, Gesture, PropId, SceneId, Speaker, Spot } from '../../../content/clips';
+import type {
+  SceneLine,
+  Face,
+  Gesture,
+  PropId,
+  SceneId,
+  Speaker,
+  Spot,
+} from '../../../content/clips';
 import { useSettings, type Settings } from '../../../app/settings';
 import { SETS } from './backdrops';
 import { FEET, HEIGHT, HORIZON, WIDTH } from './geometry';
@@ -32,6 +40,7 @@ export interface SceneLive {
   playing: boolean;
   mouth: Mouth;
   reading?: string;
+  cutaway?: SceneLine['cutaway'];
   face: Face;
   gesture: Gesture | null;
   /** The thing the picture cuts in to, with its word, once that word has been said. */
@@ -65,6 +74,39 @@ function useCamera(focus: number | null, playing: boolean, still: boolean) {
     else if (playing && focus !== null) camera.style.transform = cameraOn(focus);
   }, [focus, playing, still]);
   return ref;
+}
+
+// A diagonal second panel leaves the speaking face and full caption unobstructed.
+function Cutaway({
+  art,
+  left,
+}: {
+  art: NonNullable<SceneLine['cutaway']>;
+  left: boolean;
+}): JSX.Element {
+  const id = useId();
+  const edge = left ? 'M193 0 L159 220' : 'M201 0 L167 220';
+  return (
+    <g className={left ? 'story-insert from-left' : 'story-insert'} aria-hidden="true">
+      <defs>
+        <clipPath id={id}>
+          <path d={edge + (left ? ' H0 V0 Z' : ' H360 V0 Z')} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id})`}>
+        <image
+          href={import.meta.env.BASE_URL + 'scenes/detail-' + art + '.webp'}
+          x={left ? -24 : 151}
+          y={-3}
+          width={230}
+          height={226}
+          preserveAspectRatio={art === 'kite' ? 'xMinYMid slice' : 'xMidYMid slice'}
+        />
+      </g>
+      <path d={edge} stroke="#1f1727" strokeWidth="6" />
+      <path d={edge} stroke="#fff6dc" strokeWidth="3" />
+    </g>
+  );
 }
 
 /** The cut-in: the thing being talked about, up close, above the people's heads. */
@@ -262,6 +304,9 @@ export function SceneArt({
           )}
         </g>
         <rect x={0} y={0} width={WIDTH} height={HEIGHT} fill={`url(#${uid}-vignette)`} />
+        {drawn === 'retro' && live?.playing && !still && live.cutaway && speaker && (
+          <Cutaway key={live.cutaway} art={live.cutaway} left={speaker.spot === 'right'} />
+        )}
         {live?.closeUp && (
           <CloseUp key={live.closeUp.word} closeUp={live.closeUp} x={closeUpX(speakers, speaker)} />
         )}

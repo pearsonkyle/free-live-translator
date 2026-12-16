@@ -58,10 +58,9 @@ export async function loadCourse() {
   return { units, missing, stories, tests, problems };
 }
 
-/** The Talk scenarios in content/talk/. */
-/** The drawn scene clips (content/clips/scenes.json). */
-export async function loadClips() {
-  const file = join(root, 'content', 'clips', 'scenes.json');
+/** Course conversations and optional animated stories have separate scripts. */
+export async function loadClips(fileName = 'scenes.json') {
+  const file = join(root, 'content', 'clips', fileName);
   return JSON.parse(await readFile(file, 'utf8')).clips;
 }
 

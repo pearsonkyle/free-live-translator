@@ -26,7 +26,6 @@ import {
 import { useClipMessages } from './messages';
 import {
   chipGloss,
-  chipReading,
   clipKey,
   clipProgressId,
   focusSave,
@@ -363,10 +362,10 @@ export function ClipPlayer({
               <span className="hz" lang={lesson.markup}>
                 {lesson.display(focus)}
               </span>
-              <span className="mono-label">
-                {chipReading(lesson.dictionary, focus, lesson.kind)}
+              <span className="mono-label">{focusRequest.romanisation}</span>
+              <span className="muted small">
+                {line.hint?.meaning ?? chipGloss(lesson.dictionary, focus)}
               </span>
-              <span className="muted small">{chipGloss(lesson.dictionary, focus)}</span>
               <button
                 type="button"
                 className="focus-save"

@@ -6,6 +6,10 @@ The [three series](../content/clips/series.json) add 45 conversations. Each seri
 
 The classroom and library use local Qwen Image Edit passes to clear background figures before placing the cast. Camera changes interpolate from the current view. The player's paused caption stays below the artwork. [Phone](images/paused-390.png) and [desktop](images/paused-1280.png) show the clinic after pausing.
 
+## Illustrated cutaways
+
+Each optional episode has one line with a `cutaway` chosen from the scene schema. The player shows the matching `detail-*.webp` on the listener’s side. Leave space around the subject for the diagonal crop. Keep the speaker and the captions clear. Verify the paused view and reduced motion, which both hide the panel. A line’s optional `hint` supplies the short contextual reading and meaning used on screen and in saved words. The course audit checks character readings across all 343 lines. The unit progression checks apply to the course clips.
+
 ## Adding a conversation
 
 1. In [scenes.json](../content/clips/scenes.json), reuse each speaker’s ID. The ID connects the portrait, voice settings and links under **Meet the cast**. Names and translations can vary by lesson. Set the speaker’s position with `spot`. The portrait and its facial features turn together.
