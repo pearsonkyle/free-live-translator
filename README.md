@@ -82,6 +82,12 @@ speaker. Choose a name under **Meet the cast** to see that character’s
 other appearances. Replay one line, slow it down, or hide the translation
 and try to say the line yourself.
 
+On desktop, [hover over a word or focus it with Tab](docs/images/orbit-gloss.png)
+to see its English meaning in the line card. Move away to see the full
+sentence again. On a phone, tap a word to pause and open its dictionary entry.
+The player uses lesson hints when available and otherwise gives a dictionary
+meaning. **Hide translation** turns off the hover hints.
+
 Choose a series on the shelf. Each has 14 Mandarin chapters and a Cantonese
 bonus scene. With the original 21 conversations, there are 62 Mandarin and
 four Cantonese clips. All 66 also have English playback. Install all three
@@ -123,7 +129,7 @@ keep its meaning and pronunciation with the example sentence.
 
 Chinese and English captions stay below the picture when you pause.
 Use **Hide translation** to practise with Chinese alone. Each of the 30 characters
-has a Mandarin voice profile. Five roles also have [locally generated dialogue](docs/tts.md)
+has a Mandarin voice profile. Seven roles also have [locally generated dialogue](docs/tts.md)
 for every Mandarin appearance. [See the paused clinic scene on a phone](docs/images/paused-390.png).
 
 The browser draws the animation over local illustrations. The characters
@@ -228,7 +234,7 @@ This app is built on open models and open data.
   [OpenCC](https://github.com/BYVoid/OpenCC) (Hong Kong characters) and Piper
   and VITS voices from
   [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
-  (reading aloud, see [docs/tts.md](docs/tts.md)). The 211 prerecorded scene lines were made
+  (reading aloud, see [docs/tts.md](docs/tts.md)). The 248 prerecorded scene lines were made
   locally with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS). The word recordings were made
   on a computer with the Matcha Baker voice from sherpa-onnx (Apache-2.0; its
   training data is for non-commercial use, see

@@ -306,12 +306,16 @@ describe('the clip player', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next line' }));
     fireEvent.click(screen.getByRole('button', { name: 'Previous line' }));
     expect(screen.getByText('Line 2 of 7', { selector: '.mono-label' })).toBeTruthy();
-    expect(screen.getByText('Very busy. I have a meeting today.')).toBeTruthy();
+    expect(
+      screen.getByText('Very busy. I have a meeting today.', { selector: '.scene-english' }),
+    ).toBeTruthy();
 
     fireEvent.keyDown(window, { key: 't' });
     expect(screen.queryByText('Very busy. I have a meeting today.')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Show translation' }));
-    expect(screen.getByText('Very busy. I have a meeting today.')).toBeTruthy();
+    expect(
+      screen.getByText('Very busy. I have a meeting today.', { selector: '.scene-english' }),
+    ).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Lines' }));
     const list = screen.getByRole('list', { name: '' });
@@ -321,6 +325,27 @@ describe('the clip player', () => {
 
     fireEvent.keyDown(window, { key: ' ' });
     expect(played.at(-1)?.index).toBe(3);
+  });
+
+  it('previews a word by hover or focus and suppresses hints during listening practice', async () => {
+    const { player } = fakePlayer();
+    const clip = findSceneClip('orbit-01');
+    if (!clip) throw new Error('missing chapter');
+    render(
+      <MemoryRouter>
+        <ClipPlayer clip={clip} player={player} stage={() => null} />
+      </MemoryRouter>,
+    );
+    const word = await screen.findByRole('button', { name: /^家/ });
+    fireEvent.mouseEnter(word);
+    expect(screen.getByText(/measure word for shops/)).toBeTruthy();
+    fireEvent.mouseLeave(word);
+    expect(screen.queryByText(/measure word for shops/)).toBeNull();
+    fireEvent.focus(word);
+    expect(screen.getByText(/measure word for shops/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Hide translation' }));
+    fireEvent.mouseEnter(word);
+    expect(screen.queryByText(/measure word for shops/)).toBeNull();
   });
 
   it('saves the word of a line with where it came from', async () => {
@@ -449,7 +474,7 @@ it('keeps each recorded Mandarin role complete and tied to the exact script', ()
       expect(existsSync(resolve('public/scenes/audio', file + '.mp3'))).toBe(true);
       audio.add(file);
     }
-  expect(audio.size).toBe(211);
+  expect(audio.size).toBe(248);
 });
 
 it('saves the same contextual pronunciation and short meaning shown in a story', () => {

@@ -6,6 +6,8 @@ The [three series](../content/clips/series.json) add 45 conversations. Each seri
 
 The classroom and library use local Qwen Image Edit passes to clear background figures before placing the cast. Camera changes interpolate from the current view. The player's paused caption stays below the artwork. [Phone](images/paused-390.png) and [desktop](images/paused-1280.png) show the clinic after pausing.
 
+The portrait filter smooths the alpha channel and trims fringe pixels before the neck and coat are drawn. Check hair against a dark set at phone and desktop sizes. The coloured rim lighting in [Echo Protocol](images/qiao.png) belongs to the painting.
+
 ## Ghosts and wider shots
 
 Teacher Lin and Xiaoyu share a translucent gradient mask, cool highlights and floating lights. The mask fades the lower edge of each portrait while keeping the eyes and mouth readable. Check [their classroom scene](images/river-12.png) when adjusting the effect.

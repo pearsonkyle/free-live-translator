@@ -35,6 +35,12 @@
           "hint": {
             "reading": "dàng pù",
             "meaning": "pawnshop"
+          },
+          "meanings": {
+            "家": "measure word for shops and businesses",
+            "招": "to hire",
+            "人": "people, staff",
+            "招人": "to hire staff"
           }
         },
         {
@@ -47,51 +53,80 @@
           "speaker": "rover",
           "zh": "以前我也收东西。",
           "en": "I used to collect things too.",
-          "face": "neutral"
+          "face": "neutral",
+          "meanings": {
+            "收": "to collect",
+            "东西": "things"
+          }
         },
         {
           "speaker": "merchant",
           "zh": "客人自己送来的吗？",
           "en": "Did people bring them to you?",
-          "face": "asking"
+          "face": "asking",
+          "meanings": {
+            "送来": "to bring over"
+          }
         },
         {
           "speaker": "rover",
           "zh": "有时候要追他们一段路。",
           "en": "Sometimes I had to chase them a little.",
-          "face": "neutral"
+          "face": "neutral",
+          "meanings": {
+            "追": "to chase"
+          }
         },
         {
           "speaker": "merchant",
           "zh": "等一下，你以前做什么的？",
           "en": "Hang on. What did you do?",
           "face": "asking",
-          "wide": "pawn"
+          "wide": "pawn",
+          "meanings": {
+            "以前": "before, previously"
+          }
         },
         {
           "speaker": "rover",
           "zh": "我当过海盗，会看地图。",
           "en": "I used to be a pirate. I can read maps.",
           "face": "happy",
-          "cutaway": "map"
+          "cutaway": "map",
+          "meanings": {
+            "当": "to work as",
+            "过": "marks past experience",
+            "会": "to know how to"
+          }
         },
         {
           "speaker": "merchant",
           "zh": "很好，第一件货就是地图。",
           "en": "Perfect. Our first item is a map.",
-          "face": "happy"
+          "face": "happy",
+          "meanings": {
+            "件": "measure word for items",
+            "货": "goods"
+          }
         },
         {
           "speaker": "rover",
           "zh": "怎么还有我的画像？",
           "en": "Why is there a picture of me on it?",
-          "face": "asking"
+          "face": "asking",
+          "meanings": {
+            "画像": "portrait"
+          }
         },
         {
           "speaker": "merchant",
           "zh": "那是通缉令。背面才是地图。",
           "en": "That's a wanted poster. The map's on the back.",
-          "face": "neutral"
+          "face": "neutral",
+          "meanings": {
+            "才": "actually, only then",
+            "通缉令": "wanted notice"
+          }
         }
       ]
     },
@@ -3213,25 +3248,38 @@
           "hint": {
             "reading": "guǎng gào",
             "meaning": "advert"
+          },
+          "meanings": {
+            "的": "marks possession",
+            "广告": "advertising"
           }
         },
         {
           "speaker": "coder",
           "zh": "北辰公司的。每天都能听到。",
           "en": "Beichen's. You hear it every day.",
-          "face": "neutral"
+          "face": "neutral",
+          "meanings": {
+            "北辰": "Beichen, the company name"
+          }
         },
         {
           "speaker": "signal",
           "zh": "我今天已经听了十七遍。",
           "en": "I've heard it seventeen times today.",
-          "face": "neutral"
+          "face": "neutral",
+          "meanings": {
+            "遍": "a time through, one repetition"
+          }
         },
         {
           "speaker": "coder",
           "zh": "你也坐地铁来的吗？",
           "en": "Did you take the subway too?",
-          "face": "asking"
+          "face": "asking",
+          "meanings": {
+            "坐": "to take a form of transport"
+          }
         },
         {
           "speaker": "signal",
@@ -3253,31 +3301,48 @@
           "zh": "最近的也在两公里外。",
           "en": "Even the nearest one is two kilometres away.",
           "face": "neutral",
-          "wide": "skyline"
+          "wide": "skyline",
+          "meanings": {
+            "最近": "nearest",
+            "外": "away"
+          }
         },
         {
           "speaker": "signal",
           "zh": "除了广告牌，还有什么会响？",
           "en": "What else plays that tune besides a billboard?",
-          "face": "asking"
+          "face": "asking",
+          "meanings": {
+            "响": "to make a sound"
+          }
         },
         {
           "speaker": "coder",
           "zh": "北辰去年的礼物。一把会唱歌的伞。",
           "en": "Last year's gift from Beichen. A singing umbrella.",
-          "face": "neutral"
+          "face": "neutral",
+          "meanings": {
+            "北辰": "Beichen, the company name",
+            "把": "measure word for umbrellas"
+          }
         },
         {
           "speaker": "signal",
           "zh": "谁会把广告写进雨伞里？",
           "en": "Who puts an advert in an umbrella?",
-          "face": "asking"
+          "face": "asking",
+          "meanings": {
+            "把": "introduces the object of the action"
+          }
         },
         {
           "speaker": "coder",
           "zh": "一个很怕别人忘了他的人。",
           "en": "Someone who really hates being forgotten.",
-          "face": "sad"
+          "face": "sad",
+          "meanings": {
+            "怕": "to be afraid of"
+          }
         }
       ]
     },

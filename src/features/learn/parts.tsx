@@ -7,7 +7,7 @@ import { shownReading, readingOf } from '../../engines/lesson/questions';
 import { wordIllustration } from '../words/art';
 import { Picture } from '../words/Picture';
 import { readingsFor } from '../words/reading';
-import { RubyText } from '../words/RubyText';
+import { RubyText, type WordPreview } from '../words/RubyText';
 import { usePictures, valueOf } from '../words/useContent';
 import { useVoice } from '../words/voiceContext';
 import { useLearnMessages } from './messages';
@@ -170,11 +170,13 @@ export function ChineseLine({
   source,
   translation,
   onOpenWord,
+  preview,
 }: {
   text: string;
   lesson: LessonText;
   source: string;
   translation?: string;
+  preview?: WordPreview | undefined;
   onOpenWord?: () => void;
 }): JSX.Element {
   const shown = lesson.display(text);
@@ -193,6 +195,7 @@ export function ChineseLine({
       lang={lesson.markup}
       kind={lesson.kind}
       translation={translation}
+      preview={preview}
       onOpenWord={onOpenWord}
     />
   );

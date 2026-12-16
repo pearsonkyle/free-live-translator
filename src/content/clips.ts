@@ -136,6 +136,7 @@ const line = z.object({
   en: text,
   /** A word in the line worth saving, shown as a chip. */
   focus: text.optional(),
+  meanings: z.record(text, text).optional(),
   hint: z.object({ reading: text, meaning: text }).optional(),
   /** The speaker's face while they say the line. */
   face: z.enum(FACES).optional(),
@@ -177,6 +178,15 @@ export const sceneClipSchema = z
       if (!ids.has(one.speaker)) {
         context.addIssue({ code: 'custom', message: `unknown speaker`, path: ['lines', i] });
       }
+      for (const word of Object.keys(one.meanings ?? {})) {
+        if (!one.zh.includes(word)) {
+          context.addIssue({
+            code: 'custom',
+            message: 'gloss not in line',
+            path: ['lines', i, 'meanings', word],
+          });
+        }
+      }
       if (one.focus && !one.zh.includes(one.focus)) {
         context.addIssue({ code: 'custom', message: `focus not in line`, path: ['lines', i] });
       }
@@ -197,6 +207,7 @@ export interface ClipLine {
   en: string;
   speaker?: string | undefined;
   focus?: string | undefined;
+  meanings?: SceneLine['meanings'];
   hint?: SceneLine['hint'];
   face?: Face | undefined;
   beat?: Beat | undefined;

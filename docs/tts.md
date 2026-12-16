@@ -37,17 +37,19 @@ checks do not establish intelligibility or replace native-speaker review.
 
 ### Prerecorded scene dialogue
 
-Five characters have complete Mandarin dialogue sets made with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS) on a local Mac. The browser downloads 211 mono MP3 files (24 kHz, about 4.1 MB total) with the app. It does not load Qwen's weights. The [recording index](../content/clips/takes.json) matches the exact speaker and Chinese line. A changed line or a failed decode falls back to browser synthesis. Speed changes preserve pitch.
+Seven characters have complete Mandarin dialogue sets made with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS) on a local Mac. The browser downloads 248 mono MP3 files (24 kHz, about 4.8 MB total) with the app. It does not load Qwen's weights. The [recording index](../content/clips/takes.json) matches the exact speaker and Chinese line. A changed line or a failed decode falls back to browser synthesis. Speed changes preserve pitch.
 
 | Role         | Voice    | Lines | Estimated median pitch |
 | ------------ | -------- | ----- | ---------------------- |
+| Qiao         | Sohee    | 25    | 228 Hz                 |
+| Xiaoming     | Dylan    | 12    | 166 Hz                 |
 | Doctor       | Uncle Fu | 6     | 153 Hz                 |
 | Ning         | Vivian   | 66    | 250 Hz                 |
 | Teacher Lin  | Ryan     | 35    | 112 Hz                 |
 | Detective An | Serena   | 68    | 222 Hz                 |
 | Unit Seven   | Aiden    | 36    | 135 Hz                 |
 
-The audio pass checked duration, silences, levels and approximate pitch in voiced frames. The local SenseVoice recognizer transcribed the encoded takes. We compared the resulting Pinyin with the script and rerendered mismatches. All 211 final files passed this text comparison. A recognizer can infer a word from context, so this cannot certify individual tones. Two other trial roles stayed on the browser cast because their generated takes had inconsistent readings.
+The audio pass checked duration, silences, levels and approximate pitch in voiced frames. The local SenseVoice recognizer transcribed the encoded takes. We compared the resulting Pinyin with the script and rerendered mismatches. All 248 final files passed this text comparison. A recognizer can infer a word from context, so this cannot certify individual tones. Qiao and Xiaoming use 24 kHz recordings across all nine of their Mandarin scenes. Xiaoming’s takes use standard Mandarin with Dylan’s dialect override disabled. We checked pace and register on each new line, including the pronunciation of 北辰 in Qiao’s dialogue.
 
 ### English scene playback
 

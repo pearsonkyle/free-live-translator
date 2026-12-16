@@ -6,6 +6,11 @@ import { displayPinyin, readingKind, readingsFor, type ReadingKind } from './rea
 import type { WordStatus } from './saved';
 import { useWords } from './wordsContext';
 
+export interface WordPreview {
+  meaning: (word: string) => string;
+  show: (word: string | null) => void;
+}
+
 const LONG_PRESS_MS = 450;
 const MOVE_TOLERANCE = 10;
 
@@ -23,6 +28,7 @@ export function RubyText({
   translation,
   lang,
   onOpenWord,
+  preview,
   kind: kindOverride,
 }: {
   text: string;
@@ -33,6 +39,7 @@ export function RubyText({
   sentence?: string | undefined;
   translation?: string | undefined;
   lang: string;
+  preview?: WordPreview | undefined;
   /** Called before the sheet opens, e.g. to pause reading aloud. */
   onOpenWord?: (() => void) | undefined;
   /** Pinyin or Jyutping regardless of the learner's track, e.g. in a Cantonese lesson. */
@@ -78,6 +85,16 @@ export function RubyText({
   };
 
   const renderWord = (token: Token): JSX.Element => {
+    const reveal =
+      preview &&
+      (() => {
+        preview.show(token.text);
+      });
+    const dismiss =
+      preview &&
+      (() => {
+        preview.show(null);
+      });
     const status = underline
       ? (statuses?.get(token.entry?.simplified ?? token.text) ?? null)
       : null;
@@ -88,7 +105,13 @@ export function RubyText({
         type="button"
         className={status ? `word s-${status}` : 'word'}
         aria-label={token.entry ? `${token.text} ${displayPinyin(token.entry.pinyin)}` : token.text}
+        aria-description={preview?.meaning(token.text)}
+        onMouseEnter={reveal}
+        onMouseLeave={dismiss}
+        onFocus={reveal}
+        onBlur={dismiss}
         onClick={() => {
+          dismiss?.();
           if (press.current?.fired) {
             press.current = null;
             return;

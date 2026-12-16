@@ -7,6 +7,7 @@ import { activitySeconds, finishActivity } from '../../data/lessons';
 import { useActivity } from '../activity/useActivity';
 import { XP } from '../../engines/progress/streak';
 import { clock } from '../../lib/clock';
+import { glosses } from '../words/gloss';
 import { ChineseLine } from '../learn/parts';
 import { useLessonText } from '../learn/useLearn';
 import { isSaved, saveWord, unsaveWord, useSavedWords } from '../words/saved';
@@ -122,6 +123,7 @@ export function ClipPlayer({
   const settings = useSettings();
   const saved = useSavedWords();
   const lines = clip.lines;
+  const [previewWord, setPreviewWord] = useState<string | null>(null);
   const [current, setCurrent] = useState(0);
   const [visited, setVisited] = useState<ReadonlySet<number>>(() => new Set([0]));
   const [playing, setPlaying] = useState<Playing>(continuation ? 'run' : false);
@@ -147,6 +149,7 @@ export function ClipPlayer({
     setTouched(true);
     setEnded(false);
     const target = Math.max(0, Math.min(lines.length - 1, index));
+    setPreviewWord(null);
     setCurrent(target);
     setVisited((before) => (before.has(target) ? before : new Set([...before, target])));
   };
@@ -254,6 +257,7 @@ export function ClipPlayer({
         setRate(nextRate);
         break;
       case 'translation':
+        setPreviewWord(null);
         setHideTranslation((value) => !value);
         break;
     }
@@ -298,6 +302,19 @@ export function ClipPlayer({
   }, [finished, clip.id, source, settings.dailyGoal, activity]);
 
   const focus = line?.focus;
+  const meaning = (word: string): string => {
+    for (const [term, gloss] of Object.entries(line?.meanings ?? {})) {
+      if (lesson.display(term) === word) return gloss;
+    }
+    if (focus && line.hint && lesson.display(focus) === word) return line.hint.meaning;
+    const senses = glosses(lesson.dictionary?.first(word)?.definitions ?? []);
+    return senses.find((s) => !/^surname |^variant of |^CL:/.test(s)) ?? senses[0] ?? '';
+  };
+  const preview =
+    !hideTranslation && clip.source.kind === 'scene'
+      ? { meaning, show: setPreviewWord }
+      : undefined;
+  const gloss = previewWord && preview?.meaning(previewWord);
   const focusRequest =
     line && focus
       ? focusSave(clip.id, line, focus, lesson.dictionary, lesson.kind, clip.lang)
@@ -372,6 +389,7 @@ export function ClipPlayer({
             label={hideTranslation ? t.showTranslation : t.translation}
             pressed={hideTranslation}
             onClick={() => {
+              setPreviewWord(null);
               setHideTranslation(!hideTranslation);
             }}
           >
@@ -392,9 +410,21 @@ export function ClipPlayer({
               lesson={lesson}
               source={source}
               translation={line.en}
+              preview={preview}
               onOpenWord={pause}
             />
           </p>
+          {preview && (gloss || line.en) && (
+            <p className={gloss ? 'clip-definition' : 'clip-summary'} lang="en">
+              {gloss ? (
+                <>
+                  <strong lang={lesson.markup}>{previewWord}</strong> · {gloss}
+                </>
+              ) : (
+                <span aria-hidden="true">{line.en}</span>
+              )}
+            </p>
+          )}
           {focus && focusRequest && (
             <div className="clip-focus">
               <span className="hz" lang={lesson.markup}>

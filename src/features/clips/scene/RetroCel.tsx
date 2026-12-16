@@ -138,6 +138,7 @@ function Rig({
   const image = (
     <image
       href={import.meta.env.BASE_URL + 'scenes/' + actor.id + '.webp'}
+      filter={'url(#matte' + uid + ')'}
       width={actor.width}
       height={actor.height}
     />
@@ -146,6 +147,17 @@ function Rig({
   const joint = my + 76;
   return (
     <g transform={`translate(${String(-mx)} ${String(-my)})`}>
+      {/* Tighten only the transparent boundary before splitting the cel at the collar.
+          Colour and ink inside the silhouette stay untouched. */}
+      <defs>
+        <filter id={'matte' + uid} colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.65" />
+          <feComponentTransfer result="edge">
+            <feFuncA type="linear" slope="5" intercept="-3.6" />
+          </feComponentTransfer>
+          <feComposite in="SourceGraphic" in2="edge" operator="in" />
+        </filter>
+      </defs>
       {moving && (
         <>
           <defs>
