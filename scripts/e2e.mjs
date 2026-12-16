@@ -89,21 +89,7 @@ try {
     throw new Error(`Unexpected translation: ${text}`);
   }
 
-  // Cantonese readers get the same sentence in Hong Kong Traditional characters
-  // (车 becomes 車), which loads the conversion tables in the translation worker.
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByLabel('Translate my English into').selectOption('cantonese');
-  await page.getByRole('button', { name: 'Close' }).click();
-  await page.getByLabel('Type English to show in Chinese').fill(SENTENCE);
-  await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
-  const newest = page.locator('.transcript li').first().locator('.text.shown');
-  await newest.waitFor({ timeout: 60_000 });
-  const traditional = (await newest.innerText()).trim();
-  console.log(`${SENTENCE} -> ${traditional} (Cantonese readers)`);
-  if (traditional === text || !/[一-鿿]{2,}/.test(traditional)) {
-    throw new Error(`Expected Traditional characters, got: ${traditional}`);
-  }
-  // Speech output: download the Mandarin voice and read the newest line.
+  // Speech output: check Huayan on the Mandarin line before switching to Cantonese.
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Download Huayan' }).click();
   await page.getByRole('button', { name: 'Delete Huayan' }).waitFor({ timeout: 300_000 });
@@ -118,6 +104,21 @@ try {
   if (!(seconds > 0.5)) {
     throw new Error(`Expected speech, got ${String(seconds)} s`);
   }
+  // Cantonese readers get the same sentence in Hong Kong Traditional characters
+  // (车 becomes 車), which loads the conversion tables in the translation worker.
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByLabel('Translate my English into').selectOption('cantonese');
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByLabel('Type English to show in Chinese').fill(SENTENCE);
+  await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
+  const newest = page.locator('.transcript li').first().locator('.text.shown');
+  await newest.waitFor({ timeout: 60_000 });
+  const traditional = (await newest.innerText()).trim();
+  console.log(`${SENTENCE} -> ${traditional} (Cantonese readers)`);
+  if (traditional === text || !/[一-鿿]{2,}/.test(traditional)) {
+    throw new Error(`Expected Traditional characters, got: ${traditional}`);
+  }
+
   // A one-word greeting once made the model repeat 嗨 until its length cap.
   await page.getByLabel('Type English to show in Chinese').fill('Hi');
   await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();
