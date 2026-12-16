@@ -1,3 +1,4 @@
+import { WordReplay } from './scene/WordReplay';
 import { useEffect, useEffectEvent, useRef, useState, type JSX, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
@@ -132,7 +133,9 @@ export function ClipPlayer({
   const [playing, setPlaying] = useState<Playing>(continuation ? 'run' : false);
   // Visiting the last line (or pausing it) isn't the same as reaching its end.
   const [ended, setEnded] = useState<false | 'run' | 'once'>(false);
-  const [rate, setRate] = useState<Rate>(continuation?.rate ?? 1);
+  const teaching = !!lines[0]?.math;
+  const [selectedWord, selectWord] = useState<number | null>(null);
+  const [rate, setRate] = useState<Rate>(continuation?.rate ?? (teaching ? 0.85 : 1));
   const [loop, setLoop] = useState(false);
   const [hideTranslation, setHideTranslation] = useState(continuation?.hideTranslation ?? false);
   const [showLines, setShowLines] = useState(false);
@@ -152,6 +155,7 @@ export function ClipPlayer({
     setTouched(true);
     setEnded(false);
     const target = Math.max(0, Math.min(lines.length - 1, index));
+    selectWord(null);
     setPreviewWord(null);
     setUnavailable(false);
     setCurrent(target);
@@ -182,12 +186,22 @@ export function ClipPlayer({
       return;
     }
     let active = true;
+    let timer: number | undefined;
     play(
       playingLine,
       current,
       rate,
       () => {
-        if (active) lineEnded(current);
+        if (!active) return;
+        if (playingLine.math && playing === 'run' && current + 1 < lines.length) {
+          const thinking = playingLine.zh.includes('？') || playingLine.math.label.includes('?');
+          timer = window.setTimeout(
+            () => {
+              if (active) lineEnded(current);
+            },
+            thinking ? 2100 : 620,
+          );
+        } else lineEnded(current);
       },
       () => {
         if (active) {
@@ -198,6 +212,7 @@ export function ClipPlayer({
     );
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, [playing, current, rate, cycle, lines, play]);
 
@@ -237,6 +252,7 @@ export function ClipPlayer({
         if (ended) go(0);
         setTouched(true);
         setUnavailable(false);
+        selectWord(null);
         setPlaying('run');
       }
     } else {
@@ -251,6 +267,7 @@ export function ClipPlayer({
     setTouched(true);
     setEnded(false);
     setUnavailable(false);
+    selectWord(null);
     setPlaying('once');
     setCycle((count) => count + 1);
   };
@@ -275,9 +292,10 @@ export function ClipPlayer({
         setLoop((value) => !value);
         break;
       case 'slow':
-        setRate(nextRate);
+        setRate(nextRate(rate, teaching));
         break;
       case 'translation':
+        selectWord(null);
         setPreviewWord(null);
         setHideTranslation((value) => !value);
         break;
@@ -341,6 +359,17 @@ export function ClipPlayer({
       ? focusSave(clip.id, line, focus, lesson.dictionary, lesson.kind, clip.lang)
       : null;
   const focusSaved = focusRequest ? isSaved(saved?.get(focusRequest.word)) : false;
+  const pronunciation =
+    clip.source.kind === 'scene' && line ? (
+      <WordReplay
+        line={line}
+        lesson={lesson}
+        pause={pause}
+        rate={rate}
+        selected={selectedWord}
+        select={selectWord}
+      />
+    ) : null;
   const speaker = line ? (speakerName?.(line) ?? null) : null;
 
   return (
@@ -365,11 +394,7 @@ export function ClipPlayer({
         <div className="clip-media">
           {unavailable && <p role="alert">{t.noVoice}</p>}
           {stage({ index: current, line, playing: playing !== false, touched })}
-          {clip.source.kind === 'scene' && !hideTranslation && line?.en && (
-            <p lang="en" className="scene-english">
-              {line.en}
-            </p>
-          )}
+          {pronunciation}
         </div>
         <div className="clip-rail" role="toolbar" aria-label={t.controls}>
           <RailButton
@@ -393,7 +418,7 @@ export function ClipPlayer({
             label={t.slow(rate)}
             caption={`${String(rate)}×`}
             onClick={() => {
-              setRate(nextRate(rate));
+              setRate(nextRate(rate, teaching));
             }}
           >
             <SlowIcon />
@@ -411,6 +436,7 @@ export function ClipPlayer({
             label={hideTranslation ? t.showTranslation : t.translation}
             pressed={hideTranslation}
             onClick={() => {
+              selectWord(null);
               setPreviewWord(null);
               setHideTranslation(!hideTranslation);
             }}
@@ -426,7 +452,7 @@ export function ClipPlayer({
             <span className="mono-label">{t.line(current + 1, lines.length)}</span>
             {speaker && <span className="muted small">{speaker}</span>}
           </div>
-          <p className="clip-line">
+          <p className={pronunciation ? 'clip-line replay-line' : 'clip-line'}>
             <ChineseLine
               text={line.zh}
               lesson={lesson}
@@ -436,15 +462,15 @@ export function ClipPlayer({
               onOpenWord={pause}
             />
           </p>
-          {preview && (gloss || line.en) && (
-            <p className={gloss ? 'clip-definition' : 'clip-summary'} lang="en">
-              {gloss ? (
-                <>
-                  <strong lang={lesson.markup}>{previewWord}</strong> · {gloss}
-                </>
-              ) : (
-                <span aria-hidden="true">{line.en}</span>
-              )}
+          {pronunciation}
+          {preview && line.en && (
+            <p className="clip-summary scene-english" lang="en">
+              {line.en}
+            </p>
+          )}
+          {preview && gloss && (
+            <p className="clip-definition" lang="en">
+              <strong lang={lesson.markup}>{previewWord}</strong> · {gloss}
             </p>
           )}
           {focus && focusRequest && (
@@ -486,6 +512,7 @@ export function ClipPlayer({
                 onClick={() => {
                   go(0);
                   setLoop(false);
+                  selectWord(null);
                   setPlaying('run');
                 }}
               >

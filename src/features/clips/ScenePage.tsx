@@ -155,7 +155,7 @@ function SceneStage({
           reached={playing && !english ? moment.reached : syllables.length}
           current={wave && !english ? moment.syllable : -1}
           toneColours={settings.toneColours}
-          readings={settings.romanisation === 'always'}
+          readings={false}
           lang={lesson.markup}
         />
       )}

@@ -1,3 +1,4 @@
+import { syllableSpans } from '../../engines/voice/timing';
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
 import { contentStore } from '../../content/store';
 import type { WordSounds } from '../../engines/sounds/wordSounds';
@@ -7,7 +8,13 @@ import { MAX_SPEED, MIN_SPEED } from '../../tts/types';
 import { createSpeechDeps } from '../translator/speechDeps';
 import { useSpeechOutput, type SpeechDeps } from '../translator/useSpeechOutput';
 import { pickSystemVoice, systemSynthesis } from './systemVoices';
-import { VoiceContext, type ChineseVoice, type SpeechTiming, type VoiceApi } from './voiceContext';
+import {
+  VoiceContext,
+  type Recording,
+  type ChineseVoice,
+  type SpeechTiming,
+  type VoiceApi,
+} from './voiceContext';
 
 function useSystemVoices(): readonly SpeechSynthesisVoice[] {
   const [voices, setVoices] = useState<readonly SpeechSynthesisVoice[]>(
@@ -147,7 +154,7 @@ export function VoiceProvider({
       wordReading?: string,
       pitch = 1,
       sid?: number,
-      recording?: string,
+      recording?: Recording,
       onUnavailable?: () => void,
     ) => {
       stop();
@@ -200,10 +207,25 @@ export function VoiceProvider({
         pendingRef.current = { key, started: false, onEnd, onStart };
         playAudio(key, async () => {
           try {
-            const response = await fetch(recording);
+            const response = await fetch(typeof recording === 'string' ? recording : recording.src);
             if (!response.ok) throw new Error('Missing scene recording');
             const sampleRate = 24000;
-            const samples = await decode(await response.arrayBuffer(), sampleRate);
+            let samples = await decode(await response.arrayBuffer(), sampleRate);
+            if (typeof recording !== 'string') {
+              const spans = syllableSpans(samples, sampleRate, recording.total);
+              const start = spans[recording.first]?.start;
+              const end = spans[recording.last - 1]?.end;
+              if (start === undefined || end === undefined || end <= start)
+                throw new Error('No spoken word');
+              samples = samples.slice(Math.floor(start * sampleRate), Math.ceil(end * sampleRate));
+              // Taper the cut so a mid-wave boundary cannot click.
+              const fade = Math.min(Math.floor(samples.length / 2), Math.round(0.005 * sampleRate));
+              for (let i = 0; i < fade; i++) {
+                samples[i] = ((samples[i] ?? 0) * i) / fade;
+                const j = samples.length - i - 1;
+                samples[j] = ((samples[j] ?? 0) * i) / fade;
+              }
+            }
             return { samples: timeStretch(samples, sampleRate, rate), sampleRate };
           } catch {
             // A stopped line must never restart after a late decode failure.

@@ -46,6 +46,8 @@ The app includes 1,444 dialogue recordings and eleven number sounds (about 25 MB
 
 We measured duration, level and approximate pitch and compared local SenseVoice transcriptions of Mandarin takes against the script in pinyin. We rerendered suspect lines and adjusted pace. The recognizer sometimes writes homophones or drops 儿. Recognition and pitch estimates cannot establish tone accuracy or how natural a voice sounds. A fluent listener should review pronunciation before using these as reference recordings.
 
+[Word readings](../content/clips/readings.json) are keyed to the same take IDs. A vertical bar separates words and a space separates syllables in a word. Each reading must cover the exact Chinese text, including repeated words. The player estimates the syllable boundaries of the original Chinese audio from its loudness envelope, extracts the chosen occurrence and tapers both edges before slowing it down. An English dub still replays the Chinese word.
+
 After building, run `npm run e2e:offline` to decode every bundled MP3 in an offline browser and check for silence, sustained clipping and abnormal duration.
 
 ## Translation playback

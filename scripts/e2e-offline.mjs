@@ -287,7 +287,21 @@ try {
   ) {
     throw new Error('A paused scene needs a still picture and a visible caption');
   }
-  await page.locator('.scene-english').waitFor({ state: 'visible' });
+  await page.locator('.clip-card .scene-english').waitFor({ state: 'visible' });
+  if (await page.locator('.clip-media .scene-english').count())
+    throw new Error('Unexpected English under scene');
+  const words = page.locator('.clip-media .spoken-word');
+  if ((await words.count()) !== (await page.locator('.clip-card .spoken-word').count()))
+    throw new Error('Pronunciation rows differ');
+  const before = await page.evaluate(() => window.__played.length);
+  await words.first().click();
+  await page.waitForFunction((n) => window.__played.length > n, before);
+  if (
+    !(await page.evaluate(
+      () => window.__played.at(-1) > 0 && window.__played.at(-1) < window.__played[0],
+    ))
+  )
+    throw new Error('Expected an isolated word from the recording');
   if (REAL_MODELS) {
     log.at('continuous episode playback');
     await page.goto(BASE + 'clips/river-01');

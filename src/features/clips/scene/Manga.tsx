@@ -9,12 +9,62 @@ type Cue = NonNullable<SceneLine['math']>;
 const isClass = (id: string) => ['count-07', 'count-08', 'count-09'].includes(id);
 type Quiz = NonNullable<Cue['quiz']>;
 
+// A worked strategy for each transfer question, shown after an attempt.
+const strategies: Record<string, readonly [string, string, string]> = {
+  '3 + 2': [
+    'Start at three and count on two more.',
+    '从三开始，再数两个。',
+    '從三開始，再數兩個。',
+  ],
+  '10 − 3': [
+    'Start at ten and count back three steps.',
+    '从十开始，倒数三步。',
+    '從十開始，倒數三步。',
+  ],
+  '12 − 5': [
+    'Take two off twelve to make ten. Then take away three more.',
+    '十二先减二到十，再减三。',
+    '十二先減二到十，再減三。',
+  ],
+  '12 ÷ 3': [
+    'Share twelve drops equally among three bottles. How many in each?',
+    '把十二滴平分到三瓶，每瓶几滴？',
+    '把十二滴平分到三瓶，每瓶幾滴？',
+  ],
+  '8 ÷ 4': [
+    'Count how many lengths of four fit into eight.',
+    '八里面有几个四？',
+    '八裡面有幾個四？',
+  ],
+  '100 − 98': [
+    'Count up from 98 to 100. Each step is one percent of the original light.',
+    '从九十八数到一百，每步是原亮度的百分之一。',
+    '從九十八數到一百，每步是原亮度的百分之一。',
+  ],
+  '6 + 6': [
+    'Make ten with five from each group. Now add the two leftover fish.',
+    '两组各拿五条凑十，再加剩下的两条鱼。',
+    '兩組各拿五條湊十，再加剩下的兩條魚。',
+  ],
+  '8 ÷ 2': [
+    'Split eight fish cakes evenly between Mo and Lulu.',
+    '把八个鱼饼平分给小墨和露露。',
+    '把八個魚餅平分給小墨和露露。',
+  ],
+  '12 ÷ 4': [
+    'A different planet takes four days per orbit. Count by fours up to twelve.',
+    '另一颗行星四天转一圈。四个四个数到十二。',
+    '另一顆行星四天轉一圈。四個四個數到十二。',
+  ],
+};
+
 export function NumberCheck({ quiz, onAnswer }: { quiz: Quiz; onAnswer: () => void }): JSX.Element {
   const [choice, choose] = useState<string | null>(null);
   const locale = useLocale();
   const prompt = locale === 'en' ? 'Your turn' : locale === 'zh-Hans' ? '你来算一算' : '你來算一算';
   const retry = locale === 'en' ? 'Try again' : locale === 'zh-Hans' ? '再试一次' : '再試一次';
   const result = choice === quiz.answer;
+  const strategy = strategies[quiz.question]?.[locale === 'en' ? 0 : locale === 'zh-Hans' ? 1 : 2];
   return (
     <div className="number-check">
       <div className="row wrap">
@@ -40,6 +90,7 @@ export function NumberCheck({ quiz, onAnswer }: { quiz: Quiz; onAnswer: () => vo
         ))}
         <strong role="status">{choice && (result ? '✓ ' + quiz.answer : retry)}</strong>
       </div>
+      {choice && strategy && <p className="small">{strategy}</p>}
     </div>
   );
 }

@@ -83,8 +83,8 @@ other appearances. Replay one line, slow it down, or hide the translation
 and try to say the line yourself.
 
 On desktop, [hover over a word or focus it with Tab](docs/images/orbit-gloss.png)
-to see its English meaning in the line card. Move away to see the full
-sentence again. On a phone, tap a word to pause and open its dictionary entry.
+to see its English meaning alongside the sentence. On a phone, tap the
+Chinese word to pause and open its dictionary entry.
 The player uses lesson hints when available and otherwise gives a dictionary
 meaning. **Hide translation** turns off the hover hints.
 
@@ -104,7 +104,11 @@ is lost. Mo thinks Lulu is lost. Only one of them can explain where the fish wen
 
 Open **Count aloud · 0–10** under the line to hear each number, see the pinyin and
 count the beads. Each episode ends with a four-panel manga recap and a short
-question. Try again as often as you like.
+question. The first attempt reveals a way to solve it. Try again as often as you like.
+
+Maths starts at **0.85×**. A short pause separates lines, with about two
+seconds to think after questions. Use the speed button to cycle through
+0.75×, 0.5× and 1×. Other stories start at 1×.
 
 <p align="center">
   <img src="docs/images/count-01.png" alt="Mo on the roof above the market" width="245">
@@ -162,7 +166,11 @@ keep its meaning and pronunciation with the example sentence.
   <img src="docs/images/cut-echo-01.png" alt="Unit Seven recalls the lab" width="245">
 </p>
 
-Chinese and English captions stay below the picture when you pause.
+The pronunciation under the picture stays visible on pause. Tap an underlined
+word in either pronunciation row to pause and replay that part of the original
+Chinese recording. The line card groups Chinese, pinyin (Jyutping for Cantonese)
+and English. Word cuts follow estimated syllable boundaries and can include
+a little of the next sound in fast speech.
 Use **Hide translation** to practise with Chinese alone. All 33 characters have
 [locally generated dialogue](docs/tts.md). Several characters share a synthetic
 voice model with different delivery, pace or pitch. [See the paused clinic scene on a phone](docs/images/paused-390.png).

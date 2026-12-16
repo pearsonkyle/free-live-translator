@@ -1,3 +1,5 @@
+import readings from '../../../content/clips/readings.json';
+import { speechChars } from '../../../src/engines/align/align';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { recordingFor } from '../../../src/features/clips/recordings';
@@ -514,6 +516,20 @@ it('animates only Professor Mo’s lines and bundles every counting sound', () =
     expect(existsSync(resolve('public/scenes/audio', 'digit-' + String(i) + '.mp3'))).toBe(true);
 });
 
+it('matches pronunciation buttons to every Chinese syllable in the recorded dialogue', () => {
+  const tracks: Record<string, string> = readings;
+  for (const clip of SCENE_CLIPS)
+    for (const line of clip.lines) {
+      const id = recordingFor(line, clip.lang === 'zh-HK' ? 'cantonese' : 'mandarin');
+      expect(tracks[id ?? '']?.split(/[ |]/), id).toHaveLength(speechChars(line.zh).length);
+    }
+});
+it('starts maths more slowly with replayable pinyin in both places and English only on the card', async () => {
+  renderApp('/clips/count-07');
+  expect(await screen.findByRole('button', { name: 'Speed 0.85×' })).toBeTruthy();
+  expect(screen.getAllByRole('button', { name: /Replay word · 上课/ })).toHaveLength(2);
+  expect(screen.getByText(/Class is starting!/).closest('.clip-card')).toBeTruthy();
+});
 it('checks the arithmetic without advancing the story', async () => {
   renderApp('/clips/count-01');
   const next = await screen.findByRole('button', { name: 'Next line' });

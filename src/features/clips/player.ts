@@ -5,9 +5,11 @@ import type { SaveRequest } from '../words/saved';
 
 /** Playback speeds the Slow button steps through. */
 export const RATES = [1, 0.75, 0.5] as const;
-export type Rate = (typeof RATES)[number];
+export type Rate = (typeof RATES)[number] | 0.85;
 
-export function nextRate(rate: Rate): Rate {
+export function nextRate(rate: Rate, teaching = false): Rate {
+  if (teaching && rate === 1) return 0.85;
+  if (rate === 0.85) return 0.75;
   return RATES[(RATES.indexOf(rate) + 1) % RATES.length] ?? 1;
 }
 

@@ -11,6 +11,9 @@ export type SpeechTiming =
   | { kind: 'audio'; samples: Float32Array; sampleRate: number; startedAt: number }
   | { kind: 'system'; rate: number; startedAt: number };
 
+// Syllable offsets are relative to the exact take, with an exclusive end.
+export type Recording = string | { src: string; first: number; last: number; total: number };
+
 export interface VoiceApi {
   castReady?: boolean;
   /**
@@ -40,7 +43,7 @@ export interface VoiceApi {
     reading?: string,
     pitch?: number,
     sid?: number,
-    recording?: string,
+    recording?: Recording,
     onUnavailable?: () => void,
   ) => void;
   stop: () => void;
