@@ -112,7 +112,7 @@ function Blackboard({
   if (episode >= 'count-10') return <LinearBoard episode={episode} panel={panel} label={label} />;
   if (episode === 'count-09')
     return (
-      <g transform="translate(111 95)">
+      <g transform="translate(107 89)">
         <ellipse rx="76" ry="52" fill="none" stroke="#9dcdcd" strokeDasharray="4 3" />
         <circle r="26" fill="#ffb941" stroke="#ffdb69" strokeWidth="5" />
         <g transform="scale(1 .684)">
@@ -123,8 +123,18 @@ function Blackboard({
             </g>
           </g>
         </g>
-        <text y="76" fill="#fff4b5" textAnchor="middle" fontSize="18">
-          {panel === 1 ? '恒星' : panel === 2 ? '一圈' : panel === 3 ? '两圈' : '生日快乐！'}
+        <text y="79" fill="#fff4b5" textAnchor="middle" fontSize="18">
+          {label.endsWith('?')
+            ? '几圈？'
+            : label === '3'
+              ? '三天一圈'
+              : panel === 1
+                ? '恒星'
+                : panel === 2
+                  ? '一圈'
+                  : panel === 3
+                    ? '两圈'
+                    : '生日快乐！'}
         </text>
       </g>
     );
@@ -233,7 +243,7 @@ export function CatPanel({
               strokeWidth="4"
             />
           ))}
-          <g transform="translate(269 26) scale(.93)">
+          <g transform="translate(279 32) scale(.87)">
             <Mo mouth={mouth} teacher />
           </g>
         </>

@@ -527,6 +527,35 @@ it('has both offline tracks for every cast line and never plays a stale script',
       }
     }
 });
+it('reveals answers and calculation steps at the matching point in the lesson', () => {
+  function board(episode: string, index: number) {
+    const clip = SCENE_CLIPS.find((c) => c.id === episode);
+    const line = clip?.lines[index];
+    if (!clip || !line?.math) throw new Error('Missing board cue');
+    const { container, unmount } = render(
+      <SceneArt
+        episode={episode}
+        scene={clip.scene}
+        speakers={clip.speakers}
+        speaking={line.speaker}
+        math={line.math}
+      />,
+    );
+    const text = Array.from(container.querySelectorAll('text'), (node) => node.textContent);
+    unmount();
+    return text;
+  }
+  expect(board('count-09', 6)).toContain('几圈？');
+  expect(board('count-09', 7)).toContain('两圈');
+  expect(board('count-09', 8)).toContain('三天一圈');
+  expect(board('count-11', 8).filter((t) => t === '− 2')).toHaveLength(1);
+  expect(board('count-11', 9).filter((t) => t === '− 2')).toHaveLength(2);
+  expect(board('count-11', 11)).not.toContain('+ 2 = 7');
+  expect(board('count-13', 5).filter((t) => t === '?')).toHaveLength(2);
+  expect(board('count-13', 8).filter((t) => t === '?')).toHaveLength(1);
+  expect(board('count-13', 9)).not.toContain('?');
+});
+
 it('animates only Professor Mo’s lines and bundles every counting sound', () => {
   const episode = SCENE_CLIPS.find((c) => c.id === 'count-07');
   if (!episode) throw new Error('Missing classroom lesson');

@@ -56,8 +56,26 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(24px, 1fr));
   row-gap: 2px;
-  max-height: 126px;
+  max-height: 150px;
   overflow-y: auto;
+}
+
+/* Give thumbs room and avoid a single orphan line on short lessons. */
+@container (width < 480px) {
+  .clip-segments:has(> :nth-child(9)):not(:has(> :nth-child(17))) {
+    grid-template-columns: repeat(auto-fit, minmax(32px, 1fr));
+  }
+  .clip-segments:has(> :nth-child(12)):not(:has(> :nth-child(17))) {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .clip-segment button {
+    min-height: 36px;
+  }
+}
+@container (width < 352px) {
+  .clip-segments:has(> :nth-child(9)):not(:has(> :nth-child(13))) {
+    grid-template-columns: repeat(6, 1fr);
+  }
 }
 
 /* Keep the 30-line dramas in even rows at phone and tablet widths. */
