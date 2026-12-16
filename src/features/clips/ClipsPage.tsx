@@ -26,7 +26,7 @@ const SceneCard = memo(function SceneCard({
   return (
     <li>
       <Link className="scene-card" to={`/clips/${clip.id}`}>
-        <SceneArt scene={clip.scene} speakers={clip.speakers} speaking={null} />
+        <SceneArt episode={clip.id} scene={clip.scene} speakers={clip.speakers} speaking={null} />
         <span className="scene-card-text">
           {seriesOf(clip.id) && (
             <span className="series-number">
@@ -64,7 +64,9 @@ export default function ClipsPage(): JSX.Element {
   const language = params.get('language');
   const selected =
     language === 'both' || language === 'cantonese' || language === 'mandarin' ? language : track;
-  const collection = SERIES.find((s) => s.id === params.get('series'));
+  const collection = SERIES.find(
+    (s) => s.id === params.get('series') && (s.id !== 'count' || selected !== 'cantonese'),
+  );
   const scenes = scenesFor(selected)
     .filter((c) => !collection || collection === seriesOf(c.id))
     .filter((clip) =>
@@ -119,7 +121,7 @@ export default function ClipsPage(): JSX.Element {
           }}
         />
         <div className="story-shelf">
-          {SERIES.map((s) => (
+          {SERIES.filter((s) => s.id !== 'count' || selected !== 'cantonese').map((s) => (
             <button
               key={s.id}
               type="button"

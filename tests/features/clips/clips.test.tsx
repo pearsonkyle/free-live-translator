@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import takes from '../../../content/clips/takes.json';
+import { recordingFor } from '../../../src/features/clips/recordings';
 import { speakerId } from '../../../src/features/clips/cast';
 import userEvent from '@testing-library/user-event';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -149,6 +149,8 @@ describe('scene clips', () => {
     for (const clip of SCENE_CLIPS) {
       const { container, unmount } = render(
         <SceneArt
+          episode={clip.id}
+          math={clip.lines.at(-1)?.math}
           scene={clip.scene}
           speakers={clip.speakers}
           speaking={clip.speakers[0]?.id ?? null}
@@ -156,6 +158,11 @@ describe('scene clips', () => {
           live={{ mouth: 'open', playing: true, gesture: 'nod', face: 'happy', closeUp: null }}
         />,
       );
+      if (clip.lines.at(-1)?.math) {
+        expect(container.querySelectorAll('.recap-frame')).toHaveLength(4);
+        unmount();
+        continue;
+      }
       expect(container.querySelectorAll('.cel-actor'), clip.id).toHaveLength(clip.speakers.length);
       expect(container.querySelectorAll('[data-mouth=open]'), clip.id).toHaveLength(1);
       unmount();
@@ -418,10 +425,11 @@ describe('the clip pages', () => {
     expect(await screen.findByRole('link', { name: /飲茶/ })).toBeTruthy();
   });
 
-  it('play a scene, with a note when the device has no voice', async () => {
+  it('can play the bundled cast before downloading a TTS voice', async () => {
     renderApp('/clips/office');
     expect(await screen.findByRole('img', { name: 'At work: The boss is speaking' })).toBeTruthy();
-    expect(screen.getByText(/no voice for this language/)).toBeTruthy();
+    expect(screen.queryByText(/no voice for this language/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Play' })).toBeEnabled();
     expect(screen.getAllByText('老板 · The boss')).toHaveLength(2);
     expect(screen.getByRole('link', { name: '老板 · The boss' })).toHaveAttribute(
       'href',
@@ -444,6 +452,17 @@ it('keeps distinct voice identities and complete story tracks', () => {
   expect(new Set(voices).size).toBe(actors.size);
   for (const series of SERIES) {
     const chapters = SCENE_CLIPS.filter((c) => seriesOf(c.id) === series);
+    if (series.id === 'count') {
+      expect(chapters).toHaveLength(9);
+      for (const chapter of chapters) {
+        if (chapter.id >= 'count-02' && chapter.id <= 'count-06')
+          expect(existsSync(resolve('public/scenes', chapter.id + '.webp'))).toBe(true);
+        expect(new Set(chapter.lines.map((l) => l.math?.panel))).toEqual(new Set([1, 2, 3, 4]));
+        expect(chapter.lines.at(-1)?.math?.quiz).toBeDefined();
+      }
+      expect(nextSceneClip('count-09')).toBeNull();
+      continue;
+    }
     expect(chapters.filter((c) => c.lang === 'zh-Hans')).toHaveLength(14);
     expect(chapters.filter((c) => c.lang === 'zh-HK')).toHaveLength(1);
     for (const chapter of chapters) {
@@ -462,19 +481,48 @@ it('keeps distinct voice identities and complete story tracks', () => {
   }
 });
 
-it('keeps each recorded Mandarin role complete and tied to the exact script', () => {
-  const recordings: Record<string, Record<string, string>> = takes;
-  const audio = new Set<string>();
-  for (const clip of scenesFor('mandarin'))
+it('has both offline tracks for every cast line and never plays a stale script', () => {
+  for (const clip of SCENE_CLIPS)
     for (const line of clip.lines) {
-      const role = line.speaker && recordings[line.speaker];
-      if (!role) continue;
-      const file = role[line.zh];
-      if (!file) throw new Error('Missing recording for ' + line.zh);
-      expect(existsSync(resolve('public/scenes/audio', file + '.mp3'))).toBe(true);
-      audio.add(file);
+      for (const lang of ['en', clip.lang === 'zh-HK' ? 'cantonese' : 'mandarin'] as const) {
+        const file = recordingFor(line, lang);
+        if (!file) throw new Error('Missing ' + lang + ' recording in ' + clip.id + ': ' + line.zh);
+        expect(existsSync(resolve('public/scenes/audio', file + '.mp3'))).toBe(true);
+        expect(recordingFor({ ...line, zh: 'changed', en: 'changed' }, lang)).toBeUndefined();
+      }
     }
-  expect(audio.size).toBe(248);
+});
+it('animates only Professor Mo’s lines and bundles every counting sound', () => {
+  const episode = SCENE_CLIPS.find((c) => c.id === 'count-07');
+  if (!episode) throw new Error('Missing classroom lesson');
+  const stage = (speaking: string) => (
+    <SceneArt
+      episode={episode.id}
+      math={episode.lines[0]?.math}
+      scene={episode.scene}
+      speakers={episode.speakers}
+      speaking={speaking}
+      style="retro"
+      live={{ mouth: 'open', playing: true, gesture: null, face: 'happy', closeUp: null }}
+    />
+  );
+  const { container, rerender } = render(stage('mo'));
+  expect(container.querySelectorAll('[data-mouth=open]')).toHaveLength(1);
+  rerender(stage('lu'));
+  expect(container.querySelectorAll('[data-mouth=open]')).toHaveLength(0);
+  for (let i = 0; i <= 10; i++)
+    expect(existsSync(resolve('public/scenes/audio', 'digit-' + String(i) + '.mp3'))).toBe(true);
+});
+
+it('checks the arithmetic without advancing the story', async () => {
+  renderApp('/clips/count-01');
+  const next = await screen.findByRole('button', { name: 'Next line' });
+  for (let i = 0; i < 9; i++) fireEvent.click(next);
+  fireEvent.click(screen.getByRole('button', { name: '4' }));
+  expect(screen.getByText('Try again')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: '5' }));
+  expect(screen.getByText('3 + 2 = 5', { selector: '.number-equation' })).toBeTruthy();
+  expect(next).toBeDisabled();
 });
 
 it('saves the same contextual pronunciation and short meaning shown in a story', () => {

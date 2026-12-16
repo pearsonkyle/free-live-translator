@@ -148,12 +148,55 @@ export function VoiceProvider({
       pitch = 1,
       sid?: number,
       recording?: string,
+      onUnavailable?: () => void,
     ) => {
       stop();
       unlock();
       keyRef.current += 1;
       const key = keyRef.current;
-      if (recording && language === 'mandarin') {
+      const fallback = (): void => {
+        if (voiceFor(language)) {
+          pendingRef.current = { key, started: false, onEnd, onStart };
+          speakOwn(key, text, language, rate, pitch, sid);
+          return;
+        }
+        const synthesis = systemSynthesis();
+        const voice = pickSystemVoice(systemVoices, language);
+        if (!synthesis || !voice) {
+          pendingRef.current = null;
+          onUnavailable?.();
+          return;
+        }
+        const pending = { key, started: true, onEnd };
+        pendingRef.current = pending;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+        utterance.rate = rate;
+        utterance.pitch = pitch;
+        utterance.onstart = () => {
+          if (pendingRef.current === pending) {
+            onStart?.({ kind: 'system', rate, startedAt: performance.now() });
+          }
+        };
+        utterance.onend = () => {
+          if (pendingRef.current === pending) {
+            pendingRef.current = null;
+            setSystemSpeaking(false);
+            onEnd?.();
+          }
+        };
+        utterance.onerror = () => {
+          if (pendingRef.current === pending) {
+            pendingRef.current = null;
+            setSystemSpeaking(false);
+            onUnavailable?.();
+          }
+        };
+        setSystemSpeaking(true);
+        synthesis.speak(utterance);
+      };
+      if (recording) {
         pendingRef.current = { key, started: false, onEnd, onStart };
         playAudio(key, async () => {
           try {
@@ -164,7 +207,7 @@ export function VoiceProvider({
             return { samples: timeStretch(samples, sampleRate, rate), sampleRate };
           } catch {
             // A stopped line must never restart after a late decode failure.
-            if (pendingRef.current?.key === key) speakOwn(key, text, language, rate, pitch, sid);
+            if (pendingRef.current?.key === key) fallback();
             return null;
           }
         });
@@ -186,43 +229,7 @@ export function VoiceProvider({
         });
         return;
       }
-      if (voiceFor(language)) {
-        pendingRef.current = { key, started: false, onEnd, onStart };
-        speakOwn(key, text, language, rate, pitch, sid);
-        return;
-      }
-      const synthesis = systemSynthesis();
-      const voice = pickSystemVoice(systemVoices, language);
-      if (!synthesis || !voice) {
-        return;
-      }
-      const pending = { key, started: true, onEnd };
-      pendingRef.current = pending;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-      utterance.rate = rate;
-      utterance.pitch = pitch;
-      utterance.onstart = () => {
-        if (pendingRef.current === pending) {
-          onStart?.({ kind: 'system', rate, startedAt: performance.now() });
-        }
-      };
-      utterance.onend = () => {
-        if (pendingRef.current === pending) {
-          pendingRef.current = null;
-          setSystemSpeaking(false);
-          onEnd?.();
-        }
-      };
-      utterance.onerror = () => {
-        if (pendingRef.current === pending) {
-          pendingRef.current = null;
-          setSystemSpeaking(false);
-        }
-      };
-      setSystemSpeaking(true);
-      synthesis.speak(utterance);
+      fallback();
     },
     [castReady, stop, unlock, sounds, playAudio, decode, voiceFor, speakOwn, systemVoices],
   );

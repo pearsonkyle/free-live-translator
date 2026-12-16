@@ -1,6 +1,9 @@
 /** Small variations around the installed voice preserve the relative tone contour.
  * Keep the same pacing and register whenever a speaker returns. */
 const delivery: Record<string, [pace: number, pitch: number]> = {
+  mo: [0.97, 1.075],
+  lu: [0.96, 1.03],
+  hex: [0.88, 0.92],
   rover: [1.02, 1.03],
   merchant: [0.94, 0.84],
   captain: [0.92, 0.92],
@@ -39,6 +42,9 @@ export function deliveryFor(id: string | undefined): [number, number] {
 // Stable speaker identities in the local AISHELL-3 model. Pace and pitch
 // remain the fallback for devices still installing the cast.
 const ids: Record<string, number> = {
+  mo: 66,
+  lu: 67,
+  hex: 70,
   driver: 58,
   li: 6,
   ming: 21,

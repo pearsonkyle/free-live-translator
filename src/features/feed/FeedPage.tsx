@@ -87,6 +87,7 @@ function ClipItem({ id }: { id: string }): JSX.Element | null {
       }
     >
       <SceneArt
+        episode={clip.id}
         scene={clip.source.scene}
         speakers={clip.source.speakers}
         speaking={first?.speaker ?? null}

@@ -4423,6 +4423,1745 @@
           "face": "neutral"
         }
       ]
+    },
+    {
+      "id": "count-01",
+      "title": "One missing cat",
+      "zh": "一只猫不见了",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "street",
+      "speakers": [
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "left"
+        },
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lu",
+          "zh": "零。这里一只猫也没有。",
+          "en": "Zero. There isn't a single cat here.",
+          "math": {
+            "panel": 1,
+            "label": "0"
+          },
+          "focus": "零",
+          "hint": {
+            "reading": "líng",
+            "meaning": "zero"
+          },
+          "meanings": {
+            "只": "measure word for animals"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "一。屋顶上有一只。",
+          "en": "One. There's one on the roof.",
+          "math": {
+            "panel": 2,
+            "label": "1"
+          },
+          "focus": "一只",
+          "hint": {
+            "reading": "yì zhī",
+            "meaning": "one (animal)"
+          },
+          "meanings": {
+            "只": "measure word for animals"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "小墨！我找了你两天！",
+          "en": "Mo! I've been looking for you for two days!",
+          "math": {
+            "panel": 2,
+            "label": "2"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "我没走丢。是你走丢了。",
+          "en": "I wasn't lost. You were.",
+          "math": {
+            "panel": 1,
+            "label": "?"
+          },
+          "focus": "走丢",
+          "hint": {
+            "reading": "zǒu diū",
+            "meaning": "get lost"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "篮子里有几条鱼？",
+          "en": "How many fish are in the basket?",
+          "math": {
+            "panel": 3,
+            "label": "?"
+          },
+          "focus": "几条",
+          "hint": {
+            "reading": "jǐ tiáo",
+            "meaning": "how many (fish)"
+          },
+          "meanings": {
+            "条": "measure word for fish and long objects"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "一、二、三。",
+          "en": "One, two, three.",
+          "math": {
+            "panel": 3,
+            "label": "1  2  3"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "还有两条。四、五。",
+          "en": "Two more. Four, five.",
+          "math": {
+            "panel": 3,
+            "label": "4  5"
+          },
+          "focus": "两条",
+          "hint": {
+            "reading": "liǎng tiáo",
+            "meaning": "two (fish)"
+          },
+          "meanings": {
+            "条": "measure word for fish and long objects",
+            "还": "still"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "三加二等于五。",
+          "en": "Three plus two equals five.",
+          "math": {
+            "panel": 3,
+            "label": "3 + 2 = 5"
+          },
+          "focus": "等于",
+          "hint": {
+            "reading": "děng yú",
+            "meaning": "equals"
+          },
+          "meanings": {
+            "加": "plus"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "现在呢？",
+          "en": "And now?",
+          "math": {
+            "panel": 4,
+            "label": "5 − 5 = ?"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "零。鱼也走丢了。",
+          "en": "Zero. The fish got lost too.",
+          "math": {
+            "panel": 4,
+            "label": "5 − 5 = 0",
+            "quiz": {
+              "question": "3 + 2",
+              "options": ["5", "4", "2"],
+              "answer": "5"
+            }
+          },
+          "focus": "走丢",
+          "hint": {
+            "reading": "zǒu diū",
+            "meaning": "get lost"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-02",
+      "title": "The royal bill",
+      "zh": "猫王的账单",
+      "lang": "zh-Hans",
+      "level": 1,
+      "scene": "restaurant",
+      "speakers": [
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "left"
+        },
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lu",
+          "zh": "六、七、八。",
+          "en": "Six, seven, eight.",
+          "math": {
+            "panel": 1,
+            "label": "6  7  8"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "九、十。十个盘子。",
+          "en": "Nine, ten. Ten plates.",
+          "math": {
+            "panel": 1,
+            "label": "9  10"
+          },
+          "focus": "盘子",
+          "hint": {
+            "reading": "pán zi",
+            "meaning": "plate"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "五个加五个，一共十个。",
+          "en": "Five plus five makes ten in all.",
+          "math": {
+            "panel": 2,
+            "label": "5 + 5 = 10"
+          },
+          "focus": "一共",
+          "hint": {
+            "reading": "yī gòng",
+            "meaning": "in total"
+          },
+          "meanings": {
+            "加": "plus"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "你请客吧。",
+          "en": "Your treat, right?",
+          "math": {
+            "panel": 2,
+            "label": "10"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "一盘一块钱。十盘呢？",
+          "en": "One yuan a plate. How much for ten?",
+          "math": {
+            "panel": 2,
+            "label": "1 × 10 = ?"
+          },
+          "focus": "一盘",
+          "hint": {
+            "reading": "yì pán",
+            "meaning": "one plate"
+          },
+          "meanings": {
+            "块": "yuan"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "十块钱。你有多少？",
+          "en": "Ten yuan. How much do you have?",
+          "math": {
+            "panel": 2,
+            "label": "¥10"
+          },
+          "focus": "多少",
+          "hint": {
+            "reading": "duō shao",
+            "meaning": "how much"
+          },
+          "meanings": {
+            "块": "yuan"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "我只有七块钱。",
+          "en": "I only have seven yuan.",
+          "math": {
+            "panel": 3,
+            "label": "¥7"
+          },
+          "focus": "七块",
+          "hint": {
+            "reading": "qī kuài",
+            "meaning": "seven yuan"
+          },
+          "meanings": {
+            "块": "yuan",
+            "只": "only"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "十减七等于三。",
+          "en": "Ten minus seven equals three.",
+          "math": {
+            "panel": 3,
+            "label": "10 − 7 = 3"
+          },
+          "focus": "等于",
+          "hint": {
+            "reading": "děng yú",
+            "meaning": "equals"
+          },
+          "meanings": {
+            "减": "minus"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "还差三块。你能洗盘子吗？",
+          "en": "We're three short. Can you wash dishes?",
+          "math": {
+            "panel": 3,
+            "label": "¥3"
+          },
+          "focus": "三块",
+          "hint": {
+            "reading": "sān kuài",
+            "meaning": "three yuan"
+          },
+          "meanings": {
+            "块": "yuan",
+            "差": "short by",
+            "还": "still"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "我是猫王。我只洗脸。",
+          "en": "I'm the cat king. I only wash my face.",
+          "math": {
+            "panel": 4,
+            "label": "10 − 7 = 3",
+            "quiz": {
+              "question": "10 − 3",
+              "options": ["8", "6", "7"],
+              "answer": "7"
+            }
+          },
+          "meanings": {
+            "只": "only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-03",
+      "title": "A spell on sale",
+      "zh": "魔法打折了",
+      "lang": "zh-Hans",
+      "level": 2,
+      "scene": "shop",
+      "speakers": [
+        {
+          "id": "hex",
+          "name": "Granny Hex",
+          "zh": "巫医奶奶",
+          "spot": "left"
+        },
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "middle"
+        },
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lu",
+          "zh": "巫医奶奶，我们想买魔法材料。",
+          "en": "Granny Hex, we need ingredients for a spell.",
+          "math": {
+            "panel": 1,
+            "label": "¥?"
+          },
+          "focus": "魔法",
+          "hint": {
+            "reading": "mó fǎ",
+            "meaning": "magic"
+          }
+        },
+        {
+          "speaker": "hex",
+          "zh": "什么魔法？",
+          "en": "What kind of spell?",
+          "math": {
+            "panel": 1,
+            "label": "?"
+          },
+          "focus": "魔法",
+          "hint": {
+            "reading": "mó fǎ",
+            "meaning": "magic"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "让盘子自己洗澡。",
+          "en": "One that makes the dishes bathe themselves.",
+          "math": {
+            "panel": 2,
+            "label": "10"
+          },
+          "focus": "盘子",
+          "hint": {
+            "reading": "pán zi",
+            "meaning": "plate"
+          }
+        },
+        {
+          "speaker": "hex",
+          "zh": "一颗水晶十二块。",
+          "en": "One crystal costs twelve yuan.",
+          "math": {
+            "panel": 2,
+            "label": "¥12"
+          },
+          "focus": "十二",
+          "hint": {
+            "reading": "shí èr",
+            "meaning": "twelve"
+          },
+          "meanings": {
+            "块": "yuan",
+            "颗": "measure word for small round objects or planets"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "太贵了！便宜一点吧。",
+          "en": "Too expensive! How about a discount?",
+          "math": {
+            "panel": 3,
+            "label": "¥12 ↓"
+          },
+          "focus": "便宜",
+          "hint": {
+            "reading": "pián yi",
+            "meaning": "cheap"
+          }
+        },
+        {
+          "speaker": "hex",
+          "zh": "少两块。十块怎么样？",
+          "en": "Two off. How about ten?",
+          "math": {
+            "panel": 3,
+            "label": "12 − 2 = 10"
+          },
+          "focus": "十块",
+          "hint": {
+            "reading": "shí kuài",
+            "meaning": "ten yuan"
+          },
+          "meanings": {
+            "块": "yuan"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "能再少三块吗？",
+          "en": "Could you take another three off?",
+          "math": {
+            "panel": 3,
+            "label": "10 − 3 = ?"
+          },
+          "focus": "三块",
+          "hint": {
+            "reading": "sān kuài",
+            "meaning": "three yuan"
+          },
+          "meanings": {
+            "块": "yuan"
+          }
+        },
+        {
+          "speaker": "hex",
+          "zh": "七块。不能再少了。",
+          "en": "Seven. That's my lowest price.",
+          "math": {
+            "panel": 4,
+            "label": "10 − 3 = 7"
+          },
+          "focus": "七块",
+          "hint": {
+            "reading": "qī kuài",
+            "meaning": "seven yuan"
+          },
+          "meanings": {
+            "块": "yuan"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "十五块买两颗，行吗？",
+          "en": "How about fifteen for two?",
+          "math": {
+            "panel": 4,
+            "label": "¥15"
+          },
+          "focus": "十五",
+          "hint": {
+            "reading": "shí wǔ",
+            "meaning": "fifteen"
+          },
+          "meanings": {
+            "块": "yuan",
+            "颗": "measure word for small round objects or planets"
+          }
+        },
+        {
+          "speaker": "hex",
+          "zh": "两颗才十四块。你真会还价。",
+          "en": "Two only cost fourteen. Some negotiator you are.",
+          "math": {
+            "panel": 4,
+            "label": "7 + 7 = 14",
+            "quiz": {
+              "question": "12 − 5",
+              "options": ["8", "7", "6"],
+              "answer": "7"
+            }
+          },
+          "focus": "还价",
+          "hint": {
+            "reading": "huán jià",
+            "meaning": "bargain"
+          },
+          "meanings": {
+            "块": "yuan",
+            "颗": "measure word for small round objects or planets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-04",
+      "title": "Three drops each",
+      "zh": "每瓶三滴",
+      "lang": "zh-Hans",
+      "level": 2,
+      "scene": "shop",
+      "speakers": [
+        {
+          "id": "hex",
+          "name": "Granny Hex",
+          "zh": "巫医奶奶",
+          "spot": "left"
+        },
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "middle"
+        },
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hex",
+          "zh": "这里有三瓶月光。",
+          "en": "Here are three bottles of moonlight.",
+          "math": {
+            "panel": 1,
+            "label": "3"
+          },
+          "focus": "月光",
+          "hint": {
+            "reading": "yuè guāng",
+            "meaning": "moonlight"
+          },
+          "meanings": {
+            "瓶": "bottle"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "每瓶放几颗星星？",
+          "en": "How many stars go in each bottle?",
+          "math": {
+            "panel": 1,
+            "label": "?"
+          },
+          "focus": "每瓶",
+          "hint": {
+            "reading": "měi píng",
+            "meaning": "per bottle"
+          },
+          "meanings": {
+            "颗": "measure word for small round objects or planets",
+            "瓶": "bottle"
+          }
+        },
+        {
+          "speaker": "hex",
+          "zh": "每瓶两颗。",
+          "en": "Two in each.",
+          "math": {
+            "panel": 1,
+            "label": "2"
+          },
+          "focus": "每瓶",
+          "hint": {
+            "reading": "měi píng",
+            "meaning": "per bottle"
+          },
+          "meanings": {
+            "颗": "measure word for small round objects or planets",
+            "瓶": "bottle"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "二加二加二，六颗！",
+          "en": "Two plus two plus two. Six stars!",
+          "math": {
+            "panel": 1,
+            "label": "2 + 2 + 2 = 6"
+          },
+          "meanings": {
+            "加": "plus",
+            "颗": "measure word for small round objects or planets"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "也就是三乘二等于六。",
+          "en": "In other words, three times two is six.",
+          "math": {
+            "panel": 1,
+            "label": "3 × 2 = 6"
+          },
+          "focus": "乘",
+          "hint": {
+            "reading": "chéng",
+            "meaning": "times"
+          },
+          "meanings": {
+            "乘": "times"
+          }
+        },
+        {
+          "speaker": "hex",
+          "zh": "再把九滴雨水平均分给三瓶。",
+          "en": "Now divide nine drops of rain equally among three bottles.",
+          "math": {
+            "panel": 3,
+            "label": "9 ÷ 3 = ?"
+          },
+          "focus": "平均",
+          "hint": {
+            "reading": "píng jūn",
+            "meaning": "equally"
+          },
+          "meanings": {
+            "瓶": "bottle",
+            "滴": "drop"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "九除以三等于三。每瓶三滴。",
+          "en": "Nine divided by three is three. Three drops each.",
+          "math": {
+            "panel": 2,
+            "label": "9 ÷ 3 = 3"
+          },
+          "focus": "除以",
+          "hint": {
+            "reading": "chú yǐ",
+            "meaning": "divided by"
+          },
+          "meanings": {
+            "除以": "divided by",
+            "瓶": "bottle",
+            "滴": "drop"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "你倒了几滴？",
+          "en": "How many drops did you pour in?",
+          "math": {
+            "panel": 3,
+            "label": "?"
+          },
+          "focus": "几滴",
+          "hint": {
+            "reading": "jǐ dī",
+            "meaning": "how many drops"
+          },
+          "meanings": {
+            "滴": "drop"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "三滴。还有一点鱼汤。",
+          "en": "Three. And a splash of fish soup.",
+          "math": {
+            "panel": 4,
+            "label": "3 + ?"
+          },
+          "meanings": {
+            "滴": "drop",
+            "还": "still"
+          }
+        },
+        {
+          "speaker": "hex",
+          "zh": "很好。现在盘子飞上天了。",
+          "en": "Lovely. Now the plates have flown into space.",
+          "math": {
+            "panel": 4,
+            "label": "3 × 2 = 6",
+            "quiz": {
+              "question": "12 ÷ 3",
+              "options": ["4", "3", "6"],
+              "answer": "4"
+            }
+          },
+          "focus": "盘子",
+          "hint": {
+            "reading": "pán zi",
+            "meaning": "plate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-05",
+      "title": "Two little worlds",
+      "zh": "两个小世界",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "left"
+        },
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lu",
+          "zh": "快看！天上有两个圆圈。",
+          "en": "Look! Two circles in the sky.",
+          "math": {
+            "panel": 1,
+            "label": "2"
+          },
+          "focus": "圆圈",
+          "hint": {
+            "reading": "yuán quān",
+            "meaning": "circle"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "我的盘子？",
+          "en": "My plates?",
+          "math": {
+            "panel": 1,
+            "label": "?"
+          },
+          "focus": "盘子",
+          "hint": {
+            "reading": "pán zi",
+            "meaning": "plate"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "用望远镜看看。",
+          "en": "Look through the telescope.",
+          "math": {
+            "panel": 2,
+            "label": "2"
+          },
+          "focus": "望远镜",
+          "hint": {
+            "reading": "wàng yuǎn jìng",
+            "meaning": "telescope"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "是两颗行星！哪颗比较大？",
+          "en": "Two planets! Which one is bigger?",
+          "math": {
+            "panel": 2,
+            "label": "A  ?  B"
+          },
+          "focus": "行星",
+          "hint": {
+            "reading": "xíng xīng",
+            "meaning": "planet"
+          },
+          "meanings": {
+            "颗": "measure word for small round objects or planets"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "我们比较直径。",
+          "en": "Let's compare their diameters.",
+          "math": {
+            "panel": 3,
+            "label": "A ↔ B"
+          },
+          "focus": "直径",
+          "hint": {
+            "reading": "zhí jìng",
+            "meaning": "diameter"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "直径是什么？",
+          "en": "What's a diameter?",
+          "math": {
+            "panel": 3,
+            "label": "↔"
+          },
+          "focus": "直径",
+          "hint": {
+            "reading": "zhí jìng",
+            "meaning": "diameter"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "穿过圆心，从一边到另一边的距离。",
+          "en": "The distance across a circle through its centre.",
+          "math": {
+            "panel": 3,
+            "label": "↔"
+          },
+          "focus": "圆心",
+          "hint": {
+            "reading": "yuán xīn",
+            "meaning": "centre of a circle"
+          },
+          "meanings": {
+            "穿过": "to pass through"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "图上，蓝色的直径是两厘米。",
+          "en": "On the chart, the blue one measures two centimetres across.",
+          "math": {
+            "panel": 3,
+            "label": "A = 2 cm"
+          },
+          "focus": "厘米",
+          "hint": {
+            "reading": "lí mǐ",
+            "meaning": "centimetre"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "橙色的是四厘米。",
+          "en": "The orange one measures four centimetres.",
+          "math": {
+            "panel": 3,
+            "label": "B = 4 cm"
+          },
+          "focus": "厘米",
+          "hint": {
+            "reading": "lí mǐ",
+            "meaning": "centimetre"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "四除以二等于二。",
+          "en": "Four divided by two is two.",
+          "math": {
+            "panel": 4,
+            "label": "4 ÷ 2 = 2"
+          },
+          "focus": "除以",
+          "hint": {
+            "reading": "chú yǐ",
+            "meaning": "divided by"
+          },
+          "meanings": {
+            "除以": "divided by"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "橙色的直径是蓝色的两倍。",
+          "en": "The orange one's diameter is twice the blue one's.",
+          "math": {
+            "panel": 4,
+            "label": "B = 2 × A"
+          },
+          "focus": "两倍",
+          "hint": {
+            "reading": "liǎng bèi",
+            "meaning": "twice as much"
+          },
+          "meanings": {
+            "倍": "times as much"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "我要那个大的。装鱼正好。",
+          "en": "I'll take the big one. Perfect for serving fish.",
+          "math": {
+            "panel": 4,
+            "label": "4 ÷ 2 = 2",
+            "quiz": {
+              "question": "8 ÷ 4",
+              "options": ["4", "3", "2"],
+              "answer": "2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-06",
+      "title": "A suspicious transit",
+      "zh": "可疑的凌星",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "left"
+        },
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lu",
+          "zh": "太阳是一颗恒星。",
+          "en": "The Sun is a star.",
+          "math": {
+            "panel": 1,
+            "label": "☀"
+          },
+          "focus": "恒星",
+          "hint": {
+            "reading": "héng xīng",
+            "meaning": "star"
+          },
+          "meanings": {
+            "颗": "measure word for small round objects or planets"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "那什么是系外行星？",
+          "en": "So what's an exoplanet?",
+          "math": {
+            "panel": 1,
+            "label": "?"
+          },
+          "focus": "系外行星",
+          "hint": {
+            "reading": "xì wài xíng xīng",
+            "meaning": "exoplanet"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "就是太阳系以外的行星。",
+          "en": "A planet outside our Solar System.",
+          "math": {
+            "panel": 1,
+            "label": "☀  ·  ●"
+          },
+          "focus": "太阳系",
+          "hint": {
+            "reading": "tài yáng xì",
+            "meaning": "Solar System"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "如果它从恒星前面经过呢？",
+          "en": "What if it passes in front of its star?",
+          "math": {
+            "panel": 2,
+            "label": "●"
+          },
+          "focus": "恒星",
+          "hint": {
+            "reading": "héng xīng",
+            "meaning": "star"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "从我们这里看，它会挡住一点光。",
+          "en": "From here we'd see it block a little light.",
+          "math": {
+            "panel": 2,
+            "label": "100"
+          },
+          "meanings": {
+            "挡住": "to block"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "这叫凌星。",
+          "en": "That's called a transit.",
+          "math": {
+            "panel": 2,
+            "label": "100 → 99"
+          },
+          "focus": "凌星",
+          "hint": {
+            "reading": "líng xīng",
+            "meaning": "transit across a star"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "亮度从一百降到九十九。",
+          "en": "The brightness fell from a hundred to ninety-nine.",
+          "math": {
+            "panel": 2,
+            "label": "100 − 99 = ?"
+          },
+          "focus": "亮度",
+          "hint": {
+            "reading": "liàng dù",
+            "meaning": "brightness"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "少了一。也就是百分之一。",
+          "en": "Down by one. That's one percent.",
+          "math": {
+            "panel": 2,
+            "label": "1 ÷ 100 = 1%"
+          },
+          "focus": "百分之一",
+          "hint": {
+            "reading": "bǎi fēn zhī yī",
+            "meaning": "one percent"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "现在是零！好大的行星！",
+          "en": "Now it's zero! What a huge planet!",
+          "math": {
+            "panel": 3,
+            "label": "0"
+          },
+          "focus": "行星",
+          "hint": {
+            "reading": "xíng xīng",
+            "meaning": "planet"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "小墨，把爪子拿开。",
+          "en": "Mo, move your paw.",
+          "math": {
+            "panel": 3,
+            "label": "0 → 100"
+          },
+          "focus": "爪子",
+          "hint": {
+            "reading": "zhuǎ zi",
+            "meaning": "paw"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "好吧。那颗行星有四条腿。",
+          "en": "Fine. That planet has four legs.",
+          "math": {
+            "panel": 4,
+            "label": "4"
+          },
+          "focus": "行星",
+          "hint": {
+            "reading": "xíng xīng",
+            "meaning": "planet"
+          },
+          "meanings": {
+            "颗": "measure word for small round objects or planets",
+            "条": "measure word for fish and long objects"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "还有一条尾巴。",
+          "en": "And one tail.",
+          "math": {
+            "panel": 4,
+            "label": "100 − 99 = 1",
+            "quiz": {
+              "question": "100 − 98",
+              "options": ["3", "2", "1"],
+              "answer": "2"
+            }
+          },
+          "meanings": {
+            "条": "measure word for fish and long objects",
+            "还": "still"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-07",
+      "title": "The tiniest teacher",
+      "zh": "小墨老师",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "left"
+        },
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mo",
+          "zh": "上课了！叫我小墨老师。",
+          "en": "Class is starting! Call me Professor Mo.",
+          "math": {
+            "panel": 1,
+            "label": "1"
+          },
+          "focus": "老师",
+          "hint": {
+            "reading": "lǎo shī",
+            "meaning": "teacher"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "老师，你站在我的书上。",
+          "en": "Professor, you're standing on my book.",
+          "math": {
+            "panel": 1,
+            "label": "1"
+          },
+          "focus": "书",
+          "hint": {
+            "reading": "shū",
+            "meaning": "book"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "个子小，得站高一点。",
+          "en": "I'm short. I need the extra height.",
+          "math": {
+            "panel": 1,
+            "label": "1"
+          },
+          "focus": "高",
+          "hint": {
+            "reading": "gāo",
+            "meaning": "tall"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "看黑板。左边有五条鱼。",
+          "en": "Look at the board. Five fish on the left.",
+          "math": {
+            "panel": 2,
+            "label": "5"
+          },
+          "focus": "左边",
+          "hint": {
+            "reading": "zuǒ bian",
+            "meaning": "left side"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "右边也有五条。",
+          "en": "Five on the right too.",
+          "math": {
+            "panel": 2,
+            "label": "5 + 5"
+          },
+          "focus": "右边",
+          "hint": {
+            "reading": "yòu bian",
+            "meaning": "right side"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "五加五等于十。",
+          "en": "Five plus five equals ten.",
+          "math": {
+            "panel": 2,
+            "label": "5 + 5 = 10"
+          },
+          "focus": "加",
+          "hint": {
+            "reading": "jiā",
+            "meaning": "plus"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "十再加一，就是十一。",
+          "en": "Ten plus one makes eleven.",
+          "math": {
+            "panel": 3,
+            "label": "10 + 1 = 11"
+          },
+          "focus": "十一",
+          "hint": {
+            "reading": "shí yī",
+            "meaning": "eleven"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "再加一呢？",
+          "en": "And one more?",
+          "math": {
+            "panel": 3,
+            "label": "11 + 1 = ?"
+          },
+          "focus": "再",
+          "hint": {
+            "reading": "zài",
+            "meaning": "again"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "十二！一共十二条鱼。",
+          "en": "Twelve! Twelve fish altogether.",
+          "math": {
+            "panel": 3,
+            "label": "12"
+          },
+          "focus": "十二",
+          "hint": {
+            "reading": "shí èr",
+            "meaning": "twelve"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "对。现在把作业交给我。",
+          "en": "Right. Now hand in your homework.",
+          "math": {
+            "panel": 4,
+            "label": "12"
+          },
+          "focus": "作业",
+          "hint": {
+            "reading": "zuò yè",
+            "meaning": "homework"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "你要我的本子吗？",
+          "en": "Do you want my notebook?",
+          "math": {
+            "panel": 4,
+            "label": "?"
+          },
+          "focus": "本子",
+          "hint": {
+            "reading": "běn zi",
+            "meaning": "notebook"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "不要。我要那十二条鱼。",
+          "en": "No. I want those twelve fish.",
+          "math": {
+            "panel": 4,
+            "label": "12",
+            "quiz": {
+              "question": "6 + 6",
+              "answer": "12",
+              "options": ["12", "10", "16"]
+            }
+          },
+          "focus": "鱼",
+          "hint": {
+            "reading": "yú",
+            "meaning": "fish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-08",
+      "title": "A very fair share",
+      "zh": "公平的一半",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "left"
+        },
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mo",
+          "zh": "今天学分数。",
+          "en": "Today we're learning fractions.",
+          "math": {
+            "panel": 1,
+            "label": "1"
+          },
+          "focus": "分数",
+          "hint": {
+            "reading": "fēn shù",
+            "meaning": "fraction"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "这是一个鱼饼。",
+          "en": "This is one fish cake.",
+          "math": {
+            "panel": 1,
+            "label": "1"
+          },
+          "focus": "一个",
+          "hint": {
+            "reading": "yí ge",
+            "meaning": "one"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "从中间切一刀。",
+          "en": "Cut straight down the middle.",
+          "math": {
+            "panel": 2,
+            "label": "1 ÷ 2"
+          },
+          "focus": "中间",
+          "hint": {
+            "reading": "zhōng jiān",
+            "meaning": "middle"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "两块一样大，才叫平均分。",
+          "en": "It's an equal split only if both pieces are the same size.",
+          "math": {
+            "panel": 2,
+            "label": "1 ÷ 2"
+          },
+          "focus": "平均分",
+          "hint": {
+            "reading": "píng jūn fēn",
+            "meaning": "divide equally"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "每块是一半。",
+          "en": "Each piece is a half.",
+          "math": {
+            "panel": 2,
+            "label": "½"
+          },
+          "focus": "一半",
+          "hint": {
+            "reading": "yí bàn",
+            "meaning": "half"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "也叫二分之一。",
+          "en": "We also say one half.",
+          "math": {
+            "panel": 2,
+            "label": "1 / 2"
+          },
+          "focus": "二分之一",
+          "hint": {
+            "reading": "èr fēn zhī yī",
+            "meaning": "one half"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "每块再切成两份呢？",
+          "en": "What if we halve each piece again?",
+          "math": {
+            "panel": 3,
+            "label": "2 × 2"
+          },
+          "focus": "每",
+          "hint": {
+            "reading": "měi",
+            "meaning": "each"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "一共四份。每份是四分之一。",
+          "en": "Four pieces. Each is one quarter.",
+          "math": {
+            "panel": 3,
+            "label": "1 / 4"
+          },
+          "focus": "四分之一",
+          "hint": {
+            "reading": "sì fēn zhī yī",
+            "meaning": "one quarter"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "两份就是一半！",
+          "en": "Two pieces make a half!",
+          "math": {
+            "panel": 3,
+            "label": "2 / 4 = 1 / 2"
+          },
+          "focus": "两份",
+          "hint": {
+            "reading": "liǎng fèn",
+            "meaning": "two portions"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "很好。左边的一半给我。",
+          "en": "Excellent. I'll have the left half.",
+          "math": {
+            "panel": 4,
+            "label": "½"
+          },
+          "focus": "左边",
+          "hint": {
+            "reading": "zuǒ bian",
+            "meaning": "left side"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "那右边呢？",
+          "en": "What about the right half?",
+          "math": {
+            "panel": 4,
+            "label": "½"
+          },
+          "focus": "右边",
+          "hint": {
+            "reading": "yòu bian",
+            "meaning": "right side"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "给明天的我。",
+          "en": "That's for tomorrow's me.",
+          "math": {
+            "panel": 4,
+            "label": "1",
+            "quiz": {
+              "question": "8 ÷ 2",
+              "answer": "4",
+              "options": ["6", "4", "2"]
+            }
+          },
+          "focus": "明天",
+          "hint": {
+            "reading": "míng tiān",
+            "meaning": "tomorrow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-09",
+      "title": "The shortest year",
+      "zh": "最短的一年",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "left"
+        },
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mo",
+          "zh": "今天的教室在太空中。",
+          "en": "Today's classroom is in space.",
+          "math": {
+            "panel": 1,
+            "label": "★"
+          },
+          "focus": "太空",
+          "hint": {
+            "reading": "tài kōng",
+            "meaning": "outer space"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "那个亮点是什么？",
+          "en": "What's that bright dot?",
+          "math": {
+            "panel": 1,
+            "label": "★"
+          },
+          "focus": "亮点",
+          "hint": {
+            "reading": "liàng diǎn",
+            "meaning": "bright spot"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "一颗恒星。旁边是行星。",
+          "en": "A star. Beside it is a planet.",
+          "math": {
+            "panel": 1,
+            "label": "★  ●"
+          },
+          "focus": "行星",
+          "hint": {
+            "reading": "xíng xīng",
+            "meaning": "planet"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "行星绕着恒星转。",
+          "en": "The planet goes around the star.",
+          "math": {
+            "panel": 2,
+            "label": "↺"
+          },
+          "focus": "绕着",
+          "hint": {
+            "reading": "rào zhe",
+            "meaning": "around"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "转一圈需要的时间，叫公转周期。",
+          "en": "The time for one trip around is the orbital period.",
+          "math": {
+            "panel": 2,
+            "label": "1"
+          },
+          "focus": "公转周期",
+          "hint": {
+            "reading": "gōng zhuàn zhōu qī",
+            "meaning": "orbital period"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "这颗行星三天转一圈。",
+          "en": "This planet goes around once in three days.",
+          "math": {
+            "panel": 2,
+            "label": "3"
+          },
+          "focus": "三天",
+          "hint": {
+            "reading": "sān tiān",
+            "meaning": "three days"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "六天能转几圈？",
+          "en": "How many orbits in six days?",
+          "math": {
+            "panel": 3,
+            "label": "6 ÷ 3 = ?"
+          },
+          "focus": "六天",
+          "hint": {
+            "reading": "liù tiān",
+            "meaning": "six days"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "六除以三等于二。两圈！",
+          "en": "Six divided by three is two. Two orbits!",
+          "math": {
+            "panel": 3,
+            "label": "6 ÷ 3 = 2"
+          },
+          "focus": "两圈",
+          "hint": {
+            "reading": "liǎng quān",
+            "meaning": "two orbits"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "在那里，一年只有三天。",
+          "en": "Over there a year lasts just three days.",
+          "math": {
+            "panel": 3,
+            "label": "3"
+          },
+          "focus": "一年",
+          "hint": {
+            "reading": "yì nián",
+            "meaning": "one year"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "那你每三天就过一次生日！",
+          "en": "Then you'd have a birthday every three days!",
+          "math": {
+            "panel": 4,
+            "label": "3"
+          },
+          "focus": "生日",
+          "hint": {
+            "reading": "shēng rì",
+            "meaning": "birthday"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "快收拾行李。",
+          "en": "Pack your bags.",
+          "math": {
+            "panel": 4,
+            "label": "!"
+          },
+          "focus": "行李",
+          "hint": {
+            "reading": "xíng li",
+            "meaning": "luggage"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "别忘了带蛋糕！",
+          "en": "Don't forget the cake!",
+          "math": {
+            "panel": 4,
+            "label": "6 ÷ 3 = 2",
+            "quiz": {
+              "question": "12 ÷ 4",
+              "answer": "3",
+              "options": ["4", "8", "3"]
+            }
+          },
+          "focus": "蛋糕",
+          "hint": {
+            "reading": "dàn gāo",
+            "meaning": "cake"
+          }
+        }
+      ]
     }
   ]
 }

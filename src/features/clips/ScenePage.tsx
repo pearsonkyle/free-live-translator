@@ -1,4 +1,4 @@
-import takes from '../../../content/clips/takes.json';
+import { recordingFor } from './recordings';
 import { useMessages } from '../../i18n/context';
 import { deliveryFor, englishSpeaker, speakerId } from './cast';
 import { useCallback, useMemo, useState, type JSX } from 'react';
@@ -35,57 +35,43 @@ interface Spoken {
   wave: WaveLine;
 }
 
-// Match the exact script so editing a line can never play stale speech.
-const recordings: Record<string, Record<string, string>> = takes;
-
 function useScenePlayer(
+  clip: Clip,
   lesson: LessonText,
   english: boolean,
   onStart: (index: number, text: string, timing: SpeechTiming) => void,
 ): LinePlayer {
   const voice = useVoice();
-  const ready = voice.canSpeak(english ? 'en' : lesson.voice);
+  const language = english ? 'en' : lesson.voice;
+  const ready =
+    voice.canSpeak(language) || clip.lines.every((line) => recordingFor(line, language));
   const { speak, stop } = voice;
   const play = useCallback<LinePlayer['play']>(
-    (line, index, rate, onEnd) => {
-      if (english) {
-        const [pace, pitch] = deliveryFor(line.speaker);
-        speak(
-          line.en,
-          'en',
-          rate * pace,
-          onEnd,
-          (timing) => {
-            onStart(index, lesson.display(line.zh), timing);
-          },
-          undefined,
-          pitch,
-          englishSpeaker(line.speaker),
-        );
-        return;
-      }
+    (line, index, rate, onEnd, onError) => {
       const text =
-        lesson.voice === 'mandarin' && voice.castReady ? line.zh : lesson.display(line.zh);
-      const file =
-        lesson.voice === 'mandarin' && line.speaker
-          ? recordings[line.speaker]?.[line.zh]
-          : undefined;
+        language === 'en'
+          ? line.en
+          : language === 'mandarin' && voice.castReady
+            ? line.zh
+            : lesson.display(line.zh);
+      const file = recordingFor(line, language);
       const [pace, pitch] = deliveryFor(line.speaker);
       speak(
         text,
-        lesson.voice,
+        language,
         file ? rate : rate * pace,
         onEnd,
         (timing) => {
-          onStart(index, text, timing);
+          onStart(index, lesson.display(line.zh), timing);
         },
         undefined,
         pitch,
-        speakerId(line.speaker),
+        language === 'en' ? englishSpeaker(line.speaker) : speakerId(line.speaker),
         file ? import.meta.env.BASE_URL + 'scenes/audio/' + file + '.mp3' : undefined,
+        onError,
       );
     },
-    [voice.castReady, speak, lesson, onStart, english],
+    [voice.castReady, speak, lesson, onStart, language],
   );
   return useMemo(() => ({ ready, play, stop }), [ready, play, stop]);
 }
@@ -152,6 +138,8 @@ function SceneStage({
   return (
     <div className="scene-stage">
       <SceneArt
+        episode={clip.id}
+        math={line?.math}
         scene={scene}
         speakers={speakers}
         speaking={line?.speaker ?? null}
@@ -201,9 +189,10 @@ function SceneClip({
   );
   const [params, setParams] = useSearchParams();
   const languages = useMessages().voiceLanguages;
-  const hasEnglish = useVoice().canSpeak('en');
+  const hasEnglish =
+    useVoice().canSpeak('en') || clip.lines.every((line) => recordingFor(line, 'en'));
   const english = hasEnglish && params.get('audio') === 'en';
-  const player = useScenePlayer(lesson, english, onStart);
+  const player = useScenePlayer(clip, lesson, english, onStart);
   const source = clip.source;
   const speakers = source.kind === 'scene' ? source.speakers : [];
   const following = nextSceneClip(clip.id);

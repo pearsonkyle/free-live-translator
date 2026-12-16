@@ -113,6 +113,26 @@ export function buildConfig(id: string, vits: VitsConfig): object {
   };
 }
 
+// The bundled Cantonese lexicon leaves these traditional forms blank.
+// Fill only empty rows, retaining any future upstream readings.
+const missingReadings: Record<string, string> = {
+  帶: 't a ː i ˧',
+  張: 'ʦ œ ː ŋ ˥',
+  見: 'k i ː n ˧',
+  轉: 'ʦ y ː n ˧ ˥',
+  過: 'k ʷ ɔ ː ˧',
+  還: 'w a ː n ˨ ˩',
+  錢: 'ʦ ʰ i ː n ˧ ˥',
+  錯: 'ʦ ʰ ɔ ː ˧',
+};
+function cantoneseLexicon(bytes: Uint8Array) {
+  const lexicon = new TextDecoder().decode(bytes);
+  const fixed = lexicon.replace(/^([帶張見轉過還錢錯])[ \t]*$/gm, (row: string, char: string) =>
+    missingReadings[char] ? char + ' ' + missingReadings[char] : row,
+  );
+  return new TextEncoder().encode(fixed);
+}
+
 function writeFiles(
   module: EmscriptenModule,
   id: string,
@@ -132,10 +152,11 @@ function writeFiles(
     const dir = full.slice(0, slash);
     createPath('/', dir.slice(1), true, true);
     // A copy, so the file system does not keep the whole bundle alive.
+    const data = bytes.slice(offset, offset + file.size);
     createFile(
       dir,
       full.slice(slash + 1),
-      bytes.slice(offset, offset + file.size),
+      id === 'yue-xiaomai' && file.path === 'lexicon.txt' ? cantoneseLexicon(data) : data,
       true,
       false,
       true,

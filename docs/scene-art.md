@@ -1,8 +1,12 @@
 # Reusing the cast
 
-The [scene gallery](images/series.webp) shows all 66 conversations. Of the original 21, the café, metro and teacher clips use full paintings. The other 18 combine reusable transparent portraits and backgrounds. The illustrations were generated locally with Qwen Image. The browser loads compressed WebP files and draws the animation in SVG.
+The [scene gallery](images/series.webp) shows all 75 conversations. Of the original 21, the café, metro and teacher clips use full paintings. The other 18 combine reusable transparent portraits and backgrounds. The illustrations were generated locally with Qwen Image. The browser loads compressed WebP files and draws the animation in SVG.
 
-The [three series](../content/clips/series.json) add 45 conversations. Each series has four recurring portraits and four backgrounds. A pair of overlapping SVG clips keeps the shoulders anchored while the head pivots at the collar. The player supplies timing and expression cues. The browser draws vowels, eyelids and local effects such as falling petals. The 36 painted [word illustrations](../src/features/words/art.ts) use the same offline asset directory.
+The [three portrait-based series](../content/clips/series.json) add 45 conversations. Each series has four recurring portraits and four backgrounds. A pair of overlapping SVG clips keeps the shoulders anchored while the head pivots at the collar. The player supplies timing and expression cues. The browser draws vowels, eyelids and local effects such as falling petals. The 36 painted [word illustrations](../src/features/words/art.ts) use the same offline asset directory.
+
+Chapters 2–6 of **Star Cat Maths** each use a locally generated Qwen Image sheet with four panels. [Manga.tsx](../src/features/clips/scene/Manga.tsx) insets each crop, animates quantities and gathers the four panels for a closing quiz. Keep the source at 1280 × 768 with the gutters centred. The scaled planets, chalkboard and transit use coordinates specific to the sheets for chapters 5 and 6. Check those overlays after replacing artwork. The diagrams stay readable when paused or when reduced motion is on.
+
+[ProfessorMo.tsx](../src/features/clips/scene/ProfessorMo.tsx) draws the rooftop in chapter 1 and the classroom in chapters 7–9. The player sends Mo the mouth shape from the playing audio. Check the pointer, pupils, glasses and tail at the closest zoom. The five fish in the basket, fractions and planets are drawn separately so the lesson controls their number and size.
 
 The classroom and library use local Qwen Image Edit passes to clear background figures before placing the cast. Camera changes interpolate from the current view. The player's paused caption stays below the artwork. [Phone](images/paused-390.png) and [desktop](images/paused-1280.png) show the clinic after pausing.
 

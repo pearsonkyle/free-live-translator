@@ -41,6 +41,7 @@ export interface VoiceApi {
     pitch?: number,
     sid?: number,
     recording?: string,
+    onUnavailable?: () => void,
   ) => void;
   stop: () => void;
   /** True from the request until the audio ends (approximately, for system voices). */

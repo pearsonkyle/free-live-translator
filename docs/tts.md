@@ -23,7 +23,7 @@ voice engine is about 11 MB.
 
 ### Character voices and pronunciation
 
-The Mandarin pack includes a separate cast model. Each of 30 character IDs
+The Mandarin pack includes a separate cast model. Each of 33 character IDs
 maps to a different speaker index in [cast.ts](../src/features/clips/cast.ts).
 Cantonese has one voice, so character differences use pitch and pace.
 Both packs run locally. The lower Cantonese comparison is labelled simulated.
@@ -32,30 +32,23 @@ The word buttons use Mandarin speakers 6 and 10. In a browser spot check,
 the middle pitch estimates for 咖啡 were about 250 Hz and 140 Hz respectively.
 These are approximate measurements for that word. The 8 kHz model can soften
 consonants, and isolated 妈、麻、马、骂 did not always give distinct tone contours.
-Use **Recording** and the syllable drills for tone work. Pitch and level
+Use the syllable drills for tone work. Pitch and level
 checks do not establish intelligibility or replace native-speaker review.
 
 ### Prerecorded scene dialogue
 
-Seven characters have complete Mandarin dialogue sets made with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS) on a local Mac. The browser downloads 248 mono MP3 files (24 kHz, about 4.8 MB total) with the app. It does not load Qwen's weights. The [recording index](../content/clips/takes.json) matches the exact speaker and Chinese line. A changed line or a failed decode falls back to browser synthesis. Speed changes preserve pitch.
+The app includes 1,444 dialogue recordings and eleven number sounds (about 25 MB in total). These play before the optional speech models load. The [Mandarin](../content/clips/takes.json), [Cantonese](../content/clips/cantonese.json) and [English](../content/clips/english.json) indexes match the exact role and line. A changed script or a decode failure falls back to local synthesis when available. Speed changes preserve pitch.
 
-| Role         | Voice    | Lines | Estimated median pitch |
-| ------------ | -------- | ----- | ---------------------- |
-| Qiao         | Sohee    | 25    | 228 Hz                 |
-| Xiaoming     | Dylan    | 12    | 166 Hz                 |
-| Doctor       | Uncle Fu | 6     | 153 Hz                 |
-| Ning         | Vivian   | 66    | 250 Hz                 |
-| Teacher Lin  | Ryan     | 35    | 112 Hz                 |
-| Detective An | Serena   | 68    | 222 Hz                 |
-| Unit Seven   | Aiden    | 36    | 135 Hz                 |
+- **Mandarin** has 684 mono 24 kHz takes created locally with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS). The browser never loads Qwen weights. The 33 characters share base voices with individual direction and register. Qiao uses Sohee and Xiaoming uses Dylan with its dialect override disabled.
+- **Cantonese** has 38 takes using Xiaomai with pace and pitch variations. The lexicon includes supplemental readings for eight missing traditional characters.
+- **English** has 722 takes using Lessac and Ryan with adjustments per character. Changing the audio keeps the current line. The Chinese caption stays visible without syllable highlighting because word order can differ.
+- **Count aloud** uses copies of the isolated Matcha Baker number readings from the word sounds pack. No speech model is needed for this drill.
 
-The audio pass checked duration, silences, levels and approximate pitch in voiced frames. The local SenseVoice recognizer transcribed the encoded takes. We compared the resulting Pinyin with the script and rerendered mismatches. All 248 final files passed this text comparison. A recognizer can infer a word from context, so this cannot certify individual tones. Qiao and Xiaoming use 24 kHz recordings across all nine of their Mandarin scenes. Xiaoming’s takes use standard Mandarin with Dylan’s dialect override disabled. We checked pace and register on each new line, including the pronunciation of 北辰 in Qiao’s dialogue.
+We measured duration, level and approximate pitch and compared local SenseVoice transcriptions of Mandarin takes against the script in pinyin. We rerendered suspect lines and adjusted pace. The recognizer sometimes writes homophones or drops 儿. Recognition and pitch estimates cannot establish tone accuracy or how natural a voice sounds. A fluent listener should review pronunciation before using these as reference recordings.
 
-### English scene playback
+After building, run `npm run e2e:offline` to decode every bundled MP3 in an offline browser and check for silence, sustained clipping and abnormal duration.
 
-The Audio menu appears when a local English voice is available. The full offline install uses Lessac and Ryan for English dialogue with pacing and register changes per role. A device with one English voice can use it for all roles. Switching the audio keeps the current line. English playback leaves the Chinese subtitle unhighlighted because word order and syllable counts can differ.
-
-### Translation playback
+## Translation playback
 
 - **Which voice reads what.** Chinese for "Translate my English into
   Mandarin" is read by Huayan. Chinese for "Cantonese" is read by Xiaomai if it

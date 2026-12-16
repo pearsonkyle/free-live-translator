@@ -8,6 +8,8 @@ import { useActivity } from '../activity/useActivity';
 import { XP } from '../../engines/progress/streak';
 import { clock } from '../../lib/clock';
 import { glosses } from '../words/gloss';
+import { NumberStrip } from './scene/NumberStrip';
+import { NumberCheck } from './scene/Manga';
 import { ChineseLine } from '../learn/parts';
 import { useLessonText } from '../learn/useLearn';
 import { isSaved, saveWord, unsaveWord, useSavedWords } from '../words/saved';
@@ -126,6 +128,7 @@ export function ClipPlayer({
   const [previewWord, setPreviewWord] = useState<string | null>(null);
   const [current, setCurrent] = useState(0);
   const [visited, setVisited] = useState<ReadonlySet<number>>(() => new Set([0]));
+  const [unavailable, setUnavailable] = useState(false);
   const [playing, setPlaying] = useState<Playing>(continuation ? 'run' : false);
   // Visiting the last line (or pausing it) isn't the same as reaching its end.
   const [ended, setEnded] = useState<false | 'run' | 'once'>(false);
@@ -150,6 +153,7 @@ export function ClipPlayer({
     setEnded(false);
     const target = Math.max(0, Math.min(lines.length - 1, index));
     setPreviewWord(null);
+    setUnavailable(false);
     setCurrent(target);
     setVisited((before) => (before.has(target) ? before : new Set([...before, target])));
   };
@@ -178,9 +182,20 @@ export function ClipPlayer({
       return;
     }
     let active = true;
-    play(playingLine, current, rate, () => {
-      if (active) lineEnded(current);
-    });
+    play(
+      playingLine,
+      current,
+      rate,
+      () => {
+        if (active) lineEnded(current);
+      },
+      () => {
+        if (active) {
+          setPlaying(false);
+          setUnavailable(true);
+        }
+      },
+    );
     return () => {
       active = false;
     };
@@ -207,7 +222,11 @@ export function ClipPlayer({
     };
   }, [queued]);
 
+  const cancelAdvance = (): void => {
+    if (queued) setEnded('once');
+  };
   const pause = (): void => {
+    cancelAdvance();
     setPlaying(false);
     stop();
   };
@@ -217,6 +236,7 @@ export function ClipPlayer({
       if (player.ready && lines.length > 0) {
         if (ended) go(0);
         setTouched(true);
+        setUnavailable(false);
         setPlaying('run');
       }
     } else {
@@ -230,6 +250,7 @@ export function ClipPlayer({
     }
     setTouched(true);
     setEnded(false);
+    setUnavailable(false);
     setPlaying('once');
     setCycle((count) => count + 1);
   };
@@ -342,6 +363,7 @@ export function ClipPlayer({
           ))}
         </ol>
         <div className="clip-media">
+          {unavailable && <p role="alert">{t.noVoice}</p>}
           {stage({ index: current, line, playing: playing !== false, touched })}
           {clip.source.kind === 'scene' && !hideTranslation && line?.en && (
             <p lang="en" className="scene-english">
@@ -454,6 +476,7 @@ export function ClipPlayer({
           {clip.source.kind !== 'scene' && !hideTranslation && line.en !== '' && (
             <p className="clip-translation">{line.en}</p>
           )}
+          {line.math?.quiz && <NumberCheck quiz={line.math.quiz} onAnswer={cancelAdvance} />}
           <div className="clip-steps">
             {current > 0 && (
               <button
@@ -496,6 +519,7 @@ export function ClipPlayer({
               <NextIcon />
             </button>
           </div>
+          {line.math && <NumberStrip onListen={pause} />}
         </section>
       ) : (
         <section className="clip-card panel">

@@ -5,6 +5,7 @@ import { learnTrack } from '../learn/useLearn';
 
 /** The scene clips, bundled so they work offline from the first visit. */
 export const SERIES = [
+  { id: 'count', name: 'Star Cat Maths', zh: '小猫学数学', theme: '0–10 · + − × ÷ · % · 🪐' },
   { id: 'orbit', name: 'Orbit Pawn', zh: '星际当铺', theme: 'Retro cel' },
   { id: 'river', name: 'River of Names', zh: '小河记事', theme: 'Watercolour' },
   { id: 'echo', name: 'Echo Protocol', zh: '回声档案', theme: 'Neon noir' },
@@ -12,7 +13,9 @@ export const SERIES = [
 export const seriesOf = (id: string) => SERIES.find((s) => id.startsWith(s.id + '-'));
 export const SCENE_CLIPS: readonly SceneClip[] = clipsSchema
   .parse({ clips: [...scenes.clips, ...series.clips] })
-  .clips.sort((a, b) => Number(a.lang === 'zh-HK') - Number(b.lang === 'zh-HK'));
+  .clips.sort(
+    (a, b) => Number(a.lang === 'zh-HK') - Number(b.lang === 'zh-HK') || a.level - b.level,
+  );
 
 export function findSceneClip(id: string): Clip | null {
   const found = SCENE_CLIPS.find((clip) => clip.id === id);

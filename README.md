@@ -37,7 +37,7 @@ or “download”. The **For you** feed lives here too.
 - **Speak.** Practise tones and see your pitch as a line. Have short
   conversations (32 role-plays) by speaking or typing.
 - **Write.** Draw characters with your finger and get a score.
-- **Watch and read.** 66 illustrated conversations, graded stories, a dictionary and
+- **Watch and read.** 75 illustrated conversations, graded stories, a dictionary and
   a reader for any Chinese text. You can study your own videos too.
 - **For you.** A feed of scenes, words and quick quizzes. Nothing plays by itself.
 - **Translate.** Choose Mandarin or Cantonese for English replies. Speak
@@ -88,11 +88,46 @@ sentence again. On a phone, tap a word to pause and open its dictionary entry.
 The player uses lesson hints when available and otherwise gives a dictionary
 meaning. **Hide translation** turns off the hover hints.
 
-Choose a series on the shelf. Each has 14 Mandarin chapters and a Cantonese
-bonus scene. With the original 21 conversations, there are 62 Mandarin and
-four Cantonese clips. All 66 also have English playback. Install all three
-languages in **Explore → Offline library**, then use **Audio** above the
-picture to change languages on the current line. The [Chinese caption stays visible during English playback](docs/images/english.png).
+All 75 scenes include local English playback alongside their original
+audio (71 Mandarin, four Cantonese). Change **Audio** above the picture
+to hear the same line in English. [Chinese captions stay visible](docs/images/english.png).
+The recordings come with the app. Larger voice packs are for reading new text.
+
+### Star Cat Maths 小猫学数学
+
+Start with **One missing cat** in Learn → Anime shorts. Lulu thinks Mo
+is lost. Mo thinks Lulu is lost. Only one of them can explain where the fish went.
+
+1. Count from zero to five, then [meet the cat king](docs/images/count-02.png) and count to ten.
+2. Bargain with Granny Hex for a dishwashing spell. [Group stars and divide raindrops](docs/images/count-04.png) among three bottles.
+3. [Compare planetary diameters](docs/images/count-05.png) and work out what a 1% drop in starlight means. Watch out for paws on the telescope.
+
+Open **Count aloud · 0–10** under the line to hear each number, see the pinyin and
+count the beads. Each episode ends with a four-panel manga recap and a short
+question. Try again as often as you like.
+
+<p align="center">
+  <img src="docs/images/count-01.png" alt="Mo on the roof above the market" width="245">
+  <img src="docs/images/count-03.png" alt="An illustrated recap of Granny Hex’s discount" width="245">
+  <img src="docs/images/count-06.png" alt="A planet passes across a star in the transit lesson" width="245">
+</p>
+
+### Professor Mo’s classroom
+
+In chapters 7–9, Mo stands on Lulu’s books to reach the board. Count past ten
+with fish, split a fish cake into halves and quarters, then use the length of a
+year to work out how many birthdays Mo could celebrate on another planet.
+
+<p align="center">
+  <img src="docs/images/count-07.png" alt="Professor Mo introduces himself at the chalkboard" width="245">
+  <img src="docs/images/count-08.png" alt="Two quarters make a half" width="245">
+</p>
+
+[See the orbital period lesson on desktop](docs/images/count-09.png)
+
+### More series
+
+Each of these series has 14 Mandarin chapters and one Cantonese bonus scene.
 
 - **Orbit Pawn 星际当铺** follows a space pirate working at a pawnshop. Ask about prices, negotiate a trade and catch the next ship.
 - **River of Names 小河记事** follows a student who helps ghosts piece together their past. Practise asking who, where and when.
@@ -104,13 +139,13 @@ picture to change languages on the current line. The [Chinese caption stays visi
   <img src="docs/images/echo-01.png" alt="Detective An interviews Unit Seven" width="245">
 </p>
 
-The 45 story episodes have 10–13 lines each, with 459 lines in all. Press
+The four series have 54 episodes with 559 lines in all. Press
 **Play** after the final line to start again. **Start over** jumps back during
 an episode. **Replay line** repeats just the current sentence. To keep watching,
 check **Play next episode**. The next chapter keeps your audio language, speed
 and caption choice. Playback stops at the end of the series in that language.
 
-Each chapter cuts to a wider view and shows a detail from the dialogue in a
+Each of the 45 portrait-based episodes cuts to a wider view and shows a detail from the dialogue in a
 second panel. Reduced motion skips both cuts. [Teacher Lin and Xiaoyu](docs/images/river-12.png)
 keep their ghostly glow even with motion off. Save the highlighted word to
 keep its meaning and pronunciation with the example sentence.
@@ -128,9 +163,9 @@ keep its meaning and pronunciation with the example sentence.
 </p>
 
 Chinese and English captions stay below the picture when you pause.
-Use **Hide translation** to practise with Chinese alone. Each of the 30 characters
-has a Mandarin voice profile. Seven roles also have [locally generated dialogue](docs/tts.md)
-for every Mandarin appearance. [See the paused clinic scene on a phone](docs/images/paused-390.png).
+Use **Hide translation** to practise with Chinese alone. All 33 characters have
+[locally generated dialogue](docs/tts.md). Several characters share a synthetic
+voice model with different delivery, pace or pitch. [See the paused clinic scene on a phone](docs/images/paused-390.png).
 
 The browser draws the animation over local illustrations. The characters
 blink, shape vowels and turn their heads while their shoulders stay in place.
@@ -142,12 +177,12 @@ Reduced motion keeps the scene still. Change the look in **Me → Settings → S
   <img src="docs/images/clips-canyou.png" alt="Mark and Teacher Wang in class" width="245">
 </p>
 
-[Browse all 66 scenes](docs/images/series.webp) · [Desktop pronunciation practice](docs/images/pinyin-practice.png)
+[Browse all 75 scenes](docs/images/series.webp) · [Desktop pronunciation practice](docs/images/pinyin-practice.png)
 
 ## Listen, write and check
 
 Look up **咖啡** and compare **Female** and **Male** after the Mandarin voices
-are saved. Choose **Recording** for the course pronunciation when available.
+are saved. **Save word** puts the word in My Words, where you can schedule review.
 Synthetic voices can flatten individual tones or choose a different reading for
 a character in isolation. Cantonese uses one speaker with a simulated lower
 option. The same fallback is available while the Mandarin cast downloads.
@@ -234,7 +269,7 @@ This app is built on open models and open data.
   [OpenCC](https://github.com/BYVoid/OpenCC) (Hong Kong characters) and Piper
   and VITS voices from
   [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
-  (reading aloud, see [docs/tts.md](docs/tts.md)). The 248 prerecorded scene lines were made
+  (reading aloud, see [docs/tts.md](docs/tts.md)). The 684 prerecorded Mandarin scene lines were made
   locally with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS). The word recordings were made
   on a computer with the Matcha Baker voice from sherpa-onnx (Apache-2.0; its
   training data is for non-commercial use, see

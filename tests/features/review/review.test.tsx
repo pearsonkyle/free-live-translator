@@ -128,25 +128,23 @@ describe('review', () => {
     expect(await screen.findByRole('region', { name: 'Review session' })).toBeInTheDocument();
   });
 
-  it('adds a word to review from its sheet, and takes it out again', async () => {
+  it('keeps one save action in the word sheet and leaves scheduling to My Words', async () => {
     const user = userEvent.setup();
     renderApp('/dictionary?q=coffee');
     await user.click(await screen.findByRole('button', { name: /^咖啡/ }));
     const sheet = await screen.findByRole('dialog', { name: 'Word' });
-    // The button waits for the saved cards to load.
-    const add = within(sheet).getByRole('button', { name: 'Add to review' });
-    await waitFor(() => {
-      expect(add).toBeEnabled();
-    });
-    await user.click(add);
-    expect(await within(sheet).findByRole('button', { name: 'In review' })).toHaveAttribute(
+    expect(
+      within(sheet).queryByRole('button', { name: /Add to review|In review|Recording/ }),
+    ).toBeNull();
+    await user.click(within(sheet).getByRole('button', { name: 'Save word' }));
+    expect(await within(sheet).findByRole('button', { name: 'Saved' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(await fixtures.database.words.get('咖啡')).toMatchObject({ status: 'review' });
-    await user.click(within(sheet).getByRole('button', { name: 'In review' }));
+    expect(await fixtures.database.words.get('咖啡')).toMatchObject({ status: 'inbox' });
+    await user.click(within(sheet).getByRole('button', { name: 'Saved' }));
     await waitFor(async () => {
-      expect((await fixtures.database.cards.get('咖啡|recognise|zh-Hans'))?.suspended).toBe(true);
+      expect(await fixtures.database.words.get('咖啡')).toMatchObject({ status: 'dismissed' });
     });
   });
 });

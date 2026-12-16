@@ -87,6 +87,21 @@ describe('loadTtsVoice', () => {
     expect(g.__ttsFreed).toBe(true);
   });
 
+  it('fills silent Cantonese entries without replacing supplied readings', async () => {
+    g.__ttsRate = 22050;
+    const lexicon = new TextEncoder().encode('張 \n錢 \n還 original\n');
+    const voice = await loadTtsVoice(
+      { glue: GLUE, api: API, wasm: new ArrayBuffer(8) },
+      'yue-xiaomai',
+      [{ path: 'lexicon.txt', size: lexicon.length }],
+      lexicon.buffer,
+      vits,
+    );
+    const file = g.__ttsModule.files['/voices/yue-xiaomai/lexicon.txt'];
+    expect(new TextDecoder().decode(file)).toBe('張 ʦ œ ː ŋ ˥\n錢 ʦ ʰ i ː n ˧ ˥\n還 original\n');
+    voice.free();
+  });
+
   it('fails clearly when the model does not load', async () => {
     g.__ttsRate = 0;
     await expect(

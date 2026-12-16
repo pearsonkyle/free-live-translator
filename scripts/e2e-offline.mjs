@@ -10,7 +10,7 @@
 // that they are saved and kept, but not that they run.
 import { spawn } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { ROUTES, seedInPage, seedRows } from './app-pages.mjs';
 
@@ -232,6 +232,32 @@ try {
   }
   log.at('all illustrated scenes');
   await page.goto(BASE + 'clips?language=both');
+  const recordings = readdirSync('dist/scenes/audio').filter((file) => file.endsWith('.mp3'));
+  await page.evaluate(async (files) => {
+    const audio = new OfflineAudioContext(1, 1, 24000);
+    async function check(file) {
+      const response = await fetch('scenes/audio/' + file);
+      if (!response.ok) throw new Error('Offline recording missing: ' + file);
+      const buffer = await audio.decodeAudioData(await response.arrayBuffer());
+      const samples = buffer.getChannelData(0);
+      let energy = 0;
+      let clipped = 0;
+      for (const sample of samples) {
+        energy += sample * sample;
+        if (Math.abs(sample) >= 1) clipped++;
+      }
+      if (
+        !(energy / samples.length > 0.00001) ||
+        clipped > samples.length * 0.002 ||
+        buffer.duration < 0.25 ||
+        buffer.duration > 9
+      ) {
+        throw new Error('Check recording level or duration: ' + file);
+      }
+    }
+    for (let i = 0; i < files.length; i += 8) await Promise.all(files.slice(i, i + 8).map(check));
+  }, recordings);
+  console.log('Decoded offline recordings', recordings.length);
   await page.locator('.scene-card .cel-actor').first().waitFor();
   const pictures = await page
     .locator('.scene-card image')

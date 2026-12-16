@@ -187,6 +187,63 @@ describe('recorded word sounds', () => {
     return voice;
   }
 
+  it.each(['en', 'mandarin', 'cantonese'] as const)(
+    'plays packaged %s dialogue without a downloaded voice',
+    async (language) => {
+      const player = heldPlayer();
+      const voice = await renderWithSounds(player);
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(new Uint8Array([1, 2, 3]))));
+      act(() => {
+        voice.current.speak(
+          'test',
+          language,
+          1,
+          undefined,
+          undefined,
+          undefined,
+          0.9,
+          1,
+          'line.mp3',
+        );
+      });
+      await waitFor(() => {
+        expect(player.played).toEqual([{ samples: [1, 2, 3], sampleRate: 24000 }]);
+      });
+      expect(spoken).toEqual([]);
+    },
+  );
+  it('falls back on a missing recording and ignores cancelled requests', async () => {
+    const voice = await renderWithSounds();
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('missing')));
+    act(() => {
+      voice.current.speak(
+        'stale',
+        'mandarin',
+        1,
+        undefined,
+        undefined,
+        undefined,
+        1,
+        1,
+        'first.mp3',
+      );
+      voice.current.speak(
+        'current',
+        'mandarin',
+        1,
+        undefined,
+        undefined,
+        undefined,
+        1,
+        1,
+        'second.mp3',
+      );
+    });
+    await waitFor(() => {
+      expect(spoken.map((u) => u.text)).toEqual(['current']);
+    });
+  });
+
   it('plays the recording of a Mandarin word instead of reading it', async () => {
     const player = heldPlayer();
     const voice = await renderWithSounds(player);

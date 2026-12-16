@@ -1,0 +1,163 @@
+.number-check {
+  display: grid;
+  gap: 8px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-s);
+  padding: 12px;
+}
+.number-equation {
+  font-weight: 750;
+  font-size: 1.14rem;
+}
+.number-check .btn[aria-pressed='true'] {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+.manga {
+  overflow: hidden;
+}
+.manga-panel,
+.math-burst,
+.count-piece,
+.recap-frame {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .manga .manga-panel {
+    animation: panel-push 7s ease-out both;
+  }
+  .manga .math-burst,
+  .manga .count-piece,
+  .manga .recap-frame {
+    animation: comic-pop 0.28s cubic-bezier(0.2, 0.84, 0.33, 1.24) both;
+  }
+  .manga .transit-dot {
+    animation: planet-cross 3.4s linear infinite;
+  }
+  .manga:not(.playing) * {
+    animation-play-state: paused;
+  }
+  .manga:not(.playing) .count-piece,
+  .manga:not(.playing) .recap-frame,
+  .manga:not(.playing) .math-burst {
+    animation: none;
+  }
+}
+@keyframes panel-push {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.075);
+  }
+}
+@keyframes comic-pop {
+  from {
+    transform: scale(0.55) rotate(-5deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes planet-cross {
+  from {
+    transform: translateX(-107px);
+  }
+  to {
+    transform: translateX(107px);
+  }
+}
+.number-strip {
+  border-top: 1px solid var(--c-border);
+  padding-top: 6px;
+}
+.number-strip summary {
+  cursor: pointer;
+  line-height: 44px;
+  color: var(--c-link);
+  font-weight: 650;
+}
+.number-strip summary svg {
+  vertical-align: middle;
+}
+.digit-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+  gap: 5px;
+}
+.digit-buttons .btn {
+  padding: 7px 0;
+  flex-direction: column;
+  font-size: 1.2rem;
+  gap: 7px;
+}
+.digit-buttons .btn span {
+  font-size: 0.82rem;
+}
+.digit-buttons .btn[aria-pressed='true'] {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+.number-beads {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 16px;
+}
+.number-beads span {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--c-soft);
+  border-radius: 50%;
+}
+.number-beads span:nth-child(6) {
+  margin-left: 10px;
+}
+.number-beads .filled {
+  background: var(--c-link);
+  border-color: var(--c-link);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .manga.playing .mo-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mo-blink 4.1s infinite;
+  }
+  .manga.playing .mo-pointer {
+    transform-origin: -41px 121px;
+    animation: mo-point 2.8s ease-in-out infinite;
+  }
+  .manga.playing .mo-tail {
+    transform-origin: 38px 143px;
+    animation: mo-point 2s ease-in-out infinite reverse;
+  }
+  .manga.playing .mo-orbit {
+    animation: mo-round 3s linear infinite;
+  }
+}
+@keyframes mo-round {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes mo-point {
+  50% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes mo-blink {
+  0%,
+  46%,
+  51%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.06);
+  }
+}

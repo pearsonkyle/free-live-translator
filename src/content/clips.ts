@@ -113,7 +113,15 @@ const cutaway = z.enum([
   'wave',
   'door',
 ]);
+const quiz = z
+  .object({ question: text, options: z.array(text).length(3), answer: text })
+  .refine((q) => new Set(q.options).size === 3 && q.options.includes(q.answer), {
+    error: 'A quiz needs three different choices including the answer',
+  });
 const line = z.object({
+  math: z
+    .object({ panel: z.number().int().min(1).max(4), label: text, quiz: quiz.optional() })
+    .optional(),
   cutaway: cutaway.optional(),
   wide: z
     .enum([
@@ -202,6 +210,7 @@ export const clipsSchema = z.object({ clips: z.array(sceneClipSchema).min(1) });
 /** One line of any clip; times (seconds) when it plays from a recording. */
 export interface ClipLine {
   cutaway?: SceneLine['cutaway'];
+  math?: SceneLine['math'];
   wide?: SceneLine['wide'];
   zh: string;
   en: string;

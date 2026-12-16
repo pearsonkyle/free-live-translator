@@ -21,7 +21,13 @@ export interface LinePlayer {
   /** False when lines cannot be played here (no voice, or a site we cannot control). */
   ready: boolean;
   /** Plays one line; `onEnd` runs when it finishes by itself, not when stopped. */
-  play: (line: ClipLine, index: number, rate: Rate, onEnd: () => void) => void;
+  play: (
+    line: ClipLine,
+    index: number,
+    rate: Rate,
+    onEnd: () => void,
+    onUnavailable?: () => void,
+  ) => void;
   stop: () => void;
 }
 

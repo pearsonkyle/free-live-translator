@@ -16,6 +16,7 @@ import { RetroCel, Ensemble } from './RetroCel';
 import { Character } from './Character';
 import { PROP_ART } from './props';
 import { lookOf, type Mouth } from './timing';
+import { Manga } from './Manga';
 import './scene.css';
 import './flat.css';
 
@@ -221,6 +222,8 @@ function CloseUp({
 }
 
 export function SceneArt({
+  episode,
+  math,
   scene,
   speakers,
   speaking,
@@ -230,6 +233,8 @@ export function SceneArt({
   style,
   fill = false,
 }: {
+  episode?: string;
+  math?: SceneLine['math'];
   scene: SceneId;
   speakers: readonly Speaker[];
   /** The id of the speaker of the current line. */
@@ -251,6 +256,16 @@ export function SceneArt({
   const set = SETS[scene];
   const speaker = speakers.find((one) => one.id === speaking) ?? null;
   const camera = useCamera(speaker ? X[speaker.spot] : null, live?.playing ?? false, still);
+  if (episode?.startsWith('count-'))
+    return (
+      <Manga
+        mouth={speaking === 'mo' && live?.playing && !still ? live.mouth : 'closed'}
+        episode={episode}
+        math={math}
+        label={label}
+        playing={!!live?.playing && !still}
+      />
+    );
   const outdoor = set.kind === 'outdoor';
   const cel =
     drawn === 'retro' &&
