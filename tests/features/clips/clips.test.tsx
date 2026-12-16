@@ -1,3 +1,7 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import takes from '../../../content/clips/takes.json';
+import { speakerId } from '../../../src/features/clips/cast';
 import userEvent from '@testing-library/user-event';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -8,6 +12,8 @@ import { SCENES, sceneClipSchema, type ClipLine } from '../../../src/content/cli
 import { XP } from '../../../src/engines/progress/streak';
 import { ClipPlayer } from '../../../src/features/clips/ClipPlayer';
 import {
+  SERIES,
+  seriesOf,
   findSceneClip,
   nextSceneClip,
   SCENE_CLIPS,
@@ -109,7 +115,12 @@ describe('scene clips', () => {
     expect(nextSceneClip(mandarin[0]?.id ?? '')?.id).toBe(mandarin[1]?.id);
     expect(nextSceneClip(mandarin.at(-1)?.id ?? '')).toBeNull();
     expect(scenesFor('mandarin').every((clip) => clip.lang === 'zh-Hans')).toBe(true);
-    expect(scenesFor('cantonese').map((clip) => clip.id)).toEqual(['dimsum']);
+    expect(scenesFor('cantonese').map((clip) => clip.id)).toEqual([
+      'dimsum',
+      'orbit-hk',
+      'river-hk',
+      'echo-hk',
+    ]);
     expect(scenesFor('both')).toHaveLength(SCENE_CLIPS.length);
   });
 
@@ -364,4 +375,32 @@ describe('the clip pages', () => {
     renderApp('/clips/nowhere');
     expect(await screen.findByRole('heading', { name: 'There is no clip here.' })).toBeTruthy();
   });
+});
+
+it('keeps distinct voice identities and complete story tracks', () => {
+  const actors = new Set(SCENE_CLIPS.flatMap((c) => c.speakers.map((s) => s.id)));
+  const voices = Array.from(actors, speakerId);
+  expect(voices).not.toContain(undefined);
+  expect(new Set(voices).size).toBe(actors.size);
+  for (const series of SERIES) {
+    const chapters = SCENE_CLIPS.filter((c) => seriesOf(c.id) === series);
+    expect(chapters.filter((c) => c.lang === 'zh-Hans')).toHaveLength(14);
+    expect(chapters.filter((c) => c.lang === 'zh-HK')).toHaveLength(1);
+    expect(nextSceneClip(series.id + '-14')).toBeNull();
+  }
+});
+
+it('keeps each recorded Mandarin role complete and tied to the exact script', () => {
+  const recordings: Record<string, Record<string, string>> = takes;
+  const audio = new Set<string>();
+  for (const clip of scenesFor('mandarin'))
+    for (const line of clip.lines) {
+      const role = line.speaker && recordings[line.speaker];
+      if (!role) continue;
+      const file = role[line.zh];
+      if (!file) throw new Error('Missing recording for ' + line.zh);
+      expect(existsSync(resolve('public/scenes/audio', file + '.mp3'))).toBe(true);
+      audio.add(file);
+    }
+  expect(audio.size).toBe(86);
 });

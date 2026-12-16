@@ -12,11 +12,12 @@ export type SpeechTiming =
   | { kind: 'system'; rate: number; startedAt: number };
 
 export interface VoiceApi {
+  castReady?: boolean;
   /**
    * True if some offline voice can read this language now, or, given a word
    * (and its reading), if there is a recording of it.
    */
-  canSpeak: (language: ChineseVoice, text?: string, reading?: string) => boolean;
+  canSpeak: (language: ChineseVoice | 'en', text?: string, reading?: string) => boolean;
   /**
    * True if the word sounds pack has a recording of this Mandarin word in
    * this reading (numbered pinyin; its usual reading if none is given), or
@@ -32,12 +33,14 @@ export interface VoiceApi {
    */
   speak: (
     text: string,
-    language: ChineseVoice,
+    language: ChineseVoice | 'en',
     rate?: number,
     onEnd?: () => void,
     onStart?: (timing: SpeechTiming) => void,
     reading?: string,
     pitch?: number,
+    sid?: number,
+    recording?: string,
   ) => void;
   stop: () => void;
   /** True from the request until the audio ends (approximately, for system voices). */

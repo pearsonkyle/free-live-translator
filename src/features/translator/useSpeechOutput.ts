@@ -79,6 +79,7 @@ export interface SpeechOutput {
     language: SpokenLanguage,
     speed?: number,
     pitch?: number,
+    sid?: number,
   ) => void;
   /**
    * Plays audio made elsewhere (a recorded word) as line `key`, through the
@@ -322,8 +323,22 @@ export function useSpeechOutput(
   );
 
   const speak = useCallback(
-    (key: number, text: string, language: SpokenLanguage, speed = 1, pitch = 1): void => {
-      const voice = pickVoice(language, storedRef.current, englishVoiceRef.current);
+    (
+      key: number,
+      text: string,
+      language: SpokenLanguage,
+      speed = 1,
+      pitch = 1,
+      sid?: number,
+    ): void => {
+      const cast = language === 'mandarin' && sid !== undefined && storedRef.current.has('zh-cast');
+      const english =
+        language === 'en' && sid !== undefined
+          ? sid === 1
+            ? 'en-ryan'
+            : 'en-lessac'
+          : englishVoiceRef.current;
+      const voice = cast ? findVoice('zh-cast') : pickVoice(language, storedRef.current, english);
       const trimmed = prepareForSpeech(text, language).slice(0, MAX_SPEAK_LENGTH);
       if (!deps || !voice || trimmed === '') {
         return;
@@ -338,12 +353,18 @@ export function useSpeechOutput(
         idleTimerRef.current = null;
       }
       const id = nextIdRef.current++;
-      latestRef.current = { id, key, pitch };
+      latestRef.current = { id, key, pitch: cast ? 1 : pitch };
       setError(null);
       setReading({ key, phase: 'preparing' });
       // Compensate for the change of sample rate so pace stays independent of pitch.
-      const rate = Math.min(MAX_SPEED, Math.max(MIN_SPEED, speed / pitch));
-      worker.postMessage({ type: 'speak', id, text: trimmed, speed: rate });
+      const rate = Math.min(MAX_SPEED, Math.max(MIN_SPEED, speed / (cast ? 1 : pitch)));
+      worker.postMessage({
+        type: 'speak',
+        id,
+        text: trimmed,
+        speed: rate,
+        ...(cast ? { sid } : {}),
+      });
     },
     [deps, startSpeaker],
   );

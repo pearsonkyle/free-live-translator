@@ -11,7 +11,7 @@ import { dirname, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const PORT = 4174;
-const URL = `http://localhost:${String(PORT)}/free-live-translator/`;
+const URL = `http://127.0.0.1:${String(PORT)}/free-live-translator/`;
 const SENTENCE = 'Where is the train station?';
 const LINES_WANTED = 2;
 const OUTPUT = resolve(process.env.SCREENSHOT_OUT ?? 'docs/images/app.png');
@@ -42,10 +42,14 @@ if (!WAV || !existsSync(WAV)) {
   process.exit(1);
 }
 
-const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
-  stdio: 'ignore',
-  detached: true,
-});
+const preview = spawn(
+  'npx',
+  ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'],
+  {
+    stdio: 'ignore',
+    detached: true,
+  },
+);
 
 async function waitForServer() {
   for (let attempt = 0; attempt < 50; attempt++) {

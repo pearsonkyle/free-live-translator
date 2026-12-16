@@ -1,0 +1,2395 @@
+{
+  "clips": [
+    {
+      "id": "orbit-01",
+      "title": "A pirate on shift",
+      "zh": "海盗上班",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "shop",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "merchant",
+          "name": "Bobo",
+          "zh": "波波",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "这家当铺招人吗？",
+          "en": "Is this pawnshop hiring?",
+          "face": "asking",
+          "focus": "当铺",
+          "beat": {
+            "word": "当铺",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "你有什么经验？",
+          "en": "What experience do you have?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "我当过海盗，会看地图。",
+          "en": "I used to be a pirate. I can read maps.",
+          "face": "happy"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "很好，第一件货就是地图。",
+          "en": "Perfect. Our first item is a map.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "orbit-02",
+      "title": "A map for sale",
+      "zh": "卖地图",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "shop",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "princess",
+          "name": "Princess Luo",
+          "zh": "罗公主",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "这张地图卖多少钱？",
+          "en": "How much is this map?",
+          "face": "asking",
+          "focus": "多少钱",
+          "beat": {
+            "word": "多少钱",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "princess",
+          "zh": "我只换东西，不收钱。",
+          "en": "I only trade. I don't take money.",
+          "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "你想换什么？",
+          "en": "What do you want in return?",
+          "face": "asking"
+        },
+        {
+          "speaker": "princess",
+          "zh": "一张回家的船票。",
+          "en": "A ticket home.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "orbit-03",
+      "title": "Forbidden ink",
+      "zh": "不能卖的墨水",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "shop",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "merchant",
+          "name": "Bobo",
+          "zh": "波波",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "地图上为什么有红字？",
+          "en": "Why is there red writing on the map?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "这种墨水禁止买卖。",
+          "en": "Trading this kind of ink is forbidden.",
+          "face": "happy",
+          "focus": "禁止",
+          "beat": {
+            "word": "禁止",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "那怎么处理？",
+          "en": "What should we do with it, then?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "先查清楚是谁画的。",
+          "en": "First find out who drew it.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "orbit-04",
+      "title": "Two suns",
+      "zh": "两个太阳",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "taxi",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "captain",
+          "name": "Captain Lei",
+          "zh": "雷船长",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "船长，哪个方向是北？",
+          "en": "Captain, which way is north?",
+          "face": "asking",
+          "focus": "方向",
+          "beat": {
+            "word": "方向",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "captain",
+          "zh": "你看见几个太阳？",
+          "en": "How many suns can you see?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "两个，一个大，一个小。",
+          "en": "Two. One big and one small.",
+          "face": "happy"
+        },
+        {
+          "speaker": "captain",
+          "zh": "朝小的那个飞。",
+          "en": "Fly toward the small one.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "orbit-05",
+      "title": "Three prices",
+      "zh": "三个价钱",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "street",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "merchant",
+          "name": "Bobo",
+          "zh": "波波",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "这里的水比船上的便宜。",
+          "en": "Water here is cheaper than on the ship.",
+          "face": "happy",
+          "focus": "便宜",
+          "beat": {
+            "word": "便宜",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "你有几只眼睛？",
+          "en": "How many eyes do you have?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "两只。怎么了？",
+          "en": "Two. Why?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "这里按眼睛的数量收费！",
+          "en": "They charge by the number of eyes here!",
+          "face": "surprised"
+        }
+      ]
+    },
+    {
+      "id": "orbit-06",
+      "title": "An old signature",
+      "zh": "老签名",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "street",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "captain",
+          "name": "Captain Lei",
+          "zh": "雷船长",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "你认识这个签名吗？",
+          "en": "Do you recognize this signature?",
+          "face": "asking",
+          "focus": "认识",
+          "beat": {
+            "word": "认识",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "captain",
+          "zh": "当然，是我的。",
+          "en": "Of course. It's mine.",
+          "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "那你为什么把地图卖了？",
+          "en": "Then why did you sell the map?",
+          "face": "asking"
+        },
+        {
+          "speaker": "captain",
+          "zh": "我没卖。上星期它不见了。",
+          "en": "I didn't. It went missing last week.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "orbit-07",
+      "title": "Lost property",
+      "zh": "失物招领",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "metro",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "princess",
+          "name": "Princess Luo",
+          "zh": "罗公主",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "你在哪儿捡到地图的？",
+          "en": "Where did you find the map?",
+          "face": "asking",
+          "focus": "捡到",
+          "beat": {
+            "word": "捡到",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "princess",
+          "zh": "在三号港口的长椅下面。",
+          "en": "Under a bench at Port Three.",
+          "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "旁边还有什么？",
+          "en": "What else was nearby?",
+          "face": "asking"
+        },
+        {
+          "speaker": "princess",
+          "zh": "一只会唱歌的箱子。",
+          "en": "A suitcase that could sing.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "orbit-08",
+      "title": "A singing case",
+      "zh": "唱歌的箱子",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "metro",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "merchant",
+          "name": "Bobo",
+          "zh": "波波",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "你听见什么声音了？",
+          "en": "What sound did you hear?",
+          "face": "asking",
+          "focus": "声音",
+          "beat": {
+            "word": "声音",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "有人在唱生日歌。",
+          "en": "Someone's singing Happy Birthday.",
+          "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "今天是谁的生日？",
+          "en": "Whose birthday is it today?",
+          "face": "asking"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "是我的！箱子怎么知道？",
+          "en": "Mine! How does the suitcase know?",
+          "face": "asking"
+        }
+      ]
+    },
+    {
+      "id": "orbit-09",
+      "title": "A voice from home",
+      "zh": "家乡的声音",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "metro",
+      "speakers": [
+        {
+          "id": "captain",
+          "name": "Captain Lei",
+          "zh": "雷船长",
+          "spot": "left"
+        },
+        {
+          "id": "merchant",
+          "name": "Bobo",
+          "zh": "波波",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "captain",
+          "zh": "这是你妹妹寄的礼物。",
+          "en": "This is a gift from your little sister.",
+          "face": "happy",
+          "focus": "礼物",
+          "beat": {
+            "word": "礼物",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "她住在哪个星区？",
+          "en": "Which sector does she live in?",
+          "face": "asking"
+        },
+        {
+          "speaker": "captain",
+          "zh": "她搬到第七星区了。",
+          "en": "She moved to Sector Seven.",
+          "face": "happy"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "难怪我一直找不到她。",
+          "en": "No wonder I couldn't find her.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "orbit-10",
+      "title": "One empty seat",
+      "zh": "一个空座位",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "taxi",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "captain",
+          "name": "Captain Lei",
+          "zh": "雷船长",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "船上还有座位吗？",
+          "en": "Are there any seats left on the ship?",
+          "face": "asking",
+          "focus": "座位",
+          "beat": {
+            "word": "座位",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "captain",
+          "zh": "只剩一个了。",
+          "en": "Just one.",
+          "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "让那位公主坐吧。",
+          "en": "Let the princess have it.",
+          "face": "happy"
+        },
+        {
+          "speaker": "captain",
+          "zh": "那你怎么回去？",
+          "en": "Then how will you get back?",
+          "face": "asking"
+        }
+      ]
+    },
+    {
+      "id": "orbit-11",
+      "title": "A folded ship",
+      "zh": "纸船",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "taxi",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "princess",
+          "name": "Princess Luo",
+          "zh": "罗公主",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "别担心，打开地图看看。",
+          "en": "Don't worry. Open the map and look.",
+          "face": "happy",
+          "focus": "打开",
+          "beat": {
+            "word": "打开",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "princess",
+          "zh": "怎么变成船了？",
+          "en": "How did it turn into a ship?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "遇到水，墨水就会变。",
+          "en": "The ink changes when it touches water.",
+          "face": "happy"
+        },
+        {
+          "speaker": "princess",
+          "zh": "原来你早就有船票了！",
+          "en": "So you had your ticket all along!",
+          "face": "surprised"
+        }
+      ]
+    },
+    {
+      "id": "orbit-12",
+      "title": "The missing river",
+      "zh": "消失的河",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "street",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "merchant",
+          "name": "Bobo",
+          "zh": "波波",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "这里以前有一条河。",
+          "en": "There used to be a river here.",
+          "face": "happy",
+          "focus": "以前",
+          "beat": {
+            "word": "以前",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "现在只有沙子。",
+          "en": "Now there's only sand.",
+          "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "把地图放在地上试试。",
+          "en": "Try putting the map on the ground.",
+          "face": "happy"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "快看，河水回来了！",
+          "en": "Look, the water's coming back!",
+          "face": "surprised"
+        }
+      ]
+    },
+    {
+      "id": "orbit-13",
+      "title": "The return receipt",
+      "zh": "归还收据",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "metro",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "captain",
+          "name": "Captain Lei",
+          "zh": "雷船长",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "这张收据上写着归还。",
+          "en": "This receipt says “returned.”",
+          "face": "happy",
+          "focus": "归还",
+          "beat": {
+            "word": "归还",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "captain",
+          "zh": "对，地图属于这个星球。",
+          "en": "Right. The map belongs to this planet.",
+          "face": "happy"
+        },
+        {
+          "speaker": "rover",
+          "zh": "我还以为它是你的。",
+          "en": "I thought it was yours.",
+          "face": "happy"
+        },
+        {
+          "speaker": "captain",
+          "zh": "我只是替大家保管。",
+          "en": "I was just keeping it safe for everyone.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "orbit-14",
+      "title": "Tomorrow’s shift",
+      "zh": "明天的班",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "shop",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "merchant",
+          "name": "Bobo",
+          "zh": "波波",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "明天我还来上班吗？",
+          "en": "Should I come to work tomorrow too?",
+          "face": "asking",
+          "focus": "明天",
+          "beat": {
+            "word": "明天",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "当然。你想要什么工资？",
+          "en": "Of course. What would you like as pay?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rover",
+          "zh": "每周一张船票。",
+          "en": "One ticket every week.",
+          "face": "happy"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "成交！下一站是月亮。",
+          "en": "Deal! Next stop, the moon.",
+          "face": "surprised"
+        }
+      ]
+    },
+    {
+      "id": "river-01",
+      "title": "The talking notebook",
+      "zh": "会说话的本子",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "classroom",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "scholar",
+          "name": "Teacher Lin",
+          "zh": "林老师",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "谁在看我的历史作业？",
+          "en": "Who's reading my history homework?",
+          "face": "asking",
+          "focus": "作业",
+          "beat": {
+            "word": "作业",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "是我。我住在这本书里。",
+          "en": "I am. I live in this book.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "你是鬼吗？",
+          "en": "Are you a ghost?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "是个忘了名字的鬼。",
+          "en": "A ghost who forgot his name.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-02",
+      "title": "A fair exchange",
+      "zh": "一个约定",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "classroom",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "scholar",
+          "name": "Teacher Lin",
+          "zh": "林老师",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "我需要你帮忙。",
+          "en": "I need your help.",
+          "face": "happy",
+          "focus": "帮忙",
+          "beat": {
+            "word": "帮忙",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "先帮我找回名字，好吗？",
+          "en": "Will you help me find my name first?",
+          "face": "asking"
+        },
+        {
+          "speaker": "willow",
+          "zh": "好，你教我村子的历史。",
+          "en": "Okay. You teach me the history of our village.",
+          "face": "happy"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "一言为定。",
+          "en": "It's a deal.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-03",
+      "title": "The oldest tree",
+      "zh": "最老的树",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "gardener",
+          "name": "Grandma He",
+          "zh": "何奶奶",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "这棵树在这里多久了？",
+          "en": "How long has this tree been here?",
+          "face": "asking",
+          "focus": "多久",
+          "beat": {
+            "word": "多久",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "gardener",
+          "zh": "我小时候它就这么高了。",
+          "en": "It was already this tall when I was little.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "树上的字是谁写的？",
+          "en": "Who wrote the words on the tree?",
+          "face": "asking"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "一个教书的年轻人。",
+          "en": "A young teacher.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-04",
+      "title": "The kite string",
+      "zh": "风筝线",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "child",
+          "name": "Xiaoyu",
+          "zh": "小雨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "小妹妹，你的风筝呢？",
+          "en": "Little one, where's your kite?",
+          "face": "asking",
+          "focus": "风筝",
+          "beat": {
+            "word": "风筝",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "child",
+          "zh": "挂在树上了。你看得见我？",
+          "en": "It's caught in the tree. You can see me?",
+          "face": "asking"
+        },
+        {
+          "speaker": "willow",
+          "zh": "看得见。你也住在书里吗？",
+          "en": "Yes. Do you live in a book too?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "不，我在等老师回来。",
+          "en": "No. I'm waiting for my teacher to return.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-05",
+      "title": "Across the river",
+      "zh": "河对岸",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "street",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "scholar",
+          "name": "Teacher Lin",
+          "zh": "林老师",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "你去过河对岸吗？",
+          "en": "Have you been across the river?",
+          "face": "asking",
+          "focus": "对岸",
+          "beat": {
+            "word": "对岸",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "去过。那时还没有桥。",
+          "en": "Yes. There was no bridge back then.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "你怎么过河？",
+          "en": "How did you cross?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "每天早上有人划船来接我。",
+          "en": "Someone rowed over to pick me up every morning.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-06",
+      "title": "A date in stone",
+      "zh": "石头上的日期",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "street",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "gardener",
+          "name": "Grandma He",
+          "zh": "何奶奶",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "这座桥是哪一年建的？",
+          "en": "What year was this bridge built?",
+          "face": "asking",
+          "focus": "哪一年",
+          "beat": {
+            "word": "哪一年",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "gardener",
+          "zh": "石头上写着一九三六年。",
+          "en": "The stone says 1936.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "旁边为什么有一条小船？",
+          "en": "Why is there a little boat beside the date?",
+          "face": "asking"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "那是第一位船夫的记号。",
+          "en": "That was the first boatman's mark.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-07",
+      "title": "A class photo",
+      "zh": "全班合照",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "home",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "child",
+          "name": "Xiaoyu",
+          "zh": "小雨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "照片里哪个是你？",
+          "en": "Which one in the photo is you?",
+          "face": "asking",
+          "focus": "照片",
+          "beat": {
+            "word": "照片",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "child",
+          "zh": "最后一排，拿风筝的那个。",
+          "en": "Back row, the one holding the kite.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "老师为什么没在里面？",
+          "en": "Why isn't the teacher in it?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "因为照片是他拍的。",
+          "en": "Because he took the photo.",
+          "face": "happy",
+          "focus": "照片",
+          "beat": {
+            "word": "照片",
+            "gesture": "nod"
+          }
+        }
+      ]
+    },
+    {
+      "id": "river-08",
+      "title": "Behind the picture",
+      "zh": "照片背面",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "home",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "scholar",
+          "name": "Teacher Lin",
+          "zh": "林老师",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "照片背面有一句话。",
+          "en": "There's a sentence on the back of the photo.",
+          "face": "happy",
+          "focus": "背面",
+          "beat": {
+            "word": "背面",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "请你念给我听。",
+          "en": "Please read it to me.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "送给我的学生，愿你们平安。",
+          "en": "“To my students. May you stay safe.”",
+          "face": "happy"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "这好像是我的字。",
+          "en": "That looks like my handwriting.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-09",
+      "title": "A rainy spring",
+      "zh": "下雨的春天",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "gardener",
+          "name": "Grandma He",
+          "zh": "何奶奶",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "那年春天一直下雨吗？",
+          "en": "Did it rain all that spring?",
+          "face": "asking",
+          "focus": "春天",
+          "beat": {
+            "word": "春天",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "gardener",
+          "zh": "是啊，河水涨得很快。",
+          "en": "Yes, the river rose very quickly.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "孩子们怎么上学？",
+          "en": "How did the children get to school?",
+          "face": "asking"
+        },
+        {
+          "speaker": "gardener",
+          "zh": "老师把教室搬到了山上。",
+          "en": "The teacher moved the classroom up the hill.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-10",
+      "title": "A promise",
+      "zh": "等了很久",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "street",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "child",
+          "name": "Xiaoyu",
+          "zh": "小雨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "老师答应过你什么？",
+          "en": "What did your teacher promise you?",
+          "face": "asking",
+          "focus": "答应",
+          "beat": {
+            "word": "答应",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "child",
+          "zh": "他说明天教我写自己的名字。",
+          "en": "He said he'd teach me to write my name the next day.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "你叫什么？",
+          "en": "What's your name?",
+          "face": "asking"
+        },
+        {
+          "speaker": "child",
+          "zh": "小雨。下雨的雨。",
+          "en": "Xiaoyu. Yu as in rain.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-11",
+      "title": "Four little drops",
+      "zh": "四滴雨",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "classroom",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "scholar",
+          "name": "Teacher Lin",
+          "zh": "林老师",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "雨字怎么写？",
+          "en": "How do you write the character for rain?",
+          "face": "asking",
+          "focus": "怎么写",
+          "beat": {
+            "word": "怎么写",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "先写一横，再写一竖。",
+          "en": "First a horizontal stroke, then a vertical one.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "里面的四个点像什么？",
+          "en": "What do the four dots inside look like?",
+          "face": "asking"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "像窗外的小雨，也像我的学生。",
+          "en": "Like the rain outside. And like my student Xiaoyu.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-12",
+      "title": "A lesson at last",
+      "zh": "迟到的课",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "classroom",
+      "speakers": [
+        {
+          "id": "scholar",
+          "name": "Teacher Lin",
+          "zh": "林老师",
+          "spot": "left"
+        },
+        {
+          "id": "child",
+          "name": "Xiaoyu",
+          "zh": "小雨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "scholar",
+          "zh": "小雨，你还记得我吗？",
+          "en": "Xiaoyu, do you still remember me?",
+          "face": "asking",
+          "focus": "记得",
+          "beat": {
+            "word": "记得",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "child",
+          "zh": "当然记得，林老师。",
+          "en": "Of course, Teacher Lin.",
+          "face": "happy",
+          "focus": "记得",
+          "beat": {
+            "word": "记得",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "原来我姓林！",
+          "en": "So my surname is Lin!",
+          "face": "surprised"
+        },
+        {
+          "speaker": "child",
+          "zh": "老师，你终于来上课了。",
+          "en": "Teacher, you're finally here to teach us.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-13",
+      "title": "Two jobs",
+      "zh": "两个身份",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "home",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "scholar",
+          "name": "Teacher Lin",
+          "zh": "林老师",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "你既是老师，也是船夫？",
+          "en": "You were both a teacher and a boatman?",
+          "face": "asking",
+          "focus": "既是",
+          "beat": {
+            "word": "既是",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "对，白天教书，放学后划船。",
+          "en": "Yes. I taught by day and rowed after school.",
+          "face": "happy"
+        },
+        {
+          "speaker": "willow",
+          "zh": "难怪书里总有水的味道。",
+          "en": "That explains why the book always smells of water.",
+          "face": "happy"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "谢谢你让我想起来。",
+          "en": "Thank you for helping me remember.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "river-14",
+      "title": "The last page",
+      "zh": "最后一页",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "child",
+          "name": "Xiaoyu",
+          "zh": "小雨",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "我的历史作业终于写完了。",
+          "en": "I've finally finished my history homework.",
+          "face": "happy",
+          "focus": "终于",
+          "beat": {
+            "word": "终于",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "child",
+          "zh": "你写了谁的故事？",
+          "en": "Whose story did you write?",
+          "face": "asking"
+        },
+        {
+          "speaker": "willow",
+          "zh": "写了你和林老师的故事。",
+          "en": "Yours and Teacher Lin's.",
+          "face": "happy"
+        },
+        {
+          "speaker": "child",
+          "zh": "那我可以放心去放风筝了。",
+          "en": "Then I can go fly my kite in peace.",
+          "face": "happy"
+        }
+      ]
+    },
+    {
+      "id": "echo-01",
+      "title": "Last online",
+      "zh": "最后上线",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "office",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "android",
+          "name": "Unit Seven",
+          "zh": "小七",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "昨晚你在哪里？",
+          "en": "Where were you last night?",
+          "face": "asking",
+          "focus": "昨晚",
+          "beat": {
+            "word": "昨晚",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "在实验室，陪陈博士工作。",
+          "en": "In the lab, working with Dr Chen.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "他被人杀害了。你知道吗？",
+          "en": "He was murdered. Did you know?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "我只知道他没有说晚安。",
+          "en": "All I know is he never said good night.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-02",
+      "title": "A companion’s job",
+      "zh": "助手的工作",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "clinic",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "coder",
+          "name": "Qiao",
+          "zh": "小乔",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "这个助手的任务是什么？",
+          "en": "What was this assistant's job?",
+          "face": "asking",
+          "focus": "任务",
+          "beat": {
+            "word": "任务",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "coder",
+          "zh": "陈博士训练它照顾老人。",
+          "en": "Dr Chen trained it to look after older people.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "那它为什么在实验室？",
+          "en": "Then why was it in the lab?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "昨晚是最后一次测试。",
+          "en": "Last night was its final test.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-03",
+      "title": "Missing minutes",
+      "zh": "消失的时间",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "clinic",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "android",
+          "name": "Unit Seven",
+          "zh": "小七",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "你几点停止工作的？",
+          "en": "What time did you stop working?",
+          "face": "asking",
+          "focus": "几点",
+          "beat": {
+            "word": "几点",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "晚上九点十分。",
+          "en": "Ten past nine in the evening.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "什么时候重新开始的？",
+          "en": "When did you start again?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "九点二十分。十分钟去哪儿了？",
+          "en": "Nine twenty. Where did those ten minutes go?",
+          "face": "asking"
+        }
+      ]
+    },
+    {
+      "id": "echo-04",
+      "title": "A rival’s offer",
+      "zh": "对手的条件",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "office",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "rival",
+          "name": "Director Du",
+          "zh": "杜经理",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "你们公司想买他的研究成果吗？",
+          "en": "Did your company want to buy his research?",
+          "face": "asking",
+          "focus": "公司",
+          "beat": {
+            "word": "公司",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "想过，可他拒绝了。",
+          "en": "We did, but he refused.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "为什么拒绝？",
+          "en": "Why did he refuse?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rival",
+          "zh": "他说记忆不能卖。",
+          "en": "He said memories aren't for sale.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-05",
+      "title": "A familiar sound",
+      "zh": "熟悉的声音",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "street",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "android",
+          "name": "Unit Seven",
+          "zh": "小七",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "除了雨声，你还记得什么？",
+          "en": "Apart from the rain, what do you remember?",
+          "face": "asking",
+          "focus": "除了",
+          "beat": {
+            "word": "除了",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "一段很短的音乐。",
+          "en": "A very short piece of music.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "可以唱出来吗？",
+          "en": "Can you sing it?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "可以。可是我怕你不相信我。",
+          "en": "Yes. But I'm afraid you won't believe me.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-06",
+      "title": "Three notes",
+      "zh": "三个音",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "street",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "coder",
+          "name": "Qiao",
+          "zh": "小乔",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "这是谁的广告音乐？",
+          "en": "Whose advertising jingle is this?",
+          "face": "asking",
+          "focus": "广告",
+          "beat": {
+            "word": "广告",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "coder",
+          "zh": "北辰公司的。每天都能听到。",
+          "en": "Beichen's. You hear it every day.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "实验室附近有广告牌吗？",
+          "en": "Are there any billboards near the lab?",
+          "face": "asking",
+          "focus": "广告",
+          "beat": {
+            "word": "广告",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "coder",
+          "zh": "最近的也在两公里外。",
+          "en": "Even the nearest one is two kilometres away.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-07",
+      "title": "A rainy alibi",
+      "zh": "雨夜的证明",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "rival",
+          "name": "Director Du",
+          "zh": "杜经理",
+          "spot": "left"
+        },
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rival",
+          "zh": "我从来没去过那里。",
+          "en": "I've never been there.",
+          "face": "neutral",
+          "focus": "从来",
+          "beat": {
+            "word": "从来",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "signal",
+          "zh": "那你怎么知道楼顶漏水？",
+          "en": "Then how do you know the roof leaks?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rival",
+          "zh": "陈博士告诉我的。",
+          "en": "Dr Chen told me.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "你刚才说你们没见过面。",
+          "en": "You just said you'd never met.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-08",
+      "title": "Whose voice?",
+      "zh": "谁的声音",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "office",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "android",
+          "name": "Unit Seven",
+          "zh": "小七",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "我以为是你打的电话。",
+          "en": "I thought you made the call.",
+          "face": "neutral",
+          "focus": "以为",
+          "beat": {
+            "word": "以为",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "听起来像我，对吗？",
+          "en": "It sounds like me, right?",
+          "face": "asking"
+        },
+        {
+          "speaker": "signal",
+          "zh": "对，但你叫他陈先生。",
+          "en": "Yes, but you called him Mr Chen.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "我一直叫他老师。",
+          "en": "I've always called him Teacher.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-09",
+      "title": "The demo",
+      "zh": "公开演示",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "clinic",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "coder",
+          "name": "Qiao",
+          "zh": "小乔",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "这两段录音完全一样吗？",
+          "en": "Are these recordings exactly alike?",
+          "face": "asking",
+          "focus": "一样",
+          "beat": {
+            "word": "一样",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "coder",
+          "zh": "一样，连咳嗽声都一样。",
+          "en": "Yes, even the cough is identical.",
+          "face": "neutral",
+          "focus": "一样",
+          "beat": {
+            "word": "一样",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "signal",
+          "zh": "第一段是什么时候录的？",
+          "en": "When was the first one recorded?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "三个月前，公开演示的时候。",
+          "en": "Three months ago, during the public demo.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-10",
+      "title": "A choice",
+      "zh": "选择",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "clinic",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "android",
+          "name": "Unit Seven",
+          "zh": "小七",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "你愿意让我看你的记忆吗？",
+          "en": "Are you willing to let me see your memories?",
+          "face": "asking",
+          "focus": "愿意",
+          "beat": {
+            "word": "愿意",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "我愿意，但是病人的记录呢？",
+          "en": "Yes, but what about the patients' records?",
+          "face": "asking",
+          "focus": "愿意",
+          "beat": {
+            "word": "愿意",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "signal",
+          "zh": "那些记录由病人自己决定。",
+          "en": "The patients decide about those records.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "android",
+          "zh": "那我给你看最后一条留言。",
+          "en": "Then I'll show you the last message.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-11",
+      "title": "The message",
+      "zh": "最后的留言",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "office",
+      "speakers": [
+        {
+          "id": "android",
+          "name": "Unit Seven",
+          "zh": "小七",
+          "spot": "left"
+        },
+        {
+          "id": "coder",
+          "name": "Qiao",
+          "zh": "小乔",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "android",
+          "zh": "老师给我留下了一句话。",
+          "en": "Teacher left me a message.",
+          "face": "neutral",
+          "focus": "留下",
+          "beat": {
+            "word": "留下",
+            "gesture": "hold"
+          }
+        },
+        {
+          "speaker": "coder",
+          "zh": "他说什么？",
+          "en": "What did he say?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "如果我没回来，就去找小乔。",
+          "en": "“If I don't come back, go find Qiao.”",
+          "face": "neutral"
+        },
+        {
+          "speaker": "coder",
+          "zh": "我就是小乔。他把合同交给我了。",
+          "en": "I'm Qiao. He gave me the contract.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-12",
+      "title": "An unsigned contract",
+      "zh": "没有签名的合同",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "coder",
+          "name": "Qiao",
+          "zh": "小乔",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "合同上为什么没有签名？",
+          "en": "Why is there no signature on the contract?",
+          "face": "asking",
+          "focus": "签名",
+          "beat": {
+            "word": "签名",
+            "gesture": "wave"
+          }
+        },
+        {
+          "speaker": "coder",
+          "zh": "北辰要买所有病人的记忆。",
+          "en": "Beichen wanted to buy all the patients' memories.",
+          "face": "neutral"
+        },
+        {
+          "speaker": "signal",
+          "zh": "所以他没签？",
+          "en": "So he didn't sign?",
+          "face": "asking"
+        },
+        {
+          "speaker": "coder",
+          "zh": "对。那天晚上我看见北辰的经理进了实验室。",
+          "en": "Right. That night I saw Beichen's manager enter the lab.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-13",
+      "title": "The confession",
+      "zh": "真相",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "office",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "rival",
+          "name": "Director Du",
+          "zh": "杜经理",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "你承认那晚见过陈博士吗？",
+          "en": "Do you admit you saw Dr Chen that night?",
+          "face": "asking",
+          "focus": "承认",
+          "beat": {
+            "word": "承认",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "我承认。是公司让我去的。",
+          "en": "I do. The company sent me.",
+          "face": "neutral",
+          "focus": "承认",
+          "beat": {
+            "word": "承认",
+            "gesture": "nod"
+          }
+        },
+        {
+          "speaker": "signal",
+          "zh": "是你杀了他，还想让助手负责？",
+          "en": "You killed him and tried to blame the assistant?",
+          "face": "asking"
+        },
+        {
+          "speaker": "rival",
+          "zh": "是的。助手是无辜的。",
+          "en": "Yes. The assistant is innocent.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "echo-14",
+      "title": "First light",
+      "zh": "天亮了",
+      "lang": "zh-Hans",
+      "level": 3,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "android",
+          "name": "Unit Seven",
+          "zh": "小七",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "以后你想做什么？",
+          "en": "What would you like to do from now on?",
+          "face": "asking",
+          "focus": "以后",
+          "beat": {
+            "word": "以后",
+            "gesture": "point"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "继续老师的工作，可以吗？",
+          "en": "Carry on Teacher's work. May I?",
+          "face": "asking"
+        },
+        {
+          "speaker": "signal",
+          "zh": "当然。你想先去哪里？",
+          "en": "Of course. Where do you want to go first?",
+          "face": "asking"
+        },
+        {
+          "speaker": "android",
+          "zh": "去医院。有人在等我说早安。",
+          "en": "To the hospital. Someone's waiting for me to say good morning.",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "orbit-hk",
+      "title": "Closing time",
+      "zh": "收舖",
+      "lang": "zh-HK",
+      "level": 0,
+      "scene": "shop",
+      "speakers": [
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "left"
+        },
+        {
+          "id": "merchant",
+          "name": "Bobo",
+          "zh": "波波",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rover",
+          "zh": "你哋幾點收舖呀？",
+          "en": "What time do you close?",
+          "focus": "幾點"
+        },
+        {
+          "speaker": "merchant",
+          "zh": "今晚八點，咩事呀？",
+          "en": "Eight tonight. What is it?"
+        },
+        {
+          "speaker": "rover",
+          "zh": "我想換張船飛。",
+          "en": "I want to exchange a ferry ticket."
+        },
+        {
+          "speaker": "merchant",
+          "zh": "得，聽朝九點開船。",
+          "en": "Sure. The ferry leaves at nine tomorrow morning."
+        }
+      ]
+    },
+    {
+      "id": "river-hk",
+      "title": "The borrowed book",
+      "zh": "還書",
+      "lang": "zh-HK",
+      "level": 0,
+      "scene": "classroom",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "scholar",
+          "name": "Teacher Lin",
+          "zh": "林老师",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "呢本書係邊個嘅？",
+          "en": "Whose book is this?",
+          "focus": "本書"
+        },
+        {
+          "speaker": "scholar",
+          "zh": "係我嘅，你睇完未呀？",
+          "en": "Mine. Have you finished reading it?"
+        },
+        {
+          "speaker": "willow",
+          "zh": "睇完喇，多謝你。",
+          "en": "Yes, thank you."
+        },
+        {
+          "speaker": "scholar",
+          "zh": "唔使客氣，下次再借畀你。",
+          "en": "You’re welcome. I’ll lend it to you again next time."
+        }
+      ]
+    },
+    {
+      "id": "echo-hk",
+      "title": "The first visit",
+      "zh": "第一次探病",
+      "lang": "zh-HK",
+      "level": 0,
+      "scene": "office",
+      "speakers": [
+        {
+          "id": "signal",
+          "name": "Detective An",
+          "zh": "安探员",
+          "spot": "left"
+        },
+        {
+          "id": "android",
+          "name": "Unit Seven",
+          "zh": "小七",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "signal",
+          "zh": "去醫院點行呀？",
+          "en": "Which way to the hospital?",
+          "focus": "醫院"
+        },
+        {
+          "speaker": "android",
+          "zh": "過咗馬路就轉左。",
+          "en": "Cross the road and turn left."
+        },
+        {
+          "speaker": "signal",
+          "zh": "行幾耐先到呀？",
+          "en": "How long does it take on foot?"
+        },
+        {
+          "speaker": "android",
+          "zh": "大概五分鐘。",
+          "en": "About five minutes."
+        }
+      ]
+    }
+  ]
+}

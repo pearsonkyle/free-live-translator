@@ -138,7 +138,7 @@ scope.onmessage = (event: MessageEvent<unknown>): void => {
         }
         try {
           const t = performance.now();
-          const speech = voice.generate(text, speed);
+          const speech = voice.generate(text, speed, request.sid);
           post(
             {
               type: 'audio',

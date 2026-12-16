@@ -92,6 +92,9 @@ export function VoiceProvider({
   }, []);
   const speech = useSpeechOutput(deps ?? createSpeechDeps(), { onAudio });
   const { voiceFor, speak: speakOwn, playAudio, stop: stopOwn, unlock, reading } = speech;
+  const castReady = speech.voices.some(
+    (v) => v.voice.id === 'zh-cast' && v.status.state === 'stored',
+  );
   const systemVoices = useSystemVoices();
   const sounds = useWordSounds(loadSounds);
   const [systemSpeaking, setSystemSpeaking] = useState(false);
@@ -120,7 +123,7 @@ export function VoiceProvider({
   );
 
   const canSpeak = useCallback(
-    (language: ChineseVoice, text?: string, reading?: string) =>
+    (language: ChineseVoice | 'en', text?: string, reading?: string) =>
       (language === 'mandarin' && text !== undefined && hasRecording(text, reading)) ||
       voiceFor(language) !== null ||
       pickSystemVoice(systemVoices, language) !== null,
@@ -137,18 +140,40 @@ export function VoiceProvider({
   const speak = useCallback(
     (
       text: string,
-      language: ChineseVoice,
+      language: ChineseVoice | 'en',
       rate = 1,
       onEnd?: () => void,
       onStart?: (timing: SpeechTiming) => void,
       wordReading?: string,
       pitch = 1,
+      sid?: number,
+      recording?: string,
     ) => {
       stop();
       unlock();
       keyRef.current += 1;
       const key = keyRef.current;
-      const clip = language === 'mandarin' ? (sounds?.find(text, wordReading) ?? null) : null;
+      if (recording && language === 'mandarin') {
+        pendingRef.current = { key, started: false, onEnd, onStart };
+        playAudio(key, async () => {
+          try {
+            const response = await fetch(recording);
+            if (!response.ok) throw new Error('Missing scene recording');
+            const sampleRate = 24000;
+            const samples = await decode(await response.arrayBuffer(), sampleRate);
+            return { samples: timeStretch(samples, sampleRate, rate), sampleRate };
+          } catch {
+            // A stopped line must never restart after a late decode failure.
+            if (pendingRef.current?.key === key) speakOwn(key, text, language, rate, pitch, sid);
+            return null;
+          }
+        });
+        return;
+      }
+      const clip =
+        language === 'mandarin' && !(castReady && sid !== undefined)
+          ? (sounds?.find(text, wordReading) ?? null)
+          : null;
       if (sounds && clip) {
         pendingRef.current = { key, started: false, onEnd, onStart };
         const speed = Math.min(MAX_SPEED, Math.max(MIN_SPEED, rate / pitch));
@@ -163,7 +188,7 @@ export function VoiceProvider({
       }
       if (voiceFor(language)) {
         pendingRef.current = { key, started: false, onEnd, onStart };
-        speakOwn(key, text, language, rate, pitch);
+        speakOwn(key, text, language, rate, pitch, sid);
         return;
       }
       const synthesis = systemSynthesis();
@@ -199,18 +224,19 @@ export function VoiceProvider({
       setSystemSpeaking(true);
       synthesis.speak(utterance);
     },
-    [stop, unlock, sounds, playAudio, decode, voiceFor, speakOwn, systemVoices],
+    [castReady, stop, unlock, sounds, playAudio, decode, voiceFor, speakOwn, systemVoices],
   );
 
   const value = useMemo<VoiceApi>(
     () => ({
       canSpeak,
+      castReady,
       hasRecording,
       speak,
       stop,
       speaking: systemSpeaking || reading !== null,
     }),
-    [canSpeak, hasRecording, speak, stop, systemSpeaking, reading],
+    [castReady, canSpeak, hasRecording, speak, stop, systemSpeaking, reading],
   );
   return <VoiceContext value={value}>{children}</VoiceContext>;
 }

@@ -5,7 +5,35 @@ import { polylinePoints } from './model';
 /** Points closer than this (0–1 units) to the last one are skipped. */
 const MIN_STEP = 0.004;
 
-/** One drawn stroke: a round-capped line, or a dot for a tap. */
+// Build a tapered ribbon around the actual centreline. Only the original
+// points go to the scorer, so brush pressure cannot improve a grade.
+function brushOutline(points: readonly Point[]): string {
+  const a: string[] = [],
+    b: string[] = [];
+  let total = 0;
+  const distances = points.map((p, i) => {
+    const prev = points[i - 1];
+    if (prev) total += Math.hypot(p.x - prev.x, p.y - prev.y);
+    return total;
+  });
+  points.forEach((p, i) => {
+    const before = points[i - 1] ?? p,
+      after = points[i + 1] ?? p;
+    const angle = Math.atan2(after.y - before.y, after.x - before.x);
+    const progress = (distances[i] ?? 0) / Math.max(0.001, total);
+    const pressure = p.pressure ?? 0.54;
+    const width =
+      (0.009 + 0.022 * pressure) *
+      (0.77 + 0.23 * Math.abs(Math.cos(angle - 0.65))) *
+      Math.min(1, 0.56 + progress * 5, 0.13 + (1 - progress) * 3.6);
+    const x = Math.sin(angle) * width,
+      y = Math.cos(angle) * width;
+    a.push([p.x - x, p.y + y].join(' '));
+    b.push([p.x + x, p.y - y].join(' '));
+  });
+  return 'M' + [...a, ...b.reverse()].join(' L') + ' Z';
+}
+
 export function InkStroke({
   stroke,
   className,
@@ -20,7 +48,10 @@ export function InkStroke({
   return stroke.length === 1 ? (
     <circle className={`ink-dot ${className ?? ''}`.trim()} cx={first.x} cy={first.y} r={0.018} />
   ) : (
-    <polyline className={`ink ${className ?? ''}`.trim()} points={polylinePoints(stroke)} />
+    <g className="brush">
+      <path className={`brush-fill ${className ?? ''}`} d={brushOutline(stroke)} />
+      <polyline className={`ink ${className ?? ''}`.trim()} points={polylinePoints(stroke)} />
+    </g>
   );
 }
 
@@ -86,6 +117,7 @@ export function DrawSurface({
     if (!point) {
       return;
     }
+    if (event.pointerType === 'pen' && event.pressure > 0) point.pressure = event.pressure;
     event.preventDefault();
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -110,6 +142,7 @@ export function DrawSurface({
       const point = toPad(sample.clientX, sample.clientY);
       const last = stroke.points[stroke.points.length - 1];
       if (point && (!last || Math.hypot(point.x - last.x, point.y - last.y) >= MIN_STEP)) {
+        if (sample.pointerType === 'pen' && sample.pressure > 0) point.pressure = sample.pressure;
         stroke.points.push(point);
         changed = true;
       }
@@ -136,7 +169,12 @@ export function DrawSurface({
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
-      onPointerCancel={onPointerEnd}
+      onPointerCancel={(event) => {
+        if (drawing.current?.pointer === event.pointerId) {
+          drawing.current = null;
+          setCurrent(null);
+        }
+      }}
       onLostPointerCapture={onPointerEnd}
     >
       <PadGrid />

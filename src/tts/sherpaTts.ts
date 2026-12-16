@@ -17,7 +17,7 @@ export interface Speech {
 /** One loaded voice. */
 export interface TtsVoice {
   readonly sampleRate: number;
-  generate: (text: string, speed: number) => Speech;
+  generate: (text: string, speed: number, sid?: number) => Speech;
   /** Size of the runtime's WebAssembly memory. */
   heapBytes: () => number;
   /** Releases the model; drop the object afterwards so its runtime is collected. */
@@ -174,8 +174,22 @@ export async function loadTtsVoice(
   return {
     sampleRate: tts.sampleRate,
     // The voice speaks at its own pace; the clip is then stretched to the speed.
-    generate: (text, speed) => {
-      const speech = tts.generate({ text, sid: 0, speed: 1 });
+    generate: (text, speed, sid = 0) => {
+      const speech = tts.generate({ text, sid: id === 'zh-cast' ? sid : 0, speed: 1 });
+      if (id === 'zh-cast') {
+        // Match perceived volume across speakers with bounded gain and peak headroom.
+        let sum = 0,
+          peak = 0;
+        for (const sample of speech.samples) {
+          sum += sample * sample;
+          peak = Math.max(peak, Math.abs(sample));
+        }
+        if (peak > 0.003) {
+          const gain = Math.min(2.5, 0.92 / peak, 0.055 / Math.sqrt(sum / speech.samples.length));
+          for (let i = 0; i < speech.samples.length; i++)
+            speech.samples[i] = (speech.samples[i] ?? 0) * gain;
+        }
+      }
       return {
         samples: timeStretch(speech.samples, speech.sampleRate, speed),
         sampleRate: speech.sampleRate,

@@ -1,6 +1,10 @@
 # Reusing the cast
 
-The [scene gallery](images/cast.webp) shows the 21 bundled conversations in course order. The café, metro and teacher clips use full paintings. The other 18 combine reusable transparent portraits and backgrounds. The illustrations were generated locally with Qwen Image. The browser loads compressed WebP files and draws the animation in SVG.
+The [scene gallery](images/series.webp) shows all 66 conversations. Of the original 21, the café, metro and teacher clips use full paintings. The other 18 combine reusable transparent portraits and backgrounds. The illustrations were generated locally with Qwen Image. The browser loads compressed WebP files and draws the animation in SVG.
+
+The [three series](../content/clips/series.json) add 45 conversations. Each series has four recurring portraits and four backgrounds. A pair of overlapping SVG clips keeps the shoulders anchored while the head pivots at the collar. The player supplies timing and expression cues. The browser draws vowels, eyelids and local effects such as falling petals. The 36 painted [word illustrations](../src/features/words/art.ts) use the same offline asset directory.
+
+The classroom and library use local Qwen Image Edit passes to clear background figures before placing the cast. Camera changes interpolate from the current view. The player's paused caption stays below the artwork. [Phone](images/paused-390.png) and [desktop](images/paused-1280.png) show the clinic after pausing.
 
 ## Adding a conversation
 
@@ -11,8 +15,8 @@ The [scene gallery](images/cast.webp) shows the 21 bundled conversations in cour
 
 ## Adding a character
 
-- Keep a waist-up three-quarter view, clear space around the hair, dark outlines, warm cel shadows and a neutral expression. Match the existing cast against the gallery. Prepare a transparent WebP with a height of 640 pixels and enough clothing below the shoulders to cover the bottom of the frame.
+- Keep a waist-up three-quarter view, clear space around the hair, dark outlines, warm cel shadows and a neutral expression. Match the existing cast against the gallery. Generate on a blank background. Keep pale clothing and eye whites when removing the outside matte. Clear the gaps between hair strands and the empty parts of glasses. Check the edges against dark purple and a light background. Export a transparent WebP cropped above the uneven bottom of the painting. Register its actual width and height so the player can frame the shoulders without repeating the bottom row of pixels.
 - Remove the original mouth ink with nearby skin texture before exporting. The lips are a separate drawing, including at rest. A flat patch behind them will stand out when the face moves.
 - Save the image under [public/scenes](../public/scenes/) and register the original pixel coordinates in [portraits.ts](../src/features/clips/scene/portraits.ts). Record the mouth centre, rotation, scale and both eyelids. Check the mirrored view as well.
-- Pick a small variation in pace and pitch in [cast.ts](../src/features/clips/cast.ts). The app reuses the installed language voice. Listen for intelligibility and tone accuracy. Keep reference audio for pronunciation drills unchanged.
+- Assign an unused Mandarin speaker ID and set pace and pitch in [cast.ts](../src/features/clips/cast.ts). Cantonese uses pace and register variations of Xiaomai. Listen for intelligibility and tone accuracy. Keep reference audio for pronunciation drills unchanged.
 - Keep the vector appearance in the scene data for Flat and Storybook. Run the clip tests and the production offline test. The latter also decodes the artwork for both languages with the network disabled.

@@ -29,7 +29,7 @@ describe('tap-to-learn in the translator', () => {
     );
     const sheet = await screen.findByRole('dialog', { name: 'Word' });
     expect(await within(sheet).findByText('bank')).toBeInTheDocument();
-    await user.click(within(sheet).getByRole('button', { name: 'Listen' }));
+    await user.click(within(sheet).getByRole('button', { name: 'Original' }));
     // With the word's reading, so a recording of 银行 yín háng could be played.
     expect(api.speak).toHaveBeenCalledWith(
       '银行',

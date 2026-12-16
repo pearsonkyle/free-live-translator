@@ -11,15 +11,19 @@ import { chromium } from 'playwright-core';
 import { seedInPage, seedRows } from './app-pages.mjs';
 
 const PORT = 4175;
-const URL = `http://localhost:${String(PORT)}/free-live-translator/`;
+const URL = `http://127.0.0.1:${String(PORT)}/free-live-translator/`;
 const OUT = resolve(process.env.SCREENSHOT_DIR ?? 'docs/images');
 /** The lesson pictured answering a question, and its words. */
 const LESSON = { unit: 'hsk1-u2', id: 'hsk1-u2-l1' };
 
-const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
-  stdio: 'ignore',
-  detached: true,
-});
+const preview = spawn(
+  'npx',
+  ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'],
+  {
+    stdio: 'ignore',
+    detached: true,
+  },
+);
 
 async function waitForServer() {
   for (let attempt = 0; attempt < 300; attempt++) {

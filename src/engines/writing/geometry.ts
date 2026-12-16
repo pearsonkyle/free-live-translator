@@ -4,6 +4,7 @@
  */
 
 export interface Point {
+  pressure?: number;
   x: number;
   y: number;
 }

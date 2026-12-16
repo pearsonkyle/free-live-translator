@@ -1,3 +1,4 @@
+import { VoicePair } from './VoicePair';
 import type { JSX } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings';
@@ -41,6 +42,8 @@ export function CharSummary({
         noStrokesNote={<NoStrokesNote />}
       />
       <div className="stack tight">
+        <VoicePair text={char} />
+        {settings.track !== 'mandarin' && <VoicePair text={char} language="cantonese" />}
         {info && (
           <>
             <div className="row tight wrap">

@@ -72,13 +72,159 @@ export const actors: Record<'cafe' | 'metro' | 'classroom', Actor[]> = {
 
 /** Portrait coordinates stay in source pixels. Mirroring the whole rig lets a
  * returning character change sides without shifting their facial features. */
-interface Portrait extends Actor {
+export interface Portrait extends Actor {
+  height: number;
   width: number;
   facing: 1 | -1;
 }
 const portraits: Portrait[] = [
   {
+    id: 'rover',
+    height: 522,
+    width: 480,
+    facing: 1,
+    skin: '#f0b885',
+    mouth: [307, 277, -3, 0.75],
+    eyes: [
+      [265, 220, 20, 17, -6],
+      [331, 221, 11, 18, 9],
+    ],
+  },
+  {
+    id: 'merchant',
+    height: 522,
+    width: 480,
+    facing: -1,
+    skin: '#54a686',
+    mouth: [163, 286, -7, 1.4],
+    eyes: [
+      [127, 231, 12, 24, -2],
+      [207, 228, 26, 27, 1],
+    ],
+  },
+  {
+    id: 'captain',
+    height: 480,
+    width: 480,
+    facing: 1,
+    skin: '#d78e53',
+    mouth: [316, 261, -5, 1.05],
+    eyes: [
+      [276, 177, 16, 12, -6],
+      [341, 182, 12, 12, 5],
+    ],
+  },
+  {
+    id: 'princess',
+    height: 480,
+    width: 480,
+    facing: -1,
+    skin: '#fba9b5',
+    mouth: [154, 267, 3, 0.86],
+    eyes: [
+      [135, 205, 11, 21, 0],
+      [210, 204, 24, 22, 7],
+    ],
+  },
+  {
+    id: 'willow',
+    height: 510,
+    width: 480,
+    facing: 1,
+    skin: '#fac78d',
+    mouth: [326, 284, -9, 0.64],
+    eyes: [
+      [279, 234, 20, 21, -10],
+      [344, 226, 10, 20, 2],
+    ],
+  },
+  {
+    id: 'scholar',
+    height: 510,
+    width: 480,
+    facing: -1,
+    skin: '#fbcf99',
+    mouth: [147, 273, 8, 0.63],
+    eyes: [
+      [132, 214, 8, 16, 0],
+      [192, 219, 17, 17, 7],
+    ],
+  },
+  {
+    id: 'gardener',
+    height: 509,
+    width: 480,
+    facing: 1,
+    skin: '#f5bf86',
+    mouth: [324, 224, -3, 1.1],
+    eyes: [
+      [296, 159, 16, 13, -8],
+      [349, 153, 9, 12, 3],
+    ],
+  },
+  {
+    id: 'child',
+    height: 509,
+    width: 480,
+    facing: -1,
+    skin: '#fdce9a',
+    mouth: [167, 240, -4, 0.73],
+    eyes: [
+      [141, 181, 10, 19, 0],
+      [203, 183, 19, 21, 7],
+    ],
+  },
+  {
+    id: 'signal',
+    height: 522,
+    width: 480,
+    facing: 1,
+    skin: '#d5a38f',
+    mouth: [305, 261, 14, 0.94],
+    eyes: [
+      [279, 190, 25, 10, 14],
+      [343, 216, 12, 10, 13],
+    ],
+  },
+  {
+    id: 'android',
+    height: 522,
+    width: 480,
+    facing: -1,
+    skin: '#38312f',
+    mouth: [164, 259, -11, 1],
+    eyes: [
+      [132, 208, 9, 9, -18],
+      [191, 180, 18, 10, -19],
+    ],
+  },
+  {
+    id: 'rival',
+    height: 521,
+    width: 480,
+    facing: 1,
+    skin: '#aa6949',
+    mouth: [301, 246, 11, 1.3],
+    eyes: [
+      [283, 158, 20, 7, 8],
+      [348, 176, 12, 8, 13],
+    ],
+  },
+  {
+    id: 'coder',
+    height: 521,
+    width: 480,
+    facing: -1,
+    skin: '#f3b180',
+    mouth: [160, 263, -13, 0.9],
+    eyes: [
+      [123, 212, 9, 12, -14],
+      [188, 188, 21, 12, -15],
+    ],
+  },
+  {
     id: 'driver',
+    height: 477,
     width: 520,
     facing: 1,
     skin: '#eca752',
@@ -90,6 +236,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'li',
+    height: 477,
     width: 440,
     facing: -1,
     skin: '#fac77c',
@@ -101,6 +248,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'wang',
+    height: 529,
     width: 484,
     facing: 1,
     skin: '#f6b96c',
@@ -112,6 +260,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'boss',
+    height: 529,
     width: 476,
     facing: -1,
     skin: '#f4b465',
@@ -123,6 +272,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'ming',
+    height: 509,
     width: 480,
     facing: 1,
     skin: '#fab771',
@@ -134,6 +284,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'waiter',
+    height: 509,
     width: 480,
     facing: -1,
     skin: '#fbbc7b',
@@ -145,6 +296,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'hong',
+    height: 469,
     width: 480,
     facing: 1,
     skin: '#fbce8f',
@@ -156,6 +308,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'david',
+    height: 469,
     width: 480,
     facing: -1,
     skin: '#e3a154',
@@ -167,6 +320,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'mary',
+    height: 482,
     width: 480,
     facing: 1,
     skin: '#fac181',
@@ -178,6 +332,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'zhang',
+    height: 482,
     width: 480,
     facing: -1,
     skin: '#fabc79',
@@ -189,6 +344,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'lin',
+    height: 510,
     width: 506,
     facing: 1,
     skin: '#f7be78',
@@ -200,6 +356,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'mum',
+    height: 510,
     width: 454,
     facing: -1,
     skin: '#f9c98a',
@@ -211,6 +368,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'anna',
+    height: 505,
     width: 480,
     facing: 1,
     skin: '#ffd595',
@@ -222,6 +380,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'auntie',
+    height: 505,
     width: 480,
     facing: -1,
     skin: '#ffd595',
@@ -233,6 +392,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'doctor',
+    height: 535,
     width: 480,
     facing: 1,
     skin: '#ffc87f',
@@ -244,6 +404,7 @@ const portraits: Portrait[] = [
   },
   {
     id: 'clerk',
+    height: 535,
     width: 480,
     facing: -1,
     skin: '#ffcf91',

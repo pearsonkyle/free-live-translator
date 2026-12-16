@@ -1,3 +1,5 @@
+import { VoicePair } from './VoicePair';
+import { glosses } from './gloss';
 import type { JSX } from 'react';
 import { Link } from 'react-router';
 import { clock } from '../../lib/clock';
@@ -5,6 +7,7 @@ import { useSettings } from '../../app/settings';
 import { segment } from '../../engines/dictionary/segment';
 import type { WordEntry } from '../../engines/dictionary/types';
 import { useWordsMessages } from './messages';
+import { wordIllustration } from './art';
 import { Picture } from './Picture';
 import { SoundBySound } from './SoundBySound';
 import {
@@ -30,21 +33,6 @@ export interface WordRequest {
   /** Where it was met: "reader", "translator", "dictionary", "clip:<id>". */
   source: string;
   time?: number | undefined;
-}
-
-function SpeakerGlyph(): JSX.Element {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M4 9h4l5-4v14l-5-4H4z M16 8.5a5 5 0 0 1 0 7 M18.5 6a8.5 8.5 0 0 1 0 12"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
 }
 
 /** Tone-coloured syllables: "gōng zuò". */
@@ -101,6 +89,7 @@ export function WordDetails({
   const key = main?.simplified ?? request.word;
   const savedRow = saved?.get(key);
   const isWordSaved = isSaved(savedRow);
+  const illustration = wordIllustration(key);
   const pictureCode = pictures?.words[key];
   const shapes = pictureCode === undefined ? undefined : pictures?.shapes[pictureCode];
   const wantCantonese = settings.track !== 'mandarin';
@@ -134,7 +123,7 @@ export function WordDetails({
         ? main.jyutping
         : displayPinyin(main.pinyin)
       : '',
-    gloss: main ? main.definitions.slice(0, 3).join('; ') : '',
+    gloss: main ? glosses(main.definitions).slice(0, 3).join('; ') : '',
     lang: settings.track === 'cantonese' ? 'zh-HK' : 'zh-Hans',
     sentence: request.sentence,
     translation: request.translation,
@@ -180,12 +169,11 @@ export function WordDetails({
       : undefined;
     return {
       reading: syllable ? displayPinyin(syllable) : (info?.pinyin[0] ?? ''),
-      meaning: single?.definitions[0] ?? info?.definition.split(/[;,]/)[0] ?? '',
+      meaning: glosses(single?.definitions ?? [])[0] ?? info?.definition.split(/[;,]/)[0] ?? '',
     };
   };
 
   const canMandarin = voice.canSpeak('mandarin', written, main?.pinyin);
-  const canCantonese = voice.canSpeak('cantonese');
 
   return (
     <div className="word-details stack">
@@ -227,29 +215,18 @@ export function WordDetails({
         </div>
       )}
 
+      <VoicePair text={key} reading={main?.pinyin} />
+      {wantCantonese && <VoicePair text={written} language="cantonese" />}
       <div className="row tight wrap">
-        <button
-          type="button"
-          className="btn"
-          disabled={!canMandarin}
-          onClick={() => {
-            voice.speak(written, 'mandarin', 1, undefined, undefined, main?.pinyin);
-          }}
-        >
-          <SpeakerGlyph />
-          {t.listen}
-        </button>
-        {wantCantonese && (
+        {voice.hasRecording(written, main?.pinyin) && (
           <button
             type="button"
             className="btn"
-            disabled={!canCantonese}
             onClick={() => {
-              voice.speak(written, 'cantonese');
+              voice.speak(written, 'mandarin', 1, undefined, undefined, main?.pinyin);
             }}
           >
-            <SpeakerGlyph />
-            {t.listenCantonese}
+            {t.recording}
           </button>
         )}
         <button
@@ -281,22 +258,45 @@ export function WordDetails({
       )}
 
       <div className="word-body">
-        {shapes && (
+        {illustration ? (
           <div className="word-picture">
-            <Picture shapes={shapes} label={main?.definitions[0] ?? written} size={88} />
+            <img
+              width="104"
+              height="104"
+              className="picture word-art"
+              src={illustration}
+              alt={glosses(main?.definitions ?? [])[0] ?? written}
+            />
           </div>
+        ) : (
+          shapes && (
+            <div className="word-picture">
+              <Picture shapes={shapes} label={main?.definitions[0] ?? written} size={88} />
+            </div>
+          )
         )}
         <div className="stack tight word-meanings">
           {entries.length === 0 && <p className="muted">{t.notInDictionary}</p>}
+          {entries.some((e) => e.definitions.some((d) => /\(loanword\)/i.test(d))) && (
+            <details className="small muted">
+              <summary>Word origin · 词源</summary>
+              <p>
+                A loanword is borrowed from another language. For example, 咖啡 follows the sound of
+                “coffee”.
+              </p>
+            </details>
+          )}
           {entries.map((entry, i) => (
             <div key={`${entry.pinyin}-${String(i)}`} className="stack tight">
               {(entries.length > 1 || i > 0) && (
                 <span className="pinyin">{displayPinyin(entry.pinyin)}</span>
               )}
               <ol className="meanings">
-                {entry.definitions.slice(0, i === 0 ? 8 : 4).map((definition) => (
-                  <li key={definition}>{definition}</li>
-                ))}
+                {glosses(entry.definitions)
+                  .slice(0, i === 0 ? 8 : 4)
+                  .map((definition) => (
+                    <li key={definition}>{definition}</li>
+                  ))}
               </ol>
             </div>
           ))}

@@ -25,7 +25,6 @@ import './flat.css';
 const X: Record<Spot, number> = { left: 78, middle: 180, right: 282 };
 /** How far the camera leans in on the speaker. */
 const PUSH = 1.06;
-const CAMERA_MS = 320;
 
 /** What changes while a line plays. */
 export interface SceneLive {
@@ -57,27 +56,13 @@ const cameraOn = (x: number): string => {
 /** Leans in on whoever is speaking when a line starts; stays put while paused. */
 function useCamera(focus: number | null, playing: boolean, still: boolean) {
   const ref = useRef<SVGGElement | null>(null);
-  const shown = useRef('none');
+
   useEffect(() => {
     const camera = ref.current;
-    if (!camera || still || !playing || focus === null) {
-      return;
-    }
-    const next = cameraOn(focus);
-    if (next === shown.current) {
-      return;
-    }
-    const from = shown.current;
-    shown.current = next;
-    if (typeof camera.animate !== 'function') {
-      camera.style.transform = next;
-      return;
-    }
-    camera.animate([{ transform: from }, { transform: next }], {
-      duration: CAMERA_MS,
-      easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
-      fill: 'forwards',
-    });
+    if (!camera) return;
+    // CSS interpolates from the actual pose if a line is skipped mid-pan.
+    if (still) camera.style.transform = 'none';
+    else if (playing && focus !== null) camera.style.transform = cameraOn(focus);
   }, [focus, playing, still]);
   return ref;
 }
@@ -168,7 +153,7 @@ export function SceneArt({
     drawn === 'retro' &&
     ((scene === 'cafe' && speakers.some((s) => s.id === 'waiter')) ||
       (scene === 'classroom' && speakers.some((s) => s.id === 'teacher')) ||
-      scene === 'metro')
+      (scene === 'metro' && speakers.some((s) => s.id === 'mark')))
       ? scene
       : null;
 

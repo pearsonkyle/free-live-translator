@@ -103,7 +103,7 @@ function fakeModels() {
       api: add('tts', 'api.js', 10_000),
       wasm: add('tts', 'runtime.wasm', 150_000),
     },
-    voices: [voice('zh-huayan'), voice('yue-xiaomai'), voice('en-lessac')],
+    voices: [voice('zh-huayan'), voice('zh-cast'), voice('yue-xiaomai'), voice('en-lessac')],
   };
   files.set('sherpa/manifest.json', Buffer.from(JSON.stringify(speech)));
   files.set('mt/manifest.json', Buffer.from(JSON.stringify(translation)));
@@ -248,6 +248,28 @@ try {
     );
   }, pictures);
   console.log('Offline scene layers decoded:', pictures.length);
+  log.at('paused clinic scene');
+  await page.goto(BASE + 'clips/doctor');
+  await page.getByRole('button', { name: 'Play', exact: true }).first().click();
+  await page.waitForFunction(() => window.__played[0] > 0);
+  await page.getByRole('button', { name: 'Pause', exact: true }).first().click();
+  const caption = page.locator('.scene-caption');
+  await caption.waitFor({ state: 'visible' });
+  if (
+    !(await caption.locator('.cap-char').count()) ||
+    (await page.locator('.scene-art.playing').count())
+  ) {
+    throw new Error('A paused scene needs a still picture and a visible caption');
+  }
+  log.at('painted vocabulary');
+  await page.goto(BASE + 'dictionary/' + encodeURIComponent('咖啡'));
+  await page
+    .locator('.word-picture img')
+    .first()
+    .evaluate((img) => img.decode());
+  await page.getByRole('button', { name: 'Female', exact: true }).first().waitFor();
+  await page.getByRole('button', { name: 'Male', exact: true }).first().waitFor();
+
   log.at('rare word');
   await page.goto(BASE + `dictionary/${encodeURIComponent(RARE_WORD)}`);
   await page.getByRole('heading', { level: 1, name: RARE_WORD }).waitFor({ timeout: 15_000 });

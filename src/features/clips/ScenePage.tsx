@@ -1,6 +1,8 @@
-import { deliveryFor } from './cast';
+import takes from '../../../content/clips/takes.json';
+import { useMessages } from '../../i18n/context';
+import { deliveryFor, englishSpeaker, speakerId } from './cast';
 import { useCallback, useMemo, useState, type JSX } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { useReducedMotion } from '../../app/motion';
 import { useSettings } from '../../app/settings';
 import type { Clip, ClipLine, Speaker } from '../../content/clips';
@@ -12,7 +14,7 @@ import { readingOf, waveLine, type WaveLine, type WaveSyllable } from '../talk/w
 import { useVoice, type SpeechTiming } from '../words/voiceContext';
 import { ClipPlayer } from './ClipPlayer';
 import { chipReading } from './player';
-import { findSceneClip, nextSceneClip } from './clipData';
+import { findSceneClip, nextSceneClip, seriesOf } from './clipData';
 import { useClipMessages } from './messages';
 import type { LinePlayer } from './player';
 import { SceneArt, type SceneLive } from './scene/SceneArt';
@@ -33,31 +35,57 @@ interface Spoken {
   wave: WaveLine;
 }
 
-/** Scene lines are read by the device's voice, one at a time. */
+// Match the exact script so editing a line can never play stale speech.
+const recordings: Record<string, Record<string, string>> = takes;
+
 function useScenePlayer(
   lesson: LessonText,
+  english: boolean,
   onStart: (index: number, text: string, timing: SpeechTiming) => void,
 ): LinePlayer {
   const voice = useVoice();
-  const ready = voice.canSpeak(lesson.voice);
+  const ready = voice.canSpeak(english ? 'en' : lesson.voice);
   const { speak, stop } = voice;
   const play = useCallback<LinePlayer['play']>(
     (line, index, rate, onEnd) => {
-      const text = lesson.display(line.zh);
+      if (english) {
+        const [pace, pitch] = deliveryFor(line.speaker);
+        speak(
+          line.en,
+          'en',
+          rate * pace,
+          onEnd,
+          (timing) => {
+            onStart(index, lesson.display(line.zh), timing);
+          },
+          undefined,
+          pitch,
+          englishSpeaker(line.speaker),
+        );
+        return;
+      }
+      const text =
+        lesson.voice === 'mandarin' && voice.castReady ? line.zh : lesson.display(line.zh);
+      const file =
+        lesson.voice === 'mandarin' && line.speaker
+          ? recordings[line.speaker]?.[line.zh]
+          : undefined;
       const [pace, pitch] = deliveryFor(line.speaker);
       speak(
         text,
         lesson.voice,
-        rate * pace,
+        file ? rate : rate * pace,
         onEnd,
         (timing) => {
           onStart(index, text, timing);
         },
         undefined,
         pitch,
+        speakerId(line.speaker),
+        file ? import.meta.env.BASE_URL + 'scenes/audio/' + file + '.mp3' : undefined,
       );
     },
-    [speak, lesson, onStart],
+    [voice.castReady, speak, lesson, onStart, english],
   );
   return useMemo(() => ({ ready, play, stop }), [ready, play, stop]);
 }
@@ -70,6 +98,8 @@ function SceneStage({
   index,
   line,
   playing,
+  touched,
+  english,
   spoken,
   lesson,
   label,
@@ -80,13 +110,16 @@ function SceneStage({
   index: number;
   line: ClipLine | undefined;
   playing: boolean;
+  touched: boolean;
+  english: boolean;
   spoken: Spoken | null;
   lesson: LessonText;
   label: string;
 }): JSX.Element {
   const settings = useSettings();
   const still = useReducedMotion();
-  const wave = spoken?.index === index ? spoken.wave : null;
+  const started = spoken?.index === index;
+  const wave = playing && started ? spoken.wave : null;
   const moment = useSceneLine(wave, still);
   const text = line ? lesson.display(line.zh) : '';
   const syllables = useMemo<WaveSyllable[]>(
@@ -97,11 +130,11 @@ function SceneStage({
   );
   const beat = line?.beat;
   const beatAt = line ? beatSyllable(line.zh, beat) : -1;
-  const landed = wave !== null && beatAt >= 0 && moment.reached > beatAt;
+  const landed = !english && wave !== null && beatAt >= 0 && moment.reached > beatAt;
   const live: SceneLive = {
     playing,
     mouth: moment.mouth,
-    reading: syllables[moment.syllable]?.reading ?? '',
+    reading: english ? '' : (syllables[moment.syllable]?.reading ?? ''),
     face: line?.face ?? 'neutral',
     gesture: landed && !moment.done ? (beat?.gesture ?? null) : null,
     closeUp:
@@ -115,7 +148,7 @@ function SceneStage({
         : null,
   };
   return (
-    <div className={playing ? 'scene-stage is-speaking' : 'scene-stage'}>
+    <div className="scene-stage">
       <SceneArt
         scene={scene}
         speakers={speakers}
@@ -124,13 +157,13 @@ function SceneStage({
         live={live}
         still={still}
       />
-      {line && (
+      {line && touched && (
         <SceneCaption
           key={`${clip.id}:${String(index)}`}
           text={text}
           syllables={syllables}
-          reached={wave ? moment.reached : 0}
-          current={wave ? moment.syllable : -1}
+          reached={playing && !english ? moment.reached : syllables.length}
+          current={wave && !english ? moment.syllable : -1}
           toneColours={settings.toneColours}
           readings={settings.romanisation === 'always'}
           lang={lesson.markup}
@@ -155,10 +188,15 @@ function SceneClip({ clip }: { clip: Clip }): JSX.Element {
     },
     [lesson],
   );
-  const player = useScenePlayer(lesson, onStart);
+  const [params, setParams] = useSearchParams();
+  const languages = useMessages().voiceLanguages;
+  const hasEnglish = useVoice().canSpeak('en');
+  const english = hasEnglish && params.get('audio') === 'en';
+  const player = useScenePlayer(lesson, english, onStart);
   const source = clip.source;
   const speakers = source.kind === 'scene' ? source.speakers : [];
   const following = nextSceneClip(clip.id);
+  const collection = seriesOf(clip.id);
   const name = (line: ClipLine): string | null => {
     const speaker = speakerOf(speakers, line);
     return speaker ? `${lesson.display(speaker.zh)} · ${speaker.name}` : null;
@@ -181,11 +219,45 @@ function SceneClip({ clip }: { clip: Clip }): JSX.Element {
           {t.allClips}
         </Link>
       </PageHeader>
+      <div className="row wrap">
+        {hasEnglish && (
+          <label className="row tight small">
+            {t.audio}
+            <select
+              className="btn small-btn"
+              value={english ? 'en' : lesson.voice}
+              onChange={(event) => {
+                const next = new URLSearchParams(params);
+                if (event.target.value === 'en') next.set('audio', 'en');
+                else next.delete('audio');
+                setSpoken(null);
+                setParams(next, { replace: true });
+              }}
+            >
+              <option value={lesson.voice}>{languages[lesson.voice]}</option>
+              <option value="en">{languages.en}</option>
+            </select>
+          </label>
+        )}
+        {collection && (
+          <Link
+            className="series-number"
+            to={
+              '/clips?series=' +
+              collection.id +
+              '&language=' +
+              (clip.lang === 'zh-HK' ? 'cantonese' : 'mandarin')
+            }
+          >
+            {collection.name} · {collection.zh} / {clip.id.split('-')[1]} →
+          </Link>
+        )}
+      </div>
       <ClipPlayer
         clip={clip}
         player={player}
         speakerName={name}
-        stage={({ index, line, playing }) =>
+        stage={({ index, line, playing, touched }) =>
           source.kind === 'scene' ? (
             <SceneStage
               clip={clip}
@@ -194,6 +266,8 @@ function SceneClip({ clip }: { clip: Clip }): JSX.Element {
               index={index}
               line={line}
               playing={playing}
+              touched={touched}
+              english={english}
               spoken={spoken}
               lesson={lesson}
               label={t.scene(clip.title, line ? (speakerOf(speakers, line)?.name ?? null) : null)}
@@ -201,7 +275,11 @@ function SceneClip({ clip }: { clip: Clip }): JSX.Element {
           ) : null
         }
         note={player.ready ? null : <p className="muted small">{t.noVoice}</p>}
-        next={following ? { to: `/clips/${following.id}`, title: following.title } : null}
+        next={
+          following
+            ? { to: `/clips/${following.id}${english ? '?audio=en' : ''}`, title: following.title }
+            : null
+        }
       />
       <section className="stack tight">
         <h2 className="section-title">{messages.list.cast}</h2>

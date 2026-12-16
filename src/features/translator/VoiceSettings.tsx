@@ -13,7 +13,12 @@ function megabytes(bytes: number): string {
 function VoiceRow({ entry, speech }: { entry: VoiceEntry; speech: SpeechOutput }): JSX.Element {
   const t = useMessages();
   const { voice, bytes, status } = entry;
-  const kind = t.voiceKind(t.voiceLanguages[voice.language], t.voiceGenders[voice.gender]);
+  const kind = t.voiceKind(
+    t.voiceLanguages[voice.language],
+    voice.id === 'zh-cast'
+      ? [t.voiceGenders.female, t.voiceGenders.male].join(' / ')
+      : t.voiceGenders[voice.gender],
+  );
   const state =
     status.state === 'downloading'
       ? status.total > 0

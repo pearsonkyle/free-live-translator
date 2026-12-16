@@ -26,10 +26,17 @@ const MAX_GAIN = 4;
 /** A copy of the clip scaled so its loudest sample is near TARGET_PEAK, never louder. */
 export function normalise(samples: Float32Array): Float32Array<ArrayBuffer> {
   let peak = 0;
+  let energy = 0;
   for (const value of samples) {
+    energy += value * value;
     peak = Math.max(peak, Math.abs(value));
   }
-  const gain = peak === 0 ? 1 : Math.max(1, Math.min(MAX_GAIN, TARGET_PEAK / peak));
+  // Avoid a jump in loudness when two speakers have very different crest factors.
+  const peakGain = peak === 0 ? 1 : Math.max(1, Math.min(MAX_GAIN, TARGET_PEAK / peak));
+  const gain =
+    samples.length >= 800 && energy > 0
+      ? Math.min(peakGain, 0.135 / Math.sqrt(energy / samples.length), TARGET_PEAK / peak)
+      : peakGain;
   const out = new Float32Array(samples.length);
   for (let i = 0; i < samples.length; i++) {
     out[i] = (samples[i] ?? 0) * gain;

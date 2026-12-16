@@ -32,6 +32,21 @@ function espeakFiles(dict, langDir) {
  */
 export const VOICES = [
   {
+    id: 'zh-cast',
+    url: `${RELEASES}/tts-models/vits-icefall-zh-aishell3.tar.bz2`,
+    sha256: 'ab468db3a3308cdd861495e0db2f25d79418a0c00639f74944c7cdf5dd8c6ec1',
+    keep: (path) =>
+      [
+        'model.onnx',
+        'tokens.txt',
+        'lexicon.txt',
+        'number.fst',
+        'date.fst',
+        'phone.fst',
+        'new_heteronym.fst',
+      ].includes(path),
+  },
+  {
     id: 'en-lessac',
     url: `${RELEASES}/tts-models/vits-piper-en_US-lessac-medium-int8.tar.bz2`,
     sha256: 'f1c6d0295cf16087b05f80fdca5b44daca5cd78e2c425d419a42ba34929805f9',

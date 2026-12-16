@@ -5,14 +5,15 @@ import type { SpokenLanguage } from '../../tts/voices';
  * (localService) are used: a network voice would send the text elsewhere.
  */
 
-const PATTERNS: Record<Exclude<SpokenLanguage, 'en'>, RegExp[]> = {
+const PATTERNS: Record<SpokenLanguage, RegExp[]> = {
+  en: [/^en(?:[-_]|$)/i],
   mandarin: [/^(zh[-_](CN|SG|Hans)|cmn)/i, /^zh$/i, /^zh[-_]TW/i],
   cantonese: [/^(zh[-_]HK|yue)/i],
 };
 
 export function pickSystemVoice(
   voices: readonly SpeechSynthesisVoice[],
-  language: Exclude<SpokenLanguage, 'en'>,
+  language: SpokenLanguage,
 ): SpeechSynthesisVoice | null {
   const local = voices.filter((voice) => voice.localService);
   for (const pattern of PATTERNS[language]) {

@@ -162,6 +162,12 @@ describe('the For you page', () => {
     useSettings.getState().update({ track: 'cantonese' });
     renderApp('/feed');
     const watch = await screen.findAllByRole('link', { name: 'Watch' });
-    expect(watch.every((link) => link.getAttribute('href') === '/clips/dimsum')).toBe(true);
+    expect(
+      watch.every((link) =>
+        ['/clips/dimsum', '/clips/river-hk', '/clips/orbit-hk', '/clips/echo-hk'].includes(
+          link.getAttribute('href') ?? '',
+        ),
+      ),
+    ).toBe(true);
   });
 });

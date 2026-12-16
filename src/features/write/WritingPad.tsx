@@ -6,6 +6,7 @@ import {
   type Verdict,
   type WritingScore,
 } from '../../engines/writing/score';
+import { ScoreView } from './ScoreView';
 import { DrawSurface, InkStroke } from './DrawSurface';
 import { useWriteMessages } from './messages';
 import {
@@ -192,7 +193,11 @@ export function WritingPad({
             ) : null,
           )}
       </DrawSurface>
-      <p className="muted small pad-status" role="status">
+      {result && !onResult && <ScoreView score={result} />}
+      <p
+        className={result && !onResult ? 'visually-hidden' : 'muted small pad-status'}
+        role="status"
+      >
         {status}
       </p>
       <div className="row tight wrap">

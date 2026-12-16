@@ -37,7 +37,7 @@ or “download”. The **For you** feed lives here too.
 - **Speak.** Practise tones and see your pitch as a line. Have short
   conversations (32 role-plays) by speaking or typing.
 - **Write.** Draw characters with your finger and get a score.
-- **Watch and read.** 21 illustrated conversations, graded stories, a dictionary and
+- **Watch and read.** 66 illustrated conversations, graded stories, a dictionary and
   a reader for any Chinese text. You can study your own videos too.
 - **For you.** A feed of scenes, words and quick quizzes. Nothing plays by itself.
 - **Translate.** Choose Mandarin or Cantonese for English replies. Speak
@@ -77,10 +77,29 @@ speaker. Choose a name under **Meet the cast** to see that character’s
 other appearances. Replay one line, slow it down, or hide the translation
 and try to say the line yourself.
 
-All 21 conversations use locally generated retro anime artwork. The app
-reuses portraits, painted settings and each speaker’s pitch and pace.
-Mouth shapes follow syllable timing. Reduced motion keeps the scene still.
-Change the look in **Me → Settings → Scene style**.
+Choose a series on the shelf. Each has 14 Mandarin chapters and a Cantonese
+bonus scene. With the original 21 conversations, there are 62 Mandarin and
+four Cantonese clips. All 66 also have English playback. Install all three
+languages in **Explore → Offline library**, then use **Audio** above the
+picture to change languages on the current line. The [Chinese caption stays visible during English playback](docs/images/english.png).
+
+- **Orbit Pawn 星际当铺** follows a space pirate working at a pawnshop. Ask about prices, negotiate a trade and catch the next ship.
+- **River of Names 小河记事** follows a student who helps ghosts piece together their past. Practise asking who, where and when.
+- **Echo Protocol 回声档案** follows a detective questioning an AI companion about a researcher's murder. Reconstruct a timeline and compare accounts.
+
+<p align="center">
+  <img src="docs/images/orbit-01.png" alt="A space pirate asks about work at an alien pawnshop" width="245">
+  <img src="docs/images/river-01.png" alt="A schoolgirl meets a ghost in a sunlit classroom" width="245">
+  <img src="docs/images/echo-01.png" alt="Detective An interviews Unit Seven" width="245">
+</p>
+
+Pausing leaves the current caption below the picture. Each of the 30 characters
+has a Mandarin voice profile. Five roles also have [locally generated dialogue](docs/tts.md)
+for every Mandarin appearance. [See the paused clinic scene on a phone](docs/images/paused-390.png).
+
+The browser draws the animation over local illustrations. The characters
+blink, shape vowels and turn their heads while their shoulders stay in place.
+Reduced motion keeps the scene still. Change the look in **Me → Settings → Scene style**.
 
 <p align="center">
   <img src="docs/images/clips-family.png" alt="A three-person family scene" width="245">
@@ -88,15 +107,35 @@ Change the look in **Me → Settings → Scene style**.
   <img src="docs/images/clips-canyou.png" alt="Mark and Teacher Wang in class" width="245">
 </p>
 
-[View all 21 scenes together](docs/images/cast.webp) · [Desktop pronunciation practice](docs/images/pinyin-practice.png)
+[Browse all 66 scenes](docs/images/series.webp) · [Desktop pronunciation practice](docs/images/pinyin-practice.png)
+
+## Listen, write and check
+
+Look up **咖啡** and compare **Female** and **Male** after the Mandarin voices
+are saved. Choose **Recording** for the course pronunciation when available.
+Synthetic voices can flatten individual tones or choose a different reading for
+a character in isolation. Cantonese uses one speaker with a simulated lower
+option. The same fallback is available while the Mandarin cast downloads.
+
+Open a character and tap **Clear & practise** beside **Play strokes**.
+Use a finger, mouse or pressure-sensitive pen, then tap **Check** to see
+shape, order, direction, placement and overlap. Try **Write it again** to retry.
+
+<p align="center">
+  <img src="docs/images/pair.png" alt="Coffee with a painted word card and two Mandarin voices" width="245">
+  <img src="docs/images/brush.png" alt="Writing ten with a tapered brush on a phone" width="245">
+  <img src="docs/images/grade.png" alt="A practice score with stroke feedback" width="245">
+</p>
+
+[Browse the 36 painted vocabulary illustrations](docs/images/vocabulary.webp) · [See the desktop clip player](docs/images/wide.png)
 
 ## Your data stays with you
 
 - Everything runs on your phone or computer. Your voice, your text and your
   progress stay there.
-- The default offline download is about 630 MB. In Explore → Offline library, choose
+- The default offline download is about 660 MB. In Explore → Offline library, choose
   **Install all three languages** to include all three
-  voices (allow about 800 MB total). Wait for the items to show Saved before
+  voices (allow about 880 MB total). Wait for the items to show Saved before
   disconnecting. Browser storage can be cleared or evicted.
 - No notifications, no streak guilt, no leaderboards.
 - The app only loads files from its own site. Three things can reach other
@@ -160,7 +199,8 @@ This app is built on open models and open data.
   [OpenCC](https://github.com/BYVoid/OpenCC) (Hong Kong characters) and Piper
   and VITS voices from
   [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
-  (reading aloud, see [docs/tts.md](docs/tts.md)). The word recordings were made
+  (reading aloud, see [docs/tts.md](docs/tts.md)). The 86 prerecorded scene lines were made
+  locally with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS). The word recordings were made
   on a computer with the Matcha Baker voice from sherpa-onnx (Apache-2.0; its
   training data is for non-commercial use, see
   [docs/learning/word-sounds.md](docs/learning/word-sounds.md)), and the few

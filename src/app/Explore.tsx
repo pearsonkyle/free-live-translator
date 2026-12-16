@@ -5,6 +5,29 @@ import { useShellMessages } from './shellMessages';
 import { PageHeader } from '../design/controls';
 import { ChevronIcon } from '../design/navIcons';
 
+const chinese: Record<string, string> = {
+  '/clips': '动画短片',
+  '/feed': '为你推荐',
+  '/tones?sounds': '拼音发音',
+  '/tones': '声调练习',
+  '/talk': '情景对话',
+  '/speak': '跟读',
+  '/dictionary': '词典',
+  '/read': '阅读器',
+  '/practice/lookalikes': '形近字',
+  '/learn': '课程与故事',
+  '/learn/placement': '水平测试',
+  '/plan': '学习计划',
+  '/review': '复习',
+  '/notes': '笔记',
+  '/me/offline': '离线资源',
+  '/me/settings': '设置',
+  '/me/habits': '学习习惯',
+  '/me/transfer': '备份与恢复',
+  '/me/ai': '智能助手',
+  '/me/achievements': '成就',
+  '/about': '关于',
+};
 export default function Explore(): JSX.Element {
   const locale = useLocale();
   const { me, nav } = useShellMessages();
@@ -70,7 +93,11 @@ export default function Explore(): JSX.Element {
     .map(([title, items]) => ({
       title,
       items: items.filter(([path, name, keywords]) =>
-        terms.every((word) => (name + ' ' + keywords + ' ' + path).toLowerCase().includes(word)),
+        terms.every((word) =>
+          (name + ' ' + (chinese[path] ?? '') + ' ' + keywords + ' ' + path)
+            .toLowerCase()
+            .includes(word),
+        ),
       ),
     }))
     .filter((g) => g.items.length);
@@ -115,7 +142,14 @@ export default function Explore(): JSX.Element {
                 {to === '/clips' && (
                   <img alt="" src={import.meta.env.BASE_URL + 'scenes/thumbnail.webp'} />
                 )}
-                <span>{name}</span>
+                <span>
+                  {name}
+                  {locale === 'en' && (
+                    <small lang="zh-Hans" aria-hidden="true" className="topic-hanzi">
+                      {chinese[to]}
+                    </small>
+                  )}
+                </span>
                 <ChevronIcon />
               </Link>
             ))}

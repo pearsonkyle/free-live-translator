@@ -15,7 +15,7 @@ export type TtsRequest =
   | { type: 'download'; baseUrl: string; voiceId: string }
   /** Downloads if needed, then loads the voice; one voice per worker. */
   | { type: 'load'; baseUrl: string; voiceId: string }
-  | { type: 'speak'; id: number; text: string; speed: number };
+  | { type: 'speak'; id: number; text: string; speed: number; sid?: number };
 
 /** Messages from a speech output worker to the page. */
 export type TtsResponse =
@@ -48,7 +48,8 @@ export function parseTtsRequest(msg: unknown): TtsRequest | null {
     return isSafeBaseUrl(baseUrl) && isVoiceId(voiceId) ? { type, baseUrl, voiceId } : null;
   }
   if (type === 'speak') {
-    const { id, text, speed } = msg;
+    const { id, text, speed, sid } = msg;
+    if (sid !== undefined && (!isId(sid) || sid >= 174)) return null;
     if (
       !isId(id) ||
       typeof text !== 'string' ||
@@ -59,7 +60,7 @@ export function parseTtsRequest(msg: unknown): TtsRequest | null {
     ) {
       return null;
     }
-    return { type, id, text, speed };
+    return { type, id, text, speed, ...(sid === undefined ? {} : { sid }) };
   }
   return null;
 }

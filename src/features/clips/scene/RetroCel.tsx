@@ -1,9 +1,9 @@
 import type { Speaker, SceneId } from '../../../content/clips';
-import type { JSX } from 'react';
+import { useId, type JSX } from 'react';
 import type { SceneLive } from './SceneArt';
 import { HEIGHT, WIDTH } from './geometry';
 
-import { actors, cast, type Actor } from './portraits';
+import { actors, cast, type Portrait, type Actor } from './portraits';
 function Lips({ actor, live }: { actor: Actor; live: SceneLive | undefined }): JSX.Element {
   const [x, y, angle, scale] = actor.mouth;
   const vowel = live?.reading?.normalize('NFD').replace(/\p{M}/gu, '') ?? '';
@@ -110,6 +110,146 @@ export function RetroCel({
   );
 }
 
+const settings: Record<string, readonly SceneId[]> = {
+  orbit: ['shop', 'street', 'taxi', 'metro'],
+  river: ['classroom', 'park', 'street', 'home'],
+  echo: ['office', 'clinic', 'street', 'park'],
+};
+function worldFor(id: string) {
+  if (['rover', 'merchant', 'captain', 'princess'].includes(id)) return 'orbit';
+  if (['willow', 'scholar', 'gardener', 'child'].includes(id)) return 'river';
+  if (['signal', 'android', 'rival', 'coder'].includes(id)) return 'echo';
+  return '';
+}
+
+/** A separate neck pivot keeps the shoulders seated. Overlap at the collar
+ * prevents a gap during the anticipation and settling frames. */
+function Rig({
+  actor,
+  live,
+  active,
+}: {
+  actor: Portrait;
+  live: SceneLive | undefined;
+  active: boolean;
+}): JSX.Element {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const [mx, my] = actor.mouth;
+  const image = (
+    <image
+      href={import.meta.env.BASE_URL + 'scenes/' + actor.id + '.webp'}
+      width={actor.width}
+      height={actor.height}
+    />
+  );
+  const moving = live?.playing === true;
+  const joint = my + 76;
+  return (
+    <g transform={`translate(${String(-mx)} ${String(-my)})`}>
+      {moving && (
+        <>
+          <defs>
+            <clipPath id={'jaw' + uid}>
+              <rect width={actor.width} height={joint + 6} />
+            </clipPath>
+            <clipPath id={'coat' + uid}>
+              <rect y={joint - 6} width={actor.width} height={actor.height} />
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#coat${uid})`}>{image}</g>
+        </>
+      )}
+      <g
+        className="neck"
+        style={{ transformOrigin: `${String(mx - actor.facing * 56)}px ${String(joint)}px` }}
+        data-face={active ? live?.face : undefined}
+        data-gesture={active ? live?.gesture : undefined}
+      >
+        <g clipPath={moving ? `url(#jaw${uid})` : undefined}>{image}</g>
+        {actor.id === 'li' && (
+          <path d="M234 198l26 -19" stroke="#b62b36" strokeWidth="10" strokeLinecap="round" />
+        )}
+        {actor.id === 'android' && (
+          <path
+            className="circuit"
+            d="M199 300l4 -16 17 -17 -5 -42 20 -20"
+            fill="none"
+            stroke="#72ffff"
+            strokeWidth="3"
+          />
+        )}
+        <Lids actor={actor} />
+        <Lips actor={actor} live={active ? live : undefined} />
+        {moving && active && live.face === 'surprised' && (
+          <path
+            className="reaction"
+            d="M230 45l-7 -22m20 20 3 -25m12 31 12 -20"
+            fill="none"
+            stroke="#ffbd40"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+        )}
+      </g>
+    </g>
+  );
+}
+function Atmosphere({ world, setting }: { world: string; setting: string }): JSX.Element {
+  return (
+    <g aria-hidden="true">
+      {world === 'orbit' && setting !== 'orbit0' && (
+        <g className="sky-traffic">
+          <path d="M0 0l-16 -3 5 3 -6 2Z" fill="#302d40" />
+          <path d="M-13 0h-14" stroke="#ffd69c" strokeWidth="1.2" />
+        </g>
+      )}
+      {setting === 'echo1' && (
+        <g className="server-scan">
+          <path d="M0 0H360" stroke="#68feff" strokeWidth="1" />
+          <path d="M0 -3H360" stroke="#68feff" strokeWidth="6" opacity=".22" />
+        </g>
+      )}
+      {setting !== 'echo1' &&
+        Array.from({ length: 12 }, (_, i) => (
+          <g
+            key={i}
+            transform={`translate(${String((i * 83 + 17) % 360)} ${String((i * 61 + 13) % 200)})`}
+          >
+            {world === 'river' && (setting === 'river0' || setting === 'river3') ? (
+              <circle
+                r="1.3"
+                fill="#fff7cb"
+                className="sun-dust"
+                style={{ animationDelay: String(-i * 0.91) + 's' }}
+              />
+            ) : world === 'river' ? (
+              <path
+                className="petal"
+                style={{ animationDelay: String(-i * 0.71) + 's' }}
+                fill="#ffe1d2"
+                d="M0 0Q3 -6 7 -1Q5 3 0 0"
+              />
+            ) : world === 'orbit' ? (
+              <path
+                className="glint"
+                style={{ animationDelay: String(-i * 0.32) + 's' }}
+                fill="#ffde92"
+                d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z"
+              />
+            ) : (
+              <path
+                className="rainfall"
+                style={{ animationDelay: String(-i * 0.18) + 's' }}
+                stroke="#9ad9ff"
+                strokeWidth=".8"
+                d="M0 0l-3 14"
+              />
+            )}
+          </g>
+        ))}
+    </g>
+  );
+}
 export function Ensemble({
   scene,
   speakers,
@@ -122,8 +262,14 @@ export function Ensemble({
   live: SceneLive | undefined;
 }): JSX.Element {
   const trio = speakers.length === 3;
-  const setting =
-    scene === 'home' ? 'family' : scene === 'park' && speakers[0]?.id === 'mary' ? 'rain' : scene;
+  const world = worldFor(speakers[0]?.id ?? '');
+  const setting = world
+    ? world + String(settings[world]?.indexOf(scene) ?? 0)
+    : scene === 'home'
+      ? 'family'
+      : scene === 'park' && speakers[0]?.id === 'mary'
+        ? 'rain'
+        : scene;
   const path = import.meta.env.BASE_URL + 'scenes/';
   return (
     <g className="ensemble">
@@ -134,36 +280,29 @@ export function Ensemble({
         href={path + 'set-' + setting + '.webp'}
       />
       <rect width={WIDTH} height={HEIGHT} fill="#ffedca" opacity=".11" />
+      {live?.playing && (world || setting === 'rain') && (
+        <Atmosphere world={world} setting={setting} />
+      )}
       {speakers.map(({ id, spot }) => {
         const actor = cast.get(id);
         if (!actor) return null;
         const active = speaking === id;
-        const [mx, my] = actor.mouth;
+
         const facing = spot === 'right' ? -1 : spot === 'left' ? 1 : actor.facing;
-        const scale = trio ? (spot === 'middle' ? 0.32 : 0.36) : 0.445;
+        const scale = trio ? (spot === 'middle' ? 0.39 : 0.37) : 0.436;
         const x = spot === 'middle' ? 180 : spot === 'left' ? (trio ? 70 : 104) : trio ? 290 : 256;
-        const y = spot === 'middle' ? 104 : 126;
+        // Keep the painted hem below the frame, even for shorter portraits.
+        const y = Math.max(
+          spot === 'middle' ? 113 : 126,
+          HEIGHT + 3 - (actor.height - actor.mouth[1]) * scale,
+        );
         return (
           <g
             key={id}
             className={active ? 'cel-actor talking' : 'cel-actor'}
             transform={`translate(${String(x)} ${String(y)}) scale(${String(scale * facing * actor.facing)} ${String(scale)})`}
           >
-            <g className="portrait-motion" data-gesture={active ? live?.gesture : undefined}>
-              <g transform={`translate(${String(-mx)} ${String(-my)})`}>
-                <image href={path + id + '.webp'} width={actor.width} height="640" />
-                {id === 'li' && (
-                  <path
-                    d="M234 198l26 -19"
-                    stroke="#b62b36"
-                    strokeWidth="10"
-                    strokeLinecap="round"
-                  />
-                )}
-                <Lids actor={actor} />
-                <Lips actor={actor} live={active ? live : undefined} />
-              </g>
-            </g>
+            <Rig actor={actor} live={live} active={active} />
           </g>
         );
       })}

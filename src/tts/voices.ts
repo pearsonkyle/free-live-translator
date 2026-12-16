@@ -44,6 +44,19 @@ export const VOICES: readonly Voice[] = [
     realTimeFactor: 0.35,
   },
   {
+    id: 'zh-cast',
+    language: 'mandarin',
+    gender: 'male',
+    name: 'AISHELL-3',
+    vits: {
+      model: 'model.onnx',
+      tokens: 'tokens.txt',
+      lexicon: 'lexicon.txt',
+      ruleFsts: 'number.fst,date.fst,phone.fst,new_heteronym.fst',
+    },
+    realTimeFactor: 0.4,
+  },
+  {
     id: 'yue-xiaomai',
     language: 'cantonese',
     gender: 'female',

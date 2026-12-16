@@ -1415,3 +1415,29 @@ input:focus-visible + .file-button,
     grid-column: 1/-1;
   }
 }
+.topic-hanzi {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--c-soft);
+  letter-spacing: 0.03em;
+}
+
+img.word-art {
+  display: block;
+  border-radius: 16%;
+  object-fit: cover;
+  box-shadow: 0 2px 7px #301b1721;
+  max-width: 100%;
+  height: auto;
+}
+svg.picture {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--c-surface) 86%, #f9bb65),
+    color-mix(in srgb, var(--c-surface) 82%, #65b1a6)
+  );
+  border-radius: 20%;
+  padding: 4px;
+}

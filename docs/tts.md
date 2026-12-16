@@ -9,16 +9,51 @@ WebAssembly build, the same engine and version as speech recognition.
 ## Voices
 
 The offline saver includes Mandarin and adds Cantonese for Cantonese learners.
-The full language install also includes English (Lessac) and Cantonese for
+The full language install also includes English (Lessac and Ryan) and Cantonese for
 all tracks. Individual voices are available in Settings → Voices. The shared
 voice engine is about 11 MB.
 
-| Voice   | Speaks               | Download | Model                                                                                                                                             |
-| ------- | -------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Huayan  | Mandarin, female     | 62 MB    | [Piper zh_CN huayan medium](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-huayan-medium.tar.bz2)            |
-| Xiaomai | Cantonese, female    | 109 MB   | [VITS Cantonese (xiaomaiiwn)](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-cantonese-hf-xiaomaiiwn.tar.bz2)            |
-| Lessac  | English (US), female | 18 MB    | [Piper en_US lessac medium, int8](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium-int8.tar.bz2) |
-| Ryan    | English (US), male   | 18 MB    | [Piper en_US ryan medium, int8](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ryan-medium-int8.tar.bz2)     |
+| Voice     | Speaks                      | Download | Model                                                                                                                                             |
+| --------- | --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Huayan    | Mandarin, female            | 62 MB    | [Piper zh_CN huayan medium](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-huayan-medium.tar.bz2)            |
+| AISHELL-3 | Mandarin, multiple speakers | 31 MB    | [sherpa-onnx voice catalogue](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html)                                               |
+| Xiaomai   | Cantonese, female           | 109 MB   | [VITS Cantonese (xiaomaiiwn)](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-cantonese-hf-xiaomaiiwn.tar.bz2)            |
+| Lessac    | English (US), female        | 18 MB    | [Piper en_US lessac medium, int8](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium-int8.tar.bz2) |
+| Ryan      | English (US), male          | 18 MB    | [Piper en_US ryan medium, int8](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ryan-medium-int8.tar.bz2)     |
+
+### Character voices and pronunciation
+
+The Mandarin pack includes a separate cast model. Each of 30 character IDs
+maps to a different speaker index in [cast.ts](../src/features/clips/cast.ts).
+Cantonese has one voice, so character differences use pitch and pace.
+Both packs run locally. The lower Cantonese comparison is labelled simulated.
+
+The word buttons use Mandarin speakers 6 and 10. In a browser spot check,
+the middle pitch estimates for 咖啡 were about 250 Hz and 140 Hz respectively.
+These are approximate measurements for that word. The 8 kHz model can soften
+consonants, and isolated 妈、麻、马、骂 did not always give distinct tone contours.
+Use **Recording** and the syllable drills for tone work. Pitch and level
+checks do not establish intelligibility or replace native-speaker review.
+
+### Prerecorded scene dialogue
+
+Five characters have complete Mandarin dialogue sets made with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS) on a local Mac. The browser downloads 86 mono MP3 files (24 kHz, about 1.7 MB total) with the app. It does not load Qwen's weights. The [recording index](../content/clips/takes.json) matches the exact speaker and Chinese line. A changed line or a failed decode falls back to browser synthesis. Speed changes preserve pitch.
+
+| Role         | Voice    | Lines | Estimated median pitch |
+| ------------ | -------- | ----- | ---------------------- |
+| Doctor       | Uncle Fu | 6     | 153 Hz                 |
+| Ning         | Vivian   | 26    | 250 Hz                 |
+| Teacher Lin  | Ryan     | 14    | 117 Hz                 |
+| Detective An | Serena   | 26    | 210 Hz                 |
+| Unit Seven   | Aiden    | 14    | 129 Hz                 |
+
+The audio pass checked duration, silences, levels and approximate pitch in voiced frames. The local SenseVoice recognizer transcribed the encoded takes. We compared the resulting Pinyin with the script and rerendered mismatches. All 86 final files passed this text comparison. A recognizer can infer a word from context, so this cannot certify individual tones. Two other trial roles stayed on the browser cast because their generated takes had inconsistent readings.
+
+### English scene playback
+
+The Audio menu appears when a local English voice is available. The full offline install uses Lessac and Ryan for English dialogue with pacing and register changes per role. A device with one English voice can use it for all roles. Switching the audio keeps the current line. English playback leaves the Chinese subtitle unhighlighted because word order and syllable counts can differ.
+
+### Translation playback
 
 - **Which voice reads what.** Chinese for "Translate my English into
   Mandarin" is read by Huayan. Chinese for "Cantonese" is read by Xiaomai if it

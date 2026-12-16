@@ -189,18 +189,18 @@
   font-size: 0.85rem;
 }
 
-.swatch {
+.grade-key {
   width: 14px;
   height: 4px;
   border-radius: 2px;
 }
-.swatch.good {
+.grade-key.good {
   background: var(--c-mastered);
 }
-.swatch.fair {
+.grade-key.fair {
   background: var(--c-due);
 }
-.swatch.poor {
+.grade-key.poor {
   background: repeating-linear-gradient(90deg, var(--c-lapsed) 0 5px, transparent 5px 8px);
 }
 
@@ -211,4 +211,34 @@
 
 .tips li + li {
   margin-top: 4px;
+}
+.brush .ink {
+  stroke-width: 0.009;
+}
+.brush-fill {
+  fill: var(--c-ink);
+}
+.brush-fill.good {
+  fill: var(--c-mastered);
+}
+.brush-fill.fair {
+  fill: var(--c-due);
+}
+.brush-fill.poor {
+  fill: var(--c-lapsed);
+  opacity: 0.7;
+}
+.brush-fill.missed {
+  fill: var(--c-lapsed);
+  animation: ink-fade 1.2s ease-out forwards;
+}
+[data-motion='reduce'] .brush-fill.missed {
+  animation: none;
+}
+.stroke-player .writing-pad {
+  width: 100%;
+  min-width: 0;
+}
+.stroke-player > .row {
+  justify-content: center;
 }

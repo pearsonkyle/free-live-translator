@@ -5,7 +5,7 @@ import { useSettings } from '../../app/settings';
 import type { SceneClip } from '../../content/clips';
 import { PageHeader, Pills } from '../../design/controls';
 import { useLearnProgress, useLessonText } from '../learn/useLearn';
-import { scenesFor } from './clipData';
+import { scenesFor, seriesOf, SERIES } from './clipData';
 import { FileImport, MyMedia } from './media/FileImport';
 import { useClipMessages } from './messages';
 import { clipProgressId } from './player';
@@ -27,6 +27,11 @@ const SceneCard = memo(function SceneCard({
       <Link className="scene-card" to={`/clips/${clip.id}`}>
         <SceneArt scene={clip.scene} speakers={clip.speakers} speaking={null} />
         <span className="scene-card-text">
+          {seriesOf(clip.id) && (
+            <span className="series-number">
+              {seriesOf(clip.id)?.name} · {clip.id.split('-')[1]}
+            </span>
+          )}
           <span className="field-label">
             {clip.title}{' '}
             <span className="hz" lang={lesson.markup}>
@@ -58,13 +63,20 @@ export default function ClipsPage(): JSX.Element {
   const language = params.get('language');
   const selected =
     language === 'both' || language === 'cantonese' || language === 'mandarin' ? language : track;
-  const scenes = scenesFor(selected).filter((clip) =>
-    person
-      ? clip.speakers.some((s) => s.id === person)
-      : [clip.title, clip.zh, ...clip.speakers.flatMap((s) => [s.id, s.name, s.zh])].some((name) =>
-          searchable(name).includes(term),
-        ),
-  );
+  const collection = SERIES.find((s) => s.id === params.get('series'));
+  const scenes = scenesFor(selected)
+    .filter((c) => !collection || collection === seriesOf(c.id))
+    .filter((clip) =>
+      person
+        ? clip.speakers.some((s) => s.id === person)
+        : [
+            clip.title,
+            clip.zh,
+            seriesOf(clip.id)?.name ?? '',
+            seriesOf(clip.id)?.zh ?? '',
+            ...clip.speakers.flatMap((s) => [s.id, s.name, s.zh]),
+          ].some((name) => searchable(name).includes(term)),
+    );
   const change = (key: string, value: string) => {
     const next = new URLSearchParams(params);
     if (key === 'q') next.delete('cast');
@@ -72,7 +84,8 @@ export default function ClipsPage(): JSX.Element {
     else next.delete(key);
     setParams(next, { replace: true });
   };
-  const levels = [...new Set(scenes.map((clip) => clip.level))];
+  const group = (clip: SceneClip) => seriesOf(clip.id)?.name ?? t.level(clip.level);
+  const levels = [...new Set(scenes.map(group))];
 
   return (
     <main className="page clips-page">
@@ -104,13 +117,48 @@ export default function ClipsPage(): JSX.Element {
             change('q', event.target.value);
           }}
         />
+        <div className="story-shelf">
+          {SERIES.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className="series-pick"
+              aria-pressed={collection === s}
+              onClick={() => {
+                change('series', collection === s ? '' : s.id);
+              }}
+            >
+              <img src={import.meta.env.BASE_URL + 'scenes/set-' + s.id + '0.webp'} alt="" />
+              <span>
+                {s.name}
+                <small lang="zh-Hans">{s.zh}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+        {collection && (
+          <div className="row wrap">
+            <strong>
+              {collection.theme} · {scenes.length}
+            </strong>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                change('series', '');
+              }}
+            >
+              {t.scenes} ×
+            </button>
+          </div>
+        )}
         {scenes.length === 0 && <p role="status">{t.empty}</p>}
         {levels.map((level) => (
-          <section key={level} className="stack tight" aria-label={t.level(level)}>
-            {levels.length > 1 && <h3 className="scene-level">{t.level(level)}</h3>}
+          <section key={level} className="stack tight" aria-label={level}>
+            {levels.length > 1 && <h3 className="scene-level">{level}</h3>}
             <ul className="scene-grid">
               {scenes
-                .filter((clip) => clip.level === level)
+                .filter((clip) => group(clip) === level)
                 .map((clip) => (
                   <SceneCard
                     key={clip.id}

@@ -69,6 +69,7 @@ export default defineConfig({
           '**/*-latin-*.woff2',
           'content/manifest.json',
           'scenes/*.webp',
+          'scenes/audio/*.mp3',
           // Keep model metadata available to pages and workers even when the
           // browser reports an online connection with no usable network.
           '{sherpa,mt,tts}/manifest.json',

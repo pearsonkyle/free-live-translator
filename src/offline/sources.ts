@@ -50,7 +50,13 @@ function voiceSource(id: keyof typeof VOICE_IDS): SyncSource {
         return [];
       }
       const { glue, api, wasm } = manifest.runtime;
-      return [glue, api, wasm, ...voice.bundle.parts];
+      const cast =
+        id === 'voice-zh'
+          ? manifest.voices.find((one) => one.id === 'zh-cast')
+          : id === 'voice-en'
+            ? manifest.voices.find((one) => one.id === 'en-ryan')
+            : undefined;
+      return [glue, api, wasm, ...voice.bundle.parts, ...(cast?.bundle.parts ?? [])];
     },
   });
 }

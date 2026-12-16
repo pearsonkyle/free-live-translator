@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState, type JSX } from 'react';
+
+import { WritingPad } from '../write/WritingPad';
+import { charModel, type CharModel } from '../write/model';
+import { useLocale } from '../../i18n/context';
 import { contentStore, type StrokeData } from '../../content/store';
 
 type HanziWriterInstance = import('hanzi-writer').default;
@@ -36,14 +40,21 @@ export function StrokePlayer({
   playLabel,
   noStrokesNote,
   onState,
+  onPractice,
 }: {
   char: string;
   size?: number;
   lang?: string | undefined;
   playLabel: string;
   noStrokesNote?: JSX.Element | undefined;
+  onPractice?: () => void;
   onState?: (state: StrokeState) => void;
 }): JSX.Element {
+  const [practice, setPractice] = useState<string | null>(null);
+
+  const locale = useLocale();
+  const [model, setModel] = useState<CharModel | null>(null);
+  const drafting = practice === char;
   const holderRef = useRef<HTMLDivElement | null>(null);
   const writerRef = useRef<HanziWriterInstance | null>(null);
   const [shown, setShown] = useState<{ key: string; state: StrokeState }>({
@@ -97,6 +108,7 @@ export function StrokePlayer({
         delayBetweenStrokes: 220,
         charDataLoader: () => found,
       });
+      setModel(charModel(char, found));
       report('ready');
     })();
     return () => {
@@ -108,30 +120,54 @@ export function StrokePlayer({
 
   return (
     <div className="stroke-player stack tight">
-      <div className="stroke-box" style={{ width: size, height: size }}>
-        <GridLines />
-        <div ref={holderRef} className="stroke-writer" />
-        {state !== 'ready' && (
-          <span
-            className="stroke-glyph hz-kai"
-            lang={lang}
-            style={{ fontSize: Math.round(size * 0.78) }}
-            aria-hidden={state === 'loading'}
-          >
-            {char}
-          </span>
-        )}
+      {drafting && model && state === 'ready' && (
+        <WritingPad key={char} model={model} mode="free" />
+      )}
+      <div hidden={drafting && state === 'ready'}>
+        <div className="stroke-box" style={{ width: size, height: size }}>
+          <GridLines />
+          <div ref={holderRef} className="stroke-writer" />
+          {state !== 'ready' && (
+            <span
+              className="stroke-glyph hz-kai"
+              lang={lang}
+              style={{ fontSize: Math.round(size * 0.78) }}
+              aria-hidden={state === 'loading'}
+            >
+              {char}
+            </span>
+          )}
+        </div>
       </div>
       {state === 'ready' && (
-        <button
-          type="button"
-          className="btn"
-          onClick={() => {
-            void writerRef.current?.animateCharacter();
-          }}
-        >
-          {playLabel}
-        </button>
+        <div className="row tight wrap">
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              setPractice(null);
+              void writerRef.current?.animateCharacter();
+            }}
+          >
+            {playLabel}
+          </button>
+          {!drafting && (
+            <button
+              className="btn"
+              type="button"
+              onClick={() => {
+                if (onPractice) onPractice();
+                else setPractice(char);
+              }}
+            >
+              {locale === 'en'
+                ? 'Clear & practise'
+                : locale === 'zh-Hans'
+                  ? '清空练写'
+                  : '清空練寫'}
+            </button>
+          )}
+        </div>
       )}
       {state === 'none' && noStrokesNote}
     </div>

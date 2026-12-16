@@ -4,6 +4,7 @@ import type { CourseWord, Example, Grammar, Note } from '../../content/course';
 import { SpeakerGlyph } from '../../design/SpeakerGlyph';
 import { cardKey, entryOf } from '../../engines/lesson/course';
 import { shownReading, readingOf } from '../../engines/lesson/questions';
+import { wordIllustration } from '../words/art';
 import { Picture } from '../words/Picture';
 import { readingsFor } from '../words/reading';
 import { RubyText } from '../words/RubyText';
@@ -107,6 +108,11 @@ export function WordPicture({
   size?: number;
 }): JSX.Element | null {
   const pictures = valueOf(usePictures());
+  const image = wordIllustration(cardKey(word));
+  if (image)
+    return (
+      <img className="picture word-art" src={image} alt={word.gloss} width={size} height={size} />
+    );
   const code = pictures?.words[cardKey(word)];
   const shapes = code === undefined ? undefined : pictures?.shapes[code];
   return shapes ? <Picture shapes={shapes} label={word.gloss} size={size} /> : null;

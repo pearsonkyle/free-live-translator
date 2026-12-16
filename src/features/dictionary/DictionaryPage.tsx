@@ -1,4 +1,5 @@
-import { useDeferredValue, useId, useMemo, type JSX } from 'react';
+import { glosses } from '../words/gloss';
+import { useRef, useDeferredValue, useId, useMemo, type JSX } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { useSettings } from '../../app/settings';
 import { PageHeader } from '../../design/controls';
@@ -30,7 +31,9 @@ function ResultRow({ entry, onOpen }: { entry: WordEntry; onOpen: () => void }):
             {displayPinyin(entry.pinyin)}
             {settings.track !== 'mandarin' && entry.jyutping !== '' ? ` · ${entry.jyutping}` : ''}
           </span>
-          <span className="small result-gloss">{entry.definitions.slice(0, 3).join('; ')}</span>
+          <span className="small result-gloss">
+            {glosses(entry.definitions).slice(0, 3).join('; ')}
+          </span>
         </span>
         {entry.hsk > 0 && <span className="chip">{t.hsk(entry.hsk)}</span>}
       </button>
@@ -46,6 +49,7 @@ function SearchView(): JSX.Element {
   const loaded = useDictionary();
   const dictionary = valueOf(loaded);
   const [params, setParams] = useSearchParams();
+  const box = useRef<HTMLInputElement>(null);
   const query = params.get('q') ?? '';
   const deferred = useDeferredValue(query);
   const words = useWords();
@@ -71,7 +75,8 @@ function SearchView(): JSX.Element {
           autoCapitalize="off"
           spellCheck={false}
           placeholder={t.placeholder}
-          value={query}
+          ref={box}
+          defaultValue={query}
           onChange={(event) => {
             const next = event.target.value;
             setParams(next === '' ? {} : { q: next }, { replace: true });
@@ -92,6 +97,7 @@ function SearchView(): JSX.Element {
                 type="button"
                 className="word-chip"
                 onClick={() => {
+                  if (box.current) box.current.value = example;
                   setParams({ q: example }, { replace: true });
                 }}
               >
@@ -174,7 +180,8 @@ function EntryView({ word }: { word: string }): JSX.Element {
                       {writtenForm(entry, settings.script)}
                     </span>
                     <span className="small muted">
-                      {displayPinyin(entry.pinyin)} · {entry.definitions.slice(0, 2).join('; ')}
+                      {displayPinyin(entry.pinyin)} ·{' '}
+                      {glosses(entry.definitions).slice(0, 2).join('; ')}
                     </span>
                   </span>
                   <ChevronIcon />

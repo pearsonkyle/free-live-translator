@@ -10,6 +10,7 @@ export interface WordsMessages {
   saved: string;
   review: string;
   inReview: string;
+  recording: string;
   listen: string;
   listenCantonese: string;
   stopListening: string;
@@ -110,6 +111,7 @@ const EN: WordsMessages = {
   saved: 'Saved',
   review: 'Add to review',
   inReview: 'In review',
+  recording: 'Recording',
   listen: 'Listen',
   listenCantonese: 'Listen in Cantonese',
   stopListening: 'Stop',
@@ -219,6 +221,7 @@ const ZH_HANS: WordsMessages = {
   saved: '已收藏',
   review: '加入复习',
   inReview: '复习中',
+  recording: '录音',
   listen: '听',
   listenCantonese: '听粤语',
   stopListening: '停止',
@@ -324,6 +327,7 @@ const ZH_HANT: WordsMessages = {
   saved: '已收藏',
   review: '加入溫習',
   inReview: '溫習中',
+  recording: '錄音',
   listen: '聽',
   listenCantonese: '聽粵語',
   stopListening: '停止',

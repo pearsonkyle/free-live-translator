@@ -5,6 +5,7 @@ describe('voice catalogue', () => {
   it('offers Mandarin, Cantonese and two English voices', () => {
     expect(VOICES.map((v) => `${v.id}:${v.language}:${v.gender}`)).toEqual([
       'zh-huayan:mandarin:female',
+      'zh-cast:mandarin:male',
       'yue-xiaomai:cantonese:female',
       'en-lessac:en:female',
       'en-ryan:en:male',

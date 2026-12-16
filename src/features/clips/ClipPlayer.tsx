@@ -44,6 +44,7 @@ export interface StageProps {
   /** None while a clip has no lines yet (online video before its subtitles). */
   line: ClipLine | undefined;
   playing: boolean;
+  touched: boolean;
 }
 
 function RailButton({
@@ -292,7 +293,7 @@ export function ClipPlayer({
           ))}
         </ol>
         <div className="clip-media">
-          {stage({ index: current, line, playing: playing !== false })}
+          {stage({ index: current, line, playing: playing !== false, touched })}
         </div>
         <div className="clip-rail" role="toolbar" aria-label={t.controls}>
           <RailButton

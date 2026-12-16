@@ -1,3 +1,4 @@
+import { VoicePair } from '../words/VoicePair';
 import { useMemo, useState, type JSX } from 'react';
 import { Link, useParams } from 'react-router';
 import { useSettings } from '../../app/settings';
@@ -141,6 +142,9 @@ export default function CharPage(): JSX.Element {
                 char={char}
                 size={220}
                 lang={lang}
+                onPractice={() => {
+                  setSquare('free');
+                }}
                 playLabel={t.play}
                 noStrokesNote={<NoStrokesNote />}
               />
@@ -153,6 +157,8 @@ export default function CharPage(): JSX.Element {
             {charsLoaded.status !== 'loading' && !info && (
               <p className="muted">{t.char.unknown(char)}</p>
             )}
+            <VoicePair text={char} />
+            {settings.track !== 'mandarin' && <VoicePair text={char} language="cantonese" />}
             {groups.length > 0 && <CharReadings char={char} groups={groups} lang={lang} />}
             {info && (
               <>

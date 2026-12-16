@@ -49,13 +49,13 @@ export function ScoreView({
       </ul>
       <div className="row tight wrap legend-row" aria-hidden="true">
         <span className="legend-item">
-          <span className="swatch good" /> {t.legend.good}
+          <span className="grade-key good" /> {t.legend.good}
         </span>
         <span className="legend-item">
-          <span className="swatch fair" /> {t.legend.fair}
+          <span className="grade-key fair" /> {t.legend.fair}
         </span>
         <span className="legend-item">
-          <span className="swatch poor" /> {t.legend.poor}
+          <span className="grade-key poor" /> {t.legend.poor}
         </span>
       </div>
       {score.tips.length === 0 ? (

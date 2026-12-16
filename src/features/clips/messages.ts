@@ -23,6 +23,7 @@ export interface ClipMessages {
     unitLink: string;
   };
   player: {
+    audio: string;
     play: string;
     pause: string;
     line: (at: number, total: number) => string;
@@ -132,6 +133,7 @@ const en: ClipMessages = {
     unitLink: 'Watch the scene',
   },
   player: {
+    audio: 'Audio',
     play: 'Play',
     pause: 'Pause',
     line: (at, total) => `Line ${String(at)} of ${String(total)}`,
@@ -250,6 +252,7 @@ const zhHans: ClipMessages = {
     unitLink: '看一段场景',
   },
   player: {
+    audio: '配音',
     play: '播放',
     pause: '暂停',
     line: (at, total) => `第 ${String(at)} 句，共 ${String(total)} 句`,
@@ -363,6 +366,7 @@ const zhHant: ClipMessages = {
     unitLink: '看一段場景',
   },
   player: {
+    audio: '配音',
     play: '播放',
     pause: '暫停',
     line: (at, total) => `第 ${String(at)} 句，共 ${String(total)} 句`,

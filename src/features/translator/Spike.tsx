@@ -560,14 +560,15 @@ export function Spike({
       canSpeak: (language) => voiceFor(language) !== null,
       // The translator reads with its own voice, already loaded.
       hasRecording: () => false,
-      speak: (text, language, rate) => {
+      castReady: speech.voices.some((v) => v.voice.id === 'zh-cast' && v.status.state === 'stored'),
+      speak: (text, language, rate, _end, _start, _reading, pitch, sid) => {
         unlockAudio();
-        speak(LOOKUP_KEY, text, language, rate);
+        speak(LOOKUP_KEY, text, language, rate, pitch, sid);
       },
       stop: stopSpeech,
       speaking: speechReading?.key === LOOKUP_KEY,
     }),
-    [voiceFor, unlockAudio, speak, stopSpeech, speechReading],
+    [speech.voices, voiceFor, unlockAudio, speak, stopSpeech, speechReading],
   );
 
   useEffect(() => {

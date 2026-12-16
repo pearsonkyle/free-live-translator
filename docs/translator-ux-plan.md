@@ -6,7 +6,7 @@ This plan updates the original single-direction goal in [PLAN.md](../PLAN.md). I
 
 The findings below describe the original audit. The browser now pairs transcripts with translations, offers all three voices in one offline install, and lets learners save corrected phrases for review. The [Pinyin trainer](images/pinyin-practice.png) includes listening pairs, mouth-position tips, recording playback and a [spectrogram](images/pronunciation-spectrum.png). The score covers tone shape only.
 
-The [Explore tab](images/explore.png) gives direct access to practice tools and a searchable clip library. [All 21 scenes](images/cast.webp) now use illustrated characters with timed animation and consistent speaker profiles. Chromium checks used synthetic speech and simulated phone and desktop viewports. Physical-device testing, native-speaker review, two-person conversations and delayed recall trials remain open.
+The [Explore tab](images/explore.png) gives direct access to practice tools and a searchable clip library. The [original 21 scenes](images/cast.webp) and 45 additional episodes use illustrated characters with timed animation and consistent speaker profiles. Chromium checks used synthetic speech and simulated phone and desktop viewports. Physical-device testing, native-speaker review, two-person conversations and delayed recall trials remain open.
 
 ## 1. Make every turn readable in both languages
 
