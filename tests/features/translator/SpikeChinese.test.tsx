@@ -85,7 +85,7 @@ describe('Spike in Chinese', () => {
       rtf: 0.2,
     });
     expect(screen.getByText('粵語')).toBeInTheDocument();
-    expect(screen.getByText('沒有翻譯（模型未載入）')).toBeInTheDocument();
+    expect(screen.getByText('正在翻譯…')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '停止' })).toBeInTheDocument();
   });
 

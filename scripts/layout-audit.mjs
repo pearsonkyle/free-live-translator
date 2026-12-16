@@ -15,7 +15,7 @@ import { join, resolve } from 'node:path';
 import { ROUTES, seedInPage, seedRows } from './app-pages.mjs';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => {
@@ -376,7 +376,7 @@ async function main() {
   const server = startServer();
   try {
     await waitForServer();
-    const browser = await chromium.launch();
+    const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
     const rows = await seedRows();
     const routes = ONLY ? ROUTES.filter(([name]) => ONLY.split(',').includes(name)) : ROUTES;
     const jobs = VARIANTS.flatMap((variant) => routes.map((route) => ({ ...variant, route })));
@@ -503,7 +503,7 @@ async function main() {
 
 /** One picture per viewport with every page side by side, for looking over by eye. */
 async function contactSheets(results) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   const page = await browser.newPage({ viewport: { width: 1800, height: 1000 } });
   for (const viewport of SHOTS) {
     const shots = results.filter((result) => result.shot && result.viewport === viewport);

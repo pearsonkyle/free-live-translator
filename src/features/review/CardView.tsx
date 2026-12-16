@@ -14,7 +14,10 @@ import { useReviewMessages } from './messages';
 function BigWord({ info, showReading }: { info: CardInfo; showReading: boolean }): JSX.Element {
   const settings = useSettings();
   return (
-    <span className="hz review-word" lang={info.lang}>
+    <span
+      className={info.written.length > 5 ? 'hz review-word review-phrase' : 'hz review-word'}
+      lang={info.lang}
+    >
       {info.readings.map((reading, i) => (
         <ruby
           key={i}

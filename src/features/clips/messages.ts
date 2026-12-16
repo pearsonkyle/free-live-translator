@@ -7,6 +7,9 @@ export interface ClipMessages {
     title: string;
     lead: string;
     scenes: string;
+    find: string;
+    empty: string;
+    cast: string;
     yourFiles: string;
     yourFilesDetail: string;
     online: string;
@@ -113,6 +116,9 @@ const en: ClipMessages = {
     title: 'Clips',
     lead: 'Short scenes to watch line by line, your own videos and recordings, and online video if you allow it.',
     scenes: 'Scenes',
+    find: 'Search scenes or characters',
+    empty: 'No matches. Try another name or language.',
+    cast: 'Meet the cast',
     yourFiles: 'Your own files',
     yourFilesDetail:
       'Open a video or recording; it is transcribed and translated on this device. A subtitle file skips the listening.',
@@ -230,6 +236,9 @@ const zhHans: ClipMessages = {
     title: '短片',
     lead: '一句一句看的小场景、你自己的视频和录音，还有你允许的在线视频。',
     scenes: '场景',
+    find: '搜索场景或人物',
+    empty: '没有结果，请更换名称或语言。',
+    cast: '角色',
     yourFiles: '你自己的文件',
     yourFilesDetail: '打开视频或录音，在这台设备上转写和翻译。有字幕文件就不用听写。',
     online: '在线视频',
@@ -340,6 +349,9 @@ const zhHant: ClipMessages = {
     title: '短片',
     lead: '一句一句看的小場景、你自己的影片和錄音，還有你允許的網上影片。',
     scenes: '場景',
+    find: '搜尋場景或人物',
+    empty: '沒有結果，請更換名稱或語言。',
+    cast: '角色',
     yourFiles: '你自己的檔案',
     yourFilesDetail: '打開影片或錄音，在這部裝置上轉寫和翻譯。有字幕檔就不用聽寫。',
     online: '網上影片',

@@ -128,10 +128,10 @@ export function VoiceSettings({
               ? t.readAloudNeedsEnglishVoice
               : undefined
             : chineseVoice === null
-              ? t.readAloudNeedsVoice
-              : myEnglish === 'cantonese' && chineseVoice.language === 'mandarin'
+              ? myEnglish === 'cantonese'
                 ? t.mandarinReadsCantonese
-                : undefined
+                : t.readAloudNeedsVoice
+              : undefined
         }
         checked={speech.readAloud}
         onChange={(on) => {

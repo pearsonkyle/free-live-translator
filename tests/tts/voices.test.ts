@@ -33,9 +33,9 @@ describe('pickVoice', () => {
     expect(pickVoice('en', new Set(['zh-huayan']), 'en-ryan')).toBeNull();
   });
 
-  it('reads Cantonese with the Cantonese voice, falling back to Mandarin', () => {
+  it('reads Cantonese with the Cantonese voice, never substituting Mandarin', () => {
     expect(pickVoice('cantonese', all, 'en-lessac')?.id).toBe('yue-xiaomai');
-    expect(pickVoice('cantonese', new Set(['zh-huayan']), 'en-lessac')?.id).toBe('zh-huayan');
+    expect(pickVoice('cantonese', new Set(['zh-huayan']), 'en-lessac')).toBeNull();
     expect(pickVoice('cantonese', new Set(['en-lessac']), 'en-lessac')).toBeNull();
   });
 

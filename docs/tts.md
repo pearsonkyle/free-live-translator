@@ -8,9 +8,10 @@ WebAssembly build, the same engine and version as speech recognition.
 
 ## Voices
 
-Each voice is an optional download, made in Settings → Voices. Nothing is
-downloaded on first load. The first voice also fetches the 11 MB voice engine
-(shared by all voices).
+The offline saver includes Mandarin and adds Cantonese for Cantonese learners.
+The full language install also includes English (Lessac) and Cantonese for
+all tracks. Individual voices are available in Settings → Voices. The shared
+voice engine is about 11 MB.
 
 | Voice   | Speaks               | Download | Model                                                                                                                                             |
 | ------- | -------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -21,9 +22,8 @@ downloaded on first load. The first voice also fetches the 11 MB voice engine
 
 - **Which voice reads what.** Chinese for "Translate my English into
   Mandarin" is read by Huayan. Chinese for "Cantonese" is read by Xiaomai if it
-  is downloaded, otherwise by Huayan, which reads the Traditional characters in
-  **Mandarin**: a Mandarin voice reading text is not Cantonese speech. English
-  is read by the chosen English voice.
+  is downloaded. Without a matching voice the app leaves Cantonese audio
+  unavailable. English is read by the chosen English voice.
 - **Xiaomai is slow.** It is the only offline Cantonese voice sherpa-onnx
   offers, and needs about 3 seconds of work per second of speech on a desktop
   CPU (a 2 s sentence takes about 6 s before it starts), and about 260 MB of

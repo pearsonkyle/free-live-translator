@@ -246,8 +246,19 @@ function Eye({ x, face }: { x: number; face: Face }): JSX.Element {
   const tall = face === 'surprised' ? 6.6 : 6;
   return (
     <g>
-      <ellipse className="scene-eye" cx={x} cy={y} rx={4.8} ry={tall} />
+      <g transform={`translate(${n(x)} ${n(y)}) scale(${n(out)} 1)`}>
+        <path fill="#fffaf5" d="M-6 1 Q-5 -6 1 -6 Q6 -6 6 0 Q5 6 0 6 Q-5 6 -6 1Z" />
+        <ellipse className="scene-eye" cx={0} cy={0} rx={4.35} ry={tall} />
+        <path fill="#352433" d="M-6 -1 Q-3 -9 5 -6 L8 -7 L5 -4 Q-2 -6 -6 -1Z" />
+      </g>
       <ellipse className="scene-iris" cx={x} cy={y + 2} rx={3.3} ry={3.4} />
+      <ellipse cx={x} cy={y - 0.6} rx={2.3} ry={3.8} fill="#231b30" />
+      <path
+        d={`M${n(x - 2.7)} ${n(y + 3)} q2.7 2.6 5.4 0`}
+        fill="none"
+        stroke="#ffcd88"
+        strokeWidth="1"
+      />
       <circle className="scene-glint" cx={x + 1.6} cy={y - 2.4} r={face === 'sad' ? 1.4 : 2} />
       <circle className="scene-glint" cx={x - 1.7} cy={y + 2.8} r={0.9} />
       {/* The upper lid: a soft arc, a little heavier at the outer corner. */}
@@ -409,6 +420,12 @@ export const Character = memo(function Character({
             d={`M14 ${n(HEAD_Y - 23)} A${n(HEAD_RX)} ${n(HEAD_RY)} 0 0 1 4 ${n(HEAD_Y + HEAD_RY - 0.5)} A${n(HEAD_RX + 2)} ${n(HEAD_RY + 4)} 0 0 0 14 ${n(HEAD_Y - 23)} Z`}
           />
           <HairFront hair={look.hair} />
+          {look.hair !== 'cap' && (
+            <path
+              fill="var(--hair)"
+              d="M-25 -110 Q-20 -97 -11 -96 L-15 -103 Q-6 -97 4 -98 L-3 -104 Q8 -98 18 -99 L12 -108 Z"
+            />
+          )}
           <g className="scene-cheeks">
             <ellipse cx={-18} cy={HEAD_Y + 12} rx={6.4} ry={4} />
             <ellipse cx={18} cy={HEAD_Y + 12} rx={6.4} ry={4} />

@@ -3,7 +3,7 @@
 Learn Chinese for free, right in your browser. Mandarin first, Cantonese too.
 It also has a live translator for when you talk with real people.
 
-No account, no ads, no tracking. After the first visit it works offline.
+No account, no ads, no tracking. Download the language packs once, then use the app offline.
 
 **Open it:** https://pearsonkyle.github.io/free-live-translator/
 
@@ -12,6 +12,19 @@ No account, no ads, no tracking. After the first visit it works offline.
   <img src="docs/images/lesson.png" alt="A lesson question: what does 爸爸 mean? dad is picked and marked right" width="195">
   <img src="docs/images/review.png" alt="A review card for 什么 with its readings, meanings and the Again, Hard, Good and Easy buttons" width="195">
   <img src="docs/images/talk.png" alt="Talk: ordering coffee from a barista, with Speak, Help me say it and Type instead" width="195">
+</p>
+
+## Find a tool in two taps
+
+Open **Explore** from the bottom bar on a phone or the sidebar on a computer.
+Choose a tool directly or search for a goal like “pronunciation”, “writing”
+or “download”. The **For you** feed lives here too.
+
+<p align="center">
+  <img src="docs/images/explore.png" alt="Explore with a search field and practice tools grouped by task" width="195">
+  <img src="docs/images/clips.png" alt="The searchable clip library and language filters" width="195">
+  <img src="docs/images/clips-taxi.png" alt="A taxi conversation with a line of Mandarin and its English translation" width="195">
+  <img src="docs/images/tones-sounds.png" alt="Pinyin sound pairs and pronunciation hints" width="195">
 </p>
 
 ## What you can do
@@ -24,28 +37,67 @@ No account, no ads, no tracking. After the first visit it works offline.
 - **Speak.** Practise tones and see your pitch as a line. Have short
   conversations (32 role-plays) by speaking or typing.
 - **Write.** Draw characters with your finger and get a score.
-- **Watch and read.** 21 short cartoon scenes, graded stories, a dictionary and
+- **Watch and read.** 21 illustrated conversations, graded stories, a dictionary and
   a reader for any Chinese text. You can study your own videos too.
 - **For you.** A feed of scenes, words and quick quizzes. Nothing plays by itself.
-- **Translate.** Put your phone on the table. It listens to Mandarin or
-  Cantonese and shows the English. Say or type English and it shows big Chinese,
-  with pinyin, for the other person.
+- **Translate.** Choose Mandarin or Cantonese for English replies. Speak
+  English, Mandarin or Cantonese to see both sides of the conversation.
+  Replay the Chinese at normal or slow speed, then check and save a phrase
+  to My words for review. Cantonese output uses standard written Chinese
+  with a Cantonese reading.
 - **Your own AI (optional).** Connect a model on your computer, or download a
   small one to your phone. It can explain sentences, quiz you and make notes.
 
 <p align="center">
-  <img src="docs/images/clip.png" alt="A cartoon scene at a café, with the line 你好！你想喝什么？ in tone colours" width="195">
+  <img src="docs/images/clip.png" alt="A café conversation with animated speakers and tone colours" width="195">
   <img src="docs/images/feed.png" alt="For you: a picture word with a Save button, the next lesson and a school scene" width="195">
   <img src="docs/images/me.png" alt="Me: days studied, words and characters known, minutes, the daily goal and a study calendar" width="195">
   <img src="docs/images/app.png" alt="The translator: Mandarin and Cantonese speech with English under it, and a typed English sentence shown in Chinese" width="195">
 </p>
 
+## Practise a sound
+
+Open **Explore → Pinyin sounds**. Pick a pair such as **lù / lǜ**.
+Listen to each example, read the mouth-position tip, then choose **Say it**.
+Replay your recording and compare your pitch with the dashed target. The
+score measures tone shape only. **Spectrogram** shows the energy in each
+frequency band over time. Move the slider to inspect your pitch in Hz.
+Recordings stay in memory for the current attempt.
+
+[Preview the Pinyin trainer](docs/images/pinyin-practice.png) · [See a recorded example](docs/images/pronunciation-spectrum.png)
+
+In Translate, hover over or tap a reading for a short definition. Tap the
+characters to open the word sheet. Choose **Save phrase** to correct the
+text and meaning before adding it to My words.
+
+## Follow a character through the clips
+
+Open **Explore → Anime clips**. Filter by language or search by scene or
+speaker. Choose a name under **Meet the cast** to see that character’s
+other appearances. Replay one line, slow it down, or hide the translation
+and try to say the line yourself.
+
+All 21 conversations use locally generated retro anime artwork. The app
+reuses portraits, painted settings and each speaker’s pitch and pace.
+Mouth shapes follow syllable timing. Reduced motion keeps the scene still.
+Change the look in **Me → Settings → Scene style**.
+
+<p align="center">
+  <img src="docs/images/clips-family.png" alt="A three-person family scene" width="245">
+  <img src="docs/images/clips-metro.png" alt="A conversation at a metro station" width="245">
+  <img src="docs/images/clips-canyou.png" alt="Mark and Teacher Wang in class" width="245">
+</p>
+
+[View all 21 scenes together](docs/images/cast.webp) · [Desktop pronunciation practice](docs/images/pinyin-practice.png)
+
 ## Your data stays with you
 
 - Everything runs on your phone or computer. Your voice, your text and your
   progress stay there.
-- On the first visit (on Wi-Fi) it saves about 600 MB, so every page works in
-  airplane mode. It asks before it uses mobile data.
+- The default offline download is about 630 MB. In Explore → Offline library, choose
+  **Install all three languages** to include all three
+  voices (allow about 800 MB total). Wait for the items to show Saved before
+  disconnecting. Browser storage can be cleared or evicted.
 - No notifications, no streak guilt, no leaderboards.
 - The app only loads files from its own site. Three things can reach other
   sites, and all three are off until you turn them on: online videos (YouTube

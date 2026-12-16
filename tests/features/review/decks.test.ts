@@ -109,6 +109,19 @@ describe('decks', () => {
 });
 
 describe('cardInfo', () => {
+  it('keeps word readings aligned inside a saved conversation', () => {
+    const phrase = '我们在银行工作。';
+    const saved = word(phrase, 1, {
+      sentence: phrase,
+      source: 'translator',
+      gloss: 'We work at a bank.',
+    });
+    const info = cardInfo(phrase, 'zh-Hans', dictionary, saved, 'simplified');
+    expect(info.readings.map((item) => item.text).join('')).toBe(phrase);
+    expect(info.romanisation).toContain('yín háng');
+    expect(info.sentence).toBe('');
+    expect(info.meanings).toEqual([saved.gloss]);
+  });
   it('writes the word in the learner’s script with its readings', () => {
     const info = cardInfo('银行', 'zh-Hans', dictionary, undefined, 'traditional');
     expect(info).toMatchObject({

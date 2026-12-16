@@ -14,6 +14,7 @@ export interface ShellMessages {
     label: string;
     translate: string;
     learn: string;
+    explore: string;
     feed: string;
     review: string;
     me: string;
@@ -47,6 +48,7 @@ export interface ShellMessages {
     motionFull: string;
     sceneStyle: string;
     sceneStyleDetail: string;
+    sceneRetro: string;
     sceneFlat: string;
     sceneStorybook: string;
     textSize: string;
@@ -193,6 +195,7 @@ const en: ShellMessages = {
     label: 'Main',
     translate: 'Translate',
     learn: 'Learn',
+    explore: 'Explore',
     feed: 'For you',
     review: 'Review',
     me: 'Me',
@@ -237,6 +240,7 @@ const en: ShellMessages = {
     motionFull: 'Full',
     sceneStyle: 'Scene style',
     sceneStyleDetail: 'How the people and places in clips are drawn.',
+    sceneRetro: 'Retro anime',
     sceneFlat: 'Flat',
     sceneStorybook: 'Storybook',
     textSize: 'Text size',
@@ -447,6 +451,7 @@ const zhHans: ShellMessages = {
     label: '主菜单',
     translate: '翻译',
     learn: '学习',
+    explore: '探索',
     feed: '推荐',
     review: '复习',
     me: '我的',
@@ -491,6 +496,7 @@ const zhHans: ShellMessages = {
     motionFull: '完整',
     sceneStyle: '场景画风',
     sceneStyleDetail: '短片里的人物和地方怎么画。',
+    sceneRetro: '复古动画',
     sceneFlat: '扁平',
     sceneStorybook: '绘本',
     textSize: '文字大小',
@@ -663,6 +669,7 @@ const zhHant: ShellMessages = {
     label: '主選單',
     translate: '翻譯',
     learn: '學習',
+    explore: '探索',
     feed: '推介',
     review: '溫習',
     me: '我的',
@@ -707,6 +714,7 @@ const zhHant: ShellMessages = {
     motionFull: '完整',
     sceneStyle: '場景畫風',
     sceneStyleDetail: '短片裡的人物和地方怎麼畫。',
+    sceneRetro: '復古動畫',
     sceneFlat: '扁平',
     sceneStorybook: '繪本',
     textSize: '文字大小',

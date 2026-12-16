@@ -24,7 +24,7 @@ describe('app shell', () => {
     expect(links.map((link) => link.textContent)).toEqual([
       'Translate',
       'Learn',
-      'For you',
+      'Explore',
       'Review',
       'Me',
     ]);
@@ -47,7 +47,8 @@ describe('app shell', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'What matters most to you?' }),
     ).toBeInTheDocument();
-    await user.click(within(nav()).getByRole('link', { name: 'For you' }));
+    await user.click(within(nav()).getByRole('link', { name: 'Explore' }));
+    await user.click(await screen.findByRole('link', { name: 'For you' }));
     expect(await screen.findByRole('tab', { name: 'For you' })).toHaveAttribute(
       'aria-selected',
       'true',
@@ -56,6 +57,18 @@ describe('app shell', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Live Translator' })).toBeInTheDocument();
   });
 
+  it('finds pronunciation by purpose before onboarding', async () => {
+    const user = userEvent.setup();
+    renderApp('/explore');
+    await user.type(await screen.findByRole('searchbox'), 'spectrogram');
+    expect(screen.queryByRole('link', { name: 'Dictionary' })).toBeNull();
+    await user.click(screen.getByRole('link', { name: 'Pinyin sounds' }));
+    expect(await screen.findByRole('button', { name: 'lǜ' })).toBeInTheDocument();
+    expect(within(nav()).getByRole('link', { name: 'Explore' })).toHaveAttribute(
+      'aria-current',
+      'location',
+    );
+  });
   it('opens deep links directly', async () => {
     renderApp('/review');
     expect(await screen.findByRole('heading', { level: 1, name: 'Review' })).toBeInTheDocument();
@@ -126,12 +139,12 @@ describe('Settings', () => {
     const user = userEvent.setup();
     renderApp('/me/settings');
     const style = await screen.findByRole('group', { name: 'Scene style' });
-    expect(within(style).getByRole('button', { name: 'Flat' })).toHaveAttribute(
+    expect(within(style).getByRole('button', { name: 'Retro anime' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
     const preview = document.querySelector('.scene-style-preview svg');
-    expect(preview).toHaveClass('flat');
+    expect(preview).toHaveClass('retro');
     await user.click(within(style).getByRole('button', { name: 'Storybook' }));
     expect(document.querySelector('.scene-style-preview svg')).toHaveClass('storybook');
     expect(readSettings(localStorage).sceneStyle).toBe('storybook');

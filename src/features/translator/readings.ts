@@ -10,6 +10,8 @@ export interface ReadingSyllable {
 
 /** One word's reading: its syllables, then any punctuation that follows it. */
 export interface ReadingWord {
+  hanzi?: string;
+  gloss?: string;
   syllables: ReadingSyllable[];
   after: string;
 }
@@ -47,6 +49,8 @@ export function readingWords(
   for (const token of segment(text, dictionary)) {
     if (token.han) {
       words.push({
+        hanzi: token.text,
+        gloss: token.entry?.definitions.slice(0, 2).join(' · ') ?? '',
         syllables: readingsFor(token.text, token.entry, kind).map((part) =>
           part.reading === ''
             ? { text: part.text, tone: 0 }

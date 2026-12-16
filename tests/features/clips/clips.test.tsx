@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
@@ -122,6 +123,7 @@ describe('scene clips', () => {
       <SceneArt
         scene={source.scene}
         speakers={source.speakers}
+        style="flat"
         speaking="wang"
         label="At work: Xiao Wang is speaking"
       />,
@@ -132,6 +134,22 @@ describe('scene clips', () => {
     expect(container.querySelectorAll('.scene-spot')).toHaveLength(1);
   });
 
+  it('gives every bundled speaker a painted layer and animates one voice at a time', () => {
+    for (const clip of SCENE_CLIPS) {
+      const { container, unmount } = render(
+        <SceneArt
+          scene={clip.scene}
+          speakers={clip.speakers}
+          speaking={clip.speakers[0]?.id ?? null}
+          style="retro"
+          live={{ mouth: 'open', playing: true, gesture: 'nod', face: 'happy', closeUp: null }}
+        />,
+      );
+      expect(container.querySelectorAll('.cel-actor'), clip.id).toHaveLength(clip.speakers.length);
+      expect(container.querySelectorAll('[data-mouth=open]'), clip.id).toHaveLength(1);
+      unmount();
+    }
+  });
   it('are only decoration without a label', () => {
     const { container } = render(<SceneArt scene="taxi" speakers={[]} speaking={null} />);
     expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
@@ -306,6 +324,16 @@ describe('the clip player', () => {
 });
 
 describe('the clip pages', () => {
+  it('keeps rapidly typed letters and finds accented titles after clearing the cast filter', async () => {
+    const user = userEvent.setup({ delay: null });
+    renderApp('/clips?language=both&cast=li');
+    const box = await screen.findByRole('searchbox');
+    await user.clear(box);
+    await user.type(box, 'cafe');
+    expect(box).toHaveValue('cafe');
+    expect(await screen.findByRole('link', { name: /At the café/ })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /In a taxi/ })).toBeNull();
+  });
   it('list the scenes of the learner’s track', async () => {
     renderApp('/clips');
     expect(await screen.findByRole('heading', { name: 'Clips', level: 1 })).toBeTruthy();
@@ -323,7 +351,11 @@ describe('the clip pages', () => {
     renderApp('/clips/office');
     expect(await screen.findByRole('img', { name: 'At work: The boss is speaking' })).toBeTruthy();
     expect(screen.getByText(/no voice for this language/)).toBeTruthy();
-    expect(screen.getByText('老板 · The boss')).toBeTruthy();
+    expect(screen.getAllByText('老板 · The boss')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: '老板 · The boss' })).toHaveAttribute(
+      'href',
+      expect.stringContaining('cast=boss'),
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Next line' }));
     expect(screen.getByRole('img', { name: 'At work: Xiao Wang is speaking' })).toBeTruthy();
   });

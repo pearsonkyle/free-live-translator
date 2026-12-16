@@ -430,3 +430,28 @@
 .online-how li {
   max-width: 62ch;
 }
+
+.scene-stage:not(.is-speaking) .scene-caption {
+  display: none;
+}
+.clip-rail .rail-btn:first-child {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+.clip-rail .rail-btn:first-child .rail-caption {
+  right: auto;
+  bottom: -7px;
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .clip-rail {
+    gap: 3px;
+  }
+  .clip-rail .rail-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+.cast-links {
+  flex-wrap: wrap;
+}

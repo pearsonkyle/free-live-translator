@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router';
 import { useRef, useState, type JSX } from 'react';
 import { useSettings } from '../../app/settings';
 import { db } from '../../data/db';
@@ -17,10 +18,13 @@ import {
 } from '../../engines/pitch/tones';
 import { pitchTrack, type PitchFrame } from '../../engines/pitch/track';
 import { markSyllable, readSyllable } from '../../engines/romanise/pinyin';
+import { createPlayer } from '../../tts/player';
 import { clock } from '../../lib/clock';
 import { useVoice } from '../words/voiceContext';
 import { useSpeakMessages } from './messages';
 import { LevelMeter, MicNote } from './parts';
+import { useLocale } from '../../i18n/context';
+import { FrequencyView, Hint, SoundGuide } from './Pronunciation';
 import { PitchChart } from './PitchChart';
 import { setsFor, tonesToSay, type ToneItem } from './toneDrills';
 import { useRecorder } from './useRecorder';
@@ -128,15 +132,18 @@ export default function TonesPage(): JSX.Element {
   const t = useSpeakMessages();
   const settings = useSettings();
   const voice = useVoice();
-  const systems: ToneSystem[] =
-    settings.track === 'cantonese'
-      ? ['cantonese']
-      : settings.track === 'both'
-        ? ['mandarin', 'cantonese']
-        : ['mandarin'];
-  const [system, setSystem] = useState<ToneSystem>(systems[0] ?? 'mandarin');
+  const locale = useLocale();
+  const [player] = useState(() => createPlayer());
+  const [recording, setRecording] = useState<{
+    samples: Float32Array;
+    frames: PitchFrame[];
+  } | null>(null);
+  const sounds = useLocation().search === '?sounds';
+  const [system, setSystem] = useState<ToneSystem>(
+    !sounds && settings.track === 'cantonese' ? 'cantonese' : 'mandarin',
+  );
   const sets = setsFor(system);
-  const [setId, setSetId] = useState(sets[0]?.id ?? '');
+  const [setId, setSetId] = useState(sounds ? 'sounds' : (sets[0]?.id ?? ''));
   const set = sets.find((candidate) => candidate.id === setId) ?? sets[0];
   const items = set?.items ?? [];
   const [at, setAt] = useState(0);
@@ -154,6 +161,8 @@ export default function TonesPage(): JSX.Element {
   const markup = system === 'cantonese' ? 'zh-HK' : 'zh-Hans';
 
   const reset = (next: { system?: ToneSystem; setId?: string } = {}): void => {
+    voice.stop();
+    player.stop();
     if (next.system) {
       setSystem(next.system);
       setSetId(setsFor(next.system)[0]?.id ?? '');
@@ -161,6 +170,7 @@ export default function TonesPage(): JSX.Element {
     if (next.setId) {
       setSetId(next.setId);
     }
+    setRecording(null);
     setAt(0);
     setResult(null);
     setHeardNothing(false);
@@ -173,6 +183,7 @@ export default function TonesPage(): JSX.Element {
     maxSeconds: 2 + 0.8 * Math.max(1, tones.length),
     onDone: (samples) => {
       const frames = pitchTrack(samples);
+      setRecording({ samples, frames });
       const checked = checkTones(frames, tones, system, settings.voiceRange);
       if (checked.syllables.every((syllable) => syllable.heard === null)) {
         setHeardNothing(true);
@@ -223,6 +234,8 @@ export default function TonesPage(): JSX.Element {
       : undefined;
 
   const next = (): void => {
+    setRecording(null);
+    voice.stop();
     setResult(null);
     setHeardNothing(false);
     setNotice('');
@@ -230,6 +243,30 @@ export default function TonesPage(): JSX.Element {
   };
 
   const done = at >= items.length;
+  const reading =
+    system === 'mandarin'
+      ? entry?.readings
+          .map((s) => {
+            const { base, tone } = readSyllable(s);
+            return base + String(tone);
+          })
+          .join(' ')
+      : undefined;
+  const canListen = voice.canSpeak(speech, entry?.text, reading);
+  const selectSound = (index: number) => {
+    voice.stop();
+    setAt(index);
+    setResult(null);
+    setRecording(null);
+    setHeardNothing(false);
+    setNotice('');
+    const selected = items[index];
+    if (!selected) return;
+    const syllable = readSyllable(selected.readings[0] ?? '');
+    const code = system === 'mandarin' ? syllable.base + String(syllable.tone) : undefined;
+    if (voice.canSpeak(speech, selected.text, code))
+      voice.speak(selected.text, speech, 1, undefined, undefined, code);
+  };
   const drawn = result ? chartContours(result, system) : [];
   const chartSyllables =
     entry?.readings.map((reading, i) => ({
@@ -239,21 +276,20 @@ export default function TonesPage(): JSX.Element {
     })) ?? [];
 
   return (
-    <main className="page narrow speak-page">
+    <main className="page narrow speak-page tones-page">
       <PageHeader title={t.tones.title} lead={t.tones.lead} />
-      {systems.length > 1 && (
-        <Pills
-          label={t.tones.language}
-          value={system}
-          options={[
-            { value: 'mandarin' as const, label: t.tones.mandarin },
-            { value: 'cantonese' as const, label: t.tones.cantonese },
-          ]}
-          onChange={(value) => {
-            reset({ system: value });
-          }}
-        />
-      )}
+
+      <Pills
+        label={t.tones.language}
+        value={system}
+        options={[
+          { value: 'mandarin' as const, label: t.tones.mandarin },
+          { value: 'cantonese' as const, label: t.tones.cantonese },
+        ]}
+        onChange={(value) => {
+          if (!busy) reset({ system: value });
+        }}
+      />
       <Pills
         label={t.tones.sets}
         value={set?.id ?? ''}
@@ -262,144 +298,181 @@ export default function TonesPage(): JSX.Element {
           label: t.tones.setNames[option.id] ?? option.id,
         }))}
         onChange={(value) => {
-          reset({ setId: value });
+          if (!busy) reset({ setId: value });
         }}
       />
 
-      <RangeCard system={system} />
+      <div className="tone-workspace">
+        {!done && (set?.id === 'single' || set?.id === 'six' || set?.id === 'sounds') && (
+          <SoundGuide
+            items={items}
+            at={at}
+            canto={system === 'cantonese'}
+            choose={selectSound}
+            busy={busy}
+            contrast={set.id === 'sounds'}
+          />
+        )}
 
-      {done ? (
-        <div className="panel stack" role="status">
-          <p className="lead">{t.tones.done(allRight, items.length)}</p>
-          <div className="row">
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                reset();
-              }}
-            >
-              {t.tones.another}
-            </button>
-          </div>
-        </div>
-      ) : (
-        entry && (
-          <section className="panel stack tone-card" aria-labelledby="tone-item">
-            <span className="mono-label">{t.tones.item(at + 1, items.length)}</span>
-            <div className="stack tight tone-word">
-              <span className="hz tone-text" lang={markup} id="tone-item">
-                {entry.text}
-              </span>
-              <Readings entry={entry} system={system} colours={settings.toneColours} />
-              {system === 'mandarin' && entry.spoken && (
-                <span className="small muted">
-                  →{' '}
-                  {entry.readings
-                    .map((reading, i) => sayAs(reading, entry.spoken?.[i] ?? 5))
-                    .join(' ')}
-                </span>
-              )}
-              {system === 'mandarin' &&
-                !entry.spoken &&
-                tones.some((tone, i) => tone !== entry.tones[i]) && (
-                  <span className="small muted">
-                    → {entry.readings.map((reading, i) => sayAs(reading, tones[i] ?? 5)).join(' ')}
-                  </span>
-                )}
-              <span className="muted">{entry.gloss}</span>
-            </div>
-
-            <PitchChart
-              system={system}
-              syllables={chartSyllables}
-              live={live}
-              label={t.tones.chart(chartSyllables.length)}
-            />
-            <div className="legend">
-              <span className="legend-item">
-                <span className="line-key dashed" aria-hidden="true" /> {t.tones.target}
-              </span>
-              <span className="legend-item">
-                <span className="line-key solid" aria-hidden="true" /> {t.tones.yours}
-              </span>
-            </div>
-
-            <div className="row wrap">
+        {done ? (
+          <div className="panel stack" role="status">
+            <p className="lead">{t.tones.done(allRight, items.length)}</p>
+            <div className="row">
               <button
                 type="button"
-                className="btn ghost"
-                disabled={!voice.canSpeak(speech) || busy}
+                className="btn"
                 onClick={() => {
-                  voice.speak(entry.text, speech, 0.8);
+                  reset();
                 }}
               >
-                {t.tones.listen}
+                {t.tones.another}
               </button>
-              {busy ? (
-                <button type="button" className="btn" onClick={recorder.stop}>
-                  {t.tones.stop}
-                </button>
-              ) : (
+            </div>
+          </div>
+        ) : (
+          entry && (
+            <section className="panel stack tone-card" aria-labelledby="tone-item">
+              <span className="mono-label">{t.tones.item(at + 1, items.length)}</span>
+              <div className="stack tight tone-word">
+                <span className="hz tone-text" lang={markup} id="tone-item">
+                  {entry.text}
+                </span>
+                <Readings entry={entry} system={system} colours={settings.toneColours} />
+                {system === 'mandarin' && entry.spoken && (
+                  <span className="small muted">
+                    →{' '}
+                    {entry.readings
+                      .map((reading, i) => sayAs(reading, entry.spoken?.[i] ?? 5))
+                      .join(' ')}
+                  </span>
+                )}
+                {system === 'mandarin' &&
+                  !entry.spoken &&
+                  tones.some((tone, i) => tone !== entry.tones[i]) && (
+                    <span className="small muted">
+                      →{' '}
+                      {entry.readings.map((reading, i) => sayAs(reading, tones[i] ?? 5)).join(' ')}
+                    </span>
+                  )}
+                <span className="muted">{entry.gloss}</span>
+              </div>
+
+              <div className="row wrap sound-controls">
                 <button
                   type="button"
-                  className="btn"
+                  className="btn ghost"
+                  disabled={!canListen || busy}
                   onClick={() => {
-                    voice.stop();
-                    setResult(null);
-                    setHeardNothing(false);
-                    recorder.start();
+                    player.stop();
+                    voice.speak(entry.text, speech, 0.8, undefined, undefined, reading);
                   }}
                 >
-                  {result || heardNothing ? t.tones.again : t.tones.record}
+                  {t.tones.listen}
                 </button>
-              )}
-              {(result || heardNothing) && !busy && (
-                <button type="button" className="btn ghost" onClick={next}>
-                  {t.tones.next}
-                </button>
-              )}
-            </div>
-            {!voice.canSpeak(speech) && <p className="muted small">{t.tones.noVoice}</p>}
-            {busy && (
-              <p className="row tight" role="status">
-                {recorder.state === 'starting' ? t.tones.starting : t.tones.recording}
-                <LevelMeter level={recorder.level} />
-              </p>
-            )}
-            <MicNote recorder={recorder} t={t} />
-            {heardNothing && <p className="notice">{t.tones.heardNothing}</p>}
-            {result && (
-              <div className="stack tight" role="status">
-                <strong>
-                  {result.score === 1
-                    ? t.tones.allRight
-                    : t.tones.someRight(
-                        result.syllables.filter((syllable) => syllable.right).length,
-                        result.syllables.length,
-                      )}
-                </strong>
-                <ul className="tone-results">
-                  {result.syllables.map((syllable, i) => (
-                    <li key={i} className={syllable.right ? 'right' : 'wrong'}>
-                      <span className="mono-label">{entry.readings[i]}</span>{' '}
-                      {syllable.expected === 0 || syllable.expected === 5
-                        ? t.tones.neutral
-                        : syllable.right
-                          ? `${t.tones.toneName(syllable.expected)} ✓`
-                          : syllable.heard === null
-                            ? t.tones.heardNothing
-                            : `${t.tones.expected(syllable.expected)}, ${t.tones.heardAs(syllable.heard)}`}
-                    </li>
-                  ))}
-                </ul>
-                {result.guessed && <p className="muted small">{t.tones.guessedRange}</p>}
-                {notice !== '' && <p className="muted small">{notice}</p>}
+                {busy ? (
+                  <button type="button" className="btn" onClick={recorder.stop}>
+                    {t.tones.stop}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => {
+                      player.stop();
+                      voice.stop();
+                      setResult(null);
+                      setHeardNothing(false);
+                      setRecording(null);
+                      recorder.start();
+                    }}
+                  >
+                    {result || heardNothing ? t.tones.again : t.tones.record}
+                  </button>
+                )}
+                {(result || heardNothing) && !busy && (
+                  <button type="button" className="btn ghost" onClick={next}>
+                    {t.tones.next}
+                  </button>
+                )}
               </div>
-            )}
-          </section>
-        )
-      )}
+              <PitchChart
+                system={system}
+                syllables={chartSyllables}
+                live={live}
+                label={t.tones.chart(chartSyllables.length)}
+              />
+              <div className="legend">
+                <span className="legend-item">
+                  <span className="line-key dashed" aria-hidden="true" />{' '}
+                  <Hint
+                    title={t.tones.target}
+                    body={
+                      locale === 'en'
+                        ? 'The dashed line shows the tone shape. 1 is low in your range and 5 is high.'
+                        : locale === 'zh-Hans'
+                          ? '虚线表示目标声调。1 是最低音，5 是最高音。'
+                          : '虛線表示目標聲調。1 是最低音，5 是最高音。'
+                    }
+                  />
+                </span>
+                <span className="legend-item">
+                  <span className="line-key solid" aria-hidden="true" />{' '}
+                  <Hint
+                    title={t.tones.yours}
+                    body={
+                      locale === 'en'
+                        ? 'The solid line follows your voice. Gaps mean no clear pitch was detected.'
+                        : locale === 'zh-Hans'
+                          ? '实线是你的音高，空白处没有检测到清晰音高。'
+                          : '實線是你的音高，空白處沒有偵測到清晰音高。'
+                    }
+                  />
+                </span>
+              </div>
+
+              {!canListen && <p className="muted small">{t.tones.noVoice}</p>}
+              {busy && (
+                <p className="row tight" role="status">
+                  {recorder.state === 'starting' ? t.tones.starting : t.tones.recording}
+                  <LevelMeter level={recorder.level} />
+                </p>
+              )}
+              <MicNote recorder={recorder} t={t} />
+              {heardNothing && <p className="notice">{t.tones.heardNothing}</p>}
+              {result && (
+                <div className="stack tight" role="status">
+                  <strong>
+                    {result.score === 1
+                      ? t.tones.allRight
+                      : t.tones.someRight(
+                          result.syllables.filter((syllable) => syllable.right).length,
+                          result.syllables.length,
+                        )}
+                  </strong>
+                  <ul className="tone-results">
+                    {result.syllables.map((syllable, i) => (
+                      <li key={i} className={syllable.right ? 'right' : 'wrong'}>
+                        <span className="mono-label">{entry.readings[i]}</span>{' '}
+                        {syllable.expected === 0 || syllable.expected === 5
+                          ? t.tones.neutral
+                          : syllable.right
+                            ? `${t.tones.toneName(syllable.expected)} ✓`
+                            : syllable.heard === null
+                              ? t.tones.heardNothing
+                              : `${t.tones.expected(syllable.expected)}, ${t.tones.heardAs(syllable.heard)}`}
+                      </li>
+                    ))}
+                  </ul>
+                  {result.guessed && <p className="muted small">{t.tones.guessedRange}</p>}
+                  {notice !== '' && <p className="muted small">{notice}</p>}
+                </div>
+              )}
+              {recording && !busy && <FrequencyView {...recording} player={player} />}
+            </section>
+          )
+        )}
+      </div>
+      <RangeCard system={system} />
       <p className="muted small">{t.tones.privacy}</p>
     </main>
   );

@@ -39,11 +39,12 @@ export function LearnIcon(): JSX.Element {
   );
 }
 
-export function FeedIcon(): JSX.Element {
+export function ExploreIcon(): JSX.Element {
   return (
     <NavIcon>
-      <rect x="5" y="2.5" width="14" height="19" rx="3" />
-      <path d="M10.5 9.5v5l4-2.5z" />
+      {[3, 14].flatMap((x) =>
+        [3, 14].map((y) => <rect key={x * 100 + y} x={x} y={y} width="7" height="7" rx="2" />),
+      )}
     </NavIcon>
   );
 }

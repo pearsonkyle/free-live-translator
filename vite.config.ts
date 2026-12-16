@@ -68,12 +68,16 @@ export default defineConfig({
           '**/*.{js,css,html,svg,png,webmanifest}',
           '**/*-latin-*.woff2',
           'content/manifest.json',
+          'scenes/*.webp',
+          // Keep model metadata available to pages and workers even when the
+          // browser reports an online connection with no usable network.
+          '{sherpa,mt,tts}/manifest.json',
           'content/core/**/*.{tsv,json,bin}',
           'content/licences/*.txt',
         ],
         // Model files are large and are cached by the model downloader instead.
         // Latin Extended stays: it has the tone marks of pinyin (ā, ǎ, ü).
-        globIgnores: ['sherpa/**', 'mt/**', 'tts/**', '404.html'],
+        globIgnores: ['{sherpa,mt,tts}/**/*.js', '404.html'],
         navigateFallback: `${BASE_PATH}index.html`,
         cleanupOutdatedCaches: true,
       },

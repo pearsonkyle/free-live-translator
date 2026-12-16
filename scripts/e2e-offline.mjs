@@ -103,7 +103,7 @@ function fakeModels() {
       api: add('tts', 'api.js', 10_000),
       wasm: add('tts', 'runtime.wasm', 150_000),
     },
-    voices: [voice('zh-huayan'), voice('yue-xiaomai')],
+    voices: [voice('zh-huayan'), voice('yue-xiaomai'), voice('en-lessac')],
   };
   files.set('sherpa/manifest.json', Buffer.from(JSON.stringify(speech)));
   files.set('mt/manifest.json', Buffer.from(JSON.stringify(translation)));
@@ -205,6 +205,11 @@ try {
   await page.goto(BASE + 'me/offline');
   const panel = page.getByRole('region', { name: 'Airplane mode' });
   await panel.getByText(/Ready for airplane mode|could not be saved/).waitFor({ timeout: 60_000 });
+  await panel.getByRole('button', { name: /Install all three languages/ }).click();
+  await panel.getByText('English voice', { exact: true }).waitFor();
+  await panel
+    .getByText(/Ready for airplane mode|could not be saved/)
+    .waitFor({ timeout: SAVE_TIMEOUT });
   console.log(
     `Saved for offline in ${String(Math.round((Date.now() - started) / 1000))} s:\n${(await panel.locator('li').allInnerTexts()).map((text) => `  ${text.replace(/\s+/g, ' ')}`).join('\n')}`,
   );
@@ -225,6 +230,24 @@ try {
     await page.locator('h1').first().waitFor({ timeout: 15_000 });
     await page.waitForTimeout(700);
   }
+  log.at('all illustrated scenes');
+  await page.goto(BASE + 'clips?language=both');
+  await page.locator('.scene-card .cel-actor').first().waitFor();
+  const pictures = await page
+    .locator('.scene-card image')
+    .evaluateAll((layers) =>
+      Array.from(new Set(layers.map((layer) => layer.getAttribute('href')))),
+    );
+  await page.evaluate(async (paths) => {
+    await Promise.all(
+      paths.map(async (path) => {
+        const img = new Image();
+        img.src = path;
+        await img.decode();
+      }),
+    );
+  }, pictures);
+  console.log('Offline scene layers decoded:', pictures.length);
   log.at('rare word');
   await page.goto(BASE + `dictionary/${encodeURIComponent(RARE_WORD)}`);
   await page.getByRole('heading', { level: 1, name: RARE_WORD }).waitFor({ timeout: 15_000 });
@@ -270,6 +293,9 @@ try {
     if (!/[一-鿿]{2,}/.test(text)) {
       throw new Error(`Unexpected translation: ${text}`);
     }
+    await page.getByRole('button', { name: 'Save phrase' }).first().click();
+    await page.getByRole('button', { name: 'Save to My words' }).click();
+    await page.getByText('Saved · My words').waitFor();
     await page
       .locator('.transcript li')
       .first()

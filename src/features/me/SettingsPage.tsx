@@ -218,6 +218,7 @@ export default function SettingsPage(): JSX.Element {
               detail={t.sceneStyleDetail}
               value={settings.sceneStyle}
               options={[
+                { value: 'retro', label: t.sceneRetro },
                 { value: 'flat', label: t.sceneFlat },
                 { value: 'storybook', label: t.sceneStorybook },
               ]}

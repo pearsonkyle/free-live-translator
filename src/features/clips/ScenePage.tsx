@@ -1,3 +1,4 @@
+import { deliveryFor } from './cast';
 import { useCallback, useMemo, useState, type JSX } from 'react';
 import { Link, useParams } from 'react-router';
 import { useReducedMotion } from '../../app/motion';
@@ -43,9 +44,18 @@ function useScenePlayer(
   const play = useCallback<LinePlayer['play']>(
     (line, index, rate, onEnd) => {
       const text = lesson.display(line.zh);
-      speak(text, lesson.voice, rate, onEnd, (timing) => {
-        onStart(index, text, timing);
-      });
+      const [pace, pitch] = deliveryFor(line.speaker);
+      speak(
+        text,
+        lesson.voice,
+        rate * pace,
+        onEnd,
+        (timing) => {
+          onStart(index, text, timing);
+        },
+        undefined,
+        pitch,
+      );
     },
     [speak, lesson, onStart],
   );
@@ -91,6 +101,7 @@ function SceneStage({
   const live: SceneLive = {
     playing,
     mouth: moment.mouth,
+    reading: syllables[moment.syllable]?.reading ?? '',
     face: line?.face ?? 'neutral',
     gesture: landed && !moment.done ? (beat?.gesture ?? null) : null,
     closeUp:
@@ -104,7 +115,7 @@ function SceneStage({
         : null,
   };
   return (
-    <div className="scene-stage">
+    <div className={playing ? 'scene-stage is-speaking' : 'scene-stage'}>
       <SceneArt
         scene={scene}
         speakers={speakers}
@@ -192,6 +203,20 @@ function SceneClip({ clip }: { clip: Clip }): JSX.Element {
         note={player.ready ? null : <p className="muted small">{t.noVoice}</p>}
         next={following ? { to: `/clips/${following.id}`, title: following.title } : null}
       />
+      <section className="stack tight">
+        <h2 className="section-title">{messages.list.cast}</h2>
+        <div className="row cast-links">
+          {speakers.map((person) => (
+            <Link
+              key={person.id}
+              className="btn"
+              to={'/clips?language=both&cast=' + encodeURIComponent(person.id)}
+            >
+              {lesson.display(person.zh)} · {person.name}
+            </Link>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

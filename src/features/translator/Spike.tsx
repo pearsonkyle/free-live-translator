@@ -32,7 +32,8 @@ import {
 } from '../../lib/preferences';
 import { safeLocalStorage, SessionMarker } from '../../lib/sessionMarker';
 import { parseMtResponse, parseWorkerResponse } from '../../lib/validate';
-import { prepareForTranslation } from '../../mt/normalize';
+import { Turns } from './turns';
+import { Phrase } from './Phrase';
 import type { SpokenLanguage } from '../../tts/voices';
 import { targetLang } from '../../mt/target';
 import { MAX_SOURCE_LENGTH, type MtRequest } from '../../mt/types';
@@ -232,6 +233,9 @@ const TranscriptRow = memo(function TranscriptRow({
   canRead,
   reading,
   onRead,
+  onRetry,
+  onChinese,
+  canChinese,
   onStopReading,
   convert,
   onLookup,
@@ -244,6 +248,9 @@ const TranscriptRow = memo(function TranscriptRow({
   /** Set while this line is being read. */
   reading: Reading['phase'] | null;
   onRead: (row: Row) => void;
+  onRetry: (row: Row) => void;
+  onChinese: (row: Row, speed: number) => void;
+  canChinese: boolean;
   onStopReading: () => void;
   /** Simplified → traditional for heard Chinese, when the learner reads traditional. */
   convert: ((text: string) => string) | null;
@@ -325,6 +332,35 @@ const TranscriptRow = memo(function TranscriptRow({
           <TranslationLine translation={translation} lang={outputLang} />
           {outputReadings}
         </>
+      )}
+      {translation.status === 'done' ? (
+        <Phrase
+          chinese={toChinese ? translation.text : text}
+          english={toChinese ? text : translation.text}
+          cantonese={toChinese === 'cantonese' || utterance?.lang === 'yue'}
+          written={toChinese === 'cantonese'}
+          readings={readings}
+          play={
+            canChinese
+              ? (speed) => {
+                  onChinese(row, speed);
+                }
+              : null
+          }
+        />
+      ) : (
+        translation.status !== 'pending' &&
+        translation.status !== 'none' && (
+          <button
+            type="button"
+            className="turn-retry"
+            onClick={() => {
+              onRetry(row);
+            }}
+          >
+            {t.retry}
+          </button>
+        )
       )}
       {showTimings && (
         <span className="timing">
@@ -422,8 +458,8 @@ export function Spike({
   /** True while a translation model load is under way, so a reload does not repeat it. */
   const mtBusyRef = useRef(false);
   const nextIdRef = useRef(0);
-  /** Id of the one translation of unfinished speech in flight, if any. */
-  const partialMtIdRef = useRef<number | null>(null);
+  const turns = useRef(new Turns());
+  const turnTarget = useRef<typeof myEnglish | null>(null);
   const captureRef = useRef<CaptureHandle | null>(null);
   const startingRef = useRef(false);
   const mountedRef = useRef(true);
@@ -465,6 +501,20 @@ export function Spike({
       }
     },
     [speak],
+  );
+
+  const readChinese = useCallback(
+    (row: Row, speed: number) => {
+      if (row.translation.status !== 'done') return;
+      unlockAudio();
+      speak(
+        row.id,
+        row.toChinese ? row.translation.text : row.text,
+        row.toChinese ?? (row.utterance?.lang === 'yue' ? 'cantonese' : 'mandarin'),
+        speed,
+      );
+    },
+    [speak, unlockAudio],
   );
 
   // Tap-to-learn: a tap on Chinese in a line opens the word sheet, in the
@@ -570,6 +620,8 @@ export function Spike({
     setClearArmed(false);
     // Lines still waiting for their Chinese are not read aloud once gone.
     autoReadRef.current.clear();
+    turns.current.clear();
+    turnTarget.current = null;
     stopReading();
     dispatch({ type: 'clear' });
   }, [stopReading]);
@@ -612,21 +664,24 @@ export function Spike({
   const addRow = useCallback(
     (text: string, utterance: UtteranceMessage | null, typed: TypedText | null = null): void => {
       if (utterance) {
-        partialMtIdRef.current = null; // a translation still running is for replaced words
+        turns.current.update(null);
       }
       const id = nextIdRef.current++;
       const plan = planRow(utterance, typed?.language ?? 'en', {
         owner: typingLanguage(localeRef.current),
-        myEnglish: myEnglishRef.current,
+        myEnglish: (utterance && turnTarget.current) || myEnglishRef.current,
         myChinese: myChineseRef.current,
-        readsIn: localeRef.current === 'zh-Hant' ? 'cantonese' : 'mandarin',
+        readsIn:
+          ((utterance && turnTarget.current) || myEnglishRef.current) === 'cantonese'
+            ? 'cantonese'
+            : 'mandarin',
       });
+      if (utterance) turnTarget.current = null;
       const { toChinese, large } = plan;
       const textLang = utterance ? (utterance.lang === 'en' ? 'en' : 'zh') : (typed?.lang ?? 'en');
-      const canTranslate = mtReadyRef.current && text.length <= MAX_SOURCE_LENGTH;
       const translation: Translation = !plan.translate
         ? { status: 'none' }
-        : canTranslate
+        : mtReadyRef.current || mtBusyRef.current
           ? { status: 'pending' }
           : { status: 'unavailable' };
       dispatch({
@@ -639,45 +694,36 @@ export function Spike({
       if (large) {
         autoReadRef.current.set(id, toChinese ?? 'en');
       }
-      if (toChinese === null) {
-        mtRef.current?.postMessage({
-          type: 'translate',
-          id,
-          text: prepareForTranslation(text, utterance?.lang ?? null),
-          direction: 'zh-en',
-        });
-      } else {
-        mtRef.current?.postMessage({
-          type: 'translate',
-          id,
-          text,
-          direction: 'en-zh',
-          target: toChinese,
-        });
-      }
+      turns.current.add({
+        id,
+        text,
+        lang: utterance?.lang ?? typed?.language ?? 'en',
+        target: toChinese,
+      });
     },
     [],
   );
 
-  /** Shows the words so far and translates them, one request at a time. */
   const showPartial = useCallback((text: string, lang: LanguageCode): void => {
-    dispatch({ type: 'partial', text, lang });
-    if (
-      text !== '' &&
-      needsTranslation(lang) &&
-      mtReadyRef.current &&
-      partialMtIdRef.current === null &&
-      text.length <= MAX_SOURCE_LENGTH
-    ) {
-      const id = nextIdRef.current++;
-      partialMtIdRef.current = id;
-      mtRef.current?.postMessage({
-        type: 'translate',
-        id,
-        text: prepareForTranslation(text, lang),
-        direction: 'zh-en',
-      });
+    const valid = lang === 'en' || needsTranslation(lang);
+    dispatch({ type: 'partial', text: valid ? text : '', lang });
+    if (!text || !valid) {
+      turns.current.update(null);
+      turnTarget.current = null;
+      return;
     }
+    turnTarget.current ??= myEnglishRef.current;
+    const target = turnTarget.current;
+    turns.current.update(
+      lang === 'en' && target === 'off'
+        ? null
+        : {
+            id: nextIdRef.current++,
+            text,
+            lang,
+            target: lang === 'en' && target !== 'off' ? target : null,
+          },
+    );
   }, []);
 
   const startMtWorker = useCallback((): void => {
@@ -687,18 +733,13 @@ export function Spike({
     const mt = deps.createMtWorker();
     mtRef.current = mt;
     mt.onmessage = (event): void => {
-      const message = parseMtResponse(event.data);
-      if (!message) {
-        return;
-      }
-      // Replies about unfinished speech never touch the transcript or its totals.
-      if ('id' in message && message.id === partialMtIdRef.current) {
-        partialMtIdRef.current = null;
-        if (message.type === 'translation') {
-          dispatch({ type: 'partialEnglish', text: message.text });
-        }
-        return;
-      }
+      if (mtRef.current !== mt) return;
+      const raw = parseMtResponse(event.data);
+      if (!raw) return;
+      const message = turns.current.receive(raw, (text) => {
+        dispatch({ type: 'partialTranslation', text });
+      });
+      if (!message) return;
       switch (message.type) {
         case 'progress':
           dispatch({
@@ -709,6 +750,9 @@ export function Spike({
           break;
         case 'ready':
           mtReadyRef.current = true;
+          turns.current.ready((request) => {
+            mt.postMessage(request);
+          });
           mtBusyRef.current = false;
           dispatch({ type: 'mtReady', ready: message });
           if (myEnglishRef.current !== 'off') {
@@ -734,6 +778,9 @@ export function Spike({
           break;
         case 'error':
           if (message.id === undefined) {
+            turns.current.reset();
+            autoReadRef.current.clear();
+            mtReadyRef.current = false;
             mtBusyRef.current = false;
             dispatch({
               type: 'mtFailed',
@@ -747,6 +794,9 @@ export function Spike({
       }
     };
     mt.onerror = (event): void => {
+      if (mtRef.current !== mt) return;
+      turns.current.reset();
+      autoReadRef.current.clear();
       mtReadyRef.current = false;
       mtBusyRef.current = false;
       const text = textRef.current;
@@ -758,6 +808,19 @@ export function Spike({
     mt.postMessage({ type: 'init', baseUrl: deps.mtBaseUrl });
   }, [deps, speak]);
 
+  const retryRow = useCallback(
+    (row: Row) => {
+      if (!mtReadyRef.current && !mtBusyRef.current) startMtWorker();
+      dispatch({ type: 'translation', id: row.id, translation: { status: 'pending' } });
+      turns.current.add({
+        id: row.id,
+        text: row.text,
+        lang: row.utterance?.lang ?? (row.toChinese ? 'en' : 'zh'),
+        target: row.toChinese,
+      });
+    },
+    [startMtWorker],
+  );
   const loadModels = useCallback((): void => {
     dispatch({ type: 'load' });
     // Ask the browser not to evict the cached model files.
@@ -789,6 +852,7 @@ export function Spike({
           dispatch(message);
           break;
         case 'flushed':
+          showPartial('', 'unknown');
           break;
         case 'error':
           dispatch(message);
@@ -1055,6 +1119,22 @@ export function Spike({
         </button>
       </header>
 
+      <div className="pair-bar">
+        <span>{locale === 'en' ? 'English ↔' : locale === 'zh-Hans' ? '英语 ↔' : '英語 ↔'}</span>
+        <select
+          aria-label={t.sectionTranslation}
+          value={myEnglish}
+          onChange={(event) => {
+            changeMyEnglish(event.target.value === 'cantonese' ? 'cantonese' : 'mandarin');
+            if (chineseOnly && !busy) changeChineseOnly(false);
+          }}
+        >
+          {myEnglish === 'off' && <option value="off">{t.myEnglishOff}</option>}
+          <option value="mandarin">{t.mandarinName} · 中文</option>
+          <option value="cantonese">{t.cantoneseName} · 粵語</option>
+        </select>
+        {chineseOnly && <span>{t.chineseOnly}</span>}
+      </div>
       <main className="spike-feed">
         {previousCrashSec !== null && (
           <p className="notice warning">{t.previousCrash(t.duration(previousCrashSec))}</p>
@@ -1148,12 +1228,20 @@ export function Spike({
                 ? convert(state.partial.text)
                 : state.partial.text}
             </span>
-            {state.partial.english !== null && (
-              <span className="english">{state.partial.english}</span>
+            {state.partial.translation !== null && (
+              <span className="english" lang={state.partial.lang === 'en' ? 'zh' : 'en'}>
+                {state.partial.translation}
+              </span>
             )}
           </div>
         )}
-        <ol className="transcript" aria-label={t.transcript} ref={transcriptRef}>
+        <ol
+          className="transcript"
+          aria-live="polite"
+          aria-relevant="additions text"
+          aria-label={t.transcript}
+          ref={transcriptRef}
+        >
           {state.rows.map((row) => (
             <TranscriptRow
               key={row.id}
@@ -1162,6 +1250,13 @@ export function Spike({
               canRead={canRead(row)}
               reading={speech.reading?.key === row.id ? speech.reading.phase : null}
               onRead={readRow}
+              onRetry={retryRow}
+              canChinese={
+                voiceFor(
+                  row.toChinese ?? (row.utterance?.lang === 'yue' ? 'cantonese' : 'mandarin'),
+                ) !== null
+              }
+              onChinese={readChinese}
               onStopReading={speech.stop}
               convert={convert}
               onLookup={onLookup}
@@ -1172,7 +1267,7 @@ export function Spike({
         {state.trimmed && <p className="empty">{t.trimmed(String(MAX_ROWS))}</p>}
       </main>
 
-      <footer className="dock">
+      <footer className="dock" data-setup={showSetup || undefined}>
         <form className="try" onSubmit={submitTyped}>
           <label htmlFor="typed-text" className="visually-hidden">
             {typingBox.language === 'en' ? t.typeEnglish : t.typeChinese}
@@ -1219,6 +1314,7 @@ export function Spike({
               <button
                 type="button"
                 className="route-chip"
+                data-repeated={(!chineseOnly && myEnglish !== 'off') || undefined}
                 aria-haspopup="dialog"
                 onClick={() => {
                   setSettingsOpen(true);

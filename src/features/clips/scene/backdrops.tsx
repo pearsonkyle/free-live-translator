@@ -42,6 +42,21 @@ export const SETS: Record<SceneId, SceneSet> = {
     kind: 'room',
     back: () => (
       <g>
+        {[8, 248].map((x) => (
+          <g key={x} transform={`translate(${String(x)} 5)`}>
+            <rect width="104" height="121" rx="9" fill="#395568" />
+            <rect x="4" y="4" width="96" height="111" rx="6" fill="#b9dfed" />
+            <path fill="#fff1cb" d="M4 40 Q20 19 32 33 Q46 24 62 40 Z M64 23 Q80 10 99 23Z" />
+            <path fill="#86b4c3" d="M4 98 V61 H17 V50 H37 V70 H62 V42 H80 V60 H100 V115 H4Z" />
+            <path
+              fill="#537d80"
+              d="M4 115 V83 Q11 65 24 76 Q30 56 49 77 Q72 60 74 83 Q90 60 100 77 V115Z"
+            />
+            <path stroke="#395568" strokeWidth="3" d="M52 2 V115 M3 46 H100" />
+            <path fill="#fff" opacity=".23" d="M15 4 H36 L4 67 V27 Z M79 4 H88 L32 114 H23Z" />
+          </g>
+        ))}
+        <path fill="#ffdf94" opacity=".19" d="M10 5 H90 L230 166 H140Z" />
         <Pendant x={52} drop={26} />
         <Pendant x={308} drop={26} />
         <g>

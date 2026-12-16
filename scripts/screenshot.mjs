@@ -20,7 +20,12 @@ const WAV = process.env.SCREENSHOT_WAV;
 /** Waits for the settings sheet's open or close animation to finish. */
 async function settled(page) {
   await page.evaluate(() =>
-    Promise.all(document.getAnimations().map((animation) => animation.finished)),
+    Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+        .map((animation) => animation.finished),
+    ),
   );
   await page.waitForTimeout(300);
 }

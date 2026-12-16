@@ -52,7 +52,7 @@ export interface State {
   /** Newest first, at most MAX_ROWS. */
   rows: Row[];
   /** Speech that has not finished yet: the words so far and their translation. */
-  partial: { text: string; lang: LanguageCode; english: string | null } | null;
+  partial: { text: string; lang: LanguageCode; translation: string | null } | null;
   /** Totals for the whole session, including rows already trimmed. */
   stats: SessionStats;
   /** True once old rows have been dropped from the screen. */
@@ -71,7 +71,7 @@ export type Action =
   | { type: 'mtReady'; ready: MtReadyMessage }
   | { type: 'mtFailed'; message: string }
   | { type: 'partial'; text: string; lang: LanguageCode }
-  | { type: 'partialEnglish'; text: string }
+  | { type: 'partialTranslation'; text: string }
   | { type: 'row'; row: Row }
   /** Removes every line from the screen; session totals are kept. */
   | { type: 'clear' }
@@ -147,6 +147,11 @@ export function reducer(state: State, action: Action): State {
       return {
         ...state,
         mtStatus: 'failed',
+        rows: state.rows.map((row) =>
+          row.translation.status === 'pending'
+            ? { ...row, translation: { status: 'failed' } }
+            : row,
+        ),
         mtProgress: null,
         reverseProgress: null,
         errors: withError(state, action.message),
@@ -155,13 +160,11 @@ export function reducer(state: State, action: Action): State {
       return {
         ...state,
         partial:
-          action.text === ''
-            ? null
-            : { text: action.text, lang: action.lang, english: state.partial?.english ?? null },
+          action.text === '' ? null : { text: action.text, lang: action.lang, translation: null },
       };
-    case 'partialEnglish':
+    case 'partialTranslation':
       return state.partial
-        ? { ...state, partial: { ...state.partial, english: action.text } }
+        ? { ...state, partial: { ...state.partial, translation: action.text } }
         : state;
     case 'row':
       return {
@@ -173,7 +176,7 @@ export function reducer(state: State, action: Action): State {
         stats: action.row.utterance ? addUtterance(state.stats, action.row.utterance) : state.stats,
       };
     case 'clear':
-      return { ...state, rows: [], trimmed: false };
+      return { ...state, partial: null, rows: [], trimmed: false };
     case 'translation':
       return {
         ...state,

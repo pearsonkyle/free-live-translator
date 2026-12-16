@@ -198,6 +198,15 @@ describe('readings under Chinese lines', () => {
     expect(row.querySelector('.readings')?.textContent).toMatch(/^yínháng zài /);
     // Tone colours are on by default.
     expect(row.querySelector('.readings .t2')).not.toBeNull();
+    const bank = within(row).getByRole('button', { name: /银行 · yín háng/ });
+    await userEvent.hover(bank);
+    expect(row.querySelector('.word-snippet')).toHaveTextContent('银行');
+    await userEvent.unhover(bank);
+    expect(row.querySelector('.word-snippet')).toBeNull();
+    await userEvent.click(bank);
+    expect(row.querySelector('.word-snippet')).toHaveTextContent('yín háng');
+    await userEvent.keyboard('{Escape}');
+    expect(row.querySelector('.word-snippet')).toBeNull();
 
     s.worker.emit({ type: 'utterance', text: '你好', lang: 'zh', ...HEARD });
     const heard = screen.getByText('你好').closest('li');

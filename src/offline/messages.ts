@@ -71,6 +71,7 @@ const en: SyncMessages = {
     speech: 'Speech recognition',
     'voice-zh': 'Mandarin voice',
     translation: 'Translation',
+    'voice-en': 'English voice',
     'voice-yue': 'Cantonese voice',
   },
   itemDetails: {
@@ -78,6 +79,7 @@ const en: SyncMessages = {
     speech: 'Hears what you say in Talk, Shadowing and the translator',
     'voice-zh': 'Reads lessons, stories and conversations aloud',
     translation: 'Chinese to English and back',
+    'voice-en': 'Reads English translations aloud',
     'voice-yue': 'Reads Cantonese aloud',
   },
   states: {
@@ -126,6 +128,7 @@ const zhHans: SyncMessages = {
     speech: '语音识别',
     'voice-zh': '普通话朗读',
     translation: '翻译',
+    'voice-en': '英语朗读',
     'voice-yue': '粤语朗读',
   },
   itemDetails: {
@@ -133,6 +136,7 @@ const zhHans: SyncMessages = {
     speech: '在对话、跟读和翻译中听你说话',
     'voice-zh': '朗读课程、故事和对话',
     translation: '中文和英文互译',
+    'voice-en': '用英语朗读译文',
     'voice-yue': '用粤语朗读',
   },
   states: {
@@ -179,6 +183,7 @@ const zhHant: SyncMessages = {
     speech: '語音辨識',
     'voice-zh': '普通話朗讀',
     translation: '翻譯',
+    'voice-en': '英語朗讀',
     'voice-yue': '粵語朗讀',
   },
   itemDetails: {
@@ -186,6 +191,7 @@ const zhHant: SyncMessages = {
     speech: '在對話、跟讀和翻譯中聽你說話',
     'voice-zh': '朗讀課程、故事和對話',
     translation: '中文和英文互譯',
+    'voice-en': '用英語朗讀譯文',
     'voice-yue': '用粵語朗讀',
   },
   states: {

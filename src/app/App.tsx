@@ -4,6 +4,7 @@ import { LocaleContext } from '../i18n/context';
 import { detectLocale, readLocale, saveLocale, type Locale } from '../i18n/locale';
 import { safeLocalStorage } from '../lib/sessionMarker';
 import SpikePage from '../features/translator/SpikePage';
+import Explore from './Explore';
 import { AppShell } from './AppShell';
 import { SetLocaleContext } from './localeControl';
 
@@ -74,6 +75,7 @@ export function App(): JSX.Element {
       <SetLocaleContext value={changeLocale}>
         <Routes>
           <Route element={<AppShell />}>
+            <Route path="explore" element={<Explore />} />
             <Route index element={<SpikePage onLocaleChange={changeLocale} />} />
             <Route
               element={

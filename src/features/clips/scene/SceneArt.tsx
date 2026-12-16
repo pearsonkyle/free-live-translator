@@ -3,6 +3,8 @@ import type { Face, Gesture, PropId, SceneId, Speaker, Spot } from '../../../con
 import { useSettings, type Settings } from '../../../app/settings';
 import { SETS } from './backdrops';
 import { FEET, HEIGHT, HORIZON, WIDTH } from './geometry';
+import { hasPortraits } from './portraits';
+import { RetroCel, Ensemble } from './RetroCel';
 import { Character } from './Character';
 import { PROP_ART } from './props';
 import { lookOf, type Mouth } from './timing';
@@ -16,8 +18,8 @@ import './flat.css';
  * speaker, their mouth, and at most one cut-in or gesture per line. With
  * reduced motion it stays still.
  *
- * Two looks share the same drawing: flat solid shapes (the default) and
- * storybook, with outlines and soft light. The choice is in Settings.
+ * Retro scenes use a painted cel where available and inked SVG elsewhere.
+ * Flat and Storybook keep the alternate SVG designs.
  */
 
 const X: Record<Spot, number> = { left: 78, middle: 180, right: 282 };
@@ -30,6 +32,7 @@ export interface SceneLive {
   /** True while a line is being played. */
   playing: boolean;
   mouth: Mouth;
+  reading?: string;
   face: Face;
   gesture: Gesture | null;
   /** The thing the picture cuts in to, with its word, once that word has been said. */
@@ -161,6 +164,13 @@ export function SceneArt({
   const speaker = speakers.find((one) => one.id === speaking) ?? null;
   const camera = useCamera(speaker ? X[speaker.spot] : null, live?.playing ?? false, still);
   const outdoor = set.kind === 'outdoor';
+  const cel =
+    drawn === 'retro' &&
+    ((scene === 'cafe' && speakers.some((s) => s.id === 'waiter')) ||
+      (scene === 'classroom' && speakers.some((s) => s.id === 'teacher')) ||
+      scene === 'metro')
+      ? scene
+      : null;
 
   return (
     <svg
@@ -196,62 +206,75 @@ export function SceneArt({
       </defs>
       <g clipPath={`url(#${uid}-frame)`}>
         <g ref={camera} className="scene-camera">
-          <rect x={0} y={0} width={WIDTH} height={HORIZON} fill={`url(#${uid}-wall)`} />
-          <rect
-            x={0}
-            y={HORIZON}
-            width={WIDTH}
-            height={HEIGHT - HORIZON}
-            fill={`url(#${uid}-floor)`}
-          />
-          {set.kind === 'room' && (
-            <g>
-              <path
-                className="scene-floor-line"
-                d={[-100, -20, 60, 140, 220, 300, 380, 460]
-                  .map(
-                    (x) =>
-                      `M${String(180 + (x - 180) * 0.4)} ${String(HORIZON)} L${String(x)} ${String(HEIGHT)}`,
-                  )
-                  .join(' ')}
-              />
-              <rect className="scene-skirting" x={0} y={HORIZON - 4} width={WIDTH} height={5} />
-            </g>
-          )}
-          {outdoor && (
-            <rect className="scene-horizon" x={0} y={HORIZON - 1} width={WIDTH} height={2} />
-          )}
-          <set.back />
-          {set.kind === 'room' && (
-            <path
-              fill={`url(#${uid}-ray)`}
-              d={`M58 0 h46 l118 ${String(HORIZON + 34)} h-72 Z M128 0 h22 l94 ${String(HORIZON + 34)} h-38 Z`}
+          {cel ? (
+            <RetroCel scene={cel} speaker={speaker?.id ?? null} live={still ? undefined : live} />
+          ) : drawn === 'retro' && hasPortraits(speakers) ? (
+            <Ensemble
+              scene={scene}
+              speakers={speakers}
+              speaking={speaking}
+              live={still ? undefined : live}
             />
-          )}
-          {speaker && (
-            <ellipse cx={X[speaker.spot]} cy={118} rx={66} ry={80} fill={`url(#${uid}-spot)`} />
-          )}
-          {speakers.map((one, i) => {
-            const look = lookOf(one, i);
-            const talking = one.id === speaking;
-            const scale = look.age === 'child' ? 0.8 : 1;
-            return (
-              <g
-                key={one.id}
-                transform={`translate(${String(X[one.spot])} ${String(FEET)}) scale(${String(scale)})`}
-              >
-                <Character
-                  look={look}
-                  facing={facingOf(one, speakers)}
-                  mouth={talking && live && !still ? live.mouth : 'closed'}
-                  face={talking && live ? live.face : 'neutral'}
-                  gesture={talking && live ? live.gesture : null}
-                  speaking={talking}
+          ) : (
+            <>
+              <rect x={0} y={0} width={WIDTH} height={HORIZON} fill={`url(#${uid}-wall)`} />
+              <rect
+                x={0}
+                y={HORIZON}
+                width={WIDTH}
+                height={HEIGHT - HORIZON}
+                fill={`url(#${uid}-floor)`}
+              />
+              {set.kind === 'room' && (
+                <g>
+                  <path
+                    className="scene-floor-line"
+                    d={[-100, -20, 60, 140, 220, 300, 380, 460]
+                      .map(
+                        (x) =>
+                          `M${String(180 + (x - 180) * 0.4)} ${String(HORIZON)} L${String(x)} ${String(HEIGHT)}`,
+                      )
+                      .join(' ')}
+                  />
+                  <rect className="scene-skirting" x={0} y={HORIZON - 4} width={WIDTH} height={5} />
+                </g>
+              )}
+              {outdoor && (
+                <rect className="scene-horizon" x={0} y={HORIZON - 1} width={WIDTH} height={2} />
+              )}
+              <set.back />
+              {set.kind === 'room' && (
+                <path
+                  fill={`url(#${uid}-ray)`}
+                  d={`M58 0 h46 l118 ${String(HORIZON + 34)} h-72 Z M128 0 h22 l94 ${String(HORIZON + 34)} h-38 Z`}
                 />
-              </g>
-            );
-          })}
-          <set.front />
+              )}
+              {speaker && (
+                <ellipse cx={X[speaker.spot]} cy={118} rx={66} ry={80} fill={`url(#${uid}-spot)`} />
+              )}
+              {speakers.map((one, i) => {
+                const look = lookOf(one, i);
+                const talking = one.id === speaking;
+                const scale = look.age === 'child' ? 0.8 : 1;
+                return (
+                  <g
+                    key={one.id}
+                    transform={`translate(${String(X[one.spot])} ${String(FEET)}) scale(${String(scale)})`}
+                  >
+                    <Character
+                      look={look}
+                      facing={facingOf(one, speakers)}
+                      mouth={talking && live && !still ? live.mouth : 'closed'}
+                      face={talking && live ? live.face : 'neutral'}
+                      gesture={talking && live ? live.gesture : null}
+                      speaking={talking}
+                    />
+                  </g>
+                );
+              })}
+              <set.front />
+            </>
+          )}
         </g>
         <rect x={0} y={0} width={WIDTH} height={HEIGHT} fill={`url(#${uid}-vignette)`} />
         {live?.closeUp && (

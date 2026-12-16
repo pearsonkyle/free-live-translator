@@ -235,14 +235,16 @@ export class Segmenter {
    */
   private languageOf(text: string, result: unknown, settled: boolean): LanguageCode | null {
     const tag = parseLanguageTag(readField(result, 'lang'));
-    if (!this.options.chineseOnly && tag !== 'ja' && tag !== 'ko') {
+    if (hasKanaOrHangul(text)) return null;
+    const han = /\p{Script=Han}/u.test(text);
+    if (tag === 'unknown' && !han)
+      return /[a-z]/i.test(text) && !this.options.chineseOnly ? 'en' : null;
+    if ((tag === 'ja' || tag === 'ko') && !han) return null;
+    if (!this.options.chineseOnly && tag !== 'unknown' && tag !== 'ja' && tag !== 'ko') {
       if (settled && (tag === 'zh' || tag === 'yue')) {
         this.variety = tag;
       }
       return tag;
-    }
-    if (hasKanaOrHangul(text)) {
-      return null;
     }
     const variety = chineseVariety(text, this.variety);
     if (settled) {

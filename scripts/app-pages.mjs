@@ -12,6 +12,8 @@ export const ROUTES = [
   ['word-set', 'learn/hsk1-u1-w1'],
   ['story', 'learn/story/hsk1-hello'],
   ['test', 'learn/test/hsk1'],
+  ['explore', 'explore'],
+  ['pinyin', 'tones?sounds'],
   ['feed', 'feed'],
   ['review', 'review'],
   ['dictionary', 'dictionary'],

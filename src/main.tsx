@@ -12,6 +12,17 @@ import { afterLoad } from './app/afterLoad';
 import { startAppearance } from './app/appearance';
 import { useSettings } from './app/settings';
 
+// Retire saved one-way defaults once. Subsequent explicit choices still persist.
+try {
+  if (!localStorage.getItem('two-way-v1')) {
+    if (localStorage.getItem('my-english') === 'off') localStorage.removeItem('my-english');
+    if (localStorage.getItem('chinese-only') === 'on') localStorage.removeItem('chinese-only');
+    localStorage.setItem('two-way-v1', 'yes');
+  }
+} catch {
+  /* The app also works without persistent preferences. */
+}
+
 const rootElement = document.getElementById('root');
 if (!rootElement) {
   throw new Error('Root element #root not found');

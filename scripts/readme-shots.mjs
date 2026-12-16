@@ -149,6 +149,18 @@ try {
   await open(page, 'feed');
   await shoot(page, 'feed.png');
 
+  for (const name of [
+    'explore',
+    'clips',
+    'tones?sounds',
+    'clips/taxi',
+    'clips/family',
+    'clips/metro',
+    'clips/canyou',
+  ]) {
+    await open(page, name);
+    await shoot(page, name.replace('/', '-').replace('?', '-') + '.png');
+  }
   await open(page, 'clips/cafe');
   await shoot(page, 'clip.png');
 

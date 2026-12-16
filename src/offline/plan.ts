@@ -3,7 +3,7 @@
  * rules can be tested without a network or a browser.
  */
 
-export type SyncItemId = 'packs' | 'speech' | 'voice-zh' | 'translation' | 'voice-yue';
+export type SyncItemId = 'packs' | 'speech' | 'voice-zh' | 'translation' | 'voice-en' | 'voice-yue';
 
 /** Learning content first, then what speaking needs, then translation. */
 const ORDER: readonly SyncItemId[] = ['packs', 'speech', 'voice-zh', 'translation', 'voice-yue'];

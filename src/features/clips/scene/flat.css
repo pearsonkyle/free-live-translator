@@ -668,3 +668,15 @@
 .scene-art.flat .pw {
   fill: #8e5a3a;
 }
+
+.scene-art.flat .scene-person .scene-hair-shine {
+  display: inline;
+  opacity: 0.24;
+  stroke: #ffdfb5;
+}
+.scene-art.flat .scene-person .scene-iris {
+  fill: #b47150;
+}
+.scene-art.flat .scene-person .scene-cheeks ellipse {
+  opacity: 0.38;
+}

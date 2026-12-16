@@ -132,6 +132,35 @@ describe('scene picture', () => {
     expect(container.querySelectorAll('.scene-blink')).toHaveLength(2);
   });
 
+  it('animates just the speaking painted face and respects reduced motion', () => {
+    const people = [
+      { id: 'mark', spot: 'left' as const, name: 'Mark', zh: '马克' },
+      { id: 'li', spot: 'right' as const, name: 'Li', zh: '小李' },
+    ];
+    const scene = (still: boolean) => (
+      <SceneArt
+        scene="metro"
+        style="retro"
+        speakers={people}
+        speaking="mark"
+        still={still}
+        live={{
+          playing: true,
+          mouth: 'open',
+          reading: 'hǎo',
+          face: 'happy',
+          closeUp: null,
+          gesture: null,
+        }}
+      />
+    );
+    const { container, rerender } = render(scene(false));
+    expect(container.querySelector('image')?.getAttribute('href')).toContain('scenes/metro.webp');
+    expect(container.querySelectorAll('[data-mouth=open]')).toHaveLength(1);
+    rerender(scene(true));
+    expect(container.querySelectorAll('[data-mouth=closed]')).toHaveLength(2);
+  });
+
   it('puts the close-up in a corner when someone stands in the middle', () => {
     const three = [...speakers, { id: 'c', name: 'C', zh: '丙', spot: 'middle' as const }];
     const { container } = render(
@@ -167,10 +196,10 @@ describe('scene picture', () => {
     expect(container.querySelectorAll('.scene-eye')).toHaveLength(2);
   });
 
-  it('is drawn flat by default, in the style chosen in Settings, or as asked', () => {
+  it('is drawn in retro style by default, in the style chosen in Settings, or as asked', () => {
     const picture = (): SVGSVGElement | null => document.querySelector('svg.scene-art');
     const { rerender } = render(<SceneArt scene="cafe" speakers={speakers} speaking={null} />);
-    expect(picture()?.classList.contains('flat')).toBe(true);
+    expect(picture()?.classList.contains('retro')).toBe(true);
     act(() => {
       useSettings.getState().update({ sceneStyle: 'storybook' });
     });

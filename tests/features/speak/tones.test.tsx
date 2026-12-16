@@ -102,6 +102,14 @@ describe('saving tone practice', () => {
 });
 
 describe('the tone trainer', () => {
+  it('lets a learner switch from u to ü with a mouth-position hint', () => {
+    render(<TonesWith deps={speakDeps({ mic: fakeMic() })} />);
+    fireEvent.click(screen.getByText('Pinyin sounds'));
+    fireEvent.click(screen.getByRole('button', { name: 'lǜ' }));
+    expect(screen.getByText('绿')).toBeInTheDocument();
+    expect(screen.getByText(/rounded lips/)).toBeInTheDocument();
+    expect(screen.getByText(/chart checks pitch only/)).toBeInTheDocument();
+  });
   it('draws the pitch and says when every tone is right', async () => {
     useSettings.getState().update({ voiceRange: MALE });
     const mic = fakeMic();
@@ -115,6 +123,8 @@ describe('the tone trainer', () => {
 
     expect(await screen.findByText('All tones right.')).toBeInTheDocument();
     expect(mic.stop).toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Spectrogram' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Play my voice' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /pitch chart for 1 syllable/i })).toBeInTheDocument();
     expect(document.querySelector('.pitch-voice')).not.toBeNull();
     await waitFor(async () => {
@@ -212,7 +222,10 @@ describe('the tone trainer', () => {
     render(<TonesWith deps={speakDeps()} />);
     expect(screen.getByText('詩')).toBeInTheDocument();
     expect(screen.getByText(/measure your range first for the six tones/)).toBeInTheDocument();
-    expect(screen.queryByRole('group', { name: 'Language' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Cantonese' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   it('lets learners of both switch language', () => {

@@ -49,7 +49,7 @@ const CHECKS = {
   calm: flag,
   motion: oneOf(['system', 'reduce', 'full']),
   /** How the clip scenes are drawn: flat solid shapes, or storybook with outlines. */
-  sceneStyle: oneOf(['flat', 'storybook']),
+  sceneStyle: oneOf(['retro', 'flat', 'storybook']),
   textSize: oneOf(SIZES),
   hanziSize: oneOf(SIZES),
   experience: oneOf(['playful', 'classic']),
@@ -98,7 +98,7 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'paper',
   calm: false,
   motion: 'system',
-  sceneStyle: 'flat',
+  sceneStyle: 'retro',
   textSize: 'm',
   hanziSize: 'm',
   experience: 'playful',

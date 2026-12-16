@@ -142,6 +142,7 @@ export function VoiceProvider({
       onEnd?: () => void,
       onStart?: (timing: SpeechTiming) => void,
       wordReading?: string,
+      pitch = 1,
     ) => {
       stop();
       unlock();
@@ -150,19 +151,19 @@ export function VoiceProvider({
       const clip = language === 'mandarin' ? (sounds?.find(text, wordReading) ?? null) : null;
       if (sounds && clip) {
         pendingRef.current = { key, started: false, onEnd, onStart };
-        const speed = Math.min(MAX_SPEED, Math.max(MIN_SPEED, rate));
+        const speed = Math.min(MAX_SPEED, Math.max(MIN_SPEED, rate / pitch));
         playAudio(key, async () => {
           const samples = await decode(await sounds.bytes(clip), sounds.sampleRate);
           return {
             samples: timeStretch(samples, sounds.sampleRate, speed),
-            sampleRate: sounds.sampleRate,
+            sampleRate: Math.round(sounds.sampleRate * pitch),
           };
         });
         return;
       }
       if (voiceFor(language)) {
         pendingRef.current = { key, started: false, onEnd, onStart };
-        speakOwn(key, text, language, rate);
+        speakOwn(key, text, language, rate, pitch);
         return;
       }
       const synthesis = systemSynthesis();
@@ -176,6 +177,7 @@ export function VoiceProvider({
       utterance.voice = voice;
       utterance.lang = voice.lang;
       utterance.rate = rate;
+      utterance.pitch = pitch;
       utterance.onstart = () => {
         if (pendingRef.current === pending) {
           onStart?.({ kind: 'system', rate, startedAt: performance.now() });

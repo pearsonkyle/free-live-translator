@@ -17,7 +17,11 @@ export const TRANSLATION_BASE = `${BASE}mt/`;
 export const VOICE_BASE = `${BASE}tts/`;
 
 /** The voices the course speaks with, by item. */
-const VOICE_IDS = { 'voice-zh': 'zh-huayan', 'voice-yue': 'yue-xiaomai' } as const;
+const VOICE_IDS = {
+  'voice-en': 'en-lessac',
+  'voice-zh': 'zh-huayan',
+  'voice-yue': 'yue-xiaomai',
+} as const;
 
 function opener(name: string): () => Promise<SourceCache | null> {
   return async () => {
@@ -34,7 +38,7 @@ function opener(name: string): () => Promise<SourceCache | null> {
   };
 }
 
-function voiceSource(id: 'voice-zh' | 'voice-yue'): SyncSource {
+function voiceSource(id: keyof typeof VOICE_IDS): SyncSource {
   return manifestSource({
     baseUrl: VOICE_BASE,
     manifestName: TTS_MANIFEST_NAME,
@@ -113,5 +117,6 @@ export const SYNC_SOURCES: Record<SyncItemId, SyncSource> = {
     parse: parseMtManifest,
     files: (manifest) => manifest.files.flatMap((file) => file.parts),
   }),
+  'voice-en': voiceSource('voice-en'),
   'voice-yue': voiceSource('voice-yue'),
 };

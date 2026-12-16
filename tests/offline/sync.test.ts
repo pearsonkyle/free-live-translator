@@ -52,6 +52,7 @@ function setup(
     speech: fakeSource(240),
     'voice-zh': fakeSource(60),
     translation: fakeSource(300),
+    'voice-en': fakeSource(18),
     'voice-yue': fakeSource(70),
     ...sources,
   };
@@ -86,6 +87,12 @@ function setup(
 const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('offline saver', () => {
+  it('installs all voices without changing the Mandarin course', async () => {
+    const { engine, item } = setup({}, { allLanguages: () => true });
+    await engine.run();
+    for (const id of ['voice-zh', 'voice-en', 'voice-yue'] as const)
+      expect(item(id)?.state).toBe('ready');
+  });
   it('saves every item for the track, in order, then says it is done', async () => {
     const { all, store, engine, item, persist } = setup();
     await engine.run();

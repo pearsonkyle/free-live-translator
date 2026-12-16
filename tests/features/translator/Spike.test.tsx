@@ -86,7 +86,7 @@ describe('Spike', () => {
   it('starts with only the model download available', () => {
     render(<Spike deps={setup().deps} />);
     expect(screen.getByRole('heading', { name: /download the translator/i })).toBeInTheDocument();
-    expect(screen.getByText(/370 MB/)).toBeInTheDocument();
+    expect(screen.getByText(/505 MB/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /download models/i })).toBeEnabled();
     expect(screen.getByRole('button', { name: /start listening/i })).toBeDisabled();
   });
@@ -841,6 +841,30 @@ describe('Spike', () => {
     expect(screen.getByText(new RegExp(`${String(total)} done, mean 100 ms`))).toBeInTheDocument();
   });
 
+  it('previews English in Chinese and replaces it with the final pair', async () => {
+    const { worker, mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    worker.emit(READY);
+    mt.emit(MT_READY);
+    worker.emit({ type: 'partial', text: 'Where is', lang: 'en' });
+    expect(mt.sent.at(-1)).toMatchObject({ direction: 'en-zh', target: 'mandarin', id: 0 });
+    mt.emit({ type: 'translation', id: 0, text: '在哪里', ms: 50 });
+    expect(screen.getByText('在哪里')).toBeInTheDocument();
+    worker.emit({
+      type: 'utterance',
+      text: 'Where is the station?',
+      lang: 'en',
+      startSec: 0,
+      durationSec: 2,
+      decodeMs: 20,
+      rtf: 0.01,
+    });
+    mt.emit({ type: 'translation', id: 1, text: '车站在哪里？', ms: 50 });
+    expect(screen.queryByText('在哪里')).toBeNull();
+    expect(screen.getByText('车站在哪里？')).toBeInTheDocument();
+    expect(screen.getByText('Where is the station?')).toBeInTheDocument();
+  });
   describe('words so far', () => {
     beforeEach(() => {
       // Only heard Chinese here: no English model is prepared.
@@ -875,7 +899,10 @@ describe('Spike', () => {
       worker.emit({ type: 'partial', text: '你今天怎么', lang: 'zh' });
       expect(mt.sent).toHaveLength(2);
       mt.emit({ type: 'translation', id: 0, text: 'You today', ms: 200 });
-      expect(screen.getByText('You today')).toBeInTheDocument();
+      expect(screen.queryByText('You today')).toBeNull();
+      expect(mt.sent.at(-1)).toMatchObject({ text: '你今天怎么' });
+      mt.emit({ type: 'translation', id: 1, text: 'How are you today', ms: 50 });
+      expect(screen.getByText('How are you today')).toBeInTheDocument();
       expect(screen.queryAllByRole('listitem')).toHaveLength(0);
 
       worker.emit({ ...utterance, text: '你今天怎么样？' });

@@ -133,7 +133,7 @@ describe('Segmenter', () => {
       onUtterance: (u) => utterances.push(u),
     });
     seg.push(new Float32Array(VAD_WINDOW * 10));
-    expect(utterances[0]?.lang).toBe('unknown');
+    expect(utterances[0]?.lang).toBe('en');
   });
 
   it('reports speech start and end once each', () => {

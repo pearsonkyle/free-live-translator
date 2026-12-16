@@ -94,8 +94,7 @@ export const DEFAULT_ENGLISH_VOICE = 'en-lessac';
 
 /**
  * Picks the downloaded voice for a language. English uses the chosen English
- * voice, else any English one. Cantonese text falls back to the Mandarin voice
- * (it reads Traditional characters, in Mandarin). Null if nothing fits.
+ * voice, else any English one. Chinese voices must match the requested variety. Null if nothing fits.
  */
 export function pickVoice(
   language: SpokenLanguage,
@@ -114,7 +113,5 @@ export function pickVoice(
   if (exact) {
     return exact;
   }
-  return language === 'cantonese'
-    ? (VOICES.find((v) => v.language === 'mandarin' && have(v)) ?? null)
-    : null;
+  return null;
 }

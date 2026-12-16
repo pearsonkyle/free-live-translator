@@ -58,6 +58,24 @@ export const TONE_SETS: readonly ToneSet[] = [
     ],
   },
   {
+    id: 'sounds',
+    system: 'mandarin',
+    items: [
+      item('八', 'bā', [1], 'eight'),
+      item('趴', 'pā', [1], 'lie face down'),
+      item('鸡', 'jī', [1], 'chicken'),
+      item('七', 'qī', [1], 'seven'),
+      item('西', 'xī', [1], 'west'),
+      item('诗', 'shī', [1], 'poem'),
+      item('四', 'sì', [4], 'four'),
+      item('是', 'shì', [4], 'to be'),
+      item('路', 'lù', [4], 'road'),
+      item('绿', 'lǜ', [4], 'green'),
+      item('心', 'xīn', [1], 'heart'),
+      item('星', 'xīng', [1], 'star'),
+    ],
+  },
+  {
     id: 'pairs',
     system: 'mandarin',
     items: [

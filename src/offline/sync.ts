@@ -10,6 +10,7 @@ import type { SyncItem, SyncStore } from './syncState';
 
 export interface SyncDeps {
   sources: Record<SyncItemId, SyncSource>;
+  allLanguages?: () => boolean;
   track: () => 'mandarin' | 'cantonese' | 'both';
   online: () => boolean;
   connection: () => ConnectionInfo | null;
@@ -80,7 +81,9 @@ export function createSyncEngine(deps: SyncDeps, store: SyncStore): SyncEngine {
 
   const loop = async (save: boolean): Promise<void> => {
     halt = null;
-    const ids = syncItems(deps.track());
+    const ids = deps.allLanguages?.()
+      ? [...syncItems('both'), 'voice-en' as const]
+      : syncItems(deps.track());
     const known = new Map(items().map((item) => [item.id, item]));
     store.setState({
       phase: 'checking',

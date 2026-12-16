@@ -197,6 +197,19 @@ export function SyncPanel({ onSaved }: { onSaved: () => void }): JSX.Element {
   return (
     <Section title={t.title} className="sync-panel">
       <Status t={t} bytes={bytes} />
+      {!items.some((item) => item.id === 'voice-en') && (
+        <button
+          type="button"
+          className="btn"
+          onClick={() => void import('../../offline/browser').then((m) => m.installLanguages())}
+        >
+          {locale === 'en'
+            ? 'Install all three languages'
+            : locale === 'zh-Hans'
+              ? '离线安装英语、普通话和粤语'
+              : '離線安裝英語、普通話和粵語'}
+        </button>
+      )}
       {items.length > 0 && (
         <ul className="link-list">
           {items.map((item) => (

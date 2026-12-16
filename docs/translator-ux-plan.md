@@ -1,0 +1,82 @@
+# A bilingual conversation you can learn from
+
+This plan updates the original single-direction goal in [PLAN.md](../PLAN.md). It covers the browser app after a one-time installation. The audit used source code, the [saved phone screens](images/), and existing evaluation notes. The desktop proposals come from the layouts in code. Device timing, speech quality and the reported conversation still need live verification.
+
+## Implementation update
+
+The findings below describe the original audit. The browser now pairs transcripts with translations, offers all three voices in one offline install, and lets learners save corrected phrases for review. The [Pinyin trainer](images/pinyin-practice.png) includes listening pairs, mouth-position tips, recording playback and a [spectrogram](images/pronunciation-spectrum.png). The score covers tone shape only.
+
+The [Explore tab](images/explore.png) gives direct access to practice tools and a searchable clip library. [All 21 scenes](images/cast.webp) now use illustrated characters with timed animation and consistent speaker profiles. Chromium checks used synthetic speech and simulated phone and desktop viewports. Physical-device testing, native-speaker review, two-person conversations and delayed recall trials remain open.
+
+## 1. Make every turn readable in both languages
+
+The first release should let two people pass a phone back and forth without touching a language switch. Show **English ↔ Mandarin** or **English ↔ Cantonese** above the microphone. The selection sets the Chinese target for English speech. Recognize all three spoken languages on every turn. Mandarin and Cantonese both go to English. Keep the actual Chinese variety on the source and its pronunciation. Never infer the speaker from the interface language.
+
+| Finding                                                                                                                                                                                                                                                  | What to change                                                                                                                                                                                                                                                                              | How to verify                                                                                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| In [Spike.tsx](../src/features/translator/Spike.tsx), showPartial requests only Chinese → English. [state.ts](../src/features/translator/state.ts) carries the last English preview across edits.                                                        | Share one direction decision for typed text, drafts and final speech. Give each draft a turn ID and revision. Show the source immediately, reserve the second line and replace it with the matching draft translation. Discard late replies after corrections, stop, clear or finalization. | Delay a draft response, change its source language, then finalize. No old translation appears under new words.                                                                   |
+| [rowPlan.ts](../src/features/translator/rowPlan.ts) can leave spoken English untranslated. A saved Chinese-only setting also blocks English. Fresh installs normally follow the study track. Traditional UI currently implies Cantonese for some routes. | Default to two-way mode. Explain the change once for old one-way preferences. Let the study track seed the initial target, then remember the explicit selection independently of interface locale and script. Lock the target per turn.                                                     | Exercise old preferences, all three interface locales and a mid-sentence target change. The next turn uses the new target.                                                       |
+| [segmenter.ts](../src/asr/segmenter.ts) already handles some Japanese and Korean guesses, but unknown tags can pass through and some unsupported guesses get relabeled.                                                                                  | Keep raw tags internal. Use only English, Mandarin and Cantonese for accepted turns. Recover a misclassified turn only with supporting evidence. For ambiguous speech, offer “Choose what I spoke” with the three choices or repeat. Preserve names and numbers in mixed speech.            | Include short answers, ambiguous 好, English names in Chinese, noise and unsupported speech. Check both previews and finals. Do not promise perfect language detection.          |
+| addRow marks early or oversized turns unavailable. [queue.ts](../src/mt/queue.ts) skips the oldest queued item after four waiting requests. Drafts and finals share that queue.                                                                          | Hold finals until their direction is ready. Split long text at clause boundaries and reassemble in order. Prioritize finals, coalesce drafts and keep a bounded backlog. At capacity, visibly pause intake and drain. Keep failed source text with Retry and Edit.                          | Simulate cold start, a missing reverse model, ten rapid turns, a long sentence and a worker crash. Every accepted final has a matching translation or a visible recovery action. |
+
+**First implementation slice.** Extend the existing [translator tests](../tests/features/translator/) and [queue tests](../tests/mt/) with these failures before editing the worker. Track speech detected, source finalized, translation requested and result shown separately using local timings and counts only. This distinguishes a lost microphone segment from missing translation. Test interruptions during read-aloud because the app suppresses microphone input while playing its own voice. Keep automatic playback off by default and indicate when listening resumes.
+
+## 2. Make pronunciation trustworthy
+
+- **Match the voice to the badge.** [voices.ts](../src/tts/voices.ts) can substitute Mandarin when the Cantonese voice is missing. Remove that fallback across Translate, lessons, review and clips. Show “Download Cantonese voice” with its actual size, or “Cantonese audio unavailable offline” when disconnected. Keep the reading usable. Label recorded and synthesized examples in details.
+- **Separate speech from spelling.** [target.ts](../src/mt/target.ts) documents that the English model produces standard written Chinese. Hong Kong Traditional characters do not guarantee conversational Cantonese. Label that output “Standard written Chinese · Cantonese reading”. Start with reviewed spoken alternatives for frequent phrases. For example, teach Mandarin “谢谢 · xièxie” and Cantonese “多謝 · do1 ze6” for receiving a gift. Teach “唔該 · m4 goi1” for a service with a separate scene.
+- **Connect sound and text.** Keep the [word-aware readings](../src/features/translator/readings.ts) on either side of a translation. Align tone-marked Pinyin or numbered Jyutping with the Chinese words. Let a tap replay a word, then the whole phrase at normal or slow speed. Preserve pitch, highlight the current word only when timing is available, and never rely on color alone.
+- **Check the audio with people.** Inventory the bundled Mandarin clips and gaps in Cantonese coverage. Prioritize reviewed recordings for the first lessons and common exchanges. Have fluent reviewers check at least 30 examples per variety, including 银行 versus 行走, 一 and 不 in context, third-tone pairs, neutral tones, Cantonese final stops and similar tones. Flag uncertain readings and suppress unreliable scores. Test the actual installed voice offline. Measure time to first sound and cancellation on phones.
+- **Evaluate meaning separately.** The [small held-out Cantonese evaluation](mt-eval.md) rated 6 of 10 normalized translations fully correct. Build a fresh set with negation, times, prices and colloquial questions. Score transcription, meaning, readings and audio independently. Compare any replacement model on the same phrases, memory, download size and latency before adopting it.
+
+## 3. Simplify the screens
+
+The [translator screenshot](images/app.png) gives typed and spoken turns different hierarchies. The [lesson list](images/learn.png) uses heavy borders and shadows on nearly every action. The [café](images/clip.png) repeats the caption and puts five icon controls between the scene and the line. Keep the familiar navigation and yellow primary action. Give each view one obvious next step.
+
+| Surface          | Phone                                                                                                                                                                               | Desktop                                                                                                                                                                               |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Translate        | Compact pair selector and offline status. One scrolling history with the current turn just above a sticky mic and Type button. Keep controls above the keyboard and safe area.      | Keep the existing navigation rail. Use a central conversation column and a collapsible inspector for the selected turn, readings and saved phrases. Keep each language pair together. |
+| Learn            | Lead with Continue and a short description of the skill. Follow with due review and one suggested conversation. Collapse course detail and move schedule comparisons into progress. | Keep lesson and course outline side by side. Show the next practice task near the lesson.                                                                                             |
+| Clips and review | One caption with optional readings, labeled Replay and Slow controls, then “Try saying it”. Reveal the answer before showing rating buttons.                                        | Pair the scene with a selectable transcript. Open word details beside the active line without losing playback position.                                                               |
+
+**Example current turn on a phone**
+
+    English ↔ Mandarin                         Offline ready
+
+    English · Heard
+    Where is the train station?
+
+    Mandarin
+    火车站在哪里？
+    Huǒchēzhàn zài nǎlǐ?
+    Play     Slow     Save                         More
+
+    Listening…                         Stop listening    Type
+
+Keep the translation largest in both directions. Put corrections, copy and deletion in More, with undo for destructive actions. Mark changing words as a draft. Announce completed pairs once to screen readers. Pause automatic scrolling when someone reads history and offer “Jump to live”. Support keyboard navigation, visible focus, 44 px touch targets, zoom, long lines, dark themes and reduced motion.
+
+## 4. Pilot a modern anime look in one scene
+
+Use the existing [layered SVG scene renderer](../src/features/clips/scene/SceneArt.tsx). Start with the café and two original recurring characters. Draw three-quarter faces with expressive brows, clear silhouettes, light-catching eyes, tapered outlines and two-step cel shading. Give the café warm window light, a cooler background and one salient teaching prop. Synchronize a glance or gesture with the relevant word. Keep captions outside the illustration and preserve the still frame for reduced motion.
+
+Use warm neutral surfaces, dark ink, softer separators and one accent for actions. Reserve tone colors for readings. Apply the same character portraits to role-play and lesson completion. Keep live translation visually quiet. Bundle art locally, measure the added bytes and frame time against the current café, and expand only after checking recognizability at phone size and testing playback alongside local speech.
+
+## 5. Turn a conversation into practice
+
+Save a corrected line locally with its meaning, variety, reading and audio reference. Let the learner confirm machine translations before adding them to review. Avoid saving conversations or microphone recordings automatically.
+
+1. Listen once with the English meaning hidden. Pick the meaning or reveal it.
+2. Replay the difficult word slowly, shadow the phrase, and compare the local recording with the reference. Give one actionable hint when confident.
+3. Recall the phrase in a different scene. Schedule missed words through existing review. Keep Mandarin and Cantonese progress separate.
+4. Compare next-day and seven-day unaided recall with the existing review flow. Also measure whether learners can produce a new sentence with the same word. Keep results on device.
+
+## 6. Prove offline readiness and ship in stages
+
+Extend [offline planning](../src/offline/plan.ts) and [asset sources](../src/offline/sources.ts). Current sync depends on learning track, can omit Cantonese and has no English voice item. Offer a single “Install all three languages” action with measured download and storage estimates. Show separate readiness for recognition, both translation directions, three voices, readings, lessons and art. Verify local files and a short inference in each direction before claiming readiness. Distinguish files saved from models loaded. Resume interrupted downloads and repair only missing assets. Keep optional network integrations outside the offline workflow.
+
+| Milestone             | Release check                                                                                                                                                                                                                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A · Conversation      | Replay alternating English, Mandarin and Cantonese recordings, then run a real two-person session. Count missed speech separately. Require zero silently lost accepted turns, no stale pairings and correct direction on every fixture. Measure median and 95th percentile delay from speech end to final pair. |
+| B · Sound and offline | Install, close, switch to airplane mode and cold launch. Translate all four directions, play all voices, finish a lesson, save and review a phrase, then restart. Repeat with one missing pack, low storage and interrupted installation. No external requests or wrong-language playback.                      |
+| C · Responsive design | Test 320 and 390 px phones, landscape, tablet and 1280 px desktop with keyboard and 200% zoom. Include installed iPhone Safari, Android Chrome and desktop Safari and Chrome. Ask new users to start, switch variety, replay and save without coaching. Record errors and time to first bilingual turn.         |
+| D · Learning and art  | Test the café pilot against the current scene with the same dialogue. Check comprehension, delayed recall, distraction, download cost and smoothness on the slowest test phone before expanding the artwork.                                                                                                    |

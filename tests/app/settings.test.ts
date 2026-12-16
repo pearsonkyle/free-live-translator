@@ -42,12 +42,12 @@ describe('settings', () => {
     expect(parseSettings(JSON.stringify({ theme: 'auto' })).theme).toBe('auto');
   });
 
-  it('draws scenes flat by default, and falls back from an unknown style', () => {
-    expect(DEFAULT_SETTINGS.sceneStyle).toBe('flat');
+  it('uses retro scenes by default, and falls back from an unknown style', () => {
+    expect(DEFAULT_SETTINGS.sceneStyle).toBe('retro');
     expect(parseSettings(JSON.stringify({ sceneStyle: 'storybook' })).sceneStyle).toBe('storybook');
-    expect(parseSettings(JSON.stringify({ sceneStyle: 'neon' })).sceneStyle).toBe('flat');
+    expect(parseSettings(JSON.stringify({ sceneStyle: 'neon' })).sceneStyle).toBe('retro');
     // Settings saved before the choice existed get the new default.
-    expect(parseSettings(JSON.stringify({ theme: 'ink', calm: true })).sceneStyle).toBe('flat');
+    expect(parseSettings(JSON.stringify({ theme: 'ink', calm: true })).sceneStyle).toBe('retro');
   });
 
   it('ignores fields it does not know', () => {

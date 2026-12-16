@@ -117,6 +117,7 @@ const en: SpeakMessages = {
     cantonese: 'Cantonese',
     setNames: {
       single: 'Single tones',
+      sounds: 'Pinyin sounds',
       pairs: 'Tone pairs',
       sandhi: 'Tone changes',
       six: 'Six tones',
@@ -240,6 +241,7 @@ const zhHans: SpeakMessages = {
     cantonese: '粤语',
     setNames: {
       single: '单字声调',
+      sounds: '拼音辨音',
       pairs: '双音节声调',
       sandhi: '变调',
       six: '六个声调',
@@ -357,6 +359,7 @@ const zhHant: SpeakMessages = {
     cantonese: '粵語',
     setNames: {
       single: '單字聲調',
+      sounds: '拼音辨音',
       pairs: '雙音節聲調',
       sandhi: '變調',
       six: '六個聲調',

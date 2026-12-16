@@ -73,7 +73,13 @@ export interface SpeechOutput {
   /** The voice that would read this language now, if any is stored. */
   voiceFor: (language: SpokenLanguage) => Voice | null;
   /** Reads text aloud; `key` names the line (one line at a time). Speed 1 is normal. */
-  speak: (key: number, text: string, language: SpokenLanguage, speed?: number) => void;
+  speak: (
+    key: number,
+    text: string,
+    language: SpokenLanguage,
+    speed?: number,
+    pitch?: number,
+  ) => void;
   /**
    * Plays audio made elsewhere (a recorded word) as line `key`, through the
    * same player: it replaces whatever was being read, and stop() stops it.
@@ -137,7 +143,7 @@ export function useSpeechOutput(
   const speakerRef = useRef<{ worker: WorkerLike<TtsRequest>; voiceId: string } | null>(null);
   const downloadsRef = useRef(new Map<string, WorkerLike<TtsRequest>>());
   /** The newest speak request; replies to older ones are dropped. */
-  const latestRef = useRef<{ id: number; key: number } | null>(null);
+  const latestRef = useRef<{ id: number; key: number; pitch?: number } | null>(null);
   const nextIdRef = useRef(0);
   const activeUntilRef = useRef(0);
   const playingRef = useRef(false);
@@ -275,7 +281,11 @@ export function useSpeechOutput(
           case 'audio':
             if (latest !== null && message.id === latest.id) {
               latestRef.current = null;
-              void play(latest.key, message.samples, message.sampleRate);
+              void play(
+                latest.key,
+                message.samples,
+                Math.round(message.sampleRate * (latest.pitch ?? 1)),
+              );
             }
             break;
           case 'error':
@@ -312,7 +322,7 @@ export function useSpeechOutput(
   );
 
   const speak = useCallback(
-    (key: number, text: string, language: SpokenLanguage, speed = 1): void => {
+    (key: number, text: string, language: SpokenLanguage, speed = 1, pitch = 1): void => {
       const voice = pickVoice(language, storedRef.current, englishVoiceRef.current);
       const trimmed = prepareForSpeech(text, language).slice(0, MAX_SPEAK_LENGTH);
       if (!deps || !voice || trimmed === '') {
@@ -328,10 +338,11 @@ export function useSpeechOutput(
         idleTimerRef.current = null;
       }
       const id = nextIdRef.current++;
-      latestRef.current = { id, key };
+      latestRef.current = { id, key, pitch };
       setError(null);
       setReading({ key, phase: 'preparing' });
-      const rate = Math.min(MAX_SPEED, Math.max(MIN_SPEED, speed));
+      // Compensate for the change of sample rate so pace stays independent of pitch.
+      const rate = Math.min(MAX_SPEED, Math.max(MIN_SPEED, speed / pitch));
       worker.postMessage({ type: 'speak', id, text: trimmed, speed: rate });
     },
     [deps, startSpeaker],

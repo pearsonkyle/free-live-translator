@@ -296,6 +296,7 @@ export function ClipPlayer({
         </div>
         <div className="clip-rail" role="toolbar" aria-label={t.controls}>
           <RailButton
+            caption={playing === false ? t.play : t.pause}
             label={playing === false ? t.play : t.pause}
             onClick={toggle}
             disabled={(!player.ready || lines.length === 0) && playing === false}

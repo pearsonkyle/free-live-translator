@@ -4,6 +4,7 @@ import type { Dictionary } from '../../engines/dictionary/dictionary';
 import type { WordEntry } from '../../engines/dictionary/types';
 import type { CardLang } from '../../engines/srs/cards';
 import { displayPinyin, readingsFor, type CharReading } from '../words/reading';
+import { segment } from '../../engines/dictionary/segment';
 import { survivalEntry } from './decks';
 
 /** What a review card shows about its word. */
@@ -50,8 +51,15 @@ export function cardInfo(
   const traditional = entry?.traditional ?? key;
   const written = script === 'traditional' ? traditional : key;
   const other = traditional === key ? '' : script === 'traditional' ? key : traditional;
-  const kind = lang === 'zh-HK' && entry?.jyutping ? 'jyutping' : 'pinyin';
+  const kind = lang === 'zh-HK' ? 'jyutping' : 'pinyin';
   let readings = entry ? readingsFor(written, entry, kind) : [];
+  // A saved conversation usually spans multiple dictionary entries. Keep
+  // each syllable next to its character and let long lines wrap on phones.
+  if (!entry && dictionary && saved?.source === 'translator') {
+    readings = segment(written, dictionary).flatMap((token) =>
+      readingsFor(token.text, token.entry, kind),
+    );
+  }
   const joined = readings.map((reading) => reading.reading).join(' ');
   if (joined.trim() === '' && saved?.romanisation) {
     readings = [{ text: written, reading: saved.romanisation, tone: 0 }];
@@ -62,11 +70,14 @@ export function cardInfo(
       : saved?.romanisation
         ? displayPinyin(saved.romanisation)
         : '';
-  const meanings = entry?.definitions.length
-    ? entry.definitions.slice(0, 4)
-    : saved?.gloss
-      ? saved.gloss.split('; ')
-      : [];
+  const meanings =
+    saved?.source === 'translator' && saved.gloss
+      ? [saved.gloss]
+      : entry?.definitions.length
+        ? entry.definitions.slice(0, 4)
+        : saved?.gloss
+          ? saved.gloss.split('; ')
+          : [];
   return {
     key,
     lang,
@@ -77,7 +88,7 @@ export function cardInfo(
     romanisation,
     meanings,
     hsk: entry?.hsk ?? 0,
-    sentence: saved?.sentence ?? '',
+    sentence: saved?.sentence === key ? '' : (saved?.sentence ?? ''),
     translation: saved?.translation ?? '',
     found: entry !== null || Boolean(saved?.gloss),
   };

@@ -37,6 +37,7 @@ export interface VoiceApi {
     onEnd?: () => void,
     onStart?: (timing: SpeechTiming) => void,
     reading?: string,
+    pitch?: number,
   ) => void;
   stop: () => void;
   /** True from the request until the audio ends (approximately, for system voices). */

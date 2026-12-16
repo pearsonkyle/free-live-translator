@@ -759,3 +759,13 @@
 .kept-list > li:first-child {
   padding-top: 0;
 }
+
+.review-phrase {
+  max-width: 100%;
+  font-size: calc(2rem * var(--hanzi-scale));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.review-phrase rt {
+  font-size: 0.45em;
+}

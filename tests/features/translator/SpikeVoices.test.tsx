@@ -367,8 +367,9 @@ describe('Chinese-speaking owner', () => {
     });
   });
 
-  it('turns heard English into Chinese to read, in the interface script, without reading it aloud', async () => {
+  it('uses the chosen Cantonese target without reading it aloud', async () => {
     localStorage.setItem('read-aloud', 'on');
+    localStorage.setItem('my-english', 'cantonese');
     const s = setup(['en-ryan', 'yue-xiaomai'], 'zh-Hant');
     await loadAllChinese(s);
     s.worker.emit({ type: 'utterance', text: 'Where is the toilet?', lang: 'en', ...HEARD });

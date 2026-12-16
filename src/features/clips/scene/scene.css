@@ -869,7 +869,7 @@
 }
 
 .cap-char {
-  color: color-mix(in oklab, var(--c-ink) 38%, var(--c-surface));
+  color: color-mix(in oklab, var(--c-ink) 70%, var(--c-surface));
 }
 
 .cap-char.said,
@@ -908,4 +908,89 @@
 
 .cap-mark {
   color: var(--c-soft);
+}
+
+/* The illustrated plates have their own hand-drawn mouth and eyelid cels. */
+.cel-lids,
+.cel-steam {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-art.playing .cel-lids {
+    animation: cel-blink 4.9s steps(1, end) -2.7s infinite;
+  }
+  .scene-art.playing .cel-actor:nth-of-type(2) .cel-lids {
+    animation-delay: -4.1s;
+    animation-duration: 5.6s;
+  }
+  .scene-art.playing .cel-steam {
+    animation: cel-rise 3.2s ease-in-out infinite;
+  }
+}
+@keyframes cel-blink {
+  0%,
+  97.5% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 1;
+  }
+}
+@keyframes cel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  45% {
+    opacity: 0.46;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+}
+.scene-art.retro .scene-person {
+  --line: #32212b;
+}
+.scene-art.retro .scene-shade {
+  fill: #70373c;
+  opacity: 0.22;
+}
+.scene-art.retro .scene-person .scene-hair-shine {
+  stroke: #ffdaab;
+  opacity: 0.45;
+}
+.scene-art.retro .scene-cheeks ellipse {
+  fill: #e98670;
+}
+.scene-art.retro .scene-person .scene-lid {
+  stroke-width: 2.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-art.playing .ensemble .talking .portrait-motion {
+    transform-origin: 0 200px;
+    animation: portrait-breath 2.6s ease-in-out infinite;
+  }
+  .scene-art.playing .ensemble .talking .portrait-motion[data-gesture] {
+    animation: portrait-nod 0.62s ease-in-out;
+  }
+  .scene-art.playing .ensemble .talking .portrait-motion[data-gesture='shrug'] {
+    animation: portrait-shrug 0.72s ease-in-out;
+  }
+}
+@keyframes portrait-breath {
+  50% {
+    transform: translateY(-3px) rotate(0.65deg);
+  }
+}
+@keyframes portrait-nod {
+  45% {
+    transform: translateY(7px) rotate(2.1deg);
+  }
+}
+@keyframes portrait-shrug {
+  38% {
+    transform: translateY(-9px) rotate(-1.6deg);
+  }
 }

@@ -11,8 +11,24 @@ function networkInformation(): NetworkInformation | null {
   return (navigator as Navigator & { connection?: NetworkInformation }).connection ?? null;
 }
 
+let allLanguages = false;
+try {
+  allLanguages = localStorage.getItem('offline-all-languages') === 'yes';
+} catch {
+  /* storage unavailable */
+}
+export function installLanguages() {
+  allLanguages = true;
+  try {
+    localStorage.setItem('offline-all-languages', 'yes');
+  } catch {
+    /* session only */
+  }
+  return offlineSync().run();
+}
 export const browserSyncDeps: SyncDeps = {
   sources: SYNC_SOURCES,
+  allLanguages: () => allLanguages,
   track: () => useSettings.getState().track,
   online: () => navigator.onLine,
   connection: () => {

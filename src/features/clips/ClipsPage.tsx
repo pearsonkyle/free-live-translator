@@ -1,8 +1,9 @@
 import { memo, type JSX } from 'react';
-import { Link } from 'react-router';
+import { useShellMessages } from '../../app/shellMessages';
+import { Link, useSearchParams } from 'react-router';
 import { useSettings } from '../../app/settings';
 import type { SceneClip } from '../../content/clips';
-import { PageHeader } from '../../design/controls';
+import { PageHeader, Pills } from '../../design/controls';
 import { useLearnProgress, useLessonText } from '../learn/useLearn';
 import { scenesFor } from './clipData';
 import { FileImport, MyMedia } from './media/FileImport';
@@ -42,11 +43,35 @@ const SceneCard = memo(function SceneCard({
   );
 });
 
+function searchable(text: string): string {
+  return text.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+}
 export default function ClipsPage(): JSX.Element {
   const t = useClipMessages().list;
   const track = useSettings((settings) => settings.track);
   const progress = useLearnProgress();
-  const scenes = scenesFor(track);
+  const [params, setParams] = useSearchParams();
+  const me = useShellMessages().me;
+  const person = params.get('cast');
+  const query = params.get('q') ?? person ?? '';
+  const term = searchable(query);
+  const language = params.get('language');
+  const selected =
+    language === 'both' || language === 'cantonese' || language === 'mandarin' ? language : track;
+  const scenes = scenesFor(selected).filter((clip) =>
+    person
+      ? clip.speakers.some((s) => s.id === person)
+      : [clip.title, clip.zh, ...clip.speakers.flatMap((s) => [s.id, s.name, s.zh])].some((name) =>
+          searchable(name).includes(term),
+        ),
+  );
+  const change = (key: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (key === 'q') next.delete('cast');
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true });
+  };
   const levels = [...new Set(scenes.map((clip) => clip.level))];
 
   return (
@@ -56,6 +81,30 @@ export default function ClipsPage(): JSX.Element {
         <h2 className="section-title" id="clips-scenes">
           {t.scenes}
         </h2>
+        <Pills
+          label={me.track}
+          value={selected}
+          onChange={(value) => {
+            change('language', value);
+          }}
+          options={[
+            { value: 'mandarin', label: me.mandarin },
+            { value: 'cantonese', label: me.cantonese },
+            { value: 'both', label: me.both },
+          ]}
+        />
+        {/* Keep keystrokes and IME composition in the browser while route updates settle. */}
+        <input
+          className="tool-search"
+          type="search"
+          placeholder={t.find}
+          aria-label={t.find}
+          defaultValue={query}
+          onChange={(event) => {
+            change('q', event.target.value);
+          }}
+        />
+        {scenes.length === 0 && <p role="status">{t.empty}</p>}
         {levels.map((level) => (
           <section key={level} className="stack tight" aria-label={t.level(level)}>
             {levels.length > 1 && <h3 className="scene-level">{t.level(level)}</h3>}
