@@ -6,11 +6,31 @@ import { useLocale } from '../../../i18n/context';
 import './manga.css';
 
 type Cue = NonNullable<SceneLine['math']>;
-const isClass = (id: string) => ['count-07', 'count-08', 'count-09'].includes(id);
+const isClass = (id: string) => id.startsWith('count-') && Number(id.slice(6)) >= 7;
 type Quiz = NonNullable<Cue['quiz']>;
 
 // A worked strategy for each transfer question, shown after an attempt.
 const strategies: Record<string, readonly [string, string, string]> = {
+  '−2 + 5': [
+    'Use two steps to reach zero. Then move three more to the right.',
+    '先走两步到零，再向右走三步。',
+    '先走兩步到零，再向右走三步。',
+  ],
+  'x + 3 = 9 → x': [
+    'Subtract three from both sides. Check by adding three back.',
+    '两边同时减三，再加三验算。',
+    '兩邊同時減三，再加三驗算。',
+  ],
+  '(1, 2) + (2, 1)': [
+    'Add the first coordinates together, then the second coordinates.',
+    '横坐标相加，纵坐标相加。',
+    '橫坐標相加，縱坐標相加。',
+  ],
+  'x = 3 → 2x': [
+    'Double the horizontal coordinate. Three plus three makes six.',
+    '横坐标加倍，三加三等于六。',
+    '橫坐標加倍，三加三等於六。',
+  ],
   '3 + 2': [
     'Start at three and count on two more.',
     '从三开始，再数两个。',

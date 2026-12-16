@@ -118,6 +118,7 @@ function SceneStage({
   const beatAt = line ? beatSyllable(line.zh, beat) : -1;
   const landed = !english && wave !== null && beatAt >= 0 && moment.reached > beatAt;
   const live: SceneLive = {
+    frame: line?.frame,
     playing,
     mouth: moment.mouth,
     wide: started ? line?.wide : undefined,

@@ -1,0 +1,113 @@
+.bell-ring,
+.lab-scan {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-lens,
+  .impact-lines,
+  .bell-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .story-lens {
+    animation: story-push 6s ease-out both;
+  }
+  .impact-lines {
+    animation: impact 0.7s ease-out both;
+  }
+  .bell-ring {
+    animation: ring-spread 2s ease-out infinite;
+  }
+  .spirit-light {
+    animation: firefly 4.5s ease-in-out infinite;
+  }
+  .star-dust {
+    animation: star-drift 5s linear infinite;
+  }
+  .city-rain {
+    animation: street-rain 0.65s linear infinite;
+  }
+  .lab-scan {
+    animation: scan-film 2s linear infinite;
+  }
+  .scene-art:not(.playing) .story-panel * {
+    animation-play-state: paused;
+  }
+}
+@keyframes story-push {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.13) translateX(-1%);
+  }
+}
+@keyframes impact {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+@keyframes ring-spread {
+  from {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+@keyframes firefly {
+  from {
+    transform: translateY(17px);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(8px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-43px);
+    opacity: 0;
+  }
+}
+@keyframes star-drift {
+  from {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translateX(-30px);
+    opacity: 0;
+  }
+}
+@keyframes street-rain {
+  to {
+    transform: translate(-21px, 72px);
+  }
+}
+@keyframes scan-film {
+  from {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(220px);
+    opacity: 0.1;
+  }
+}

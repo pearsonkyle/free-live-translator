@@ -571,6 +571,9 @@ export function ClipPlayer({
                   <span className="hz" lang={lesson.markup}>
                     {lesson.display(one.zh)}
                   </span>
+                  {clip.source.kind === 'scene' && speakerName && (
+                    <span className="muted small">{speakerName(one)}</span>
+                  )}
                   {!hideTranslation && one.en !== '' && (
                     <span className="muted small">{one.en}</span>
                   )}

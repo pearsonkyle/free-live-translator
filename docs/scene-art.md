@@ -1,12 +1,12 @@
 # Reusing the cast
 
-The [scene gallery](images/series.webp) shows all 75 conversations. Of the original 21, the café, metro and teacher clips use full paintings. The other 18 combine reusable transparent portraits and backgrounds. The illustrations were generated locally with Qwen Image. The browser loads compressed WebP files and draws the animation in SVG.
+The [scene gallery](images/series.webp) shows all 82 conversations. Of the original 21, the café, metro and teacher clips use full paintings. The other 18 combine reusable transparent portraits and backgrounds. The illustrations were generated locally with Qwen Image. The browser loads compressed WebP files and draws the animation in SVG.
 
-The [three portrait-based series](../content/clips/series.json) add 45 conversations. Each series has four recurring portraits and four backgrounds. A pair of overlapping SVG clips keeps the shoulders anchored while the head pivots at the collar. The player supplies timing and expression cues. The browser draws vowels, eyelids and local effects such as falling petals. The 36 painted [word illustrations](../src/features/words/art.ts) use the same offline asset directory.
+The [three portrait-based series](../content/clips/series.json) add 48 conversations. Each series has four recurring portraits and four backgrounds. A pair of overlapping SVG clips keeps the shoulders anchored while the head pivots at the collar. The player supplies timing and expression cues. The browser draws vowels, eyelids and local effects such as falling petals. The 36 painted [word illustrations](../src/features/words/art.ts) use the same offline asset directory.
 
 Chapters 2–6 of **Star Cat Maths** each use a locally generated Qwen Image sheet with four panels. [Manga.tsx](../src/features/clips/scene/Manga.tsx) insets each crop, animates quantities and gathers the four panels for a closing quiz. Keep the source at 1280 × 768 with the gutters centred. The scaled planets, chalkboard and transit use coordinates specific to the sheets for chapters 5 and 6. Check those overlays after replacing artwork. The diagrams stay readable when paused or when reduced motion is on.
 
-[ProfessorMo.tsx](../src/features/clips/scene/ProfessorMo.tsx) draws the rooftop in chapter 1 and the classroom in chapters 7–9. The player sends Mo the mouth shape from the playing audio. Check the pointer, pupils, glasses and tail at the closest zoom. The five fish in the basket, fractions and planets are drawn separately so the lesson controls their number and size.
+[ProfessorMo.tsx](../src/features/clips/scene/ProfessorMo.tsx) draws the rooftop in chapter 1 and the classroom in chapters 7–13. The player sends Mo the mouth shape from the playing audio. Check the pointer, pupils, glasses and tail at the closest zoom. The five fish in the basket, fractions and planets are drawn separately so the lesson controls their number and size.
 
 The classroom and library use local Qwen Image Edit passes to clear background figures before placing the cast. Camera changes interpolate from the current view. The player's paused caption stays below the artwork. [Phone](images/paused-390.png) and [desktop](images/paused-1280.png) show the clinic after pausing.
 
@@ -18,9 +18,11 @@ Teacher Lin and Xiaoyu share a translucent gradient mask, cool highlights and fl
 
 Each chapter uses one of twelve local Qwen paintings for a full-frame shot. Place the `wide` cue on a different line from the detail panel. The corresponding `wide-*.webp` fills the frame when the voice starts. Select a line long enough to read the image. A paused shot stays visible. Reduced motion keeps the portraits in view.
 
+Chapter 15 in each drama includes a four-panel WebP sheet with new story artwork. [StoryPanel.tsx](../src/features/clips/scene/StoryPanel.tsx) uses the line’s `frame` number to select a panel. Adjacent lines with the same frame keep the camera moving continuously. The effects, including bell ripples, drifting lights and rain, stop on pause. Keep the two holes in the ferry ticket legible when resizing River of Names.
+
 ## Illustrated cutaways
 
-Each optional episode has one line with a `cutaway` chosen from the scene schema. The player shows the matching `detail-*.webp` on the listener’s side. Leave space around the subject for the diagonal crop. Keep the speaker and the captions clear. Verify the paused view and reduced motion, which both hide the panel. A line’s optional `hint` supplies the short contextual reading and meaning used on screen and in saved words. The course audit checks character readings across all 622 lines. The unit progression checks apply to the course clips.
+Each portrait-based episode has one line with a `cutaway` chosen from the scene schema. The player shows the matching `detail-*.webp` on the listener’s side. Leave space around the subject for the diagonal crop. Keep the speaker and the captions clear. Verify the paused view and reduced motion, which both hide the panel. A line’s optional `hint` supplies the short contextual reading and meaning used on screen and in saved words. The course audit checks character readings across all 874 lines. The unit progression checks apply to the course clips.
 
 ## Adding a conversation
 

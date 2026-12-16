@@ -71,7 +71,7 @@
         {
           "speaker": "rover",
           "zh": "有时候要追他们一段路。",
-          "en": "Sometimes I had to chase them a little.",
+          "en": "Sometimes I had to chase them for a while.",
           "face": "neutral",
           "meanings": {
             "追": "to chase"
@@ -189,7 +189,7 @@
         {
           "speaker": "rover",
           "zh": "我把它调反了。",
-          "en": "I set it the wrong way round.",
+          "en": "I set it to run backwards.",
           "face": "neutral"
         },
         {
@@ -440,7 +440,7 @@
         {
           "speaker": "rover",
           "zh": "这里的水比船上的便宜。",
-          "en": "Water here is cheaper than on the ship.",
+          "en": "Water is cheaper here than on board.",
           "face": "happy",
           "focus": "便宜",
           "beat": {
@@ -663,7 +663,7 @@
         {
           "speaker": "rover",
           "zh": "我也是。那条长椅睡起来很硬。",
-          "en": "Me too. That's a hard bench to sleep on.",
+          "en": "So did I. That bench was awfully hard to sleep on.",
           "face": "neutral"
         },
         {
@@ -885,7 +885,7 @@
         {
           "speaker": "captain",
           "zh": "那年是宁把她从河里救上来的。",
-          "en": "Ning pulled her out of the river that year.",
+          "en": "Ning was the one who pulled her out of the river that year.",
           "face": "neutral"
         }
       ]
@@ -980,7 +980,7 @@
         {
           "speaker": "captain",
           "zh": "我记得。那天你还不会游泳。",
-          "en": "I remember. You couldn't swim yet that day.",
+          "en": "I remember. You couldn't swim back then.",
           "face": "neutral"
         }
       ]
@@ -1372,7 +1372,7 @@
         {
           "speaker": "merchant",
           "zh": "是船在唱歌。今天轮到你过生日了。",
-          "en": "The ship's singing. Today it's your birthday.",
+          "en": "That's the ship singing. It's your turn to celebrate a birthday today.",
           "face": "neutral"
         }
       ]
@@ -1467,7 +1467,7 @@
         {
           "speaker": "scholar",
           "zh": "先叫我老师吧。你写错了三个字。",
-          "en": "Call me Teacher for now. You've got three characters wrong.",
+          "en": "Call me Teacher for now. You misspelled three characters.",
           "face": "neutral"
         }
       ]
@@ -1651,7 +1651,7 @@
         {
           "speaker": "gardener",
           "zh": "那孩子怕打雷，一下雨就往家跑。",
-          "en": "That child feared thunder and ran home whenever it rained.",
+          "en": "She was scared of thunder. Whenever it rained, she'd run home.",
           "face": "neutral"
         },
         {
@@ -1721,7 +1721,7 @@
         {
           "speaker": "willow",
           "zh": "看得见。你也住在书里吗？",
-          "en": "Yes. Do you live in a book too?",
+          "en": "I can see you. Do you live in a book too?",
           "face": "asking"
         },
         {
@@ -1822,7 +1822,7 @@
         {
           "speaker": "scholar",
           "zh": "看不清。我只记得船头有盏灯。",
-          "en": "I can't see a face. I only remember a lantern on the bow.",
+          "en": "I can't make out the face. All I remember is a lantern at the bow.",
           "face": "neutral",
           "wide": "ferry"
         },
@@ -1847,7 +1847,7 @@
         {
           "speaker": "scholar",
           "zh": "数到十二就停了。我总觉得少了一个。",
-          "en": "It stopped at twelve. I keep thinking someone's missing.",
+          "en": "The counting stopped at twelve. I keep feeling we missed someone.",
           "face": "neutral"
         }
       ]
@@ -1930,7 +1930,7 @@
         {
           "speaker": "gardener",
           "zh": "他笑得比谁都开心。",
-          "en": "He smiled more than anyone.",
+          "en": "He looked happier than anyone.",
           "face": "neutral"
         },
         {
@@ -2230,7 +2230,7 @@
         {
           "speaker": "willow",
           "zh": "可是老师一直在找第十三个人。",
-          "en": "But Teacher keeps looking for a thirteenth person.",
+          "en": "But the teacher kept looking for a thirteenth person.",
           "face": "neutral"
         },
         {
@@ -2407,7 +2407,7 @@
         {
           "speaker": "willow",
           "zh": "她说，明天到了吗？",
-          "en": "She asked if tomorrow had come.",
+          "en": "She asked me, has tomorrow arrived yet?",
           "face": "asking",
           "wide": "notebook"
         },
@@ -2512,7 +2512,7 @@
         {
           "speaker": "child",
           "zh": "小，雨。你看，我写完了！",
-          "en": "Xiao. Yu. Look, I finished it!",
+          "en": "Xiao. Yu. Look, I wrote my whole name!",
           "face": "surprised"
         },
         {
@@ -2600,7 +2600,7 @@
         {
           "speaker": "scholar",
           "zh": "这次我可以把船停下了。",
-          "en": "This time I can put the boat to rest.",
+          "en": "Now I can finally stop rowing.",
           "face": "neutral",
           "wide": "ferry"
         },
@@ -2701,7 +2701,7 @@
         {
           "speaker": "willow",
           "zh": "他写的是，读这本书的人。",
-          "en": "He wrote, the person reading this book.",
+          "en": "He wrote, whoever reads this book.",
           "face": "neutral"
         },
         {
@@ -2713,7 +2713,7 @@
         {
           "speaker": "willow",
           "zh": "写了你和林老师的故事。",
-          "en": "Yours and Teacher Lin's.",
+          "en": "I wrote about you and Teacher Lin.",
           "face": "happy"
         },
         {
@@ -2884,7 +2884,7 @@
         {
           "speaker": "coder",
           "zh": "有位老人听不见了。",
-          "en": "One of the patients lost her hearing.",
+          "en": "An elderly patient had lost her hearing.",
           "face": "neutral"
         },
         {
@@ -2922,7 +2922,7 @@
         {
           "speaker": "coder",
           "zh": "如果有人要看病人的秘密，它会不会说不。",
-          "en": "Whether it could say no to someone asking for a patient's secrets.",
+          "en": "Could it say no if someone asked to see a patient's private information?",
           "face": "neutral"
         }
       ]
@@ -2967,7 +2967,7 @@
         {
           "speaker": "android",
           "zh": "晚上九点十分。",
-          "en": "Ten past nine in the evening.",
+          "en": "Nine ten in the evening.",
           "face": "neutral"
         },
         {
@@ -3112,7 +3112,7 @@
         {
           "speaker": "rival",
           "zh": "雨太大了。我只看得见一把伞。",
-          "en": "The rain's too heavy. All I can see is an umbrella.",
+          "en": "It was raining so hard. All I can make out is an umbrella.",
           "face": "neutral"
         }
       ]
@@ -3182,7 +3182,7 @@
         {
           "speaker": "android",
           "zh": "叮，叮，咚。最后一个音低一点。",
-          "en": "Ding, ding, dong. The last note goes down.",
+          "en": "Ding, ding, dong. The last note is a little lower.",
           "face": "neutral",
           "wide": "tape"
         },
@@ -3329,7 +3329,7 @@
         {
           "speaker": "signal",
           "zh": "谁会把广告写进雨伞里？",
-          "en": "Who puts an advert in an umbrella?",
+          "en": "Who would put an ad in an umbrella?",
           "face": "asking",
           "meanings": {
             "把": "introduces the object of the action"
@@ -3338,7 +3338,7 @@
         {
           "speaker": "coder",
           "zh": "一个很怕别人忘了他的人。",
-          "en": "Someone who really hates being forgotten.",
+          "en": "Someone who's terrified of being forgotten.",
           "face": "sad",
           "meanings": {
             "怕": "to be afraid of"
@@ -3481,7 +3481,7 @@
         {
           "speaker": "android",
           "zh": "听起来像我，对吗？",
-          "en": "It sounds like me, right?",
+          "en": "It sounded like me, didn't it?",
           "face": "asking",
           "cutaway": "wave"
         },
@@ -3500,7 +3500,7 @@
         {
           "speaker": "signal",
           "zh": "对，但你叫他陈先生。",
-          "en": "Yes, but you called him Mr Chen.",
+          "en": "Right. But on the call you called him Mister Chen.",
           "face": "neutral"
         },
         {
@@ -3721,7 +3721,7 @@
         {
           "speaker": "signal",
           "zh": "那些记录由病人自己决定。",
-          "en": "The patients decide about those records.",
+          "en": "The patients get to decide who sees their records.",
           "face": "neutral"
         },
         {
@@ -3803,7 +3803,7 @@
         {
           "speaker": "android",
           "zh": "小七。他第一次没叫我的号码。",
-          "en": "Seven. It was the first time he didn't use my serial number.",
+          "en": "Little Seven. For the first time, he used a nickname instead of my serial number.",
           "face": "neutral"
         },
         {
@@ -3834,7 +3834,7 @@
         {
           "speaker": "coder",
           "zh": "我也想问他。最后一班车我等了两次。",
-          "en": "I wish I could ask him. I waited for the last bus two nights in a row.",
+          "en": "I'd like to ask him too. Twice I waited until the last bus.",
           "face": "sad"
         }
       ]
@@ -4378,7 +4378,7 @@
         {
           "speaker": "signal",
           "zh": "我見到兩個路口，邊個先啱？",
-          "en": "I see two crossings. Which one?",
+          "en": "I see two intersections. Which one is it?",
           "face": "asking"
         },
         {
@@ -4946,7 +4946,7 @@
         {
           "speaker": "hex",
           "zh": "两颗才十四块。你真会还价。",
-          "en": "Two only cost fourteen. Some negotiator you are.",
+          "en": "Two would only cost fourteen. Some negotiator you are!",
           "math": {
             "panel": 4,
             "label": "7 + 7 = 14",
@@ -5296,7 +5296,7 @@
         {
           "speaker": "lu",
           "zh": "图上，蓝色的直径是两厘米。",
-          "en": "On the chart, the blue one measures two centimetres across.",
+          "en": "On the diagram, the blue planet is two centimetres across.",
           "math": {
             "panel": 3,
             "label": "A = 2 cm"
@@ -5310,7 +5310,7 @@
         {
           "speaker": "mo",
           "zh": "橙色的是四厘米。",
-          "en": "The orange one measures four centimetres.",
+          "en": "The orange planet is four centimetres across.",
           "math": {
             "panel": 3,
             "label": "B = 4 cm"
@@ -6159,6 +6159,2162 @@
           "hint": {
             "reading": "dàn gāo",
             "meaning": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbit-15",
+      "title": "The moon on the scale",
+      "zh": "秤上的月亮",
+      "lang": "zh-Hans",
+      "level": 4,
+      "scene": "shop",
+      "speakers": [
+        {
+          "id": "merchant",
+          "name": "Bobo",
+          "zh": "波波",
+          "spot": "left"
+        },
+        {
+          "id": "rover",
+          "name": "Ning",
+          "zh": "宁",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "merchant",
+          "zh": "宁，今天你当老板。",
+          "en": "Ning, you're the boss today.",
+          "focus": "老板",
+          "face": "neutral",
+          "beat": {
+            "word": "老板",
+            "gesture": "nod"
+          },
+          "hint": {
+            "reading": "lǎo bǎn",
+            "meaning": "boss"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "我从太空海盗变成了当铺老板？",
+          "en": "From space pirate to pawnshop owner?",
+          "focus": "海盗",
+          "face": "asking",
+          "hint": {
+            "reading": "hǎi dào",
+            "meaning": "pirate"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "小行星上就这一家店。别弄丢了。",
+          "en": "It's the only shop on the asteroid. Don't lose it.",
+          "focus": "小行星",
+          "face": "neutral",
+          "hint": {
+            "reading": "xiǎo xíng xīng",
+            "meaning": "asteroid"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "门口那团绿色的果冻想当什么？",
+          "en": "What does that green blob of jelly at the door want to pawn?",
+          "focus": "果冻",
+          "face": "asking",
+          "wide": "pawn",
+          "hint": {
+            "reading": "guǒ dòng",
+            "meaning": "jelly"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "小声点。那是我舅舅。",
+          "en": "Keep it down. That's my uncle.",
+          "focus": "舅舅",
+          "face": "happy",
+          "frame": 1,
+          "hint": {
+            "reading": "jiù jiu",
+            "meaning": "maternal uncle"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "对不起，舅舅。您想当什么？",
+          "en": "Sorry, Uncle. What are you pawning?",
+          "focus": "当",
+          "face": "asking",
+          "frame": 1,
+          "hint": {
+            "reading": "dàng",
+            "meaning": "to pawn"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "他带来一把秤，说能称出月亮的重量。",
+          "en": "He brought a scale. He says it can weigh the Moon.",
+          "focus": "重量",
+          "face": "neutral",
+          "frame": 2,
+          "hint": {
+            "reading": "zhòng liàng",
+            "meaning": "weight"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "我最多出三块。秤上还有牙印。",
+          "en": "Three credits, tops. There are teeth marks on it.",
+          "focus": "牙印",
+          "face": "happy",
+          "frame": 2,
+          "hint": {
+            "reading": "yá yìn",
+            "meaning": "teeth marks"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "那是我的。小时候我什么都尝。",
+          "en": "Those are mine. As a kid I'd taste anything.",
+          "focus": "尝",
+          "face": "neutral",
+          "hint": {
+            "reading": "cháng",
+            "meaning": "taste"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "怎么证明它是真的？",
+          "en": "How can we tell it's real?",
+          "focus": "证明",
+          "face": "asking",
+          "beat": {
+            "word": "证明",
+            "gesture": "wave"
+          },
+          "hint": {
+            "reading": "zhèng míng",
+            "meaning": "prove"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "把月亮的照片放上去。",
+          "en": "Put a picture of the Moon on it.",
+          "focus": "照片",
+          "face": "neutral",
+          "frame": 2,
+          "hint": {
+            "reading": "zhào piān",
+            "meaning": "photograph"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "波波，窗外的月亮怎么不见了？",
+          "en": "Bobo, where did the Moon outside our window go?",
+          "focus": "窗外",
+          "face": "asking",
+          "hint": {
+            "reading": "chuāng wài",
+            "meaning": "outside the window"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "别碰秤！它把真的月亮搬过来了！",
+          "en": "Hands off! It brought the real Moon here!",
+          "focus": "真的",
+          "face": "surprised",
+          "frame": 3,
+          "hint": {
+            "reading": "zhēn de",
+            "meaning": "real"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "地板裂了。快把船打开！",
+          "en": "The floor's cracking. Unfold the ship!",
+          "focus": "地板",
+          "face": "surprised",
+          "cutaway": "ship",
+          "frame": 3,
+          "hint": {
+            "reading": "dì bǎn",
+            "meaning": "floor"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "飞去哪儿？",
+          "en": "Where to?",
+          "focus": "飞",
+          "face": "asking",
+          "hint": {
+            "reading": "fēi",
+            "meaning": "fly"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "去月球原来的位置。带上秤。",
+          "en": "To where the Moon used to be. Bring the scale.",
+          "focus": "位置",
+          "face": "neutral",
+          "frame": 4,
+          "hint": {
+            "reading": "wèi zhì",
+            "meaning": "position"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "月亮这么重，我怎么拿？",
+          "en": "How am I supposed to carry something that heavy?",
+          "focus": "重",
+          "face": "asking",
+          "frame": 3,
+          "hint": {
+            "reading": "zhòng",
+            "meaning": "heavy"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "看背面。有个按钮，写着去皮。",
+          "en": "Look on the back. There's a button marked tare.",
+          "focus": "去皮",
+          "face": "neutral",
+          "frame": 2,
+          "hint": {
+            "reading": "qù pí",
+            "meaning": "tare, reset the scale to zero"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "你要我给月亮削皮？",
+          "en": "You want me to peel the Moon?",
+          "focus": "削皮",
+          "face": "asking",
+          "beat": {
+            "word": "削皮",
+            "gesture": "hold"
+          },
+          "hint": {
+            "reading": "xiāo pí",
+            "meaning": "peel"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "按一下，读数就归零了。",
+          "en": "Press it and the reading goes back to zero.",
+          "focus": "归零",
+          "face": "neutral",
+          "frame": 2,
+          "hint": {
+            "reading": "guī líng",
+            "meaning": "reset to zero"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "数字是零了。我的腰还是很疼。",
+          "en": "It says zero. My back still hurts.",
+          "focus": "腰",
+          "face": "neutral",
+          "frame": 3,
+          "hint": {
+            "reading": "yāo",
+            "meaning": "lower back"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "对啊，读数变了，质量没变。",
+          "en": "Of course. The reading changed. The mass didn't.",
+          "focus": "质量",
+          "face": "neutral",
+          "beat": {
+            "word": "质量",
+            "gesture": "point"
+          },
+          "hint": {
+            "reading": "zhì liàng",
+            "meaning": "mass"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "等等！反过来，把船的照片放在月亮上呢？",
+          "en": "Wait! What if we reverse it and put a photo of the ship on the Moon?",
+          "focus": "反过来",
+          "face": "asking",
+          "hint": {
+            "reading": "fǎn guò lái",
+            "meaning": "the other way around"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "好主意。把船搬到月亮下面！",
+          "en": "Good idea. Bring the ship underneath the Moon!",
+          "focus": "下面",
+          "face": "surprised",
+          "frame": 4,
+          "hint": {
+            "reading": "xià miàn",
+            "meaning": "underneath"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "到了！现在把照片拿走。",
+          "en": "We're here! Take the photo off now.",
+          "focus": "拿走",
+          "face": "surprised",
+          "frame": 4,
+          "hint": {
+            "reading": "ná zǒu",
+            "meaning": "take away"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "月亮回去了。店也保住了。",
+          "en": "The Moon's back. The shop survived.",
+          "focus": "保住",
+          "face": "neutral",
+          "frame": 4,
+          "hint": {
+            "reading": "bǎo zhù",
+            "meaning": "save from loss"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "舅舅说，三块成交。他还送你一张照片。",
+          "en": "Uncle says three credits sounds good. He threw in a photo.",
+          "focus": "成交",
+          "face": "neutral",
+          "hint": {
+            "reading": "chéng jiāo",
+            "meaning": "deal"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "是什么照片？",
+          "en": "A photo of what?",
+          "focus": "什么",
+          "face": "asking",
+          "beat": {
+            "word": "什么",
+            "gesture": "shrug"
+          },
+          "hint": {
+            "reading": "shén me",
+            "meaning": "what"
+          }
+        },
+        {
+          "speaker": "merchant",
+          "zh": "他全家的。",
+          "en": "His entire family.",
+          "focus": "全家",
+          "face": "neutral",
+          "frame": 1,
+          "hint": {
+            "reading": "quán jiā",
+            "meaning": "whole family"
+          }
+        },
+        {
+          "speaker": "rover",
+          "zh": "把秤锁起来。我们可没有那么多椅子。",
+          "en": "Lock up that scale. We don't own that many chairs.",
+          "focus": "锁",
+          "face": "happy",
+          "hint": {
+            "reading": "suǒ",
+            "meaning": "lock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "river-15",
+      "title": "A bell at low tide",
+      "zh": "退潮时的钟声",
+      "lang": "zh-Hans",
+      "level": 4,
+      "scene": "classroom",
+      "speakers": [
+        {
+          "id": "willow",
+          "name": "Tao",
+          "zh": "桃子",
+          "spot": "left"
+        },
+        {
+          "id": "scholar",
+          "name": "Teacher Lin",
+          "zh": "林老师",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "willow",
+          "zh": "林老师，您又改了我的历史作业！",
+          "en": "Teacher Lin, you changed my history homework again!",
+          "focus": "历史",
+          "face": "surprised",
+          "beat": {
+            "word": "历史",
+            "gesture": "nod"
+          },
+          "hint": {
+            "reading": "lì shǐ",
+            "meaning": "history"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "我只画了一个问号。",
+          "en": "I only added a question mark.",
+          "focus": "问号",
+          "face": "neutral",
+          "hint": {
+            "reading": "wèn hào",
+            "meaning": "question mark"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "您把问号画在我的分数上了。",
+          "en": "You drew it right over my grade.",
+          "focus": "分数",
+          "face": "neutral",
+          "hint": {
+            "reading": "fēn shù",
+            "meaning": "grade"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "一九三六年，村里修了第一座桥。谁告诉你的？",
+          "en": "Who told you the village built its first bridge in 1936?",
+          "focus": "桥",
+          "face": "asking",
+          "wide": "ferry",
+          "hint": {
+            "reading": "qiáo",
+            "meaning": "bridge"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "石碑上写着，一九三六年重建。",
+          "en": "The stone says it was rebuilt in 1936.",
+          "focus": "重建",
+          "face": "happy",
+          "frame": 1,
+          "hint": {
+            "reading": "chóng jiàn",
+            "meaning": "rebuild"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "再读一遍。慢一点。",
+          "en": "Read that again. Slowly.",
+          "focus": "慢",
+          "face": "neutral",
+          "hint": {
+            "reading": "màn",
+            "meaning": "slow"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "重建。以前就有一座桥！",
+          "en": "Rebuilt. There was already a bridge!",
+          "focus": "以前",
+          "face": "surprised",
+          "frame": 1,
+          "hint": {
+            "reading": "yǐ qián",
+            "meaning": "before"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "这次换我请你帮忙。旧桥下有一口钟。",
+          "en": "Now I need your help. There's a bell under the old bridge.",
+          "focus": "帮忙",
+          "face": "happy",
+          "frame": 2,
+          "hint": {
+            "reading": "bāng máng",
+            "meaning": "help"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "我每天过桥，从没听见过。",
+          "en": "I cross that bridge every day. I've never heard it.",
+          "focus": "每天",
+          "face": "neutral",
+          "frame": 1,
+          "hint": {
+            "reading": "měi tiān",
+            "meaning": "every day"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "因为敲钟的人还在等我下课。",
+          "en": "The bell ringer is still waiting for me to dismiss the class.",
+          "focus": "下课",
+          "face": "neutral",
+          "frame": 2,
+          "hint": {
+            "reading": "xià kè",
+            "meaning": "dismiss class"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "等了这么多年？您到底讲了几道题？",
+          "en": "All these years? How many problems did you make them do?",
+          "focus": "到底",
+          "face": "asking",
+          "hint": {
+            "reading": "dào dǐ",
+            "meaning": "just how"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "最后一道，我一直没讲完。",
+          "en": "I never finished explaining the last one.",
+          "focus": "最后",
+          "face": "neutral",
+          "hint": {
+            "reading": "zuì hòu",
+            "meaning": "last"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "这本点名册里怎么夹着一张船票？",
+          "en": "Why is there a ferry ticket in this attendance book?",
+          "focus": "点名册",
+          "face": "asking",
+          "frame": 3,
+          "hint": {
+            "reading": "diǎn míng cè",
+            "meaning": "attendance register"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "背面写了什么？我看不清了。",
+          "en": "What's on the back? My eyes can't make it out.",
+          "focus": "背面",
+          "face": "asking",
+          "cutaway": "book",
+          "hint": {
+            "reading": "bèi miàn",
+            "meaning": "back"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "水涨了。别走桥。听见钟声就上船。",
+          "en": "The water's rising. Stay off the bridge. Board the ferry when the bell rings.",
+          "focus": "钟声",
+          "face": "neutral",
+          "frame": 3,
+          "hint": {
+            "reading": "zhōng shēng",
+            "meaning": "sound of a bell"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "是我妹妹的字。她那天才十岁。",
+          "en": "That's my sister's handwriting. She was only ten that day.",
+          "focus": "妹妹",
+          "face": "sad",
+          "beat": {
+            "word": "妹妹",
+            "gesture": "nod"
+          },
+          "hint": {
+            "reading": "mèi mei",
+            "meaning": "younger sister"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "她就是敲钟的人？",
+          "en": "She was the bell ringer?",
+          "focus": "敲钟",
+          "face": "asking",
+          "frame": 2,
+          "hint": {
+            "reading": "qiāo zhōng",
+            "meaning": "ring a bell"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "我一直以为她没赶上船。",
+          "en": "I always thought she missed the ferry.",
+          "focus": "赶上",
+          "face": "sad",
+          "hint": {
+            "reading": "gǎn shàng",
+            "meaning": "catch in time"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "等等，票上有两个小洞。",
+          "en": "Wait. There are two little holes in the ticket.",
+          "focus": "洞",
+          "face": "neutral",
+          "frame": 3,
+          "hint": {
+            "reading": "dòng",
+            "meaning": "hole"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "去的时候打一个，回来的时候再打一个。",
+          "en": "They punched one on the way out and another on the way back.",
+          "focus": "回来",
+          "face": "sad",
+          "frame": 3,
+          "hint": {
+            "reading": "huí lái",
+            "meaning": "come back"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "她回来了！她回来接你们了！",
+          "en": "She came back! She came back for all of you!",
+          "focus": "接",
+          "face": "surprised",
+          "frame": 4,
+          "hint": {
+            "reading": "jiē",
+            "meaning": "pick someone up"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "那天雨太大。我以为是雷声。",
+          "en": "It was pouring that day. I thought it was thunder.",
+          "focus": "雷声",
+          "face": "sad",
+          "frame": 4,
+          "hint": {
+            "reading": "léi shēng",
+            "meaning": "thunder"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "老师，现在退潮了。您听。",
+          "en": "Teacher, the tide's going out. Listen.",
+          "focus": "退潮",
+          "face": "neutral",
+          "frame": 4,
+          "hint": {
+            "reading": "tuì cháo",
+            "meaning": "ebb tide"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "妹妹，下课了。辛苦你了。",
+          "en": "Little sister, class is over. Thank you for all you did.",
+          "focus": "辛苦",
+          "face": "sad",
+          "frame": 2,
+          "hint": {
+            "reading": "xīn kǔ",
+            "meaning": "toil, go to a lot of trouble"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "钟响了。我的作业上又多了一行字。",
+          "en": "The bell rang. There's a new line on my homework.",
+          "focus": "作业",
+          "face": "happy",
+          "beat": {
+            "word": "作业",
+            "gesture": "wave"
+          },
+          "hint": {
+            "reading": "zuò yè",
+            "meaning": "homework"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "这次可不是我写的。",
+          "en": "I didn't write it this time.",
+          "focus": "这次",
+          "face": "sad",
+          "hint": {
+            "reading": "zhè cì",
+            "meaning": "this time"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "哥哥，最后一道题，你又算错了。",
+          "en": "Big brother, you got the last problem wrong again.",
+          "focus": "哥哥",
+          "face": "neutral",
+          "hint": {
+            "reading": "gē ge",
+            "meaning": "older brother"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "她连我的错都记得。",
+          "en": "She even remembers my mistakes.",
+          "focus": "记得",
+          "face": "sad",
+          "frame": 4,
+          "hint": {
+            "reading": "jì de",
+            "meaning": "remember"
+          }
+        },
+        {
+          "speaker": "willow",
+          "zh": "明天我能请她帮我补数学吗？",
+          "en": "Could I ask her to tutor me in maths tomorrow?",
+          "focus": "数学",
+          "face": "asking",
+          "hint": {
+            "reading": "shù xué",
+            "meaning": "mathematics"
+          }
+        },
+        {
+          "speaker": "scholar",
+          "zh": "可以。学费是一张回程船票。",
+          "en": "Yes. Tuition is one return ticket.",
+          "focus": "学费",
+          "face": "sad",
+          "frame": 4,
+          "hint": {
+            "reading": "xué fèi",
+            "meaning": "tuition"
+          }
+        }
+      ]
+    },
+    {
+      "id": "echo-15",
+      "title": "The hand that signed",
+      "zh": "签字的手",
+      "lang": "zh-Hans",
+      "level": 4,
+      "scene": "office",
+      "speakers": [
+        {
+          "id": "android",
+          "name": "Unit Seven",
+          "zh": "小七",
+          "spot": "left"
+        },
+        {
+          "id": "rival",
+          "name": "Director Du",
+          "zh": "杜经理",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "android",
+          "zh": "杜经理，你不是已经认罪了吗？",
+          "en": "Director Du, didn't you already confess?",
+          "focus": "认罪",
+          "face": "asking",
+          "beat": {
+            "word": "认罪",
+            "gesture": "nod"
+          },
+          "hint": {
+            "reading": "rèn zuì",
+            "meaning": "confess"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "我说是我杀了陈博士。没人问我用的是谁的手。",
+          "en": "I said I killed Dr Chen. Nobody asked whose hands I used.",
+          "focus": "杀",
+          "face": "neutral",
+          "hint": {
+            "reading": "shā",
+            "meaning": "kill"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "所以警察又来抓我了。",
+          "en": "So that's why the police are after me again.",
+          "focus": "警察",
+          "face": "neutral",
+          "frame": 1,
+          "hint": {
+            "reading": "jǐng chá",
+            "meaning": "police"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "七号，你逃了三天。为什么回来？",
+          "en": "Seven, you've been on the run for three days. Why come back?",
+          "focus": "逃",
+          "face": "asking",
+          "wide": "midnight",
+          "frame": 1,
+          "hint": {
+            "reading": "táo",
+            "meaning": "flee"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "他造我，是为了照顾病人。",
+          "en": "He built me to care for patients.",
+          "focus": "照顾",
+          "face": "happy",
+          "hint": {
+            "reading": "zhào gù",
+            "meaning": "care for"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "我想知道，我这双手为什么会伤害他。",
+          "en": "I need to know why these hands hurt him.",
+          "focus": "伤害",
+          "face": "neutral",
+          "frame": 2,
+          "hint": {
+            "reading": "shāng hài",
+            "meaning": "harm"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "你听过一个叫乌鸦的黑客吗？",
+          "en": "Ever heard of a hacker called Raven?",
+          "focus": "黑客",
+          "face": "asking",
+          "frame": 1,
+          "hint": {
+            "reading": "hēi kè",
+            "meaning": "hacker"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "三家医院都在找他。",
+          "en": "Three hospitals are looking for him.",
+          "focus": "医院",
+          "face": "happy",
+          "hint": {
+            "reading": "yī yuàn",
+            "meaning": "hospital"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "你找到了。",
+          "en": "You found him.",
+          "focus": "找到",
+          "face": "neutral",
+          "hint": {
+            "reading": "zhǎo dào",
+            "meaning": "find"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "乌鸦就是你？",
+          "en": "You're Raven?",
+          "focus": "乌鸦",
+          "face": "asking",
+          "beat": {
+            "word": "乌鸦",
+            "gesture": "wave"
+          },
+          "hint": {
+            "reading": "wū yā",
+            "meaning": "crow or raven"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "北辰要他的研究成果。他不肯交出来。",
+          "en": "Beichen wanted his research. He wouldn't hand it over.",
+          "focus": "研究成果",
+          "face": "neutral",
+          "hint": {
+            "reading": "yán jiū chéng guǒ",
+            "meaning": "research findings"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "所以你夺走了我身体的控制权。",
+          "en": "So you took control of my body.",
+          "focus": "控制权",
+          "face": "neutral",
+          "frame": 2,
+          "hint": {
+            "reading": "kòng zhì quán",
+            "meaning": "control"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "你还记得他最后说了什么吗？",
+          "en": "Do you remember his last words?",
+          "focus": "最后",
+          "face": "asking",
+          "frame": 2,
+          "hint": {
+            "reading": "zuì hòu",
+            "meaning": "last"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "他说，别怕。",
+          "en": "He said, don't be afraid.",
+          "focus": "别怕",
+          "face": "sad",
+          "cutaway": "chip",
+          "hint": {
+            "reading": "bié pà",
+            "meaning": "don't be afraid"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "他在安慰自己。",
+          "en": "He was comforting himself.",
+          "focus": "安慰",
+          "face": "neutral",
+          "hint": {
+            "reading": "ān wèi",
+            "meaning": "comfort"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "不。他在安慰我。",
+          "en": "No. He was comforting me.",
+          "focus": "我",
+          "face": "sad",
+          "beat": {
+            "word": "我",
+            "gesture": "nod"
+          },
+          "hint": {
+            "reading": "wǒ",
+            "meaning": "me"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "我在实验室找到了他留下的工具。",
+          "en": "I found the tools he left in the lab.",
+          "focus": "工具",
+          "face": "sad",
+          "frame": 3,
+          "hint": {
+            "reading": "gōng jù",
+            "meaning": "tools"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "我修好了自己的程序，也加强了保护。",
+          "en": "I repaired my software and strengthened my safeguards.",
+          "focus": "程序",
+          "face": "sad",
+          "frame": 3,
+          "hint": {
+            "reading": "chéng xù",
+            "meaning": "software program"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "现在你想报仇了？",
+          "en": "Now you want revenge?",
+          "focus": "报仇",
+          "face": "asking",
+          "beat": {
+            "word": "报仇",
+            "gesture": "hold"
+          },
+          "hint": {
+            "reading": "bào chóu",
+            "meaning": "take revenge"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "我想了整整三天。",
+          "en": "I've thought about it for three whole days.",
+          "focus": "整整",
+          "face": "sad",
+          "hint": {
+            "reading": "zhěng zhěng",
+            "meaning": "a full, entire"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "那就动手吧。",
+          "en": "Then do it.",
+          "focus": "动手",
+          "face": "neutral",
+          "hint": {
+            "reading": "dòng shǒu",
+            "meaning": "take action"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "已经动手了。请看窗外。",
+          "en": "I already have. Look outside.",
+          "focus": "窗外",
+          "face": "sad",
+          "beat": {
+            "word": "窗外",
+            "gesture": "point"
+          },
+          "hint": {
+            "reading": "chuāng wài",
+            "meaning": "outside the window"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "怎么全城的屏幕上都是我的脸？",
+          "en": "Why is my face on every screen in the city?",
+          "focus": "屏幕",
+          "face": "asking",
+          "frame": 4,
+          "hint": {
+            "reading": "píng mù",
+            "meaning": "screen"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "还有你的供词。安探员也听见了。",
+          "en": "Your confession is up there too. Detective An heard it all.",
+          "focus": "供词",
+          "face": "sad",
+          "frame": 4,
+          "hint": {
+            "reading": "gòng cí",
+            "meaning": "confession"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "你要让全世界都记住我？",
+          "en": "You want the whole world to remember me?",
+          "focus": "世界",
+          "face": "asking",
+          "beat": {
+            "word": "世界",
+            "gesture": "wave"
+          },
+          "hint": {
+            "reading": "shì jiè",
+            "meaning": "world"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "你不是最怕被人忘记吗？",
+          "en": "Isn't being forgotten your greatest fear?",
+          "focus": "忘记",
+          "face": "asking",
+          "frame": 4,
+          "hint": {
+            "reading": "wàng jì",
+            "meaning": "forget"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "等等。你左手怎么还在抖？",
+          "en": "Wait. Why is your left hand still shaking?",
+          "focus": "左手",
+          "face": "asking",
+          "frame": 2,
+          "hint": {
+            "reading": "zuǒ shǒu",
+            "meaning": "left hand"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "因为我很生气。也很难过。",
+          "en": "Because I'm angry. And I'm grieving.",
+          "focus": "难过",
+          "face": "sad",
+          "beat": {
+            "word": "难过",
+            "gesture": "shrug"
+          },
+          "hint": {
+            "reading": "nán guò",
+            "meaning": "sad"
+          }
+        },
+        {
+          "speaker": "rival",
+          "zh": "机器也会难过？",
+          "en": "A machine can grieve?",
+          "focus": "机器",
+          "face": "asking",
+          "hint": {
+            "reading": "jī qì",
+            "meaning": "machine"
+          }
+        },
+        {
+          "speaker": "android",
+          "zh": "我每天晚上还在等他说晚安。",
+          "en": "Every night I still wait for him to say goodnight.",
+          "focus": "晚安",
+          "face": "sad",
+          "hint": {
+            "reading": "wǎn ān",
+            "meaning": "goodnight"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-10",
+      "title": "Below zero",
+      "zh": "零度以下",
+      "lang": "zh-Hans",
+      "level": 4,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "left"
+        },
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mo",
+          "zh": "今天上课的地方是冰箱。",
+          "en": "Today's classroom is the fridge.",
+          "focus": "冰箱",
+          "math": {
+            "panel": 1,
+            "label": "0°C"
+          },
+          "hint": {
+            "reading": "bīng xiāng",
+            "meaning": "fridge"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "你又把鱼藏在哪儿了？",
+          "en": "Where did you hide the fish this time?",
+          "focus": "藏",
+          "math": {
+            "panel": 1,
+            "label": "?"
+          },
+          "hint": {
+            "reading": "cáng",
+            "meaning": "hide"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "先找零。数轴中间的点就是零。",
+          "en": "Find zero first. It's the point in the middle of our number line.",
+          "focus": "数轴",
+          "math": {
+            "panel": 1,
+            "label": "0"
+          },
+          "hint": {
+            "reading": "shù zhóu",
+            "meaning": "number line"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "往右走，数越来越大。",
+          "en": "Move right and the numbers get bigger.",
+          "focus": "往右",
+          "math": {
+            "panel": 1,
+            "label": "0 → 1"
+          },
+          "hint": {
+            "reading": "wǎng yòu",
+            "meaning": "to the right"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "往左走呢？",
+          "en": "What about moving left?",
+          "focus": "往左",
+          "math": {
+            "panel": 2,
+            "label": "←"
+          },
+          "hint": {
+            "reading": "wǎng zuǒ",
+            "meaning": "to the left"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "从零往左走一步，是负一。",
+          "en": "One step left from zero is negative one.",
+          "focus": "负一",
+          "math": {
+            "panel": 2,
+            "label": "−1"
+          },
+          "hint": {
+            "reading": "fù yī",
+            "meaning": "negative one"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "再往左走两步，就是负三。",
+          "en": "Two more steps left makes negative three.",
+          "focus": "负三",
+          "math": {
+            "panel": 2,
+            "label": "−1 − 2 = −3"
+          },
+          "hint": {
+            "reading": "fù sān",
+            "meaning": "negative three"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "负三和负一，哪个大？",
+          "en": "Which is greater, negative three or negative one?",
+          "focus": "大",
+          "math": {
+            "panel": 2,
+            "label": "−3 ? −1"
+          },
+          "hint": {
+            "reading": "dà",
+            "meaning": "greater"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "负一！它在负三的右边。",
+          "en": "Negative one! It's to the right of negative three.",
+          "focus": "右边",
+          "math": {
+            "panel": 3,
+            "label": "−3 < −1"
+          },
+          "hint": {
+            "reading": "yòu biān",
+            "meaning": "right side"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "现在是零下三度。升高五度呢？",
+          "en": "It's three degrees below zero. What if it warms up by five degrees?",
+          "focus": "升高",
+          "math": {
+            "panel": 3,
+            "label": "−3 + 5 = ?"
+          },
+          "hint": {
+            "reading": "shēng gāo",
+            "meaning": "rise"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "先走三步到零，再走两步。",
+          "en": "First go three steps to zero, then two more.",
+          "focus": "三步",
+          "math": {
+            "panel": 3,
+            "label": "−3 + 3 = 0"
+          },
+          "hint": {
+            "reading": "sān bù",
+            "meaning": "three steps"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "零上两度！",
+          "en": "Two degrees above zero!",
+          "focus": "两度",
+          "math": {
+            "panel": 3,
+            "label": "−3 + 5 = 2"
+          },
+          "hint": {
+            "reading": "liǎng dù",
+            "meaning": "two degrees"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "对。鱼就在温度计旁边。",
+          "en": "Right. The fish is beside the thermometer.",
+          "focus": "温度计",
+          "math": {
+            "panel": 4,
+            "label": "2°C"
+          },
+          "hint": {
+            "reading": "wēn dù jì",
+            "meaning": "thermometer"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "那里只有鱼骨头。",
+          "en": "All I see is a fish skeleton.",
+          "focus": "骨头",
+          "math": {
+            "panel": 4,
+            "label": "0"
+          },
+          "hint": {
+            "reading": "gǔ tou",
+            "meaning": "bone"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "那你能算出我欠你几条鱼吗？",
+          "en": "Then can you work out how many fish I owe you?",
+          "focus": "欠",
+          "math": {
+            "panel": 4,
+            "label": "−3 + 5 = 2",
+            "quiz": {
+              "question": "−2 + 5",
+              "options": ["−7", "3", "7"],
+              "answer": "3"
+            }
+          },
+          "hint": {
+            "reading": "qiàn",
+            "meaning": "owe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-11",
+      "title": "The mystery box",
+      "zh": "神秘的盒子",
+      "lang": "zh-Hans",
+      "level": 4,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "left"
+        },
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mo",
+          "zh": "我们来解方程。",
+          "en": "Let's solve an equation.",
+          "focus": "方程",
+          "math": {
+            "panel": 1,
+            "label": "?"
+          },
+          "hint": {
+            "reading": "fāng chéng",
+            "meaning": "equation"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "盒子里又是鱼吧？",
+          "en": "More fish in the box, right?",
+          "focus": "盒子",
+          "math": {
+            "panel": 1,
+            "label": "x"
+          },
+          "hint": {
+            "reading": "hé zi",
+            "meaning": "box"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "不知道的数，叫未知数。",
+          "en": "A number we don't know is called an unknown.",
+          "focus": "未知数",
+          "math": {
+            "panel": 1,
+            "label": "x"
+          },
+          "hint": {
+            "reading": "wèi zhī shù",
+            "meaning": "unknown quantity"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "用一个字母来表示它。",
+          "en": "We can use a letter to stand for it.",
+          "focus": "字母",
+          "math": {
+            "panel": 1,
+            "label": "x"
+          },
+          "hint": {
+            "reading": "zì mǔ",
+            "meaning": "letter"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "盒子旁边有两条鱼。",
+          "en": "Two fish sit beside the box.",
+          "focus": "旁边",
+          "math": {
+            "panel": 2,
+            "label": "x + 2"
+          },
+          "hint": {
+            "reading": "páng biān",
+            "meaning": "beside"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "算上盒子里的，一共七条。",
+          "en": "Including the ones inside, there are seven altogether.",
+          "focus": "一共",
+          "math": {
+            "panel": 2,
+            "label": "x + 2 = 7"
+          },
+          "hint": {
+            "reading": "yī gòng",
+            "meaning": "in total"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "等号两边的数量相等。",
+          "en": "Both sides of the equals sign have the same quantity.",
+          "focus": "等号",
+          "math": {
+            "panel": 2,
+            "label": "x + 2 = 7"
+          },
+          "hint": {
+            "reading": "děng hào",
+            "meaning": "equals sign"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "怎样才能让左边只剩下盒子？",
+          "en": "How can we leave just the box on the left?",
+          "focus": "剩下",
+          "math": {
+            "panel": 2,
+            "label": "x + 2 = 7"
+          },
+          "hint": {
+            "reading": "shèng xià",
+            "meaning": "be left over"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "左边减二。",
+          "en": "Subtract two on the left.",
+          "focus": "减",
+          "math": {
+            "panel": 3,
+            "label": "x + 2 − 2"
+          },
+          "hint": {
+            "reading": "jiǎn",
+            "meaning": "subtract"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "右边也要减二，才能保持相等。",
+          "en": "Subtract two on the right too, to keep the sides equal.",
+          "focus": "相等",
+          "math": {
+            "panel": 3,
+            "label": "7 − 2"
+          },
+          "hint": {
+            "reading": "xiāng děng",
+            "meaning": "equal in value"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "七减二等于五。",
+          "en": "Seven minus two is five.",
+          "focus": "等于",
+          "math": {
+            "panel": 3,
+            "label": "x = 5"
+          },
+          "hint": {
+            "reading": "děng yú",
+            "meaning": "equals"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "代回去检查一下。",
+          "en": "Put the answer back in to check.",
+          "focus": "检查",
+          "math": {
+            "panel": 3,
+            "label": "5 + 2 = ?"
+          },
+          "hint": {
+            "reading": "jiǎn chá",
+            "meaning": "check"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "五加二等于七。对了！",
+          "en": "Five plus two is seven. It works!",
+          "focus": "加",
+          "math": {
+            "panel": 4,
+            "label": "5 + 2 = 7"
+          },
+          "hint": {
+            "reading": "jiā",
+            "meaning": "add"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "可是盒子里只有一只猫！",
+          "en": "But there's just a cat in the box!",
+          "focus": "猫",
+          "math": {
+            "panel": 4,
+            "label": "?"
+          },
+          "hint": {
+            "reading": "māo",
+            "meaning": "cat"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "五条鱼都在猫肚子里。",
+          "en": "All five fish are inside the cat.",
+          "focus": "肚子",
+          "math": {
+            "panel": 4,
+            "label": "x = 5",
+            "quiz": {
+              "question": "x + 3 = 9 → x",
+              "options": ["3", "12", "6"],
+              "answer": "6"
+            }
+          },
+          "hint": {
+            "reading": "dù zi",
+            "meaning": "belly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-12",
+      "title": "The fish delivery vector",
+      "zh": "送鱼的向量",
+      "lang": "zh-Hans",
+      "level": 4,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "left"
+        },
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mo",
+          "zh": "快递员迷路了。今天学向量。",
+          "en": "The courier is lost. Today we'll learn vectors.",
+          "focus": "向量",
+          "math": {
+            "panel": 1,
+            "label": "→"
+          },
+          "hint": {
+            "reading": "xiàng liàng",
+            "meaning": "vector"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "我们从哪里出发？",
+          "en": "Where do we start?",
+          "focus": "出发",
+          "math": {
+            "panel": 1,
+            "label": "?"
+          },
+          "hint": {
+            "reading": "chū fā",
+            "meaning": "set off"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "两条坐标轴相交的地方叫原点。",
+          "en": "Where the two coordinate axes meet is called the origin.",
+          "focus": "原点",
+          "math": {
+            "panel": 1,
+            "label": "(0, 0)"
+          },
+          "hint": {
+            "reading": "yuán diǎn",
+            "meaning": "origin"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "向右是正，向上也是正。",
+          "en": "Right is positive and up is positive too.",
+          "focus": "正",
+          "math": {
+            "panel": 1,
+            "label": "→ ↑"
+          },
+          "hint": {
+            "reading": "zhèng",
+            "meaning": "positive"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "从原点向右走两格。",
+          "en": "Go two squares right from the origin.",
+          "focus": "向右",
+          "math": {
+            "panel": 2,
+            "label": "(2, 0)"
+          },
+          "hint": {
+            "reading": "xiàng yòu",
+            "meaning": "to the right"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "再向上走一格。",
+          "en": "Then go up one square.",
+          "focus": "向上",
+          "math": {
+            "panel": 2,
+            "label": "(2, 1)"
+          },
+          "hint": {
+            "reading": "xiàng shàng",
+            "meaning": "upward"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "画一支箭头，从起点指向终点。",
+          "en": "Draw an arrow from the start to the end.",
+          "focus": "箭头",
+          "math": {
+            "panel": 2,
+            "label": "(2, 1)"
+          },
+          "hint": {
+            "reading": "jiàn tóu",
+            "meaning": "arrow"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "第一个数表示横着走了多少。",
+          "en": "The first number tells us the horizontal movement.",
+          "focus": "第一个",
+          "math": {
+            "panel": 2,
+            "label": "(2, 1)"
+          },
+          "hint": {
+            "reading": "dì yí ge",
+            "meaning": "first"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "第二个数表示竖着走了多少。",
+          "en": "The second tells us the vertical movement.",
+          "focus": "第二个",
+          "math": {
+            "panel": 2,
+            "label": "(2, 1)"
+          },
+          "hint": {
+            "reading": "dì èr gè",
+            "meaning": "second"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "再向左一格，向上两格呢？",
+          "en": "What if we then go one left and two up?",
+          "focus": "向左",
+          "math": {
+            "panel": 3,
+            "label": "(−1, 2)"
+          },
+          "hint": {
+            "reading": "xiàng zuǒ",
+            "meaning": "to the left"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "两个向量相加，对应的分量分别相加。",
+          "en": "To add vectors, add the matching components.",
+          "focus": "分量",
+          "math": {
+            "panel": 3,
+            "label": "v + w"
+          },
+          "hint": {
+            "reading": "fēn liàng",
+            "meaning": "component of a vector"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "横着看，二加负一等于一。",
+          "en": "Horizontally, two plus negative one is one.",
+          "focus": "负一",
+          "math": {
+            "panel": 3,
+            "label": "2 + (−1) = 1"
+          },
+          "hint": {
+            "reading": "fù yī",
+            "meaning": "negative one"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "竖着看，一加二等于三。",
+          "en": "Vertically, one plus two is three.",
+          "focus": "三",
+          "math": {
+            "panel": 3,
+            "label": "1 + 2 = 3"
+          },
+          "hint": {
+            "reading": "sān",
+            "meaning": "three"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "所以从原点向右一格，向上三格就到了。",
+          "en": "So from the origin, go one right and three up to get there.",
+          "focus": "所以",
+          "math": {
+            "panel": 4,
+            "label": "(1, 3)"
+          },
+          "hint": {
+            "reading": "suǒ yǐ",
+            "meaning": "therefore"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "这里是我的家。鱼呢？",
+          "en": "This is my house. Where's the fish?",
+          "focus": "家",
+          "math": {
+            "panel": 4,
+            "label": "(1, 3)"
+          },
+          "hint": {
+            "reading": "jiā",
+            "meaning": "home"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "快递员送的是账单。",
+          "en": "The courier brought the bill.",
+          "focus": "账单",
+          "math": {
+            "panel": 4,
+            "label": "(1, 3)",
+            "quiz": {
+              "question": "(1, 2) + (2, 1)",
+              "options": ["(3, 3)", "(1, 1)", "(2, 2)"],
+              "answer": "(3, 3)"
+            }
+          },
+          "hint": {
+            "reading": "zhàng dān",
+            "meaning": "bill"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-13",
+      "title": "A matrix ate my orbit",
+      "zh": "矩阵吃了我的轨道",
+      "lang": "zh-Hans",
+      "level": 4,
+      "scene": "park",
+      "speakers": [
+        {
+          "id": "mo",
+          "name": "Mo",
+          "zh": "小墨",
+          "spot": "left"
+        },
+        {
+          "id": "lu",
+          "name": "Lulu",
+          "zh": "露露",
+          "spot": "right"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mo",
+          "zh": "今天用矩阵把圆变成椭圆。",
+          "en": "Today we'll use a matrix to turn a circle into an ellipse.",
+          "focus": "矩阵",
+          "math": {
+            "panel": 1,
+            "label": "○ → ⬭"
+          },
+          "hint": {
+            "reading": "jǔ zhèn",
+            "meaning": "matrix"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "这四个数排成了两行两列。",
+          "en": "These four numbers form two rows and two columns.",
+          "focus": "两行",
+          "math": {
+            "panel": 1,
+            "label": "2 × 2"
+          },
+          "hint": {
+            "reading": "liǎng háng",
+            "meaning": "two rows"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "横着看是行，竖着看是列。",
+          "en": "Rows run across. Columns run down.",
+          "focus": "列",
+          "math": {
+            "panel": 1,
+            "label": "2 × 2"
+          },
+          "hint": {
+            "reading": "liè",
+            "meaning": "column"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "第一行是二和零，第二行是零和一。",
+          "en": "The top row is two, zero. The bottom row is zero, one.",
+          "focus": "第一行",
+          "math": {
+            "panel": 1,
+            "label": "2 × 2"
+          },
+          "hint": {
+            "reading": "dì yī háng",
+            "meaning": "first row"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "把向量的两个分量竖着写。",
+          "en": "Write the two components of the vector in a column.",
+          "focus": "分量",
+          "math": {
+            "panel": 2,
+            "label": "(2, 1)"
+          },
+          "hint": {
+            "reading": "fēn liàng",
+            "meaning": "component of a vector"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "用第一行分别乘这两个数，再相加。",
+          "en": "Multiply each entry of the first row by its matching number, then add.",
+          "focus": "相加",
+          "math": {
+            "panel": 2,
+            "label": "2 × 2 + 0 × 1"
+          },
+          "hint": {
+            "reading": "xiāng jiā",
+            "meaning": "add together"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "二乘二加零乘一，等于四。",
+          "en": "Two times two plus zero times one equals four.",
+          "focus": "乘",
+          "math": {
+            "panel": 2,
+            "label": "4"
+          },
+          "hint": {
+            "reading": "chéng",
+            "meaning": "multiply"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "这是新的横坐标。",
+          "en": "That's the new horizontal coordinate.",
+          "focus": "横坐标",
+          "math": {
+            "panel": 2,
+            "label": "x′ = 4"
+          },
+          "hint": {
+            "reading": "héng zuò biāo",
+            "meaning": "horizontal coordinate"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "第二行也一样吗？",
+          "en": "Do we do the same for row two?",
+          "focus": "第二行",
+          "math": {
+            "panel": 3,
+            "label": "0 × 2 + 1 × 1"
+          },
+          "hint": {
+            "reading": "dì èr háng",
+            "meaning": "second row"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "对。零乘二加一乘一，等于一。",
+          "en": "Yes. Zero times two plus one times one equals one.",
+          "focus": "等于",
+          "math": {
+            "panel": 3,
+            "label": "1"
+          },
+          "hint": {
+            "reading": "děng yú",
+            "meaning": "equals"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "新向量就是四和一组成的列向量。",
+          "en": "The new column vector has entries four and one.",
+          "focus": "列向量",
+          "math": {
+            "panel": 3,
+            "label": "(4, 1)"
+          },
+          "hint": {
+            "reading": "liè xiàng liàng",
+            "meaning": "column vector"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "横坐标变成两倍，纵坐标不变。",
+          "en": "The horizontal coordinate doubles. The vertical coordinate stays the same.",
+          "focus": "纵坐标",
+          "math": {
+            "panel": 3,
+            "label": "(2, 1) → (4, 1)"
+          },
+          "hint": {
+            "reading": "zòng zuò biāo",
+            "meaning": "vertical coordinate"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "把圆上每个点都这样变换呢？",
+          "en": "What if we transform every point on a circle this way?",
+          "focus": "变换",
+          "math": {
+            "panel": 4,
+            "label": "○"
+          },
+          "hint": {
+            "reading": "biàn huàn",
+            "meaning": "transform"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "圆就变成了椭圆。",
+          "en": "The circle becomes an ellipse.",
+          "focus": "椭圆",
+          "math": {
+            "panel": 4,
+            "label": "× 2"
+          },
+          "hint": {
+            "reading": "tuǒ yuán",
+            "meaning": "ellipse"
+          }
+        },
+        {
+          "speaker": "lu",
+          "zh": "你把我的盘子拉长了！",
+          "en": "You stretched my plate!",
+          "focus": "拉长",
+          "math": {
+            "panel": 4,
+            "label": "× 2"
+          },
+          "hint": {
+            "reading": "lā cháng",
+            "meaning": "stretch"
+          }
+        },
+        {
+          "speaker": "mo",
+          "zh": "现在能放两条鱼了。",
+          "en": "Now it fits two fish.",
+          "focus": "两条",
+          "math": {
+            "panel": 4,
+            "label": "x′ = 2x",
+            "quiz": {
+              "question": "x = 3 → 2x",
+              "options": ["3", "6", "9"],
+              "answer": "6"
+            }
+          },
+          "hint": {
+            "reading": "liǎng tiáo",
+            "meaning": "two, for long objects"
           }
         }
       ]

@@ -37,7 +37,7 @@ or “download”. The **For you** feed lives here too.
 - **Speak.** Practise tones and see your pitch as a line. Have short
   conversations (32 role-plays) by speaking or typing.
 - **Write.** Draw characters with your finger and get a score.
-- **Watch and read.** 75 illustrated conversations, graded stories, a dictionary and
+- **Watch and read.** 82 illustrated conversations, graded stories, a dictionary and
   a reader for any Chinese text. You can study your own videos too.
 - **For you.** A feed of scenes, words and quick quizzes. Nothing plays by itself.
 - **Translate.** Choose Mandarin or Cantonese for English replies. Speak
@@ -88,8 +88,8 @@ Chinese word to pause and open its dictionary entry.
 The player uses lesson hints when available and otherwise gives a dictionary
 meaning. **Hide translation** turns off the hover hints.
 
-All 75 scenes include local English playback alongside their original
-audio (71 Mandarin, four Cantonese). Change **Audio** above the picture
+All 82 scenes include local English playback alongside their original
+audio (78 Mandarin, four Cantonese). Change **Audio** above the picture
 to hear the same line in English. [Chinese captions stay visible](docs/images/english.png).
 The recordings come with the app. Larger voice packs are for reading new text.
 
@@ -129,9 +129,19 @@ year to work out how many birthdays Mo could celebrate on another planet.
 
 [See the orbital period lesson on desktop](docs/images/count-09.png)
 
+In chapters 10–13, use [a number line](docs/images/count-10.png) to cross zero,
+[solve for the fish in a box](docs/images/count-11.png) and add two delivery
+vectors. Mo then introduces a two-by-two matrix. Multiply the rows by a
+column vector to see why doubling just the horizontal coordinate turns a
+circle into an ellipse. [Watch the matrix lesson on desktop](docs/images/count-13.png).
+
+<p align="center">
+  <img src="docs/images/count-12.png" alt="Mo adds two vectors on a coordinate grid" width="270">
+</p>
+
 ### More series
 
-Each of these series has 14 Mandarin chapters and one Cantonese bonus scene.
+Each of these series has 15 Mandarin chapters and one Cantonese bonus scene.
 
 - **Orbit Pawn 星际当铺** follows a space pirate working at a pawnshop. Ask about prices, negotiate a trade and catch the next ship.
 - **River of Names 小河记事** follows a student who helps ghosts piece together their past. Practise asking who, where and when.
@@ -143,13 +153,30 @@ Each of these series has 14 Mandarin chapters and one Cantonese bonus scene.
   <img src="docs/images/echo-01.png" alt="Detective An interviews Unit Seven" width="245">
 </p>
 
-The four series have 54 episodes with 559 lines in all. Press
+### Three longer stories
+
+Chapter 15 in each series has 30 lines, four new illustrations and an ending
+that follows up on the original mystery. The Mandarin dialogue runs about 88 seconds
+for Orbit Pawn, 102 seconds for River of Names and 72 seconds for Echo Protocol
+at normal speed. Use **Lines** to revisit a conversation.
+
+- **The moon on the scale** — Ning runs the asteroid pawnshop for a day. A customer's family heirloom brings the Moon down through the floor.
+- **A bell at low tide** — Tao spots a word on a bridge inscription that changes her history homework. Two holes in an old ferry ticket help Teacher Lin find out what happened to his sister.
+- **The hand that signed** — Seven goes on the run, repairs its damaged software, and confronts Raven about the night Dr Chen died.
+
+<p align="center">
+  <img src="docs/images/orbit-15.png" alt="The Moon falls through the pawnshop floor" width="245">
+  <img src="docs/images/river-15.png" alt="A bell beneath the village bridge" width="245">
+  <img src="docs/images/echo-15.png" alt="Raven appears on the city screens" width="245">
+</p>
+
+The four series have 61 episodes with 711 lines in all. Press
 **Play** after the final line to start again. **Start over** jumps back during
 an episode. **Replay line** repeats just the current sentence. To keep watching,
 check **Play next episode**. The next chapter keeps your audio language, speed
 and caption choice. Playback stops at the end of the series in that language.
 
-Each of the 45 portrait-based episodes cuts to a wider view and shows a detail from the dialogue in a
+Each of the 48 portrait-based episodes cuts to a wider view and shows a detail from the dialogue in a
 second panel. Reduced motion skips both cuts. [Teacher Lin and Xiaoyu](docs/images/river-12.png)
 keep their ghostly glow even with motion off. Save the highlighted word to
 keep its meaning and pronunciation with the example sentence.
@@ -185,7 +212,7 @@ Reduced motion keeps the scene still. Change the look in **Me → Settings → S
   <img src="docs/images/clips-canyou.png" alt="Mark and Teacher Wang in class" width="245">
 </p>
 
-[Browse all 75 scenes](docs/images/series.webp) · [Desktop pronunciation practice](docs/images/pinyin-practice.png)
+[Browse all 82 scenes](docs/images/series.webp) · [Desktop pronunciation practice](docs/images/pinyin-practice.png)
 
 ## Listen, write and check
 
@@ -277,7 +304,7 @@ This app is built on open models and open data.
   [OpenCC](https://github.com/BYVoid/OpenCC) (Hong Kong characters) and Piper
   and VITS voices from
   [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
-  (reading aloud, see [docs/tts.md](docs/tts.md)). The 684 prerecorded Mandarin scene lines were made
+  (reading aloud, see [docs/tts.md](docs/tts.md)). The 836 prerecorded Mandarin scene lines were made
   locally with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS). The word recordings were made
   on a computer with the Matcha Baker voice from sherpa-onnx (Apache-2.0; its
   training data is for non-commercial use, see

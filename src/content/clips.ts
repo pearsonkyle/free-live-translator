@@ -119,6 +119,7 @@ const quiz = z
     error: 'A quiz needs three different choices including the answer',
   });
 const line = z.object({
+  frame: z.number().int().min(1).max(4).optional(),
   math: z
     .object({ panel: z.number().int().min(1).max(4), label: text, quiz: quiz.optional() })
     .optional(),
@@ -178,7 +179,7 @@ export const sceneClipSchema = z
     /** The course unit the clip goes with. */
     unit: text.optional(),
     speakers: z.array(speaker).min(1).max(3),
-    lines: z.array(line).min(3).max(16),
+    lines: z.array(line).min(3).max(48),
   })
   .superRefine((clip, context) => {
     const ids = new Set(clip.speakers.map((one) => one.id));
@@ -209,6 +210,7 @@ export const clipsSchema = z.object({ clips: z.array(sceneClipSchema).min(1) });
 
 /** One line of any clip; times (seconds) when it plays from a recording. */
 export interface ClipLine {
+  frame?: SceneLine['frame'];
   cutaway?: SceneLine['cutaway'];
   math?: SceneLine['math'];
   wide?: SceneLine['wide'];

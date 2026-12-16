@@ -37,11 +37,11 @@ checks do not establish intelligibility or replace native-speaker review.
 
 ### Prerecorded scene dialogue
 
-The app includes 1,444 dialogue recordings and eleven number sounds (about 25 MB in total). These play before the optional speech models load. The [Mandarin](../content/clips/takes.json), [Cantonese](../content/clips/cantonese.json) and [English](../content/clips/english.json) indexes match the exact role and line. A changed script or a decode failure falls back to local synthesis when available. Speed changes preserve pitch.
+The app includes 1,748 dialogue recordings and eleven number sounds (about 31 MB in total). These play before the optional speech models load. The [Mandarin](../content/clips/takes.json), [Cantonese](../content/clips/cantonese.json) and [English](../content/clips/english.json) indexes match the exact role and line. A changed script or a decode failure falls back to local synthesis when available. Speed changes preserve pitch.
 
-- **Mandarin** has 684 mono 24 kHz takes created locally with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS). The browser never loads Qwen weights. The 33 characters share base voices with individual direction and register. Qiao uses Sohee and Xiaoming uses Dylan with its dialect override disabled.
+- **Mandarin** has 836 mono 24 kHz takes created locally with [Qwen3-TTS CustomVoice](https://github.com/QwenLM/Qwen3-TTS). The browser never loads Qwen weights. The 33 characters share base voices with individual direction and register. Qiao uses Sohee and Xiaoming uses Dylan with its dialect override disabled.
 - **Cantonese** has 38 takes using Xiaomai with pace and pitch variations. The lexicon includes supplemental readings for eight missing traditional characters.
-- **English** has 722 takes using Lessac and Ryan with adjustments per character. Changing the audio keeps the current line. The Chinese caption stays visible without syllable highlighting because word order can differ.
+- **English** has 874 takes using Lessac and Ryan with adjustments per character. Changing the audio keeps the current line. The Chinese caption stays visible without syllable highlighting because word order can differ.
 - **Count aloud** uses copies of the isolated Matcha Baker number readings from the word sounds pack. No speech model is needed for this drill.
 
 We measured duration, level and approximate pitch and compared local SenseVoice transcriptions of Mandarin takes against the script in pinyin. We rerendered suspect lines and adjusted pace. The recognizer sometimes writes homophones or drops 儿. Recognition and pitch estimates cannot establish tone accuracy or how natural a voice sounds. A fluent listener should review pronunciation before using these as reference recordings.

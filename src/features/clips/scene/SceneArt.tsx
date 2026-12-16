@@ -1,3 +1,4 @@
+import { StoryPanel } from './StoryPanel';
 import { useEffect, useId, useRef, type JSX } from 'react';
 import type {
   SceneLine,
@@ -37,6 +38,7 @@ const PUSH = 1.06;
 
 /** What changes while a line plays. */
 export interface SceneLive {
+  frame?: SceneLine['frame'];
   /** True while a line is being played. */
   playing: boolean;
   mouth: Mouth;
@@ -384,7 +386,10 @@ export function SceneArt({
           <Cutaway key={live.cutaway} art={live.cutaway} left={speaker.spot === 'right'} />
         )}
         {drawn === 'retro' && !still && live?.wide && <Landscape shot={live.wide} />}
-        {live?.closeUp && (
+        {episode && live?.frame && drawn === 'retro' && (
+          <StoryPanel key={live.frame} episode={episode} frame={live.frame} />
+        )}
+        {live?.closeUp && !live.frame && (
           <CloseUp key={live.closeUp.word} closeUp={live.closeUp} x={closeUpX(speakers, speaker)} />
         )}
       </g>

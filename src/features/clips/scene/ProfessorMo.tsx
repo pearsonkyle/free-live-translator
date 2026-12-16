@@ -1,3 +1,4 @@
+import { LinearBoard } from './LinearBoard';
 import { useId, type JSX } from 'react';
 import type { Mouth } from './timing';
 
@@ -108,6 +109,7 @@ function Blackboard({
   panel: number;
   label: string;
 }): JSX.Element {
+  if (episode >= 'count-10') return <LinearBoard episode={episode} panel={panel} label={label} />;
   if (episode === 'count-09')
     return (
       <g transform="translate(111 95)">

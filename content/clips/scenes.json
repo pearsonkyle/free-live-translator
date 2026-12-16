@@ -69,7 +69,7 @@
         {
           "speaker": "driver",
           "zh": "到了。三十块。",
-          "en": "Here we are. Thirty kuai.",
+          "en": "Here we are. Thirty yuan.",
           "focus": "块",
           "beat": {
             "word": "块",
@@ -258,7 +258,7 @@
         {
           "speaker": "waiter",
           "zh": "二十块。",
-          "en": "Twenty kuai.",
+          "en": "Twenty yuan.",
           "focus": "块",
           "beat": {
             "word": "二十",
@@ -354,7 +354,7 @@
         {
           "speaker": "wang",
           "zh": "在这儿。同事们也在。",
-          "en": "Here it is. The colleagues are here too.",
+          "en": "Right here. Our colleagues are here too.",
           "focus": "同事",
           "beat": {
             "word": "这儿",
@@ -429,14 +429,14 @@
         {
           "speaker": "anna",
           "zh": "真的吗？你今年多大？",
-          "en": "Really? How old are you this year?",
+          "en": "Really? How old are you turning?",
           "focus": "今年",
           "face": "surprised"
         },
         {
           "speaker": "ming",
           "zh": "我今年二十岁。",
-          "en": "I'm twenty this year.",
+          "en": "I'm turning twenty.",
           "focus": "岁"
         },
         {
@@ -1047,7 +1047,7 @@
         {
           "speaker": "wang",
           "zh": "没关系，周末我们一起去球场练习吧！",
-          "en": "Never mind: let's go and practise at the court at the weekend!",
+          "en": "That's okay. Let's practise together at the court this weekend.",
           "focus": "球场",
           "beat": {
             "word": "球场",
@@ -1111,7 +1111,7 @@
         {
           "speaker": "doctor",
           "zh": "你哪儿不舒服？",
-          "en": "What's the matter?",
+          "en": "Where does it hurt?",
           "focus": "舒服",
           "face": "asking"
         },
@@ -1135,7 +1135,7 @@
         {
           "speaker": "doctor",
           "zh": "你发烧了，三十八度。",
-          "en": "You have a fever: thirty-eight degrees.",
+          "en": "You have a fever. Thirty-eight degrees Celsius.",
           "focus": "发烧"
         },
         {
@@ -1147,9 +1147,9 @@
         },
         {
           "speaker": "doctor",
-          "zh": "因为你最近太累了。",
-          "en": "Because you've been too tired lately.",
-          "focus": "因为"
+          "zh": "原因有很多。我再检查一下。",
+          "en": "There are several possible causes. Let me check a little more.",
+          "focus": "原因"
         },
         {
           "speaker": "doctor",
@@ -1163,9 +1163,9 @@
         },
         {
           "speaker": "doctor",
-          "zh": "这是药，一天吃三次。",
-          "en": "Here's the medicine: three times a day.",
-          "focus": "药",
+          "zh": "我把吃药的方法写下来了。",
+          "en": "I've written down how to take the medicine.",
+          "focus": "吃药",
           "beat": {
             "word": "药",
             "prop": "medicine"
@@ -1329,7 +1329,7 @@
         {
           "speaker": "li",
           "zh": "坐地铁很方便。",
-          "en": "The metro is easiest.",
+          "en": "Taking the metro is convenient.",
           "focus": "地铁",
           "beat": {
             "word": "地铁",
@@ -1339,7 +1339,7 @@
         {
           "speaker": "li",
           "zh": "往前走，地铁站在对面。",
-          "en": "Go straight on; the station is across the road.",
+          "en": "Go straight ahead. The metro station is across the street.",
           "focus": "对面",
           "beat": {
             "word": "对面",
@@ -1470,7 +1470,7 @@
         {
           "speaker": "ming",
           "zh": "别搬，等一下房东来帮我们。",
-          "en": "Leave it: the landlord will come and help us in a bit.",
+          "en": "Leave it for now. The landlord will help us in a minute.",
           "focus": "房东"
         },
         {
@@ -1651,7 +1651,7 @@
         {
           "speaker": "driver",
           "zh": "现在堵车，可能来不及。",
-          "en": "There's a traffic jam right now; we might not make it.",
+          "en": "We're stuck in traffic. We might not make it.",
           "focus": "堵车"
         },
         {
@@ -1863,7 +1863,7 @@
         {
           "speaker": "wang",
           "zh": "可是路上一直堵车。",
-          "en": "But the traffic was jammed the whole way.",
+          "en": "But I was stuck in traffic the whole way.",
           "focus": "一直"
         },
         {
@@ -2063,7 +2063,7 @@
         {
           "speaker": "ming",
           "zh": "普洱，唔該。仲要一籠蝦餃、一籠燒賣。",
-          "en": "Pu'er, please. And a basket of har gow and a basket of siu mai.",
+          "en": "Pu'er tea, please. One basket of shrimp dumplings and one of siu mai.",
           "focus": "蝦餃",
           "beat": {
             "word": "蝦餃",

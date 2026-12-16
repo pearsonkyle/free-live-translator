@@ -455,17 +455,17 @@ it('keeps distinct voice identities and complete story tracks', () => {
   for (const series of SERIES) {
     const chapters = SCENE_CLIPS.filter((c) => seriesOf(c.id) === series);
     if (series.id === 'count') {
-      expect(chapters).toHaveLength(9);
+      expect(chapters).toHaveLength(13);
       for (const chapter of chapters) {
         if (chapter.id >= 'count-02' && chapter.id <= 'count-06')
           expect(existsSync(resolve('public/scenes', chapter.id + '.webp'))).toBe(true);
         expect(new Set(chapter.lines.map((l) => l.math?.panel))).toEqual(new Set([1, 2, 3, 4]));
         expect(chapter.lines.at(-1)?.math?.quiz).toBeDefined();
       }
-      expect(nextSceneClip('count-09')).toBeNull();
+      expect(nextSceneClip('count-13')).toBeNull();
       continue;
     }
-    expect(chapters.filter((c) => c.lang === 'zh-Hans')).toHaveLength(14);
+    expect(chapters.filter((c) => c.lang === 'zh-Hans')).toHaveLength(15);
     expect(chapters.filter((c) => c.lang === 'zh-HK')).toHaveLength(1);
     for (const chapter of chapters) {
       expect(chapter.lines.length).toBeGreaterThanOrEqual(10);
@@ -479,7 +479,13 @@ it('keeps distinct voice identities and complete story tracks', () => {
       for (const id of shots)
         expect(existsSync(resolve('public/scenes', 'detail-' + id + '.webp'))).toBe(true);
     }
-    expect(nextSceneClip(series.id + '-14')).toBeNull();
+    const finale = nextSceneClip(series.id + '-14');
+    expect(finale?.lines.length).toBeGreaterThanOrEqual(30);
+    expect(new Set(finale?.lines.flatMap((l) => (l.frame ? [l.frame] : [])))).toEqual(
+      new Set([1, 2, 3, 4]),
+    );
+    expect(existsSync(resolve('public/scenes', series.id + '-15.webp'))).toBe(true);
+    expect(nextSceneClip(series.id + '-15')).toBeNull();
   }
 });
 

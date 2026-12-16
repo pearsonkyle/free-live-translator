@@ -39,17 +39,17 @@ export function WordReplay({
   let written = 0;
   let spoken = 0;
   for (const raw of words) {
-    const length=raw.split(' ').length;
-    const name=lesson.display(chars.slice(written,written+length).join(''));
-    const reading=raw.replace(/(nǎ|nà|zhè|diǎn|wán) ér$/u,'$1r');
-    const first=spoken;
-    written+=length;
-    spoken+=reading.split(' ').length;
-    ranges.push({first,last:spoken,reading,name});
+    const length = raw.split(' ').length;
+    const name = lesson.display(chars.slice(written, written + length).join(''));
+    const reading = raw.replace(/(nǎ|nà|zhè|diǎn|wán) ér$/u, '$1r');
+    const first = spoken;
+    written += length;
+    spoken += reading.split(' ').length;
+    ranges.push({ first, last: spoken, reading, name });
   }
   return (
     <div className="word-replay" lang={lesson.kind === 'pinyin' ? 'zh-Latn' : 'yue-Latn'}>
-      {ranges.map(({first,last,reading,name})=>{
+      {ranges.map(({ first, last, reading, name }) => {
         return (
           <button
             type="button"

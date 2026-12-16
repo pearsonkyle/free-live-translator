@@ -161,3 +161,30 @@
     transform: scaleY(0.06);
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .playing .chalk-line {
+    stroke-dasharray: 1;
+    animation: chalk-draw 0.6s ease-out both;
+  }
+  .playing .ellipse-stretch {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ellipse-stretch 1.25s ease-in-out both;
+  }
+}
+@keyframes chalk-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ellipse-stretch {
+  from {
+    transform: scaleX(0.5);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
