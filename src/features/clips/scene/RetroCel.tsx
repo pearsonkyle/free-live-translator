@@ -1,3 +1,4 @@
+import { PaintedSet } from './PaintedSet';
 import type { Speaker, SceneId } from '../../../content/clips';
 import { useId, type JSX } from 'react';
 import type { SceneLive } from './SceneArt';
@@ -349,15 +350,9 @@ export function Ensemble({
       : scene === 'park' && speakers[0]?.id === 'mary'
         ? 'rain'
         : scene;
-  const path = import.meta.env.BASE_URL + 'scenes/';
   return (
     <g className="ensemble">
-      <image
-        width={WIDTH}
-        height={HEIGHT}
-        preserveAspectRatio="xMidYMid slice"
-        href={path + 'set-' + setting + '.webp'}
-      />
+      <PaintedSet setting={setting} />
       <rect width={WIDTH} height={HEIGHT} fill="#ffedca" opacity=".11" />
       {speakers.some((s) => s.id === 'child' || s.id === 'scholar') && (
         <rect width={WIDTH} height={HEIGHT} fill="#152a59" opacity=".29" />

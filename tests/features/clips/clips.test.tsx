@@ -226,6 +226,28 @@ describe('player helpers', () => {
 });
 
 describe('the clip player', () => {
+  it('seeks from the strip, preserves pause and ignores the displaced line ending', () => {
+    const { player, played } = fakePlayer();
+    renderPlayer(player);
+    const jump = (line: number) =>
+      screen.getByRole('button', { name: 'Line ' + String(line) + ' of 7' });
+    fireEvent.click(jump(4));
+    expect(jump(4).getAttribute('aria-current')).toBe('step');
+    expect(played).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    fireEvent.click(jump(2));
+    fireEvent.click(jump(2));
+    act(() => {
+      played[0]?.onEnd();
+      played[1]?.onEnd();
+    });
+    expect(played.map(({ index }) => index)).toEqual([3, 1, 1]);
+    act(() => {
+      played[2]?.onEnd();
+    });
+    expect(jump(3).getAttribute('aria-current')).toBe('step');
+  });
+
   it('starts paused and plays line after line', async () => {
     const { player, played } = fakePlayer();
     renderPlayer(player);

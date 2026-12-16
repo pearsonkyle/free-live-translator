@@ -82,6 +82,16 @@ speaker. Choose a name under **Meet the cast** to see that character’s
 other appearances. Replay one line, slow it down, or hide the translation
 and try to say the line yourself.
 
+Tap a number above the picture to jump to that line. If you pause first,
+you can browse lines silently. During playback, tap the current number to
+hear the line again. The backgrounds move gently during dialogue and
+freeze on pause. Turn on reduced motion to keep them still.
+
+<p>
+  <img src="docs/images/echo-seek.png" alt="Echo Protocol on desktop with line five selected above the city skyline" width="490">
+  <img src="docs/images/orbit-seek.png" alt="Orbit Pawn on mobile with 30 numbered lines in three rows" width="246">
+</p>
+
 On desktop, [hover over a word or focus it with Tab](docs/images/orbit-gloss.png)
 to see its English meaning alongside the sentence. On a phone, tap the
 Chinese word to pause and open its dictionary entry.

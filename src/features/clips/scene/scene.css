@@ -1294,3 +1294,48 @@
     transform: translate(7px, -60px);
   }
 }
+
+/* A small amount of overscan keeps all four stage edges covered. Leave
+   animations mounted on pause so resuming continues from the same frame. */
+.set-light {
+  opacity: 0.12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-art:not(.still) .painted-set {
+    transform-origin: 180px 110px;
+    animation: set-pan 12s ease-in-out infinite alternate;
+  }
+  .scene-art:not(.still) .distant-view {
+    animation: view-depth 12s ease-in-out infinite alternate;
+  }
+  .scene-art:not(.still) .set-light {
+    animation: set-glow 5s ease-in-out infinite alternate;
+  }
+  .scene-art:not(.playing):not(.still) :is(.painted-set, .distant-view, .set-light) {
+    animation-play-state: paused;
+  }
+}
+@keyframes set-pan {
+  from {
+    transform: translate(-3px, 1px) scale(1.025);
+  }
+  to {
+    transform: translate(4px, -1px) scale(1.044);
+  }
+}
+@keyframes view-depth {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.085);
+  }
+}
+@keyframes set-glow {
+  from {
+    opacity: 0.04;
+  }
+  to {
+    opacity: 0.24;
+  }
+}

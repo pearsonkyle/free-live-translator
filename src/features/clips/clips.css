@@ -28,6 +28,7 @@
 }
 
 .clip-stage {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
@@ -52,22 +53,58 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24px, 1fr));
+  row-gap: 2px;
+  max-height: 126px;
+  overflow-y: auto;
 }
 
-.clip-segment {
-  flex: 1;
-  height: 6px;
+/* Keep the 30-line dramas in even rows at phone and tablet widths. */
+@container (240px <= width < 360px) {
+  .clip-segments:has(> :nth-child(30):last-child) {
+    grid-template-columns: repeat(10, 1fr);
+  }
+}
+@container (360px <= width < 720px) {
+  .clip-segments:has(> :nth-child(30):last-child) {
+    grid-template-columns: repeat(15, 1fr);
+  }
+}
+
+.clip-segment button {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 0 2px;
+  width: 100%;
+  min-height: 30px;
+  background: transparent;
+  border: none;
+  color: var(--c-soft);
+  font:
+    600 12px/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline-offset: -2px;
+}
+.clip-segment button::after {
+  content: '';
+  height: 5px;
   border-radius: 3px;
   background: var(--c-track);
 }
-
-.clip-segment.seen {
+.clip-segment.seen button::after {
   background: color-mix(in oklab, var(--c-ink) 55%, var(--c-track));
 }
-
-.clip-segment.current {
+.clip-segment.current button,
+.clip-segment button:is(:hover, :focus-visible) {
+  color: var(--c-ink);
+  background: var(--c-track);
+  border-radius: 5px;
+}
+.clip-segment.current button::after {
   background: var(--c-accent);
   outline: 1px solid var(--c-ink);
 }

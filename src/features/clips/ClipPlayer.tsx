@@ -387,7 +387,18 @@ export function ClipPlayer({
                     : 'clip-segment'
               }
             >
-              <span className="visually-hidden">{t.line(i + 1, lines.length)}</span>
+              <button
+                type="button"
+                aria-label={t.line(i + 1, lines.length)}
+                aria-current={i === current ? 'step' : undefined}
+                title={t.line(i + 1, lines.length) + ' · ' + lesson.display(one.zh)}
+                onClick={() => {
+                  go(i);
+                  if (i === current && playing) setCycle((count) => count + 1);
+                }}
+              >
+                {i + 1}
+              </button>
             </li>
           ))}
         </ol>
