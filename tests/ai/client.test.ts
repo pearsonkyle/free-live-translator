@@ -292,6 +292,8 @@ describe('AI settings', () => {
     expect(aiReady({ provider: 'browser', baseUrl: '', browserModel: 'qwen3-0.6b-q4km' })).toBe(
       false,
     );
-    expect(aiReady({ provider: 'browser', baseUrl: '', browserModel: 'lfm3-1.7b-q4' })).toBe(true);
+    expect(
+      aiReady({ provider: 'browser', baseUrl: '', browserModel: 'mo-lfm3-omni-iq4-xs-v1' }),
+    ).toBe(true);
   });
 });

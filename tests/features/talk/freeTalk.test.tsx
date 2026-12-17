@@ -134,7 +134,7 @@ afterEach(() => {
 
 describe('Chat freely', () => {
   it('keeps browser greetings and exact questions local and passes that exchange to follow-up inference', async () => {
-    useAi.getState().update({ provider: 'browser', browserModel: 'lfm3-1.7b-q4' });
+    useAi.getState().update({ provider: 'browser', browserModel: 'mo-lfm3-omni-iq4-xs-v1' });
     const user = userEvent.setup();
     renderApp('/talk/free');
     await user.click(await screen.findByRole('button', { name: 'Start' }));

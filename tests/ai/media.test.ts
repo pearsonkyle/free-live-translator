@@ -184,7 +184,10 @@ describe('sending pictures and sound', () => {
 describe('which models take pictures and sound', () => {
   it('comes from the catalog for a model in this browser', () => {
     const config = { ...parseAiConfig(null), provider: 'browser' as const };
-    expect(mediaFor({ ...config, browserModel: 'lfm3-omni-2b-q4' })).toEqual(['image', 'audio']);
+    expect(mediaFor({ ...config, browserModel: 'mo-lfm3-omni-iq4-xs-v1' })).toEqual([
+      'image',
+      'audio',
+    ]);
     expect(mediaFor({ ...config, browserModel: 'lfm3-1.7b-q4' })).toEqual([]);
   });
 

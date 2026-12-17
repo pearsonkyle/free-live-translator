@@ -125,13 +125,27 @@ export async function downloadModel(
   saveVerified(verified);
 }
 
-// Old installs may still have the retired 397 MB download in private storage.
+// Exact historical cache keys only. Never fetch a retired model or remove a newer revision.
+const retiredDownloads: Record<string, string[]> = {
+  'qwen3-0.6b-q4km': [
+    'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf',
+  ],
+  'lfm3-1.7b-q4': [
+    'https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-QAD-Q4_0.gguf',
+  ],
+  'lfm3-omni-2b-q4': [
+    'https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/LFM3-Omni-2B-Q4_0.gguf',
+    'https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/mmproj-LFM3-Omni-2B-Q4_0.gguf',
+  ],
+};
 export async function clearRetiredDownload(store: ModelStore): Promise<void> {
-  const url =
-    'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf';
-  if (await store.open(url)) await store.remove({ url });
-  const ids = verifiedIds();
-  if (ids.delete('qwen3-0.6b-q4km')) saveVerified(ids);
+  for (const [id, urls] of Object.entries(retiredDownloads)) {
+    for (const url of urls) {
+      if (await store.open(url)) await store.remove({ url });
+    }
+    const ids = verifiedIds();
+    if (ids.delete(id)) saveVerified(ids);
+  }
 }
 
 export async function removeModel(model: BrowserModel, store: ModelStore): Promise<void> {

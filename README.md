@@ -76,7 +76,7 @@ Open-ended answers appear as the model writes them and may contain mistakes. [Vo
 
 ### Experimental models for Mo
 
-Try [Settings → AI](https://pearsonkyle.github.io/free-live-translator/me/ai). Start with LFM3 1.7B for everyday text chat. The IQ4_XS releases add a compact image and audio encoder. Each model card links to the exact prompts, outputs and file checksums.
+Try [Settings → AI](https://pearsonkyle.github.io/free-live-translator/me/ai). Choose LFM3 Omni for a smaller download or Gemma 4 E2B for desktop tool use. The IQ4_XS releases add a compact image and audio encoder. Each model card links to the exact prompts, outputs and file checksums.
 
 | Model                                                                                  | Decoder + encoder | MCP first actions | Download                                                                                     |
 | -------------------------------------------------------------------------------------- | ----------------: | ----------------: | -------------------------------------------------------------------------------------------- |

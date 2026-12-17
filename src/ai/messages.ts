@@ -165,8 +165,6 @@ const en: AiMessages = {
     desktop:
       'Experimental · best on desktop. Good at choosing tools. Mandarin transcripts often contain errors.',
     pilot: 'Experimental · text, pictures and audio. See the model card for test results.',
-    best: 'Best answers',
-    media: 'Also understands pictures and sound',
   },
   media: { image: 'pictures', audio: 'sound' },
   size: (size) => `${size} download`,
@@ -295,8 +293,6 @@ const zhHans: AiMessages = {
   strengths: {
     desktop: '实验版 · 建议在电脑上使用。擅长选择工具，普通话转写常有错误。',
     pilot: '实验版 · 支持文字、图片和声音。查看模型卡了解测试结果。',
-    best: '回答最好',
-    media: '还能理解图片和声音',
   },
   media: { image: '图片', audio: '声音' },
   size: (size) => `下载 ${size}`,
@@ -423,8 +419,6 @@ const zhHant: AiMessages = {
   strengths: {
     desktop: '實驗版 · 建議在電腦上使用。擅長選擇工具，普通話轉寫常有錯誤。',
     pilot: '實驗版 · 支援文字、圖片和聲音。查看模型卡了解測試結果。',
-    best: '回答最好',
-    media: '還能理解圖片和聲音',
   },
   media: { image: '圖片', audio: '聲音' },
   size: (size) => `下載 ${size}`,

@@ -43,7 +43,7 @@ function tinyModel(contents: string[]): { model: BrowserModel; bytes: Uint8Array
       memoryMb: 10,
       licence: { name: 'MIT', url: 'https://example.com' },
       media: [],
-      strength: 'best',
+      strength: 'pilot',
       thinkingSwitch: false,
     },
   };
@@ -145,9 +145,8 @@ describe('catalog', () => {
   });
 
   it('pairs every experimental download with a mirror and matching projector', () => {
-    const pilots = BROWSER_MODELS.filter(
-      (model) => model.strength === 'pilot' || model.strength === 'desktop',
-    );
+    const pilots = BROWSER_MODELS;
+    expect(pilots.map((m) => m.id)).toEqual(['mo-lfm3-omni-iq4-xs-v1', 'mo-gemma4-e2b-iq4-xs-v1']);
     expect(pilots).toHaveLength(2);
     expect(new Set(pilots.map((model) => model.releaseTag)).size).toBe(pilots.length);
     for (const model of pilots) {
@@ -195,8 +194,8 @@ describe('catalog', () => {
   it('gives the projector address for a model that sees pictures and sound', () => {
     const omni = BROWSER_MODELS.find((model) => model.media.length > 0);
     expect(omni && modelSource(omni).mmprojUrl).toMatch(/mmproj-.*\.gguf$/);
-    const text = BROWSER_MODELS.find((model) => model.media.length === 0);
-    expect(text && modelSource(text).mmprojUrl).toBeUndefined();
+    const { model: text } = tinyModel(['text']);
+    expect(modelSource(text).mmprojUrl).toBeUndefined();
   });
 
   it('refuses only when memory or storage is clearly too small', () => {
@@ -215,7 +214,13 @@ describe('model library', () => {
     const store = fakeStore(new Map());
     const retired =
       'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf';
-    store.saved.set(retired, new Blob(['old']));
+    for (const url of [
+      retired,
+      'https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-QAD-Q4_0.gguf',
+      'https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/LFM3-Omni-2B-Q4_0.gguf',
+      'https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/mmproj-LFM3-Omni-2B-Q4_0.gguf',
+    ])
+      store.saved.set(url, new Blob(['old']));
     store.saved.set('other', new Blob(['other']));
     setModelStore(store);
     try {

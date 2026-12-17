@@ -21,7 +21,7 @@ export type ModelMedia = 'image' | 'audio';
 export interface BrowserModel {
   id: string;
   name: string;
-  /** Hugging Face repository, e.g. LiquidAI/LFM3-1.7B-GGUF. */
+  /** Hugging Face repository, e.g. pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf. */
   repo: string;
   revision: string;
   /** Optional mirror with checksums and redistribution terms. */
@@ -33,36 +33,17 @@ export interface BrowserModel {
   /** What else it understands besides text. */
   media: ModelMedia[];
   /** Short reason to pick it, for the list in Settings → AI. */
-  strength: 'best' | 'media' | 'pilot' | 'desktop';
+  strength: 'pilot' | 'desktop';
   /** Whether a template switch turns step-by-step thinking on and off. */
   thinkingSwitch: boolean;
 }
 
 const LFM = {
   name: 'LFM Open License v1.0',
-  url: 'https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/LICENSE',
+  url: 'https://huggingface.co/pearsonkyle/lfm3-omni-2b-translator-iq4-xs-gguf/blob/main/LICENSE',
 };
 
 export const BROWSER_MODELS: readonly BrowserModel[] = [
-  {
-    id: 'lfm3-1.7b-q4',
-    name: 'LFM3 1.7B',
-    repo: 'LiquidAI/LFM3-1.7B-GGUF',
-    revision: 'cd0c74c575b5c416f3011b5b4c298077f26ca8c2',
-    files: [
-      {
-        role: 'model',
-        path: 'LFM3-1.7B-QAD-Q4_0.gguf',
-        size: 1049615680,
-        sha256: '43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452',
-      },
-    ],
-    memoryMb: 1700,
-    licence: LFM,
-    media: [],
-    strength: 'best',
-    thinkingSwitch: true,
-  },
   {
     id: 'mo-lfm3-omni-iq4-xs-v1',
     name: 'LFM3 Omni · IQ4_XS',
@@ -116,31 +97,6 @@ export const BROWSER_MODELS: readonly BrowserModel[] = [
     },
     media: ['image', 'audio'],
     strength: 'desktop',
-    thinkingSwitch: true,
-  },
-  {
-    id: 'lfm3-omni-2b-q4',
-    name: 'LFM3 Omni 2B',
-    repo: 'LiquidAI/LFM3-Omni-2B-GGUF',
-    revision: 'd508b88f08a5b4286f2d2805a6a8d69a0ff44c72',
-    files: [
-      {
-        role: 'model',
-        path: 'LFM3-Omni-2B-Q4_0.gguf',
-        size: 1049617920,
-        sha256: '6d2273a383b92dd7c5db0eb4c8dfeae13e805b485a6621c4b391ae179c2b5f28',
-      },
-      {
-        role: 'mmproj',
-        path: 'mmproj-LFM3-Omni-2B-Q4_0.gguf',
-        size: 270576544,
-        sha256: 'c7341273f1757b33ccd9e6f8b17007eb81307d26c90d8c36c22efb45fd3d82eb',
-      },
-    ],
-    memoryMb: 2100,
-    licence: LFM,
-    media: ['image', 'audio'],
-    strength: 'media',
     thinkingSwitch: true,
   },
 ];

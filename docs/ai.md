@@ -39,7 +39,7 @@ lists the models.
 For example:
 
 ```bash
-llama-server -m LFM3-1.7B-QAD-Q4_0.gguf --jinja -c 8192 --port 8080
+llama-server -m LFM3-Omni-2B-IQ4_XS.gguf --jinja -c 8192 --port 8080
 ```
 
 ```bash
@@ -61,14 +61,12 @@ Choose **In this browser** and download a model. The app caches the WebAssembly 
 
 With a voice installed, use **Read aloud** on a completed reply. It reads the Chinese examples in the current course language, skipping the surrounding English and Pinyin. An English-only reply uses the English voice. Stop playback from the helper header.
 
-On a busy desktop CPU, two cold offline tests of [LFM3 1.7B Q4_0](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF) took 139 and 146 seconds to answer a short translation request with the app tools enabled. The second test also played the Mandarin example offline. Use **Translate** for conversation. It runs recognition, translation and speech independently of the helper. The memory estimates below cover the model and can vary with context length. Other tabs, voice models and the browser itself need additional memory.
+In a historical test on a busy desktop CPU, two cold offline runs of [LFM3 1.7B Q4_0](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF) took 139 and 146 seconds to answer a short translation request with the app tools enabled. The second test also played the Mandarin example offline. Use **Translate** for conversation. It runs recognition, translation and speech independently of the helper. The memory estimates below cover the model and can vary with context length. Other tabs, voice models and the browser itself need additional memory.
 
-| Model                 | Download            | Memory while it runs | Notes                                                     |
-| --------------------- | ------------------- | -------------------- | --------------------------------------------------------- |
-| **LFM3 1.7B** (Q4_0)  | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests.              |
-| LFM3 Omni 2B (Q4_0)   | 1.05 GB plus 271 MB | about 2.1 GB         | Also takes pictures and sound. Weaker at tasks.           |
-| LFM3 Omni 2B (IQ4_XS) | 1.26 GB total       | about 2.1 GB         | Experimental. Pictures and audio.                         |
-| Gemma 4 E2B (IQ4_XS)  | 2.98 GB total       | allow 4.5 GB or more | Experimental. Prefer a desktop with at least 8 GB of RAM. |
+| Model                 | Download      | Memory while it runs | Notes                                                     |
+| --------------------- | ------------- | -------------------- | --------------------------------------------------------- |
+| LFM3 Omni 2B (IQ4_XS) | 1.26 GB total | about 2.1 GB         | Experimental. Pictures and audio.                         |
+| Gemma 4 E2B (IQ4_XS)  | 2.98 GB total | allow 4.5 GB or more | Experimental. Prefer a desktop with at least 8 GB of RAM. |
 
 How the download works:
 
@@ -355,12 +353,12 @@ cores, so a phone in the browser is several times slower):
 
 **What we recommend:**
 
-| Where                               | Model                               | Why                                                                                   |
-| ----------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------- |
-| In this browser                     | LFM3 1.7B                           | Best on every task set; 1 GB. Slow on one CPU thread (see Speed)                      |
-| In this browser, pictures and sound | LFM3 Omni 2B                        | Reads signs and hears speech well; a little weaker at tools                           |
-| On a computer                       | LFM3 1.7B or Qwen3 4B Instruct 2507 | Both nearly perfect; the 4B needs 2.5 GB and is slower                                |
-| On a computer, smallest             | Ternary Bonsai 2 2B                 | 547 MB and good, but needs a recent llama.cpp with Q2_0, and is too slow in a browser |
+| Where                   | Model                               | Why                                                                                   |
+| ----------------------- | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| In this browser         | LFM3 Omni IQ4_XS                    | Smaller download and more accurate Mandarin transcripts on our 18 recordings          |
+| In a desktop browser    | Gemma 4 E2B IQ4_XS                  | Highest MCP v1 score, needs more memory                                               |
+| On a computer           | LFM3 1.7B or Qwen3 4B Instruct 2507 | Both nearly perfect; the 4B needs 2.5 GB and is slower                                |
+| On a computer, smallest | Ternary Bonsai 2 2B                 | 547 MB and good, but needs a recent llama.cpp with Q2_0, and is too slow in a browser |
 
 To run it yourself, on a folder of GGUF files:
 

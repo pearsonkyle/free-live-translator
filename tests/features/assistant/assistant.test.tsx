@@ -92,7 +92,7 @@ async function ask(text: string): Promise<HTMLElement> {
 
 describe('the helper', () => {
   it('uses the local dictionary for explicit word meanings and leaves ambiguous questions to the model', async () => {
-    useAi.getState().update({ provider: 'browser', browserModel: 'lfm3-1.7b-q4' });
+    useAi.getState().update({ provider: 'browser', browserModel: 'mo-lfm3-omni-iq4-xs-v1' });
     renderApp('/learn');
     const panel = await ask('Translate 你好 into English. One word only.');
     expect(await within(panel).findByText('hello')).toBeInTheDocument();
