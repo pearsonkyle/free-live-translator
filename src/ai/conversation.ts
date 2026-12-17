@@ -1,6 +1,7 @@
 import type { Dictionary } from '../engines/dictionary/dictionary';
 import { notWords } from './facts';
 import { attachmentTokens } from './media';
+import { toolSpec } from './toolspec';
 import { runTool, type ToolContext, type ToolOutcome } from './tools';
 import {
   AiError,
@@ -234,8 +235,11 @@ function callKey(call: ToolCall) {
   let args = call.arguments.trim() || '{}';
   try {
     const parsed: unknown = JSON.parse(args);
+    // Use the same trimming and unknown-field removal as runTool.
+    const checked = toolSpec(call.name)?.args.safeParse(parsed);
+    const effective = checked?.success ? checked.data : parsed;
     // Reorder each object independently so nested diagram fields stay in the key.
-    args = JSON.stringify(parsed, (_key, value: unknown) => {
+    args = JSON.stringify(effective, (_key, value: unknown) => {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
       const record = value as Record<string, unknown>;
       return Object.fromEntries(
@@ -284,6 +288,7 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
   // Charge failed attempts and providers without usage for their entire allowance.
   // The JSON repair path shares the same budget as the initial request.
   const exhausted = new Error('Turn budget exhausted');
+  let offered: readonly ToolDefinition[] = [];
   const provider: ChatProvider = {
     label: options.provider.label,
     async chat(request) {
@@ -292,6 +297,8 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
       requests++;
       const maxTokens = Math.min(remaining, REPLY_TOKENS);
       remaining -= maxTokens;
+      // A repair attempt may remove tools that were available in the initial request.
+      offered = request.tools ?? [];
       const answer = await options.provider.chat({ ...request, maxTokens });
       const used = answer.usage?.completion;
       if (used !== undefined && Number.isSafeInteger(used) && used > 0)
@@ -372,6 +379,11 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
     completionTokens += result.usage?.completion ?? 0;
     if (result.toolCalls.length === 0) break;
     actions += result.toolCalls.length;
+    if (result.finish === 'length') {
+      summaries.push('The response was cut off, so I skipped the incomplete actions.');
+      interrupted = true;
+      break;
+    }
     if (requests >= maxRounds || remaining <= 0 || actions > MAX_ACTIONS) {
       // A provider can still emit calls with tools disabled. None were executed.
       summaries.push('I reached the action limit and skipped the last request.');
@@ -412,7 +424,7 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
       } else {
         fresh += 1;
         const reason = 'This action is unavailable for this request.';
-        const outcome: ToolOutcome = toolNames.has(call.name)
+        const outcome: ToolOutcome = offered.some((tool) => tool.name === call.name)
           ? await runTool(call.name, call.arguments, options.ctx)
           : { ok: false, summary: reason, result: { error: reason } };
         if (outcome.writeFailed) failedWrites.set(call.name, outcome);

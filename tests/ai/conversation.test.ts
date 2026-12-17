@@ -295,6 +295,48 @@ describe('runTurn', () => {
     expect(events).toHaveLength(2);
   });
 
+  it('saves a note only once after trimming and dropping irrelevant fields', async () => {
+    const provider = scripted([
+      { toolCalls: [call('make_note', { title: 'Tea', body: '茶' })] },
+      { toolCalls: [call('make_note', { body: ' 茶 ', title: 'Tea ', extra: 'again' })] },
+    ]);
+    const result = await turn(provider);
+    expect(await ctx.database.notes.count()).toBe(1);
+    expect(result.rounds).toBe(2);
+    expect(result.fallback).toBe(true);
+  });
+
+  it('skips the whole action batch when generation was cut off', async () => {
+    const result = await turn(
+      scripted([
+        {
+          finish: 'length',
+          toolCalls: [
+            call('make_note', { title: 'Tea', body: '茶' }),
+            call('navigate', { page: 'notes' }),
+          ],
+        },
+      ]),
+    );
+    expect(await ctx.database.notes.count()).toBe(0);
+    expect(visited).toEqual([]);
+    expect(result.reply).toContain('cut off');
+  });
+
+  it('cannot restore a write tool removed for the final JSON repair attempt', async () => {
+    const broken = new AiError('server', 'Failed to parse tool call');
+    const provider = scripted([
+      broken,
+      broken,
+      { toolCalls: [call('make_note', { title: 'Tea', body: '茶' })] },
+      { content: 'Skipped.' },
+    ]);
+    const result = await turn(provider);
+    expect(provider.requests[2]?.tools).toBeUndefined();
+    expect(await ctx.database.notes.count()).toBe(0);
+    expect(result.toolResults[0]).toContain('unavailable');
+  });
+
   it('distinguishes different diagrams while ignoring property order', async () => {
     const note = (id: string, diagram: Record<string, string>) =>
       call('make_note', { title: 'Compare', body: 'Study', diagrams: [diagram] }, id);
