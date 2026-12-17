@@ -4,6 +4,8 @@
  * so what the learner downloads is exactly what was tested.
  */
 
+export const MAX_BROWSER_CONTEXT = 8192;
+
 export type ModelFileRole = 'model' | 'mmproj';
 
 export interface ModelFile {
@@ -22,6 +24,8 @@ export interface BrowserModel {
   /** Hugging Face repository, e.g. LiquidAI/LFM3-1.7B-GGUF. */
   repo: string;
   revision: string;
+  /** Optional mirror with checksums and redistribution terms. */
+  releaseTag?: string;
   files: ModelFile[];
   /** Rough memory needed while it runs, in MB (weights plus an 8k context). */
   memoryMb: number;
@@ -29,7 +33,7 @@ export interface BrowserModel {
   /** What else it understands besides text. */
   media: ModelMedia[];
   /** Short reason to pick it, for the list in Settings → AI. */
-  strength: 'best' | 'media';
+  strength: 'best' | 'media' | 'pilot' | 'desktop';
   /** Whether a template switch turns step-by-step thinking on and off. */
   thinkingSwitch: boolean;
 }
@@ -57,6 +61,61 @@ export const BROWSER_MODELS: readonly BrowserModel[] = [
     licence: LFM,
     media: [],
     strength: 'best',
+    thinkingSwitch: true,
+  },
+  {
+    id: 'mo-lfm3-omni-iq4-xs-v1',
+    name: 'LFM3 Omni · IQ4_XS',
+    releaseTag: 'mo-lfm-iq4xs-v1',
+    repo: 'pearsonkyle/lfm3-omni-2b-translator-iq4-xs-gguf',
+    revision: '8686526f3ef31dd1e9667ed6fbb8e5a0bb16919b',
+    files: [
+      {
+        role: 'model',
+        path: 'LFM3-Omni-2B-IQ4_XS.gguf',
+        size: 1003802816,
+        sha256: '832b275b8a5429b956da1692019871edc87addb08424a0b16e9c3c075e466498',
+      },
+      {
+        role: 'mmproj',
+        path: 'mmproj-LFM3-Omni-2B-IQ4_XS.gguf',
+        size: 255818272,
+        sha256: '03b0a5aa1903c2e33b3743363fb4f9df0a18a013d2386f98230e8fbba8681829',
+      },
+    ],
+    memoryMb: 2100,
+    licence: LFM,
+    media: ['image', 'audio'],
+    strength: 'pilot',
+    thinkingSwitch: true,
+  },
+  {
+    id: 'mo-gemma4-e2b-iq4-xs-v1',
+    name: 'Gemma 4 E2B · IQ4_XS',
+    releaseTag: 'mo-gemma-iq4xs-v1',
+    repo: 'pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf',
+    revision: '0d669e0ad9493a3d92ac761c4ba7fa8ea14fe7b5',
+    files: [
+      {
+        role: 'model',
+        path: 'Gemma-4-E2B-it-IQ4_XS.gguf',
+        size: 2624106176,
+        sha256: '24b8afc69e20ef4a98ca4291c8756e56689fa0082473772a9ef599d3b8414958',
+      },
+      {
+        role: 'mmproj',
+        path: 'mmproj-Gemma-4-E2B-it-IQ4_XS-A5.gguf',
+        size: 356814688,
+        sha256: '4f600a6e367306c56d535860e03618931a5cea458d12ba4fb3357259d0ea9788',
+      },
+    ],
+    memoryMb: 4500,
+    licence: {
+      name: 'Apache 2.0',
+      url: 'https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf/blob/main/LICENSE',
+    },
+    media: ['image', 'audio'],
+    strength: 'desktop',
     thinkingSwitch: true,
   },
   {

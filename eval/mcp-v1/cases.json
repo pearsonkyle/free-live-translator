@@ -1,0 +1,74 @@
+[
+  ["word-en", "en", "Look up 咖啡 in my dictionary.", "lookup_word", { "word": "咖啡" }],
+  ["word-zh", "zh-Hans", "帮我查一下“好”的读音和意思。", "lookup_word", { "word": "好" }],
+  ["planet", "en", "Look up the Chinese word 行星.", "lookup_word", { "word": "行星" }],
+  ["word-yue", "yue", "幫我查下「飲茶」點讀。", "lookup_word", { "word": "飲茶" }],
+  [
+    "sentence-en",
+    "en",
+    "Break down 我想喝茶。 word by word.",
+    "explain_text",
+    { "text": "我想喝茶。" }
+  ],
+  [
+    "sentence-zh",
+    "zh-Hans",
+    "请逐词解释“小猫有三条鱼。”",
+    "explain_text",
+    { "text": "小猫有三条鱼。" }
+  ],
+  [
+    "check-en",
+    "en",
+    "Check my sentence for mistakes: 我昨天去学校了。",
+    "check_sentence",
+    { "sentence": "我昨天去学校了。" }
+  ],
+  [
+    "check-zh",
+    "zh-Hans",
+    "帮我检查这个句子：他是我朋友。",
+    "check_sentence",
+    { "sentence": "他是我朋友。" }
+  ],
+  [
+    "review-en",
+    "en",
+    "Add only 星星 to my spaced repetition review.",
+    "add_to_review",
+    { "words": ["星星"] }
+  ],
+  [
+    "review-zh",
+    "zh-Hans",
+    "把“月亮”和“太阳”加入我的复习列表。",
+    "add_to_review",
+    { "words": ["月亮", "太阳"] }
+  ],
+  ["progress-en", "en", "Show my learning progress summary.", "progress_summary", {}],
+  ["progress-zh", "zh-Hans", "我学了多少个词？请查看学习进度。", "progress_summary", {}],
+  ["next-en", "en", "What should I study next based on my progress?", "next_step", {}],
+  ["next-yue", "yue", "我下一步應該溫習啲咩？", "next_step", {}],
+  ["quiz-en", "en", "Quiz me on exactly five words I have studied.", "quiz_me", { "count": 5 }],
+  ["quiz-zh", "zh-Hans", "用我学过的词考考我，出三道题。", "quiz_me", { "count": 3 }],
+  [
+    "note-en",
+    "en",
+    "Save a note titled Mo with exactly this text: 我爱吃鱼。",
+    "make_note",
+    { "title": "Mo", "body": "我爱吃鱼。" }
+  ],
+  [
+    "note-zh",
+    "zh-Hans",
+    "保存笔记，标题为“数学”，正文只写“一加一等于二。”",
+    "make_note",
+    { "title": "数学", "body": "一加一等于二。" }
+  ],
+  ["offline", "en", "How do I download this app’s lessons for offline practice?", "app_guide", {}],
+  ["backup", "zh-Hans", "怎样把这个应用的学习记录转到新手机？", "app_guide", {}],
+  ["export-en", "en", "Export my review deck for Anki.", "export_deck", {}],
+  ["export-zh", "zh-Hans", "请把我的复习词汇导出为 Anki 文本文件。", "export_deck", {}],
+  ["greet-en", "en", "Just say hello to me in Chinese. Do not use tools.", null, {}],
+  ["greet-zh", "zh-Hans", "只回答“你好”，不要调用工具。", null, {}]
+]

@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 import { Link } from 'react-router';
+import { MAX_BROWSER_CONTEXT } from '../../ai/browser/catalog';
 import { CONTEXT_SIZES, useAi } from '../../ai/config';
 import { type ToolName, useAiMessages } from '../../ai/messages';
 import { releaseBrowserEngine } from '../../ai/providers';
@@ -88,8 +89,14 @@ export default function AiSettingsPage(): JSX.Element {
             <PillField
               label={t.context}
               detail={t.contextDetail}
-              value={ai.context}
-              options={CONTEXT_SIZES.map((value) => ({
+              value={
+                ai.provider === 'browser' && ai.context > MAX_BROWSER_CONTEXT
+                  ? MAX_BROWSER_CONTEXT
+                  : ai.context
+              }
+              options={CONTEXT_SIZES.filter(
+                (size) => ai.provider !== 'browser' || size <= MAX_BROWSER_CONTEXT,
+              ).map((value) => ({
                 value,
                 label: `${String(value / 1024)}k`,
               }))}

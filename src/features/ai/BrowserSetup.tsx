@@ -75,11 +75,39 @@ function ModelCard({ model, device }: { model: BrowserModel; device: DeviceInfo 
       </div>
       <span>{t.strengths[model.strength]}</span>
       <span className="muted small">
-        {t.size(size)} · {t.needs(formatBytes(model.memoryMb * 1_000_000, locale))} ·{' '}
-        <a href={model.licence.url} target="_blank" rel="noreferrer">
-          {t.licence}: {model.licence.name}
-        </a>
+        {t.size(size)} · {t.needs(formatBytes(model.memoryMb * 1_000_000, locale))}
       </span>
+      <div className="row tight wrap">
+        <a
+          className="tap-link"
+          href={'https://huggingface.co/' + model.repo}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {locale === 'en' ? 'Model card' : '模型卡'} ↗
+        </a>
+        {model.releaseTag && (
+          <a
+            className="tap-link"
+            href={
+              'https://github.com/pearsonkyle/free-live-translator/releases/tag/' + model.releaseTag
+            }
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub ↗
+          </a>
+        )}
+        <a
+          className="tap-link"
+          href={model.licence.url}
+          target="_blank"
+          rel="noreferrer"
+          title={model.licence.name}
+        >
+          {t.licence} ↗
+        </a>
+      </div>
       {progress && (
         <div className="stack tight" aria-live="polite">
           <div

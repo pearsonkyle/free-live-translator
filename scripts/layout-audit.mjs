@@ -378,7 +378,8 @@ async function main() {
     await waitForServer();
     const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
     const rows = await seedRows();
-    const routes = ONLY ? ROUTES.filter(([name]) => ONLY.split(',').includes(name)) : ROUTES;
+    const variants = [...ROUTES, ['ai-browser', 'me/ai']];
+    const routes = ONLY ? variants.filter(([name]) => ONLY.split(',').includes(name)) : variants;
     const jobs = VARIANTS.flatMap((variant) => routes.map((route) => ({ ...variant, route })));
     const results = [];
     let next = 0;
@@ -397,7 +398,10 @@ async function main() {
         const { page, errors } = contexts[String(mobile)];
         await page.setViewportSize({ width, height });
         await page.evaluate(
-          ({ theme, text }) => {
+          ({ theme, text, browserModels }) => {
+            if (browserModels)
+              localStorage.setItem('learn-ai', JSON.stringify({ provider: 'browser' }));
+            else localStorage.removeItem('learn-ai');
             const stored = JSON.parse(localStorage.getItem('learn-settings') ?? '{}');
             localStorage.setItem(
               'learn-settings',
@@ -411,10 +415,11 @@ async function main() {
               }),
             );
           },
-          { theme: job.theme, text: job.text },
+          { theme: job.theme, text: job.text, browserModels: routeName === 'ai-browser' },
         );
         errors.length = 0;
         await page.goto(BASE + path);
+        if (routeName === 'ai-browser') await page.locator('.ai-model').first().waitFor();
         await settle(page);
         const issues = await page.evaluate(inspect);
         const id = `${routeName}@${vpName}${job.theme === 'paper' ? '' : '-' + job.theme}${job.text === 'm' ? '' : '-' + job.text}`;

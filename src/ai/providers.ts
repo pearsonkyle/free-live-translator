@@ -1,4 +1,4 @@
-import { browserModel } from './browser/catalog';
+import { browserModel, MAX_BROWSER_CONTEXT } from './browser/catalog';
 import type { BrowserEngine } from './browser/runtime';
 import { listModels, normaliseBaseUrl, ServerProvider } from './client';
 import type { AiConfig } from './config';
@@ -65,7 +65,7 @@ export async function providerFor(
     const { BrowserProvider } = await import('./browser/provider');
     return new BrowserProvider({
       model,
-      context: Math.min(config.context, 8192),
+      context: Math.min(config.context, MAX_BROWSER_CONTEXT),
       thinking: config.thinking,
       engine: await engine(),
     });

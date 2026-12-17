@@ -144,6 +144,54 @@ describe('catalog', () => {
     expect(browserModel('nope')).toBeNull();
   });
 
+  it('pairs every experimental download with a mirror and matching projector', () => {
+    const pilots = BROWSER_MODELS.filter(
+      (model) => model.strength === 'pilot' || model.strength === 'desktop',
+    );
+    expect(pilots).toHaveLength(2);
+    expect(new Set(pilots.map((model) => model.releaseTag)).size).toBe(pilots.length);
+    for (const model of pilots) {
+      expect(model.releaseTag).toMatch(/^mo-[a-z0-9-]+-v[0-9]+$/);
+      const { url, mmprojUrl } = modelSource(model);
+      expect(mmprojUrl).toContain(
+        '/mmproj-' + url.slice(url.lastIndexOf('/') + 1, -'.gguf'.length),
+      );
+      expect(downloadSize(model)).toBeLessThan(3_000_000_000);
+    }
+  });
+
+  it.skipIf(process.env['VERIFY_MODEL_PINS'] !== '1')(
+    'matches each published pilot asset to its Git LFS pointer before release',
+    async () => {
+      for (const model of BROWSER_MODELS.filter((entry) => entry.releaseTag)) {
+        for (const file of model.files) {
+          const url = fileUrl(model, file).replace('/resolve/', '/raw/');
+          const response = await fetch(url);
+          expect(response.ok, url).toBe(true);
+          // A raw GGUF hosted outside LFS could be gigabytes. Only accept a pointer.
+          const reader = response.body?.getReader();
+          if (!reader) throw new Error('Missing pointer for ' + url);
+          let pointer = '';
+          try {
+            for (;;) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              if (pointer.length + value.length > 4096)
+                throw new Error('Expected LFS pointer for ' + url);
+              pointer += new TextDecoder().decode(value);
+            }
+          } finally {
+            await reader.cancel();
+          }
+          const lines = pointer.trim().split(/\r?\n/u);
+          expect(lines, url).toContain('oid sha256:' + file.sha256);
+          expect(lines, url).toContain('size ' + String(file.size));
+        }
+      }
+    },
+    60000,
+  );
+
   it('gives the projector address for a model that sees pictures and sound', () => {
     const omni = BROWSER_MODELS.find((model) => model.media.length > 0);
     expect(omni && modelSource(omni).mmprojUrl).toMatch(/mmproj-.*\.gguf$/);

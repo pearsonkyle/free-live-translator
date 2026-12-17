@@ -63,10 +63,12 @@ With a voice installed, use **Read aloud** on a completed reply. It reads the Ch
 
 On a busy desktop CPU, two cold offline tests of [LFM3 1.7B Q4_0](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF) took 139 and 146 seconds to answer a short translation request with the app tools enabled. The second test also played the Mandarin example offline. Use **Translate** for conversation. It runs recognition, translation and speech independently of the helper. The memory estimates below cover the model and can vary with context length. Other tabs, voice models and the browser itself need additional memory.
 
-| Model                | Download            | Memory while it runs | Notes                                           |
-| -------------------- | ------------------- | -------------------- | ----------------------------------------------- |
-| **LFM3 1.7B** (Q4_0) | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests.    |
-| LFM3 Omni 2B (Q4_0)  | 1.05 GB plus 271 MB | about 2.1 GB         | Also takes pictures and sound. Weaker at tasks. |
+| Model                 | Download            | Memory while it runs | Notes                                                     |
+| --------------------- | ------------------- | -------------------- | --------------------------------------------------------- |
+| **LFM3 1.7B** (Q4_0)  | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests.              |
+| LFM3 Omni 2B (Q4_0)   | 1.05 GB plus 271 MB | about 2.1 GB         | Also takes pictures and sound. Weaker at tasks.           |
+| LFM3 Omni 2B (IQ4_XS) | 1.26 GB total       | about 2.1 GB         | Experimental. Pictures and audio.                         |
+| Gemma 4 E2B (IQ4_XS)  | 2.98 GB total       | allow 4.5 GB or more | Experimental. Prefer a desktop with at least 8 GB of RAM. |
 
 How the download works:
 
@@ -117,6 +119,18 @@ prompt in about 2 minutes), so the browser's CPU maths for its ternary weights
 is far slower. It is a good choice on a server instead (see
 [Which models work](#which-models-work)). We could not measure WebGPU here: the
 test machine has no graphics chip.
+
+### IQ4_XS pilot
+
+The [two experimental models](../README.md#experimental-models-for-mo) use stock weights without fine-tuning. [Quant-Tuner](https://github.com/pearsonkyle/Quant-Tuner/blob/f357e76/docs/calibration_datasets.md) prepared a bilingual corpus. The importance matrix sampled 128 blocks of 1,024 tokens. We compressed each image and audio projector separately.
+
+For native inference, download the decoder and matching projector from the same model card. Verify the files against SHA256SUMS. Use llama.cpp revision `26c4f74c7` to reproduce the evaluation. Change both filenames for Gemma.
+
+```sh
+llama-server -m LFM3-Omni-2B-IQ4_XS.gguf --mmproj mmproj-LFM3-Omni-2B-IQ4_XS.gguf --jinja -c 8192 -np 1 --host 127.0.0.1 --port 8080
+```
+
+Connect the app to the local server as described above. The [MCP v1 prompts and runner](../eval/mcp-v1/) measure first actions on the current tool contract. The older 27-task test below uses a different rubric. For media, we checked six illustrations and six Mandarin recordings against the original F16 projector. LFM3 matched all 12 target keywords with both projectors, yet transcribed 小墨 as 小莫. On 18 complete lines, LFM3 matched 15 scripts with the compressed encoder and 14 with F16. Gemma matched six with F16, four with pure IQ4_XS and six with our mixed encoder. The mixed version uses Q5_K audio and IQ4_XS vision. Its 18 transcripts were identical to F16. Use the dedicated speech recognizer in Translate for live conversation.
 
 ## From the hosted site (GitHub Pages)
 
@@ -234,7 +248,7 @@ With a model that can see or hear, a paperclip button appears next to the
 helper's message box. Attach a photo of a sign, a menu or a page, or a short
 recording, and ask about it. A picture or clip on its own asks what it says.
 
-- **Which models.** LFM3 Omni in this browser. For a server, turn on **The
+- **Which models.** LFM3 Omni and Gemma 4 E2B in this browser. For a server, turn on **The
   model can see pictures** or **The model can hear sound** in Settings → AI,
   only if your model can (in llama.cpp, a model started with its `--mmproj`
   file).

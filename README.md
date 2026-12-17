@@ -74,6 +74,19 @@ voice before going offline. Try **你教什么？** (What do you teach?) or **�
 Mo has 18 recorded Mandarin lines for topic openings and common replies.
 Open-ended answers appear as the model writes them and may contain mistakes. [Voice and model details](docs/ai.md#talking-with-mo).
 
+### Experimental models for Mo
+
+Try [Settings → AI](https://pearsonkyle.github.io/free-live-translator/me/ai). Start with LFM3 1.7B for everyday text chat. The IQ4_XS releases add a compact image and audio encoder. Each model card links to the exact prompts, outputs and file checksums.
+
+| Model                                                                                  | Decoder + encoder | MCP first actions | Download                                                                                     |
+| -------------------------------------------------------------------------------------- | ----------------: | ----------------: | -------------------------------------------------------------------------------------------- |
+| [LFM3 Omni 2B](https://huggingface.co/pearsonkyle/lfm3-omni-2b-translator-iq4-xs-gguf) |           1.26 GB |             21/24 | [GitHub](https://github.com/pearsonkyle/free-live-translator/releases/tag/mo-lfm-iq4xs-v1)   |
+| [Gemma 4 E2B](https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf)    |           2.98 GB |             23/24 | [GitHub](https://github.com/pearsonkyle/free-live-translator/releases/tag/mo-gemma-iq4xs-v1) |
+
+[Model picker on desktop](docs/images/mo-models-desktop.png) · [Model picker on mobile](docs/images/mo-models-phone.png)
+
+The [MCP v1 evaluation](eval/mcp-v1/) checks which tool and arguments a model proposes for synthetic requests in English, Mandarin and Cantonese. Scores describe a single native llama.cpp run. Download sizes exclude working memory and speech packs. [Setup and limitations](docs/ai.md#iq4_xs-pilot).
+
 ## Practise a sound
 
 Open **Explore → Pinyin sounds**. Pick a pair such as **lù / lǜ**.
