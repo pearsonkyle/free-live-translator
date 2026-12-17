@@ -74,6 +74,10 @@ voice before going offline. Try **你教什么？** (What do you teach?) or **�
 Mo has 18 recorded Mandarin lines for topic openings and common replies.
 Open-ended answers appear as the model writes them and may contain mistakes. [Voice and model details](docs/ai.md#talking-with-mo).
 
+For faster local replies on supported devices, go to **Settings → AI → In this browser**
+and choose **Open faster AI in a new tab**. It can use several CPU cores and shares
+your downloaded models. Your current conversation stays in the original tab.
+
 ### Experimental models for Mo
 
 Try [Settings → AI](https://pearsonkyle.github.io/free-live-translator/me/ai). Choose LFM3 Omni for a smaller download or Gemma 4 E2B for desktop tool use. The IQ4_XS releases add a compact image and audio encoder. Each model card links to the exact prompts, outputs and file checksums.

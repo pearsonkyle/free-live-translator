@@ -26,27 +26,25 @@ GitHub Pages serves project sites under `/<repo>/`; Cloudflare serves from `/`.
 Vite `base`, the PWA `start_url`/`scope` and the Workbox navigate fallback all
 derive from it.
 
-## No custom headers → no cross-origin isolation
+## Optional faster local AI
 
-GitHub Pages cannot send `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy`,
-so `public/_headers` is ignored there (it is kept for Cloudflare Pages / Netlify).
-Without those headers `crossOriginIsolated` is false and `SharedArrayBuffer`
-is unavailable, so the **threaded** sherpa-onnx WASM build cannot run.
+GitHub Pages ignores `public/_headers`. The regular app therefore works without
+cross-origin isolation. Cloudflare Pages and Netlify can serve those headers directly.
 
-Options, in order of preference:
+On devices reporting four or more logical cores, **Settings → AI → In this browser**
+offers **Open faster AI in a new tab** once the service worker controls the page.
+The Workbox worker imports `ai-threads.js` before registering its default routes.
+Only the exact navigation to `me/ai?threads=1` receives the cached shell with
+`Cross-Origin-Opener-Policy: same-origin` and
+`Cross-Origin-Embedder-Policy: require-corp`. This lets wllama use shared memory
+where the browser supports it. Model files stay in the same origin's storage.
 
-1. **Single-thread sherpa-onnx WASM build (default plan).** No isolation needed.
-   SenseVoice is non-autoregressive, so it may still be fast enough. Phase 1
-   measures the real-time factor on device; the gate is RTF ≤ 0.5.
-2. **Service worker adds COOP/COEP** (the `coi-serviceworker` technique). Only
-   one service worker can control the scope, so this would have to be built into
-   our Workbox worker (vite-plugin-pwa `injectManifest` mode) rather than adding
-   `coi-serviceworker` alongside it. Costs: the first load is not isolated and
-   needs a reload; every cross-origin resource must send CORP/CORS headers;
-   behaviour in iOS standalone mode must be verified on device.
-3. **Move hosting** to Cloudflare Pages or Netlify, where `_headers` works.
-
-Only revisit 2 or 3 if Phase 1 shows the single-thread build is too slow.
+The original tab keeps its chat. The new tab starts a separate conversation.
+Use the original tab for external embeds that do not permit isolated pages.
+The accelerated tab stays isolated during client-side navigation. Opening a
+regular URL or reloading another route restores the host's normal policy.
+The offline browser test checks both tabs in Chromium. iOS standalone mode
+and performance on individual devices still need testing.
 
 ## Large model files
 

@@ -60,6 +60,10 @@ export interface AiMessages {
   webgpu: (yes: boolean) => string;
   memory: (gb: number | null) => string;
   manageStorage: string;
+  fastTab: string;
+  fastHelp: string;
+  fastReady: string;
+  fastUnavailable: string;
   storage: (free: string | null) => string;
   models: string;
   strengths: Record<BrowserModel['strength'], string>;
@@ -166,6 +170,12 @@ const en: AiMessages = {
       : 'Graphics acceleration: no, so replies are slower',
   memory: (gb) => (gb === null ? 'Memory: not reported' : `Memory: at least ${String(gb)} GB`),
   manageStorage: 'Manage offline downloads',
+  fastTab: 'Open faster AI in a new tab',
+  fastHelp:
+    'Use multiple CPU cores for local replies. Start a new chat in that tab. Your current chat stays here.',
+  fastReady: 'Shared memory is available for local AI in this tab.',
+  fastUnavailable:
+    'This browser could not enable shared memory. Local AI still works in standard mode.',
   storage: (free) =>
     free === null
       ? 'Browser storage estimate unavailable'
@@ -302,6 +312,10 @@ const zhHans: AiMessages = {
   webgpu: (yes) => (yes ? '图形加速（WebGPU）：有' : '图形加速：无，回复会慢一些'),
   memory: (gb) => (gb === null ? '内存：未提供' : `内存：至少 ${String(gb)} GB`),
   manageStorage: '管理离线下载',
+  fastTab: '在新标签页中启动 AI 加速',
+  fastHelp: '使用多个处理器核心加快本地回复。请在新标签页开始新对话，当前对话会留在这里。',
+  fastReady: '此标签页可使用共享内存运行本地 AI。',
+  fastUnavailable: '浏览器未能启用共享内存，仍可使用标准模式。',
   storage: (free) => (free === null ? '无法估算浏览器存储空间' : `本站预计可用空间：${free}`),
   models: '模型',
   strengths: {
@@ -432,6 +446,10 @@ const zhHant: AiMessages = {
   webgpu: (yes) => (yes ? '圖形加速（WebGPU）：有' : '圖形加速：無，回覆會慢一些'),
   memory: (gb) => (gb === null ? '記憶體：未提供' : `記憶體：至少 ${String(gb)} GB`),
   manageStorage: '管理離線下載',
+  fastTab: '在新分頁啟動 AI 加速',
+  fastHelp: '使用多個處理器核心加快本機回覆。請在新分頁開始新對話，目前的對話會留在這裡。',
+  fastReady: '此分頁可使用共享記憶體執行本機 AI。',
+  fastUnavailable: '瀏覽器未能啟用共享記憶體，仍可使用標準模式。',
   storage: (free) => (free === null ? '無法估算瀏覽器儲存空間' : `本站預計可用空間：${free}`),
   models: '模型',
   strengths: {

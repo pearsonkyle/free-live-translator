@@ -235,6 +235,31 @@ try {
 
   // 3. Airplane mode: every page, opened fresh.
   await context.setOffline(true);
+  log.at('offline local AI tab');
+  // Exercise the opt-in on small CI runners as well as multicore desktops.
+  await page.addInitScript(() => {
+    if (location.pathname.endsWith('/me/ai') && navigator.hardwareConcurrency < 4) {
+      Object.defineProperty(navigator, 'hardwareConcurrency', { value: 4 });
+    }
+  });
+  await page.goto(BASE + 'me/ai');
+  await page.getByRole('button', { name: 'In this browser', exact: true }).click();
+  const [fast] = await Promise.all([
+    context.waitForEvent('page', { timeout: 15000 }),
+    page.getByRole('link', { name: 'Open faster AI in a new tab' }).click(),
+  ]);
+  await fast
+    .getByText('Shared memory is available for local AI in this tab.')
+    .waitFor({ timeout: 15000 });
+  if (
+    !(await fast.evaluate(() => crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined')) ||
+    (await page.evaluate(() => crossOriginIsolated))
+  ) {
+    throw new Error('Only the requested tab should use cross-origin isolation');
+  }
+  await fast.close();
+  await page.getByRole('button', { name: 'Off', exact: true }).click();
+  console.log('Offline local AI tab supports shared memory');
   const pages = ROUTES;
   for (const [name, path] of pages) {
     log.at(name);

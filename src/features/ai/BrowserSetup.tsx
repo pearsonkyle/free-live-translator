@@ -212,6 +212,21 @@ export function BrowserSetup(): JSX.Element {
   const t = useAiMessages();
   const locale = useLocale();
   const device = useDevice();
+  const [controlled, setControlled] = useState(false);
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const sw = navigator.serviceWorker;
+    const update = () => {
+      setControlled(!!sw.controller);
+    };
+    sw.addEventListener('controllerchange', update);
+    update();
+    return () => {
+      sw.removeEventListener('controllerchange', update);
+    };
+  }, []);
+  const accelerated = globalThis.crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined';
+  const requested = new URLSearchParams(location.search).get('threads') === '1';
   const refresh = useModelDownloads((store) => store.refresh);
   useEffect(() => {
     void refresh();
@@ -226,6 +241,21 @@ export function BrowserSetup(): JSX.Element {
             {t.storage(device.freeBytes === null ? null : formatBytes(device.freeBytes, locale))}
           </li>
         </ul>
+        {accelerated || requested ? (
+          <p className="muted small">{accelerated ? t.fastReady : t.fastUnavailable}</p>
+        ) : controlled && navigator.hardwareConcurrency >= 4 ? (
+          <div className="stack tight">
+            <a
+              className="btn"
+              href={import.meta.env.BASE_URL + 'me/ai?threads=1'}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.fastTab}
+            </a>
+            <p className="muted small">{t.fastHelp}</p>
+          </div>
+        ) : null}
         <Link className="tap-link" to="/me/offline">
           {t.manageStorage}
         </Link>
