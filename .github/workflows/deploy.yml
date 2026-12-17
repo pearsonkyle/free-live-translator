@@ -37,6 +37,10 @@ jobs:
           path: .cache/content
           key: content-${{ hashFiles('scripts/build-content.mjs', 'content/**') }}
       - run: npm run content
+      - name: Select Pages mount
+        env:
+          MOUNT: ${{ vars.PAGES_BASE_PATH || format('/{0}/', github.event.repository.name) }}
+        run: echo "BASE_PATH=$MOUNT" >> "$GITHUB_ENV"
       - run: npm run build
       # Loads both models in headless Chrome and translates a sentence.
       - run: npm run e2e

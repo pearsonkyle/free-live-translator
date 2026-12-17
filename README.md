@@ -5,7 +5,7 @@ It also has a live translator for when you talk with real people.
 
 No account, no ads, no tracking. Download the language packs once, then use the app offline.
 
-**Open it:** https://pearsonkyle.github.io/free-live-translator/
+**Open it:** https://pearsonkyle.github.io/learn-chinese-for-free/
 
 <p align="center">
   <img src="docs/images/learn.png" alt="Learn: the next lesson, the year plan and the course by level" width="195">
@@ -59,7 +59,7 @@ or “download”. On a phone, open **Explore → For you**. On a computer, choo
 
 ## Chat with Mo
 
-Meet the cat who teaches Star Cat Maths in [Chat with Mo](https://pearsonkyle.github.io/free-live-translator/talk/free).
+Meet the cat who teaches Star Cat Maths in [Chat with Mo](https://pearsonkyle.github.io/learn-chinese-for-free/talk/free).
 Choose **Hear Mo** for her recorded story voice. For conversation, set up a model in
 **Settings → AI** and choose a topic. With a browser model, tap **Live chat** and speak Mandarin when you see **Listening**. Pause for a reply. **End live chat** closes the mic and keeps the transcript on screen.
 For manual turns, tap **Start**. Type a message or choose
@@ -80,12 +80,12 @@ your downloaded models. Your current conversation stays in the original tab.
 
 ### Experimental models for Mo
 
-Try [Settings → AI](https://pearsonkyle.github.io/free-live-translator/me/ai). Choose LFM3 Omni for a smaller download or Gemma 4 E2B for desktop tool use. The IQ4_XS releases add a compact image and audio encoder. Each model card links to the exact prompts, outputs and file checksums.
+Try [Settings → AI](https://pearsonkyle.github.io/learn-chinese-for-free/me/ai). Choose LFM3 Omni for a smaller download or Gemma 4 E2B for desktop tool use. The IQ4_XS releases add a compact image and audio encoder. Each model card links to the exact prompts, outputs and file checksums.
 
 | Model                                                                                  | Decoder + encoder | MCP first actions | Download                                                                                     |
 | -------------------------------------------------------------------------------------- | ----------------: | ----------------: | -------------------------------------------------------------------------------------------- |
-| [LFM3 Omni 2B](https://huggingface.co/pearsonkyle/lfm3-omni-2b-translator-iq4-xs-gguf) |           1.26 GB |             21/24 | [GitHub](https://github.com/pearsonkyle/free-live-translator/releases/tag/mo-lfm-iq4xs-v1)   |
-| [Gemma 4 E2B](https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf)    |           2.98 GB |             23/24 | [GitHub](https://github.com/pearsonkyle/free-live-translator/releases/tag/mo-gemma-iq4xs-v1) |
+| [LFM3 Omni 2B](https://huggingface.co/pearsonkyle/lfm3-omni-2b-translator-iq4-xs-gguf) |           1.26 GB |             21/24 | [GitHub](https://github.com/pearsonkyle/learn-chinese-for-free/releases/tag/mo-lfm-iq4xs-v1)   |
+| [Gemma 4 E2B](https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf)    |           2.98 GB |             23/24 | [GitHub](https://github.com/pearsonkyle/learn-chinese-for-free/releases/tag/mo-gemma-iq4xs-v1) |
 
 [Model picker on desktop](docs/images/mo-models-desktop.png) · [Model picker on mobile](docs/images/mo-models-phone.png)
 
@@ -116,7 +116,7 @@ follow the original course language. [See the larger desktop readings](docs/imag
 
 For a character’s backstory, open **Learn → Character stories → All 33** and
 search by name or title in English or Chinese. Start with
-[Mo’s first class](https://pearsonkyle.github.io/free-live-translator/learn/story/lore-mo)
+[Mo’s first class](https://pearsonkyle.github.io/learn-chinese-for-free/learn/story/lore-mo)
 to find out how a fish shop taught a cat to count. Listen to the character
 narrate in either language, then use **Watch clip** to see them in action.
 [Browse the cast](docs/images/character-stories.png) · [Compare portraits and voice samples](docs/cast-audit.md) · [Preview the reader](docs/images/character-reader.png)
@@ -301,7 +301,7 @@ Synthetic voices can flatten individual tones or choose a different reading for
 a character in isolation. Cantonese uses one speaker with a simulated lower
 option. The same fallback is available while the Mandarin cast downloads.
 
-In [Guided writing](https://pearsonkyle.github.io/free-live-translator/write/好), draw the strokes in any order. A miss shows the closest unfinished stroke for one second. Miss it again and the guide stays until you draw it correctly. [Start at the dot](docs/images/guided-writing.png). **Trace** and **From memory** still grade stroke order.
+In [Guided writing](https://pearsonkyle.github.io/learn-chinese-for-free/write/好), draw the strokes in any order. A miss shows the closest unfinished stroke for one second. Miss it again and the guide stays until you draw it correctly. [Start at the dot](docs/images/guided-writing.png). **Trace** and **From memory** still grade stroke order.
 
 Open a character and tap **Clear & practise** beside **Play strokes**.
 Use a finger, mouse or pressure-sensitive pen, then tap **Check** to see

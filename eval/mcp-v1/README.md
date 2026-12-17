@@ -2,7 +2,7 @@
 
 Each row of [cases.json](cases.json) contains a stable ID, prompt language, synthetic learner message, expected tool and required argument values. A null tool requires a greeting containing 你好. All other cases require exactly one call, strict schema validation and exact matches for the listed fields. Optional schema fields may vary. This measures the first decision only. No learner account or live MCP tool is touched.
 
-Run from the [translator repository](https://github.com/pearsonkyle/free-live-translator) with a local OpenAI-compatible server. The run exports the real system prompt and tools to contract.json and the decisions to results.json.
+Run from the [translator repository](https://github.com/pearsonkyle/learn-chinese-for-free) with a local OpenAI-compatible server. The run exports the real system prompt and tools to contract.json and the decisions to results.json.
 
 ```sh
 mkdir -p /tmp/mo-eval

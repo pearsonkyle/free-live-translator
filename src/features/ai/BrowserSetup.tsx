@@ -95,7 +95,7 @@ function ModelCard({ model, device }: { model: BrowserModel; device: DeviceInfo 
           <a
             className="tap-link"
             href={
-              'https://github.com/pearsonkyle/free-live-translator/releases/tag/' + model.releaseTag
+              'https://github.com/pearsonkyle/learn-chinese-for-free/releases/tag/' + model.releaseTag
             }
             target="_blank"
             rel="noreferrer"

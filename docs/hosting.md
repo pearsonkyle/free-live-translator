@@ -1,6 +1,6 @@
 # Hosting notes
 
-Primary host: GitHub Pages at `https://pearsonkyle.github.io/free-live-translator/`.
+Primary host: GitHub Pages at `https://pearsonkyle.github.io/learn-chinese-for-free/`.
 Optional second host: Cloudflare Pages at `https://free-live-translator.pages.dev/`.
 Both deploy from `.github/workflows/deploy.yml` on every push to `main`.
 

@@ -17,7 +17,7 @@ import { ROUTES, seedInPage, seedRows } from './app-pages.mjs';
 const speechSample = process.env.TRANSLATOR_TEST_WAV;
 const PORT = 4174;
 const ORIGIN = `http://127.0.0.1:${String(PORT)}`;
-const BASE = `${ORIGIN}/free-live-translator/`;
+const BASE = `${ORIGIN}${process.env.BASE_PATH || '/free-live-translator/'}`;
 const REAL_MODELS = ['sherpa', 'mt', 'tts'].every((dir) => existsSync(`dist/${dir}/manifest.json`));
 /** Saving the real models (about 650 MB) from the local server takes a few minutes. */
 const SAVE_TIMEOUT = REAL_MODELS ? 20 * 60_000 : 3 * 60_000;
@@ -174,8 +174,8 @@ try {
   if (!REAL_MODELS) {
     const files = fakeModels();
     console.log('No models in dist/: serving made-up model files to the saver.');
-    await context.route(/\/free-live-translator\/(sherpa|mt|tts)\//, async (route) => {
-      const path = new URL(route.request().url()).pathname.replace('/free-live-translator/', '');
+    await context.route(`${BASE}{sherpa,mt,tts}/**`, async (route) => {
+      const path = route.request().url().slice(BASE.length);
       const body = files.get(path);
       await (body
         ? route.fulfill({

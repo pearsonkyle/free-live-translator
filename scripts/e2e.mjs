@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
 const PORT = 4173;
-const URL = `http://localhost:${String(PORT)}/free-live-translator/`;
+const URL = `http://localhost:${String(PORT)}${process.env.BASE_PATH || '/free-live-translator/'}`;
 const SENTENCE = 'Hello, where is the train station?';
 
 // Its own process group, so stopping it also stops the server npx started.
