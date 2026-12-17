@@ -34,7 +34,7 @@ export type AssistantItem =
       fallback: boolean;
       /** The question came with a picture or clip, which the model read itself. */
       aboutMedia?: boolean;
-      mandarinPractice?: boolean;
+      practiceLanguage?: 'mandarin' | 'cantonese';
       check: ReplyCheck | null;
       seconds: number;
     }
@@ -256,8 +256,12 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
             id: nextId(),
             kind: 'reply',
             text: result.reply,
-            ...(practice && !result.fallback && !cantonesePractice(question, track)
-              ? { mandarinPractice: true }
+            ...(practice && !result.fallback
+              ? {
+                  practiceLanguage: cantonesePractice(question, track)
+                    ? ('cantonese' as const)
+                    : ('mandarin' as const),
+                }
               : {}),
             label: provider.label,
             fallback: result.fallback,

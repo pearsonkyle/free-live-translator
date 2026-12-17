@@ -1,4 +1,4 @@
-import { readingWords } from '../translator/readings';
+import { readingWords, type ReadingWord } from '../translator/readings';
 import type { Dictionary } from '../../engines/dictionary/dictionary';
 import { translationRequest } from '../../ai/translationRequest';
 import type { ChatMessage } from '../../ai/types';
@@ -111,4 +111,22 @@ export function practiceReading(text: string, dictionary: Dictionary) {
   )
     return [];
   return words;
+}
+
+/** A short course phrase can be read even before the full dictionary is cached. */
+export function courseJyutping(reply: string): ReadingWord[] {
+  const phrase = /^([\p{Script=Han}]+)([。！？]?)$/u.exec(reply.trim());
+  if (!phrase) return [];
+  const word = TONE_SETS.find((set) => set.id === 'cantonesePairs')?.items.find(
+    (item) => item.text === phrase[1],
+  );
+  if (!word) return [];
+  return [
+    {
+      hanzi: word.text,
+      gloss: word.gloss,
+      syllables: word.readings.map((text, i) => ({ text, tone: word.tones[i] ?? 0 })),
+      after: phrase[2] ?? '',
+    },
+  ];
 }

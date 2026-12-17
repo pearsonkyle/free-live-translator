@@ -1,5 +1,5 @@
 import { ReadingLine } from '../translator/ReadingLine';
-import { practiceReading } from './practicePrompt';
+import { practiceReading, courseJyutping } from './practicePrompt';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useId, useMemo, useRef, useState, type JSX } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
@@ -138,12 +138,22 @@ function ActionItem({ item }: { item: Extract<AssistantItem, { kind: 'action' }>
 
 /** Read Chinese examples without spelling out the adjacent pinyin and Markdown. */
 type Companion = ReturnType<typeof useMo>;
-function ReplyVoice({ text, mo }: { text: string; mo: Companion }): JSX.Element | null {
+function ReplyVoice({
+  text,
+  mo,
+  requested,
+}: {
+  text: string;
+  mo: Companion;
+  requested: 'mandarin' | 'cantonese' | undefined;
+}): JSX.Element | null {
   const { voice } = mo;
   const t = useMessages();
   const track = useSettings((settings) => settings.track);
   const examples = text.match(/[0-9]*\p{Script=Han}+(?:[0-9，、！？。]+\p{Script=Han}+)*/gu);
-  const language = examples ? (track === 'cantonese' ? 'cantonese' : 'mandarin') : 'en';
+  const language = examples
+    ? (requested ?? (track === 'cantonese' ? 'cantonese' : 'mandarin'))
+    : 'en';
   const spoken = examples?.join('。') ?? text.replace(/[*_`#]/gu, '').trim();
 
   if (!spoken || !voice.canSpeak(language, spoken)) return null;
@@ -174,15 +184,25 @@ function ReplyItem({
   const t = useAssistantMessages();
   const dictionary = valueOf(useDictionary());
   const toneColours = useSettings((s) => s.toneColours);
-  const reading = item.mandarinPractice && dictionary ? practiceReading(item.text, dictionary) : [];
+  const cantonese = item.practiceLanguage === 'cantonese';
+  const reading = cantonese
+    ? courseJyutping(item.text)
+    : item.practiceLanguage && dictionary
+      ? practiceReading(item.text, dictionary)
+      : [];
   const check = item.check;
   return (
     <div className="assistant-reply">
       <ReplyText text={item.text} dictionary={dictionary} />
       {reading.length > 0 && (
-        <ReadingLine words={reading} kind="pinyin" toneColours={toneColours} label="Pinyin" />
+        <ReadingLine
+          words={reading}
+          kind={cantonese ? 'jyutping' : 'pinyin'}
+          toneColours={toneColours}
+          label={cantonese ? 'Jyutping' : 'Pinyin'}
+        />
       )}
-      <ReplyVoice text={item.text} mo={mo} />
+      <ReplyVoice text={item.text} mo={mo} requested={item.practiceLanguage} />
       {check && checkFound(check) && (
         <div className="assistant-check" role="note">
           <ul>
