@@ -195,6 +195,21 @@ async function askWithRetry(options: TurnOptions, messages: ChatMessage[]): Prom
   return await options.provider.chat({ ...base, messages: hinted, temperature: 0.1 });
 }
 
+// All tool schemas use flat argument objects with scalar or list values.
+// Preserve whitespace inside values and ignore the order of named arguments.
+function callKey(call: ToolCall) {
+  let args = call.arguments.trim() || '{}';
+  try {
+    const parsed: unknown = JSON.parse(args);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      args = JSON.stringify(parsed, Object.keys(parsed).sort());
+    }
+  } catch {
+    // Invalid JSON is reported by runTool.
+  }
+  return JSON.stringify([call.name, args]);
+}
+
 export async function runTurn(options: TurnOptions): Promise<TurnResult> {
   const maxRounds = options.maxRounds ?? 5;
   const added: ChatMessage[] = [];
@@ -230,7 +245,7 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
       if (options.signal?.aborted) {
         break;
       }
-      const key = `${call.name}:${call.arguments.replace(/\s+/g, '')}`;
+      const key = callKey(call);
       const before = ran.get(key);
       let content: string;
       if (before) {
@@ -240,7 +255,10 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
         });
       } else {
         fresh += 1;
-        const outcome = await runTool(call.name, call.arguments, options.ctx);
+        const reason = 'This action is unavailable for this request.';
+        const outcome: ToolOutcome = toolNames.has(call.name)
+          ? await runTool(call.name, call.arguments, options.ctx)
+          : { ok: false, summary: reason, result: { error: reason } };
         ran.set(key, outcome);
         summaries.push(outcome.summary);
         options.onTool?.({ call, outcome });

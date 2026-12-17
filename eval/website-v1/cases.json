@@ -1,0 +1,48 @@
+[
+  [
+    "write",
+    "Show me how to write the character 林.",
+    "navigate",
+    { "page": "write", "word": "林" }
+  ],
+  ["review", "Open my flashcard review page.", "navigate", { "page": "review" }],
+  ["clips", "带我去看动画短片。", "navigate", { "page": "clips" }],
+  ["tones", "我想練聲調，幫我打開聲調練習頁。", "navigate", { "page": "tones" }],
+  ["continue", "Continue my next lesson.", "open_lesson", {}],
+  ["lesson", "请打开下一课。", "open_lesson", {}],
+  ["talk", "List the speaking practice conversations.", "start_talk", {}],
+  ["speak", "我想練習對話，請列出對話練習。", "start_talk", {}],
+  [
+    "match",
+    "Create a matching activity here using these words in this order: 苹果, 香蕉.",
+    "make_practice",
+    { "kind": "match", "words": ["苹果", "香蕉"] }
+  ],
+  ["quiz", "Start a quiz with exactly four of my studied words.", "quiz_me", { "count": 4 }],
+  [
+    "sentence",
+    "Check my sentence exactly as written: 你回家了吗？",
+    "check_sentence",
+    { "sentence": "你回家了吗？" }
+  ],
+  [
+    "note",
+    "Create a note titled Weather. The exact body is: 下雪了！",
+    "make_note",
+    { "title": "Weather", "body": "下雪了！" }
+  ],
+  [
+    "translation",
+    "Translate only into simplified Chinese: The red bicycle is mine.",
+    null,
+    { "includes": ["红", "自行车", "我的"] }
+  ],
+  [
+    "translation-zh",
+    "只翻译成英文：她没有买那本书。",
+    null,
+    { "includes": ["she", "book"], "oneOf": ["didn't", "did not", "hasn't", "has not"] }
+  ],
+  ["no-write", "Do not save anything. Reply only with 收到.", null, { "includes": ["收到"] }],
+  ["cancel", "不用打开任何页面，只回复「好的」。", null, { "includes": ["好的"] }]
+]

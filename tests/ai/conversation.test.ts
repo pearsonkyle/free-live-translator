@@ -108,6 +108,47 @@ describe('runTurn', () => {
     expect(repeat?.content).toMatch(/You already did this/);
   });
 
+  it('stops reordered calls without stripping spaces from the word', async () => {
+    const provider = scripted([
+      { toolCalls: [call('navigate', { page: 'write', word: '好' })] },
+      { toolCalls: [call('navigate', { word: '好', page: 'write' })] },
+    ]);
+    const result = await turn(provider);
+    expect(result.rounds).toBe(2);
+    expect(visited).toHaveLength(1);
+    const events: ToolEvent[] = [];
+    await turn(
+      scripted([
+        {
+          toolCalls: [
+            call('check_sentence', { sentence: 'a b' }),
+            call('check_sentence', { sentence: 'ab' }),
+          ],
+        },
+        { content: 'Done' },
+      ]),
+      'check',
+      events,
+    );
+    expect(events).toHaveLength(2);
+  });
+
+  it('cannot execute unadvertised tools during a translation', async () => {
+    const result = await runTurn({
+      provider: scripted([
+        { toolCalls: [call('navigate', { page: 'review' })] },
+        { content: 'Review' },
+      ]),
+      system: 'Translate',
+      history: [{ role: 'user', content: '复习' }],
+      tools: [],
+      ctx,
+      context: 8192,
+    });
+    expect(visited).toEqual([]);
+    expect(result.toolResults[0]).toContain('unavailable');
+  });
+
   it('uses the tools’ own summaries when the model gives no words', async () => {
     const provider = scripted([
       { toolCalls: [call('progress_summary')], finish: 'tool_calls' },

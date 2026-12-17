@@ -1,3 +1,6 @@
+import { navigationRequest } from './navigationRequest';
+import { practicePrompt } from './practicePrompt';
+import { translationRequest } from '../../ai/translationRequest';
 import { create } from 'zustand';
 import { aiConfigOf, toolsOff, useAi } from '../../ai/config';
 import { runTurn, withoutMedia } from '../../ai/conversation';
@@ -5,7 +8,7 @@ import { checkReply, type ReplyCheck } from '../../ai/facts';
 import { stateCard, systemPrompt, withState } from '../../ai/prompt';
 import { providerFor } from '../../ai/providers';
 import { toolDefinitions } from '../../ai/toolspec';
-import type { ToolAction, ToolContext } from '../../ai/tools';
+import { runTool, type ToolAction, type ToolContext } from '../../ai/tools';
 import { AiError, type AiErrorKind, type Attachment, type ChatMessage } from '../../ai/types';
 import { useSettings } from '../../app/settings';
 import { contentStore } from '../../content/store';
@@ -117,7 +120,39 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
 
       const ctx = toolContext(deps);
       const { track, script } = ctx.settings();
+      const destination = attachments.length
+        ? undefined
+        : navigationRequest(question, toolsOff(config));
+      if (destination) {
+        const outcome = await runTool(destination.name, JSON.stringify(destination.args), ctx);
+        if (turn !== generation || signal.aborted) return;
+        const action = outcome.action;
+        if (outcome.ok && action) {
+          set((now) => ({
+            history: [...now.history, asked, { role: 'assistant', content: outcome.summary }],
+            items: [
+              ...now.items,
+              {
+                id: nextId(),
+                kind: 'action',
+                action,
+                summary: outcome.summary,
+                ok: true,
+                ...(outcome.undo ? { undo: outcome.undo } : {}),
+              },
+            ],
+          }));
+          return;
+        }
+      }
+      const translation = attachments.length ? undefined : translationRequest(question);
+      const practice =
+        attachments.length || translation
+          ? undefined
+          : practicePrompt(question, { locale: deps.locale, track, script, place: 'app' });
       const lookup =
+        !practice &&
+        !translation &&
         config.provider === 'browser' &&
         track === 'mandarin' &&
         !attachments.length &&
@@ -149,23 +184,31 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
         }
       }
       const provider = await providerFor(config, store.apiKey);
-      const state = await stateCard(ctx, deps.currentPath());
+      const state = translation || practice ? '' : await stateCard(ctx, deps.currentPath());
       const result = await runTurn({
         provider,
-        system: systemPrompt({ locale: deps.locale, track, script, place: 'app' }),
-        history: [
-          ...get().history,
-          {
-            role: 'user',
-            content: withState(
-              question,
-              state,
-              attachments.map((attachment) => attachment.kind),
-            ),
-            ...media,
-          },
-        ],
-        tools: toolDefinitions('app', toolsOff(config)),
+        system:
+          translation?.system ??
+          practice ??
+          systemPrompt({ locale: deps.locale, track, script, place: 'app' }),
+        history: translation
+          ? [{ role: 'user', content: translation.source }]
+          : [
+              ...get().history,
+              {
+                role: 'user',
+                content: practice
+                  ? question
+                  : withState(
+                      question,
+                      state,
+                      attachments.map((attachment) => attachment.kind),
+                    ),
+                ...media,
+              },
+            ],
+        tools: translation || practice ? [] : toolDefinitions('app', toolsOff(config)),
+        ...(translation || practice ? { temperature: 0 } : {}),
         ctx,
         context: config.provider === 'browser' ? Math.min(config.context, 8192) : config.context,
         signal,

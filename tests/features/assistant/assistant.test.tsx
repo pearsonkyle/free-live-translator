@@ -312,3 +312,28 @@ describe('notes', () => {
     expect(await screen.findByText(/No notes yet/)).toBeInTheDocument();
   });
 });
+
+it('opens an explicit page locally, with undo, without asking the model', async () => {
+  const navigate = vi.fn();
+  const deps = { navigate, currentPath: () => '/learn', locale: 'en' as const };
+  await useAssistant.getState().send('帶我去看動畫短片。', deps);
+  expect(script.requests).toHaveLength(0);
+  expect(navigate).toHaveBeenCalledWith('/clips');
+  const action = useAssistant.getState().items.at(-1);
+  expect(action?.kind).toBe('action');
+  if (action?.kind === 'action') await useAssistant.getState().undo(action.id);
+  expect(navigate).toHaveBeenLastCalledWith('/learn');
+  expect(useAssistant.getState().busy).toBe(false);
+});
+
+it('keeps a translation isolated and restores the exchange for the next turn', async () => {
+  const deps = { navigate: vi.fn(), currentPath: () => '/learn', locale: 'en' as const };
+  script.steps = [{ content: 'Hello.' }, { content: '你好。' }];
+  await useAssistant.getState().send('Translate into English: 你好。', deps);
+  expect(script.requests[0]?.tools).toEqual([]);
+  expect(script.requests[0]?.messages.at(-1)?.content).toBe('你好。');
+  await useAssistant.getState().send('Say that in Mandarin.', deps);
+  expect(script.requests[1]?.messages.map((m) => m.content)).toContain('Hello.');
+  expect(script.requests[1]?.tools).toEqual([]);
+  expect(deps.navigate).not.toHaveBeenCalled();
+});

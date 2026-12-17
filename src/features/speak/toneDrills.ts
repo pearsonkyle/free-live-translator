@@ -138,8 +138,8 @@ export const TONE_SETS: readonly ToneSet[] = [
     system: 'cantonese',
     items: [
       item('飲茶', 'jam2 caa4', [2, 4], 'yum cha'),
-      item('唔該', 'm4 goi1', [4, 1], 'please; thanks'),
-      item('多謝', 'do1 ze6', [1, 6], 'thank you'),
+      item('唔該', 'm4 goi1', [4, 1], 'please; thanks for help or a service'),
+      item('多謝', 'do1 ze6', [1, 6], 'thank you for a gift or compliment'),
       item('早晨', 'zou2 san4', [2, 4], 'good morning'),
       item('香港', 'hoeng1 gong2', [1, 2], 'Hong Kong'),
       item('食飯', 'sik6 faan6', [6, 6], 'to eat a meal'),
