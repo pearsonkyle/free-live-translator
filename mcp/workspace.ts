@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { toolDefinitions, toolSpec } from '../src/ai/toolspec';
-import { runTool, type ToolContext } from '../src/ai/tools';
+import { runTool, unconfirmedWrite, type ToolContext } from '../src/ai/tools';
 import type { ToolDefinition } from '../src/ai/types';
 import { DEFAULT_SETTINGS, type Settings } from '../src/app/settings';
 import type { ContentStore } from '../src/content/store';
@@ -77,9 +77,13 @@ export async function openWorkspace(options: {
     tools: toolDefinitions('mcp'),
     save,
     call: async (name, args) => {
-      const outcome = await runTool(name, JSON.stringify(args ?? {}), ctx);
+      let outcome = await runTool(name, JSON.stringify(args ?? {}), ctx);
       if (outcome.ok && toolSpec(name)?.writes) {
-        await save();
+        try {
+          await save();
+        } catch {
+          outcome = unconfirmedWrite(name);
+        }
       }
       return {
         content: [

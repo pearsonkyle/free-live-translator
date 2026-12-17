@@ -42,6 +42,18 @@ function text(result: Awaited<ReturnType<Client['callTool']>>): string {
 }
 
 describe('MCP server', () => {
+  it('reports an unconfirmed save if the workspace disappears after startup', async () => {
+    const client = await connect();
+    await rm(folder, { recursive: true });
+    const result = await client.callTool({
+      name: 'make_note',
+      arguments: { title: 'Weather', body: '台风' },
+    });
+    expect(result.isError).toBe(true);
+    expect(text(result)).toContain('couldn’t confirm');
+    expect(text(result)).not.toContain(folder);
+    await client.close();
+  });
   it('lists the tools that work without the app open, with instructions', async () => {
     const client = await connect();
     const names = (await client.listTools()).tools.map((tool) => tool.name);

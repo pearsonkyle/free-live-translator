@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   estimateTokens,
   fitHistory,
@@ -80,6 +80,51 @@ function turn(provider: ChatProvider, question = '咖啡?', events: ToolEvent[] 
 }
 
 describe('runTurn', () => {
+  it('blocks changed retries after a storage error and keeps the actual fallback result', async () => {
+    const put = vi
+      .spyOn(ctx.database.notes, 'put')
+      .mockRejectedValueOnce(new Error('private detail'));
+    const provider = scripted([
+      { toolCalls: [call('make_note', { title: 'Weather', body: '台风' })] },
+      {
+        toolCalls: [
+          call('make_note', { title: 'Weather 2', body: '台风' }, 'retry'),
+          call('add_to_review', { words: ['咖啡'] }),
+        ],
+      },
+      { content: 'I saved your note.' },
+    ]);
+    const onText = vi.fn();
+    const result = await runTurn({
+      provider,
+      system: 'Help.',
+      history: [{ role: 'user', content: 'Make a note or save coffee to review if that fails.' }],
+      tools: toolDefinitions('app'),
+      ctx,
+      context: 8192,
+      onText,
+    });
+    expect(put).toHaveBeenCalledTimes(1);
+    expect(provider.requests[1]?.onText).toBeUndefined();
+    expect(provider.requests[1]?.tools?.some((t) => t.name === 'make_note')).toBe(false);
+    expect(result.reply).toContain('couldn’t confirm');
+    expect(result.reply).toContain('咖啡');
+    expect(await ctx.database.cards.count()).toBe(1);
+    expect(result.final.content).toBe(result.reply);
+    expect(result.added.at(-1)?.content).toBe(result.reply);
+    expect(JSON.stringify(result)).not.toMatch(/private detail|I saved your note/);
+  });
+  it('allows a corrected note before any write was attempted', async () => {
+    const result = await turn(
+      scripted([
+        { toolCalls: [call('make_note', {})] },
+        { toolCalls: [call('make_note', { title: 'Weather', body: '台风' }, 'fixed')] },
+        { content: 'Saved.' },
+      ]),
+    );
+    expect(await ctx.database.notes.count()).toBe(1);
+    expect(result.reply).toBe('Saved.');
+  });
   it('runs the tools the model asks for, then returns its answer', async () => {
     const provider = scripted([
       { toolCalls: [call('lookup_word', { word: '咖啡' })], finish: 'tool_calls' },

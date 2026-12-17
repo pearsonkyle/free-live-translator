@@ -65,6 +65,8 @@ export interface ToolOutcome {
   summary: string;
   /** What the model reads back, as JSON (the summary first). */
   result: unknown;
+  /** Storage may have partially succeeded. Never automatically retry this write. */
+  writeFailed?: boolean;
   action?: ToolAction;
   undo?: () => Promise<void>;
 }
@@ -114,6 +116,14 @@ function knownWords(cards: readonly CardRow[]): Set<string> {
 
 function reviewedWords(cards: readonly CardRow[]): Set<string> {
   return new Set(cards.filter((card) => !card.suspended).map((card) => card.word));
+}
+
+export function unconfirmedWrite(name: string): ToolOutcome {
+  const message =
+    name === 'make_note'
+      ? 'I couldn’t confirm that the note was saved. Check Notes before trying again.'
+      : 'I couldn’t confirm that the words were saved. Check Review before trying again.';
+  return { ...fail(message), writeFailed: true };
 }
 
 function fail(message: string, extra: Record<string, unknown> = {}): ToolOutcome {
@@ -720,6 +730,7 @@ export async function runTool(
       handlers[name as ToolName] as (args: unknown, ctx: ToolContext) => Promise<ToolOutcome>
     )(parsed.data, ctx);
   } catch (error) {
+    if (spec.writes) return unconfirmedWrite(name);
     return fail(error instanceof Error ? error.message : 'The tool failed.');
   }
 }

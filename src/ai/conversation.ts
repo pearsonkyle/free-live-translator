@@ -227,6 +227,7 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
   );
   /** Calls already run this turn, by name and arguments: a small model may repeat one. */
   const ran = new Map<string, ToolOutcome>();
+  const failedWrites = new Map<string, ToolOutcome>();
   const summaries: string[] = [];
   const toolResults: string[] = [];
   let final: ChatResult | null = null;
@@ -238,14 +239,24 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
       { role: 'system', content: options.system },
       ...fitHistory([...options.history, ...added], budget),
     ];
-    const result = await askWithRetry(options, messages);
+    // After a storage failure use verified summaries for display and history.
+    // Still allow other tools, e.g. a fallback the learner requested.
+    const request = failedWrites.size
+      ? { ...options, tools: options.tools.filter((t) => !failedWrites.has(t.name)) }
+      : options;
+    if (failedWrites.size) delete request.onText;
+    const result = await askWithRetry(request, messages);
     final = result;
     completionTokens += result.usage?.completion ?? 0;
     if (result.toolCalls.length === 0 || rounds === maxRounds) {
-      added.push({ role: 'assistant', content: result.content });
+      if (!failedWrites.size) added.push({ role: 'assistant', content: result.content });
       break;
     }
-    added.push({ role: 'assistant', content: result.content, toolCalls: result.toolCalls });
+    added.push({
+      role: 'assistant',
+      content: failedWrites.size ? '' : result.content,
+      toolCalls: result.toolCalls,
+    });
     let fresh = 0;
     for (const call of result.toolCalls) {
       if (options.signal?.aborted) {
@@ -254,7 +265,10 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
       const key = callKey(call);
       const before = ran.get(key);
       let content: string;
-      if (before) {
+      const failed = failedWrites.get(call.name);
+      if (failed) {
+        content = JSON.stringify(failed.result);
+      } else if (before) {
         content = JSON.stringify({
           summary: before.summary,
           note: 'You already did this. Now answer the learner in words.',
@@ -265,6 +279,7 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
         const outcome: ToolOutcome = toolNames.has(call.name)
           ? await runTool(call.name, call.arguments, options.ctx)
           : { ok: false, summary: reason, result: { error: reason } };
+        if (outcome.writeFailed) failedWrites.set(call.name, outcome);
         ran.set(key, outcome);
         summaries.push(outcome.summary);
         options.onTool?.({ call, outcome });
@@ -279,11 +294,17 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
     }
   }
   const answer = final?.content ?? '';
-  const fallback = isEmptyReply(answer, toolNames) && summaries.length > 0;
+  const fallback =
+    failedWrites.size > 0 || (isEmptyReply(answer, toolNames) && summaries.length > 0);
+  const reply = fallback ? [...new Set(summaries)].join(' ') : answer;
+  if (failedWrites.size && final) {
+    added.push({ role: 'assistant', content: reply });
+    final = { ...final, content: reply, toolCalls: [], reasoning: '' };
+  }
   return {
     added,
     final: final as ChatResult,
-    reply: fallback ? [...new Set(summaries)].join(' ') : answer,
+    reply,
     fallback,
     rounds,
     completionTokens,
