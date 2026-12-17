@@ -82,8 +82,8 @@ your downloaded models. Your current conversation stays in the original tab.
 
 Try [Settings → AI](https://pearsonkyle.github.io/learn-chinese-for-free/me/ai). Choose LFM3 Omni for a smaller download or Gemma 4 E2B for desktop tool use. The IQ4_XS releases add a compact image and audio encoder. Each model card links to the exact prompts, outputs and file checksums.
 
-| Model                                                                                  | Decoder + encoder | MCP first actions | Download                                                                                     |
-| -------------------------------------------------------------------------------------- | ----------------: | ----------------: | -------------------------------------------------------------------------------------------- |
+| Model                                                                                  | Decoder + encoder | MCP first actions | Download                                                                                       |
+| -------------------------------------------------------------------------------------- | ----------------: | ----------------: | ---------------------------------------------------------------------------------------------- |
 | [LFM3 Omni 2B](https://huggingface.co/pearsonkyle/lfm3-omni-2b-translator-iq4-xs-gguf) |           1.26 GB |             21/24 | [GitHub](https://github.com/pearsonkyle/learn-chinese-for-free/releases/tag/mo-lfm-iq4xs-v1)   |
 | [Gemma 4 E2B](https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf)    |           2.98 GB |             23/24 | [GitHub](https://github.com/pearsonkyle/learn-chinese-for-free/releases/tag/mo-gemma-iq4xs-v1) |
 
