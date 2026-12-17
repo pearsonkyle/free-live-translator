@@ -1,3 +1,4 @@
+import { dictionaryRequest } from './dictionaryRequest';
 import { navigationRequest } from './navigationRequest';
 import { cantonesePractice, practicePrompt, practiceTurns } from './practicePrompt';
 import { translationRequest } from '../../ai/translationRequest';
@@ -189,13 +190,18 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
         }
       }
       const provider = await providerFor(config, store.apiKey);
-      const state = translation || practice ? '' : await stateCard(ctx, deps.currentPath());
+      const tools = translation || practice ? [] : toolDefinitions('app', toolsOff(config));
+      const dictionaryTurn =
+        attachments.length || !tools.length ? undefined : dictionaryRequest(question, tools);
+      const state =
+        translation || practice || dictionaryTurn ? '' : await stateCard(ctx, deps.currentPath());
+      const system =
+        translation?.system ??
+        practice ??
+        systemPrompt({ locale: deps.locale, track, script, place: 'app' });
       const result = await runTurn({
         provider,
-        system:
-          translation?.system ??
-          practice ??
-          systemPrompt({ locale: deps.locale, track, script, place: 'app' }),
+        system: dictionaryTurn ? system + '\n' + dictionaryTurn.system : system,
         history: translation
           ? [{ role: 'user', content: translation.source }]
           : practice
@@ -212,8 +218,8 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
                   ...media,
                 },
               ],
-        tools: translation || practice ? [] : toolDefinitions('app', toolsOff(config)),
-        ...(translation || practice ? { temperature: 0 } : {}),
+        tools: dictionaryTurn?.tools ?? tools,
+        ...(translation || practice || dictionaryTurn ? { temperature: 0 } : {}),
         ctx,
         context: config.provider === 'browser' ? Math.min(config.context, 8192) : config.context,
         signal,

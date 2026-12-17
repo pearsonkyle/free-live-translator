@@ -101,6 +101,22 @@ describe('the helper', () => {
     expect(script.requests).toHaveLength(1);
   });
 
+  it('answers a dictionary request without offering a page change or unsolicited writes', async () => {
+    const navigate = vi.fn();
+    const q = 'Look up 咖啡 in the dictionary.';
+    script.steps = [
+      { toolCalls: [call('navigate', { page: 'dictionary' })] },
+      { toolCalls: [call('lookup_word', { word: '咖啡' })] },
+      { content: '咖啡 (kāfēi) means coffee.' },
+    ];
+    await useAssistant.getState().send(q, { locale: 'en', currentPath: () => '/learn', navigate });
+    expect(navigate).not.toHaveBeenCalled();
+    expect(script.requests[0]?.tools?.map((t) => t.name)).toEqual(['lookup_word']);
+    expect(script.requests[0]?.messages.at(-1)?.content).toBe(q);
+    expect(script.requests[1]?.messages.at(-1)?.content).toContain('unavailable');
+    expect(script.requests[2]?.messages.at(-1)?.content).toContain('coffee');
+  });
+
   it('is hidden until a model is set up', async () => {
     useAi.getState().update({ provider: 'off' });
     renderApp('/learn');

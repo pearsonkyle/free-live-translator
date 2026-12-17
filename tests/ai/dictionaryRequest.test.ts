@@ -1,0 +1,38 @@
+import { expect, it } from 'vitest';
+import { toolDefinitions } from '../../src/ai/toolspec';
+import { dictionaryRequest } from '../../src/features/assistant/dictionaryRequest';
+
+const app = toolDefinitions('app');
+const names = (q: string) => dictionaryRequest(q, app)?.tools.map((t) => t.name);
+it('keeps dictionary questions in the current conversation', () => {
+  expect(names('Look up 帽子.')).toEqual(['lookup_word']);
+  expect(names('查一下字典，彩虹是什么意思？')).toEqual(['lookup_word']);
+  expect(names('請查詞典，查一下飛機。')).toEqual(['lookup_word']);
+  expect(names('Is this spelling in the dictionary?')).toEqual(['lookup_word']);
+});
+it('keeps only requested write tools and respects settings', () => {
+  expect(names('Look up 香蕉 and add it to review.')).toEqual(['lookup_word', 'add_to_review']);
+  expect(names('Look up 今天 and create a note.')).toEqual(['lookup_word', 'make_note']);
+  expect(names("Look up 雨. Don't save anything.")).toEqual(['lookup_word']);
+  expect(names('查词典，不要收藏。')).toEqual(['lookup_word']);
+  expect(
+    dictionaryRequest(
+      'Look up 花 and save it',
+      toolDefinitions('app', ['add_to_review']),
+    )?.tools.map((t) => t.name),
+  ).toEqual(['lookup_word']);
+  expect(dictionaryRequest('Look up 花', toolDefinitions('app', ['lookup_word']))).toBeUndefined();
+});
+it.each([
+  'Open the dictionary for me',
+  '带我去字典',
+  '打開詞典',
+  'Look up 苹果 and start a quiz',
+  'How can I use the dictionary offline?',
+  'Where is the dictionary?',
+  'Show the meaning of 海 and explain its grammar',
+  '查一下词典，然后打开我的笔记',
+  'What is my next lesson?',
+])('leaves other requests on the full route: %s', (q) => {
+  expect(dictionaryRequest(q, app)).toBeUndefined();
+});
