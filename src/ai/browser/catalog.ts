@@ -19,7 +19,7 @@ export type ModelMedia = 'image' | 'audio';
 export interface BrowserModel {
   id: string;
   name: string;
-  /** Hugging Face repository, e.g. unsloth/Qwen3-0.6B-GGUF. */
+  /** Hugging Face repository, e.g. LiquidAI/LFM3-1.7B-GGUF. */
   repo: string;
   revision: string;
   files: ModelFile[];
@@ -29,15 +29,10 @@ export interface BrowserModel {
   /** What else it understands besides text. */
   media: ModelMedia[];
   /** Short reason to pick it, for the list in Settings → AI. */
-  strength: 'smallest' | 'best' | 'media';
+  strength: 'best' | 'media';
   /** Whether a template switch turns step-by-step thinking on and off. */
   thinkingSwitch: boolean;
 }
-
-const APACHE = {
-  name: 'Apache 2.0',
-  url: 'https://www.apache.org/licenses/LICENSE-2.0',
-};
 
 const LFM = {
   name: 'LFM Open License v1.0',
@@ -45,25 +40,6 @@ const LFM = {
 };
 
 export const BROWSER_MODELS: readonly BrowserModel[] = [
-  {
-    id: 'qwen3-0.6b-q4km',
-    name: 'Qwen3 0.6B',
-    repo: 'unsloth/Qwen3-0.6B-GGUF',
-    revision: '50968a4468ef4233ed78cd7c3de230dd1d61a56b',
-    files: [
-      {
-        role: 'model',
-        path: 'Qwen3-0.6B-Q4_K_M.gguf',
-        size: 396705472,
-        sha256: 'ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a',
-      },
-    ],
-    memoryMb: 900,
-    licence: APACHE,
-    media: [],
-    strength: 'smallest',
-    thinkingSwitch: true,
-  },
   {
     id: 'lfm3-1.7b-q4',
     name: 'LFM3 1.7B',

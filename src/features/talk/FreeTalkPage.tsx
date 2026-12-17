@@ -28,6 +28,7 @@ import { markedWord } from '../../engines/romanise/pinyin';
 import { isKnownCard } from '../../engines/srs/cards';
 import { RubyText } from '../words/RubyText';
 import { useDictionary, valueOf } from '../words/useContent';
+import { LiveMic } from './LiveMic';
 import { Mo } from './Mo';
 import { useMo } from './useMo';
 import { useLocale } from '../../i18n/context';
@@ -247,6 +248,7 @@ export default function FreeTalkPage(): JSX.Element {
   const mo = useMo();
   const locale = useLocale();
   const [auto, setAuto] = useState(true);
+  const [live, setLive] = useState(false);
   const [mic, setMic] = useState(false);
   const latest = useRef<HTMLOListElement>(null);
   const [recording, setRecording] = useState(false);
@@ -357,6 +359,7 @@ export default function FreeTalkPage(): JSX.Element {
       if (signal.aborted) return;
       const reply = parseFreeReply(result.content, dictionary, shown ? message : '');
       if (!reply.zh) {
+        setLive(false);
         setProblem('empty');
         return;
       }
@@ -371,6 +374,7 @@ export default function FreeTalkPage(): JSX.Element {
     } catch (error) {
       const kind: AiErrorKind = error instanceof AiError ? error.kind : 'server';
       if (!signal.aborted && kind !== 'aborted') {
+        setLive(false);
         setProblem(kind);
       }
     } finally {
@@ -385,10 +389,48 @@ export default function FreeTalkPage(): JSX.Element {
   }
 
   const stopVoice = mo.voice.stop;
+  function endLive() {
+    setLive(false);
+    setRecording(false);
+    stopVoice();
+    controller.current?.abort();
+  }
+  useEffect(() => {
+    if (!live) return;
+    const leave = () => {
+      if (document.hidden) {
+        setLive(false);
+        setRecording(false);
+        stopVoice();
+        controller.current?.abort();
+      }
+    };
+    document.addEventListener('visibilitychange', leave);
+    return () => {
+      document.removeEventListener('visibilitychange', leave);
+    };
+  }, [live, stopVoice]);
+
   useEffect(() => {
     if (recording) stopVoice();
   }, [recording, stopVoice]);
   const ready = aiReady(ai);
+  const liveButton = ready && ai.provider === 'browser' && !live && (
+    <button
+      type="button"
+      className="btn"
+      title={t.liveHelp}
+      disabled={busy || recording || !!text.trim()}
+      onClick={() => {
+        setMic(false);
+        setProblem(null);
+        setLive(true);
+        if (!turns.length) void say(OPENING, false);
+      }}
+    >
+      {t.live}
+    </button>
+  );
   return (
     <main className="page narrow free-talk-page">
       <div className="back-link row wrap" style={{ justifyContent: 'space-between' }}>
@@ -403,6 +445,7 @@ export default function FreeTalkPage(): JSX.Element {
               controller.current = null;
               setBusy(false);
               setRecording(false);
+              setLive(false);
               setMic(false);
               setText('');
               setTurns([]);
@@ -415,7 +458,7 @@ export default function FreeTalkPage(): JSX.Element {
         )}
       </div>
       <PageHeader title={t.title} lead={t.lead} />
-      <div className="panel mo-intro">
+      <div className="panel mo-intro" data-chat={!!turns.length}>
         <Mo track={mo.track} listening={recording} />
         <div className="stack tight">
           <strong>{mo.name}</strong>
@@ -471,6 +514,7 @@ export default function FreeTalkPage(): JSX.Element {
               </label>
             )}
           </div>
+          {turns.length > 0 && liveButton}
           {ready && !canSpeak && (
             <Link to="/me/offline">
               {locale === 'en'
@@ -500,18 +544,22 @@ export default function FreeTalkPage(): JSX.Element {
                 options={TOPICS.map((value) => ({ value, label: t.topics[value] }))}
                 onChange={setTopic}
               />
-              <button
-                type="button"
-                className="btn primary"
-                onClick={() => {
-                  if (busy) {
-                    mo.voice.stop();
-                    controller.current?.abort();
-                  } else void say(OPENING, false);
-                }}
-              >
-                {busy ? t.thinking + ' · ' + t.stop : t.start}
-              </button>
+              <div className="live-start">
+                <button
+                  type="button"
+                  className="btn primary"
+                  onClick={() => {
+                    if (busy) {
+                      mo.voice.stop();
+                      controller.current?.abort();
+                    } else void say(OPENING, false);
+                  }}
+                >
+                  {busy ? t.thinking + ' · ' + t.stop : t.start}
+                </button>
+                {liveButton}
+              </div>
+              {liveButton && <span className="small muted">{t.liveHelp}</span>}
             </div>
           ) : (
             <ol ref={latest} className="free-turns" aria-live="polite">
@@ -547,77 +595,89 @@ export default function FreeTalkPage(): JSX.Element {
               {problem === 'empty' ? t.empty : errors[problem]}
             </p>
           )}
-          {turns.length > 0 && (
-            <form
-              className="free-form"
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (recording || busy) return;
-                const message = text;
-                setText('');
-                void say(message, true);
-              }}
-            >
-              <label htmlFor={inputId} className="visually-hidden">
-                {t.placeholder}
-              </label>
-              <input
-                id={inputId}
-                className="input"
-                lang="zh-Hans"
-                placeholder={t.placeholder}
-                value={text}
-                maxLength={300}
-                onChange={(event) => {
-                  setText(event.target.value);
+          {turns.length > 0 &&
+            (live && ai.provider === 'browser' && !problem ? (
+              <LiveMic
+                turn={turns.length}
+                busy={busy}
+                speaking={mo.voice.speaking}
+                onListening={setRecording}
+                onEnd={endLive}
+                onText={(heard) => {
+                  if (useAi.getState().provider === 'browser') void say(heard, true);
                 }}
               />
-              {mic ? (
-                <Dictate
-                  disabled={busy}
-                  onRecording={setRecording}
-                  onText={(heard) => {
-                    setText((old) => (old + heard).slice(0, 300));
+            ) : (
+              <form
+                className="free-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (recording || busy) return;
+                  const message = text;
+                  setText('');
+                  void say(message, true);
+                }}
+              >
+                <label htmlFor={inputId} className="visually-hidden">
+                  {t.placeholder}
+                </label>
+                <input
+                  id={inputId}
+                  className="input"
+                  lang="zh-Hans"
+                  placeholder={t.placeholder}
+                  value={text}
+                  maxLength={300}
+                  onChange={(event) => {
+                    setText(event.target.value);
                   }}
                 />
-              ) : (
-                <button
-                  type="button"
-                  className="btn"
-                  disabled={busy}
-                  onClick={() => {
-                    setMic(true);
-                  }}
-                >
-                  {locale === 'en'
-                    ? 'Enable mic'
-                    : locale === 'zh-Hans'
-                      ? '启用麦克风'
-                      : '啟用麥克風'}
-                </button>
-              )}
-              {busy ? (
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => {
-                    mo.voice.stop();
-                    controller.current?.abort();
-                  }}
-                >
-                  {t.stop}
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  className="btn primary"
-                  disabled={recording || text.trim() === ''}
-                >
-                  {t.send}
-                </button>
-              )}
-            </form>
-          )}
+                {mic ? (
+                  <Dictate
+                    disabled={busy}
+                    onRecording={setRecording}
+                    onText={(heard) => {
+                      setText((old) => (old + heard).slice(0, 300));
+                    }}
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    className="btn"
+                    disabled={busy}
+                    onClick={() => {
+                      setMic(true);
+                    }}
+                  >
+                    {locale === 'en'
+                      ? 'Enable mic'
+                      : locale === 'zh-Hans'
+                        ? '启用麦克风'
+                        : '啟用麥克風'}
+                  </button>
+                )}
+                {busy ? (
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => {
+                      mo.voice.stop();
+                      controller.current?.abort();
+                    }}
+                  >
+                    {t.stop}
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    className="btn primary"
+                    disabled={recording || text.trim() === ''}
+                  >
+                    {t.send}
+                  </button>
+                )}
+              </form>
+            ))}
         </>
       )}
     </main>

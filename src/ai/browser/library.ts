@@ -125,6 +125,15 @@ export async function downloadModel(
   saveVerified(verified);
 }
 
+// Old installs may still have the retired 397 MB download in private storage.
+export async function clearRetiredDownload(store: ModelStore): Promise<void> {
+  const url =
+    'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf';
+  if (await store.open(url)) await store.remove({ url });
+  const ids = verifiedIds();
+  if (ids.delete('qwen3-0.6b-q4km')) saveVerified(ids);
+}
+
 export async function removeModel(model: BrowserModel, store: ModelStore): Promise<void> {
   await store.remove(modelSource(model));
   const verified = verifiedIds();

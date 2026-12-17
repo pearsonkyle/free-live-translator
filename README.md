@@ -61,7 +61,8 @@ or “download”. On a phone, open **Explore → For you**. On a computer, choo
 
 Meet the cat who teaches Star Cat Maths in [Chat with Mo](https://pearsonkyle.github.io/free-live-translator/talk/free).
 Choose **Hear Mo** for her recorded story voice. For conversation, set up a model in
-**Settings → AI**, choose a topic and tap **Start**. Type a message or choose
+**Settings → AI** and choose a topic. With a browser model, tap **Live chat** and speak Mandarin when you see **Listening**. Pause for a reply. **End live chat** closes the mic and keeps the transcript on screen.
+For manual turns, tap **Start**. Type a message or choose
 **Enable mic → Speak**, check the transcript and send it. Tap a word for its
 meaning, reveal the English translation or replay a reply. Mo also appears in
 **Translate** and reads examples in the AI helper.

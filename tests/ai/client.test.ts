@@ -239,6 +239,10 @@ describe('AI settings', () => {
   });
 
   it('checks each saved field and falls back to the defaults', () => {
+    expect(
+      parseAiConfig(JSON.stringify({ provider: 'browser', browserModel: 'qwen3-0.6b-q4km' }))
+        .browserModel,
+    ).toBe('');
     expect(parseAiConfig(null)).toEqual(DEFAULT_AI);
     expect(parseAiConfig('{bad')).toEqual(DEFAULT_AI);
     expect(
@@ -286,7 +290,8 @@ describe('AI settings', () => {
     expect(aiReady({ provider: 'server', baseUrl: ' ', browserModel: '' })).toBe(false);
     expect(aiReady({ provider: 'server', baseUrl: 'http://x', browserModel: '' })).toBe(true);
     expect(aiReady({ provider: 'browser', baseUrl: '', browserModel: 'qwen3-0.6b-q4km' })).toBe(
-      true,
+      false,
     );
+    expect(aiReady({ provider: 'browser', baseUrl: '', browserModel: 'lfm3-1.7b-q4' })).toBe(true);
   });
 });

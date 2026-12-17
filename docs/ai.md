@@ -65,7 +65,6 @@ On a busy desktop CPU, two cold offline tests of [LFM3 1.7B Q4_0](https://huggin
 
 | Model                | Download            | Memory while it runs | Notes                                           |
 | -------------------- | ------------------- | -------------------- | ----------------------------------------------- |
-| Qwen3 0.6B (Q4_K_M)  | 397 MB              | about 0.9 GB         | Smallest and fastest. Often gets tasks wrong.   |
 | **LFM3 1.7B** (Q4_0) | 1.05 GB             | about 1.7 GB         | **Recommended.** Best at tasks in our tests.    |
 | LFM3 Omni 2B (Q4_0)  | 1.05 GB plus 271 MB | about 2.1 GB         | Also takes pictures and sound. Weaker at tasks. |
 
@@ -81,10 +80,7 @@ How the download works:
 - **Stays on this device.** The files are stored in this site's storage and
   can be deleted in Settings → AI.
 
-The download and the model's licence come from its maker:
-
-- Qwen3 is Apache 2.0;
-- LFM3 uses the LFM Open License v1.0.
+Both browser models use the LFM Open License v1.0. Opening the browser model list clears the retired Qwen3 0.6B download. Choose a replacement to resume chatting.
 
 **Speed.** wllama uses the graphics chip (WebGPU) when the browser offers it,
 and otherwise the CPU. On the CPU, GitHub Pages allows **one thread**, because
@@ -99,7 +95,6 @@ answers only read your new message. On one CPU thread (measured natively with
 
 | Model               | Reading (tokens/s) | Writing (tokens/s) | Reading the first prompt      |
 | ------------------- | ------------------ | ------------------ | ----------------------------- |
-| Qwen3 0.6B          | 171                | 12.8               | about 10 s                    |
 | LFM3 1.7B           | 42                 | 8.7                | about 40 s                    |
 | Ternary Bonsai 2 2B | 15                 | 4.2                | about 2 minutes (not offered) |
 
@@ -349,7 +344,6 @@ cores, so a phone in the browser is several times slower):
 | Where                               | Model                               | Why                                                                                   |
 | ----------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------- |
 | In this browser                     | LFM3 1.7B                           | Best on every task set; 1 GB. Slow on one CPU thread (see Speed)                      |
-| In this browser, little memory      | Qwen3 0.6B                          | 400 MB and quick, but often picks the wrong tool                                      |
 | In this browser, pictures and sound | LFM3 Omni 2B                        | Reads signs and hears speech well; a little weaker at tools                           |
 | On a computer                       | LFM3 1.7B or Qwen3 4B Instruct 2507 | Both nearly perfect; the 4B needs 2.5 GB and is slower                                |
 | On a computer, smallest             | Ternary Bonsai 2 2B                 | 547 MB and good, but needs a recent llama.cpp with Q2_0, and is too slow in a browser |
@@ -380,7 +374,7 @@ have `navigate` or `make_playground`, which only make sense inside the app.
 
 ## Talking with Mo
 
-**Translate** works independently of the AI model. Mo listens while speech is detected and moves her mouth during playback. **Talk → Chat freely with Mo** is a turn-based Mandarin conversation. Browser mode starts with one of six prepared questions. A small set of whole messages such as 你教什么？ and 教我数数 get a prepared reply. These turns stay in the conversation history. Other messages go to the chosen model, which streams its Mandarin reply. Playback can begin as soon as the English section starts. A server configuration sends submitted messages to that server. The optional microphone transcribes locally and waits for the learner to press **Send**.
+**Translate** works independently of the AI model. Mo listens while speech is detected and moves her mouth during playback. **Talk → Chat freely with Mo** is a turn-based Mandarin conversation. Browser mode starts with one of six prepared questions. A small set of whole messages such as 你教什么？ and 教我数数 get a prepared reply. These turns stay in the conversation history. Other messages go to the chosen model, which streams its Mandarin reply. Playback can begin as soon as the English section starts. A server configuration sends submitted messages to that server. Manual dictation waits for **Send**. With a browser model, **Live chat** transcribes Mandarin locally and submits each turn after 1.2 seconds of silence or 15 seconds of recording. Mo waits until playback ends before reopening the mic. If the recogniser hears nothing, tap **Speak** to try again. **End live chat** or hiding the tab ends the session. For offline practice, save speech recognition and the Mandarin voice as well as the browser model. Generation speed depends on the device.
 
 **Hear Mo** plays a line from her fish shop story. There are also 18 bundled Mandarin takes rendered locally with Qwen3-TTS CustomVoice using Mo’s Serena voice. The browser matches the entire line in either script and plays the same take on replay. Missing recordings fall back to synthesis. For new Mandarin lines the app requests her existing cast speaker (66) when available. The default Mandarin voice uses her pace and pitch. Neither synthesizer reproduces the studio performance exactly. English and Cantonese use the available voices for those languages. Local audio drives the mouth every 50 ms. Device speech only exposes start and end events, so its timing is approximate. Reduced motion keeps Mo still.
 

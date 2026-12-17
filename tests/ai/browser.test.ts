@@ -43,7 +43,7 @@ function tinyModel(contents: string[]): { model: BrowserModel; bytes: Uint8Array
       memoryMb: 10,
       licence: { name: 'MIT', url: 'https://example.com' },
       media: [],
-      strength: 'smallest',
+      strength: 'best',
       thinkingSwitch: false,
     },
   };
@@ -163,6 +163,21 @@ describe('catalog', () => {
 });
 
 describe('model library', () => {
+  it('cleans up only the discontinued browser download when settings opens', async () => {
+    const store = fakeStore(new Map());
+    const retired =
+      'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf';
+    store.saved.set(retired, new Blob(['old']));
+    store.saved.set('other', new Blob(['other']));
+    setModelStore(store);
+    try {
+      await useModelDownloads.getState().refresh();
+      expect([...store.saved.keys()]).toEqual(['other']);
+      expect(store.downloads).toBe(0);
+    } finally {
+      setModelStore(null);
+    }
+  });
   it('requires a cached browser runtime before reporting offline readiness', async () => {
     const { model, bytes } = tinyModel(['weights']);
     const store = fakeStore(servedFiles(model, bytes));

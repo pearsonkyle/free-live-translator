@@ -73,6 +73,12 @@ export interface TalkMessages {
     send: string;
     stop: string;
     newChat: string;
+    live: string;
+    endLive: string;
+    listening: string;
+    transcribing: string;
+    replying: string;
+    liveHelp: string;
     showEnglish: string;
     hideEnglish: string;
     newWords: string;
@@ -151,11 +157,11 @@ const en: TalkMessages = {
   },
   free: {
     card: 'Chat freely with Mo',
-    cardDetail: 'An open conversation with your own model, kept to the words you know.',
+    cardDetail: 'Practise Mandarin by text or voice. Browser models support hands-free chat.',
     setup: 'To chat freely, connect a model first.',
     setupLink: 'Settings → AI',
     title: 'Chat freely',
-    lead: 'Talk with Mo in simple Mandarin. Type or use the mic, then check your message before sending.',
+    lead: 'Talk with Mo in simple Mandarin. Type a message, dictate it or start a live voice chat with a browser model.',
     topic: 'Topic',
     topics: {
       free: 'Anything',
@@ -170,6 +176,13 @@ const en: TalkMessages = {
     send: 'Send',
     stop: 'Stop',
     newChat: 'New conversation',
+    live: 'Live chat',
+    endLive: 'End live chat',
+    listening: 'Listening…',
+    transcribing: 'Transcribing…',
+    replying: 'Mo is speaking',
+    liveHelp:
+      'Speak Mandarin. After a pause, your words go to Mo on this device. The mic reopens after each reply.',
     showEnglish: 'Show English',
     hideEnglish: 'Hide English',
     newWords: 'New words',
@@ -260,6 +273,12 @@ const zhHans: TalkMessages = {
     send: '发送',
     stop: '停止',
     newChat: '新对话',
+    live: '语音聊天',
+    endLive: '结束语音聊天',
+    listening: '正在听…',
+    transcribing: '正在识别…',
+    replying: '小墨正在说话',
+    liveHelp: '请说普通话。停顿后，设备会自动把文字发给本机的小墨。小墨说完后，麦克风会再次开启。',
     showEnglish: '显示英文',
     hideEnglish: '隐藏英文',
     newWords: '生词',
@@ -350,6 +369,12 @@ const zhHant: TalkMessages = {
     send: '傳送',
     stop: '停止',
     newChat: '新對話',
+    live: '語音聊天',
+    endLive: '結束語音聊天',
+    listening: '正在聽…',
+    transcribing: '正在辨識…',
+    replying: '小墨正在說話',
+    liveHelp: '請說普通話。停頓後，裝置會自動把文字傳給本機的小墨。小墨說完後，麥克風會再次開啟。',
     showEnglish: '顯示英文',
     hideEnglish: '隱藏英文',
     newWords: '生詞',

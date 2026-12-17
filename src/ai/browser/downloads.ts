@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { AiError } from '../types';
 import { BROWSER_MODELS, type BrowserModel } from './catalog';
 import {
+  clearRetiredDownload,
   type DownloadProgress,
   downloadModel,
   type ModelState,
@@ -57,6 +58,7 @@ export const useModelDownloads = create<DownloadsStore>()((set, get) => ({
   errors: {},
   refresh: async () => {
     const store = await modelStore();
+    await clearRetiredDownload(store).catch(() => undefined);
     const states: Record<string, ModelState> = {};
     for (const model of BROWSER_MODELS) {
       states[model.id] = controllers.has(model.id)

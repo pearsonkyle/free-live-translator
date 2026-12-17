@@ -105,7 +105,7 @@ export function parseAiConfig(raw: string | null | undefined): AiConfig {
   if (typeof rememberKey === 'boolean') {
     out.rememberKey = rememberKey;
   }
-  if (typeof browserModel === 'string') {
+  if (typeof browserModel === 'string' && catalogModel(browserModel)) {
     out.browserModel = browserModel;
   }
   if (typeof thinking === 'boolean') {
@@ -207,7 +207,7 @@ export function aiConfigOf(store: AiConfig): AiConfig {
 export function aiReady(config: Pick<AiConfig, 'provider' | 'baseUrl' | 'browserModel'>): boolean {
   return config.provider === 'server'
     ? config.baseUrl.trim() !== ''
-    : config.provider === 'browser' && config.browserModel !== '';
+    : config.provider === 'browser' && catalogModel(config.browserModel) !== null;
 }
 
 /** Tools to leave out: those switched off, and the playground unless it is allowed. */

@@ -43,16 +43,17 @@
   z-index: 2;
 }
 .mo-intro .mo-live {
-  width: clamp(90px, 25vw, 160px);
+  width: min(44%, clamp(130px, 37vw, 268px));
 }
 .mo-intro > .stack {
-  flex: 1 1 130px;
+  flex: 1 1 110px;
+  min-width: 0;
 }
 .mo-intro button {
   min-height: 44px;
 }
 .assistant-head .mo-live {
-  width: 62px;
+  width: 90px;
 }
 .assistant-head h2 {
   font-size: 1rem;
@@ -92,7 +93,7 @@
 }
 
 .free-turns > li {
-  scroll-margin-block: 170px calc(var(--tabbar-h) + 150px);
+  scroll-margin-block: clamp(188px, 34vw, 258px) calc(var(--tabbar-h) + 150px);
 }
 .mo-intro label {
   min-height: 44px;
@@ -124,5 +125,50 @@
   }
   .shell:has(.assistant-launch) .translator .dock {
     padding-right: max(76px, calc((100% - 44rem) / 2));
+  }
+}
+
+.live-start,
+.live-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-start .btn {
+  flex: 1;
+}
+.live-controls > .stack {
+  flex: 1 1 110px;
+  min-width: 0;
+}
+.live-controls {
+  max-height: 42dvh;
+  overflow-y: auto;
+}
+.mo-intro[data-chat='false'] {
+  position: static;
+}
+@media (max-width: 620px) {
+  .mo-intro .mo-live {
+    width: min(47%, 184px);
+  }
+  .mo-intro {
+    padding: 10px;
+    gap: 8px;
+  }
+  .free-talk-page .mo-intro .stack {
+    gap: 4px;
+  }
+  .mo-intro label {
+    font-size: 0.9rem;
+  }
+  .free-talk-page {
+    padding-bottom: 64px;
+  }
+}
+@media (max-height: 560px) {
+  .mo-intro .mo-live {
+    width: 110px;
   }
 }
