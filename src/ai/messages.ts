@@ -37,6 +37,8 @@ export interface AiMessages {
   server: string;
   other: string;
   address: string;
+  pilots: string;
+  pilotHelp: string;
   addressDetail: string;
   apiKey: string;
   rememberKey: string;
@@ -112,6 +114,9 @@ const en: AiMessages = {
   server: 'Server',
   other: 'Other',
   address: 'Address',
+  pilots: 'Try Mo’s experimental models',
+  pilotHelp:
+    'Open the setup guide for your model. Run it on this computer, then test the connection below. The optional draft model may slow replies.',
   addressDetail: 'For example http://localhost:1234/v1 or https://my-pc.example.ts.net/v1',
   apiKey: 'API key, if the server needs one',
   rememberKey: 'Remember the key on this device',
@@ -249,6 +254,9 @@ const zhHans: AiMessages = {
   server: '服务器',
   other: '其他',
   address: '地址',
+  pilots: '试用小墨的实验模型',
+  pilotHelp:
+    '打开模型的设置指南，在这台电脑上运行模型，然后在下方测试连接。可选的草稿模型可能会让回复变慢。',
   addressDetail: '例如 http://localhost:1234/v1 或 https://my-pc.example.ts.net/v1',
   apiKey: 'API 密钥（如服务器需要）',
   rememberKey: '在本设备上记住密钥',
@@ -376,6 +384,9 @@ const zhHant: AiMessages = {
   server: '伺服器',
   other: '其他',
   address: '地址',
+  pilots: '試用小墨的實驗模型',
+  pilotHelp:
+    '開啟模型的設定指南，在這台電腦上執行模型，然後在下方測試連線。選用草稿模型可能會讓回覆變慢。',
   addressDetail: '例如 http://localhost:1234/v1 或 https://my-pc.example.ts.net/v1',
   apiKey: 'API 金鑰（如伺服器需要）',
   rememberKey: '在本裝置上記住金鑰',

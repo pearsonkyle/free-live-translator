@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type JSX } from 'react';
+import { BROWSER_MODELS } from '../../ai/browser/catalog';
 import { blockedAsMixedContent, listModels, normaliseBaseUrl } from '../../ai/client';
 import { SERVER_PRESETS, useAi } from '../../ai/config';
 import { useAiMessages } from '../../ai/messages';
@@ -113,6 +114,25 @@ export function ServerSetup(): JSX.Element {
           }}
         />
       </div>
+      {preset === 'llamacpp' && (
+        <details className="ai-help">
+          <summary>{t.pilots}</summary>
+          <p className="small muted">{t.pilotHelp}</p>
+          <div className="row wrap">
+            {BROWSER_MODELS.map(({ id, repo, name }) => (
+              <a
+                key={id}
+                className="btn"
+                href={`https://huggingface.co/${repo}/blob/mo-sft-pilot/README.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {name} ↗
+              </a>
+            ))}
+          </div>
+        </details>
+      )}
       <div className="field">
         <label className="field-label" htmlFor={addressId}>
           {t.address}
