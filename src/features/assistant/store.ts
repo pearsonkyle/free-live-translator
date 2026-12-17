@@ -1,5 +1,5 @@
 import { navigationRequest } from './navigationRequest';
-import { practicePrompt } from './practicePrompt';
+import { cantonesePractice, practicePrompt, practiceTurns } from './practicePrompt';
 import { translationRequest } from '../../ai/translationRequest';
 import { create } from 'zustand';
 import { aiConfigOf, toolsOff, useAi } from '../../ai/config';
@@ -34,6 +34,7 @@ export type AssistantItem =
       fallback: boolean;
       /** The question came with a picture or clip, which the model read itself. */
       aboutMedia?: boolean;
+      mandarinPractice?: boolean;
       check: ReplyCheck | null;
       seconds: number;
     }
@@ -149,7 +150,11 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
       const practice =
         attachments.length || translation
           ? undefined
-          : practicePrompt(question, { locale: deps.locale, track, script, place: 'app' });
+          : practicePrompt(
+              question,
+              { locale: deps.locale, track, script, place: 'app' },
+              get().history,
+            );
       const lookup =
         !practice &&
         !translation &&
@@ -193,20 +198,20 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
           systemPrompt({ locale: deps.locale, track, script, place: 'app' }),
         history: translation
           ? [{ role: 'user', content: translation.source }]
-          : [
-              ...get().history,
-              {
-                role: 'user',
-                content: practice
-                  ? question
-                  : withState(
-                      question,
-                      state,
-                      attachments.map((attachment) => attachment.kind),
-                    ),
-                ...media,
-              },
-            ],
+          : practice
+            ? practiceTurns(question, get().history)
+            : [
+                ...get().history,
+                {
+                  role: 'user',
+                  content: withState(
+                    question,
+                    state,
+                    attachments.map((attachment) => attachment.kind),
+                  ),
+                  ...media,
+                },
+              ],
         tools: translation || practice ? [] : toolDefinitions('app', toolsOff(config)),
         ...(translation || practice ? { temperature: 0 } : {}),
         ctx,
@@ -251,6 +256,9 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
             id: nextId(),
             kind: 'reply',
             text: result.reply,
+            ...(practice && !result.fallback && !cantonesePractice(question, track)
+              ? { mandarinPractice: true }
+              : {}),
             label: provider.label,
             fallback: result.fallback,
             ...(attachments.length > 0 ? { aboutMedia: true } : {}),

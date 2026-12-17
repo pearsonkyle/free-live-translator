@@ -1,3 +1,5 @@
+import { ReadingLine } from '../translator/ReadingLine';
+import { practiceReading } from './practicePrompt';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useId, useMemo, useRef, useState, type JSX } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
@@ -171,10 +173,15 @@ function ReplyItem({
 }): JSX.Element {
   const t = useAssistantMessages();
   const dictionary = valueOf(useDictionary());
+  const toneColours = useSettings((s) => s.toneColours);
+  const reading = item.mandarinPractice && dictionary ? practiceReading(item.text, dictionary) : [];
   const check = item.check;
   return (
     <div className="assistant-reply">
       <ReplyText text={item.text} dictionary={dictionary} />
+      {reading.length > 0 && (
+        <ReadingLine words={reading} kind="pinyin" toneColours={toneColours} label="Pinyin" />
+      )}
       <ReplyVoice text={item.text} mo={mo} />
       {check && checkFound(check) && (
         <div className="assistant-check" role="note">

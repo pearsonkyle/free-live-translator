@@ -1,4 +1,8 @@
-import { practicePrompt } from '../../src/features/assistant/practicePrompt';
+import {
+  practicePrompt,
+  practiceTurns,
+  practiceReading,
+} from '../../src/features/assistant/practicePrompt';
 import { writeFile } from 'node:fs/promises';
 import { it, expect } from 'vitest';
 import { ServerProvider } from '../../src/ai/client';
@@ -22,7 +26,7 @@ const pairs = [
   [
     'mandarin',
     'Explain the difference between 买 and 卖 in English.',
-    /buy/i,
+    /^(?=.*buy)(?=.*sell)/i,
     'Which of those means sell? Give that character and its pinyin.',
     /卖.{0,30}(?:mài|mai4)/iu,
   ],
@@ -36,9 +40,33 @@ const pairs = [
   [
     'mandarin',
     'Translate into English: 我没有买明天的票。',
-    /(?:did not|didn.t|haven.t|have not).*?(?:buy|bought).*?(?:tomorrow|ticket)/iu,
+    /^(?=.*ticket)(?=.*tomorrow).*(?:did not|didn.t|haven.t|have not).*?(?:buy|bought).*?(?:tomorrow|ticket)/iu,
     'Now say the opposite in Chinese, keeping the same day.',
-    /我.{0,4}买.{0,3}明天.{0,2}票/u,
+    /^(?!.*[没不]).*我.{0,4}买.{0,3}明天.{0,2}票/u,
+  ],
+] as const;
+// Separate prompts to check transfer after changing the practice instructions.
+const transfer = [
+  [
+    'mandarin',
+    'My cousin is called 阿明. Ask me in Mandarin how old he is.',
+    /(?:几岁|多大|年纪).{0,5}[？?]/u,
+    'He is twelve years old. Say it in Chinese with his name.',
+    /阿明.{0,6}(?:十二|12)岁/u,
+  ],
+  [
+    'mandarin',
+    'Translate into English: 她昨天喝了茶。',
+    /^(?=.*yesterday)(?=.*she.*(?:drank|had).*tea)/iu,
+    'Now say the opposite in Mandarin, keeping the time.',
+    /^(?=.*昨天)(?=.*她.*没(?:有)?喝.*茶)/u,
+  ],
+  [
+    'mandarin',
+    'Translate into English: 我上周没去北京。',
+    /^(?=.*last week)(?=.*\bI.*(?:did not|didn.t).*go.*Beijing)/iu,
+    'Now say the opposite in Chinese, keeping the time.',
+    /^(?!.*[没不])(?=.*(?:上周|上个星期|上星期))(?=.*我.*去了?北京)/u,
   ],
 ] as const;
 const url = process.env['WEBSITE_BASELINE_URL'];
@@ -54,7 +82,7 @@ it.skipIf(!url)(
     });
     const rows = [];
     const dictionary = await fileContentStore('public/content').dictionary();
-    for (const [track, first, a, second, b] of pairs) {
+    for (const [track, first, a, second, b] of [...pairs, ...transfer]) {
       const database = new LearnDatabase('mo-tutor-' + String(Math.random()));
       try {
         const script = track === 'mandarin' ? 'simplified' : 'traditional';
@@ -75,7 +103,7 @@ it.skipIf(!url)(
           const translation = translationRequest(question);
           const practice = translation
             ? undefined
-            : practicePrompt(question, { locale: 'en', track, script, place: 'app' });
+            : practicePrompt(question, { locale: 'en', track, script, place: 'app' }, history);
           const started = performance.now();
           const turn = await runTurn({
             provider,
@@ -87,30 +115,32 @@ it.skipIf(!url)(
               systemPrompt({ place: 'app', locale: 'en', track, script }),
             history: translation
               ? [{ role: 'user', content: translation.source }]
-              : [
-                  ...history,
-                  {
-                    role: 'user',
-                    content: practice ? question : withState(question, '- Page: /learn'),
-                  },
-                ],
+              : practice
+                ? practiceTurns(question, history)
+                : [...history, { role: 'user', content: withState(question, '- Page: /learn') }],
             tools: translation || practice ? [] : toolDefinitions('app', ['make_playground']),
             context: 8192,
           });
           history.push({ role: 'user', content: question }, ...turn.added);
           const text = turn.reply.normalize('NFC').replace(/[*_\n]/g, ' ');
-          const pass =
-            pattern.test(text) &&
-            (!question.includes('difference') || /sell/i.test(text)) &&
-            (!question.startsWith('Translate') ||
-              (/ticket/i.test(text) && /tomorrow/i.test(text))) &&
-            (!question.startsWith('Now say') || !/[没不]/u.test(text)) &&
-            !turn.fallback &&
-            turn.rounds < 5;
+          const pass = pattern.test(text) && !turn.fallback && turn.rounds < 5;
           rows.push({
             question,
             answer: turn.reply,
             pass,
+            ...(practice && track === 'mandarin'
+              ? {
+                  dictionaryReading: practiceReading(turn.reply, dictionary).length > 0,
+                  toneMarkedLine: turn.reply
+                    .trim()
+                    .split(/\r?\n/)
+                    .slice(1)
+                    .some((line) =>
+                      /[aeiouü][\u0300\u0301\u0304\u030c]/iu.test(line.normalize('NFD')),
+                    ),
+                  repeatedPunctuation: /[？?！!]{2}/u.test(text),
+                }
+              : {}),
             rounds: turn.rounds,
             ms: Math.round(performance.now() - started),
           });
@@ -119,11 +149,17 @@ it.skipIf(!url)(
         await database.delete();
       }
     }
-    expect(rows).toHaveLength(8);
-    await writeFile(
-      out + '/tutor.json',
-      JSON.stringify({ passed: rows.filter((r) => r.pass).length, rows }, null, 2),
-    );
+    const boundary = pairs.length * 2;
+    expect(rows).toHaveLength(boundary + transfer.length * 2);
+    for (const [name, group] of [
+      ['tutor', rows.slice(0, boundary)],
+      ['tutor-transfer', rows.slice(boundary)],
+    ] as const) {
+      await writeFile(
+        out + '/' + name + '.json',
+        JSON.stringify({ passed: group.filter((r) => r.pass).length, rows: group }, null, 2),
+      );
+    }
   },
   900000,
 );

@@ -1,4 +1,4 @@
-import { practicePrompt } from '../../src/features/assistant/practicePrompt';
+import { practicePrompt, practiceTurns } from '../../src/features/assistant/practicePrompt';
 import { describe, it, expect } from 'vitest';
 import { translationRequest } from '../../src/ai/translationRequest';
 
@@ -41,5 +41,34 @@ describe('spoken practice', () => {
     ).toBeUndefined();
     expect(practicePrompt('What is next?', cfg)).toBeUndefined();
     expect(practicePrompt('用中文问我今天的天气。', cfg)).toContain('question in Chinese');
+  });
+  it('asks for age without supplying it and respects the writing system', () => {
+    const prompt = 'Ask me in Mandarin how old I am.';
+    expect(practicePrompt(prompt, cfg)).toContain('几岁');
+    expect(practicePrompt(prompt, { ...cfg, script: 'traditional' })).toContain('幾歲');
+    expect(practicePrompt('Ask me in Mandarin where I live.', cfg)).not.toContain('几岁');
+  });
+  it('uses the last reply for changes in polarity without copying chat text into instructions', () => {
+    const prompt = 'Say the opposite in Mandarin.';
+    const negative = { role: 'assistant', content: "They didn't arrive at noon." } as const;
+    const answer = practicePrompt(prompt, cfg, [negative]);
+    expect(answer).toContain('affirmative version');
+    expect(answer).not.toContain('noon');
+    expect(
+      practicePrompt(prompt, cfg, [negative, { role: 'assistant', content: 'I arrived.' }]),
+    ).not.toContain('affirmative version');
+    expect(practicePrompt('Say it in Mandarin with her name.', cfg)).toContain('actual name');
+  });
+  it('keeps the source and translation for a polarity drill', () => {
+    const history = [
+      { role: 'user', content: 'Translate into English: 我不会游泳。' },
+      { role: 'assistant', content: 'I cannot swim.' },
+    ] as const;
+    const q = 'Say the opposite in Mandarin.';
+    const turns = practiceTurns(q, history);
+    expect(turns.slice(0, -1)).toEqual(history);
+    expect(turns.at(-1)?.content).toContain('肯定句');
+    expect(practiceTurns('Say that in Mandarin.', history).slice(0, -1)).toEqual(history);
+    expect(practiceTurns(q, [history[1]])).toHaveLength(2);
   });
 });
