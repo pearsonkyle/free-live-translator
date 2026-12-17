@@ -270,6 +270,15 @@ describe('model library', () => {
     expect(await modelState(model, store)).toBe('missing');
   });
 
+  it('allows a stopped first file to be removed before any file completes', async () => {
+    const { model } = tinyModel(['decoder', 'projector']);
+    const store = fakeStore(new Map());
+    store.saved.set(modelSource(model).url, new Blob(['dec']));
+    expect(await modelState(model, store)).toBe('partial');
+    await removeModel(model, store);
+    expect(await modelState(model, store)).toBe('missing');
+  });
+
   it('calls a model with a missing file unfinished', async () => {
     const { model, bytes } = tinyModel(['weights', 'projector']);
     const store = fakeStore(servedFiles(model, bytes));

@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useEffect, useState, type JSX } from 'react';
 import {
   BROWSER_MODELS,
@@ -25,18 +26,22 @@ function deviceMemory(): number | null {
 }
 
 function useDevice(): DeviceInfo {
+  const states = useModelDownloads((store) => store.states);
   const [freeBytes, setFreeBytes] = useState<number | null>(null);
   useEffect(() => {
     let live = true;
-    void storageUse(navigator.storage).then((use) => {
-      if (live && use) {
-        setFreeBytes(Math.max(0, use.quota - use.used));
-      }
-    });
+    function measure() {
+      void storageUse(navigator.storage).then((use) => {
+        if (live) setFreeBytes(use ? Math.max(0, use.quota - use.used) : null);
+      });
+    }
+    measure();
+    window.addEventListener('focus', measure);
     return () => {
       live = false;
+      window.removeEventListener('focus', measure);
     };
-  }, []);
+  }, [states]);
   return { memoryGb: deviceMemory(), webgpu: 'gpu' in navigator, freeBytes };
 }
 
@@ -221,6 +226,9 @@ export function BrowserSetup(): JSX.Element {
             {t.storage(device.freeBytes === null ? null : formatBytes(device.freeBytes, locale))}
           </li>
         </ul>
+        <Link className="tap-link" to="/me/offline">
+          {t.manageStorage}
+        </Link>
       </Section>
       <section className="stack" aria-label={t.models}>
         <h2 className="section-title">{t.models}</h2>

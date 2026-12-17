@@ -57,6 +57,7 @@ export interface AiMessages {
   device: string;
   webgpu: (yes: boolean) => string;
   memory: (gb: number | null) => string;
+  manageStorage: string;
   storage: (free: string | null) => string;
   models: string;
   strengths: Record<BrowserModel['strength'], string>;
@@ -159,7 +160,11 @@ const en: AiMessages = {
       ? 'Graphics acceleration (WebGPU): yes'
       : 'Graphics acceleration: no, so replies are slower',
   memory: (gb) => (gb === null ? 'Memory: not reported' : `Memory: at least ${String(gb)} GB`),
-  storage: (free) => (free === null ? 'Free storage: not reported' : `Free storage: ${free}`),
+  manageStorage: 'Manage offline downloads',
+  storage: (free) =>
+    free === null
+      ? 'Browser storage estimate unavailable'
+      : `Estimated space available to this site: ${free}`,
   models: 'Models',
   strengths: {
     desktop:
@@ -184,7 +189,7 @@ const en: AiMessages = {
   checking: (share) => `Checking the files · ${share}`,
   tooBig: {
     memory: 'This device may not have enough memory for this model.',
-    storage: 'There is not enough free storage for this model.',
+    storage: 'Space may be tight. Resume a partial download or delete unused downloads below.',
   },
   downloadAnyway: 'Download anyway',
   context: 'Conversation memory',
@@ -288,7 +293,8 @@ const zhHans: AiMessages = {
   device: '本设备',
   webgpu: (yes) => (yes ? '图形加速（WebGPU）：有' : '图形加速：无，回复会慢一些'),
   memory: (gb) => (gb === null ? '内存：未提供' : `内存：至少 ${String(gb)} GB`),
-  storage: (free) => (free === null ? '可用空间：未提供' : `可用空间：${free}`),
+  manageStorage: '管理离线下载',
+  storage: (free) => (free === null ? '无法估算浏览器存储空间' : `本站预计可用空间：${free}`),
   models: '模型',
   strengths: {
     desktop: '实验版 · 建议在电脑上使用。擅长选择工具，普通话转写常有错误。',
@@ -312,7 +318,7 @@ const zhHans: AiMessages = {
   checking: (share) => `正在检查文件 · ${share}`,
   tooBig: {
     memory: '本设备的内存可能不够运行这个模型。',
-    storage: '可用空间不够存放这个模型。',
+    storage: '空间可能不足。请续传或删除不用的下载。',
   },
   downloadAnyway: '仍然下载',
   context: '对话记忆',
@@ -414,7 +420,8 @@ const zhHant: AiMessages = {
   device: '本裝置',
   webgpu: (yes) => (yes ? '圖形加速（WebGPU）：有' : '圖形加速：無，回覆會慢一些'),
   memory: (gb) => (gb === null ? '記憶體：未提供' : `記憶體：至少 ${String(gb)} GB`),
-  storage: (free) => (free === null ? '可用空間：未提供' : `可用空間：${free}`),
+  manageStorage: '管理離線下載',
+  storage: (free) => (free === null ? '無法估算瀏覽器儲存空間' : `本站預計可用空間：${free}`),
   models: '模型',
   strengths: {
     desktop: '實驗版 · 建議在電腦上使用。擅長選擇工具，普通話轉寫常有錯誤。',
@@ -438,7 +445,7 @@ const zhHant: AiMessages = {
   checking: (share) => `正在檢查檔案 · ${share}`,
   tooBig: {
     memory: '本裝置的記憶體可能不夠運行這個模型。',
-    storage: '可用空間不夠存放這個模型。',
+    storage: '空間可能不足。請續傳或刪除不用的下載。',
   },
   downloadAnyway: '仍然下載',
   context: '對話記憶',

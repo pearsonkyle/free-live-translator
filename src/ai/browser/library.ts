@@ -56,13 +56,15 @@ function saveVerified(ids: Set<string>): void {
 /** Whether every file of the model is saved, and whether it was checked. */
 export async function modelState(model: BrowserModel, store: ModelStore): Promise<ModelState> {
   let found = 0;
+  let hasData = false;
   for (const file of model.files) {
     const blob = await store.open(fileUrl(model, file));
+    if (blob && blob.size > 0) hasData = true;
     if (blob && blob.size === file.size) {
       found += 1;
     }
   }
-  if (found === 0) {
+  if (!hasData) {
     return 'missing';
   }
   if (found !== model.files.length || !verifiedIds().has(model.id)) return 'partial';
