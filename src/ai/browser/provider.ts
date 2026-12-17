@@ -38,6 +38,7 @@ export class BrowserProvider implements ChatProvider {
     const params: Record<string, unknown> = {
       messages: toWire(request.messages, 'wllama'),
       temperature: request.temperature ?? 0.4,
+      stream_options: { include_usage: true },
       ...(request.maxTokens ? { max_tokens: request.maxTokens } : {}),
       ...(tools.length > 0 ? { tools: toolsWire(tools), tool_choice: 'auto' } : {}),
       ...(model.thinkingSwitch ? { chat_template_kwargs: { enable_thinking: thinking } } : {}),

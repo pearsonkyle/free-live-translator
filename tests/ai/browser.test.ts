@@ -348,6 +348,7 @@ describe('BrowserProvider', () => {
       {
         choices: [{ delta: { content: '<tool_call><function=next_step></function></tool_call>' } }],
       },
+      { choices: [], usage: { prompt_tokens: 460, completion_tokens: 14 } },
     ]);
     const model = BROWSER_MODELS[0] as BrowserModel;
     const provider = new BrowserProvider({ model, context: 4096, thinking: false, engine });
@@ -357,9 +358,11 @@ describe('BrowserProvider', () => {
       tools: [{ name: 'next_step', description: 'd', parameters: { type: 'object' } }],
     });
     expect(result.toolCalls[0]?.name).toBe('next_step');
+    expect(result.usage).toEqual({ prompt: 460, completion: 14 });
     expect(engine.loads).toBe(1);
     expect(engine.params[0]).toMatchObject({
       tool_choice: 'auto',
+      stream_options: { include_usage: true },
       chat_template_kwargs: { enable_thinking: false },
       messages: [{ role: 'user', content: 'what next?' }],
     });
