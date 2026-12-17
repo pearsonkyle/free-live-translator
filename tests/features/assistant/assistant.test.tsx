@@ -91,6 +91,16 @@ async function ask(text: string): Promise<HTMLElement> {
 }
 
 describe('the helper', () => {
+  it('uses the local dictionary for explicit word meanings and leaves ambiguous questions to the model', async () => {
+    useAi.getState().update({ provider: 'browser', browserModel: 'lfm3-1.7b-q4' });
+    renderApp('/learn');
+    const panel = await ask('Translate 你好 into English. One word only.');
+    expect(await within(panel).findByText('hello')).toBeInTheDocument();
+    expect(script.requests).toHaveLength(0);
+    await ask('What does 行 mean?');
+    expect(script.requests).toHaveLength(1);
+  });
+
   it('is hidden until a model is set up', async () => {
     useAi.getState().update({ provider: 'off' });
     renderApp('/learn');

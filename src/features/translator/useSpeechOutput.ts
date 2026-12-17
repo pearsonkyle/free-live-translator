@@ -251,6 +251,8 @@ export function useSpeechOutput(
       setReading({ key, phase: 'playing' });
       try {
         await deps.player.play(samples, sampleRate);
+      } catch (error) {
+        setError(errorText(error));
       } finally {
         playingRef.current = false;
         activeUntilRef.current = Date.now() + OUTPUT_TAIL_MS;

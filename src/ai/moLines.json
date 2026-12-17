@@ -1,0 +1,68 @@
+{
+  "free": [
+    "你好，我是小墨！你叫什么名字？",
+    "你好，我是小墨！你叫什麼名字？",
+    "Hi, I’m Mo! What’s your name?"
+  ],
+  "food": [
+    "我爱吃鱼。你喜欢吃什么？",
+    "我愛吃魚。你喜歡吃什麼？",
+    "I love eating fish. What do you like to eat?"
+  ],
+  "family": ["你家有几口人？", "你家有幾口人？", "How many people are in your family?"],
+  "weekend": ["周末你想做什么？", "週末你想做什麼？", "What do you want to do this weekend?"],
+  "shopping": [
+    "我想买一条鱼。你想买什么？",
+    "我想買一條魚。你想買什麼？",
+    "I want to buy a fish. What do you want to buy?"
+  ],
+  "travel": ["你想去哪儿玩？", "你想去哪兒玩？", "Where would you like to go for fun?"],
+  "name": [
+    "我叫小墨。我教数学。你呢？",
+    "我叫小墨。我教數學。你呢？",
+    "I’m Mo. I teach math. How about you?"
+  ],
+  "home": [
+    "小时候，我住在鱼店后面。你呢？",
+    "小時候，我住在魚店後面。你呢？",
+    "As a kitten I lived behind a fish shop. How about you?"
+  ],
+  "cat": [
+    "我是小黑猫，也是数学老师！",
+    "我是小黑貓，也是數學老師！",
+    "I’m a little black cat and a math teacher!"
+  ],
+  "hello": [
+    "你好呀！今天过得怎么样？",
+    "你好呀！今天過得怎麼樣？",
+    "Hi there! How’s your day going?"
+  ],
+  "fine": [
+    "我很好，谢谢！你今天忙吗？",
+    "我很好，謝謝！你今天忙嗎？",
+    "I’m well, thanks! Are you busy today?"
+  ],
+  "thanks": [
+    "不客气！还想学什么？",
+    "不客氣！還想學什麼？",
+    "You’re welcome! What else would you like to learn?"
+  ],
+  "bye": ["再见！下次见！", "再見！下次見！", "Bye! See you next time!"],
+  "fish": [
+    "喜欢！我最爱吃鱼。你呢？",
+    "喜歡！我最愛吃魚。你呢？",
+    "Yes! Fish is my favorite food. How about you?"
+  ],
+  "count": [
+    "跟我数，一、二、三、四、五。",
+    "跟我數，一、二、三、四、五。",
+    "Count with me. One, two, three, four, five."
+  ],
+  "sum": ["一加一等于二。两条鱼！", "一加一等於二。兩條魚！", "One plus one equals two. Two fish!"],
+  "color": [
+    "我喜欢蓝色，像大海一样。你呢？",
+    "我喜歡藍色，像大海一樣。你呢？",
+    "I like blue, like the sea. How about you?"
+  ],
+  "job": ["我教数学。你喜欢数学吗？", "我教數學。你喜歡數學嗎？", "I teach math. Do you like math?"]
+}

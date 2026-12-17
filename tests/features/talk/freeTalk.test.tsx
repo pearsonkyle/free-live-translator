@@ -1,9 +1,13 @@
+import { existsSync } from 'node:fs';
+import takes from '../../../src/ai/moLines.json';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAi } from '../../../src/ai/config';
 import {
   moGreeting,
+  moRecording,
+  moResponse,
   TOPICS,
   freeTalkPrompt,
   newWords,
@@ -76,6 +80,24 @@ describe('free chat replies', () => {
       expect(parseFreeReply('你好！\nFIX: ' + fix, dictionary, '我喝茶').fix).toBe('');
     }
   });
+  it('keeps translation labels out of the speech in both scripts', () => {
+    for (const label of ['English translation:', '英文：', '英語：', 'Translation:']) {
+      expect(parseFreeReply('你好！\n' + label + ' Hello!', null)).toEqual({
+        zh: '你好！',
+        en: 'Hello!',
+        fix: '',
+      });
+    }
+  });
+  it('ships every prepared reply with matching audio in both scripts', () => {
+    for (const [key, [simple, traditional, en]] of Object.entries(takes)) {
+      const file = 'scenes/audio/chat-mo-' + key + '.mp3';
+      expect(simple && traditional && en).toBeTruthy();
+      expect(moRecording(simple ?? '')).toContain(file);
+      expect(moRecording(traditional ?? '')).toContain(file);
+      expect(existsSync('public/' + file)).toBe(true);
+    }
+  });
   it('drops a correction with Chinese that is not in the dictionary', () => {
     expect(parseFreeReply('你好！\nFIX: 我呵茶。', dictionary).fix).toBe('');
   });
@@ -111,6 +133,38 @@ afterEach(() => {
 });
 
 describe('Chat freely', () => {
+  it('keeps browser greetings and exact questions local and passes that exchange to follow-up inference', async () => {
+    useAi.getState().update({ provider: 'browser', browserModel: 'lfm3-1.7b-q4' });
+    const user = userEvent.setup();
+    renderApp('/talk/free');
+    await user.click(await screen.findByRole('button', { name: 'Start' }));
+    const input = await screen.findByPlaceholderText(/Write in Chinese/);
+    await user.type(input, '小墨，你喜欢吃鱼吗？');
+    await user.click(screen.getByRole('button', { name: 'Send' }));
+    expect(script.requests).toHaveLength(0);
+    expect(screen.getAllByRole('button', { name: /Replies from Mo/ })).toHaveLength(2);
+    await user.type(input, '你喜欢吃鱼吗？为什么？');
+    await user.click(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() => {
+      expect(script.requests).toHaveLength(1);
+    });
+    expect(script.requests[0]?.messages.at(-2)?.content).toContain('我最爱吃鱼');
+  });
+  it('reuses the same offline takes in either script without intercepting compound messages', () => {
+    const line = moResponse('小墨，你喜歡吃魚嗎？', 'traditional');
+    expect(line?.zh).toContain('魚');
+    expect(moRecording(line?.zh ?? '')).toMatch(/chat-mo-fish.mp3$/);
+    expect(moResponse('你好，我想学数学', 'simplified')).toBeNull();
+    for (const topic of TOPICS) {
+      expect(moRecording(moGreeting(topic, 'simplified').zh)).toContain(
+        'chat-mo-' + topic + '.mp3',
+      );
+      expect(moRecording(moGreeting(topic, 'traditional').zh)).toContain(
+        'chat-mo-' + topic + '.mp3',
+      );
+    }
+  });
+
   it('asks for a model first', async () => {
     useAi.getState().update({ provider: 'off' });
     renderApp('/talk/free');

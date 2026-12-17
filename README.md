@@ -69,8 +69,9 @@ meaning, reveal the English translation or replay a reply. Mo also appears in
 [See Mo on desktop](docs/images/mo-desktop.png) · [See Mo on mobile](docs/images/mo-phone.png)
 
 For offline chat, download the browser model, speech recognition and Mandarin
-voice before going offline. The browser begins with a prepared greeting.
-Generated replies can take time and may contain mistakes. [Voice and model details](docs/ai.md#talking-with-mo).
+voice before going offline. Try **你教什么？** (What do you teach?) or **教我数数** (Teach me to count).
+Mo has 18 recorded Mandarin lines for topic openings and common replies.
+Open-ended answers appear as the model writes them and may contain mistakes. [Voice and model details](docs/ai.md#talking-with-mo).
 
 ## Practise a sound
 

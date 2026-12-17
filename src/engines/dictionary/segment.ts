@@ -79,6 +79,8 @@ function contextualEntry(text: string, word: string, offset: number, dictionary:
         return dictionary.lookup(word).find((e) => e.pinyin === 'guo5') ?? usual;
       break;
     case '得':
+      if (/[过過]/u.test(before) && text.startsWith('怎', offset + 1))
+        return dictionary.lookup(word).find((e) => e.pinyin === 'de5') ?? usual;
       if (/[打跑跳练練说說画畫做睡教吃儿兒]/u.test(before) && /[很好快不越最非更]/u.test(after))
         return dictionary.lookup(word).find((e) => e.pinyin === 'de5') ?? usual;
       break;

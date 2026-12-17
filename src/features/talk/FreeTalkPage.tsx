@@ -6,6 +6,8 @@ import { fitHistory } from '../../ai/conversation';
 import {
   freeTalkPrompt,
   moGreeting,
+  moRecording,
+  moResponse,
   newWords,
   parseFreeReply,
   TOPICS,
@@ -135,7 +137,7 @@ function TheirTurn({
           className="btn speak-btn"
           aria-label={t.from(turn.label)}
           title={t.from(turn.label)}
-          disabled={!voice.canSpeak('mandarin')}
+          disabled={!moRecording(reply.zh) && !voice.canSpeak('mandarin')}
           onClick={() => {
             mo.speak(reply.zh);
           }}
@@ -259,6 +261,7 @@ export default function FreeTalkPage(): JSX.Element {
   const [topic, setTopic] = useState<Topic>('free');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [history, setHistory] = useState<ChatMessage[]>([]);
+  const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState('');
   const [problem, setProblem] = useState<AiErrorKind | 'empty' | null>(null);
@@ -287,20 +290,30 @@ export default function FreeTalkPage(): JSX.Element {
     controller.current = request;
     const { signal } = request;
     const asked: ChatMessage = { role: 'user', content: message.trim() };
-    if (!shown && ai.provider === 'browser') {
-      const reply = moGreeting(topic, settings.script);
-      if (auto && canSpeak) mo.speak(reply.zh);
-      counter.current += 1;
+    if (shown) {
+      const id = ++counter.current;
+      setTurns((now) => [...now, { id, who: 'you', text: message.trim() }]);
+    }
+    const local =
+      ai.provider === 'browser'
+        ? shown
+          ? moResponse(message, settings.script)
+          : moGreeting(topic, settings.script)
+        : null;
+    if (local) {
+      if (auto) mo.speak(local.zh);
       setProblem(null);
-      setHistory([asked, { role: 'assistant', content: reply.zh + '\nEN: ' + reply.en }]);
-      setTurns([{ id: counter.current, who: 'them', reply, label: mo.name }]);
+      const id = ++counter.current;
+      setHistory((now) => [
+        ...now,
+        asked,
+        { role: 'assistant', content: local.zh + '\nEN: ' + local.en },
+      ]);
+      setTurns((now) => [...now, { id, who: 'them', reply: local, label: mo.name }]);
       return;
     }
-    if (shown) {
-      counter.current += 1;
-      setTurns((now) => [...now, { id: counter.current, who: 'you', text: message.trim() }]);
-    }
     let replied = false;
+    setDraft('');
     setBusy(true);
     setProblem(null);
     try {
@@ -310,14 +323,36 @@ export default function FreeTalkPage(): JSX.Element {
       const words = dictionary
         ? [...known].sort((a, b) => dictionary.frequency(b) - dictionary.frequency(a))
         : [...known];
-      const system = freeTalkPrompt({ knownWords: words, script: settings.script, topic });
+      const system = freeTalkPrompt({
+        knownWords: words,
+        script: settings.script,
+        topic,
+        compact: config.provider === 'browser',
+      });
       const budget = Math.min(config.context, 8192) - 600;
+      let voiced = '';
       const result = await provider.chat({
         messages: [{ role: 'system', content: system }, ...fitHistory([...history, asked], budget)],
         temperature: 0.35,
         // A thinking model needs room to think before it answers.
         ...(config.thinking ? {} : { maxTokens: 300 }),
         signal,
+        onText: (partial) => {
+          if (signal.aborted) return;
+          const zh = parseFreeReply(partial, null).zh;
+          setDraft(zh);
+          // A complete Chinese line can play while the translation is still arriving.
+          if (
+            !voiced &&
+            auto &&
+            canSpeak &&
+            /[。？！!?]$/u.test(zh) &&
+            /\n\s*EN[:：]/i.test(partial)
+          ) {
+            voiced = zh;
+            mo.speak(zh);
+          }
+        },
       });
       if (signal.aborted) return;
       const reply = parseFreeReply(result.content, dictionary, shown ? message : '');
@@ -325,7 +360,7 @@ export default function FreeTalkPage(): JSX.Element {
         setProblem('empty');
         return;
       }
-      if (auto && canSpeak) mo.speak(reply.zh);
+      if (auto && !voiced && (canSpeak || moRecording(reply.zh))) mo.speak(reply.zh);
       counter.current += 1;
       replied = true;
       setHistory((now) => [...now, asked, { role: 'assistant', content: result.content }]);
@@ -397,7 +432,7 @@ export default function FreeTalkPage(): JSX.Element {
               <button
                 type="button"
                 className="btn ghost small-btn"
-                disabled={recording || busy}
+                disabled={recording || (busy && !mo.voice.speaking)}
                 onClick={() => {
                   if (mo.voice.speaking) mo.voice.stop();
                   else
@@ -418,7 +453,7 @@ export default function FreeTalkPage(): JSX.Element {
                       : '聽小墨說話'}
               </button>
             ) : null}
-            {canSpeak && ready && (
+            {ready && (
               <label className="row tight">
                 <input
                   type="checkbox"
@@ -469,8 +504,10 @@ export default function FreeTalkPage(): JSX.Element {
                 type="button"
                 className="btn primary"
                 onClick={() => {
-                  if (busy) controller.current?.abort();
-                  else void say(OPENING, false);
+                  if (busy) {
+                    mo.voice.stop();
+                    controller.current?.abort();
+                  } else void say(OPENING, false);
                 }}
               >
                 {busy ? t.thinking + ' · ' + t.stop : t.start}
@@ -495,7 +532,14 @@ export default function FreeTalkPage(): JSX.Element {
                   />
                 ),
               )}
-              {busy && <li className="muted">{t.thinking}</li>}
+              {busy &&
+                (draft ? (
+                  <li className="free-turn them hz" aria-busy="true" lang="zh">
+                    {draft}
+                  </li>
+                ) : (
+                  <li className="muted">{t.thinking}</li>
+                ))}
             </ol>
           )}
           {problem && (
@@ -553,7 +597,14 @@ export default function FreeTalkPage(): JSX.Element {
                 </button>
               )}
               {busy ? (
-                <button type="button" className="btn" onClick={() => controller.current?.abort()}>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    mo.voice.stop();
+                    controller.current?.abort();
+                  }}
+                >
                   {t.stop}
                 </button>
               ) : (

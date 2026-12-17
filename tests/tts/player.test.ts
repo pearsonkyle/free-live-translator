@@ -88,3 +88,17 @@ describe('createPlayer', () => {
     expect(sources[1]?.stopped).toBe(true);
   });
 });
+
+it('keeps chat usable after a failed audio unlock and retries on the next tap', () => {
+  const { ctx } = fakeContext();
+  let count = 0;
+  const player = createPlayer(() => {
+    if (++count === 1) throw new Error('audio unavailable');
+    return ctx;
+  });
+  expect(() => {
+    player.unlock();
+  }).not.toThrow();
+  player.unlock();
+  expect(count).toBe(2);
+});

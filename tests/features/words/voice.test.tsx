@@ -270,6 +270,19 @@ describe('recorded word sounds', () => {
     });
   });
 
+  it('clears the speaking state when the device refuses playback', async () => {
+    const player = heldPlayer();
+    player.play = () => Promise.reject(new Error('Audio unavailable'));
+    const voice = await renderWithSounds(player);
+    act(() => {
+      voice.current.speak('你好', 'mandarin');
+    });
+    expect(voice.current.speaking).toBe(true);
+    await waitFor(() => {
+      expect(voice.current.speaking).toBe(false);
+    });
+  });
+
   it('plays the recording of a Mandarin word instead of reading it', async () => {
     const player = heldPlayer();
     const voice = await renderWithSounds(player);

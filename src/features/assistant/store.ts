@@ -10,6 +10,7 @@ import { AiError, type AiErrorKind, type Attachment, type ChatMessage } from '..
 import { useSettings } from '../../app/settings';
 import { contentStore } from '../../content/store';
 import { db } from '../../data/db';
+import { meaningRequest, quickMeaning } from './quickMeaning';
 import { useAssistantUi } from './ui';
 
 /**
@@ -113,9 +114,41 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
     try {
       const store = useAi.getState();
       const config = aiConfigOf(store);
-      const provider = await providerFor(config, store.apiKey);
+
       const ctx = toolContext(deps);
       const { track, script } = ctx.settings();
+      const lookup =
+        config.provider === 'browser' &&
+        track === 'mandarin' &&
+        !attachments.length &&
+        !toolsOff(config).includes('lookup_word')
+          ? meaningRequest(question)
+          : undefined;
+      if (lookup) {
+        const dictionary = await ctx.dictionary().catch(() => null);
+        if (turn !== generation || signal.aborted) return;
+        const meaning = dictionary && quickMeaning(lookup, dictionary);
+        if (meaning) {
+          set((now) => ({
+            history: [...now.history, asked, { role: 'assistant', content: meaning }],
+            items: [
+              ...now.items,
+              {
+                id: nextId(),
+                kind: 'reply',
+                text: meaning,
+                label:
+                  deps.locale === 'en' ? 'Dictionary' : deps.locale === 'zh-Hans' ? '词典' : '詞典',
+                fallback: false,
+                check: checkReply(meaning, dictionary, []),
+                seconds: (Date.now() - started) / 1000,
+              },
+            ],
+          }));
+          return;
+        }
+      }
+      const provider = await providerFor(config, store.apiKey);
       const state = await stateCard(ctx, deps.currentPath());
       const result = await runTurn({
         provider,

@@ -28,9 +28,24 @@ export function freeTalkPrompt(options: {
   knownWords: readonly string[];
   script: 'simplified' | 'traditional';
   topic: Topic;
+  compact?: boolean;
 }): string {
   const listed = options.knownWords.slice(0, MAX_LISTED);
   const script = options.script === 'traditional' ? 'Traditional' : 'Simplified';
+  if (options.compact) {
+    const words = listed.slice(0, 24);
+    return [
+      '你是小墨，爱吃鱼的猫咪数学老师。用' +
+        (options.script === 'traditional' ? '繁體' : '简体') +
+        '中文简短回答。可用“你呢？”反问。不要拼音。',
+      'Topic: ' +
+        TOPIC_TEXT[options.topic] +
+        '. HSK 1. Always add a new line starting with EN: then translate your reply into English. Only for mistakes, line 3: FIX: corrected Chinese.',
+      words.length ? '优先用：' + words.join(' ') : '',
+    ]
+      .join('\n')
+      .trim();
+  }
   return [
     'You are 小墨 (Mo), a friendly cat who teaches counting. You grew up behind a fish shop and love eating fish. Speak as 我. No role labels or narration.',
     `Talk about ${TOPIC_TEXT[options.topic]}. Answer the learner’s latest question directly. Ask one short follow-up.`,
@@ -52,32 +67,7 @@ export interface FreeReply {
   fix: string;
 }
 
-// A local opening lets the learner take the first turn without a cold model run.
-const greetings: Record<Topic, [string, string, string]> = {
-  free: [
-    '你好，我是小墨！你叫什么名字？',
-    '你好，我是小墨！你叫什麼名字？',
-    'Hi, I’m Mo! What’s your name?',
-  ],
-  food: [
-    '我爱吃鱼。你喜欢吃什么？',
-    '我愛吃魚。你喜歡吃什麼？',
-    'I love eating fish. What do you like to eat?',
-  ],
-  family: ['你家有几口人？', '你家有幾口人？', 'How many people are in your family?'],
-  weekend: ['周末你想做什么？', '週末你想做什麼？', 'What do you want to do this weekend?'],
-  shopping: [
-    '我想买一条鱼。你想买什么？',
-    '我想買一條魚。你想買什麼？',
-    'I want to buy a fish. What do you want to buy?',
-  ],
-  travel: ['你想去哪儿玩？', '你想去哪兒玩？', 'Where would you like to go for fun?'],
-};
-
-export function moGreeting(topic: Topic, script: 'simplified' | 'traditional'): FreeReply {
-  const [simplified, traditional, en] = greetings[topic];
-  return { zh: script === 'traditional' ? traditional : simplified, en, fix: '' };
-}
+export { moGreeting, moResponse, moRecording } from './moVoice';
 
 const HAN = /\p{Script=Han}/u;
 /** Readings a model adds anyway, e.g. 你好 (nǐ hǎo), are dropped: the app shows its own. */
@@ -100,13 +90,19 @@ export function parseFreeReply(
   let fix = '';
   for (const raw of text
     .replace(/<think>[\s\S]*?<\/think>/g, '')
-    .replace(/([^\n])(?=(?:EN|English|FIX|Correction)\s*[:：])/gi, '$1\n')
+    .replace(
+      /([^\n])(?=(?:EN|English(?: translation)?|Translation|英文|英语|英語|FIX|Correction)\s*[:：])/gi,
+      '$1\n',
+    )
     .split('\n')) {
     const line = raw.trim().replace(/^(?:小墨|Mo|ZH|Chinese|中文)\s*[:：]\s*/iu, '');
-    const label = /^[*_#>\s-]*(EN|English|FIX|Fix|Correction)\s*[:：]\s*/i.exec(line);
+    const label =
+      /^[*_#>\s-]*(EN|English(?: translation)?|Translation|英文|英语|英語|FIX|Correction)\s*[:：]\s*/i.exec(
+        line,
+      );
     if (label) {
       const value = clean(line.slice(label[0].length));
-      if (/^(en|english)$/i.test(label[1] ?? '')) {
+      if (!/^(fix|correction)$/i.test(label[1] ?? '')) {
         en = en ? `${en} ${value}` : value;
       } else if (HAN.test(value)) {
         fix = value;

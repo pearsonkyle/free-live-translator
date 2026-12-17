@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { moRecording } from '../../ai/moVoice';
 import { useLocale } from '../../i18n/context';
 import { deliveryFor, englishSpeaker, speakerId } from '../clips/cast';
 import type { Mouth } from '../clips/scene/timing';
@@ -56,12 +57,13 @@ export function useMo() {
   const [track, setTrack] = useState<Track | null>(null);
   const locale = useLocale();
   const speak = (text: string, language: ChineseVoice | 'en' = 'mandarin', file?: string) => {
+    const recording = file ?? (language === 'mandarin' ? moRecording(text) : undefined);
     const [pace, pitch] = deliveryFor('mo');
     setTrack(null);
     voice.speak(
       text,
       language,
-      pace,
+      recording ? 1 : pace,
       () => {
         setTrack(null);
       },
@@ -71,7 +73,7 @@ export function useMo() {
       undefined,
       pitch,
       language === 'en' ? englishSpeaker('mo') : speakerId('mo'),
-      file,
+      recording,
     );
   };
   return {

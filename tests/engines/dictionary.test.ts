@@ -129,9 +129,9 @@ it('selects the sense of ambiguous characters without changing the standalone di
     ),
   );
   expect(
-    segment('去过，过桥，只买一只，跑得快', dictionary).flatMap((t) =>
+    segment('去过，过桥，只买一只，跑得快，过得怎么样', dictionary).flatMap((t) =>
       t.entry ? [t.entry.pinyin] : [],
     ),
-  ).toEqual(['guo5', 'guo4', 'zhi3', 'zhi1', 'de5']);
+  ).toEqual(['guo5', 'guo4', 'zhi3', 'zhi1', 'de5', 'guo4', 'de5']);
   expect(dictionary.first('过')?.pinyin).toBe('guo4');
 });

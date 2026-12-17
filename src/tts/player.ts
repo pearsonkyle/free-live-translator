@@ -100,7 +100,13 @@ export function createPlayer(
     },
     stop,
     unlock: () => {
-      getContext();
+      // Some devices refuse a context (or have reached their audio limit).
+      // Unlock is best effort. Keep text chat usable and retry on playback.
+      try {
+        getContext();
+      } catch {
+        return;
+      }
     },
   };
 }
