@@ -390,3 +390,24 @@ it('preserves intentional repetition in the source sentence', async () => {
   });
   expect(useAssistant.getState().items.at(-1)).toMatchObject({ kind: 'reply', text: source });
 });
+
+it('grounds a browser follow-up in the learner’s two words without sending unrelated history or tools', async () => {
+  const deps = { navigate: vi.fn(), currentPath: () => '/learn', locale: 'en' as const };
+  useAi.getState().update({ provider: 'browser', browserModel: 'mo-lfm3-omni-iq4-xs-v1' });
+  useAssistant.setState({
+    history: [
+      { role: 'user', content: 'Compare 银 and 银行.' },
+      { role: 'assistant', content: 'Earlier explanation.' },
+    ],
+  });
+  const q = 'Which of those means bank? Give just the word and pinyin.';
+  script.steps = [{ content: '银行 (yínháng)' }];
+  await useAssistant.getState().send(q, deps);
+  const request = script.requests[0];
+  expect(request?.tools).toEqual([]);
+  expect(request?.messages.map((m) => m.role)).toEqual(['system', 'user']);
+  expect(request?.messages[0]?.content).toContain('银行 (yínháng) = bank');
+  expect(request?.messages[0]?.content).toContain('银 (yín) = silver');
+  expect(request?.messages[1]?.content).toBe(q);
+  expect(useAssistant.getState().history).toHaveLength(4);
+});

@@ -1,3 +1,4 @@
+import { recentPair, wordChoice } from './wordChoice';
 import { repeatsPhrase } from './repetition';
 import { dictionaryRequest } from './dictionaryRequest';
 import { navigationRequest } from './navigationRequest';
@@ -159,19 +160,21 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
               { locale: deps.locale, track, script, place: 'app' },
               get().history,
             );
-      const lookup =
+      const canLookup =
         !practice &&
         !translation &&
         config.provider === 'browser' &&
         track === 'mandarin' &&
         !attachments.length &&
-        !toolsOff(config).includes('lookup_word')
-          ? meaningRequest(question)
-          : undefined;
-      if (lookup) {
+        !toolsOff(config).includes('lookup_word');
+      const lookup = canLookup ? meaningRequest(question) : undefined;
+      const pair = canLookup ? recentPair(question, get().history) : undefined;
+      let choice: ReturnType<typeof wordChoice>;
+      if (lookup || pair) {
         const dictionary = await ctx.dictionary().catch(() => null);
         if (turn !== generation || signal.aborted) return;
-        const meaning = dictionary && quickMeaning(lookup, dictionary);
+        if (dictionary && pair) choice = wordChoice(pair, dictionary);
+        const meaning = dictionary && lookup && quickMeaning(lookup, dictionary);
         if (meaning) {
           set((now) => ({
             history: [...now.history, asked, { role: 'assistant', content: meaning }],
@@ -193,36 +196,42 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
         }
       }
       const provider = await providerFor(config, store.apiKey);
-      const tools = translation || practice ? [] : toolDefinitions('app', toolsOff(config));
+      const tools =
+        translation || practice || choice ? [] : toolDefinitions('app', toolsOff(config));
       const dictionaryTurn =
         attachments.length || !tools.length ? undefined : dictionaryRequest(question, tools);
       const state =
-        translation || practice || dictionaryTurn ? '' : await stateCard(ctx, deps.currentPath());
+        translation || practice || choice || dictionaryTurn
+          ? ''
+          : await stateCard(ctx, deps.currentPath());
       const system =
         translation?.system ??
         practice ??
+        choice?.system ??
         systemPrompt({ locale: deps.locale, track, script, place: 'app' });
       const result = await runTurn({
         provider,
         system: dictionaryTurn ? system + '\n' + dictionaryTurn.system : system,
-        history: translation
-          ? [{ role: 'user', content: translation.source }]
-          : practice
-            ? practiceTurns(question, get().history)
-            : [
-                ...get().history,
-                {
-                  role: 'user',
-                  content: withState(
-                    question,
-                    state,
-                    attachments.map((attachment) => attachment.kind),
-                  ),
-                  ...media,
-                },
-              ],
+        history:
+          choice?.history ??
+          (translation
+            ? [{ role: 'user', content: translation.source }]
+            : practice
+              ? practiceTurns(question, get().history)
+              : [
+                  ...get().history,
+                  {
+                    role: 'user',
+                    content: withState(
+                      question,
+                      state,
+                      attachments.map((attachment) => attachment.kind),
+                    ),
+                    ...media,
+                  },
+                ]),
         tools: dictionaryTurn?.tools ?? tools,
-        ...(translation || practice || dictionaryTurn ? { temperature: 0 } : {}),
+        ...(translation || practice || choice || dictionaryTurn ? { temperature: 0 } : {}),
         ctx,
         context: config.provider === 'browser' ? Math.min(config.context, 8192) : config.context,
         signal,
