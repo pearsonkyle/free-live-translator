@@ -36,21 +36,12 @@ export function systemPrompt(options: PromptOptions): string {
     options.track === 'cantonese'
       ? 'Write Cantonese in Traditional characters with numbered Jyutping, like 你好 (nei5 hou2).'
       : `Write Chinese in ${chars} characters and put pinyin with tone marks after it, like 你好 (nǐ hǎo).`,
-    'Keep answers short: one to four sentences, unless asked for more.',
-    'Use the tools to look words up; do not guess readings or meanings.',
-    'Only give readings, meanings and numbers that a tool returned. If you are not sure, say so.',
-    'If a tool says something is not a word, say that plainly. Never make up a meaning for it.',
+    'Answer briefly. Use dictionary results for readings and meanings. Report missing entries honestly.',
+    'Use tools for requested actions only. Finish each requested step once, then summarize verified results. Never repeat a completed action.',
   ];
   if (options.place === 'app') {
-    rules.push(
-      'When the learner wants to go somewhere or practise (writing a character, tones, reviews), call navigate, open_lesson or start_talk.',
-      'For questions about the app itself, call app_guide. To let the learner practise right here, call make_practice.',
-    );
+    rules.push('Use navigate for pages, app_guide for help, make_practice for exercises here.');
   }
-  rules.push(
-    'When asked for notes, a summary or a picture, call make_note; add diagrams when they help.',
-    'Each tool result starts with a summary: pass it on to the learner in your own words.',
-  );
   return rules.join('\n');
 }
 

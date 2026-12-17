@@ -11,7 +11,7 @@ import type { MediaKind } from './types';
 
 export type AiProviderKind = 'off' | 'server' | 'browser';
 
-export const CONTEXT_SIZES = [2048, 4096, 8192, 16384, 32768] as const;
+export const CONTEXT_SIZES = [4096, 8192, 32768] as const;
 export type ContextSize = (typeof CONTEXT_SIZES)[number];
 
 export interface AiConfig {
@@ -96,6 +96,7 @@ export function parseAiConfig(raw: string | null | undefined): AiConfig {
   if (typeof model === 'string') {
     out.model = model;
   }
+  if (context === 2048) out.context = 4096;
   if ((CONTEXT_SIZES as readonly unknown[]).includes(context)) {
     out.context = context as ContextSize;
   }

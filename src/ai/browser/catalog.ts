@@ -4,7 +4,7 @@
  * so what the learner downloads is exactly what was tested.
  */
 
-export const MAX_BROWSER_CONTEXT = 8192;
+export const MAX_BROWSER_CONTEXT = 32768;
 
 export type ModelFileRole = 'model' | 'mmproj';
 

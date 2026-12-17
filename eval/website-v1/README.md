@@ -58,3 +58,15 @@ MO_CURRICULUM_OUT=/absolute/private/directory node_modules/.bin/vitest run tests
 ```
 
 The exporter scripts learner conversations against isolated storage and the app and MCP tool contracts. It verifies the expected results and writes sessions for Quant-Tuner. The development topics are separate from the training topics. These checks validate the examples. They do not measure a model's ability to generate them.
+
+### Stateful conversation checks
+
+```sh
+MO_THREAD_URL=http://127.0.0.1:49573/v1 WEBSITE_MODEL=local MO_THREAD_OUT=/absolute/private/threads.json node_modules/.bin/vitest run tests/ai/threads.live.test.ts --maxWorkers=1
+```
+
+Set the server and MO_THREAD_CONTEXT to the same capacity. The default test uses 4096. Each surface gets an isolated database. The six questions share that database and the actual generated replies. A step needs the correct ordered requests and effects, final card and note contents, expected answer and a clean stop. Inspect each pass flag. A completed run alone is insufficient. These are development probes with fixed wording. External MCP clients can make different decisions.
+
+### Extended curriculum
+
+First export the basic curriculum and use Quant-Tuner’s academy_readings.py to create verified.json in a separate academy directory. Set MO_ACADEMY=1 and MO_CURRICULUM_OUT to that directory to export the full set. Never append this to the basic corpus because it includes the basic scenarios. The expanded set covers all 10 MCP tools and the 13 default app tools. It excludes the optional HTML playground. The word readings for Cantonese drills must agree with the independent cross-check. Some learner wording was adapted from local Qwen4 paraphrases. Answers come from the tools and scripted checks. No learner logs are required.

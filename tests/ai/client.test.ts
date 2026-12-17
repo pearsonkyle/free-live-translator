@@ -297,3 +297,18 @@ describe('AI settings', () => {
     ).toBe(true);
   });
 });
+
+it('offers three memory tiers and migrates legacy choices conservatively', async () => {
+  const { CONTEXT_SIZES } = await import('../../src/ai/config');
+  const { MAX_BROWSER_CONTEXT } = await import('../../src/ai/browser/catalog');
+  expect(CONTEXT_SIZES).toEqual([4096, 8192, 32768]);
+  expect(MAX_BROWSER_CONTEXT).toBe(32768);
+  expect(parseAiConfig(null).context).toBe(8192);
+  for (const [context, expected] of [
+    [2048, 4096],
+    [16384, 8192],
+    [32768, 32768],
+  ]) {
+    expect(parseAiConfig(JSON.stringify({ context })).context).toBe(expected);
+  }
+});

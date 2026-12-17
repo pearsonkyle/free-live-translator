@@ -508,3 +508,58 @@ describe('navigation through a turn', () => {
     expect(visited).toEqual(['/tones']);
   });
 });
+
+describe('automatic conversation compaction', () => {
+  it('keeps a recent answer while shedding its tool trace and old app state', () => {
+    const history: ChatMessage[] = [
+      {
+        role: 'user',
+        content:
+          '[Where the learner is now, from the app]\n' +
+          'x'.repeat(900) +
+          '\n\n[The learner]\nHow do I say tea?',
+      },
+      { role: 'assistant', content: '', toolCalls: [call('lookup_word')] },
+      { role: 'tool', name: 'lookup_word', toolCallId: 'lookup_word', content: 'x'.repeat(900) },
+      { role: 'assistant', content: '茶 (chá)' },
+      { role: 'user', content: 'Save it.' },
+    ];
+    expect(fitHistory(history, 60)).toEqual([
+      { role: 'user', content: 'How do I say tea?' },
+      ...history.slice(-2),
+    ]);
+    expect(history[0]?.content).toContain('Where the learner');
+  });
+  it('never drops the result of an active write to make space', () => {
+    const current: ChatMessage[] = [
+      { role: 'user', content: 'Make a note.' },
+      { role: 'assistant', content: '', toolCalls: [call('make_note')] },
+      { role: 'tool', name: 'make_note', toolCallId: 'make_note', content: 'x'.repeat(900) },
+    ];
+    expect(fitHistory(current, 60)).toEqual(current);
+  });
+});
+
+it('refuses an oversized learner turn before invoking a model or any tool', async () => {
+  const provider = scripted([]);
+  await expect(turn(provider, '茶'.repeat(10000))).rejects.toThrow('conversation memory');
+  expect(provider.requests).toHaveLength(0);
+});
+
+it('fits a dictionary exchange on the smallest context with every default tool', async () => {
+  const provider = scripted([
+    { toolCalls: [call('lookup_word', { word: '咖啡' })] },
+    { content: 'Coffee is kāfēi.' },
+  ]);
+  const { systemPrompt } = await import('../../src/ai/prompt');
+  const result = await runTurn({
+    provider,
+    ctx,
+    history: [{ role: 'user', content: 'How do you say 咖啡?' }],
+    system: systemPrompt({ locale: 'en', place: 'app', track: 'mandarin', script: 'simplified' }),
+    tools: toolDefinitions('app', ['make_playground']),
+    context: 4096,
+  });
+  expect(result.fallback).toBe(false);
+  expect(provider.requests).toHaveLength(2);
+});

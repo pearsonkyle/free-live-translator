@@ -73,7 +73,7 @@ export const TOOL_SPECS = [
   {
     name: 'lookup_word',
     description:
-      'Look up a Chinese word: readings, meanings, HSK level, and whether the learner knows it.',
+      'Look up a Chinese word or English gloss for pronunciation, meanings, HSK level and review status.',
     args: z.object({ word }),
     place: 'both',
     writes: false,
@@ -96,7 +96,7 @@ export const TOOL_SPECS = [
   },
   {
     name: 'add_to_review',
-    description: 'Add words to the learner’s spaced-repetition review.',
+    description: 'Save requested words to review. Use lookup_word to check membership.',
     args: z.object({ words: z.array(word).min(1).max(20) }),
     place: 'both',
     writes: true,
@@ -158,7 +158,7 @@ export const TOOL_SPECS = [
   {
     name: 'app_guide',
     description:
-      'What is in this app and where: each page, what it is for and how to use it. Call it for any how-to question about the app, such as moving progress to another phone or computer, backups, offline use, settings, or where to practise something.',
+      'Explain where or how to use app features, including practice, backups, offline use and settings. Opens nothing.',
     args: z.object({
       topic: z.string().trim().max(80).optional().describe('What the learner wants to do'),
     }),

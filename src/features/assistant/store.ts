@@ -233,7 +233,7 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
         tools: dictionaryTurn?.tools ?? tools,
         ...(translation || practice || choice || dictionaryTurn ? { temperature: 0 } : {}),
         ctx,
-        context: config.provider === 'browser' ? Math.min(config.context, 8192) : config.context,
+        context: config.context,
         signal,
         onText: (draft) => {
           if (turn === generation && !signal.aborted) {

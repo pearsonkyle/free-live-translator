@@ -395,3 +395,9 @@ have `navigate` or `make_playground`, which only make sense inside the app.
 With the Mandarin track and browser AI, try “Translate 你好 into English. One word only.” The helper uses the offline dictionary for explicit word queries with one entry and a suitable definition. Ambiguous readings, attachments and broader questions still use the model. The shortcut respects the lookup tool setting.
 
 In one offline desktop Chromium run with LFM3 1.7B, the dictionary answered that request in 22 ms. In chat, a prepared reply started speaking in 0.8 seconds. For “我叫小明。你喜欢吃什么？” the first Chinese text appeared after 8.8 seconds and speech began after 13.1 seconds. These are observations on one machine. The dictionary time does not measure model inference. Requests using the full assistant tool set can still take minutes.
+
+### Conversation memory
+
+Choose 4K, 8K or 32K in AI settings for the assistant and Free Talk. Use 8K by default. Select 32K only with sufficient memory and a compatible model or server. The size shown on each model card is an estimate at 8K. For an external server, configure the server context separately.
+
+Mo estimates space for the system prompt, tool schemas, media and reply. Under pressure it keeps recent question and answer pairs and drops older tool traces before dropping whole turns. This runs locally without a summarization request. If an active tool exchange exceeds the budget, Mo reports the verified results and stops. It never sends the original question again stripped of those results. Token estimates depend on the tokenizer and cannot guarantee that every input fits.

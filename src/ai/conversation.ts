@@ -74,26 +74,37 @@ export function fitHistory(history: readonly ChatMessage[], budget: number): Cha
       ? { ...message, content: `${message.content.slice(0, OLD_RESULT_CHARS)}…` }
       : message,
   );
-  let used = 0;
-  let start = trimmed.length;
-  for (let index = trimmed.length - 1; index >= 0; index -= 1) {
-    const cost = messageTokens(trimmed[index] as ChatMessage);
-    if (used + cost > budget && start < trimmed.length) {
-      break;
-    }
+  // Prefer intact turns. Under pressure, replace completed tool exchanges
+  // with the learner question and Mo's final answer, without another inference.
+  if (
+    trimmed.reduce((sum, m) => sum + messageTokens(m), 0) <= budget &&
+    trimmed[0]?.role === 'user'
+  )
+    return trimmed;
+  if (lastUser < 0) return [];
+  const current = trimmed.slice(lastUser);
+  let used = current.reduce((sum, m) => sum + messageTokens(m), 0);
+  if (used > budget) return current;
+  const turns: ChatMessage[][] = [];
+  let end = lastUser;
+  for (let i = lastUser - 1; i >= 0; i--) {
+    const user = trimmed[i];
+    if (user?.role !== 'user') continue;
+    const answer = trimmed[end - 1];
+    end = i;
+    if (answer?.role !== 'assistant' || answer.toolCalls?.length || !answer.content.trim())
+      continue;
+    const question = withoutMedia(user);
+    const content = question.content.startsWith('[Where the learner is now, from the app]')
+      ? (question.content.split('\n\n[The learner]\n').at(-1) ?? question.content)
+      : question.content;
+    const compact: ChatMessage[] = [{ role: 'user', content }, answer];
+    const cost = compact.reduce((sum, m) => sum + messageTokens(m), 0);
+    if (used + cost > budget) break;
     used += cost;
-    start = index;
+    turns.push(compact);
   }
-  // Begin at a message from the learner, never in the middle of a tool exchange.
-  while (start < trimmed.length && trimmed[start]?.role !== 'user') {
-    start += 1;
-  }
-  if (start >= trimmed.length) {
-    // Not even the last question fits: keep it alone.
-    const last = trimmed[lastUser];
-    return last ? [last] : [];
-  }
-  return trimmed.slice(start);
+  return [...turns.reverse().flat(), ...current];
 }
 
 export interface ToolEvent {
@@ -296,10 +307,12 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
   const added: ChatMessage[] = [];
   const toolNames = new Set(options.tools.map((tool) => tool.name));
   const system = options.system + (toolNames.has('lookup_word') ? lookupOrder(learner) : '');
-  const toolTokens = estimateTokens(JSON.stringify(options.tools));
+  // Reserve space for function wrappers and punctuation in rendered schemas.
+  const toolTokens =
+    Math.ceil(estimateTokens(JSON.stringify(options.tools)) * 1.2) + options.tools.length * 12;
   const budget = Math.max(
-    256,
-    options.context - REPLY_TOKENS - estimateTokens(system) - toolTokens,
+    0,
+    options.context - REPLY_TOKENS - estimateTokens(system) - toolTokens - 128,
   );
   /** Calls already run this turn, by name and arguments: a small model may repeat one. */
   const ran = new Map<string, ToolOutcome>();
@@ -313,10 +326,20 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
   let completionTokens = 0;
   while (rounds < maxRounds) {
     rounds += 1;
-    const messages: ChatMessage[] = [
-      { role: 'system', content: system },
-      ...fitHistory([...options.history, ...added], budget),
-    ];
+    const history = fitHistory([...options.history, ...added], budget);
+    if (history.reduce((sum, m) => sum + messageTokens(m), 0) > budget) {
+      if (!added.length) {
+        throw new AiError(
+          'server',
+          'This message exceeds conversation memory. Shorten it or choose a larger context in AI settings.',
+        );
+      }
+      // Never replay a question without the results of its in-flight actions.
+      interrupted = true;
+      summaries.push('Conversation memory is full. Please ask for the remaining steps separately.');
+      break;
+    }
+    const messages: ChatMessage[] = [{ role: 'system', content: system }, ...history];
     // After a storage failure use verified summaries for display and history.
     // Still allow other tools, e.g. a fallback the learner requested.
     const request =

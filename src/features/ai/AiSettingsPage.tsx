@@ -98,7 +98,7 @@ export default function AiSettingsPage(): JSX.Element {
                 (size) => ai.provider !== 'browser' || size <= MAX_BROWSER_CONTEXT,
               ).map((value) => ({
                 value,
-                label: `${String(value / 1024)}k`,
+                label: `${String(value / 1024)}K`,
               }))}
               onChange={(context) => {
                 ai.update({ context });
