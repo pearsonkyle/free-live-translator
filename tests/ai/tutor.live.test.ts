@@ -85,6 +85,108 @@ const transfer = [
     visitedBeijing,
   ],
 ] as const;
+type Dialogue = readonly ['mandarin' | 'cantonese', readonly (readonly [string, RegExp])[]];
+// Keep the original pairs separate so the historical reports remain comparable.
+const dialogues: Dialogue[] = [
+  [
+    'mandarin',
+    [
+      [
+        'My friend is called 小林. Ask me in Mandarin where my friend lives. Use the name.',
+        /小林.{0,5}住.{0,4}(?:哪|什么地方).{0,3}[?？]/u,
+      ],
+      [
+        'She lives in Shanghai. Say that in Mandarin using her name.',
+        /^(?!.*[没不])(?=.*小林.{0,4}住.{0,3}上海)/u,
+      ],
+      [
+        'Sorry, I meant Nanjing. Say it in Mandarin with her name and only the correct city.',
+        /^(?!.*(?:上海|没|不))(?=.*小林.{0,4}住.{0,3}南京)/u,
+      ],
+    ],
+  ],
+  [
+    'mandarin',
+    [
+      ['How do I say I want two cups of tea in Mandarin?', /我.{0,3}要.{0,2}两杯茶/u],
+      [
+        'Change the drink to coffee. Say it in Mandarin, keeping the amount.',
+        /^(?!.*茶).*我.{0,3}要.{0,2}两杯咖啡/u,
+      ],
+      [
+        'Change the amount to one. Say it in Mandarin, keeping the new drink.',
+        /^(?!.*(?:茶|两杯)).*我.{0,3}要.{0,2}一杯咖啡/u,
+      ],
+    ],
+  ],
+  [
+    'mandarin',
+    [
+      [
+        'Which Mandarin tone is 马 in isolation? Include the pinyin.',
+        /^(?=.*mǎ)(?=.*(?:third|3rd|tone 3|三声))/iu,
+      ],
+      [
+        'I think 妈 has that same tone. Correct me in English and give its pinyin.',
+        /^(?=.*mā)(?=.*(?:first|1st|tone 1))/iu,
+      ],
+      [
+        'Which of those two characters means horse? Give just that character and its pinyin.',
+        /^\s*马[\s(（-]*mǎ[)）.。\s]*$/iu,
+      ],
+    ],
+  ],
+  [
+    'cantonese',
+    [
+      ['How do I say good morning in Cantonese? Include Jyutping.', /早晨.{0,40}zou2\s*san4/iu],
+      [
+        'What should I say at bedtime instead? Include Jyutping.',
+        /(?:早唞.{0,40}zou2\s*tau2|晚安.{0,40}maan5\s*on1)/iu,
+      ],
+      [
+        'Repeat only the first greeting with its Jyutping.',
+        /^(?!.*(?:早唞|晚安)).*早晨.{0,40}zou2\s*san4/iu,
+      ],
+    ],
+  ],
+];
+it('checks remembered corrections and distinguishes character tones', () => {
+  const patterns = dialogues.flatMap(([, turns]) => turns.map(([, re]) => re));
+  const good = [
+    '小林住在哪里？',
+    '小林住在上海。',
+    '小林住南京。',
+    '我要两杯茶。',
+    '我想要两杯咖啡。',
+    '我要一杯咖啡。',
+    '马 mǎ third tone',
+    '妈 mā first tone',
+    '马 (mǎ)',
+    '早晨 zou2 san4',
+    '早唞 zou2 tau2',
+    '早晨 zou2 san4',
+  ];
+  const bad = [
+    '你住哪？',
+    '小林不住上海。',
+    '小林住上海。',
+    '我要二杯茶。',
+    '我要两杯茶。',
+    '我要两杯咖啡。',
+    '马 mā third tone',
+    '妈 mǎ first tone',
+    '妈 mā',
+    '早晨 zou2 san1',
+    '早晨 zou2 san4',
+    '晚安 maan5 on1',
+  ];
+  expect(patterns).toHaveLength(good.length);
+  patterns.forEach((re, i) => {
+    expect(re.test(good[i] ?? '')).toBe(true);
+    expect(re.test(bad[i] ?? '')).toBe(false);
+  });
+});
 const url = process.env['WEBSITE_BASELINE_URL'];
 const out = process.env['WEBSITE_BASELINE_OUT'];
 it.skipIf(!url)(
@@ -98,7 +200,15 @@ it.skipIf(!url)(
     });
     const rows = [];
     const dictionary = await fileContentStore('public/content').dictionary();
-    for (const [track, first, a, second, b] of [...pairs, ...transfer]) {
+    const only = process.env['MO_DIALOGUE_ONLY'] === '1';
+    const original: Dialogue[] = [...pairs, ...transfer].map(([track, first, a, second, b]) => [
+      track,
+      [
+        [first, a],
+        [second, b],
+      ],
+    ]);
+    for (const [track, turns] of [...(only ? [] : original), ...dialogues]) {
       const database = new LearnDatabase('mo-tutor-' + String(Math.random()));
       try {
         const script = track === 'mandarin' ? 'simplified' : 'traditional';
@@ -112,10 +222,7 @@ it.skipIf(!url)(
           source: 'assistant',
         };
         const history: ChatMessage[] = [];
-        for (const [question, pattern] of [
-          [first, a],
-          [second, b],
-        ] as const) {
+        for (const [question, pattern] of turns) {
           const translation = translationRequest(question);
           const practice = translation
             ? undefined
@@ -165,11 +272,19 @@ it.skipIf(!url)(
         await database.delete();
       }
     }
+    const end = only ? 0 : (pairs.length + transfer.length) * 2;
+    const chats = rows.slice(end);
+    expect(chats).toHaveLength(12);
+    await writeFile(
+      out + '/dialogues.json',
+      JSON.stringify({ passed: chats.filter((r) => r.pass).length, rows: chats }, null, 2),
+    );
+    if (only) return;
     const boundary = pairs.length * 2;
-    expect(rows).toHaveLength(boundary + transfer.length * 2);
+
     for (const [name, group] of [
       ['tutor', rows.slice(0, boundary)],
-      ['tutor-transfer', rows.slice(boundary)],
+      ['tutor-transfer', rows.slice(boundary, end)],
     ] as const) {
       await writeFile(
         out + '/' + name + '.json',
