@@ -149,11 +149,13 @@ async function phase(page) {
   return page.locator('.sync-status').getAttribute('data-phase');
 }
 
-let browser;
+let context;
 let failed = false;
 try {
   await waitForServer();
-  browser = await chromium.launch({
+  // A fresh temporary profile uses normal disk storage for all three languages.
+  context = await chromium.launchPersistentContext('', {
+    viewport: { width: 1280, height: 800 },
     channel: process.env.CHROME_PATH ? undefined : 'chrome',
     executablePath: process.env.CHROME_PATH,
     args: [
@@ -167,7 +169,7 @@ try {
         : []),
     ],
   });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+
   const log = watch(context);
   if (!REAL_MODELS) {
     const files = fakeModels();
@@ -455,7 +457,28 @@ try {
     }
     await page.getByRole('button', { name: 'Save phrase' }).first().click();
     await page.getByRole('button', { name: 'Save to My words' }).click();
-    await page.getByText('Saved · My words').waitFor();
+    const saved = page.getByText('Saved · My words');
+    const problem = page.getByText('Could not save. Check local storage.');
+    await saved.or(problem).waitFor();
+    if (await problem.isVisible()) throw new Error('Offline phrase save failed');
+    const stored = await page.evaluate(async (word) => {
+      const db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open('learn');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      try {
+        return await new Promise((resolve, reject) => {
+          const request = db.transaction('words').objectStore('words').get(word);
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      } finally {
+        db.close();
+      }
+    }, text);
+    if (stored?.source !== 'translator' || stored.translation !== sentence)
+      throw new Error('Saved phrase did not match the offline translation');
     await page
       .locator('.transcript li')
       .first()
@@ -477,7 +500,7 @@ try {
   failed = true;
   console.error(error);
 } finally {
-  await browser?.close();
+  await context?.close();
   stopPreview();
 }
 process.exit(failed ? 1 : 0);

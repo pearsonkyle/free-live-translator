@@ -87,6 +87,18 @@ function setup(
 const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('offline saver', () => {
+  it('never reports a partially written voice as ready and retries the missing bytes', async () => {
+    const voice = fakeSource(100);
+    const { engine, store, item } = setup({ 'voice-zh': voice });
+    const measure = voice.measure;
+    voice.measure = () => Promise.resolve({ total: 100, stored: 35 });
+    await engine.run();
+    expect(store.getState().phase).toBe('failed');
+    expect(item('voice-zh')).toMatchObject({ state: 'failed', stored: 35 });
+    voice.measure = measure;
+    await engine.run();
+    expect(store.getState().phase).toBe('done');
+  });
   it('installs all voices without changing the Mandarin course', async () => {
     const { engine, item } = setup({}, { allLanguages: () => true });
     await engine.run();

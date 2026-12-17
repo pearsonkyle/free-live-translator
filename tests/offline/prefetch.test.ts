@@ -62,6 +62,18 @@ function source(cache: CacheLike | null, fetchFn: (url: string) => Promise<Respo
 }
 
 describe('manifestSource', () => {
+  it.each(['manifest.json', 'a.bin'])('propagates a full cache when writing %s', async (file) => {
+    const cache = memoryCache();
+    const put = cache.put.bind(cache);
+    cache.put = (url, body) =>
+      url.endsWith(file) ? Promise.reject(new Error('cache full')) : put(url, body);
+    await expect(
+      source(cache, server().fetchFn).save({
+        signal: new AbortController().signal,
+        onStored: vi.fn(),
+      }),
+    ).rejects.toThrow('cache full');
+  });
   it('saves every file under the key the worker reads, and the manifest too', async () => {
     const cache = memoryCache();
     const { fetchFn } = server();

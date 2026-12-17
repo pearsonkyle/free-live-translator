@@ -161,8 +161,12 @@ export function createSyncEngine(deps: SyncDeps, store: SyncStore): SyncEngine {
             setItem(id, { stored: bytes });
           },
         });
-        const size = await deps.sources[id].measure().catch(() => null);
-        setItem(id, size ? { state: 'ready', ...size } : { state: 'ready' });
+        const size = await deps.sources[id].measure();
+        if (!size || size.stored < size.total) {
+          setItem(id, { stored: size?.stored ?? 0 });
+          throw new Error('Download incomplete. Check available storage and try again.');
+        }
+        setItem(id, { state: 'ready', ...size });
       } catch (error) {
         if (current.signal.aborted) {
           setItem(id, { state: 'waiting' });

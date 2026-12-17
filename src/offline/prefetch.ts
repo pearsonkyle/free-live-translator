@@ -73,7 +73,7 @@ export function manifestSource<M>(options: ManifestSourceOptions<M>): SyncSource
         throw new Error(`Manifest request failed (${String(response.status)})`);
       }
       const manifest = options.parse(await response.clone().json());
-      await cache?.put(manifestUrl, response).catch(() => undefined);
+      await cache?.put(manifestUrl, response);
       return manifest;
     } catch (error) {
       const stored = await cache?.match(manifestUrl);
@@ -133,6 +133,10 @@ export function manifestSource<M>(options: ManifestSourceOptions<M>): SyncSource
             cache,
             fetchFn,
             signal,
+            // Playback may use verified bytes once. Offline installation must keep them.
+            onCacheError: (error) => {
+              throw error;
+            },
             onProgress: (delta) => {
               inFlight = Math.max(0, Math.min(entry.size, inFlight + delta));
               onStored(done + inFlight);
