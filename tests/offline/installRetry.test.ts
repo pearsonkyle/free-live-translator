@@ -17,7 +17,9 @@ function installing(statuses: number[]) {
     Request,
     TypeError,
     addEventListener: (event: string, handler: () => void) => listeners.set(event, handler),
-    setTimeout: (done: () => void) => { done(); },
+    setTimeout: (done: () => void) => {
+      done();
+    },
   };
   runInNewContext(readFileSync('public/install-retry.js', 'utf8'), worker);
   listeners.get('install')?.();
