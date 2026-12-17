@@ -55,3 +55,9 @@ node scripts/layout-audit.mjs --strict --out /tmp/translator-layout
 Check the optional helper in a fresh browser profile. Save a model, disconnect, reload, ask a short question and play the Chinese example. Check Translate separately with recorded and live speech in each language. Verify that both sides remain visible and that playback does not trigger another turn. External videos, remote AI servers and a first download require a connection.
 
 For a full reading check, run `npm run e2e:offline -- --stories`. Set `TRANSLATOR_TEST_WAV` to the absolute path of a WAV file with one clear utterance each in English, Mandarin and Cantonese separated by pauses to exercise the microphone path in the same test. This uses Chromium's simulated microphone with the actual offline models. The test checks both scripts appear. Listen and inspect the translations separately for meaning.
+
+### Mo across lessons and conversation
+
+Use the professor portrait from Star Cat Maths and the cast key `mo`. Keep both ears, the pointer and the glasses inside the frame. Her short greeting can mention counting fish or growing up behind the fish shop. Let the learner set the topic. Keep generated coaching distinct from dictionary readings and suppress corrections that repeat the input or only praise it.
+
+Test the recorded story line, a fresh synthesized reply, a quiet pause, interruption, replay, reduced motion and microphone permission denial. Keep the editable transcript and Send button clear of the helper launcher. For offline tests, reload after disconnecting and verify that the model answers a second turn.

@@ -1,0 +1,128 @@
+.mo-live {
+  display: block;
+  width: 100px;
+  aspect-ratio: 1.32;
+  border-radius: 14px;
+  overflow: hidden;
+  flex: none;
+  background: #372e22;
+}
+.mo-live .star-cat-shot {
+  display: block;
+  transform: scale(1);
+  transform-origin: 54% 40%;
+  transition: transform 200ms ease;
+}
+.mo-live[data-listening='true'] .star-cat-shot {
+  transform: scale(1.035) rotate(-1deg);
+}
+.mo-live .mo-glint {
+  opacity: 0;
+}
+.mo-live[data-speaking='true'] .mo-glint {
+  animation: mo-spark 3s ease-in-out infinite;
+}
+@keyframes mo-spark {
+  0%,
+  18%,
+  100% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+}
+.mo-intro {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.mo-intro .mo-live {
+  width: clamp(90px, 25vw, 160px);
+}
+.mo-intro > .stack {
+  flex: 1 1 130px;
+}
+.mo-intro button {
+  min-height: 44px;
+}
+.assistant-head .mo-live {
+  width: 62px;
+}
+.assistant-head h2 {
+  font-size: 1rem;
+}
+.mo-translator {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 12px 6px;
+}
+.mo-translator .mo-live {
+  width: 82px;
+}
+.mo-translator a {
+  margin-inline-start: auto;
+  font-size: 0.92rem;
+  text-align: end;
+}
+@media (max-height: 560px) {
+  .mo-translator .mo-live,
+  .mo-intro .mo-live {
+    width: 58px;
+  }
+  .mo-intro {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-live .star-cat-shot {
+    transition: none;
+  }
+}
+
+.free-turns > li {
+  scroll-margin-block: 170px calc(var(--tabbar-h) + 150px);
+}
+.mo-intro label {
+  min-height: 44px;
+  cursor: pointer;
+}
+.mo-intro .row.wrap {
+  column-gap: 12px;
+  row-gap: 0;
+}
+
+.free-new summary {
+  cursor: pointer;
+  gap: 6px;
+}
+.free-new summary::before {
+  content: '▸';
+}
+.free-new[open] summary::before {
+  content: '▾';
+}
+.free-form {
+  z-index: 1;
+}
+
+/* Reserve room for the helper shortcut over the bottom-right action. */
+@media (max-width: 1080px) {
+  .shell:has(.assistant-launch) .free-form > :last-child {
+    margin-right: 54px;
+  }
+  .shell:has(.assistant-launch) .translator .dock {
+    padding-right: max(76px, calc((100% - 44rem) / 2));
+  }
+}

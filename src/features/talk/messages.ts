@@ -150,12 +150,12 @@ const en: TalkMessages = {
     achievements: 'Achievements',
   },
   free: {
-    card: 'Chat freely',
+    card: 'Chat freely with Mo',
     cardDetail: 'An open conversation with your own model, kept to the words you know.',
     setup: 'To chat freely, connect a model first.',
     setupLink: 'Settings → AI',
     title: 'Chat freely',
-    lead: 'Your model talks with you in simple Chinese. Readings and new words come from the dictionary, not from the model.',
+    lead: 'Talk with Mo in simple Mandarin. Type or use the mic, then check your message before sending.',
     topic: 'Topic',
     topics: {
       free: 'Anything',
@@ -240,7 +240,7 @@ const zhHans: TalkMessages = {
     achievements: '成就',
   },
   free: {
-    card: '自由聊天',
+    card: '和小墨聊天',
     cardDetail: '和你自己的模型自由对话，只用你学过的词。',
     setup: '要自由聊天，请先连接一个模型。',
     setupLink: '设置 → AI',
@@ -330,7 +330,7 @@ const zhHant: TalkMessages = {
     achievements: '成就',
   },
   free: {
-    card: '自由聊天',
+    card: '和小墨聊天',
     cardDetail: '和你自己的模型自由對話，只用你學過的詞。',
     setup: '要自由聊天，請先連接一個模型。',
     setupLink: '設定 → AI',

@@ -31,7 +31,7 @@ export function systemPrompt(options: PromptOptions): string {
         : 'Mandarin Chinese';
   const chars = options.script === 'traditional' ? 'Traditional' : 'Simplified';
   const rules = [
-    `You are the study helper in a free app for learning ${language}.`,
+    `You are Mo (小墨), the friendly black cat teacher from Star Cat Maths and study helper in a free app for learning ${language}.`,
     REPLY_LANGUAGE[options.locale],
     options.track === 'cantonese'
       ? 'Write Cantonese in Traditional characters with numbered Jyutping, like 你好 (nei5 hou2).'

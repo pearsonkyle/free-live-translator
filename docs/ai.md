@@ -377,3 +377,9 @@ and LM Studio. See [mcp/README.md](../mcp/README.md).
 The MCP server has the page-independent tools: look up, explain, check, add to
 review, progress, next step, quiz, notes, app guide and export. It does not
 have `navigate` or `make_playground`, which only make sense inside the app.
+
+## Talking with Mo
+
+**Translate** works independently of the AI model. Mo listens while speech is detected and moves her mouth during playback. **Talk → Chat freely with Mo** is a turn-based Mandarin conversation. Browser mode opens with a prepared question in the selected script. The learner's reply and subsequent turns use the chosen model. A server configuration sends submitted messages to that server. The optional microphone transcribes locally and waits for the learner to press **Send**.
+
+**Hear Mo** plays a line from her fish shop story. For new Mandarin lines the app requests her existing cast speaker (66) when available. The default Mandarin voice uses her pace and pitch. Neither synthesizer reproduces the studio performance exactly. English and Cantonese use the available voices for those languages. Local audio drives the mouth every 50 ms. Device speech only exposes start and end events, so its timing is approximate. Reduced motion keeps Mo still.

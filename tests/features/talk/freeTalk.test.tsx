@@ -2,7 +2,13 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAi } from '../../../src/ai/config';
-import { freeTalkPrompt, newWords, parseFreeReply } from '../../../src/ai/freeTalk';
+import {
+  moGreeting,
+  TOPICS,
+  freeTalkPrompt,
+  newWords,
+  parseFreeReply,
+} from '../../../src/ai/freeTalk';
 import type { ChatProvider, ChatRequest, ChatResult } from '../../../src/ai/types';
 import { renderApp } from '../../app/renderApp';
 import { fixtureDictionary } from '../../engines/fixtures';
@@ -46,6 +52,30 @@ describe('free chat replies', () => {
     });
   });
 
+  it('keeps the opening offline, in the requested script and on topic', () => {
+    for (const topic of TOPICS) {
+      const reply = moGreeting(topic, 'simplified');
+      expect(reply.zh).toContain('？');
+      expect(reply.en).toContain('?');
+    }
+    expect(moGreeting('free', 'traditional').zh).toContain('什麼');
+    expect(moGreeting('food', 'simplified').zh).toContain('鱼');
+  });
+
+  it('separates speaker labels and inline English from Mandarin playback', () => {
+    expect(parseFreeReply('小墨：你好！ EN: Hello! FIX: 你好。', null)).toEqual({
+      zh: '你好！',
+      en: 'Hello!',
+      fix: '你好。',
+    });
+    expect(newWords('小墨', dictionary, new Set())).toEqual([]);
+  });
+
+  it('ignores praise, copies and unrelated sentences presented as corrections', () => {
+    for (const fix of ['你的句子没问题！', '我喝茶。', '你好！']) {
+      expect(parseFreeReply('你好！\nFIX: ' + fix, dictionary, '我喝茶').fix).toBe('');
+    }
+  });
   it('drops a correction with Chinese that is not in the dictionary', () => {
     expect(parseFreeReply('你好！\nFIX: 我呵茶。', dictionary).fix).toBe('');
   });
@@ -84,6 +114,7 @@ describe('Chat freely', () => {
   it('asks for a model first', async () => {
     useAi.getState().update({ provider: 'off' });
     renderApp('/talk/free');
+    expect(await screen.findByRole('button', { name: 'Hear Mo' })).toBeEnabled();
     expect(await screen.findByText('To chat freely, connect a model first.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Settings → AI' })).toHaveAttribute('href', '/me/ai');
   });

@@ -13,6 +13,9 @@ import {
   type SyntheticEvent,
   type JSX,
 } from 'react';
+import { Mo } from '../talk/Mo';
+import { jawTrack, type Track } from '../talk/useMo';
+import { deliveryFor, speakerId } from '../clips/cast';
 import { useSettings } from '../../app/settings';
 import { needsTranslation, type LanguageCode } from '../../asr/language';
 import type { UtteranceMessage } from '../../asr/types';
@@ -477,8 +480,25 @@ export function Spike({
       workerRef.current?.postMessage({ type: 'flush' });
     }
   }, []);
-  const speech = useSpeechOutput(deps.speech, { onOutputStart: flushForOutput });
+  const [jaw, setJaw] = useState<Track | null>(null);
+  const speech = useSpeechOutput(deps.speech, {
+    onOutputStart: flushForOutput,
+    onAudio: (_key, samples, sampleRate) => {
+      setJaw(jawTrack({ kind: 'audio', samples, sampleRate, startedAt: performance.now() }, ''));
+    },
+  });
   const { speak, isOutputActive, unlock: unlockAudio } = speech;
+  const readAsMo = useCallback(
+    (key: number, text: string, language: SpokenLanguage, speed = 1) => {
+      if (language !== 'mandarin') {
+        speak(key, text, language, speed);
+        return;
+      }
+      const [pace, pitch] = deliveryFor('mo');
+      speak(key, text, language, speed * pace, pitch, speakerId('mo'));
+    },
+    [speak],
+  );
   const readAloudRef = useRef(speech.readAloud);
   useEffect(() => {
     readAloudRef.current = speech.readAloud;
@@ -497,24 +517,24 @@ export function Spike({
     (row: Row): void => {
       const output = readable(row);
       if (output) {
-        speak(row.id, output.text, output.language);
+        readAsMo(row.id, output.text, output.language);
       }
     },
-    [speak],
+    [readAsMo],
   );
 
   const readChinese = useCallback(
     (row: Row, speed: number) => {
       if (row.translation.status !== 'done') return;
       unlockAudio();
-      speak(
+      readAsMo(
         row.id,
         row.toChinese ? row.translation.text : row.text,
         row.toChinese ?? (row.utterance?.lang === 'yue' ? 'cantonese' : 'mandarin'),
         speed,
       );
     },
-    [speak, unlockAudio],
+    [readAsMo, unlockAudio],
   );
 
   // Tap-to-learn: a tap on Chinese in a line opens the word sheet, in the
@@ -769,7 +789,7 @@ export function Spike({
           const language = autoReadRef.current.get(message.id);
           autoReadRef.current.delete(message.id);
           if (language !== undefined && readAloudRef.current) {
-            speak(message.id, message.text, language);
+            readAsMo(message.id, message.text, language);
           }
           break;
         }
@@ -807,7 +827,7 @@ export function Spike({
       });
     };
     mt.postMessage({ type: 'init', baseUrl: deps.mtBaseUrl });
-  }, [deps, speak]);
+  }, [deps, readAsMo]);
 
   const retryRow = useCallback(
     (row: Row) => {
@@ -1119,6 +1139,15 @@ export function Spike({
           <GearIcon />
         </button>
       </header>
+      {deps.speech && (
+        <div className="mo-translator">
+          <Mo track={speech.reading?.phase === 'playing' ? jaw : null} listening={state.speaking} />
+          <strong>{locale === 'en' ? 'Mo · 小墨' : '小墨 · Mo'}</strong>
+          <a className="tap-link" href={import.meta.env.BASE_URL + 'talk/free'}>
+            {locale === 'en' ? 'Chat with Mo' : '和小墨聊天'} →
+          </a>
+        </div>
+      )}
 
       <div className="pair-bar">
         <span>{locale === 'en' ? 'English ↔' : locale === 'zh-Hans' ? '英语 ↔' : '英語 ↔'}</span>

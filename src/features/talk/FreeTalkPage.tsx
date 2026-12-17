@@ -5,6 +5,7 @@ import { aiConfigOf, aiReady, useAi } from '../../ai/config';
 import { fitHistory } from '../../ai/conversation';
 import {
   freeTalkPrompt,
+  moGreeting,
   newWords,
   parseFreeReply,
   TOPICS,
@@ -20,11 +21,18 @@ import { addToReview } from '../../data/review';
 import { PageHeader, PillField } from '../../design/controls';
 import { SpeakerGlyph } from '../../design/SpeakerGlyph';
 import type { Dictionary } from '../../engines/dictionary/dictionary';
+import { plainGloss } from '../../engines/lesson/placement';
 import { markedWord } from '../../engines/romanise/pinyin';
 import { isKnownCard } from '../../engines/srs/cards';
 import { RubyText } from '../words/RubyText';
 import { useDictionary, valueOf } from '../words/useContent';
-import { useVoice } from '../words/voiceContext';
+import { Mo } from './Mo';
+import { useMo } from './useMo';
+import { useLocale } from '../../i18n/context';
+import { useRecorder } from '../speak/useRecorder';
+import { useRecogniser } from '../speak/useRecogniser';
+import { useSpeakMessages } from '../speak/messages';
+import { MicNote, RecogniserNote, LevelMeter } from '../speak/parts';
 import { useTalkMessages } from './messages';
 import '../../design/learn.css';
 import './talk.css';
@@ -52,8 +60,10 @@ function NewWords({
     return null;
   }
   return (
-    <div className="free-new stack tight">
-      <span className="mono-label">{t.newWords}</span>
+    <details className="free-new">
+      <summary className="tap-link">
+        <span className="mono-label">{t.newWords}</span> <span> ({words.length})</span>
+      </summary>
       <ul className="free-new-list">
         {words.map(({ word, entry }) => (
           <li key={word} className="row tight wrap">
@@ -61,7 +71,9 @@ function NewWords({
               {word}
             </span>
             <span className="mono-label">{markedWord(entry.pinyin)}</span>
-            <span className="small">{entry.definitions[0] ?? ''}</span>
+            <span className="small">
+              {plainGloss(entry.definitions) ?? entry.definitions[0] ?? ''}
+            </span>
             <button
               type="button"
               className="btn ghost small-btn"
@@ -81,21 +93,23 @@ function NewWords({
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }
 
 function TheirTurn({
+  mo,
   turn,
   dictionary,
   known,
 }: {
+  mo: ReturnType<typeof useMo>;
   turn: Extract<Turn, { who: 'them' }>;
   dictionary: Dictionary | null;
   known: ReadonlySet<string>;
 }): JSX.Element {
   const t = useTalkMessages().free;
-  const voice = useVoice();
+  const { voice } = mo;
   const [english, setEnglish] = useState(false);
   const { reply } = turn;
   return (
@@ -114,6 +128,8 @@ function TheirTurn({
             {reply.zh}
           </span>
         )}
+      </div>
+      <div className="row tight wrap">
         <button
           type="button"
           className="btn speak-btn"
@@ -121,17 +137,15 @@ function TheirTurn({
           title={t.from(turn.label)}
           disabled={!voice.canSpeak('mandarin')}
           onClick={() => {
-            voice.speak(reply.zh, 'mandarin');
+            mo.speak(reply.zh);
           }}
         >
           <SpeakerGlyph />
         </button>
-      </div>
-      {reply.en && (
-        <div>
+        {reply.en && (
           <button
             type="button"
-            className="tap-link small"
+            className="btn ghost small-btn"
             aria-expanded={english}
             onClick={() => {
               setEnglish((now) => !now);
@@ -139,9 +153,9 @@ function TheirTurn({
           >
             {english ? t.hideEnglish : t.showEnglish}
           </button>
-          {english && <p className="muted">{reply.en}</p>}
-        </div>
-      )}
+        )}
+      </div>
+      {english && <p className="muted">{reply.en}</p>}
       {reply.fix && (
         <div className="free-fix">
           <span className="small">{t.fix}</span>{' '}
@@ -157,11 +171,84 @@ function TheirTurn({
   );
 }
 
+/** Capture stays on-device. The learner can edit the transcript before sending it. */
+function Dictate({
+  disabled,
+  onText,
+  onRecording,
+}: {
+  disabled: boolean;
+  onText: (text: string) => void;
+  onRecording: (active: boolean) => void;
+}): JSX.Element {
+  const recogniser = useRecogniser();
+  const t = useTalkMessages().talk;
+  const messages = useSpeakMessages();
+  const [working, setWorking] = useState(false);
+  const [missed, setMissed] = useState(false);
+  const recorder = useRecorder({
+    maxSeconds: 12,
+    stopAfterSilence: 1.2,
+    onDone: (samples) => {
+      setWorking(true);
+      void recogniser
+        .transcribe(samples)
+        .then(
+          (heard) => {
+            if (heard.trim()) onText(heard.trim());
+            else setMissed(true);
+          },
+          () => {
+            setMissed(true);
+          },
+        )
+        .finally(() => {
+          setWorking(false);
+        });
+    },
+  });
+  const active = recorder.state === 'starting' || recorder.state === 'recording';
+  useEffect(() => {
+    onRecording(active || working);
+  }, [active, working, onRecording]);
+  return (
+    <>
+      <RecogniserNote recogniser={recogniser} />
+      {recogniser.status === 'ready' && (
+        <button
+          type="button"
+          className="btn"
+          disabled={disabled || working || recorder.state === 'starting'}
+          onClick={() => {
+            if (active) recorder.stop();
+            else {
+              setMissed(false);
+              recorder.start();
+            }
+          }}
+        >
+          {active ? t.stop : working ? '…' : t.speak}
+        </button>
+      )}
+      {active && <LevelMeter level={recorder.level} />}
+      <MicNote t={messages} recorder={recorder} />
+      {missed && <span role="status">{t.heardNothing}</span>}
+    </>
+  );
+}
+
 /** Talk → Chat freely: an open conversation with the learner's own model. */
 export default function FreeTalkPage(): JSX.Element {
   const t = useTalkMessages().free;
   const errors = useAiMessages().errors;
   const ai = useAi();
+  const mo = useMo();
+  const locale = useLocale();
+  const [auto, setAuto] = useState(true);
+  const [mic, setMic] = useState(false);
+  const latest = useRef<HTMLOListElement>(null);
+  const [recording, setRecording] = useState(false);
+  const canSpeak = mo.voice.canSpeak('mandarin');
   const settings = useSettings();
   const dictionary = valueOf(useDictionary());
   const cards = useLiveQuery(() => db().cards.toArray());
@@ -186,17 +273,34 @@ export default function FreeTalkPage(): JSX.Element {
     [],
   );
 
+  useEffect(() => {
+    const last = latest.current?.lastElementChild;
+    if (typeof last?.scrollIntoView === 'function') last.scrollIntoView({ block: 'start' });
+  }, [turns]);
   async function say(message: string, shown: boolean): Promise<void> {
     if (busy || message.trim() === '') {
       return;
     }
+    mo.voice.stop();
     controller.current?.abort();
-    const signal = (controller.current = new AbortController()).signal;
+    const request = new AbortController();
+    controller.current = request;
+    const { signal } = request;
     const asked: ChatMessage = { role: 'user', content: message.trim() };
+    if (!shown && ai.provider === 'browser') {
+      const reply = moGreeting(topic, settings.script);
+      if (auto && canSpeak) mo.speak(reply.zh);
+      counter.current += 1;
+      setProblem(null);
+      setHistory([asked, { role: 'assistant', content: reply.zh + '\nEN: ' + reply.en }]);
+      setTurns([{ id: counter.current, who: 'them', reply, label: mo.name }]);
+      return;
+    }
     if (shown) {
       counter.current += 1;
       setTurns((now) => [...now, { id: counter.current, who: 'you', text: message.trim() }]);
     }
+    let replied = false;
     setBusy(true);
     setProblem(null);
     try {
@@ -210,17 +314,20 @@ export default function FreeTalkPage(): JSX.Element {
       const budget = Math.min(config.context, 8192) - 600;
       const result = await provider.chat({
         messages: [{ role: 'system', content: system }, ...fitHistory([...history, asked], budget)],
-        temperature: 0.7,
+        temperature: 0.35,
         // A thinking model needs room to think before it answers.
         ...(config.thinking ? {} : { maxTokens: 300 }),
         signal,
       });
-      const reply = parseFreeReply(result.content, dictionary);
+      if (signal.aborted) return;
+      const reply = parseFreeReply(result.content, dictionary, shown ? message : '');
       if (!reply.zh) {
         setProblem('empty');
         return;
       }
+      if (auto && canSpeak) mo.speak(reply.zh);
       counter.current += 1;
+      replied = true;
       setHistory((now) => [...now, asked, { role: 'assistant', content: result.content }]);
       setTurns((now) => [
         ...now,
@@ -228,21 +335,118 @@ export default function FreeTalkPage(): JSX.Element {
       ]);
     } catch (error) {
       const kind: AiErrorKind = error instanceof AiError ? error.kind : 'server';
-      if (kind !== 'aborted') {
+      if (!signal.aborted && kind !== 'aborted') {
         setProblem(kind);
       }
     } finally {
-      setBusy(false);
+      if (controller.current === request) {
+        if (shown && !replied) {
+          setText((old) => old || message);
+          setTurns((now) => now.slice(0, -1));
+        }
+        setBusy(false);
+      }
     }
   }
 
+  const stopVoice = mo.voice.stop;
+  useEffect(() => {
+    if (recording) stopVoice();
+  }, [recording, stopVoice]);
   const ready = aiReady(ai);
   return (
     <main className="page narrow free-talk-page">
-      <p className="back-link">
+      <div className="back-link row wrap" style={{ justifyContent: 'space-between' }}>
         <Link to="/talk">← {useTalkMessages().talk.all}</Link>
-      </p>
+        {turns.length > 0 && (
+          <button
+            type="button"
+            className="btn ghost small-btn"
+            onClick={() => {
+              mo.voice.stop();
+              controller.current?.abort();
+              controller.current = null;
+              setBusy(false);
+              setRecording(false);
+              setMic(false);
+              setText('');
+              setTurns([]);
+              setHistory([]);
+              setProblem(null);
+            }}
+          >
+            {t.newChat}
+          </button>
+        )}
+      </div>
       <PageHeader title={t.title} lead={t.lead} />
+      <div className="panel mo-intro">
+        <Mo track={mo.track} listening={recording} />
+        <div className="stack tight">
+          <strong>{mo.name}</strong>
+          {!turns.length && (
+            <span lang="zh-Hans" className="hz">
+              小时候，我住在鱼店后面。
+            </span>
+          )}
+          {!turns.length && locale === 'en' && (
+            <span className="muted small">As a kitten I lived behind a fish shop.</span>
+          )}
+          <div className="row wrap">
+            {!turns.length || mo.voice.speaking ? (
+              <button
+                type="button"
+                className="btn ghost small-btn"
+                disabled={recording || busy}
+                onClick={() => {
+                  if (mo.voice.speaking) mo.voice.stop();
+                  else
+                    mo.speak(
+                      '小时候，我住在鱼店后面。',
+                      'mandarin',
+                      import.meta.env.BASE_URL + 'scenes/audio/lore-mo-0.mp3',
+                    );
+                }}
+              >
+                <SpeakerGlyph />
+                {mo.voice.speaking
+                  ? t.stop
+                  : locale === 'en'
+                    ? 'Hear Mo'
+                    : locale === 'zh-Hans'
+                      ? '听小墨说话'
+                      : '聽小墨說話'}
+              </button>
+            ) : null}
+            {canSpeak && ready && (
+              <label className="row tight">
+                <input
+                  type="checkbox"
+                  checked={auto}
+                  disabled={busy}
+                  onChange={(e) => {
+                    setAuto(e.target.checked);
+                  }}
+                />
+                {locale === 'en'
+                  ? 'Read replies aloud'
+                  : locale === 'zh-Hans'
+                    ? '朗读回复'
+                    : '朗讀回覆'}
+              </label>
+            )}
+          </div>
+          {ready && !canSpeak && (
+            <Link to="/me/offline">
+              {locale === 'en'
+                ? 'Get a Mandarin voice'
+                : locale === 'zh-Hans'
+                  ? '下载普通话语音'
+                  : '下載普通話語音'}
+            </Link>
+          )}
+        </div>
+      </div>
       {!ready ? (
         <div className="panel empty-state stack tight">
           <p>{t.setup}</p>
@@ -264,14 +468,16 @@ export default function FreeTalkPage(): JSX.Element {
               <button
                 type="button"
                 className="btn primary"
-                disabled={busy}
-                onClick={() => void say(OPENING, false)}
+                onClick={() => {
+                  if (busy) controller.current?.abort();
+                  else void say(OPENING, false);
+                }}
               >
-                {busy ? t.thinking : t.start}
+                {busy ? t.thinking + ' · ' + t.stop : t.start}
               </button>
             </div>
           ) : (
-            <ol className="free-turns" aria-live="polite">
+            <ol ref={latest} className="free-turns" aria-live="polite">
               {turns.map((turn) =>
                 turn.who === 'you' ? (
                   <li key={turn.id} className="free-turn you">
@@ -280,7 +486,13 @@ export default function FreeTalkPage(): JSX.Element {
                     </span>
                   </li>
                 ) : (
-                  <TheirTurn key={turn.id} turn={turn} dictionary={dictionary} known={known} />
+                  <TheirTurn
+                    mo={mo}
+                    key={turn.id}
+                    turn={turn}
+                    dictionary={dictionary}
+                    known={known}
+                  />
                 ),
               )}
               {busy && <li className="muted">{t.thinking}</li>}
@@ -296,6 +508,7 @@ export default function FreeTalkPage(): JSX.Element {
               className="free-form"
               onSubmit={(event) => {
                 event.preventDefault();
+                if (recording || busy) return;
                 const message = text;
                 setText('');
                 void say(message, true);
@@ -315,27 +528,43 @@ export default function FreeTalkPage(): JSX.Element {
                   setText(event.target.value);
                 }}
               />
+              {mic ? (
+                <Dictate
+                  disabled={busy}
+                  onRecording={setRecording}
+                  onText={(heard) => {
+                    setText((old) => (old + heard).slice(0, 300));
+                  }}
+                />
+              ) : (
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={busy}
+                  onClick={() => {
+                    setMic(true);
+                  }}
+                >
+                  {locale === 'en'
+                    ? 'Enable mic'
+                    : locale === 'zh-Hans'
+                      ? '启用麦克风'
+                      : '啟用麥克風'}
+                </button>
+              )}
               {busy ? (
                 <button type="button" className="btn" onClick={() => controller.current?.abort()}>
                   {t.stop}
                 </button>
               ) : (
-                <button type="submit" className="btn primary" disabled={text.trim() === ''}>
+                <button
+                  type="submit"
+                  className="btn primary"
+                  disabled={recording || text.trim() === ''}
+                >
                   {t.send}
                 </button>
               )}
-              <button
-                type="button"
-                className="btn ghost"
-                onClick={() => {
-                  controller.current?.abort();
-                  setTurns([]);
-                  setHistory([]);
-                  setProblem(null);
-                }}
-              >
-                {t.newChat}
-              </button>
             </form>
           )}
         </>

@@ -12,7 +12,8 @@ import { useLocale, useMessages } from '../../i18n/context';
 import { useSettings } from '../../app/settings';
 import { SpeakerGlyph } from '../../design/SpeakerGlyph';
 import { VoiceProvider } from '../words/voice';
-import { useVoice } from '../words/voiceContext';
+import { Mo } from '../talk/Mo';
+import { useMo } from '../talk/useMo';
 import { DiagramView } from '../notes/DiagramView';
 import '../notes/notes.css';
 import { useDictionary, valueOf } from '../words/useContent';
@@ -134,8 +135,9 @@ function ActionItem({ item }: { item: Extract<AssistantItem, { kind: 'action' }>
 }
 
 /** Read Chinese examples without spelling out the adjacent pinyin and Markdown. */
-function ReplyVoice({ text }: { text: string }): JSX.Element | null {
-  const voice = useVoice();
+type Companion = ReturnType<typeof useMo>;
+function ReplyVoice({ text, mo }: { text: string; mo: Companion }): JSX.Element | null {
+  const { voice } = mo;
   const t = useMessages();
   const track = useSettings((settings) => settings.track);
   const examples = text.match(/[0-9]*\p{Script=Han}+(?:[0-9，、！？。]+\p{Script=Han}+)*/gu);
@@ -150,7 +152,7 @@ function ReplyVoice({ text }: { text: string }): JSX.Element | null {
         type="button"
         className="btn ghost small-btn"
         onClick={() => {
-          voice.speak(spoken, language, 0.9);
+          mo.speak(spoken, language);
         }}
       >
         <SpeakerGlyph />
@@ -160,14 +162,20 @@ function ReplyVoice({ text }: { text: string }): JSX.Element | null {
   );
 }
 
-function ReplyItem({ item }: { item: Extract<AssistantItem, { kind: 'reply' }> }): JSX.Element {
+function ReplyItem({
+  item,
+  mo,
+}: {
+  mo: Companion;
+  item: Extract<AssistantItem, { kind: 'reply' }>;
+}): JSX.Element {
   const t = useAssistantMessages();
   const dictionary = valueOf(useDictionary());
   const check = item.check;
   return (
     <div className="assistant-reply">
       <ReplyText text={item.text} dictionary={dictionary} />
-      <ReplyVoice text={item.text} />
+      <ReplyVoice text={item.text} mo={mo} />
       {check && checkFound(check) && (
         <div className="assistant-check" role="note">
           <ul>
@@ -202,7 +210,8 @@ export default function AssistantPanel(): JSX.Element {
 }
 
 function PanelContent(): JSX.Element {
-  const voice = useVoice();
+  const mo = useMo();
+  const { voice } = mo;
   const t = useAssistantMessages();
   const errors = useAiMessages().errors;
   const locale = useLocale();
@@ -296,7 +305,10 @@ function PanelContent(): JSX.Element {
     <WordsProvider>
       <aside className="assistant-panel" aria-labelledby={titleId}>
         <header className="assistant-head">
-          <h2 id={titleId}>{t.title}</h2>
+          <Mo track={mo.track} />
+          <h2>
+            {locale === 'en' ? 'Mo' : '小墨'} · <span id={titleId}>{t.title}</span>
+          </h2>
           {voice.speaking && (
             <button type="button" className="btn ghost small-btn" onClick={voice.stop}>
               <SpeakerGlyph />
@@ -362,7 +374,7 @@ function PanelContent(): JSX.Element {
                   </div>
                 );
               case 'reply':
-                return <ReplyItem key={item.id} item={item} />;
+                return <ReplyItem key={item.id} item={item} mo={mo} />;
               case 'action':
                 return <ActionItem key={item.id} item={item} />;
               case 'error':

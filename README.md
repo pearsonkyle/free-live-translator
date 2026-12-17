@@ -57,6 +57,21 @@ or “download”. On a phone, open **Explore → For you**. On a computer, choo
   <img src="docs/images/app.png" alt="The translator: Mandarin and Cantonese speech with English under it, and a typed English sentence shown in Chinese" width="195">
 </p>
 
+## Chat with Mo
+
+Meet the cat who teaches Star Cat Maths in [Chat with Mo](https://pearsonkyle.github.io/free-live-translator/talk/free).
+Choose **Hear Mo** for her recorded story voice. For conversation, set up a model in
+**Settings → AI**, choose a topic and tap **Start**. Type a message or choose
+**Enable mic → Speak**, check the transcript and send it. Tap a word for its
+meaning, reveal the English translation or replay a reply. Mo also appears in
+**Translate** and reads examples in the AI helper.
+
+[See Mo on desktop](docs/images/mo-desktop.png) · [See Mo on mobile](docs/images/mo-phone.png)
+
+For offline chat, download the browser model, speech recognition and Mandarin
+voice before going offline. The browser begins with a prepared greeting.
+Generated replies can take time and may contain mistakes. [Voice and model details](docs/ai.md#talking-with-mo).
+
 ## Practise a sound
 
 Open **Explore → Pinyin sounds**. Pick a pair such as **lù / lǜ**.
