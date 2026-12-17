@@ -30,6 +30,13 @@ const themes = [
   ['nature', '森林', '草地', '树木', '山谷', '湖泊', '沙漠', '花园', '植物', '树叶', '石头'],
   ['family', '父母', '爸爸', '妈妈', '哥哥', '弟弟', '姐姐', '妹妹', '爷爷', '奶奶', '孩子'],
 ] as const;
+const decisions = [
+  'check-first',
+  'read-only',
+  'switch-target',
+  'once-only',
+  'ordered-note',
+] as const;
 const flows = [
   'save',
   'correct',
@@ -51,6 +58,8 @@ it.skipIf(!out)(
   'exports verified learner sessions with isolated tool state',
   async () => {
     if (!out) throw new Error('Missing output folder');
+    const bridge = process.env['MO_BRIDGE'] === '1';
+    const paired = bridge || process.env['MO_DECISIONS'] === '1';
     const more = process.env['MO_ACADEMY'] === '1';
     const verified = more
       ? (JSON.parse(await readFile(out + '/verified.json', 'utf8')) as Record<
@@ -59,6 +68,38 @@ it.skipIf(!out)(
         >)
       : {};
     const dictionary = await fileContentStore('public/content').dictionary();
+    const groups: [string, ...string[]][] = themes.map(([topic, ...words]) => [topic, ...words]);
+    if (bridge) {
+      const used = new Set<string>(themes.flat());
+      groups.length = 0;
+      const sizes = [24, 48, 96, 120, 144, 168];
+      for (const [i, n] of sizes.entries()) {
+        const candidates = dictionary
+          .entries()
+          .filter(
+            (e) =>
+              e.hsk === i + 1 &&
+              /^[一-龥]{1,4}$/u.test(e.simplified) &&
+              !used.has(e.simplified) &&
+              dictionary.lookup(e.simplified).length === 1 &&
+              !/[A-Z]/.test(e.pinyin) &&
+              !e.definitions.some((d) => /variant of|surname|vulgar|archaic/i.test(d)),
+          );
+        candidates.sort(
+          (x, y) => y.frequency - x.frequency || (x.simplified < y.simplified ? -1 : 1),
+        );
+        const selected = candidates.slice(0, n + 8).map((e) => e.simplified);
+        if (selected.length !== n + 8)
+          throw new Error(
+            'Not enough distinct entries in HSK ' + String(i + 1) + ': ' + String(selected.length),
+          );
+        selected.forEach((w) => used.add(w));
+        groups.push(
+          ['hsk' + String(i + 1), ...selected.slice(0, n)],
+          ['held-hsk' + String(i + 1), ...selected.slice(n)],
+        );
+      }
+    }
     const db = new LearnDatabase('mo-curriculum-' + String(Math.random()));
     const output: string[] = [];
     let settings: { track: 'mandarin' | 'cantonese'; script: 'simplified' | 'traditional' } = {
@@ -70,20 +111,32 @@ it.skipIf(!out)(
     try {
       for (const place of ['app', 'mcp'] as const) {
         const tools = toolDefinitions(place, place === 'app' ? toolsOff(DEFAULT_AI) : []);
-        const scenarios = more
+        const patterns = bridge
           ? [
-              ...flows,
-              'plan',
-              'guide',
-              'record',
-              'recheck',
-              'jyutping',
-              'both',
-              'recite',
-              'tones',
-              ...(place === 'app' ? ['lesson', 'talk', 'drill'] : ['deck']),
+              'proofread',
+              'conditional',
+              'missed-quiz',
+              'save-pair',
+              'follow-guide',
+              'conditional-present',
             ]
-          : flows;
+          : decisions;
+        const scenarios = paired
+          ? [...patterns, ...patterns]
+          : more
+            ? [
+                ...flows,
+                'plan',
+                'guide',
+                'record',
+                'recheck',
+                'jyutping',
+                'both',
+                'recite',
+                'tones',
+                ...(place === 'app' ? ['lesson', 'talk', 'drill'] : ['deck']),
+              ]
+            : flows;
         const allowed = new Set(tools.map((t) => t.name));
         const ctx: ToolContext = {
           database: db,
@@ -100,14 +153,18 @@ it.skipIf(!out)(
               }
             : {}),
         };
-        for (const [topic, ...words] of themes) {
-          const dev = topic === 'nature' || topic === 'family';
+        for (const [topic, ...words] of groups) {
+          const dev = topic === 'nature' || topic === 'family' || topic.startsWith('held-');
           for (const [index, a] of words.entries()) {
             for (const [variant, flow] of scenarios.entries()) {
               const yue = ['jyutping', 'both', 'recite', 'tones'].includes(flow);
               if (yue && !verified[a]) continue;
-              const b = required(words[(index + 1 + (variant % 8)) % words.length]);
-              const cn = (index + variant + (place === 'app' ? 0 : 1)) % 2 === 1;
+              const b = required(
+                words[(index + 1 + (variant % (paired ? patterns.length : 8))) % words.length],
+              );
+              const cn = paired
+                ? variant >= patterns.length
+                : (index + variant + (place === 'app' ? 0 : 1)) % 2 === 1;
               const say = (en: string, zh: string) => (cn ? zh : en);
               settings = yue
                 ? { track: 'cantonese', script: 'traditional' }
@@ -173,12 +230,245 @@ it.skipIf(!out)(
               };
               const miss =
                 'qxv' +
-                String(100 + index + variant * 10 + themes.findIndex((t) => t[0] === topic) * 200);
+                String(100 + index + variant * 10 + groups.findIndex((t) => t[0] === topic) * 200);
               const gloss = async (word: string) => {
                 const text = await lookup(word);
                 return cn ? word + '的拼音是' + read(word) + '。' : text;
               };
-              if (
+              if (paired) {
+                const verify = async (word: string, expected: boolean) => {
+                  await lookup(word);
+                  const result = JSON.parse(String(messages.at(-1)?.['content'])) as {
+                    inReview: boolean;
+                  };
+                  if (result.inReview !== expected)
+                    throw new Error('Review membership differs from request');
+                };
+                const title = say('Sound: ', '读音：') + a;
+                const reading = read(a);
+                const missing =
+                  'zqx' + String(3000 + index + groups.findIndex((t) => t[0] === topic) * 10);
+                if (flow === 'proofread') {
+                  const text = '我今天学了“' + a + '”这个词。';
+                  await ask(
+                    'Please check this sentence as written: ' + text,
+                    '帮我检查这句话，保留原文：' + text,
+                  );
+                  await act('check_sentence', { sentence: text });
+                  answer(
+                    say(
+                      'This sentence works. The 了 after 学 marks a completed action.',
+                      '这句话很自然。“学”后面的“了”表示动作已经完成。',
+                    ),
+                  );
+                  await ask(
+                    'Look up the quoted word and tell me just its pinyin.',
+                    '查一下引号里的词，只要拼音。',
+                  );
+                  await lookup(a);
+                  answer(reading);
+                  await ask(
+                    'Save that exact sentence as a note with the quoted word as its title.',
+                    '用引号里的词作标题，把原句一字不改地存为笔记。',
+                  );
+                  answer(await note(a, text));
+                } else if (flow === 'conditional' || flow === 'conditional-present') {
+                  const present = flow === 'conditional-present';
+                  if (present) {
+                    // Prepare the profile outside the conversation so the model has
+                    // to read inReview before deciding whether to perform a write.
+                    const seed = await runTool(
+                      'add_to_review',
+                      JSON.stringify({ words: [a] }),
+                      ctx,
+                    );
+                    if (!seed.ok) throw new Error('Failed to set up initial review card');
+                    saved.add(a);
+                  }
+                  await ask(
+                    'If ' + a + ' is new to my review list, add it. Then tell me how to say it.',
+                    '如果复习列表里还没有“' + a + '”，就加进去。然后告诉我怎么读。',
+                  );
+                  await verify(a, present);
+                  if (!present) await save(a);
+                  const status = present
+                    ? say('Already in review. ', '已经在复习列表里了。')
+                    : say('Added to review. ', '已加入复习列表。');
+                  answer(status + a + ' (' + reading + ')');
+                  await ask(
+                    'Please look up ' + b + ' too. No changes this time.',
+                    '也查查“' + b + '”，这次不要修改任何内容。',
+                  );
+                  answer(await gloss(b));
+                  await ask(
+                    'What was the first reading you gave me? No more lookups.',
+                    '你最先给我的拼音是什么？不用再查。',
+                  );
+                  answer(reading);
+                } else if (flow === 'missed-quiz') {
+                  await ask(
+                    'Before learning ' + a + ', give me a two-word quiz on my previous studies.',
+                    '学“' + a + '”之前，先考我两个学过的词。',
+                  );
+                  await act('quiz_me', { count: 2 }, false);
+                  answer(
+                    say(
+                      'There are no studied words for a quiz yet.',
+                      '还没有学过的词可以用来出题。',
+                    ),
+                  );
+                  await ask(
+                    'Then check my progress and suggest my next step. No navigation.',
+                    '那就看看我的进度，推荐下一步。先不要打开页面。',
+                  );
+                  await act('progress_summary', {});
+                  await act('next_step', {});
+                  const result = JSON.parse(String(messages.at(-1)?.['content'])) as {
+                    nextLesson?: { title: string };
+                  };
+                  const lesson = required(result.nextLesson?.title);
+                  answer(say('Try “' + lesson + '” next.', '建议接下来学习《' + lesson + '》。'));
+                  await ask(
+                    'First, find the pronunciation of the word I mentioned.',
+                    '先查一下我最开始提到的那个词怎么读。',
+                  );
+                  await lookup(a);
+                  answer(a + ' (' + reading + ')');
+                } else if (flow === 'save-pair') {
+                  await ask(
+                    'Save these two words together for review: ' + b + ' and ' + a + '.',
+                    '把“' + b + '”和“' + a + '”一起加入复习。',
+                  );
+                  answer(await save(b, a));
+                  await ask(
+                    'Check that both made it into the review list. Do not add them again.',
+                    '确认这两个词都在复习列表里，不要重复添加。',
+                  );
+                  await verify(b, true);
+                  await verify(a, true);
+                  answer(say('Both words are in review.', '两个词都在复习列表里。'));
+                  await ask(
+                    'Give their pinyin in my original order, separated by a comma.',
+                    '按我一开始说的顺序列出两个拼音，用逗号隔开。',
+                  );
+                  answer(read(b) + say(', ', '，') + reading);
+                } else if (flow === 'follow-guide') {
+                  await ask(
+                    'How do I review ' + a + ' in this app? Please stay here.',
+                    '我该怎么在这里复习“' + a + '”？请别跳转。',
+                  );
+                  await act('app_guide', { topic: 'review' });
+                  answer(
+                    say(
+                      'Add it to your review list and practise in Review.',
+                      '把它加入复习列表，然后去复习页面练习。',
+                    ),
+                  );
+                  await ask('Add that word to my review list now.', '现在把那个词加到复习列表吧。');
+                  answer(await save(a));
+                  if (place === 'app') {
+                    await ask('Take me to Review now.', '现在带我去复习页面。');
+                    await act('navigate', { page: 'review' });
+                    if (page !== '/review') throw new Error('Review did not open');
+                    answer(say('Review is open.', '复习页面已打开。'));
+                  } else {
+                    await ask(
+                      'Check that this word was saved.',
+                      '查一下，刚才这个词保存成功了吗？',
+                    );
+                    await verify(a, true);
+                    answer(say('Confirmed. It is in review.', '确认了，这个词已经在复习列表里。'));
+                  }
+                } else if (flow === 'check-first') {
+                  await ask(
+                    'Check if ' + a + ' is in review. Add it only if missing.',
+                    '查一下“' + a + '”是否在复习列表里，没有才添加。',
+                  );
+                  await verify(a, false);
+                  answer(await save(a));
+                  await ask(
+                    'Check again. Only add the word if it is still missing.',
+                    '再确认一次，只有还没加进去才添加。',
+                  );
+                  await verify(a, true);
+                  answer(say('It is already in review.', '已经在复习列表里了。'));
+                  await ask(
+                    'Where do I practise it? Stay on this page.',
+                    '在哪儿练习这个词？先别跳转。',
+                  );
+                  await act('app_guide', { topic: 'review' });
+                  answer(say('You can practise it in Review.', '可以去复习页面练习。'));
+                } else if (flow === 'read-only') {
+                  await ask(
+                    'Find the pinyin for ' + a + '. Just show it, no edits.',
+                    '查“' + a + '”的拼音，只显示拼音，不做修改。',
+                  );
+                  await lookup(a);
+                  answer(reading);
+                  await ask(
+                    'Now make a note titled “' + title + '” with only that pinyin.',
+                    '现在建一条标题为“' + title + '”的笔记，正文只写刚才的拼音。',
+                  );
+                  answer(await note(title, reading));
+                  await ask(
+                    'Repeat the body here without creating another note.',
+                    '把笔记正文再说一遍就好，别再创建笔记。',
+                  );
+                  answer(reading);
+                } else if (flow === 'switch-target') {
+                  await ask(
+                    'Check ' + a + ' and ' + b + '. Which readings go with them?',
+                    '查“' + a + '”和“' + b + '”，这两个词分别怎么读？',
+                  );
+                  await lookup(a);
+                  await lookup(b);
+                  answer(a + ' (' + reading + '), ' + b + ' (' + read(b) + ')');
+                  await ask('Save only the second word for review.', '只把第二个词加入复习。');
+                  answer(await save(b));
+                  await ask(
+                    'Verify that the first one was left out. Do not save it.',
+                    '确认一下第一个词没被加进去。不要添加。',
+                  );
+                  await verify(a, false);
+                  answer(say('The first word is not in review.', '第一个词不在复习列表里。'));
+                } else if (flow === 'once-only') {
+                  await ask(
+                    'Look up ' + missing + ' once. Stop if absent.',
+                    '只查一次' + missing + '，查不到就停。',
+                  );
+                  await act('lookup_word', { word: missing }, false);
+                  answer(say('No dictionary entry was found.', '词典里没有这个词条。'));
+                  await ask(
+                    'Try ' + a + ' instead. Just the pinyin.',
+                    '改查“' + a + '”，只说拼音。',
+                  );
+                  await lookup(a);
+                  answer(reading);
+                  await ask(
+                    'Add the word that was found to review.',
+                    '把刚才查到的那个词加入复习。',
+                  );
+                  answer(await save(a));
+                } else {
+                  await ask(
+                    'Look up ' + a + ' and save its pinyin as a note titled “' + title + '”.',
+                    '先查“' + a + '”的读音，再建一条标题为“' + title + '”的笔记，正文只写拼音。',
+                  );
+                  await lookup(a);
+                  answer(await note(title, reading));
+                  await ask(
+                    'Put that word into review too. Leave the note alone.',
+                    '把这个词也加入复习，笔记不用动。',
+                  );
+                  answer(await save(a));
+                  await ask(
+                    'Check whether it is in review now.',
+                    '帮我核实它现在是不是在复习列表里。',
+                  );
+                  await verify(a, true);
+                  answer(say('Confirmed. It is in review.', '已确认，在复习列表里。'));
+                }
+              } else if (
                 flow === 'plan' ||
                 flow === 'guide' ||
                 flow === 'deck' ||
@@ -520,7 +810,7 @@ it.skipIf(!out)(
                 );
                 answer(await gloss(a));
               }
-              if (variant < flows.length) {
+              if (!paired && variant < flows.length) {
                 if (flow === 'verify') {
                   await ask(
                     'Add that word to review and check the dictionary again to verify it was added.',
@@ -660,7 +950,30 @@ it.skipIf(!out)(
       await db.delete();
     }
     expect(new Set(output).size).toBe(output.length);
-    if (more) {
+    if (paired) {
+      expect(output.length).toBe(bridge ? 15552 : 2400);
+      const pairedCalls = new Map<string, string>();
+      for (const line of output) {
+        const row = JSON.parse(line) as {
+          flow: string;
+          topic: string;
+          contract: string;
+          messages: Message[];
+        };
+        const calls = JSON.stringify(row.messages.flatMap((m) => m['tool_calls'] ?? []));
+        const key = [
+          row.topic,
+          row.flow,
+          row.contract.split('-')[0],
+          calls.replaceAll('Sound: ', '读音：'),
+        ].join('|');
+        if (row.contract.endsWith('-en')) {
+          if (pairedCalls.has(key)) throw new Error('Duplicate English trajectory');
+          pairedCalls.set(key, calls);
+        } else if (!pairedCalls.delete(key)) throw new Error('Action mismatch across languages');
+      }
+      expect(pairedCalls.size).toBe(0);
+    } else if (more) {
       expect(output.length).toBeGreaterThan(4500);
       for (const place of ['mcp', 'app'] as const) {
         const rows = output

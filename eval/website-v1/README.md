@@ -70,3 +70,25 @@ Set the server and MO_THREAD_CONTEXT to the same capacity. The default test uses
 ### Extended curriculum
 
 First export the basic curriculum and use Quant-Tuner’s academy_readings.py to create verified.json in a separate academy directory. Set MO_ACADEMY=1 and MO_CURRICULUM_OUT to that directory to export the full set. Never append this to the basic corpus because it includes the basic scenarios. The expanded set covers all 10 MCP tools and the 13 default app tools. It excludes the optional HTML playground. The word readings for Cantonese drills must agree with the independent cross-check. Some learner wording was adapted from local Qwen4 paraphrases. Answers come from the tools and scripted checks. No learner logs are required.
+
+### Paired follow-up conversations
+
+Use separate empty output folders for each export. With the environment variable
+`MO_CURRICULUM_OUT` set to an absolute private directory, run one command at a time.
+
+```sh
+MO_DECISIONS=1 MO_CURRICULUM_OUT=/private/experiment/decisions node_modules/.bin/vitest run tests/ai/curriculum.live.test.ts --maxWorkers=1
+MO_BRIDGE=1 MO_CURRICULUM_OUT=/private/experiment/bridge node_modules/.bin/vitest run tests/ai/curriculum.live.test.ts --maxWorkers=1
+```
+
+The first export covers 120 terms and five decisions, including switching targets,
+looking up a missing word once, saving a reading after a follow-up request and
+checking review membership. The second uses distinct words from HSK 1–6 with
+one dictionary reading. Each level reserves eight words for development. Both exports
+pair English and Simplified Chinese requests on the app and MCP surfaces.
+
+The bridge export also gives identical requests to two profiles. One already
+has the review card. The other needs a single write. Profile setup stays out
+of the conversation. The exporter runs the real tools with a disposable local
+database, checks final notes and cards, and compares calls across languages.
+The benchmark cases are independent. Never add benchmark trajectories to training.
