@@ -4,7 +4,7 @@ import type { ToolDefinition } from '../../ai/types';
  * mixed navigation, exercises and account questions on the general route. */
 export function dictionaryRequest(question: string, tools: readonly ToolDefinition[]) {
   if (
-    !/\b(?:look\s*up|in (?:the |your |a )?dictionary|definition of|meaning of)\b|查(?:一下|一查|下)?(?:词|詞|字)|查.*[字词詞]典/iu.test(
+    !/\b(?:look\s*up|(?:in|check) (?:the |your |a )?dictionary|definition of|meaning of)\b|查(?:一下|一查|下)?(?:词|詞|字)|查.*[字词詞]典|查(?:一下)?[“「]?\p{Script=Han}{1,12}[”」]?的(?:拼音|讀音|读音)/iu.test(
       question,
     )
   )
@@ -35,14 +35,24 @@ export function dictionaryRequest(question: string, tools: readonly ToolDefiniti
   if (!noWrite && note) names.push('make_note');
   const selected = tools.filter((tool) => names.includes(tool.name));
   if (!selected.some((tool) => tool.name === 'lookup_word')) return;
+  const verify =
+    !note &&
+    !/\b(?:if|unless|before)\b|如果|要是/iu.test(question) &&
+    selected.some((t) => t.name === 'add_to_review') &&
+    /\b(?:verify|double[ -]check|check (?:the )?dictionary again)\b|再查.*(?:确认|確認)/iu.test(
+      question,
+    );
   const alternatives =
     /\b(?:otherwise|instead|backup|fallback|if (?:absent|missing|not found|unavailable))\b|改查|再查|换成|換成|试试|試試/iu.test(
       question,
     );
   return {
     tools: selected,
-    system: alternatives
-      ? 'Look up the first term now. If it is missing, try only the next alternative explicitly named by the learner. Search each term once. Stop at the first match or when the list ends. Report the result honestly. Save only if requested.'
-      : 'Look up the requested word once. Report a missing entry honestly and stop. Include the requested reading and meaning from the dictionary. Only save if asked. After saving, include both the lookup information and the save result.',
+    system:
+      verify && (!alternatives || /再查.*(?:确认|確認)/u.test(question))
+        ? 'Follow the requested order. Save once with add_to_review, then verify with lookup_word on that same word. Confirm only if inReview is true.'
+        : alternatives
+          ? 'Look up the first term now. If it is missing, try only the next alternative explicitly named by the learner. Search each term once. Stop at the first match or when the list ends. Report the result honestly. Save only if requested.'
+          : 'Look up the requested word once. Report a missing entry honestly and stop. Include the requested reading and meaning from the dictionary. Only save if asked. After saving, include both the lookup information and the save result.',
   };
 }

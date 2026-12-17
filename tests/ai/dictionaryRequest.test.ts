@@ -44,3 +44,14 @@ it.each(['Look up qvzx. If missing, try 太阳 instead.', '查词典，找不到
     expect(dictionaryRequest(q, app)?.system).toContain('explicitly named');
   },
 );
+
+it('separates a membership check from opening the dictionary and preserves write settings', () => {
+  const q = 'Put that word in review once and then check the dictionary to verify it is there.';
+  expect(names(q)).toEqual(['lookup_word', 'add_to_review']);
+  expect(dictionaryRequest(q, app)?.system).toContain('inReview');
+  expect(
+    dictionaryRequest(q, toolDefinitions('app', ['add_to_review']))?.tools.map((t) => t.name),
+  ).toEqual(['lookup_word']);
+  expect(names('换个词，查一下“花园”的拼音，别加到复习里。')).toEqual(['lookup_word']);
+  expect(names('Open the dictionary so I can check the dictionary myself.')).toBeUndefined();
+});

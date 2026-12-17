@@ -318,6 +318,14 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
   const ran = new Map<string, ToolOutcome>();
   const found = new Set<string>();
   let reviewRevision = 0;
+  const needsCheck =
+    toolNames.has('add_to_review') &&
+    toolNames.has('lookup_word') &&
+    /(?:\b(?:add|save|put)\b[^.!?]*\breview\b.*\b(?:verify|double[ -]check|check (?:the )?dictionary again)\b|(?:加入|添加|放入).*?[复複][习習].*再查.*(?:确认|確認))/iu.test(
+      question,
+    );
+  const saved = new Set<string>();
+  const checked = new Set<string>();
   const failedWrites = new Map<string, ToolOutcome>();
   const summaries: string[] = [];
   const toolResults: string[] = [];
@@ -349,7 +357,7 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
           ? { ...options, tools: options.tools.filter((t) => !failedWrites.has(t.name)) }
           : options;
     const attempt = { ...request, provider };
-    if (failedWrites.size || requests + 1 === maxRounds) delete attempt.onText;
+    if (needsCheck || failedWrites.size || requests + 1 === maxRounds) delete attempt.onText;
     let result: ChatResult;
     try {
       result = await askWithRetry(attempt, messages);
@@ -410,6 +418,15 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
         if (outcome.writeFailed) failedWrites.set(call.name, outcome);
         // The dictionary reports review membership. A verified save changes that answer.
         if (outcome.action?.kind === 'added' && outcome.action.words.length) reviewRevision++;
+        if (needsCheck && outcome.ok && outcome.action?.kind === 'added') {
+          const data = outcome.result as { added: string[]; alreadyInReview: string[] };
+          for (const word of [...data.added, ...data.alreadyInReview]) saved.add(word);
+        }
+        if (needsCheck && term && outcome.ok) {
+          const data = outcome.result as { simplified?: string; inReview?: boolean };
+          if (data.inReview && data.simplified && saved.has(data.simplified))
+            checked.add(data.simplified);
+        }
         if (outcome.lookupMiss) misses += 1;
         if (term && outcome.ok) found.add(term);
         ran.set(key, outcome);
@@ -427,6 +444,10 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
       interrupted = true;
       break;
     }
+  }
+  if (needsCheck && (!saved.size || checked.size !== saved.size)) {
+    interrupted = true;
+    summaries.push('I could not verify the requested review status.');
   }
   const answer = final?.content ?? '';
   const fallback =

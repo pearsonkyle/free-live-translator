@@ -563,3 +563,26 @@ it('fits a dictionary exchange on the smallest context with every default tool',
   expect(result.fallback).toBe(false);
   expect(provider.requests).toHaveLength(2);
 });
+
+it('does not report a review check when the model stops after the write', async () => {
+  const provider = scripted([
+    { toolCalls: [call('add_to_review', { words: ['咖啡'] })] },
+    { content: 'I checked the dictionary and verified it.' },
+  ]);
+  const result = await turn(provider, 'Add coffee to review and verify.');
+  expect(result.reply).toMatch(/could not verify/i);
+  expect(result.reply).not.toMatch(/I checked/);
+  expect(result.fallback).toBe(true);
+  expect(provider.requests).toHaveLength(2);
+  expect(await ctx.database.cards.count()).toBe(1);
+});
+it('allows a confirmation after the word has actually been checked', async () => {
+  const provider = scripted([
+    { toolCalls: [call('add_to_review', { words: ['咖啡'] })] },
+    { toolCalls: [call('lookup_word', { word: '咖啡' })] },
+    { content: 'Verified.' },
+  ]);
+  const result = await turn(provider, 'Add coffee to review and verify.');
+  expect(result.fallback).toBe(false);
+  expect(result.reply).toBe('Verified.');
+});

@@ -36,7 +36,7 @@ export function systemPrompt(options: PromptOptions): string {
     options.track === 'cantonese'
       ? 'Write Cantonese in Traditional characters with numbered Jyutping, like 你好 (nei5 hou2).'
       : `Write Chinese in ${chars} characters and put pinyin with tone marks after it, like 你好 (nǐ hǎo).`,
-    'Answer briefly. Use dictionary results for readings and meanings. Report missing entries honestly.',
+    'Answer briefly. Only give readings, meanings and numbers that a tool returned. Report missing entries honestly.',
     'Use tools for requested actions only. Finish each requested step once, then summarize verified results. Never repeat a completed action.',
   ];
   if (options.place === 'app') {
