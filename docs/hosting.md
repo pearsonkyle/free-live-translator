@@ -1,35 +1,46 @@
-# Hosting notes
+# Hosting the translator
 
-Primary host: GitHub Pages at `https://pearsonkyle.github.io/learn-chinese-for-free/`.
-Optional second host: Cloudflare Pages at `https://free-live-translator.pages.dev/`.
-Both deploy from `.github/workflows/deploy.yml` on every push to `main`.
+[GitHub](https://github.com/pearsonkyle/learn-chinese-for-free) is the only source repository.
+[Pages](https://pearsonkyle.github.io/learn-chinese-for-free/) publishes from main.
+The [Space](https://huggingface.co/spaces/pearsonkyle/free-live-translator) is planned for the post-training release. Its direct browser URL will be [the standalone app](https://pearsonkyle-free-live-translator.hf.space/).
 
-## Cloudflare Pages setup
+## One build process
 
-The `deploy-cloudflare` job is skipped until both repository secrets exist:
+The [Actions workflow](../.github/workflows/deploy.yml) installs dependencies, checks formatting, runs unit tests, and prepares the pinned speech, translation and lesson assets once. It runs [the same production checks](../scripts/check-site.sh) for each distinct mount. Project Pages uses the repository name and the Space uses `/`. With a root custom domain the two deployments reuse the very same build. Space metadata and four screenshots are added after testing. The optional GGUF assistant models stay in their [Gemma](https://huggingface.co/pearsonkyle/gemma4-e2b-translator-iq4-xs-gguf) and [LFM](https://huggingface.co/pearsonkyle/lfm3-omni-2b-translator-iq4-xs-gguf) repositories. Both sites use the same pinned [model catalog](../src/ai/browser/catalog.ts).
 
-1. Cloudflare dashboard → My Profile → API Tokens → Create Token → Create Custom
-   Token. Permission: **Account · Cloudflare Pages · Edit**, scoped to your account.
-2. Copy the Account ID from the Workers & Pages overview.
-3. GitHub → Settings → Secrets and variables → Actions → add
-   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+Local development still defaults to `/free-live-translator/`. To reproduce production on a machine with Chrome, run these commands from the checkout.
 
-The job builds with `BASE_PATH=/`, creates the `free-live-translator` Pages
-project if it does not exist, and deploys `dist/`. Cloudflare honours
-`public/_headers`, so the site there is cross-origin isolated.
+```sh
+npm ci
+npm run models
+npm run content
+BASE_PATH=/learn-chinese-for-free/ bash scripts/check-site.sh
+BASE_PATH=/ bash scripts/check-site.sh
+```
 
-## Base path
+## Activate the mirror once
 
-GitHub Pages serves project sites under `/<repo>/`; Cloudflare serves from `/`.
-`BASE_PATH` in `src/config/pwa.ts` is the single source of truth (default
-`/free-live-translator/`, override with the `BASE_PATH` env var at build time);
-Vite `base`, the PWA `start_url`/`scope` and the Workbox navigate fallback all
-derive from it.
+1. Finish training and quantization and verify the selected model revisions before enabling publication.
+2. Create a dedicated **public Static HTML** Space at `pearsonkyle/free-live-translator` with free hardware and `index.html` at the root. Use [the Space card](../deploy/space/README.md). Keep edits in GitHub. The upload synchronizes the whole output, removing obsolete files. Never use this target for unrelated files.
+3. In GitHub Actions, set `HF_SPACE_TOKEN` as an environment secret for `hugging-face` with a fine-grained token that can write only this Space. Restrict the environment to main. Set the repository **variable** `HF_SPACE_ENABLED=true`. Run the workflow on main. Future pushes publish both artifacts. Pull requests run checks without publishing.
+4. Link the Space from the two model cards and check both the embedded page and the standalone URL. To pause publication unset the variable. For rollback revert the source commit in GitHub and deploy the revert. A conflicting edit on the Hub causes the upload to fail. Inspect the difference before retrying.
+
+## Domain cutover
+
+When `baobao.talk` is ready, verify domain ownership in GitHub and follow [GitHub's DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Configure the Pages custom domain, set the Actions variable `PAGES_BASE_PATH=/`, enable HTTPS when available, update public links in the README, Space and model cards, then rerun the workflow. Leave the Space mount at root. The Pages project path works without any variable until cutover.
+
+## What to verify
+
+The release check waits for the deployed revision, opens a story directly in a phone-sized Chrome viewport, checks microphone capture with a fake input and granted permission, reports GPU adapter availability, checks worker scope and caches, and opens Learn offline at desktop width. Run it manually with `node scripts/verify-host.mjs https://pearsonkyle.github.io/learn-chinese-for-free/` or the direct Space URL. Build checks use local Chrome with real speech and translation packs. Neither check proves a particular device can load an optional multi-gigabyte assistant.
+
+- Test physical Android and iOS devices and desktop browsers. Try both allowing and denying microphone access. Check live speech, typed translation, playback, Mo chat and an anime lesson in airplane mode after downloads finish. A browser or embedding page can limit microphone access, GPU access, workers or storage. Try the standalone HTTPS site if the embedded version is restricted.
+- Sites on different origins have separate permissions, downloads and progress. Export progress before switching hosts, import it on the new site and download offline packs again. Private browsing or storage pressure can remove cached files.
+- Static entry files cover known lessons, conversations and stories. The worker handles navigation once installed. Cold links to arbitrary words, characters and local files still depend on the host serving the generated 404 shell. A local file must be available on that device.
+- The Space is a [static deployment](https://huggingface.co/docs/hub/spaces-sdks-static). Only the built site is uploaded. Keep secrets out of browser assets.
 
 ## Optional faster local AI
 
-GitHub Pages ignores `public/_headers`. The regular app therefore works without
-cross-origin isolation. Cloudflare Pages and Netlify can serve those headers directly.
+The regular app works without cross-origin isolation. Neither deployment relies on the host interpreting `public/_headers`.
 
 On devices reporting four or more logical cores, **Settings → AI → In this browser**
 offers **Open faster AI in a new tab** once the service worker controls the page.
@@ -48,9 +59,7 @@ and performance on individual devices still need testing.
 
 ## Large model files
 
-GitHub blocks files over 100 MB in git, GitHub Pages caps a site at about 1 GB,
-and Cloudflare Pages caps a single file at 25 MiB. The SenseVoice model package
-is 240 MB, so it is never committed:
+Keep the Pages artifact under 1 GB. The build prepares the 240 MB SenseVoice package locally on the runner.
 
 - `npm run models` (`scripts/fetch-models.mjs`) downloads the pinned sherpa-onnx
   release, verifies its SHA-256, and writes `public/sherpa/`: the runtime, the
@@ -68,8 +77,7 @@ is 240 MB, so it is never committed:
   continues. If the server sends the whole file instead of a range, or the
   joined bytes fail the SHA-256 check (for example after a new model was
   deployed), the part starts again from zero. A part gives up only after three
-  attempts in a row that bring no new bytes. GitHub Pages and Cloudflare Pages
-  both answer range requests for these static files.
+  attempts in a row that bring no new bytes. Check range handling again after a host change.
 
 Git LFS is not served by Pages, so it is not an option.
 
@@ -92,7 +100,7 @@ in [ai.md](ai.md). Things to know about Pages:
   learner agrees. The files are pinned to a revision and SHA-256, never stored
   in the repository, and do not count towards the Pages size limit.
 - **One thread.** Without cross-origin isolation (above) wllama runs on one
-  CPU thread. It is slower than on Cloudflare Pages, but it works.
+  CPU thread. The optional isolated tab can use more threads on supported devices.
 - **Model servers on the learner's network.** The site is https, so a plain
   http server on another computer is blocked as mixed content. Exceptions:
   `localhost`, and Chrome's local network access prompt for private addresses.

@@ -6,7 +6,7 @@ const SAFE_PATH = /^\/(?:[A-Za-z0-9._~-]+\/)*$/;
 
 /**
  * Normalise and validate a public base path. GitHub Pages project sites live
- * under /<repo-name>/ (the default); Cloudflare Pages serves from '/'.
+ * under /<repo-name>/. The standalone Space and a custom domain use '/'.
  */
 export function resolveBasePath(input: string | undefined): string {
   const raw = input?.trim() ?? '';

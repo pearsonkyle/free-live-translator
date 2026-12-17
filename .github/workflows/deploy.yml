@@ -1,4 +1,4 @@
-name: CI and deploy to GitHub Pages
+name: Test and publish the translator
 
 on:
   push:
@@ -37,22 +37,37 @@ jobs:
           path: .cache/content
           key: content-${{ hashFiles('scripts/build-content.mjs', 'content/**') }}
       - run: npm run content
-      - name: Select Pages mount
+      - name: Build and test the Pages mount
         env:
-          MOUNT: ${{ vars.PAGES_BASE_PATH || format('/{0}/', github.event.repository.name) }}
-        run: echo "BASE_PATH=$MOUNT" >> "$GITHUB_ENV"
-      - run: npm run build
-      # Loads both models in headless Chrome and translates a sentence.
-      - run: npm run e2e
-      # Saves everything for offline on a fresh profile, turns the network off and
-      # opens every page, then translates and reads aloud with no connection.
-      - run: npm run e2e:offline
-      - if: github.event_name != 'pull_request'
+          BASE_PATH: ${{ vars.PAGES_BASE_PATH || format('/{0}/', github.event.repository.name) }}
+        run: bash scripts/check-site.sh
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Test the same app at the domain root
+        if: vars.PAGES_BASE_PATH != '/'
+        env:
+          BASE_PATH: /
+        run: bash scripts/check-site.sh
+      - name: Bundle the tested root build
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.HF_SPACE_ENABLED == 'true'
+        run: |
+          mkdir dist/showcase
+          cp docs/images/{mo-stargazing,learn,clips-taxi,mo-phone}.png dist/showcase/
+          cp deploy/space/README.md dist/
+          tar -cf space.tar -C dist .
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.HF_SPACE_ENABLED == 'true'
+        with:
+          name: static-space
+          path: space.tar
+          compression-level: 0
+          retention-days: 1
 
   deploy:
+    outputs:
+      site: ${{ steps.deployment.outputs.page_url }}
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
@@ -66,55 +81,61 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Optional second host. Skipped until the CLOUDFLARE_API_TOKEN and
-  # CLOUDFLARE_ACCOUNT_ID repository secrets exist (see docs/hosting.md).
-  deploy-cloudflare:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+  deploy-space:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.HF_SPACE_ENABLED == 'true'
     needs: build
     runs-on: ubuntu-latest
-    env:
-      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
-      CLOUDFLARE_PROJECT: free-live-translator
+    environment:
+      name: hugging-face
+      url: https://huggingface.co/spaces/pearsonkyle/free-live-translator
     steps:
-      - if: env.HAS_CLOUDFLARE != 'true'
-        run: echo "Cloudflare secrets not set; skipping Cloudflare Pages deploy."
-      - if: env.HAS_CLOUDFLARE == 'true'
-        uses: actions/checkout@v4
-      - if: env.HAS_CLOUDFLARE == 'true'
-        uses: actions/setup-node@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: static-space
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir site
+          tar -xf space.tar -C site
+          test -s site/sw.js && test -s site/index.html && test -s site/README.md
+          python -m pip install huggingface_hub==0.36.2
+      - name: Publish the static mirror in one Hub commit
+        env:
+          HF_TOKEN: ${{ secrets.HF_SPACE_TOKEN }}
+        run: |
+          python - <<'PY'
+          from huggingface_hub import HfApi
+          import os
+          from pathlib import Path
+
+          repo = "pearsonkyle/free-live-translator"
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          space = api.space_info(repo)
+          if space.private or space.sdk != "static" or list(Path("site").rglob("*.gguf")):
+              raise SystemExit("Expected a public static Space without bundled LLM weights")
+          api.upload_folder(
+              repo_id=repo, repo_type="space", folder_path="site",
+              parent_commit=space.sha, delete_patterns=["*"],
+              commit_message="Mirror " + os.environ["GITHUB_SHA"],
+          )
+          PY
+
+  verify:
+    if: always() && !cancelled() && needs.deploy.result == 'success'
+    needs: [deploy, deploy-space]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - if: env.HAS_CLOUDFLARE == 'true'
-        run: npm ci
-      - if: env.HAS_CLOUDFLARE == 'true'
-        uses: actions/cache@v4
-        with:
-          path: .cache
-          key: models-${{ hashFiles('scripts/fetch-models.mjs', 'scripts/fetch-mt-model.mjs', 'scripts/mt-config.mjs', 'scripts/fetch-tts.mjs', 'scripts/tts-config.mjs') }}
-      - if: env.HAS_CLOUDFLARE == 'true'
-        run: npm run models
-      - if: env.HAS_CLOUDFLARE == 'true'
-        uses: actions/cache@v4
-        with:
-          path: .cache/content
-          key: content-${{ hashFiles('scripts/build-content.mjs', 'content/**') }}
-      - if: env.HAS_CLOUDFLARE == 'true'
-        run: npm run content
-      # Cloudflare serves the site from the domain root.
-      - if: env.HAS_CLOUDFLARE == 'true'
-        run: npm run build
+      - run: npm ci
+      - name: Check live Pages
         env:
-          BASE_PATH: /
-      - if: env.HAS_CLOUDFLARE == 'true'
-        name: Create Cloudflare Pages project if missing
-        run: npx --yes wrangler@4 pages project create "$CLOUDFLARE_PROJECT" --production-branch=main || true
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - if: env.HAS_CLOUDFLARE == 'true'
-        name: Deploy to Cloudflare Pages
-        run: npx --yes wrangler@4 pages deploy dist --project-name="$CLOUDFLARE_PROJECT" --branch=main
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SITE: ${{ needs.deploy.outputs.site }}
+        run: node scripts/verify-host.mjs "$SITE" "$GITHUB_SHA"
+      - name: Check live Space
+        if: always() && !cancelled() && needs.deploy-space.result == 'success'
+        run: node scripts/verify-host.mjs https://pearsonkyle-free-live-translator.hf.space/ "$GITHUB_SHA"
