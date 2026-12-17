@@ -45,6 +45,22 @@ const pairs = [
     /^(?!.*[没不]).*我.{0,4}买.{0,3}明天.{0,2}票/u,
   ],
 ] as const;
+// Both 去了 and 去过 can describe a visit within the specified week.
+const visitedBeijing = /^(?!.*[没不未])(?=.*(?:上周|上个星期|上星期))(?=.*我.*去[了过]?北京)/u;
+it('checks the speaker, time and polarity without requiring one aspect marker', () => {
+  for (const value of ['我上周去了北京。', '上周我去过北京。', '我上星期去北京了。']) {
+    expect(visitedBeijing.test(value)).toBe(true);
+  }
+  for (const value of [
+    '我上周没去北京。',
+    '他上周去了北京。',
+    '我去年去过北京。',
+    '我上周未去北京。',
+  ]) {
+    expect(visitedBeijing.test(value)).toBe(false);
+  }
+});
+
 // Separate prompts to check transfer after changing the practice instructions.
 const transfer = [
   [
@@ -66,7 +82,7 @@ const transfer = [
     'Translate into English: 我上周没去北京。',
     /^(?=.*last week)(?=.*\bI.*(?:did not|didn.t).*go.*Beijing)/iu,
     'Now say the opposite in Chinese, keeping the time.',
-    /^(?!.*[没不])(?=.*(?:上周|上个星期|上星期))(?=.*我.*去了?北京)/u,
+    visitedBeijing,
   ],
 ] as const;
 const url = process.env['WEBSITE_BASELINE_URL'];
