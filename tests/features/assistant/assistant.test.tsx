@@ -354,11 +354,15 @@ it('keeps a translation isolated and restores the exchange for the next turn', a
   expect(deps.navigate).not.toHaveBeenCalled();
 });
 
-it.each([true, false])(
-  'keeps stuck replies out of future turns (streaming %s)',
-  async (streaming) => {
+it.each([
+  [true, '我想喝茶。' + '用 成语 表达 我的 意愿 '.repeat(6)],
+  [false, '我想喝茶。' + '用 成语 表达 我的 意愿 '.repeat(6)],
+  [true, '我哋嘅年幼弟弟' + '喎'.repeat(12)],
+  [false, '我哋嘅年幼弟弟' + '喎 '.repeat(12) + '。'],
+] as const)(
+  'keeps stuck replies out of future turns (streaming %s, case %#)',
+  async (streaming, loop) => {
     const deps = { navigate: vi.fn(), currentPath: () => '/learn', locale: 'en' as const };
-    const loop = '我想喝茶。' + '用 成语 表达 我的 意愿 '.repeat(6);
     if (streaming) {
       vi.spyOn(provider, 'chat').mockImplementationOnce((request) => {
         request.onText?.(loop);

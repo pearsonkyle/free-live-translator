@@ -1,7 +1,15 @@
 /** Stop a stuck prose stream. Ignore isolated stutters, punctuation and short drills. */
 export function repeatsPhrase(reply: string, request: string): boolean {
-  if (reply.length < 40) return false;
+  if (reply.length < 12) return false;
   const text = reply.slice(-768).replace(/\s+/gu, '');
+  // Some Cantonese outputs get stuck on a single sentence-final particle.
+  // Check the whole streamed chunk, including runs followed by punctuation.
+  let source: string | undefined;
+  for (const run of text.matchAll(/(\p{Script=Han})\1{11,}/gu)) {
+    source ??= request.replace(/\s+/gu, '');
+    if (!source.includes(run[0])) return true;
+  }
+  if (text.length < 40) return false;
   const match = /(.{8,64}?)\1{4}/u.exec(text);
   return !!match && /\p{L}/u.test(match[0]) && !request.replace(/\s+/gu, '').includes(match[0]);
 }
