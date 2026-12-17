@@ -71,6 +71,7 @@ export interface StrokeResult {
 }
 
 export interface WritingScore {
+  gradeOrder?: boolean;
   /** 0–100. */
   score: number;
   parts: Record<keyof typeof WEIGHTS, number>;
@@ -194,6 +195,30 @@ export function checkStroke(drawn: Curve, reference: Curve): { pass: boolean } &
   };
 }
 
+/** Rank unfinished strokes in pad coordinates. A backwards stroke should
+ * point to its own outline for help, but must still pass the direction check. */
+export function closestStroke(
+  drawn: Curve,
+  references: readonly Curve[],
+  completed: readonly number[],
+) {
+  const samples = resample(drawn, POINTS);
+  let best: { index: number; pass: boolean; cost: number } | undefined;
+  for (const [index, reference] of references.entries()) {
+    if (completed.includes(index) || !reference.length) continue;
+    const points = resample(reference, POINTS);
+    let forward = 0,
+      backward = 0;
+    samples.forEach((point, i) => {
+      forward += distance(point, points[i] ?? point);
+      backward += distance(point, points[points.length - 1 - i] ?? point);
+    });
+    const cost = Math.min(forward, backward);
+    if (!best || cost < best.cost) best = { index, cost, pass: checkStroke(drawn, reference).pass };
+  }
+  return best;
+}
+
 function inversions(sequence: readonly number[]): number {
   let count = 0;
   for (let i = 0; i < sequence.length; i += 1) {
@@ -234,7 +259,11 @@ const LONG = 1.4;
 /** Mistakes that keep a character from the top rating, however good the rest. */
 const SERIOUS = new Set<Tip['kind']>(['missing', 'extra', 'reversed', 'order']);
 
-export function scoreCharacter(drawn: readonly Curve[], reference: readonly Curve[]): WritingScore {
+export function scoreCharacter(
+  drawn: readonly Curve[],
+  reference: readonly Curve[],
+  { gradeOrder = true } = {},
+): WritingScore {
   const raw = drawn.filter((stroke) => stroke.length > 0);
   const target = frameOf(reference);
   const own = frameOf(raw);
@@ -302,7 +331,7 @@ export function scoreCharacter(drawn: readonly Curve[], reference: readonly Curv
       return;
     }
     const reversed = pair.direction < -0.3;
-    const late = outOfOrder.has(index);
+    const late = gradeOrder && outOfOrder.has(index);
     const lengthScore = gauss(Math.log(pair.length), 0.4);
     shapes.push(pair.shape * lengthScore);
     directions.push(Math.max(0, pair.direction));
@@ -379,16 +408,21 @@ export function scoreCharacter(drawn: readonly Curve[], reference: readonly Curv
   };
   const total =
     parts.shape * WEIGHTS.shape +
-    parts.order * WEIGHTS.order +
+    (gradeOrder ? parts.order * WEIGHTS.order : 0) +
     parts.direction * WEIGHTS.direction +
     parts.position * WEIGHTS.position +
     parts.overlap * WEIGHTS.overlap;
-  const score = raw.length === 0 ? 0 : Math.round(Math.max(0, Math.min(100, total)));
+  const score =
+    raw.length === 0
+      ? 0
+      : Math.round(
+          Math.max(0, Math.min(100, gradeOrder ? total : (total * 100) / (100 - WEIGHTS.order))),
+        );
   const size = own.spread / (target.spread || 1);
   if (raw.length > 0 && (size < 0.6 || size > 1.5)) {
     tips.push({ kind: 'size', bigger: size < 0.6 });
   }
   const serious = tips.some((tip) => SERIOUS.has(tip.kind));
   const rating = ratingFor(serious ? Math.min(score, 84) : score);
-  return { score, parts, strokes: results, tips, rating };
+  return { score, parts, strokes: results, tips, rating, gradeOrder };
 }

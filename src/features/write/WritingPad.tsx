@@ -1,7 +1,7 @@
-import { useState, type JSX } from 'react';
+import { useEffect, useState, type JSX } from 'react';
 import type { Point } from '../../engines/writing/geometry';
 import {
-  checkStroke,
+  closestStroke,
   scoreCharacter,
   type Verdict,
   type WritingScore,
@@ -22,11 +22,14 @@ interface PadState {
   /** Drawn strokes; in guided mode, the accepted ones. */
   strokes: Point[][];
   result: WritingScore | null;
-  /** Guided mode: misses on the current stroke, in all, and hints shown. */
-  misses: number;
+  /** Reference indices in drawing order, so undo returns the right stroke. */
+  completed: number[];
+  misses: Partial<Record<number, number>>;
+  flash: number | null;
+  pinned: number[];
   totalMisses: number;
   hints: number;
-  hinted: boolean;
+
   /** The last missed stroke, shown briefly. */
   missed: Point[] | null;
 }
@@ -34,15 +37,15 @@ interface PadState {
 const EMPTY: PadState = {
   strokes: [],
   result: null,
-  misses: 0,
+  completed: [],
+  misses: {},
+  flash: null,
+  pinned: [],
   totalMisses: 0,
   hints: 0,
-  hinted: false,
+
   missed: null,
 };
-
-/** Misses on one stroke before guided mode shows it. */
-export const MISSES_BEFORE_HINT = 2;
 
 /**
  * The writing square: trace over the model, write stroke by stroke with
@@ -64,8 +67,18 @@ export function WritingPad({
   const { strokes, result } = state;
   const guided = mode === 'guided';
 
+  useEffect(() => {
+    if (state.flash === null) return;
+    const timer = window.setTimeout(() => {
+      setState((now) => ({ ...now, flash: null, missed: null }));
+    }, 1000);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [state.flash, state.totalMisses]);
+
   const finish = (next: PadState): PadState => {
-    const score = scoreCharacter(next.strokes, model.medians);
+    const score = scoreCharacter(next.strokes, model.medians, { gradeOrder: !guided });
     const done = { ...next, result: score, missed: null };
     onResult?.({
       mode,
@@ -86,35 +99,43 @@ export function WritingPad({
       setState((now) => ({ ...now, strokes: [...now.strokes, stroke] }));
       return;
     }
-    const expected = model.medians[strokes.length];
-    if (!expected) {
-      return;
-    }
-    if (checkStroke(stroke, expected).pass) {
+    const match = closestStroke(stroke, model.medians, state.completed);
+    if (!match) return;
+    const { index, pass } = match;
+    if (pass) {
       const next: PadState = {
         ...state,
         strokes: [...strokes, stroke],
-        misses: 0,
-        hinted: false,
+        completed: [...state.completed, index],
+        pinned: state.pinned.filter((id) => id !== index),
+        misses: { ...state.misses, [index]: 0 },
         missed: null,
+        flash: null,
       };
       setState(next.strokes.length === total ? finish(next) : next);
       return;
     }
-    const misses = state.misses + 1;
-    const showHint = misses >= MISSES_BEFORE_HINT && !state.hinted;
+    const count = (state.misses[index] ?? 0) + 1;
+    const pin = count >= 2 && !state.pinned.includes(index);
     setState({
       ...state,
-      misses,
-      totalMisses: state.totalMisses + 1,
-      hinted: state.hinted || showHint,
-      hints: state.hints + (showHint ? 1 : 0),
       missed: stroke,
+      flash: index,
+      misses: { ...state.misses, [index]: count },
+      totalMisses: state.totalMisses + 1,
+      hints: state.hints + (pin ? 1 : 0),
+      pinned: pin ? [...state.pinned, index] : state.pinned,
     });
   };
 
   const undo = (): void => {
-    setState((now) => ({ ...now, strokes: now.strokes.slice(0, -1), missed: null }));
+    setState((now) => ({
+      ...now,
+      strokes: now.strokes.slice(0, -1),
+      completed: now.completed.slice(0, -1),
+      missed: null,
+      flash: null,
+    }));
   };
   const clear = (): void => {
     setState((now) => ({ ...EMPTY, totalMisses: now.totalMisses, hints: now.hints }));
@@ -122,8 +143,20 @@ export function WritingPad({
   const again = (): void => {
     setState(EMPTY);
   };
+  const available = (i: number) => !state.completed.includes(i) && !state.pinned.includes(i);
+  const target =
+    state.flash !== null && available(state.flash)
+      ? state.flash
+      : model.medians.findIndex((_, i) => available(i));
   const hint = (): void => {
-    setState((now) => (now.hinted ? now : { ...now, hinted: true, hints: now.hints + 1 }));
+    if (target < 0) return;
+    setState((now) => ({
+      ...now,
+      pinned: [...now.pinned, target],
+      hints: now.hints + 1,
+      flash: null,
+      missed: null,
+    }));
   };
   const check = (): void => {
     if (strokes.length > 0) {
@@ -138,17 +171,17 @@ export function WritingPad({
       verdicts.set(stroke.drawn, stroke.verdict);
     }
   }
-  const next = guided && !result ? model.outlines[strokes.length] : undefined;
-  const nextMedian = guided && !result ? model.medians[strokes.length] : undefined;
+  const highlights = new Set(state.pinned);
+  if (state.flash !== null) highlights.add(state.flash);
 
   const status = result
     ? t.score(result.score)
     : guided
-      ? state.missed
-        ? state.hinted
+      ? state.flash !== null && !state.pinned.includes(state.flash)
+        ? t.missed
+        : state.pinned.length > 0
           ? t.hintShown
-          : t.missed
-        : t.guidedProgress(strokes.length, total)
+          : t.guidedProgress(strokes.length, total)
       : t.strokeCount(strokes.length, total);
 
   return (
@@ -164,20 +197,24 @@ export function WritingPad({
             model.outlines.map((path, i) => <path key={i} className="model-stroke" d={path} />)}
           {guided &&
             !result &&
-            model.outlines
-              .slice(0, strokes.length)
-              .map((path, i) => <path key={i} className="model-stroke done" d={path} />)}
-          {next !== undefined && state.hinted && <path className="model-stroke hint" d={next} />}
+            state.completed.map((i) => (
+              <path key={i} className="model-stroke done" d={model.outlines[i]} />
+            ))}
+          {guided &&
+            !result &&
+            Array.from(highlights, (i) => (
+              <path key={'hint' + String(i)} className="model-stroke hint" d={model.outlines[i]} />
+            ))}
         </g>
-        {nextMedian && state.hinted && nextMedian[0] && (
-          <circle className="hint-start" cx={nextMedian[0].x} cy={nextMedian[0].y} r={0.025} />
-        )}
-        {!guided &&
-          strokes.map((stroke, i) => (
-            <InkStroke key={i} stroke={stroke} className={verdicts.get(i) ?? ''} />
-          ))}
         {guided &&
-          result &&
+          !result &&
+          Array.from(highlights, (i) => {
+            const start = model.medians[i]?.[0];
+            return start ? (
+              <circle key={i} className="hint-start" cx={start.x} cy={start.y} r={0.025} />
+            ) : null;
+          })}
+        {(!guided || result) &&
           strokes.map((stroke, i) => (
             <InkStroke key={i} stroke={stroke} className={verdicts.get(i) ?? ''} />
           ))}
@@ -219,12 +256,16 @@ export function WritingPad({
               type="button"
               className="btn ghost"
               onClick={clear}
-              disabled={strokes.length === 0 && !state.missed}
+              disabled={
+                strokes.length === 0 &&
+                Object.keys(state.misses).length === 0 &&
+                highlights.size === 0
+              }
             >
               {t.clear}
             </button>
             {guided ? (
-              <button type="button" className="btn" onClick={hint} disabled={state.hinted}>
+              <button type="button" className="btn" onClick={hint} disabled={target < 0}>
                 {t.hint}
               </button>
             ) : (

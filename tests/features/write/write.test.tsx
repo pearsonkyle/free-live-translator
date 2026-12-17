@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../../../src/data/db';
@@ -89,7 +89,55 @@ describe('writing pad', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/out of 100/);
   });
 
-  it('guides one stroke at a time and shows the next after two misses', () => {
+  it('accepts 好 in reverse stroke order without an order penalty and undoes the actual last stroke', () => {
+    const results: PadResult[] = [];
+    const hao = model('好');
+    render(<WritingPad model={hao} mode="guided" onResult={(result) => results.push(result)} />);
+    const pad = screen.getByRole('img');
+    const reversed = [...hao.medians].reverse();
+    draw(pad, reversed[0] ?? []);
+    expect(pad.querySelector('path.done')).toHaveAttribute('d', hao.outlines.at(-1));
+    draw(pad, reversed[0] ?? []);
+    expect(pad.querySelectorAll('path.done')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(pad.querySelectorAll('path.done')).toHaveLength(0);
+    for (const stroke of reversed) draw(pad, stroke);
+    expect(results[0]?.score.score).toBe(100);
+    expect(results[0]?.score.tips).toHaveLength(0);
+  });
+  it('flashes the closest stroke for one second and remembers misses separately', () => {
+    vi.useFakeTimers();
+    try {
+      const hao = model('好');
+      render(<WritingPad model={hao} mode="guided" />);
+      const pad = screen.getByRole('img');
+      const miss = (i: number) => {
+        draw(pad, [...(hao.medians[i] ?? [])].reverse());
+      };
+      const advance = (ms: number) => {
+        act(() => {
+          vi.advanceTimersByTime(ms);
+        });
+      };
+      miss(5);
+      advance(999);
+      expect(pad.querySelector('path.hint')).toHaveAttribute('d', hao.outlines[5]);
+      advance(1);
+      expect(pad.querySelector('path.hint')).toBeNull();
+      miss(0);
+      advance(1000);
+      expect(pad.querySelector('path.hint')).toBeNull();
+      miss(5);
+      advance(2000);
+      draw(pad, hao.medians[1] ?? []);
+      expect(pad.querySelector('path.hint')).toHaveAttribute('d', hao.outlines[5]);
+      draw(pad, hao.medians[5] ?? []);
+      expect(pad.querySelector('path.hint')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it('keeps a hint after two misses and counts it once', () => {
     const results: PadResult[] = [];
     const ten = model('十');
     render(<WritingPad model={ten} mode="guided" onResult={(result) => results.push(result)} />);
@@ -99,7 +147,7 @@ describe('writing pad', () => {
     draw(pad, wrong);
     expect(screen.getByRole('status')).toHaveTextContent('Not quite');
     draw(pad, wrong);
-    expect(screen.getByRole('status')).toHaveTextContent('The next stroke is highlighted');
+    expect(screen.getByRole('status')).toHaveTextContent('Follow the highlight');
     expect(pad.querySelector('path.hint')).not.toBeNull();
     draw(pad, ten.medians[0] ?? []);
     expect(screen.getByRole('status')).toHaveTextContent('Stroke 2 of 2');

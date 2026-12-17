@@ -284,6 +284,8 @@ Synthetic voices can flatten individual tones or choose a different reading for
 a character in isolation. Cantonese uses one speaker with a simulated lower
 option. The same fallback is available while the Mandarin cast downloads.
 
+In [Guided writing](https://pearsonkyle.github.io/free-live-translator/write/好), draw the strokes in any order. A miss shows the closest unfinished stroke for one second. Miss it again and the guide stays until you draw it correctly. [Start at the dot](docs/images/guided-writing.png). **Trace** and **From memory** still grade stroke order.
+
 Open a character and tap **Clear & practise** beside **Play strokes**.
 Use a finger, mouse or pressure-sensitive pen, then tap **Check** to see
 shape, order, direction, placement and overlap. Try **Write it again** to retry.

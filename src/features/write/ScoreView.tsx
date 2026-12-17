@@ -29,6 +29,7 @@ export function ScoreView({
       </div>
       <ul className="score-parts">
         {PARTS.map((part) => {
+          if (part === 'order' && score.gradeOrder === false) return null;
           const value = Math.round(score.parts[part] * 100);
           return (
             <li key={part}>

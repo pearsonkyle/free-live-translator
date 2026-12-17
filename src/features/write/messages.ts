@@ -101,7 +101,8 @@ const en: WriteMessages = {
   modes: { trace: 'Trace', guided: 'Guided', free: 'From memory' },
   modeDetail: {
     trace: 'Write over the grey model, then check.',
-    guided: 'One stroke at a time. After two misses, the next stroke is shown.',
+    guided:
+      'Write in any order. A missed stroke lights up for one second. Miss it again and it stays lit.',
     free: 'A blank square, scored when you check.',
   },
   pad: (char) => `Writing square for ${char}`,
@@ -118,7 +119,7 @@ const en: WriteMessages = {
   guidedProgress: (done, total) =>
     `Stroke ${String(Math.min(done + 1, total))} of ${String(total)}`,
   missed: 'Not quite. Try that stroke again.',
-  hintShown: 'The next stroke is highlighted.',
+  hintShown: 'Follow the highlight from the dot.',
   loading: 'Loading the strokes…',
   noStrokes:
     'There is no stroke data for this character here, so it cannot be scored. Download "Stroke order for every character" in Offline, or write it on paper.',
@@ -135,7 +136,7 @@ const en: WriteMessages = {
     overlap: 'Overlap',
   },
   legend: { good: 'Good', fair: 'Close', poor: 'Look again' },
-  noTips: 'Every stroke is in order and in place.',
+  noTips: 'Every stroke is in place.',
   tips: {
     missing: (stroke) => `Stroke ${String(stroke)} is missing.`,
     extra: (drawn) => `Your stroke ${String(drawn)} is not part of this character.`,
@@ -235,7 +236,7 @@ const zhHans: WriteMessages = {
   modes: { trace: '描红', guided: '分步', free: '默写' },
   modeDetail: {
     trace: '照着灰色的范字描，写完再检查。',
-    guided: '一笔一笔写。错两次以后，会提示下一笔。',
+    guided: '笔顺不限。写错时，最接近的笔画会亮一秒。再错一次就会一直亮到写对为止。',
     free: '空白格子，写完检查打分。',
   },
   pad: (char) => `「${char}」的书写格`,
@@ -252,7 +253,7 @@ const zhHans: WriteMessages = {
   guidedProgress: (done, total) =>
     `第 ${String(Math.min(done + 1, total))} 笔，共 ${String(total)} 笔`,
   missed: '不太对，再写一次这一笔。',
-  hintShown: '下一笔已经标出来了。',
+  hintShown: '从圆点开始，沿高亮笔画写。',
   loading: '正在载入笔画…',
   noStrokes:
     '这里没有这个字的笔画数据，所以无法打分。可以在「离线」里下载「所有汉字的笔顺」，或者在纸上写。',
@@ -263,7 +264,7 @@ const zhHans: WriteMessages = {
   ratings: { 1: '重来', 2: '困难', 3: '良好', 4: '简单' },
   parts: { shape: '形状', order: '笔顺', direction: '方向', position: '位置', overlap: '重合' },
   legend: { good: '好', fair: '接近', poor: '再看看' },
-  noTips: '每一笔的顺序和位置都对。',
+  noTips: '每一笔的位置都对。',
   tips: {
     missing: (stroke) => `少了第 ${String(stroke)} 笔。`,
     extra: (drawn) => `你写的第 ${String(drawn)} 笔不属于这个字。`,
@@ -346,7 +347,7 @@ const zhHant: WriteMessages = {
   modes: { trace: '描紅', guided: '分步', free: '默寫' },
   modeDetail: {
     trace: '照着灰色的範字描，寫完再檢查。',
-    guided: '一筆一筆寫。錯兩次以後，會提示下一筆。',
+    guided: '筆順不限。寫錯時，最接近的筆畫會亮一秒。再錯一次就會一直亮到寫對為止。',
     free: '空白格子，寫完檢查評分。',
   },
   pad: (char) => `「${char}」的書寫格`,
@@ -363,7 +364,7 @@ const zhHant: WriteMessages = {
   guidedProgress: (done, total) =>
     `第 ${String(Math.min(done + 1, total))} 筆，共 ${String(total)} 筆`,
   missed: '不太對，再寫一次這一筆。',
-  hintShown: '下一筆已經標出來了。',
+  hintShown: '從圓點開始，沿高亮筆畫寫。',
   loading: '正在載入筆畫…',
   noStrokes:
     '這裏沒有這個字的筆畫資料，所以無法評分。可以在「離線」下載「所有漢字的筆順」，或者在紙上寫。',
@@ -374,7 +375,7 @@ const zhHant: WriteMessages = {
   ratings: { 1: '重來', 2: '困難', 3: '良好', 4: '簡單' },
   parts: { shape: '形狀', order: '筆順', direction: '方向', position: '位置', overlap: '重合' },
   legend: { good: '好', fair: '接近', poor: '再看看' },
-  noTips: '每一筆的順序和位置都對。',
+  noTips: '每一筆的位置都對。',
   tips: {
     missing: (stroke) => `少了第 ${String(stroke)} 筆。`,
     extra: (drawn) => `你寫的第 ${String(drawn)} 筆不屬於這個字。`,
