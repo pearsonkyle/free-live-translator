@@ -407,7 +407,15 @@ function PanelContent(): JSX.Element {
               case 'error':
                 return (
                   <div key={item.id} className="assistant-error" role="alert">
-                    <p>{errors[item.error]}</p>
+                    <p>
+                      {item.error === 'repetition'
+                        ? locale === 'en'
+                          ? 'Mo started repeating a phrase, so the reply stopped. Try asking in a different way.'
+                          : locale === 'zh-Hans'
+                            ? '小墨开始重复同一句话，已停止回答。请换个方式提问。'
+                            : '小墨開始重複同一句話，已停止回答。請換個方式提問。'
+                        : errors[item.error]}
+                    </p>
                     {item.detail && item.error === 'server' && (
                       <p className="muted small">{item.detail}</p>
                     )}

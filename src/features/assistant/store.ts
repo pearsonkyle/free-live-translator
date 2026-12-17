@@ -1,3 +1,4 @@
+import { repeatsPhrase } from './repetition';
 import { dictionaryRequest } from './dictionaryRequest';
 import { navigationRequest } from './navigationRequest';
 import { cantonesePractice, practicePrompt, practiceTurns } from './practicePrompt';
@@ -48,7 +49,7 @@ export type AssistantItem =
       undo?: () => Promise<void>;
       undone?: boolean;
     }
-  | { id: string; kind: 'error'; error: AiErrorKind; detail: string };
+  | { id: string; kind: 'error'; error: AiErrorKind | 'repetition'; detail: string };
 
 export interface AssistantDeps {
   navigate: (path: string) => void;
@@ -107,7 +108,9 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
     const media = attachments.length > 0 ? { attachments } : {};
     controller?.abort();
     controller = new AbortController();
-    const signal = controller.signal;
+    const active = controller;
+    const signal = active.signal;
+    const repetition = new AiError('aborted', 'Repeated phrase');
     const turn = generation;
     const asked: ChatMessage = { role: 'user', content: question, ...media };
     set((now) => ({
@@ -224,7 +227,11 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
         context: config.provider === 'browser' ? Math.min(config.context, 8192) : config.context,
         signal,
         onText: (draft) => {
-          if (turn === generation) {
+          if (turn === generation && !signal.aborted) {
+            if (repeatsPhrase(draft, question)) {
+              active.abort(repetition);
+              return;
+            }
             set({ draft });
           }
         },
@@ -247,6 +254,9 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
       });
       if (turn !== generation) {
         return;
+      }
+      if (signal.reason === repetition || repeatsPhrase(result.reply, question)) {
+        throw repetition;
       }
       let check: ReplyCheck | null = null;
       try {
@@ -281,10 +291,11 @@ export const useAssistant = create<AssistantStore>()((set, get) => ({
       if (turn !== generation) {
         return;
       }
-      const kind: AiErrorKind = error instanceof AiError ? error.kind : 'server';
+      const repeating = error === repetition || signal.reason === repetition;
+      const kind = repeating ? 'repetition' : error instanceof AiError ? error.kind : 'server';
       const detail = error instanceof Error ? error.message : String(error);
       set((now) => ({
-        history: [...now.history, withoutMedia(asked)],
+        history: repeating ? now.history : [...now.history, withoutMedia(asked)],
         items:
           kind === 'aborted'
             ? now.items

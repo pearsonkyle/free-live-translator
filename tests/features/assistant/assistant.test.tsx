@@ -353,3 +353,40 @@ it('keeps a translation isolated and restores the exchange for the next turn', a
   expect(script.requests[1]?.tools).toEqual([]);
   expect(deps.navigate).not.toHaveBeenCalled();
 });
+
+it.each([true, false])(
+  'keeps stuck replies out of future turns (streaming %s)',
+  async (streaming) => {
+    const deps = { navigate: vi.fn(), currentPath: () => '/learn', locale: 'en' as const };
+    const loop = '我想喝茶。' + '用 成语 表达 我的 意愿 '.repeat(6);
+    if (streaming) {
+      vi.spyOn(provider, 'chat').mockImplementationOnce((request) => {
+        request.onText?.(loop);
+        expect(request.signal?.aborted).toBe(true);
+        return Promise.reject(new DOMException('Stopped', 'AbortError'));
+      });
+    } else {
+      script.steps = [{ content: loop }];
+    }
+    await useAssistant.getState().send('How do I say I would like tea?', deps);
+    expect(useAssistant.getState().items.at(-1)).toMatchObject({
+      kind: 'error',
+      error: 'repetition',
+    });
+    expect(useAssistant.getState().history).toHaveLength(0);
+    expect(useAssistant.getState().draft).toBe('');
+    await useAssistant.getState().send('Tell me something else.', deps);
+    expect(useAssistant.getState().items.at(-1)).toMatchObject({ kind: 'reply', text: 'Done.' });
+  },
+);
+
+it('preserves intentional repetition in the source sentence', async () => {
+  const source = 'Please come home. '.repeat(6);
+  script.steps = [{ content: source }];
+  await useAssistant.getState().send('Repeat this exactly. ' + source, {
+    navigate: vi.fn(),
+    currentPath: () => '/learn',
+    locale: 'en',
+  });
+  expect(useAssistant.getState().items.at(-1)).toMatchObject({ kind: 'reply', text: source });
+});
