@@ -51,8 +51,10 @@ export function NumberStrip({
             onClick={() => {
               onListen();
               setSelected(i);
-              const file = actorTake(actor, d, reading[i] ?? '') ?? 'digit-' + String(i);
-              const recording = import.meta.env.BASE_URL + 'scenes/audio/' + file + '.mp3';
+              const file = actorTake(actor, d, reading[i] ?? '');
+              const base = import.meta.env.BASE_URL + 'scenes/audio/';
+              const src = base + 'digit-' + String(i) + '.mp3';
+              const recording = file ? { solo: base + file + '.mp3', src } : src;
               voice.speak(
                 d,
                 'mandarin',

@@ -141,7 +141,7 @@ function AnimeShorts({
           {t.list.shorts}
         </h2>
         <span className="spacer" />
-        <Link className="small" to="/clips">
+        <Link className="tap-link" to="/clips">
           {t.player.allClips} →
         </Link>
       </div>
@@ -302,7 +302,7 @@ function Course(): JSX.Element {
             </Link>
           ))}
         </div>
-        <a href="#learn-stories" className="small">
+        <a href="#learn-stories" className="tap-link">
           {locale === 'en' ? 'Browse stories by level' : t.stories} ↓
         </a>
       </section>

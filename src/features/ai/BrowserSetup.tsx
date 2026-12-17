@@ -49,7 +49,8 @@ function ModelCard({ model, device }: { model: BrowserModel; device: DeviceInfo 
   const state = downloads.states[model.id] ?? 'missing';
   const progress = downloads.progress[model.id];
   const error = downloads.errors[model.id];
-  const inUse = ai.provider === 'browser' && ai.browserModel === model.id;
+  const selected = ai.provider === 'browser' && ai.browserModel === model.id;
+  const inUse = state === 'ready' && selected;
   const size = formatBytes(downloadSize(model), locale);
   const problem = fitProblem(model, {
     deviceMemoryGb: device.memoryGb,
@@ -157,7 +158,7 @@ function ModelCard({ model, device }: { model: BrowserModel; device: DeviceInfo 
               type="button"
               className="btn ghost"
               onClick={() => {
-                if (inUse) {
+                if (selected) {
                   ai.update({ browserModel: '' });
                   void releaseBrowserEngine();
                 }

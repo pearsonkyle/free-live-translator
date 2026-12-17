@@ -221,7 +221,8 @@ export function VoiceProvider({
               if (pendingRef.current?.key !== key) return null;
             }
             let samples = await load(typeof recording === 'string' ? recording : recording.src);
-            if (typeof recording !== 'string') {
+            const excerpt = typeof recording !== 'string' && 'first' in recording;
+            if (excerpt) {
               const span = wordWindow(samples, sampleRate, recording);
               const start = span?.start;
               const end = span?.end;
@@ -236,10 +237,9 @@ export function VoiceProvider({
                 samples[j] = ((samples[j] ?? 0) * i) / fade;
               }
             }
-            const speed =
-              typeof recording === 'string'
-                ? rate
-                : Math.min(rate, 0.78, Math.max(0.62, samples.length / (sampleRate * 0.4)));
+            const speed = !excerpt
+              ? rate
+              : Math.min(rate, 0.78, Math.max(0.62, samples.length / (sampleRate * 0.4)));
             return { samples: timeStretch(samples, sampleRate, speed), sampleRate };
           } catch {
             // A stopped line must never restart after a late decode failure.

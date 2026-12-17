@@ -55,6 +55,23 @@ export interface LessonText {
   dictionary: Dictionary | null;
 }
 
+// Spoken Cantonese characters absent from the core Mandarin dictionary.
+// Keep these below the course's own words and out of Mandarin segmentation.
+const colloquial = [
+  ['嗰', 'go2', 'that'],
+  ['喺', 'hai2', 'at'],
+  ['嚿', 'gau6', 'a lump or piece'],
+  ['枱', 'toi2', 'table'],
+  ['哋', 'dei6', 'plural suffix'],
+  ['嫲', 'maa4', 'paternal grandmother'],
+  ['攰', 'gui6', 'tired'],
+  ['咁', 'gam3', 'so'],
+  ['𨋢', 'lip1', 'lift'],
+  ['攞', 'lo2', 'to take'],
+  ['㗎', 'gaa3', 'sentence-final particle'],
+  ['餸', 'sung3', 'dish served with rice'],
+] as const;
+
 const same = (text: string): string => text;
 
 export function useLessonText(lang: LessonLang): LessonText {
@@ -69,6 +86,13 @@ export function useLessonText(lang: LessonLang): LessonText {
     const extra = [...WORDS.values()]
       .filter((ref) => ref.lang === lang)
       .map((ref) => entryOf(ref.word));
+    if (lang === 'zh-HK') {
+      for (const [word, jyutping, gloss] of colloquial) {
+        if (!base.first(word)?.jyutping && !extra.some((e) => e.traditional === word)) {
+          extra.push({ ...entryOf({ word, jyutping, gloss }), frequency: 1 });
+        }
+      }
+    }
     return new OverlayDictionary(base, extra);
   }, [base, lang]);
   return useMemo(

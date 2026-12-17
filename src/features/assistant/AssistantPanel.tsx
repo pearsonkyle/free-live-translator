@@ -8,7 +8,11 @@ import { useAiMessages } from '../../ai/messages';
 import type { Attachment } from '../../ai/types';
 import { db } from '../../data/db';
 import { noteDiagrams } from '../../data/notes';
-import { useLocale } from '../../i18n/context';
+import { useLocale, useMessages } from '../../i18n/context';
+import { useSettings } from '../../app/settings';
+import { SpeakerGlyph } from '../../design/SpeakerGlyph';
+import { VoiceProvider } from '../words/voice';
+import { useVoice } from '../words/voiceContext';
 import { DiagramView } from '../notes/DiagramView';
 import '../notes/notes.css';
 import { useDictionary, valueOf } from '../words/useContent';
@@ -129,6 +133,33 @@ function ActionItem({ item }: { item: Extract<AssistantItem, { kind: 'action' }>
   );
 }
 
+/** Read Chinese examples without spelling out the adjacent pinyin and Markdown. */
+function ReplyVoice({ text }: { text: string }): JSX.Element | null {
+  const voice = useVoice();
+  const t = useMessages();
+  const track = useSettings((settings) => settings.track);
+  const examples = text.match(/[0-9]*\p{Script=Han}+(?:[0-9，、！？。]+\p{Script=Han}+)*/gu);
+  const language = examples ? (track === 'cantonese' ? 'cantonese' : 'mandarin') : 'en';
+  const spoken = examples?.join('。') ?? text.replace(/[*_`#]/gu, '').trim();
+
+  if (!spoken || !voice.canSpeak(language, spoken)) return null;
+
+  return (
+    <div className="row">
+      <button
+        type="button"
+        className="btn ghost small-btn"
+        onClick={() => {
+          voice.speak(spoken, language, 0.9);
+        }}
+      >
+        <SpeakerGlyph />
+        {t.readThisAloud} · {t.voiceLanguages[language]}
+      </button>
+    </div>
+  );
+}
+
 function ReplyItem({ item }: { item: Extract<AssistantItem, { kind: 'reply' }> }): JSX.Element {
   const t = useAssistantMessages();
   const dictionary = valueOf(useDictionary());
@@ -136,6 +167,7 @@ function ReplyItem({ item }: { item: Extract<AssistantItem, { kind: 'reply' }> }
   return (
     <div className="assistant-reply">
       <ReplyText text={item.text} dictionary={dictionary} />
+      <ReplyVoice text={item.text} />
       {check && checkFound(check) && (
         <div className="assistant-check" role="note">
           <ul>
@@ -162,6 +194,15 @@ function ReplyItem({ item }: { item: Extract<AssistantItem, { kind: 'reply' }> }
 
 /** The helper's chat: a side panel on wide screens, a sheet on phones. */
 export default function AssistantPanel(): JSX.Element {
+  return (
+    <VoiceProvider>
+      <PanelContent />
+    </VoiceProvider>
+  );
+}
+
+function PanelContent(): JSX.Element {
+  const voice = useVoice();
   const t = useAssistantMessages();
   const errors = useAiMessages().errors;
   const locale = useLocale();
@@ -256,6 +297,12 @@ export default function AssistantPanel(): JSX.Element {
       <aside className="assistant-panel" aria-labelledby={titleId}>
         <header className="assistant-head">
           <h2 id={titleId}>{t.title}</h2>
+          {voice.speaking && (
+            <button type="button" className="btn ghost small-btn" onClick={voice.stop}>
+              <SpeakerGlyph />
+              {t.stop}
+            </button>
+          )}
           <div className="row tight">
             <Link className="btn ghost small-btn" to="/me/ai" title={t.settings}>
               ⚙<span className="visually-hidden">{t.settings}</span>
@@ -264,7 +311,10 @@ export default function AssistantPanel(): JSX.Element {
               type="button"
               className="btn ghost small-btn"
               disabled={assistant.items.length === 0 && !assistant.busy}
-              onClick={assistant.clear}
+              onClick={() => {
+                voice.stop();
+                assistant.clear();
+              }}
             >
               {t.clear}
             </button>

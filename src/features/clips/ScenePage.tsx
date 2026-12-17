@@ -283,7 +283,7 @@ function SceneClip({
         )}
         {collection && (
           <Link
-            className="series-number"
+            className="series-number tap-link"
             to={
               '/clips?series=' +
               collection.id +

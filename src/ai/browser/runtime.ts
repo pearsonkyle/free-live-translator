@@ -35,20 +35,24 @@ export function needsCompatBuild(): boolean {
   return firefox ? !relaxed : !jspi || !relaxed;
 }
 
-/** A blob: address for a runtime file, from our cache or fetched once into it. */
-async function cachedAssetUrl(asset: string): Promise<string> {
+/** Only cache the browser's selected build. The optional runtime is outside the app precache. */
+async function runtimeAsset(asset: string, signal?: AbortSignal): Promise<Response> {
   const absolute = new URL(asset, document.baseURI).href;
   const storage = typeof caches === 'undefined' ? null : await caches.open(RUNTIME_CACHE_NAME);
   let response = (await storage?.match(absolute)) ?? null;
   if (!response) {
-    const fetched = await fetch(absolute);
+    const fetched = await fetch(absolute, signal ? { signal } : {});
     if (!fetched.ok) {
       throw new Error(`Could not load ${absolute}`);
     }
     await storage?.put(absolute, fetched.clone());
     response = fetched;
   }
-  return URL.createObjectURL(await response.blob());
+  return response;
+}
+
+async function cachedAssetUrl(asset: string): Promise<string> {
+  return URL.createObjectURL(await (await runtimeAsset(asset)).blob());
 }
 
 let manager: Promise<ModelManager> | null = null;
@@ -94,6 +98,9 @@ function engine(): Promise<Wllama> {
 /** The model store over wllama's private file storage (OPFS). */
 export function wllamaStore(): ModelStore {
   return {
+    async prepareRuntime(signal) {
+      await runtimeAsset(needsCompatBuild() ? compatWasmAsset : wasmAsset, signal);
+    },
     async download(source, { onProgress, signal }) {
       const models = await modelManager();
       await models.downloadModel(source, {

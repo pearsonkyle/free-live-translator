@@ -22,8 +22,8 @@
         },
         {
           "id": "li",
-          "name": "Wang Li",
-          "zh": "王丽",
+          "name": "Li Hua",
+          "zh": "李华",
           "spot": "right",
           "look": {
             "hair": "bob",
@@ -1009,7 +1009,7 @@
       "speakers": [
         {
           "id": "wang",
-          "name": "Xiaowang",
+          "name": "Xiao Wang",
           "zh": "小王",
           "spot": "left",
           "look": {
@@ -1115,7 +1115,7 @@
       "speakers": [
         {
           "id": "wang",
-          "name": "Xiaowang",
+          "name": "Xiao Wang",
           "zh": "小王",
           "spot": "left",
           "look": {
@@ -1348,8 +1348,8 @@
         },
         {
           "id": "li",
-          "name": "Xiaoli",
-          "zh": "小李",
+          "name": "Li Hua",
+          "zh": "李华",
           "spot": "right",
           "look": {
             "hair": "bob",
@@ -1874,7 +1874,7 @@
       "speakers": [
         {
           "id": "wang",
-          "name": "Xiaowang",
+          "name": "Xiao Wang",
           "zh": "小王",
           "spot": "left",
           "look": {

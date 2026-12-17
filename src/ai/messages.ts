@@ -101,7 +101,7 @@ const en: AiMessages = {
     server:
       'LM Studio, Ollama or llama.cpp on this computer, your home network or your VPN. Fast and private; best with a 4B model or larger.',
     browser:
-      'Download a small model once; it then runs on this device, offline. Slower, and best on a recent phone or computer.',
+      'Download once for offline study. The first answer can take minutes. For live conversation, use Translate.',
   },
   status: {
     off: 'Off',
@@ -234,7 +234,7 @@ const zhHans: AiMessages = {
     off: '不使用模型，助手按钮会隐藏。',
     server:
       '在这台电脑、家庭网络或 VPN 上运行的 LM Studio、Ollama 或 llama.cpp。速度快且私密；最好使用 4B 或更大的模型。',
-    browser: '下载一次小模型，之后在本设备上离线运行。速度较慢，适合较新的手机或电脑。',
+    browser: '下载一次即可离线学习。首次回答可能需要几分钟。实时对话请用翻译。',
   },
   status: {
     off: '关闭',
@@ -361,7 +361,7 @@ const zhHant: AiMessages = {
     off: '不使用模型，助手按鈕會隱藏。',
     server:
       '在這台電腦、家用網絡或 VPN 上運行的 LM Studio、Ollama 或 llama.cpp。速度快且私密；最好使用 4B 或更大的模型。',
-    browser: '下載一次小模型，之後在本裝置上離線運行。速度較慢，適合較新的手機或電腦。',
+    browser: '下載一次即可離線學習。首次回答可能需要幾分鐘。即時對話請用翻譯。',
   },
   status: {
     off: '關閉',

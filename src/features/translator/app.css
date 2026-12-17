@@ -231,8 +231,8 @@ button.small {
 }
 
 .empty {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  max-width: 62ch;
+  margin: 1.25rem auto;
   text-align: center;
   line-height: 1.5;
 }

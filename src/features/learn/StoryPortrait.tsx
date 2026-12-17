@@ -95,7 +95,7 @@ export function StoryPortrait({
       ) : id === 'mark' || id === 'teacher' ? (
         <g
           transform={
-            id === 'teacher' ? 'translate(-352 0) scale(2.08)' : 'translate(-70 -4) scale(2)'
+            id === 'teacher' ? 'translate(-352 -38) scale(2.08)' : 'translate(-70 -4) scale(2)'
           }
         >
           <RetroCel scene="classroom" speaker={id} live={live} />

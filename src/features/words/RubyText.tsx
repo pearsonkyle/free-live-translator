@@ -2,7 +2,7 @@ import { useMemo, useRef, type JSX, type PointerEvent as ReactPointerEvent } fro
 import { useSettings } from '../../app/settings';
 import type { Dictionary } from '../../engines/dictionary/dictionary';
 import { segment, type Token } from '../../engines/dictionary/segment';
-import { displayPinyin, readingKind, readingsFor, type ReadingKind } from './reading';
+import { readingKind, readingsFor, type ReadingKind } from './reading';
 import type { WordStatus } from './saved';
 import { useWords } from './wordsContext';
 
@@ -109,7 +109,7 @@ export function RubyText({
         key={token.start}
         type="button"
         className={status ? `word s-${status}` : 'word'}
-        aria-label={token.entry ? `${token.text} ${displayPinyin(token.entry.pinyin)}` : token.text}
+        aria-label={[token.text, ...parts.map((p) => p.reading)].join(' ').trim()}
         aria-description={preview?.meaning(token.text)}
         onMouseEnter={reveal}
         onMouseLeave={dismiss}

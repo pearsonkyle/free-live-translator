@@ -2,7 +2,7 @@
 
 The [scene gallery](images/series.webp) shows all 82 conversations. Of the original 21, the café, metro and teacher clips use full paintings. The other 18 combine reusable transparent portraits and backgrounds. The illustrations were generated locally with Qwen Image. The browser loads compressed WebP files and draws the animation in SVG.
 
-The [three portrait-based series](../content/clips/series.json) add 48 conversations. Each series has four recurring portraits and four backgrounds. A pair of overlapping SVG clips keeps the shoulders anchored while the head pivots at the collar. The player supplies timing and expression cues. The browser draws vowels, eyelids and local effects such as falling petals. The 36 painted [word illustrations](../src/features/words/art.ts) use the same offline asset directory.
+The [three portrait-based series](../content/clips/series.json) add 48 conversations. Each series has four recurring portraits and four backgrounds. A pair of overlapping SVG clips keeps the shoulders anchored while the head pivots at the collar. The player supplies timing and expression cues. The browser draws vowels, eyelids and local effects such as falling petals. The 187 painted [word illustrations](../src/features/words/art.ts) use the same offline asset directory.
 
 Chapters 2–6 of **Star Cat Maths** each use a locally generated Qwen Image sheet with four panels. [Manga.tsx](../src/features/clips/scene/Manga.tsx) insets each crop, animates quantities and gathers the four panels for a closing quiz. Keep the source at 1280 × 768 with the gutters centred. The scaled planets, chalkboard and transit use coordinates specific to the sheets for chapters 5 and 6. Check those overlays after replacing artwork. The diagrams stay readable when paused or when reduced motion is on.
 
@@ -26,7 +26,7 @@ Each portrait-based episode has one line with a `cutaway` chosen from the scene 
 
 ## Adding a conversation
 
-1. In [scenes.json](../content/clips/scenes.json), reuse each speaker’s ID. The ID connects the portrait, voice settings and links under **Meet the cast**. Names and translations can vary by lesson. Set the speaker’s position with `spot`. The portrait and its facial features turn together.
+1. In [scenes.json](../content/clips/scenes.json), reuse each speaker’s ID. The ID connects the portrait, voice settings and links under **Meet the cast**. Use the bilingual name in the [cast stories](../content/course/stories-cast.json). Document local forms of address in the [cast tests](../tests/features/clips/clips.test.tsx). Set the speaker’s position with `spot`. The portrait and its facial features turn together.
 2. Use a setting from [the scene list](../src/content/clips.ts). Check [RetroCel](../src/features/clips/scene/RetroCel.tsx) for shared sets and [SceneArt](../src/features/clips/scene/SceneArt.tsx) for the three full paintings. A new pairing in a setting with its own painting may need a separate background.
 3. Include the word to highlight in the spoken line. Play the line at both normal and slow speeds. Check that the vocabulary card leaves faces visible and that the active speaker matches the caption.
 4. Check the clip on a narrow phone, in the wider player and with reduced motion. The thumbnail should read clearly with the animation paused.

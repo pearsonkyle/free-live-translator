@@ -480,6 +480,7 @@ async function main() {
       (a, b) => a.kind.localeCompare(b.kind) || a.route.localeCompare(b.route),
     );
     await writeFile(join(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
+    if (args.includes('--strict') && (summary.length || !results.length)) process.exitCode = 1;
     const counts = {};
     for (const entry of summary) {
       counts[entry.kind] = (counts[entry.kind] ?? 0) + 1;

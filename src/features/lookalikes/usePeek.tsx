@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type JSX,
@@ -52,7 +53,8 @@ export function usePeek({
   const [shown, setShown] = useState<Shown | null>(null);
   const press = useRef<Press | null>(null);
 
-  useEffect(() => {
+  // A long press opens the portal from a timer. Bind Escape before the first visible frame.
+  useLayoutEffect(() => {
     if (!shown) {
       return;
     }

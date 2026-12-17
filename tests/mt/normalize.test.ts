@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { looksCantonese, normaliseCantonese, prepareForTranslation } from '../../src/mt/normalize';
+import {
+  looksCantonese,
+  normaliseCantonese,
+  prepareForTranslation,
+  writtenChinese,
+} from '../../src/mt/normalize';
 
 describe('normaliseCantonese', () => {
   it.each([
@@ -73,4 +78,14 @@ describe('prepareForTranslation', () => {
     expect(prepareForTranslation('他是数学系的学生。', 'zh')).toBe('他是数学系的学生。');
     expect(prepareForTranslation('我今天去食堂。', null)).toBe('我今天去食堂。');
   });
+});
+
+it('uses a polite written greeting for a request while preserving phone greetings and numbers', () => {
+  expect(writtenChinese('Hello, where is the train station?', '喂,火车站在哪里?')).toBe(
+    '你好，火车站在哪里？',
+  );
+  expect(writtenChinese('Hello?', '喂?')).toBe('喂？');
+  expect(writtenChinese('It costs 1,500.50 yuan.', '你好, 价格是1,500.50元.')).toBe(
+    '你好，价格是1,500.50元。',
+  );
 });

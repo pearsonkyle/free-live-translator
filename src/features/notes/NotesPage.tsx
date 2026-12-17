@@ -103,7 +103,7 @@ export default function NotesPage(): JSX.Element {
 
   return (
     <WordsProvider>
-      <main className="page split notes-page">
+      <main className={notes?.length ? 'page split notes-page' : 'page narrow notes-page'}>
         <PageHeader title={t.title} lead={t.lead} />
         <div className="split-main">
           {notes === undefined ? null : open ? (

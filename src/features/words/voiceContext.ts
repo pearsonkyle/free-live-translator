@@ -14,6 +14,7 @@ export type SpeechTiming =
 // Syllable offsets are relative to the exact take, with an exclusive end.
 export type Recording =
   | string
+  | { src: string; solo: string }
   | {
       src: string;
       solo?: string | undefined;

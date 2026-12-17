@@ -1,3 +1,5 @@
+import backstories from '../../../content/course/stories-cast.json';
+import solos from '../../../content/clips/solos.json';
 import readings from '../../../content/clips/readings.json';
 import { speechChars } from '../../../src/engines/align/align';
 import { existsSync } from 'node:fs';
@@ -608,4 +610,56 @@ it('saves the same contextual pronunciation and short meaning shown in a story',
     romanisation: 'fēng zheng',
     gloss: 'kite',
   });
+});
+
+it('keeps every cast story connected to its actor, cover, both voice tracks and episode', () => {
+  const ids = new Set(SCENE_CLIPS.flatMap((c) => c.speakers.map((p) => p.id)));
+  expect(backstories.stories.map((s) => s.character.id).sort()).toEqual([...ids].sort());
+  for (const { id, character, lines } of backstories.stories) {
+    expect(id).toBe('lore-' + character.id);
+    expect(speakerId(character.id)).toBeDefined();
+    const episode = SCENE_CLIPS.find((c) => c.id === character.clip);
+    expect(episode?.speakers.find((p) => p.id === character.id)).toMatchObject({
+      name: character.name,
+      zh: character.zh,
+    });
+    expect(existsSync(resolve('public/scenes', 'story-' + id + '.webp')), id).toBe(true);
+    for (const [i, line] of lines.entries()) {
+      expect(line.alternate.trim()).not.toBe('');
+      for (const prefix of ['', 'hk-']) {
+        const file = prefix + id + '-' + String(i) + '.mp3';
+        expect(existsSync(resolve('public/scenes/audio', file)), file).toBe(true);
+      }
+    }
+  }
+  for (const [id, words] of Object.entries(solos)) {
+    expect(ids.has(id)).toBe(true);
+    for (const file of Object.values(words)) {
+      expect(file.startsWith('solo-' + id + '-'), file).toBe(true);
+      expect(existsSync(resolve('public/scenes/audio', file + '.mp3')), file).toBe(true);
+    }
+  }
+});
+
+// Role labels change with the setting and Cantonese uses familiar forms of address.
+it('uses the same bilingual identity outside documented local forms of address', () => {
+  const aliases: Record<string, string> = {
+    'dimsum/ming': 'Ah Ming · 阿明',
+    'dimsum/waiter': 'Waiter · 伙記',
+    'train/driver': 'Driver · 司机',
+    'morning/mum': 'Mum · 妈妈',
+    'visit/mum': 'Mum · 妈妈',
+    'late/boss': 'Manager · 经理',
+  };
+  const names = new Map(
+    backstories.stories.map(({ character }) => [
+      character.id,
+      character.name + ' · ' + character.zh,
+    ]),
+  );
+  for (const clip of SCENE_CLIPS)
+    for (const actor of clip.speakers) {
+      const key = clip.id + '/' + actor.id;
+      expect(actor.name + ' · ' + actor.zh, key).toBe(aliases[key] ?? names.get(actor.id));
+    }
 });

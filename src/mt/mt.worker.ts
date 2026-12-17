@@ -5,6 +5,7 @@ import { modelBytes, parseMtManifest, type MtManifest } from '../models/mtManife
 import { MT_CACHE_NAME as CACHE_NAME } from './cache';
 import { createManifestFetch } from './modelFetch';
 import { createOfflineTranslator, type Translate } from './offline';
+import { writtenChinese } from './normalize';
 import { TranslationQueue } from './queue';
 import type { ChineseTarget } from './target';
 import type { Direction, MtResponse } from './types';
@@ -165,7 +166,7 @@ async function init(baseUrl: string): Promise<void> {
       if (direction === 'zh-en' || !reverseTranslator) {
         return forward.translate(text);
       }
-      const chinese = await (await reverseTranslator())(text);
+      const chinese = writtenChinese(text, await (await reverseTranslator())(text));
       return target === 'cantonese' ? toCantonese(chinese) : chinese;
     },
     {

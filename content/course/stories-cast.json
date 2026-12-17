@@ -924,8 +924,8 @@
       "level": 1,
       "character": {
         "id": "li",
-        "name": "Wang Li",
-        "zh": "王丽",
+        "name": "Li Hua",
+        "zh": "李华",
         "clip": "taxi"
       },
       "picture": "公共汽车",
@@ -958,7 +958,7 @@
       "alternateTitle": "第一張車飛",
       "questions": [
         {
-          "prompt": "Where does Wang Li work?",
+          "prompt": "Where does Li Hua work?",
           "choices": ["At a café", "At a bookshop", "At a bus station"],
           "answer": "At a bookshop"
         }

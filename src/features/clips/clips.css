@@ -367,12 +367,29 @@
   margin: 0;
   padding: 0;
   display: grid;
-  /* At most four across: a level has six or eight scenes, which then never leave one alone. */
+  /* Keep the artwork large enough to recognise at most four characters across. */
   grid-template-columns: repeat(
     auto-fit,
     minmax(max(min(100%, 170px), calc((100% - 3 * 14px) / 4)), 1fr)
   );
   gap: 14px;
+}
+
+.clips-page section[aria-labelledby='clips-scenes'] {
+  container: episodes / inline-size;
+}
+/* Balance the final card when a filtered group leaves one episode on its own. */
+@container episodes (min-width: 722px) {
+  .scene-grid > li:last-child:nth-child(4n + 5) {
+    grid-column: 2 / span 2;
+    width: calc(50% - 7px);
+    justify-self: center;
+  }
+}
+@container episodes (538px <= width < 722px) {
+  .scene-grid > li:last-child:nth-child(3n + 4) {
+    grid-column: 2;
+  }
 }
 
 /* Drawings below the fold are laid out and painted only when scrolled to. */

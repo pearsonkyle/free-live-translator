@@ -212,6 +212,32 @@ describe('recorded word sounds', () => {
       expect(spoken).toEqual([]);
     },
   );
+  it.each(['missing', 'corrupt'])(
+    'uses the bundled digit if the actor recording is %s',
+    async (failure) => {
+      const player = heldPlayer();
+      const voice = await renderWithSounds(player, (bytes) =>
+        bytes.byteLength ? bytesAsSamples(bytes) : Promise.reject(new Error('decode')),
+      );
+      const fetchAudio = vi
+        .fn()
+        .mockResolvedValueOnce(new Response(null, { status: failure === 'missing' ? 404 : 200 }))
+        .mockResolvedValueOnce(new Response(new Uint8Array([1, 2, 3])));
+      vi.stubGlobal('fetch', fetchAudio);
+      act(() => {
+        voice.current.speak('三', 'mandarin', 1, undefined, undefined, 'san1', 1, 1, {
+          solo: 'solo-mo.mp3',
+          src: 'digit-3.mp3',
+        });
+      });
+      await waitFor(() => {
+        expect(player.played).toEqual([{ samples: [1, 2, 3], sampleRate: 24000 }]);
+      });
+      expect(fetchAudio.mock.calls).toEqual([['solo-mo.mp3'], ['digit-3.mp3']]);
+      expect(spoken).toEqual([]);
+    },
+  );
+
   it('falls back on a missing recording and ignores cancelled requests', async () => {
     const voice = await renderWithSounds();
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('missing')));

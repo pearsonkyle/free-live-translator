@@ -334,3 +334,17 @@ export function normaliseCantonese(text: string): string {
 export function prepareForTranslation(text: string, lang: LanguageCode | null): string {
   return lang === 'yue' || looksCantonese(text) ? normaliseCantonese(text) : text;
 }
+
+/** The reverse model sometimes opens polite requests with the telephone greeting 喂.
+ * Preserve actual phone greetings and punctuation in numbers, URLs and English names. */
+export function writtenChinese(source: string, translation: string): string {
+  const request = /^\s*(?:hello|hi),?\s+(?:where|how|could|can|would|may|is there|do you)\b/iu.test(
+    source,
+  );
+  const text = request ? translation.replace(/^喂[,，]\s*/u, '你好，') : translation;
+  return text
+    .replace(/(\p{Script=Han}),\s*(?=\p{Script=Han})/gu, '$1，')
+    .replace(/(\p{Script=Han})\?$/u, '$1？')
+    .replace(/(\p{Script=Han})!$/u, '$1！')
+    .replace(/(\p{Script=Han})\.$/u, '$1。');
+}

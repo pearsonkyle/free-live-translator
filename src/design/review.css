@@ -806,6 +806,9 @@
 .rating-row .rating:only-child {
   grid-column: 1/-1;
 }
+.review-card:has(+ .review-answer-bar .review-options) {
+  min-height: 0;
+}
 .review-card:has(+ .review-answer-bar .review-options) .review-front {
   min-height: 110px;
 }

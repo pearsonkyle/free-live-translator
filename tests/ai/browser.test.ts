@@ -163,6 +163,24 @@ describe('catalog', () => {
 });
 
 describe('model library', () => {
+  it('requires a cached browser runtime before reporting offline readiness', async () => {
+    const { model, bytes } = tinyModel(['weights']);
+    const store = fakeStore(servedFiles(model, bytes));
+    let available = false;
+    const runtimeStore = {
+      ...store,
+      prepareRuntime: () =>
+        available ? Promise.resolve() : Promise.reject(new Error('Runtime missing')),
+    };
+    await expect(downloadModel(model, runtimeStore)).rejects.toThrow('Runtime missing');
+    available = true;
+    await downloadModel(model, runtimeStore);
+    available = false;
+    expect(await modelState(model, runtimeStore)).toBe('partial');
+    available = true;
+    expect(await modelState(model, runtimeStore)).toBe('ready');
+  });
+
   it('downloads, checks every file, and remembers that it checked', async () => {
     const { model, bytes } = tinyModel(['weights', 'projector']);
     const store = fakeStore(servedFiles(model, bytes));

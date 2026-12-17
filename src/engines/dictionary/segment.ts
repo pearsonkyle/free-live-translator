@@ -55,6 +55,45 @@ function segmentHan(chars: string[], dictionary: Dictionary): string[] {
   return words;
 }
 
+/** Resolve common grammatical uses only when the dictionary contains that sense.
+ * Keep the full entry so the meaning and pronunciation follow the same choice. */
+function contextualEntry(text: string, word: string, offset: number, dictionary: Dictionary) {
+  const usual = dictionary.first(word);
+  if (!usual || word.length !== 1) return usual;
+  const before = text[offset - 1] ?? '';
+  const after = text[offset + 1] ?? '';
+  switch (usual.simplified) {
+    case '只':
+      if (/[一两兩二三四五六七八九十几幾每那这這]/u.test(before))
+        return (
+          dictionary.lookup(word).find((e) => e.traditional === '隻' && e.pinyin === 'zhi1') ??
+          usual
+        );
+      break;
+    case '种':
+      if (/[花树樹菜草田]/u.test(after) && !/[一两兩几幾各那这這]/u.test(before))
+        return dictionary.lookup(word).find((e) => e.pinyin === 'zhong4') ?? usual;
+      break;
+    case '过':
+      if (/[去吃听聽见見试試想看]/u.test(before) && !/[来來去河桥橋路年]/u.test(after))
+        return dictionary.lookup(word).find((e) => e.pinyin === 'guo5') ?? usual;
+      break;
+    case '得':
+      if (/[打跑跳练練说說画畫做睡教吃儿兒]/u.test(before) && /[很好快不越最非更]/u.test(after))
+        return dictionary.lookup(word).find((e) => e.pinyin === 'de5') ?? usual;
+      break;
+    case '地':
+      if (/[心慢兴興]/u.test(before) && /[唱挑说說]/u.test(after))
+        return dictionary.lookup(word).find((e) => e.pinyin === 'de5') ?? usual;
+      break;
+    case '长':
+      if (before === '多' && /[时時]/u.test(after))
+        return dictionary.lookup(word).find((e) => e.pinyin === 'chang2') ?? usual;
+      break;
+  }
+  return usual;
+}
+
 /** Splits text into words and the pieces between them. */
 export function segment(text: string, dictionary: Dictionary): Token[] {
   const tokens: Token[] = [];
@@ -63,7 +102,12 @@ export function segment(text: string, dictionary: Dictionary): Token[] {
   for (const run of text.match(/\p{Script=Han}+|[^\p{Script=Han}]+/gu) ?? []) {
     if (HAN.test(run)) {
       for (const word of segmentHan(Array.from(run), dictionary)) {
-        tokens.push({ text: word, start: offset, han: true, entry: dictionary.first(word) });
+        tokens.push({
+          text: word,
+          start: offset,
+          han: true,
+          entry: contextualEntry(text, word, offset, dictionary),
+        });
         offset += word.length;
       }
     } else {

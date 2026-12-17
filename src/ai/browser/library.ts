@@ -11,6 +11,8 @@ import { type BrowserModel, downloadSize, fileUrl, modelSource } from './catalog
  */
 
 export interface ModelStore {
+  /** Store the compatible WebAssembly runtime before declaring the model usable offline. */
+  prepareRuntime?(signal?: AbortSignal): Promise<void>;
   download(
     source: { url: string; mmprojUrl?: string },
     options: { onProgress: (loaded: number, total: number) => void; signal?: AbortSignal },
@@ -63,7 +65,13 @@ export async function modelState(model: BrowserModel, store: ModelStore): Promis
   if (found === 0) {
     return 'missing';
   }
-  return found === model.files.length && verifiedIds().has(model.id) ? 'ready' : 'partial';
+  if (found !== model.files.length || !verifiedIds().has(model.id)) return 'partial';
+  try {
+    await store.prepareRuntime?.();
+    return 'ready';
+  } catch {
+    return 'partial';
+  }
 }
 
 /** Downloads (or resumes) a model, then checks each file's SHA-256. */
@@ -77,6 +85,7 @@ export async function downloadModel(
   verified.delete(model.id);
   saveVerified(verified);
   try {
+    await store.prepareRuntime?.(signal);
     await store.download(modelSource(model), {
       onProgress: (loaded, total) => {
         onProgress?.({ stage: 'download', fraction: total > 0 ? loaded / total : 0 });

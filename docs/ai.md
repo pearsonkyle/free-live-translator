@@ -57,7 +57,11 @@ models much slower.
 
 The app runs the model itself with
 [wllama](https://github.com/ngxson/wllama) (llama.cpp built for the browser).
-Once downloaded, it works offline, on a computer or a phone.
+Choose **In this browser** and download a model. The app caches the WebAssembly build for this browser before marking a model ready. Opening this page online also repairs a missing runtime for previously verified weights. If an update or storage eviction leaves an incomplete installation, reopen the AI settings online.
+
+With a voice installed, use **Read aloud** on a completed reply. It reads the Chinese examples in the current course language, skipping the surrounding English and Pinyin. An English-only reply uses the English voice. Stop playback from the helper header.
+
+On a busy desktop CPU, two cold offline tests of [LFM3 1.7B Q4_0](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF) took 139 and 146 seconds to answer a short translation request with the app tools enabled. The second test also played the Mandarin example offline. Use **Translate** for conversation. It runs recognition, translation and speech independently of the helper. The memory estimates below cover the model and can vary with context length. Other tabs, voice models and the browser itself need additional memory.
 
 | Model                | Download            | Memory while it runs | Notes                                           |
 | -------------------- | ------------------- | -------------------- | ----------------------------------------------- |

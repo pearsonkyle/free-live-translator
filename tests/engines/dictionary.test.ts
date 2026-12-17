@@ -114,3 +114,24 @@ describe('search', () => {
     expect(first('why')).toBe('为什么');
   });
 });
+
+it('selects the sense of ambiguous characters without changing the standalone dictionary', () => {
+  const dictionary = new Dictionary(
+    parseWords(
+      [
+        '过\t過\tguo4\tgwo3\t1\t1\tto cross',
+        '过\t過\tguo5\tgwo3\t1\t2\texperienced action marker',
+        '只\t\tzhi3\tzi2\t1\t2\tonly',
+        '只\t隻\tzhi1\tzek3\t1\t3\tclassifier',
+        '得\t\tde2\tdak1\t1\t2\tobtain',
+        '得\t\tde5\tdak1\t1\t2\tstructural particle',
+      ].join('\n'),
+    ),
+  );
+  expect(
+    segment('去过，过桥，只买一只，跑得快', dictionary).flatMap((t) =>
+      t.entry ? [t.entry.pinyin] : [],
+    ),
+  ).toEqual(['guo5', 'guo4', 'zhi3', 'zhi1', 'de5']);
+  expect(dictionary.first('过')?.pinyin).toBe('guo4');
+});

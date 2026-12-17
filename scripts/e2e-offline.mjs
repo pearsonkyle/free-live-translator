@@ -10,10 +10,11 @@
 // that they are saved and kept, but not that they run.
 import { spawn } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { ROUTES, seedInPage, seedRows } from './app-pages.mjs';
 
+const speechSample = process.env.TRANSLATOR_TEST_WAV;
 const PORT = 4174;
 const ORIGIN = `http://127.0.0.1:${String(PORT)}`;
 const BASE = `${ORIGIN}/free-live-translator/`;
@@ -155,7 +156,16 @@ try {
   browser = await chromium.launch({
     channel: process.env.CHROME_PATH ? undefined : 'chrome',
     executablePath: process.env.CHROME_PATH,
-    args: ['--no-sandbox'],
+    args: [
+      '--no-sandbox',
+      ...(speechSample
+        ? [
+            '--use-fake-ui-for-media-stream',
+            '--use-fake-device-for-media-stream',
+            '--use-file-for-fake-audio-capture=' + speechSample,
+          ]
+        : []),
+    ],
   });
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const log = watch(context);
@@ -230,6 +240,33 @@ try {
     await page.locator('h1').first().waitFor({ timeout: 15_000 });
     await page.waitForTimeout(700);
   }
+  if (process.argv.includes('--stories')) {
+    const stories = readdirSync('content/course')
+      .filter((name) => name.endsWith('.json'))
+      .flatMap((name) => JSON.parse(readFileSync('content/course/' + name, 'utf8')).stories ?? []);
+    for (const story of stories) {
+      log.at(story.id);
+      await page.goto(BASE + 'learn/story/' + story.id);
+      for (const language of ['Mandarin', 'Cantonese']) {
+        await page.locator('.story-bar').getByText(language, { exact: true }).click();
+        await page.locator('.story-lines rt').first().waitFor();
+        const missing = await page
+          .locator('.story-lines button.word')
+          .evaluateAll((words) =>
+            words
+              .filter((w) => !w.querySelector('rt')?.textContent.trim())
+              .map((w) => w.textContent),
+          );
+        if (missing.length)
+          throw new Error(
+            story.id + ' ' + language + ' missing readings for ' + missing.join(', '),
+          );
+        if ((await page.locator('.story-line').count()) !== story.lines.length)
+          throw new Error(story.id + ' missing lines');
+      }
+    }
+    console.log('Offline stories in both languages:', stories.length);
+  }
   log.at('all illustrated scenes');
   await page.goto(BASE + 'clips?language=both');
   const recordings = readdirSync('dist/scenes/audio').filter((file) => file.endsWith('.mp3'));
@@ -264,21 +301,45 @@ try {
     .evaluateAll((layers) =>
       Array.from(new Set(layers.map((layer) => layer.getAttribute('href')))),
     );
-  // Some story reactions only appear at the end of a worked example.
+  // Include one-off props, transitions, portraits and final frames as well as the live card URLs.
+  const artwork = new Set(pictures.map((path) => new URL(path, BASE).href));
   for (const file of readdirSync('dist/scenes')) {
-    if (/^(?:mo-|math-|story-|word-|prop-).*\.webp$/u.test(file))
-      pictures.push(BASE + 'scenes/' + file);
+    if (file.endsWith('.webp')) artwork.add(BASE + 'scenes/' + file);
   }
-  await page.evaluate(async (paths) => {
-    await Promise.all(
-      paths.map(async (path) => {
+  await page.evaluate(
+    async (paths) => {
+      async function decode(path) {
         const img = new Image();
         img.src = path;
         await img.decode();
-      }),
-    );
-  }, pictures);
-  console.log('Offline scene layers decoded:', pictures.length);
+        if (!img.naturalWidth || !img.naturalHeight) throw new Error('Empty artwork: ' + path);
+      }
+      for (let i = 0; i < paths.length; i += 12)
+        await Promise.all(paths.slice(i, i + 12).map(decode));
+    },
+    [...artwork],
+  );
+  console.log('Offline scene layers decoded:', artwork.size);
+  log.at('digit fallback');
+  await page.goto(BASE + 'clips/count-01');
+  await page.locator('.number-strip summary').click();
+  await page.evaluate(() => {
+    const original = window.fetch;
+    window.digitRequests = [];
+    window.fetch = (url, init) => {
+      if (String(url).includes('scenes/audio/')) {
+        window.digitRequests.push(String(url).split('/').pop());
+        if (String(url).includes('solo-'))
+          return Promise.resolve(new Response(null, { status: 404 }));
+      }
+      return original(url, init);
+    };
+  });
+  await page.locator('.digit-buttons button').nth(3).click();
+  await page.waitForFunction(() => window.__played.length > 0);
+  const attempts = await page.evaluate(() => window.digitRequests);
+  if (!attempts[0]?.startsWith('solo-') || attempts[1] !== 'digit-3.mp3')
+    throw new Error('Incorrect digit playback order: ' + attempts.join(', '));
   log.at('paused clinic scene');
   await page.goto(BASE + 'clips/doctor');
   await page.getByRole('button', { name: 'Play', exact: true }).first().click();
@@ -362,6 +423,22 @@ try {
       null,
       { timeout: 300_000 },
     );
+    if (speechSample) {
+      await page.getByRole('button', { name: 'Start listening' }).click();
+      for (const lang of ['English', 'Mandarin', 'Cantonese']) {
+        const row = page
+          .locator('.transcript li')
+          .filter({ has: page.locator('.badge', { hasText: lang }) })
+          .first();
+        await row.locator('.english:not(.note), .text.shown').waitFor({ timeout: 90000 });
+        const pair = await row.locator('.text, .english, .source').allTextContents();
+        if (!pair.some((t) => /\p{Script=Han}/u.test(t)) || !pair.some((t) => /[a-z]/iu.test(t)))
+          throw new Error('Missing bilingual output for ' + lang);
+        console.log('Offline microphone', lang, pair);
+      }
+      await page.goto(BASE);
+      await page.getByRole('button', { name: 'Start listening' }).waitFor({ timeout: 90000 });
+    }
     const sentence = 'Where is the train station?';
     await page.getByLabel('Type English to show in Chinese').fill(sentence);
     await page.getByRole('button', { name: 'Show in Chinese', exact: true }).click();

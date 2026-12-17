@@ -51,7 +51,9 @@ export default function AiSettingsPage(): JSX.Element {
   const shell = useShellMessages().me;
   const ai = useAi();
   return (
-    <main className="page split settings-page">
+    <main
+      className={ai.provider === 'off' ? 'page narrow settings-page' : 'page split settings-page'}
+    >
       <p className="back-link">
         <Link to="/me/settings">← {shell.settings}</Link>
       </p>

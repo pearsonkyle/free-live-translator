@@ -47,6 +47,8 @@ or “download”. On a phone, open **Explore → For you**. On a computer, choo
   with a Cantonese reading.
 - **Your own AI (optional).** Connect a model on your computer, or download a
   small one to your phone. It can explain sentences, quiz you and make notes.
+  Tap **Read aloud** on a reply to hear Chinese examples with an available voice.
+  For a live conversation use **Translate**. A local model can take minutes to answer.
 
 <p align="center">
   <img src="docs/images/clip.png" alt="A café conversation with animated speakers and tone colours" width="195">
@@ -275,7 +277,7 @@ shape, order, direction, placement and overlap. Try **Write it again** to retry.
   <img src="docs/images/grade.png" alt="A practice score with stroke feedback" width="245">
 </p>
 
-[Browse the 36 painted vocabulary illustrations](docs/images/vocabulary.webp) · [See the desktop clip player](docs/images/wide.png)
+[Preview 36 of the 187 vocabulary illustrations](docs/images/vocabulary.webp) · [See the desktop clip player](docs/images/wide.png)
 
 ## Your data stays with you
 
@@ -390,6 +392,8 @@ them again, run the **README screenshot** workflow in the Actions tab, or
 Where things are: `src/features` has one folder per screen, `src/engines` has
 the logic with tests (dictionary, word splitting, tones, writing scores),
 `src/data` is storage and backups, and `content/` is the course.
+
+See the [design and character guide](docs/design-guide.md) before changing a screen, story or recording.
 
 More docs: [learning app](docs/learning/README.md),
 [your own AI](docs/ai.md), [hosting](docs/hosting.md),

@@ -72,6 +72,7 @@
   }
 }
 .number-strip {
+  container: counting / inline-size;
   border-top: 1px solid var(--c-border);
   padding-top: 6px;
 }
@@ -86,8 +87,18 @@
 }
 .digit-buttons {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
+}
+@container counting (min-width: 349px) {
+  .digit-buttons {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@container counting (min-width: 644px) {
+  .digit-buttons {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
 }
 .digit-buttons .btn {
   padding: 7px 0;
