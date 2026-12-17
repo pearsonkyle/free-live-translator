@@ -135,6 +135,9 @@ export interface TurnResult {
 
 /** Tokens kept free for the reply. */
 const REPLY_TOKENS = 768;
+const MAX_REQUESTS = 5;
+const MAX_ACTIONS = 8;
+const MAX_COMPLETION_TOKENS = 2048;
 
 /** A reply that is only markup or a tool's name, not words for the learner. */
 function isEmptyReply(text: string, toolNames: ReadonlySet<string>): boolean {
@@ -260,7 +263,31 @@ function echoesHeadword(text: string, found: ReadonlySet<string>): boolean {
 }
 
 export async function runTurn(options: TurnOptions): Promise<TurnResult> {
-  const maxRounds = Math.max(1, options.maxRounds ?? 5);
+  const maxRounds = Math.min(
+    MAX_REQUESTS,
+    Math.max(1, Math.floor(options.maxRounds || MAX_REQUESTS)),
+  );
+  let remaining = MAX_COMPLETION_TOKENS;
+  let requests = 0;
+  let actions = 0;
+  // Charge failed attempts and providers without usage for their entire allowance.
+  // The JSON repair path shares the same budget as the initial request.
+  const exhausted = new Error('Turn budget exhausted');
+  const provider: ChatProvider = {
+    label: options.provider.label,
+    async chat(request) {
+      if (requests >= maxRounds || remaining <= 0) throw exhausted;
+      if (options.signal?.aborted) throw new AiError('aborted', 'Request cancelled');
+      requests++;
+      const maxTokens = Math.min(remaining, REPLY_TOKENS);
+      remaining -= maxTokens;
+      const answer = await options.provider.chat({ ...request, maxTokens });
+      const used = answer.usage?.completion;
+      if (used !== undefined && Number.isSafeInteger(used) && used > 0)
+        remaining += Math.max(0, maxTokens - used);
+      return answer;
+    },
+  };
   const lastUser = options.history.map((message) => message.role).lastIndexOf('user');
   const learner = options.history[lastUser]?.content.split('\n\n[The learner]\n').at(-1) ?? '';
   const question = learner.toLowerCase();
@@ -277,6 +304,7 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
   /** Calls already run this turn, by name and arguments: a small model may repeat one. */
   const ran = new Map<string, ToolOutcome>();
   const found = new Set<string>();
+  let reviewRevision = 0;
   const failedWrites = new Map<string, ToolOutcome>();
   const summaries: string[] = [];
   const toolResults: string[] = [];
@@ -292,17 +320,28 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
     // After a storage failure use verified summaries for display and history.
     // Still allow other tools, e.g. a fallback the learner requested.
     const request =
-      rounds === maxRounds
+      requests + 1 === maxRounds
         ? { ...options, tools: [] }
         : failedWrites.size
           ? { ...options, tools: options.tools.filter((t) => !failedWrites.has(t.name)) }
           : options;
-    if (failedWrites.size || rounds === maxRounds) delete request.onText;
-    const result = await askWithRetry(request, messages);
+    const attempt = { ...request, provider };
+    if (failedWrites.size || requests + 1 === maxRounds) delete attempt.onText;
+    let result: ChatResult;
+    try {
+      result = await askWithRetry(attempt, messages);
+    } catch (error) {
+      if (error !== exhausted) throw error;
+      interrupted = true;
+      summaries.push('I reached the response limit. Please ask for one step at a time.');
+      final ??= { content: '', reasoning: '', toolCalls: [], usage: null, finish: 'length', ms: 0 };
+      break;
+    }
     final = result;
     completionTokens += result.usage?.completion ?? 0;
     if (result.toolCalls.length === 0) break;
-    if (rounds === maxRounds) {
+    actions += result.toolCalls.length;
+    if (requests >= maxRounds || remaining <= 0 || actions > MAX_ACTIONS) {
       // A provider can still emit calls with tools disabled. None were executed.
       summaries.push('I reached the action limit and skipped the last request.');
       interrupted = true;
@@ -321,7 +360,9 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
         break;
       }
       const term = lookupTerm(call);
-      const key = term ? JSON.stringify([call.name, { word: term }]) : callKey(call);
+      const key = term
+        ? JSON.stringify([call.name, { word: term }, reviewRevision])
+        : callKey(call);
       const before = ran.get(key);
       let content: string;
       const failed = failedWrites.get(call.name);
@@ -344,6 +385,8 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
           ? await runTool(call.name, call.arguments, options.ctx)
           : { ok: false, summary: reason, result: { error: reason } };
         if (outcome.writeFailed) failedWrites.set(call.name, outcome);
+        // The dictionary reports review membership. A verified save changes that answer.
+        if (outcome.action?.kind === 'added' && outcome.action.words.length) reviewRevision++;
         if (outcome.lookupMiss) misses += 1;
         if (term && outcome.ok) found.add(term);
         ran.set(key, outcome);

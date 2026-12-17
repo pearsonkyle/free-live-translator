@@ -342,6 +342,76 @@ describe('runTurn', () => {
     expect(result.reply).toMatch(/^The learner knows 0 words/);
   });
 
+  it('counts invalid JSON attempts and missing usage against the same turn budget', async () => {
+    const broken = new AiError('server', 'Failed to parse tool call arguments as JSON');
+    const provider = scripted([
+      broken,
+      broken,
+      { usage: null, toolCalls: [call('navigate', { page: 'review' })] },
+    ]);
+    const result = await turn(provider);
+    expect(provider.requests.map((r) => r.maxTokens)).toEqual([768, 768, 512]);
+    expect(visited).toHaveLength(0);
+    expect(result.fallback).toBe(true);
+  });
+
+  it('rejects a whole oversize tool batch before any side effects', async () => {
+    const provider = scripted([
+      {
+        toolCalls: Array.from({ length: 9 }, (_, i) =>
+          call('make_note', { title: String(i), body: 'text' }, String(i)),
+        ),
+      },
+    ]);
+    const result = await turn(provider);
+    expect(await ctx.database.notes.count()).toBe(0);
+    expect(result.fallback).toBe(true);
+    expect(result.final.toolCalls).toEqual([]);
+  });
+
+  it('charges retry attempts to the request cap even when a caller asks for more rounds', async () => {
+    const broken = new AiError('server', 'Failed to parse tool call arguments as JSON');
+    const provider = scripted([
+      broken,
+      { toolCalls: [call('lookup_word', { word: '茶' })] },
+      broken,
+      { toolCalls: [call('lookup_word', { word: '咖啡' })] },
+      { content: 'Done.' },
+    ]);
+    const result = await runTurn({
+      provider,
+      system: '',
+      history: [{ role: 'user', content: 'Look up tea and coffee.' }],
+      ctx,
+      tools: toolDefinitions('app'),
+      maxRounds: Infinity,
+      context: 8192,
+    });
+    expect(provider.requests).toHaveLength(5);
+    expect(provider.requests.at(-1)?.tools).toEqual([]);
+    expect(result.reply).toBe('Done.');
+  });
+
+  it('rechecks dictionary membership after a verified save without replaying writes', async () => {
+    const find = call('lookup_word', { word: '咖啡' });
+    const save = call('add_to_review', { words: ['咖啡'] });
+    const events: ToolEvent[] = [];
+    const result = await turn(
+      scripted([
+        { toolCalls: [find] },
+        { toolCalls: [save] },
+        { toolCalls: [find] },
+        { toolCalls: [save] },
+      ]),
+      'Find coffee, add it to review, and verify.',
+      events,
+    );
+    expect(events.map((e) => e.call.name)).toEqual(['lookup_word', 'add_to_review', 'lookup_word']);
+    expect(events[0]?.outcome.result).toMatchObject({ inReview: false });
+    expect(events[2]?.outcome.result).toMatchObject({ inReview: true });
+    expect(result.fallback).toBe(true);
+  });
+
   it('stops after the most rounds allowed', async () => {
     const steps: Step[] = ['a', 'b', 'c', 'd', 'e', 'f'].map((word) => ({
       toolCalls: [call('lookup_word', { word: `${word}茶` }, word)],

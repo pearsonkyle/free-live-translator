@@ -42,3 +42,19 @@ Inspect the rows in `recovery-workflows.json`. Vitest completion checks that all
 | Gemma SFT window 276 | 12/12 | 12/12 |                    0 |            1,557 ms |
 
 These single runs used the native 8,192-token server with one model at a time. Both SFT snapshots are from the 256-window diagnostic sweep. The LFM snapshot needed dictionary summaries for 河流 in both paths. The fallback supplied the word, reading and English gloss. These cases helped refine the prompt and detection rules, so treat them as regression tests. They cannot establish blind translation accuracy, browser speed or general loop resistance.
+
+### Bounded conversations
+
+Mo permits up to five model requests per learner turn, including JSON repair attempts. Each request gets at most 768 completion tokens from a shared allowance of 2,048. A failed request or missing usage consumes the full requested allowance. The runner rejects an entire batch if it would exceed eight proposed actions in total. These limits apply to the app runner. Input tokens, provider billing, other MCP clients and new learner turns are separate.
+
+A completed lookup normally ends a repeated search. A successful save changes dictionary membership, so the assistant may check the word again. Test both directions before changing these limits. A model that refuses the second step of a requested lookup and save can have a perfect repeat rate while failing the learner.
+
+### Local curriculum export
+
+Use a private output directory outside the checkout.
+
+```sh
+MO_CURRICULUM_OUT=/absolute/private/directory node_modules/.bin/vitest run tests/ai/curriculum.live.test.ts --maxWorkers=1
+```
+
+The exporter scripts learner conversations against isolated storage and the app and MCP tool contracts. It verifies the expected results and writes sessions for Quant-Tuner. The development topics are separate from the training topics. These checks validate the examples. They do not measure a model's ability to generate them.
