@@ -133,6 +133,27 @@ describe('runTurn', () => {
     expect(events).toHaveLength(2);
   });
 
+  it('distinguishes different diagrams while ignoring property order', async () => {
+    const note = (id: string, diagram: Record<string, string>) =>
+      call('make_note', { title: 'Compare', body: 'Study', diagrams: [diagram] }, id);
+    const events: ToolEvent[] = [];
+    await turn(
+      scripted([
+        {
+          toolCalls: [
+            note('a', { kind: 'tones', word: '早' }),
+            note('b', { word: '早', kind: 'tones' }),
+            note('c', { word: '晚', kind: 'tones' }),
+          ],
+        },
+        { content: 'Done.' },
+      ]),
+      'notes',
+      events,
+    );
+    expect(events.map((event) => event.call.id)).toEqual(['a', 'c']);
+  });
+
   it('cannot execute unadvertised tools during a translation', async () => {
     const result = await runTurn({
       provider: scripted([

@@ -195,15 +195,21 @@ async function askWithRetry(options: TurnOptions, messages: ChatMessage[]): Prom
   return await options.provider.chat({ ...base, messages: hinted, temperature: 0.1 });
 }
 
-// All tool schemas use flat argument objects with scalar or list values.
 // Preserve whitespace inside values and ignore the order of named arguments.
 function callKey(call: ToolCall) {
   let args = call.arguments.trim() || '{}';
   try {
     const parsed: unknown = JSON.parse(args);
-    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      args = JSON.stringify(parsed, Object.keys(parsed).sort());
-    }
+    // Reorder each object independently so nested diagram fields stay in the key.
+    args = JSON.stringify(parsed, (_key, value: unknown) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+      const record = value as Record<string, unknown>;
+      return Object.fromEntries(
+        Object.keys(record)
+          .sort()
+          .map((key) => [key, record[key]]),
+      );
+    });
   } catch {
     // Invalid JSON is reported by runTool.
   }
