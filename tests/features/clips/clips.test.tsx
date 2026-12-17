@@ -169,6 +169,33 @@ describe('scene clips', () => {
       unmount();
     }
   });
+  it('changes the speaking expression without moving the face or opening the listener’s mouth', () => {
+    const source = office().source;
+    if (source.kind !== 'scene') throw new Error('Expected a scene');
+    const pose = (face: 'neutral' | 'happy' | 'sad') => (
+      <SceneArt
+        scene={source.scene}
+        speakers={source.speakers}
+        speaking="wang"
+        live={{ mouth: 'open', playing: true, gesture: null, face, closeUp: null }}
+      />
+    );
+    const { container, rerender } = render(pose('neutral'));
+    const outlines = new Set<string>();
+    const anchors = new Set<string | null>();
+    for (const face of ['neutral', 'sad', 'happy'] as const) {
+      rerender(pose(face));
+      const mouth = container.querySelector('.talking [data-mouth=open]');
+      expect(mouth).toBeTruthy();
+      if (mouth) {
+        outlines.add(mouth.innerHTML);
+        anchors.add(mouth.getAttribute('transform'));
+      }
+      expect(container.querySelectorAll('[data-mouth=open]')).toHaveLength(1);
+    }
+    expect(outlines.size).toBe(3);
+    expect(anchors.size).toBe(1);
+  });
   it('are only decoration without a label', () => {
     const { container } = render(<SceneArt scene="taxi" speakers={[]} speaking={null} />);
     expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');

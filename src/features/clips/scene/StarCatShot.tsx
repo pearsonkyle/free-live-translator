@@ -1,4 +1,4 @@
-import type { JSX } from 'react';
+import { useId, type JSX } from 'react';
 import { TalkingMouth } from './MathSpeaker';
 import type { Face } from '../../../content/clips';
 import type { Mouth } from './timing';
@@ -37,6 +37,17 @@ export function StarCatShot({
   const jaw = jaws[shot];
   const moMouth = speaker === 'mo' ? mouth : 'closed';
   const lu = lulu[shot];
+  const patch = useId();
+  // Match the light on Lulu's cheeks in each cel. Feather only the perimeter
+  // so the underlying mouth ink never shines through on a quiet syllable.
+  const skin =
+    shot === 'star'
+      ? '#f2a167'
+      : shot === 'demand'
+        ? '#f6a976'
+        : shot === 'crystal'
+          ? '#f4aa78'
+          : '#efa978';
   const glint = glints[shot];
   const width = wide.has(shot) ? 518 : 386;
   const height = wide.has(shot) ? 318 : 236;
@@ -57,13 +68,21 @@ export function StarCatShot({
       />
       {lu && speaker === 'lu' && (
         <g transform={lu}>
+          <defs>
+            <radialGradient id={patch}>
+              <stop offset=".78" stopColor={skin} />
+              <stop offset="1" stopColor={skin} stopOpacity="0" />
+            </radialGradient>
+          </defs>
           <ellipse
-            rx="16"
-            cy="11"
-            ry={shot === 'box' ? 9 : 24}
-            fill={shot === 'box' ? '#efad76' : '#ffbc85'}
+            rx="19"
+            cy={shot === 'box' ? 3 : 11}
+            ry={shot === 'box' ? 10 : 26}
+            fill={`url(#${patch})`}
           />
-          <TalkingMouth mouth={mouth} face={face} />
+          <g transform={mouth === 'closed' && shot !== 'box' ? 'translate(0 8)' : undefined}>
+            <TalkingMouth mouth={mouth} face={face} />
+          </g>
         </g>
       )}
       {jaw && (

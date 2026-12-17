@@ -7,8 +7,13 @@ import { HEIGHT, WIDTH } from './geometry';
 import { actors, cast, type Portrait, type Actor } from './portraits';
 function Lips({ actor, live }: { actor: Actor; live: SceneLive | undefined }): JSX.Element {
   const [x, y, angle, scale] = actor.mouth;
-  const vowel = live?.reading?.normalize('NFD').replace(/\p{M}/gu, '') ?? '';
-  const rounded = /[ouü]/i.test(vowel) && !/[ae]/i.test(vowel);
+  // Keep ü distinct from i even when the syllable carries a tone mark.
+  const vowel =
+    live?.reading
+      ?.replace(/[ǖǘǚǜü]/giu, 'u')
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '') ?? '';
+  const rounded = /[ou]/i.test(vowel) && !/[ae]/i.test(vowel);
   const wide = /i/i.test(vowel) && !/[ao]/i.test(vowel);
   const shape = live?.playing ? live.mouth : 'closed';
   return (
@@ -28,6 +33,11 @@ function Lips({ actor, live }: { actor: Actor; live: SceneLive | undefined }): J
                   : 'M-16 0 Q0 2 16 0'
             }
           />
+        ) : live?.face === 'sad' ? (
+          <g transform={shape === 'mid' ? 'scale(.82 .55)' : undefined}>
+            <path d="M-16 4 Q-2 -11 16 4 Q5 8 -2 8 Q-11 8 -16 4Z" fill="#702c32" />
+            <path d="M-9 5 Q0 1 9 5 Q0 8 -9 5Z" stroke="none" fill="#c66b65" />
+          </g>
         ) : rounded || live?.face === 'surprised' ? (
           <ellipse
             fill="#772f2c"
@@ -39,6 +49,12 @@ function Lips({ actor, live }: { actor: Actor; live: SceneLive | undefined }): J
           <path d="M-16 -1 Q1 -3 16 -1 Q4 9 -16 -1Z" fill="#9f4640" />
         ) : wide ? (
           <path d="M-20 -3 Q0 0 20 -3 Q8 11 -12 6Z" fill="#fff3d7" />
+        ) : live?.face !== 'happy' ? (
+          <g>
+            <path d="M-16 0Q-3 -7 16 -1Q12 10 0 10Q-10 10 -16 0Z" fill="#692631" />
+            <path d="M-9 6Q0 1 9 6Q1 11 -9 6Z" stroke="none" fill="#e18373" />
+            <path d="M-12 -1Q0 -4 12 -1Q0 1 -12 -1Z" stroke="none" fill="#fff2d5" />
+          </g>
         ) : (
           <g>
             <path d="M-19 -5 Q1 -2 19 -5 Q14 15 -1 14 Q-14 13 -19 -5Z" fill="#772f2c" />
@@ -53,17 +69,36 @@ function Lips({ actor, live }: { actor: Actor; live: SceneLive | undefined }): J
 
 /** Each eyelid is redrawn in its local frame. The painted face stays still. */
 function Lids({ actor }: { actor: Actor }): JSX.Element {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const lens = ['teacher', 'doctor', 'waiter', 'boss', 'zhang'].includes(actor.id);
   return (
     <g className="cel-lids">
+      <defs>
+        <radialGradient id={'lid' + uid}>
+          <stop offset=".8" stopColor={actor.skin} />
+          <stop offset="1" stopColor={actor.skin} stopOpacity="0" />
+        </radialGradient>
+      </defs>
       {actor.eyes.map(([x, y, w, h, angle], i) => (
         <g key={i} transform={`translate(${String(x)} ${String(y)}) rotate(${String(angle)})`}>
-          <rect x={-w} y={-h} width={2 * w} height={2 * h} rx={h * 0.65} fill={actor.skin} />
-          <path
-            d={`M${String(-w)} 0 Q0 ${String(h * 0.67)} ${String(w)} 0 Q1 ${String(h)} ${String(-w)} 0`}
-            fill="#291919"
-            stroke="#291919"
-            strokeWidth="1.4"
-          />
+          {/* Feather just the eyelid boundary, inside the glasses where present. */}
+          <ellipse rx={w * (lens ? 1.18 : 1.29)} ry={h * 1.26} fill={`url(#lid${uid})`} />
+          <g transform={`scale(${String(w / 20)} ${String(Math.min(1, h / 16))})`}>
+            <path
+              d="M-19 -4 Q-1 6 18 -4"
+              fill="none"
+              stroke="#592224"
+              strokeOpacity=".25"
+              strokeWidth="1.6"
+            />
+            <path
+              d="M-21 -2 Q0 11 21 -2 C15 9 -13 11 -21 -2Z"
+              fill="#291919"
+              stroke="#291919"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+          </g>
         </g>
       ))}
     </g>
@@ -198,6 +233,13 @@ function Rig({
           />
         )}
         <Lids actor={actor} />
+        {/* The matte thins the temple and far rim where they cross open air. */}
+        {actor.id === 'doctor' && (
+          <g fill="none" stroke="#271f18" strokeLinecap="round">
+            <path d="M349 145 Q371 142 369 163 Q366 191 349 193" strokeWidth="2.2" />
+            <path d="M351 164 L371 165" strokeWidth="4" />
+          </g>
+        )}
         <Lips actor={actor} live={active ? live : undefined} />
         {moving && active && live.face === 'surprised' && (
           <path

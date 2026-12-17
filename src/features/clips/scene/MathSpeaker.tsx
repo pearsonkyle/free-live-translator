@@ -33,10 +33,10 @@ export function TalkingMouth({ mouth, face }: { mouth: Mouth; face: Face }): JSX
 }
 
 const portraits = {
-  lu: [209, 240, '#ffbc86'],
-  'lu-smile': [208, 232, '#ffbc86'],
-  hex: [215, 248, '#efb57e'],
-  mo: [201, 228, '#171517'],
+  lu: [209, 240, '#f9ae73'],
+  'lu-smile': [208, 232, '#fcb479'],
+  hex: [215, 248, '#fab36e'],
+  mo: [201, 228, '#161416'],
 } as const;
 
 /** A reaction inset for off-camera lines. The board keeps the left side for maths. */
@@ -66,6 +66,12 @@ export function MathSpeaker({
       data-face={face}
       transform={`translate(${String(x)} ${String(y)}) scale(${String(radius / 200)})`}
     >
+      <defs>
+        <radialGradient id={id + '-skin'}>
+          <stop offset=".65" stopColor={skin} />
+          <stop offset="1" stopColor={skin} stopOpacity="0" />
+        </radialGradient>
+      </defs>
       <clipPath id={id}>
         <circle r="200" />
       </clipPath>
@@ -80,7 +86,7 @@ export function MathSpeaker({
             href={import.meta.env.BASE_URL + 'scenes/math-' + portrait + '.webp'}
           />
           <g transform={`translate(${String((mx - 200) * 1.025)} ${String((my - 200) * 1.025)})`}>
-            <ellipse cy="4" rx="18" ry="10" fill={skin} />
+            <ellipse cy="4" rx="23" ry="14" fill={`url(#${id}-skin)`} />
             <TalkingMouth mouth={mouth} face={face} />
           </g>
         </g>

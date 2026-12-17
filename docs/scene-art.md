@@ -1,5 +1,7 @@
 # Reusing the cast
 
+[Compare portraits and voice samples](cast-audit.md) before replacing a take or changing a face. Check the speaking and blinking poses at the closest crop. Keep glasses visible over the eyelids and match the mouth edges to the local skin or fur colour.
+
 The [scene gallery](images/series.webp) shows all 82 conversations. Of the original 21, the café, metro and teacher clips use full paintings. The other 18 combine reusable transparent portraits and backgrounds. The illustrations were generated locally with Qwen Image. The browser loads compressed WebP files and draws the animation in SVG.
 
 The [three portrait-based series](../content/clips/series.json) add 48 conversations. Each series has four recurring portraits and four backgrounds. A pair of overlapping SVG clips keeps the shoulders anchored while the head pivots at the collar. The player supplies timing and expression cues. The browser draws vowels, eyelids and local effects such as falling petals. The 187 painted [word illustrations](../src/features/words/art.ts) use the same offline asset directory.

@@ -1238,7 +1238,7 @@
         {
           "id": "clerk",
           "name": "Shop assistant",
-          "zh": "服务员",
+          "zh": "店员",
           "spot": "right",
           "look": {
             "hair": "bun",

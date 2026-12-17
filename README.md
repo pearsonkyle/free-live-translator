@@ -101,7 +101,7 @@ search by name or title in English or Chinese. Start with
 [Mo’s first class](https://pearsonkyle.github.io/free-live-translator/learn/story/lore-mo)
 to find out how a fish shop taught a cat to count. Listen to the character
 narrate in either language, then use **Watch clip** to see them in action.
-[Browse the cast](docs/images/character-stories.png) · [Preview the reader](docs/images/character-reader.png)
+[Browse the cast](docs/images/character-stories.png) · [Compare portraits and voice samples](docs/cast-audit.md) · [Preview the reader](docs/images/character-reader.png)
 
 **Explore → Shadowing** shows Pinyin or Jyutping above the prompt, even when
 readings are hidden elsewhere. [Preview speaking practice](docs/images/shadowing.png).

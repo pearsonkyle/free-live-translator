@@ -283,6 +283,10 @@ try {
         energy += sample * sample;
         if (Math.abs(sample) >= 1) clipped++;
       }
+      // A clean level over the whole file can hide an abrupt cut mid-vowel.
+      const end = samples.subarray(-Math.round(buffer.sampleRate * 0.02));
+      const tailRms = Math.sqrt(end.reduce((sum, value) => sum + value * value, 0) / end.length);
+      if (tailRms > 0.035) throw new Error('Check the final 20 ms of ' + file);
       if (
         !(energy / samples.length > 0.00001) ||
         clipped > samples.length * 0.002 ||

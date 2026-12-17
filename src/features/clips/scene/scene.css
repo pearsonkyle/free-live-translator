@@ -148,6 +148,10 @@
     animation-delay: -4.1s;
     animation-duration: 5.6s;
   }
+  .scene-art.playing .cel-actor:nth-of-type(3) .cel-lids {
+    animation-delay: -3.8s;
+    animation-duration: 4.6s;
+  }
   .scene-art.playing .cel-steam {
     animation: cel-rise 3.2s ease-in-out infinite;
   }
