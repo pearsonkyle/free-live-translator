@@ -36,3 +36,11 @@ it.each([
 ])('leaves other requests on the full route: %s', (q) => {
   expect(dictionaryRequest(q, app)).toBeUndefined();
 });
+
+it.each(['Look up qvzx. If missing, try 太阳 instead.', '查词典，找不到的话再查月亮。'])(
+  'permits only named alternatives after a miss: %s',
+  (q) => {
+    expect(names(q)).toEqual(['lookup_word']);
+    expect(dictionaryRequest(q, app)?.system).toContain('explicitly named');
+  },
+);

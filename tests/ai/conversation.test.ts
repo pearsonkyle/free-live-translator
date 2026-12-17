@@ -153,6 +153,123 @@ describe('runTurn', () => {
     expect(repeat?.content).toMatch(/You already did this/);
   });
 
+  it('stops an empty lookup repeated with different casing, spaces and extra fields', async () => {
+    const provider = scripted([
+      { toolCalls: [call('lookup_word', { word: 'zzqvx' })] },
+      {
+        content: 'I found a match!',
+        toolCalls: [call('lookup_word', { word: '  ZZQVX ', limit: 9 })],
+      },
+    ]);
+    const events: ToolEvent[] = [];
+    const result = await turn(provider, 'Look up zzqvx', events);
+    expect(events).toHaveLength(1);
+    expect(result.rounds).toBe(2);
+    expect(result.fallback).toBe(true);
+    expect(result.reply).toContain('Nothing in the dictionary');
+    expect(JSON.stringify(result.added)).not.toContain('I found a match');
+    expect(result.added.at(-1)).toEqual({ role: 'assistant', content: result.reply });
+    expect(result.final.toolCalls).toEqual([]);
+  });
+
+  it('preserves ordered Chinese alternatives without quoting arbitrary instructions', async () => {
+    const provider = scripted([{ content: 'OK' }]);
+    await turn(provider, '先查「abcXY」，如果查不到就再查「茶」。再讲个故事。');
+    const system = provider.requests[0]?.messages[0]?.content;
+    expect(system).toContain('word="abcXY"');
+    expect(system).toContain('look up "茶"');
+    expect(system).not.toContain('故事');
+  });
+
+  it.each([
+    ['咖啡的英文意思是“咖啡”（coffee）。', true],
+    ['Its reading is **咖啡**, meaning coffee.', true],
+    ['The word 咖啡 means coffee. Its pinyin is kāfēi.', false],
+    ['咖啡的意思是咖啡饮品。', false],
+  ] as const)(
+    'checks whether lookup labels repeat the headword in %s',
+    async (content, fallback) => {
+      const provider = scripted([
+        { toolCalls: [call('lookup_word', { word: '咖啡' })] },
+        { content },
+      ]);
+      const result = await turn(provider);
+      expect(result.fallback).toBe(fallback);
+      if (fallback) {
+        expect(result.reply).toMatch(/咖啡 kāfēi: coffee/);
+        expect(result.added.at(-1)?.content).toBe(result.reply);
+      }
+    },
+  );
+
+  it('bounds invented searches after two rounds of misses', async () => {
+    const provider = scripted(
+      ['zzqvx', 'zzqvxr', 'zzqv', 'zzqvxz'].map((word) => ({
+        toolCalls: [call('lookup_word', { word })],
+      })),
+    );
+    const events: ToolEvent[] = [];
+    const result = await turn(provider, 'Find zzqvx', events);
+    expect(result.rounds).toBe(3);
+    expect(events).toHaveLength(2);
+    expect(result.fallback).toBe(true);
+    expect(result.reply).not.toContain('“zzqv”');
+  });
+
+  it('allows named alternatives and independent actions after two misses', async () => {
+    const provider = scripted([
+      { toolCalls: [call('lookup_word', { word: 'zzqvx' })] },
+      { toolCalls: [call('lookup_word', { word: 'vvzxq' })] },
+      { toolCalls: [call('lookup_word', { word: '咖啡' }), call('navigate', { page: 'review' })] },
+      { content: 'Coffee.' },
+    ]);
+    const events: ToolEvent[] = [];
+    const result = await turn(provider, 'Try zzqvx, vvzxq, then 咖啡 and open Review.', events);
+    expect(result.reply).toBe('Coffee.');
+    expect(events).toHaveLength(4);
+    expect(visited).toHaveLength(1);
+  });
+
+  it('does not count invalid calls or mixed responses as empty search rounds', async () => {
+    const provider = scripted([
+      { toolCalls: [call('lookup_word', {})] },
+      {
+        toolCalls: [
+          call('lookup_word', { word: 'zzqvx' }),
+          call('lookup_word', { word: '茶' }, 'second'),
+        ],
+      },
+      { toolCalls: [call('lookup_word', { word: 'vvzxq' })] },
+      { toolCalls: [call('lookup_word', { word: '咖啡' })] },
+      { content: 'Coffee.' },
+    ]);
+    const events: ToolEvent[] = [];
+    await turn(provider, 'Translate', events);
+    expect(events.at(-1)?.outcome.summary).toContain('coffee');
+  });
+
+  it('never reports a discarded last-round write as completed', async () => {
+    const provider = scripted([
+      { toolCalls: [call('lookup_word', { word: '咖啡' })] },
+      { content: 'Note saved!', toolCalls: [call('make_note', { title: 'Brew', body: 'Coffee' })] },
+    ]);
+    const result = await runTurn({
+      provider,
+      system: '',
+      history: [{ role: 'user', content: 'Look up coffee and save a note.' }],
+      tools: toolDefinitions('app'),
+      ctx,
+      context: 8192,
+      maxRounds: 2,
+    });
+    expect(provider.requests.at(-1)?.tools).toEqual([]);
+    expect(result.fallback).toBe(true);
+    expect(result.reply).toContain('skipped');
+    expect(result.reply).toContain('coffee');
+    expect(JSON.stringify(result.added)).not.toContain('Note saved!');
+    expect(await ctx.database.notes.count()).toBe(0);
+  });
+
   it('stops reordered calls without stripping spaces from the word', async () => {
     const provider = scripted([
       { toolCalls: [call('navigate', { page: 'write', word: '好' })] },

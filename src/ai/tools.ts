@@ -67,6 +67,8 @@ export interface ToolOutcome {
   result: unknown;
   /** Storage may have partially succeeded. Never automatically retry this write. */
   writeFailed?: boolean;
+  /** Only a completed dictionary search with no matches, never a validation or storage error. */
+  lookupMiss?: boolean;
   action?: ToolAction;
   undo?: () => Promise<void>;
 }
@@ -263,7 +265,7 @@ const handlers: Record<ToolName, Handler> = {
       }));
       return found.length > 0
         ? done(`Chinese words for “${word}”: ${glossLine(found)}.`, { query: word, words: found })
-        : fail(`Nothing in the dictionary matches “${word}”.`);
+        : { ...fail(`Nothing in the dictionary matches “${word}”.`), lookupMiss: true };
     }
     const entries = dictionary.lookup(word).slice(0, 3);
     if (entries.length === 0) {
@@ -273,7 +275,7 @@ const handlers: Record<ToolName, Handler> = {
             `${word} is not a word in the dictionary, so it has no meaning of its own: tell the learner that. Its characters: ${glossLine(words)}.`,
             { word, notAWord: word, words },
           )
-        : fail(`${word} is not in the dictionary.`, { unknownCharacters });
+        : { ...fail(`${word} is not in the dictionary.`, { unknownCharacters }), lookupMiss: true };
     }
     const first = entries[0] as WordEntry;
     const inReview = reviewedWords(cards);
@@ -390,7 +392,12 @@ const handlers: Record<ToolName, Handler> = {
     ];
     return done(
       parts.filter(Boolean).join(' '),
-      { added, alreadyInReview: already, ...(unknown.length ? { notInDictionary: unknown } : {}) },
+      {
+        added,
+        alreadyInReview: already,
+        ...(unknown.length ? { notInDictionary: unknown } : {}),
+        next: 'Confirm the review result to the learner. Continue only if they requested another action.',
+      },
       {
         action: { kind: 'added', words: added },
         ...(created.length

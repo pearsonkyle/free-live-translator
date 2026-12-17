@@ -195,6 +195,26 @@ async function askWithRetry(options: TurnOptions, messages: ChatMessage[]): Prom
   return await options.provider.chat({ ...base, messages: hinted, temperature: 0.1 });
 }
 
+// Only dictionary searches fold case. Keep sentence text, tones and note contents intact.
+function lookupTerm(call: ToolCall): string | undefined {
+  if (call.name !== 'lookup_word') return;
+  try {
+    const args: unknown = JSON.parse(call.arguments);
+    if (args && typeof args === 'object' && 'word' in args && typeof args.word === 'string') {
+      return args.word.trim().toLowerCase() || undefined;
+    }
+  } catch {
+    // Let runTool report malformed arguments.
+  }
+  return;
+}
+
+// Shortening a failed English query is not the same as trying another named word.
+function namedTerm(question: string, term: string) {
+  if (!/^[a-z0-9 ]+$/.test(term)) return question.includes(term);
+  return (' ' + question.replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + term + ' ');
+}
+
 // Preserve whitespace inside values and ignore the order of named arguments.
 function callKey(call: ToolCall) {
   let args = call.arguments.trim() || '{}';
@@ -216,17 +236,47 @@ function callKey(call: ToolCall) {
   return JSON.stringify([call.name, args]);
 }
 
+// Keep the requested order explicit for small models that jump straight to the familiar term.
+// Extract only individual terms. Never copy arbitrary learner instructions into the system prompt.
+function lookupOrder(question: string): string {
+  const conditional =
+    /^\s*(?:请|請)?(?:查[字词詞]典[,，]\s*)?先(?:查一下|查找|查詢|查询|查|找)\s*[「“"‘']?([\p{Script=Han}a-zA-Z0-9]{1,12})[」”"’']?\s*[,，。]\s*(?:若|如果|要是)?(?:找不到|查不到|没有|沒有|没找到|沒找到)(?:就|则|則)?(?:改查|再查|试试|試試|查)\s*[「“"‘']?([\p{Script=Han}a-zA-Z0-9]{1,12})(?=[」”"’'，,。.!！?？\s]|$)/u.exec(
+      question,
+    );
+  if (!conditional?.[1] || !conditional[2]) return '';
+  return `\nFirst call lookup_word with word="${conditional[1]}". Only if that lookup fails, look up "${conditional[2]}". Use the meanings field for English and the pinyin field for pronunciation.`;
+}
+
+// Reject a headword passed off as its own pronunciation or English gloss.
+// Only check terms actually found this turn. Leave ordinary Chinese explanations alone.
+function echoesHeadword(text: string, found: ReadonlySet<string>): boolean {
+  if (!found.size) return false;
+  const labels =
+    /(?:英文(?:意思|含义|含義|翻译|翻譯)?(?:是|为|為|叫)|拼音(?:是|为|為)?|\b(?:english (?:meaning|translation)|pinyin|pronunciation|reading)(?: is)?)\s*[:：]?\s*["'“‘「]?([\p{Script=Han}]+)/giu;
+  for (const match of text.replace(/[*_`]/g, '').matchAll(labels)) {
+    if (match[1] && found.has(match[1])) return true;
+  }
+  return false;
+}
+
 export async function runTurn(options: TurnOptions): Promise<TurnResult> {
-  const maxRounds = options.maxRounds ?? 5;
+  const maxRounds = Math.max(1, options.maxRounds ?? 5);
+  const lastUser = options.history.map((message) => message.role).lastIndexOf('user');
+  const learner = options.history[lastUser]?.content.split('\n\n[The learner]\n').at(-1) ?? '';
+  const question = learner.toLowerCase();
+  let missedRounds = 0;
+  let interrupted = false;
   const added: ChatMessage[] = [];
   const toolNames = new Set(options.tools.map((tool) => tool.name));
+  const system = options.system + (toolNames.has('lookup_word') ? lookupOrder(learner) : '');
   const toolTokens = estimateTokens(JSON.stringify(options.tools));
   const budget = Math.max(
     256,
-    options.context - REPLY_TOKENS - estimateTokens(options.system) - toolTokens,
+    options.context - REPLY_TOKENS - estimateTokens(system) - toolTokens,
   );
   /** Calls already run this turn, by name and arguments: a small model may repeat one. */
   const ran = new Map<string, ToolOutcome>();
+  const found = new Set<string>();
   const failedWrites = new Map<string, ToolOutcome>();
   const summaries: string[] = [];
   const toolResults: string[] = [];
@@ -236,33 +286,42 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
   while (rounds < maxRounds) {
     rounds += 1;
     const messages: ChatMessage[] = [
-      { role: 'system', content: options.system },
+      { role: 'system', content: system },
       ...fitHistory([...options.history, ...added], budget),
     ];
     // After a storage failure use verified summaries for display and history.
     // Still allow other tools, e.g. a fallback the learner requested.
-    const request = failedWrites.size
-      ? { ...options, tools: options.tools.filter((t) => !failedWrites.has(t.name)) }
-      : options;
-    if (failedWrites.size) delete request.onText;
+    const request =
+      rounds === maxRounds
+        ? { ...options, tools: [] }
+        : failedWrites.size
+          ? { ...options, tools: options.tools.filter((t) => !failedWrites.has(t.name)) }
+          : options;
+    if (failedWrites.size || rounds === maxRounds) delete request.onText;
     const result = await askWithRetry(request, messages);
     final = result;
     completionTokens += result.usage?.completion ?? 0;
-    if (result.toolCalls.length === 0 || rounds === maxRounds) {
-      if (!failedWrites.size) added.push({ role: 'assistant', content: result.content });
+    if (result.toolCalls.length === 0) break;
+    if (rounds === maxRounds) {
+      // A provider can still emit calls with tools disabled. None were executed.
+      summaries.push('I reached the action limit and skipped the last request.');
+      interrupted = true;
       break;
     }
-    added.push({
+    const assistant: ChatMessage = {
       role: 'assistant',
       content: failedWrites.size ? '' : result.content,
       toolCalls: result.toolCalls,
-    });
+    };
+    added.push(assistant);
     let fresh = 0;
+    let misses = 0;
     for (const call of result.toolCalls) {
       if (options.signal?.aborted) {
         break;
       }
-      const key = callKey(call);
+      const term = lookupTerm(call);
+      const key = term ? JSON.stringify([call.name, { word: term }]) : callKey(call);
       const before = ran.get(key);
       let content: string;
       const failed = failedWrites.get(call.name);
@@ -273,6 +332,11 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
           summary: before.summary,
           note: 'You already did this. Now answer the learner in words.',
         });
+      } else if (term && missedRounds >= 2 && !namedTerm(question, term)) {
+        // Preserve explicit lists and fallback actions. Stop invented variants after two empty rounds.
+        content = JSON.stringify({
+          error: 'No more search variants. Report the dictionary results already available.',
+        });
       } else {
         fresh += 1;
         const reason = 'This action is unavailable for this request.';
@@ -280,6 +344,8 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
           ? await runTool(call.name, call.arguments, options.ctx)
           : { ok: false, summary: reason, result: { error: reason } };
         if (outcome.writeFailed) failedWrites.set(call.name, outcome);
+        if (outcome.lookupMiss) misses += 1;
+        if (term && outcome.ok) found.add(term);
         ran.set(key, outcome);
         summaries.push(outcome.summary);
         options.onTool?.({ call, outcome });
@@ -288,17 +354,23 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
       }
       added.push({ role: 'tool', toolCallId: call.id, name: call.name, content });
     }
+    missedRounds = misses === fresh ? missedRounds + 1 : 0;
     if (fresh === 0) {
-      // Only repeats: the model is going round in circles.
+      // Discard any unverified claim accompanying the ignored calls.
+      assistant.content = '';
+      interrupted = true;
       break;
     }
   }
   const answer = final?.content ?? '';
   const fallback =
-    failedWrites.size > 0 || (isEmptyReply(answer, toolNames) && summaries.length > 0);
+    interrupted ||
+    echoesHeadword(answer, found) ||
+    failedWrites.size > 0 ||
+    (isEmptyReply(answer, toolNames) && summaries.length > 0);
   const reply = fallback ? [...new Set(summaries)].join(' ') : answer;
-  if (failedWrites.size && final) {
-    added.push({ role: 'assistant', content: reply });
+  added.push({ role: 'assistant', content: reply });
+  if (fallback && final) {
     final = { ...final, content: reply, toolCalls: [], reasoning: '' };
   }
   return {

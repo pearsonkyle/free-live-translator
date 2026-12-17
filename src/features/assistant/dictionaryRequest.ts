@@ -35,9 +35,14 @@ export function dictionaryRequest(question: string, tools: readonly ToolDefiniti
   if (!noWrite && note) names.push('make_note');
   const selected = tools.filter((tool) => names.includes(tool.name));
   if (!selected.some((tool) => tool.name === 'lookup_word')) return;
+  const alternatives =
+    /\b(?:otherwise|instead|backup|fallback|if (?:absent|missing|not found|unavailable))\b|改查|再查|换成|換成|试试|試試/iu.test(
+      question,
+    );
   return {
     tools: selected,
-    system:
-      'Look up the requested word once. Report a missing entry honestly and stop. Include the requested reading and meaning from the dictionary. Only save if asked. After saving, include both the lookup information and the save result.',
+    system: alternatives
+      ? 'Look up the first term now. If it is missing, try only the next alternative explicitly named by the learner. Search each term once. Stop at the first match or when the list ends. Report the result honestly. Save only if requested.'
+      : 'Look up the requested word once. Report a missing entry honestly and stop. Include the requested reading and meaning from the dictionary. Only save if asked. After saving, include both the lookup information and the save result.',
   };
 }
