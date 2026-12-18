@@ -1,3 +1,6 @@
+import { CaptionEditor } from '../media/CaptionEditor';
+import { fromLibrary } from '../media/captionMatch';
+import type { LessonLang } from '../../../content/course';
 import { StudyPlan } from '../media/StudyPlan';
 import { translateLines } from '../media/translateLines';
 import { studyParts, bilingual, MAX_SUBTITLE_BYTES } from '../media/importMedia';
@@ -136,26 +139,39 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
   const [translated, setTranslated] = useState<{
     source: readonly MediaLine[];
     lines: readonly MediaLine[];
+    lang: LessonLang;
   } | null>(null);
   const transcript = translated?.source === source ? translated.lines : source;
   const listening = listener.status === 'listening' || listener.status === 'loading';
   const parts = useMemo(() => studyParts(transcript), [transcript]);
   const lines = listening ? transcript : (parts[part] ?? transcript);
+  const lang =
+    translated?.source === source
+      ? translated.lang
+      : mediaLang(
+          track,
+          transcript.map((l) => l.text),
+        );
   const translate = async () => {
     setCompleted(0);
     setWorking(true);
     setProblem('');
     try {
+      const prepared = transcript.map((l) => fromLibrary(l, lang));
+      if (prepared.every((l) => l.translation)) {
+        setTranslated({ source, lines: prepared, lang });
+        return;
+      }
       const worker = media.createTranslator();
       try {
         const results = await translateLines(
           worker,
           media.translationBaseUrl,
-          source.map((line) => (line.translation ? '' : line.text)),
+          prepared.map((line) => (line.translation ? '' : line.text)),
           { target: track === 'cantonese' ? 'cantonese' : 'mandarin', onDone: setCompleted },
         );
-        const next = source.map((line, i) => bilingual(line, results[i] ?? ''));
-        setTranslated({ source, lines: next });
+        const next = prepared.map((line, i) => bilingual(line, results[i] ?? ''));
+        setTranslated({ source, lines: next, lang });
         if (next.some((line) => !line.translation)) setProblem(messages.file.translationMissing);
       } finally {
         worker.terminate();
@@ -166,10 +182,6 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
       setWorking(false);
     }
   };
-  const lang = mediaLang(
-    track,
-    lines.map((line) => line.text),
-  );
   const clip = useMemo<Clip>(
     () => ({
       id: `online:${link.provider}:${link.video}:${String(version)}:${String(part)}`,
@@ -270,7 +282,23 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
       />
 
       {!listening && <StudyPlan lines={lines} />}
-      {!listening && source.some((line) => !line.translation) && (
+      {!listening && !working && (
+        <CaptionEditor
+          key={clip.id}
+          lines={lines}
+          lang={lang}
+          session
+          save={(line, change, language) => {
+            setTranslated({
+              source,
+              lang: language,
+              lines: transcript.map((item) => (item === line ? change : item)),
+            });
+            return Promise.resolve();
+          }}
+        />
+      )}
+      {!listening && transcript.some((line) => !line.translation) && (
         <button
           type="button"
           className="btn"

@@ -8,16 +8,14 @@ import type { Heard } from './recogniseFile';
 /** Maximum study recording length on every device. */
 export const LIMIT_MINUTES = 5;
 
-/** The language of a transcript: the learner's track, or the text itself when they learn both. */
+/** Strong Cantonese signals take priority over a learner’s default reading track. */
 export function mediaLang(track: string, texts: readonly string[]): LessonLang {
   if (track === 'cantonese') {
     return 'zh-HK';
   }
-  if (track === 'mandarin') {
-    return 'zh-Hans';
-  }
-  const cantonese = texts.filter((text) => looksCantonese(text)).length;
-  return cantonese * 5 >= texts.length && cantonese > 0 ? 'zh-HK' : 'zh-Hans';
+  const chinese = texts.filter((text) => /\p{Script=Han}/u.test(text));
+  const cantonese = chinese.filter((text) => looksCantonese(text)).length;
+  return cantonese * 5 >= chinese.length && cantonese > 0 ? 'zh-HK' : 'zh-Hans';
 }
 
 export type MediaLine = MediaRow['lines'][number];

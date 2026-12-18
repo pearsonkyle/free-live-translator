@@ -627,3 +627,25 @@
     padding: 12px;
   }
 }
+
+.clip-page details textarea,
+.clip-page details select,
+.clip-page details .btn {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.clip-page details textarea {
+  padding: 10px;
+  font: inherit;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--radius-s);
+}
+.clip-page .caption-edit {
+  justify-content: flex-start;
+  text-align: start;
+}

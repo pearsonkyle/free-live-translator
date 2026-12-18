@@ -233,7 +233,7 @@ describe('transcribing a file', () => {
     expect(mediaName('C:\\videos\\vlog 3.mp4')).toBe('vlog 3');
     expect(mediaName('clip')).toBe('clip');
     expect(mediaLang('cantonese', ['你好'])).toBe('zh-HK');
-    expect(mediaLang('mandarin', ['佢哋喺度'])).toBe('zh-Hans');
+    expect(mediaLang('mandarin', ['佢哋喺度'])).toBe('zh-HK');
     expect(mediaLang('both', ['佢哋喺度', '我哋食咗飯', '你好'])).toBe('zh-HK');
     expect(mediaLang('both', ['你好', '谢谢'])).toBe('zh-Hans');
   });

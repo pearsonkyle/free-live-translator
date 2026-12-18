@@ -1,3 +1,5 @@
+import { CaptionEditor } from './CaptionEditor';
+import { clock } from '../../../lib/clock';
 import { StudyPlan } from './StudyPlan';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState, type JSX } from 'react';
@@ -198,6 +200,30 @@ function FileClip({ row }: { row: MediaRow }): JSX.Element {
         />
       )}
       <StudyPlan lines={parts[part - 1] ?? []} />
+      <CaptionEditor
+        key={`edit-${clip.id}`}
+        lines={parts[part - 1] ?? []}
+        lang={lang}
+        save={async (line, change, language) => {
+          const index = row.lines.indexOf(line);
+          if (index < 0) throw new Error('Line changed');
+          const changed = await db().media.update(row.id, (current) => {
+            const cue = current.lines[index];
+            if (
+              !cue ||
+              cue.start !== line.start ||
+              cue.end !== line.end ||
+              cue.text !== line.text ||
+              cue.translation !== line.translation
+            )
+              throw new Error('Line changed');
+            current.lines[index] = change;
+            current.lang = language;
+            current.updatedAt = clock.now();
+          });
+          if (!changed) throw new Error('Transcript removed');
+        }}
+      />
     </main>
   );
 }

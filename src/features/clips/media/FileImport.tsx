@@ -1,3 +1,4 @@
+import { fromLibrary } from './captionMatch';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useId, useRef, useState, type JSX } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -182,6 +183,11 @@ export function FileImport(): JSX.Element {
       }
     }
 
+    const lang = mediaLang(
+      track,
+      lines.map((l) => l.text),
+    );
+    if (translate) lines = lines.map((line) => fromLibrary(line, lang));
     if (translate && lines.some((line) => line.translation === '')) {
       show({ kind: 'translator', percent: 0 });
       const worker = deps.createTranslator();
@@ -216,10 +222,7 @@ export function FileImport(): JSX.Element {
       id,
       name: mediaName(file.name),
       durationSec: duration,
-      lang: mediaLang(
-        track,
-        lines.map((line) => line.text),
-      ),
+      lang,
       lines,
       stored,
       createdAt: now,
