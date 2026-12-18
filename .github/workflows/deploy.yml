@@ -50,15 +50,10 @@ jobs:
         env:
           BASE_PATH: /
         run: bash scripts/check-site.sh
-      - name: Bundle the tested root build
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.HF_SPACE_ENABLED == 'true'
-        run: |
-          mkdir dist/showcase
-          cp docs/images/{mo-stargazing,learn,clips-taxi,mo-phone}.png dist/showcase/
-          cp deploy/space/README.md dist/
-          tar -cf space.tar -C dist .
+      - name: Package and verify the static Space
+        run: bash scripts/package-space.sh
       - uses: actions/upload-artifact@v4
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.HF_SPACE_ENABLED == 'true'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           name: static-space
           path: space.tar
@@ -104,6 +99,7 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_SPACE_TOKEN }}
         run: |
+          : "${HF_TOKEN:?Set HF_SPACE_TOKEN in the hugging-face environment}"
           python - <<'PY'
           from huggingface_hub import HfApi
           import os
@@ -122,7 +118,7 @@ jobs:
           PY
 
   verify:
-    if: always() && !cancelled() && needs.deploy.result == 'success'
+    if: always() && !cancelled() && (needs.deploy.result == 'success' || needs.deploy-space.result == 'success')
     needs: [deploy, deploy-space]
     runs-on: ubuntu-latest
     steps:
@@ -133,6 +129,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Check live Pages
+        if: needs.deploy.result == 'success'
         env:
           SITE: ${{ needs.deploy.outputs.site }}
         run: node scripts/verify-host.mjs "$SITE" "$GITHUB_SHA"

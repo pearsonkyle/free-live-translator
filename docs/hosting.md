@@ -16,14 +16,19 @@ npm run models
 npm run content
 BASE_PATH=/learn-chinese-for-free/ bash scripts/check-site.sh
 BASE_PATH=/ bash scripts/check-site.sh
+bash scripts/package-space.sh dist .cache/space.tar
 ```
+
+## Check the mirror before launch
+
+Every build runs [the packager](../scripts/package-space.sh) on the tested root site. It checks the app mount, commit revision, service worker, story entry, static Space metadata and screenshots, and rejects symlinks and GGUF files. On main, [GitHub Actions](https://github.com/pearsonkyle/learn-chinese-for-free/actions/workflows/deploy.yml) retains the `static-space` artifact for one day even when publishing is disabled. Download the artifact and unpack `space.tar` to inspect the exact files. For a local check, serve the extracted folder over localhost. Opening index.html as a file will bypass the normal browser origin and service worker.
 
 ## Activate the mirror once
 
 1. Finish training and quantization and verify the selected model revisions before enabling publication.
 2. Create a dedicated **public Static HTML** Space at `pearsonkyle/free-live-translator` with free hardware and `index.html` at the root. Use [the Space card](../deploy/space/README.md). Keep edits in GitHub. The upload synchronizes the whole output, removing obsolete files. Never use this target for unrelated files.
-3. In GitHub Actions, set `HF_SPACE_TOKEN` as an environment secret for `hugging-face` with a fine-grained token that can write only this Space. Restrict the environment to main. Set the repository **variable** `HF_SPACE_ENABLED=true`. Run the workflow on main. Future pushes publish both artifacts. Pull requests run checks without publishing.
-4. Link the Space from the two model cards and check both the embedded page and the standalone URL. To pause publication unset the variable. For rollback revert the source commit in GitHub and deploy the revert. A conflicting edit on the Hub causes the upload to fail. Inspect the difference before retrying.
+3. Create a [fine-grained Hugging Face token](https://huggingface.co/settings/tokens/new) with write access only to this Space. Save it as the `HF_SPACE_TOKEN` secret in the [hugging-face environment](https://github.com/pearsonkyle/learn-chinese-for-free/settings/environments), which allows only the main branch. In [Actions variables](https://github.com/pearsonkyle/learn-chinese-for-free/settings/variables/actions), set the repository variable `HF_SPACE_ENABLED=true`. Use **Run workflow** on main. Future pushes publish both artifacts. Pull requests run checks without publishing.
+4. Link the Space from the two model cards and check both the embedded page and the standalone URL. To pause publication unset the variable. For rollback revert the source commit in GitHub and deploy the revert. The upload checks for concurrent edits after reading the Hub revision. Older Hub edits are overwritten. Inspect a conflict before retrying. Each successful deployment gets a live check even if the other publisher fails.
 
 ## Domain cutover
 
