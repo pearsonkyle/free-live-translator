@@ -15,6 +15,7 @@ function installing(statuses: number[]) {
     fetch,
     registration: { scope },
     Request,
+    Response,
     TypeError,
     addEventListener: (event: string, handler: () => void) => listeners.set(event, handler),
     setTimeout: (done: () => void) => {
@@ -49,4 +50,37 @@ it('leaves missing resources, outside requests and writes alone', async () => {
   await w.request('https://example.org/other/a');
   await w.request('https://example.org/app/write', 'POST');
   expect(w.fetch).toHaveBeenCalledTimes(3);
+});
+
+it('caches a readable CDN redirect under the local asset URL even on the last retry', async () => {
+  const w = installing([]);
+  const cdn = new Response('image bytes', { headers: { 'content-type': 'image/webp' } });
+  Object.defineProperties(cdn, {
+    redirected: { value: true },
+    type: { value: 'cors' },
+    url: { value: 'https://storage.example.org/image.webp?temporary' },
+  });
+  const busy = new Response(null, { status: 503 });
+  w.fetch
+    .mockResolvedValueOnce(busy)
+    .mockResolvedValueOnce(busy)
+    .mockResolvedValueOnce(busy)
+    .mockResolvedValueOnce(cdn);
+  const asset = await w.request('https://example.org/app/scenes/hill.webp');
+  expect(asset.redirected).toBe(false);
+  expect(asset.url).toBe('');
+  expect(asset.headers.get('content-type')).toBe('image/webp');
+  expect(await asset.text()).toBe('image bytes');
+});
+
+it('does not rewrite opaque responses or direct requests outside the worker scope', async () => {
+  const w = installing([]);
+  const opaque = new Response();
+  Object.defineProperties(opaque, { redirected: { value: true }, type: { value: 'opaque' } });
+  w.fetch.mockResolvedValueOnce(opaque);
+  expect(await w.request()).toBe(opaque);
+  const outside = new Response();
+  Object.defineProperties(outside, { redirected: { value: true }, type: { value: 'cors' } });
+  w.fetch.mockResolvedValueOnce(outside);
+  expect(await w.request('https://other.example.org/image.webp')).toBe(outside);
 });

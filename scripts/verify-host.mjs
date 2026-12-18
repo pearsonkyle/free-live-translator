@@ -40,7 +40,31 @@ try {
   assert(response.ok(), 'Cold story link returned ' + response.status());
   await page.locator('#story-questions').waitFor({ state: 'attached' });
   assert(new URL(page.url()).pathname.replace(/\/$/, '').endsWith('/learn/story/lore-mo'));
-  await page.waitForFunction(() => navigator.serviceWorker?.controller, null, { timeout: 300000 });
+  // The first install includes thousands of voice and art files. Allow slow
+  // hosts to keep making progress, but report a stalled or rejected install.
+  let previous = -1;
+  let lastChange = Date.now();
+  const deadline = lastChange + 20 * 60_000;
+  for (;;) {
+    const state = await page.evaluate(async () => {
+      if (navigator.serviceWorker.controller) return { ready: true };
+      const registration = await navigator.serviceWorker.getRegistration();
+      const key = (await caches.keys()).find((name) => name.includes('precache'));
+      const entries = key ? await (await caches.open(key)).keys() : [];
+      return {
+        ready: false,
+        count: entries.length,
+        installing: registration?.installing?.state,
+        last: entries.length ? new URL(entries.at(-1).url).pathname : null,
+      };
+    });
+    if (state.ready) break;
+    console.log('Offline installation', state);
+    if (state.count > previous) lastChange = Date.now();
+    previous = state.count;
+    assert(Date.now() < deadline && Date.now() - lastChange < 120000, 'Offline install stalled');
+    await wait(10000);
+  }
   const report = await page.evaluate(async () => {
     const media = await navigator.mediaDevices.getUserMedia({ audio: true });
     const microphone = media.getAudioTracks().some((t) => t.readyState === 'live');
