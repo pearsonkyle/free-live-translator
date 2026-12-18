@@ -1,9 +1,10 @@
 ---
-title: Free Live Translator
+title: Learn Chinese For Free
 emoji: 🐾
 colorFrom: red
 colorTo: green
 sdk: static
+license: mit
 app_file: index.html
 fullWidth: true
 short_description: Learn Mandarin and Cantonese with anime, live speech and Mo
@@ -18,7 +19,7 @@ models:
 
 ![Mo looks out at the stars](showcase/mo-stargazing.png)
 
-[Open full screen](https://pearsonkyle-free-live-translator.hf.space/) · [GitHub Pages](https://pearsonkyle.github.io/learn-chinese-for-free/) · [Source and guides](https://github.com/pearsonkyle/learn-chinese-for-free)
+[Open full screen](https://pearsonkyle-learn-chinese-for-free.static.hf.space/) · [GitHub Pages](https://pearsonkyle.github.io/learn-chinese-for-free/) · [Source and guides](https://github.com/pearsonkyle/learn-chinese-for-free)
 
 Start with a short lesson, tap a subtitle to hear it again, then try the phrase in a conversation. Mo teaches maths, too.
 

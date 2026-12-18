@@ -5,7 +5,7 @@ It also has a live translator for when you talk with real people.
 
 No account, no ads, no tracking. Download the language packs once, then use the app offline.
 
-[Open the web app](https://pearsonkyle.github.io/learn-chinese-for-free/) · [Hosting guide](docs/hosting.md) · [Planned Hugging Face mirror](https://huggingface.co/spaces/pearsonkyle/free-live-translator)
+[Open the web app](https://pearsonkyle.github.io/learn-chinese-for-free/) · [Hosting guide](docs/hosting.md) · [Hugging Face mirror](https://huggingface.co/spaces/pearsonkyle/Learn-Chinese-For-Free)
 
 <p align="center">
   <img src="docs/images/learn.png" alt="Learn: the next lesson, the year plan and the course by level" width="195">
