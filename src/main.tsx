@@ -31,6 +31,16 @@ if (!rootElement) {
 // Before the first paint, so the page never flashes the wrong theme.
 startAppearance(document.documentElement, useSettings);
 
+// Some static hosts embed the entry file explicitly. Route it to the same
+// home screen as the directory URL, retaining the query and fragment.
+if (location.pathname === `${import.meta.env.BASE_URL}index.html`) {
+  history.replaceState(
+    history.state,
+    '',
+    import.meta.env.BASE_URL + location.search + location.hash,
+  );
+}
+
 createRoot(rootElement).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>

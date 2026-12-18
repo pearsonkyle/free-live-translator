@@ -71,7 +71,8 @@ try {
       return start.apply(this, args);
     };
   });
-  await page.goto(URL);
+  await page.goto(URL + 'index.html?entry=static#home');
+  await page.waitForURL(URL + '?entry=static#home');
   await page.getByRole('button', { name: 'Download models' }).click();
   // Both models are loaded once their progress card is gone.
   await page.waitForFunction(() => document.querySelector('.card.loading') === null, null, {
