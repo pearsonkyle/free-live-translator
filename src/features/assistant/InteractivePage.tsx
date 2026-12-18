@@ -70,6 +70,7 @@ export default function InteractivePage(): JSX.Element {
                       '请用词典出一道小测验，主题是',
                       '請用詞典出一道小測驗，主題是',
                     ) + (topic.trim() || title),
+                    'quiz',
                   );
                 }}
               >
@@ -87,6 +88,7 @@ export default function InteractivePage(): JSX.Element {
                       '请写一个有反馈的独立互动网页游戏，教我',
                       '請寫一個有回饋的獨立互動網頁遊戲，教我',
                     ) + (topic.trim() || title),
+                    'game',
                   );
                 }}
               >
@@ -96,11 +98,17 @@ export default function InteractivePage(): JSX.Element {
           </div>
         )}
         <p className="muted small">
-          {tr(
-            'Review the prompt in chat before sending. Custom code runs in an isolated frame and is off by default.',
-            '在聊天中确认后发送。自定义代码在隔离环境中运行，默认关闭。',
-            '在聊天中確認後傳送。自訂程式碼在隔離環境中執行，預設關閉。',
-          )}
+          {!aiReady(ai)
+            ? tr(
+                'Set up Mo to turn a topic into a quiz. Custom code stays off until you enable it.',
+                '设置小墨，按主题生成测验。自定义代码默认关闭。',
+                '設定小墨，依主題產生測驗。自訂程式碼預設關閉。',
+              )
+            : tr(
+                'Review the prompt in chat before sending. Custom code runs in an isolated frame and is off by default.',
+                '在聊天中确认后发送。自定义代码在隔离环境中运行，默认关闭。',
+                '在聊天中確認後傳送。自訂程式碼在隔離環境中執行，預設關閉。',
+              )}
         </p>
         <Link className="tap-link" to="/me/ai">
           {tr('Set up Mo and interactive code', '设置小墨与互动代码', '設定小墨與互動程式碼')}

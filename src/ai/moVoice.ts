@@ -1,3 +1,5 @@
+import mandarin from '../../content/clips/takes.json';
+import lore from '../../content/course/stories-cast.json';
 import lines from './moLines.json';
 import type { FreeReply } from './freeTalk';
 type Line = keyof typeof lines;
@@ -38,7 +40,17 @@ export function moResponse(text: string, script: Script): FreeReply | null {
   return null;
 }
 
+// The same sentence always uses Mo's existing take. No fuzzy matching:
+// changing even one syllable can change the meaning or tone.
+const takes = new Map(Object.entries(mandarin.mo));
+const story = lore.stories.find((s) => s.character.id === 'mo');
+story?.lines.forEach((line, i) => {
+  takes.set(line.zh, story.id + '-' + String(i));
+});
+for (const [id, [simple, traditional]] of Object.entries(lines)) {
+  for (const text of [simple, traditional]) if (text) takes.set(text, 'chat-mo-' + id);
+}
 export function moRecording(text: string): string | undefined {
-  const match = Object.entries(lines).find(([, line]) => line[0] === text || line[1] === text);
-  return match ? import.meta.env.BASE_URL + 'scenes/audio/chat-mo-' + match[0] + '.mp3' : undefined;
+  const file = takes.get(text.trim());
+  return file ? import.meta.env.BASE_URL + 'scenes/audio/' + file + '.mp3' : undefined;
 }

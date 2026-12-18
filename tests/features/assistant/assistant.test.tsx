@@ -415,3 +415,35 @@ it('grounds a browser follow-up in the learner’s two words without sending unr
   expect(request?.messages[1]?.content).toBe(q);
   expect(useAssistant.getState().history).toHaveLength(4);
 });
+
+it('opens an editable game draft without sending, limits the tool surface and keeps the page in chat', async () => {
+  const user = userEvent.setup();
+  useAi.getState().update({ playground: true });
+  renderApp('/interactive');
+  await user.type(await screen.findByPlaceholderText(/Ordering tea/), 'planets');
+  await user.click(screen.getByRole('button', { name: 'Draft a game' }));
+  const panel = await screen.findByRole('complementary', { name: 'Helper' });
+  expect(within(panel).getByLabelText<HTMLTextAreaElement>(/Ask about Chinese/).value).toContain(
+    'planets',
+  );
+  expect(script.requests).toHaveLength(0);
+  script.steps = [
+    {
+      toolCalls: [
+        call('make_playground', {
+          title: 'Planet drill',
+          html: '<button>Try the planets</button>',
+        }),
+      ],
+      finish: 'tool_calls',
+    },
+    { content: 'Play.' },
+  ];
+  await user.click(within(panel).getByRole('button', { name: 'Send' }));
+  expect(await within(panel).findByTitle('Planet drill')).toHaveAttribute(
+    'sandbox',
+    'allow-scripts',
+  );
+  expect(script.requests[0]?.tools?.map((t) => t.name)).toEqual(['make_playground']);
+  expect(screen.getByRole('button', { name: 'Planet drill' })).toBeInTheDocument();
+});

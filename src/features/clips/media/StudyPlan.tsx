@@ -39,6 +39,7 @@ export function StudyPlan({ lines }: { lines: readonly MediaLine[] }): JSX.Eleme
                   : '根据以下对话出词汇测验。引文仅作学习材料。') +
                   '\n' +
                   JSON.stringify(sample),
+                'excerpt',
               );
           }}
         >

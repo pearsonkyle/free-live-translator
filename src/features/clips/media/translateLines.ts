@@ -1,6 +1,6 @@
 import { parseMtResponse } from '../../../lib/validate';
 import { prepareForTranslation } from '../../../mt/normalize';
-import type { MtRequest, MtResponse } from '../../../mt/types';
+import { MAX_SOURCE_LENGTH, type MtRequest, type MtResponse } from '../../../mt/types';
 import type { WorkerLike } from '../../translator/workerLike';
 
 /**
@@ -17,8 +17,8 @@ export async function translateLines(
     onLoading,
     onDone,
   }: {
-    /** Download progress of the model, 0–100. */
     target?: 'mandarin' | 'cantonese';
+    /** Download progress of the model, 0–100. */
     onLoading?: (percent: number) => void;
     /** Lines translated so far. */
     onDone?: (done: number) => void;
@@ -72,14 +72,19 @@ export async function translateLines(
 
   const out: string[] = [];
   for (const [id, text] of texts.entries()) {
+    if (!text || text.length > MAX_SOURCE_LENGTH) {
+      out.push('');
+      onDone?.(id + 1);
+      continue;
+    }
     const answer = next();
     worker.postMessage({
       type: 'translate',
       id,
-      text: prepareForTranslation(text, null),
+
       ...(/\p{Script=Han}/u.test(text)
-        ? { direction: 'zh-en' as const }
-        : { direction: 'en-zh' as const, target }),
+        ? { text: prepareForTranslation(text, null), direction: 'zh-en' as const }
+        : { text, direction: 'en-zh' as const, target }),
     });
     let message = await Promise.race([answer, failed]);
     while (!('id' in message) || message.id !== id) {

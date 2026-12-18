@@ -46,20 +46,6 @@ function useMediaFile(row: MediaRow): [Loaded<Blob | null>, (file: Blob) => void
   return [reopened ?? opened ?? fromStore, setReopened];
 }
 
-/** An address for the file while the page shows it. */
-function useObjectUrl(file: Blob | null): string | null {
-  const url = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
-  useEffect(
-    () => () => {
-      if (url) {
-        URL.revokeObjectURL(url);
-      }
-    },
-    [url],
-  );
-  return url;
-}
-
 function Reopen({ id, onFile }: { id: string; onFile: (file: Blob) => void }): JSX.Element {
   const t = useClipMessages().file;
   const [wrong, setWrong] = useState(false);
@@ -104,9 +90,20 @@ function FileClip({ row }: { row: MediaRow }): JSX.Element {
   const part =
     Number.isInteger(requested) && requested >= 1 && requested <= parts.length ? requested : 1;
   const [file, setFile] = useMediaFile(row);
-  const url = useObjectUrl(file === 'loading' ? null : file);
+  const [failed, setFailed] = useState(false);
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
   const [canPlay, setCanPlay] = useState(false);
+  // Create and revoke in the same effect so a development remount or
+  // part change never hands the player an already revoked URL.
+  useEffect(() => {
+    if (!video || !file || file === 'loading') return;
+    const url = URL.createObjectURL(file);
+    video.setAttribute('src', url);
+    return () => {
+      video.removeAttribute('src');
+      URL.revokeObjectURL(url);
+    };
+  }, [video, file]);
   const [audioOnly, setAudioOnly] = useState(false);
   const lang: LessonLang = row.lang === 'zh-HK' ? 'zh-HK' : 'zh-Hans';
 
@@ -159,15 +156,22 @@ function FileClip({ row }: { row: MediaRow }): JSX.Element {
           clip={clip}
           player={player}
           stage={() =>
-            url ? (
+            file && file !== 'loading' ? (
               <video
                 ref={setVideo}
                 className={audioOnly ? 'audio-only' : undefined}
-                src={url}
+                onError={() => {
+                  setCanPlay(false);
+                  setFailed(true);
+                }}
+                onLoadStart={() => {
+                  setCanPlay(false);
+                }}
                 playsInline
                 preload="auto"
                 aria-label={row.name}
                 onLoadedMetadata={(event) => {
+                  setFailed(false);
                   setAudioOnly(event.currentTarget.videoWidth === 0);
                   setCanPlay(true);
                 }}
@@ -177,7 +181,9 @@ function FileClip({ row }: { row: MediaRow }): JSX.Element {
             )
           }
           note={
-            clip.lines.some((line) => line.en === '') ? (
+            failed ? (
+              <p role="alert">{t.failed}</p>
+            ) : clip.lines.some((line) => line.en === '') ? (
               <p className="muted small">{t.translationMissing}</p>
             ) : null
           }

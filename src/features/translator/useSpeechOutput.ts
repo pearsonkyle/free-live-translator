@@ -89,6 +89,7 @@ export interface SpeechOutput {
   playAudio: (
     key: number,
     load: () => Promise<{ samples: Float32Array; sampleRate: number } | null>,
+    onMissing?: () => void,
   ) => void;
   stop: () => void;
   /** Call from taps so iOS allows audio later on. */
@@ -375,6 +376,7 @@ export function useSpeechOutput(
     (
       key: number,
       load: () => Promise<{ samples: Float32Array; sampleRate: number } | null>,
+      onMissing?: () => void,
     ): void => {
       if (!deps) {
         return;
@@ -400,7 +402,8 @@ export function useSpeechOutput(
           if (latestRef.current?.id === id) {
             latestRef.current = null;
             setReading(null);
-            setError(errorText(reason));
+            if (onMissing) onMissing();
+            else setError(errorText(reason));
           }
         },
       );

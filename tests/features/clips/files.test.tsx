@@ -190,6 +190,18 @@ describe('transcribing a file', () => {
     expect(worker.terminated).toBe(true);
   });
 
+  it('chooses a direction for each cue and skips lines that already have translations', async () => {
+    const worker = new FakeMt();
+    await translateLines(worker, '/mt/', ['Where is the station?', '', '你好', '佢哋好忙'], {
+      target: 'cantonese',
+    });
+    expect(worker.sent.slice(1)).toMatchObject([
+      { id: 0, text: 'Where is the station?', direction: 'en-zh', target: 'cantonese' },
+      { id: 2, direction: 'zh-en' },
+      { id: 3, direction: 'zh-en' },
+    ]);
+  });
+
   it('translates line by line, leaving out lines that fail', async () => {
     const worker = new FakeMt();
     const loading: number[] = [];

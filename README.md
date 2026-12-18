@@ -18,10 +18,11 @@ No account, no ads, no tracking. Download the language packs once, then use the 
 
 Open **Explore** from the bottom bar on a phone or the sidebar on a computer.
 Choose a tool directly or search for a goal like “pronunciation”, “writing”
-or “download”. On a phone, open **Explore → For you**. On a computer, choose **For you** directly from the sidebar.
+or “download”. **For you** opens first on phones and computers. **Translate** is the next tab. Tap Mo’s portrait there to chat with her.
 
 <p align="center">
   <img src="docs/images/explore.png" alt="Explore with a search field and practice tools grouped by task" width="195">
+  <img src="docs/images/interactive.png" alt="Interactive Pages with Mo and an offline space vocabulary game" width="195">
   <img src="docs/images/clips.png" alt="The searchable clip library and language filters" width="195">
   <img src="docs/images/clips-taxi.png" alt="A taxi conversation with a line of Mandarin and its English translation" width="195">
   <img src="docs/images/tones-sounds.png" alt="Pinyin sound pairs and pronunciation hints" width="195">
@@ -39,10 +40,11 @@ or “download”. On a phone, open **Explore → For you**. On a computer, choo
 - **Write.** Draw characters with your finger and get a score.
 - **Watch and read.** 82 illustrated conversations, graded stories, a dictionary and
   a reader for any Chinese text. You can study your own videos too.
+- **Interactive Pages.** Open **Explore → Interactive Pages** for offline word matching. Set up Mo to draft a quiz on a topic you choose. Custom games require **Let it write interactive pages** in AI settings. Check the prompt before sending. Pages from the current chat can be reopened here until you clear the chat or reload. Custom code runs inside an isolated frame.
 - **For you.** Each visit mixes scenes, words and quick quizzes. Tap **Shuffle** for a fresh selection. Back returns to the same mix. Nothing plays by itself.
 - **Translate.** Choose Mandarin or Cantonese for English replies. Speak
   English, Mandarin or Cantonese to see both sides of the conversation.
-  Replay the Chinese at normal or slow speed, then check and save a phrase
+  Type or paste Chinese for English, or English for Chinese. The Mandarin cast pack adds female and male playback. Replay at normal or slow speed, then check and save a phrase
   to My words for review. Cantonese output uses standard written Chinese
   with a Cantonese reading.
 - **Your own AI (optional).** Connect a model on your computer, or download a
@@ -270,6 +272,8 @@ keep its meaning and pronunciation with the example sentence.
   <img src="docs/images/cut-river-04.png" alt="Tao asks about the red kite" width="245">
   <img src="docs/images/cut-echo-01.png" alt="Unit Seven recalls the lab" width="245">
 </p>
+
+**Make study clips** on the Clips page accepts local audio or video in Mandarin, Cantonese or English. Trim recordings to 5 minutes and 100 MB before opening. Optional SRT or VTT subtitles can be up to 1 MB. The app keeps timestamps for replay in the original file and groups a transcript into up to ten parts. Choose a browser AI model to draft a vocabulary quiz from a short excerpt. The original file stays on the device. For YouTube or Bilibili use **Online video** with timed subtitles or listen along to audio you have permission to use. Embedded players need a connection and may restrict playback or audio capture.
 
 The pronunciation under the picture stays visible on pause. Tap an underlined
 word in either pronunciation row to pause and hear it with the animation.

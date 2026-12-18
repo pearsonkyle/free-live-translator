@@ -4,13 +4,13 @@ import { Link, useNavigate } from 'react-router';
 import { useSettings } from '../../../app/settings';
 import { db, type MediaRow } from '../../../data/db';
 import { Toggle } from '../../../design/controls';
-import { studyParts } from './importMedia';
 import { fingerprint } from '../../../engines/media/fingerprint';
 import { clock } from '../../../lib/clock';
 import { useSpeakDeps } from '../../speak/speakDeps';
 import { useClipMessages } from '../messages';
 import { forgetFile, rememberFile } from './fileStore';
 import {
+  studyParts,
   MAX_BYTES,
   MAX_SUBTITLE_BYTES,
   bilingual,
@@ -117,7 +117,7 @@ export function FileImport(): JSX.Element {
     const id = await fingerprint(file);
 
     const existing = await db().media.get(id);
-    if (existing && !subtitles) {
+    if (existing && !subtitles && (!translate || existing.lines.every((l) => l.translation))) {
       rememberFile(id, file);
       if (keep && !existing.stored && (await deps.files.save(id, file))) {
         await db().media.put({ ...existing, stored: true, updatedAt: clock.now() });
@@ -128,7 +128,10 @@ export function FileImport(): JSX.Element {
 
     let lines: MediaLine[];
 
-    if (subtitles) {
+    if (existing && !subtitles) {
+      lines = existing.lines;
+      duration ??= existing.durationSec;
+    } else if (subtitles) {
       lines = linesFromSubtitles(await subtitles.text());
       if (lines.some((l) => l.end > limit * 60)) {
         show({ kind: 'error', message: t.tooLong(limit) });
@@ -187,7 +190,7 @@ export function FileImport(): JSX.Element {
         const texts = await translateLines(
           worker,
           deps.translationBaseUrl,
-          lines.map((line) => line.text),
+          lines.map((line) => (line.translation ? '' : line.text)),
           {
             target: track === 'cantonese' ? 'cantonese' : 'mandarin',
             onLoading: (percent) => {

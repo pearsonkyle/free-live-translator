@@ -129,6 +129,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
 
   const [part, setPart] = useState(0);
   const [version, bump] = useState(0);
+  const [completed, setCompleted] = useState(0);
   const [working, setWorking] = useState(false);
   const [problem, setProblem] = useState('');
   const source = subtitleLines.length > 0 ? subtitleLines : listener.lines;
@@ -141,6 +142,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
   const parts = useMemo(() => studyParts(transcript), [transcript]);
   const lines = listening ? transcript : (parts[part] ?? transcript);
   const translate = async () => {
+    setCompleted(0);
     setWorking(true);
     setProblem('');
     try {
@@ -149,8 +151,8 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
         const results = await translateLines(
           worker,
           media.translationBaseUrl,
-          source.map((line) => line.text),
-          { target: track === 'cantonese' ? 'cantonese' : 'mandarin' },
+          source.map((line) => (line.translation ? '' : line.text)),
+          { target: track === 'cantonese' ? 'cantonese' : 'mandarin', onDone: setCompleted },
         );
         const next = source.map((line, i) => bilingual(line, results[i] ?? ''));
         setTranslated({ source, lines: next });
@@ -277,7 +279,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
             void translate();
           }}
         >
-          {working ? messages.file.translating(0, source.length) : messages.file.translate}
+          {working ? messages.file.translating(completed, source.length) : messages.file.translate}
         </button>
       )}
       {problem && <p role="alert">{problem}</p>}

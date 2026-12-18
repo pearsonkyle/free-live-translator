@@ -470,8 +470,10 @@
   place-items: center;
   aspect-ratio: 16 / 9;
   border-radius: 12px;
-  background: var(--c-paper);
-  color: var(--c-soft);
+  background:
+    linear-gradient(#1118, #1118),
+    url('/scenes/classroom.webp') center / cover;
+  color: white;
   font-size: 3rem;
 }
 

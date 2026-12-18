@@ -1474,3 +1474,21 @@ svg.picture {
 .interactive-lessons .panel h2 {
   margin: 0;
 }
+
+.interactive-lessons .practice-match .practice-choice {
+  padding-inline: 6px;
+  justify-content: center;
+}
+.interactive-lessons .practice-match .practice-word {
+  font-size: calc(1.5rem * var(--hanzi-scale));
+}
+.interactive-lessons .row.wrap > button[aria-pressed] {
+  flex: 1 1 104px;
+  padding-inline: 6px;
+}
+.interactive-lessons .row.wrap > button[aria-pressed='true'] {
+  border-color: var(--c-ink);
+}
+.interactive-lessons .practice-choice:disabled {
+  opacity: 0.78;
+}

@@ -60,7 +60,8 @@ export function bilingual(line: MediaLine, translation: string): MediaLine {
 /** Keep every cue intact. Group short recordings into fewer scenes. */
 export function studyParts(lines: readonly MediaLine[]): MediaLine[][] {
   // Preserve bookmarks for recordings made before the five-minute limit.
-  if (lines.some((line) => line.end > LIMIT_MINUTES * 60)) return chunkTimed(lines);
+  if (lines.some((line) => line.end - (lines[0]?.start ?? 0) > LIMIT_MINUTES * 60))
+    return chunkTimed(lines);
   const count = Math.min(10, Math.ceil(lines.length / 2), Math.max(5, Math.ceil(lines.length / 6)));
   return Array.from({ length: count }, (_, i) =>
     lines.slice(

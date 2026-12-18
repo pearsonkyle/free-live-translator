@@ -260,12 +260,12 @@ function PanelContent(): JSX.Element {
   const assistant = useAssistant();
   const media = mediaFor(useAi());
   const prefill = useAssistantUi((state) => state.prefill);
-  const [text, setText] = useState(prefill);
-  useEffect(() => {
-    if (prefill) {
-      useAssistantUi.setState({ prefill: '' });
-    }
-  }, [prefill]);
+  const [inputText, setText] = useState('');
+  const text = prefill?.text ?? inputText;
+  const clearDraft = () => {
+    setText('');
+    useAssistantUi.setState({ prefill: null });
+  };
   const [attachment, setAttachment] = useState<Attachment | null>(null);
   const [preparing, setPreparing] = useState(false);
   const [attachProblem, setAttachProblem] = useState<AttachProblem | null>(null);
@@ -309,7 +309,7 @@ function PanelContent(): JSX.Element {
   function send(typed: string): void {
     const question =
       typed.trim() === '' && attachment ? t.attach.defaultQuestion[attachment.kind] : typed;
-    setText('');
+    clearDraft();
     setAttachment(null);
     setAttachProblem(null);
     void assistant.send(
@@ -322,6 +322,7 @@ function PanelContent(): JSX.Element {
         locale,
       },
       attachment ? [attachment] : [],
+      prefill?.task,
     );
   }
 
@@ -367,6 +368,7 @@ function PanelContent(): JSX.Element {
               disabled={assistant.items.length === 0 && !assistant.busy}
               onClick={() => {
                 voice.stop();
+                clearDraft();
                 assistant.clear();
               }}
             >
@@ -524,7 +526,9 @@ function PanelContent(): JSX.Element {
             placeholder={t.placeholder}
             value={text}
             onChange={(event) => {
-              setText(event.target.value);
+              if (prefill)
+                useAssistantUi.setState({ prefill: { ...prefill, text: event.target.value } });
+              else setText(event.target.value);
             }}
             onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {

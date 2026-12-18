@@ -1,3 +1,6 @@
+import { moRecording } from '../../ai/moVoice';
+import { decodeAudio } from '../../tts/decode';
+import { timeStretch } from '../../tts/stretch';
 import {
   lazy,
   memo,
@@ -497,7 +500,7 @@ export function Spike({
       setJaw(jawTrack({ kind: 'audio', samples, sampleRate, startedAt: performance.now() }, ''));
     },
   });
-  const { speak, isOutputActive, unlock: unlockAudio } = speech;
+  const { speak, playAudio, isOutputActive, unlock: unlockAudio } = speech;
   const readAsMo = useCallback(
     (key: number, text: string, language: SpokenLanguage, speed = 1) => {
       if (language !== 'mandarin') {
@@ -505,9 +508,28 @@ export function Spike({
         return;
       }
       const [pace, pitch] = deliveryFor('mo');
-      speak(key, text, language, speed * pace, pitch, speakerId('mo'));
+      const live = () => {
+        speak(key, text, language, speed * pace, pitch, speakerId('mo'));
+      };
+      const file = moRecording(text);
+      if (!file) {
+        live();
+        return;
+      }
+      playAudio(
+        key,
+        async () => {
+          const response = await fetch(file);
+          if (!response.ok) throw new Error('Missing Mo recording');
+          const sampleRate = 24000;
+          const samples = await decodeAudio(await response.arrayBuffer(), sampleRate);
+          if (!samples.length) throw new Error('Empty recording');
+          return { samples: timeStretch(samples, sampleRate, speed), sampleRate };
+        },
+        live,
+      );
     },
-    [speak],
+    [speak, playAudio],
   );
   const readAloudRef = useRef(speech.readAloud);
   useEffect(() => {
