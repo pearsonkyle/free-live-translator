@@ -151,6 +151,17 @@ export function ClipPlayer({
   const line: ClipLine | undefined = lines[current];
   /** Set by the first play or move, so a clip is not finished just by opening it. */
   const [touched, setTouched] = useState(Boolean(continuation));
+  // Keep the embedded video mounted and connected when choosing a study part.
+  const [partId, setPartId] = useState(clip.id);
+  if (partId !== clip.id) {
+    setPartId(clip.id);
+    setCurrent(0);
+    setVisited(new Set([0]));
+    setPlaying(false);
+    setEnded(false);
+    setTouched(false);
+    setEarned(null);
+  }
   const finished = touched && lines.length > 0 && visited.size >= lines.length && playing === false;
 
   const go = (index: number): void => {

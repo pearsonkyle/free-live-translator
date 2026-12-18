@@ -128,6 +128,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
   const listener = useListenAlong(videoTime);
 
   const [part, setPart] = useState(0);
+  const [version, bump] = useState(0);
   const [working, setWorking] = useState(false);
   const [problem, setProblem] = useState('');
   const source = subtitleLines.length > 0 ? subtitleLines : listener.lines;
@@ -169,7 +170,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
   );
   const clip = useMemo<Clip>(
     () => ({
-      id: `online:${link.provider}:${link.video}:${String(part)}`,
+      id: `online:${link.provider}:${link.video}:${String(version)}:${String(part)}`,
       title: site,
       zh: '',
       lang,
@@ -181,7 +182,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
         end: line.end,
       })),
     }),
-    [link, site, lang, lines, part],
+    [link, site, lang, lines, part, version],
   );
 
   const controls = useMemo(() => elementLinePlayer(() => control), [control]);
@@ -316,6 +317,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
                 }
                 setProblem('');
                 setPart(0);
+                bump((n) => n + 1);
                 setSubtitleLines(cues);
               })
               .catch(() => {
@@ -348,6 +350,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
               className="btn"
               onClick={() => {
                 setPart(0);
+                bump((n) => n + 1);
                 setSubtitleLines([]);
                 listener.start('mic');
               }}
@@ -360,6 +363,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
                 className="btn"
                 onClick={() => {
                   setPart(0);
+                  bump((n) => n + 1);
                   setSubtitleLines([]);
                   listener.start('tab');
                 }}

@@ -93,6 +93,14 @@ export default function ClipsPage(): JSX.Element {
   return (
     <main className="page clips-page">
       <PageHeader title={t.title} lead={t.lead} />
+      <div className="row wrap">
+        <a className="btn" href="#clips-files">
+          {t.yourFiles}
+        </a>
+        <a className="btn" href="#clips-online">
+          {t.online}
+        </a>
+      </div>
       <section className="stack tight" aria-labelledby="clips-scenes">
         <h2 className="section-title" id="clips-scenes">
           {t.scenes}

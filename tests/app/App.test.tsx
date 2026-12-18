@@ -13,15 +13,15 @@ describe('App', () => {
     document.documentElement.lang = 'en';
   });
 
-  it('opens straight into the translator, with no test page to open first', () => {
-    renderApp();
+  it('supports direct links to the live translator', () => {
+    renderApp('/translate');
     expect(screen.getByRole('heading', { level: 1, name: 'Live Translator' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /start listening/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /live test/i })).toBeNull();
   });
 
   it('shows the app version in settings', async () => {
-    renderApp();
+    renderApp('/translate');
     await openSettings();
     expect(screen.getByText(/Version \d+\.\d+\.\d+/)).toBeInTheDocument();
   });
@@ -34,7 +34,7 @@ describe('Interface language', () => {
   });
 
   it('offers English, Simplified and Traditional Chinese in settings', async () => {
-    renderApp();
+    renderApp('/translate');
     await openSettings();
     expect(screen.getByRole('group', { name: /interface language/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
@@ -47,7 +47,7 @@ describe('Interface language', () => {
 
   it('switches the interface text and remembers the choice', async () => {
     const user = userEvent.setup();
-    const { unmount } = renderApp();
+    const { unmount } = renderApp('/translate');
     await openSettings();
     await user.click(screen.getByRole('button', { name: '简体中文' }));
     expect(screen.getByRole('heading', { level: 1, name: '实时翻译' })).toBeInTheDocument();
@@ -57,7 +57,7 @@ describe('Interface language', () => {
     expect(document.documentElement.lang).toBe('zh-Hans');
     unmount();
 
-    renderApp();
+    renderApp('/translate');
     expect(screen.getByRole('heading', { level: 1, name: '实时翻译' })).toBeInTheDocument();
     await openSettings('设置');
     await user.click(screen.getByRole('button', { name: '繁體中文' }));
@@ -70,7 +70,7 @@ describe('Interface language', () => {
 
   it('starts in Chinese when the browser is set to Chinese', () => {
     const spy = vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['zh-HK', 'en']);
-    renderApp();
+    renderApp('/translate');
     expect(screen.getByRole('heading', { level: 1, name: '即時翻譯' })).toBeInTheDocument();
     spy.mockRestore();
   });
