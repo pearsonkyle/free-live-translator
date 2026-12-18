@@ -84,6 +84,10 @@ jobs:
       name: hugging-face
       url: https://huggingface.co/spaces/pearsonkyle/Learn-Chinese-For-Free
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: deploy/space
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: static-space
@@ -100,22 +104,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_SPACE_TOKEN }}
         run: |
           : "${HF_TOKEN:?Set HF_SPACE_TOKEN in the hugging-face environment}"
-          python - <<'PY'
-          from huggingface_hub import HfApi
-          import os
-          from pathlib import Path
-
-          repo = "pearsonkyle/Learn-Chinese-For-Free"
-          api = HfApi(token=os.environ["HF_TOKEN"])
-          space = api.space_info(repo)
-          if space.private or space.sdk != "static" or list(Path("site").rglob("*.gguf")):
-              raise SystemExit("Expected a public static Space without bundled LLM weights")
-          api.upload_folder(
-              repo_id=repo, repo_type="space", folder_path="site",
-              parent_commit=space.sha, delete_patterns=["*"],
-              commit_message="Mirror " + os.environ["GITHUB_SHA"],
-          )
-          PY
+          python deploy/space/upload.py
 
   verify:
     if: always() && !cancelled() && (needs.deploy.result == 'success' || needs.deploy-space.result == 'success')
