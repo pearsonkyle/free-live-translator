@@ -7,12 +7,18 @@ import { create } from 'zustand';
  */
 interface AssistantUi {
   open: boolean;
+  prefill: string;
+  compose: (text: string) => void;
   busy: boolean;
   setOpen: (open: boolean) => void;
 }
 
 export const useAssistantUi = create<AssistantUi>()((set) => ({
   open: false,
+  prefill: '',
+  compose: (prefill) => {
+    set({ open: true, prefill });
+  },
   busy: false,
   setOpen: (open) => {
     set({ open });

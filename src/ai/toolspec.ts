@@ -13,10 +13,11 @@ import type { ToolDefinition } from './types';
 
 /** Pages the assistant can open, by a name a model can guess. */
 export const PAGES = {
-  translate: '/',
+  translate: '/translate',
   learn: '/learn',
   plan: '/plan',
   feed: '/feed',
+  interactive: '/interactive',
   review: '/review',
   dictionary: '/dictionary',
   reader: '/read',
@@ -57,7 +58,7 @@ export const TOOL_SPECS = [
   {
     name: 'navigate',
     description:
-      'Open a page of the app. Use it to show how to write a character (page write, word 好). Pages: learn (course), review (flashcards), tones (tone practice), speak (repeat after a voice), write (practise writing one character; give it as word), dictionary (give word), reader, clips (videos), talk (conversations), lookalikes, feed, notes, habits, achievements, settings, offline, backup, me, translate.',
+      'Open a page of the app. Use it to show how to write a character (page write, word 好). Pages: learn (course), review (flashcards), tones (tone practice), speak (repeat after a voice), write (practise writing one character; give it as word), dictionary (give word), reader, clips (videos), talk (conversations), lookalikes, feed, interactive (create quizzes and games with Mo), notes, habits, achievements, settings, offline, backup, me, translate.',
     args: z.object({
       page: z.enum(PAGE_NAMES).describe('Which page'),
       word: z

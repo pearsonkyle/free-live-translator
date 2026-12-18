@@ -390,6 +390,16 @@ describe('Spike', () => {
     expect(screen.getByText('Typed')).toBeInTheDocument();
   });
 
+  it('translates pasted Mandarin on the English interface', async () => {
+    const { mt, deps } = setup();
+    render(<Spike deps={deps} />);
+    await userEvent.click(screen.getByRole('button', { name: /load models/i }));
+    mt.emit(MT_READY);
+    await userEvent.type(screen.getByLabelText(/type english/i), '你好');
+    await userEvent.click(screen.getByRole('button', { name: /show in english/i }));
+    expect(mt.sent.at(-1)).toMatchObject({ text: '你好', direction: 'zh-en' });
+  });
+
   it('does not rewrite typed English as if it were Cantonese', async () => {
     const { mt, deps } = setup();
     render(<Spike deps={deps} />);

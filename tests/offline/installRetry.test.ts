@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { expect, it, vi } from 'vitest';
 
-function installing(statuses: number[]) {
+function installing(statuses: number[], sceneOrder: string[] = []) {
   const scope = 'https://example.org/app/';
   const listeners = new Map<string, () => void>();
   const fetch = vi.fn(async () => {
@@ -13,6 +13,7 @@ function installing(statuses: number[]) {
   });
   const worker = {
     fetch,
+    sceneOrder,
     registration: { scope },
     Request,
     Response,
@@ -83,4 +84,13 @@ it('does not rewrite opaque responses or direct requests outside the worker scop
   Object.defineProperties(outside, { redirected: { value: true }, type: { value: 'cors' } });
   w.fetch.mockResolvedValueOnce(outside);
   expect(await w.request('https://other.example.org/image.webp')).toBe(outside);
+});
+
+it('reads ahead at most five fresh scene files and consumes each response once', async () => {
+  const paths = Array.from({ length: 10 }, (_, i) => 'scenes/' + String(i) + '.mp3');
+  const w = installing(Array<number>(10).fill(200), paths);
+  for (const [i, path] of paths.entries()) {
+    expect((await w.request('https://example.org/app/' + path)).status).toBe(200);
+    expect(w.fetch).toHaveBeenCalledTimes(Math.min(10, i + 6));
+  }
 });

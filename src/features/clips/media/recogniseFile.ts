@@ -89,7 +89,7 @@ export async function recogniseFile(
         }
       };
       worker.postMessage({ type: 'previews', enabled: false });
-      worker.postMessage({ type: 'init', baseUrl, chineseOnly: true });
+      worker.postMessage({ type: 'init', baseUrl, chineseOnly: false });
     });
   } finally {
     worker.terminate();

@@ -4,13 +4,16 @@ import { Link, useNavigate } from 'react-router';
 import { useSettings } from '../../../app/settings';
 import { db, type MediaRow } from '../../../data/db';
 import { Toggle } from '../../../design/controls';
-import { chunkTimed } from '../../../engines/media/chunk';
+import { studyParts } from './importMedia';
 import { fingerprint } from '../../../engines/media/fingerprint';
 import { clock } from '../../../lib/clock';
 import { useSpeakDeps } from '../../speak/speakDeps';
 import { useClipMessages } from '../messages';
 import { forgetFile, rememberFile } from './fileStore';
 import {
+  MAX_BYTES,
+  MAX_SUBTITLE_BYTES,
+  bilingual,
   LIMIT_MINUTES,
   linesFromHeard,
   linesFromSubtitles,
@@ -101,10 +104,21 @@ export function FileImport(): JSX.Element {
   };
 
   const run = async (file: File): Promise<void> => {
+    if (file.size > MAX_BYTES || (subtitles && subtitles.size > MAX_SUBTITLE_BYTES)) {
+      show({ kind: 'error', message: t.detail });
+      return;
+    }
+    const limit = LIMIT_MINUTES;
+    let duration = await deps.probeDuration(file);
+    if (duration !== null && (!Number.isFinite(duration) || duration > limit * 60)) {
+      show({ kind: 'error', message: t.tooLong(limit) });
+      return;
+    }
     const id = await fingerprint(file);
-    rememberFile(id, file);
+
     const existing = await db().media.get(id);
-    if (existing) {
+    if (existing && !subtitles) {
+      rememberFile(id, file);
       if (keep && !existing.stored && (await deps.files.save(id, file))) {
         await db().media.put({ ...existing, stored: true, updatedAt: clock.now() });
       }
@@ -113,19 +127,25 @@ export function FileImport(): JSX.Element {
     }
 
     let lines: MediaLine[];
-    let duration = await deps.probeDuration(file);
+
     if (subtitles) {
       lines = linesFromSubtitles(await subtitles.text());
+      if (lines.some((l) => l.end > limit * 60)) {
+        show({ kind: 'error', message: t.tooLong(limit) });
+        return;
+      }
+      if (duration === null) {
+        duration = (await deps.decodeAudio(file)).length / RATE;
+        if (duration > limit * 60) {
+          show({ kind: 'error', message: t.tooLong(limit) });
+          return;
+        }
+      }
       if (lines.length === 0) {
         show({ kind: 'error', message: t.noLines });
         return;
       }
     } else {
-      const limit = deps.isSmallDevice() ? LIMIT_MINUTES.small : LIMIT_MINUTES.large;
-      if (duration !== null && duration > limit * 60) {
-        show({ kind: 'error', message: t.tooLong(limit) });
-        return;
-      }
       if (!(await speak.hasSpeechModels())) {
         show({ kind: 'needsModels' });
         await new Promise<void>((resolve) => {
@@ -169,17 +189,16 @@ export function FileImport(): JSX.Element {
           deps.translationBaseUrl,
           lines.map((line) => line.text),
           {
+            target: track === 'cantonese' ? 'cantonese' : 'mandarin',
             onLoading: (percent) => {
               show({ kind: 'translator', percent });
             },
             onDone: (done) => {
-              show({ kind: 'translating', done: Math.min(total, done + 1), total });
+              show({ kind: 'translating', done: Math.min(total, done), total });
             },
           },
         );
-        lines = lines.map((line, i) =>
-          line.translation === '' ? { ...line, translation: texts[i] ?? '' } : line,
-        );
+        lines = lines.map((line, i) => bilingual(line, texts[i] ?? ''));
       } catch {
         // The lines stay untranslated; the player says so.
       } finally {
@@ -187,12 +206,13 @@ export function FileImport(): JSX.Element {
       }
     }
 
-    const stored = keep ? await deps.files.save(id, file) : false;
+    rememberFile(id, file);
+    const stored = existing?.stored || (keep && (await deps.files.save(id, file)));
     const now = clock.now();
     await db().media.put({
       id,
       name: mediaName(file.name),
-      durationSec: duration ?? lines[lines.length - 1]?.end ?? 0,
+      durationSec: duration,
       lang: mediaLang(
         track,
         lines.map((line) => line.text),
@@ -330,7 +350,7 @@ export function MyMedia(): JSX.Element | null {
                 <span className="muted small">
                   {t.length(
                     Math.max(1, Math.round(row.durationSec / 60)),
-                    chunkTimed(row.lines).length,
+                    studyParts(row.lines).length,
                   )}
                 </span>
                 {row.stored && <span className="chip">{t.kept}</span>}

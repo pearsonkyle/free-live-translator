@@ -8,7 +8,8 @@ interface Props {
   cantonese: boolean;
   written: boolean;
   readings: { words: (text: string, kind: 'jyutping' | 'pinyin') => ReadingWord[] } | null;
-  play: ((speed: number) => void) | null;
+  castReady?: boolean;
+  play: ((speed: number, sid?: number) => void) | null;
 }
 
 export function Phrase({
@@ -18,6 +19,7 @@ export function Phrase({
   written,
   readings,
   play,
+  castReady,
 }: Props): JSX.Element {
   const locale = useLocale();
   const label = (en: string, cn: string, hk: string) =>
@@ -68,13 +70,25 @@ export function Phrase({
             <button
               type="button"
               onClick={() => {
-                play(1);
+                play(1, castReady && !cantonese ? 6 : undefined);
               }}
             >
               {cantonese
                 ? label('Play Cantonese', '听粤语', '聽粵語')
-                : label('Play Mandarin', '听普通话', '聽普通話')}
+                : castReady
+                  ? label('Female', '女声', '女聲')
+                  : label('Play Mandarin', '听普通话', '聽普通話')}
             </button>
+            {castReady && !cantonese && (
+              <button
+                type="button"
+                onClick={() => {
+                  play(1, 10);
+                }}
+              >
+                {label('Male', '男声', '男聲')}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {

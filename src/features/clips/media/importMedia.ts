@@ -1,11 +1,12 @@
+import { chunkTimed } from '../../../engines/media/chunk';
 import type { LessonLang } from '../../../content/course';
 import type { MediaRow } from '../../../data/db';
 import { parseCues } from '../../../engines/media/cues';
 import { looksCantonese } from '../../../mt/normalize';
 import type { Heard } from './recogniseFile';
 
-/** Longest file transcribed here, in minutes: phones have less memory. */
-export const LIMIT_MINUTES = { small: 20, large: 60 } as const;
+/** Maximum study recording length on every device. */
+export const LIMIT_MINUTES = 5;
 
 /** The language of a transcript: the learner's track, or the text itself when they learn both. */
 export function mediaLang(track: string, texts: readonly string[]): LessonLang {
@@ -31,11 +32,11 @@ export function linesFromSubtitles(content: string): MediaLine[] {
   }));
 }
 
-/** Lines from what the recogniser heard: Chinese only, without empty ones. */
+/** Lines from what the recogniser heard: keep either side of a conversation. */
 export function linesFromHeard(heard: readonly Heard[]): MediaLine[] {
   return heard
     .map((one) => ({ ...one, text: one.text.trim() }))
-    .filter((one) => /\p{Script=Han}/u.test(one.text))
+    .filter((one) => /[\p{Script=Han}a-z]/iu.test(one.text))
     .map((one) => ({ start: one.start, end: one.end, text: one.text, translation: '' }));
 }
 
@@ -43,4 +44,28 @@ export function linesFromHeard(heard: readonly Heard[]): MediaLine[] {
 export function mediaName(name: string): string {
   const base = name.split(/[\\/]/).pop() ?? name;
   return base.replace(/\.[^.]+$/, '') || base;
+}
+
+export const MAX_BYTES = 100_000_000;
+export const MAX_SUBTITLE_BYTES = 1_000_000;
+
+/** The player always expects Chinese first, including for English recordings. */
+export function bilingual(line: MediaLine, translation: string): MediaLine {
+  if (!translation || line.translation) return line;
+  return /\p{Script=Han}/u.test(line.text)
+    ? { ...line, translation }
+    : { ...line, text: translation, translation: line.text };
+}
+
+/** Keep every cue intact. Group short recordings into fewer scenes. */
+export function studyParts(lines: readonly MediaLine[]): MediaLine[][] {
+  // Preserve bookmarks for recordings made before the five-minute limit.
+  if (lines.some((line) => line.end > LIMIT_MINUTES * 60)) return chunkTimed(lines);
+  const count = Math.min(10, Math.ceil(lines.length / 2), Math.max(5, Math.ceil(lines.length / 6)));
+  return Array.from({ length: count }, (_, i) =>
+    lines.slice(
+      Math.round((i * lines.length) / count),
+      Math.round(((i + 1) * lines.length) / count),
+    ),
+  );
 }

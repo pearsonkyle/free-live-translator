@@ -72,7 +72,11 @@ try {
     };
   });
   await page.goto(URL + 'index.html?entry=static#home');
-  await page.waitForURL(URL + '?entry=static#home');
+  await page.getByRole('tab', { name: 'For you', exact: true }).waitFor();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Translate' })
+    .click();
   await page.getByRole('button', { name: 'Download models' }).click();
   // Both models are loaded once their progress card is gone.
   await page.waitForFunction(() => document.querySelector('.card.loading') === null, null, {

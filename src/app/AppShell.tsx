@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { useLayoutEffect, useSyncExternalStore } from 'react';
+import { useLayoutEffect } from 'react';
 
 import { Link, Outlet, useLocation } from 'react-router';
 import { AssistantLauncher } from '../features/assistant/AssistantLauncher';
@@ -14,18 +14,6 @@ import {
 import { SyncStatus } from '../offline/SyncStatus';
 import { useShellMessages } from './shellMessages';
 
-const sidebar = '(min-width: 900px)';
-function watchSidebar(change: () => void) {
-  if (typeof window.matchMedia !== 'function') return () => undefined;
-  const query = window.matchMedia(sidebar);
-  query.addEventListener('change', change);
-  return () => {
-    query.removeEventListener('change', change);
-  };
-}
-const sidebarVisible = () =>
-  typeof window.matchMedia === 'function' && window.matchMedia(sidebar).matches;
-
 /**
  * The frame around every page. One navigation, drawn as a rail down the left
  * on wide screens and as a tab bar along the bottom on phones.
@@ -39,12 +27,12 @@ export function AppShell(): JSX.Element {
     if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
   }, [pathname]);
   const root = pathname.split('/')[1] ?? '';
-  const wide = useSyncExternalStore(watchSidebar, sidebarVisible);
+
   const active =
-    wide && root === 'feed'
+    root === 'feed' || root === ''
       ? '/feed'
-      : root === ''
-        ? '/'
+      : root === 'translate'
+        ? '/translate'
         : root === 'review'
           ? '/review'
           : ['me', 'about', 'notes'].includes(root)
@@ -53,9 +41,10 @@ export function AppShell(): JSX.Element {
               ? '/learn'
               : '/explore';
   const tabs = [
-    { to: '/', label: t.translate, icon: <TranslateIcon /> },
+    { to: '/feed', label: t.feed, icon: <FeedIcon /> },
+    { to: '/translate', label: t.translate, icon: <TranslateIcon /> },
     { to: '/learn', label: t.learn, icon: <LearnIcon /> },
-    ...(wide ? [{ to: '/feed', label: t.feed, icon: <FeedIcon /> }] : []),
+
     { to: '/explore', label: t.explore, icon: <ExploreIcon /> },
     { to: '/review', label: t.review, icon: <ReviewIcon /> },
     { to: '/me', label: t.me, icon: <MeIcon /> },

@@ -174,7 +174,7 @@ describe('transcribing a file', () => {
     ]);
     expect(heard).toEqual(['你好', '我叫小明']);
     expect(loading).toEqual([45, 100]);
-    expect(worker.sent[1]).toEqual({ type: 'init', baseUrl: '/sherpa/', chineseOnly: true });
+    expect(worker.sent[1]).toEqual({ type: 'init', baseUrl: '/sherpa/', chineseOnly: false });
     const audio = worker.sent.filter((message) => message.type === 'audio');
     expect(audio).toHaveLength(3);
     expect(audio.every((message) => message.samples.length <= 16_000 * 30)).toBe(true);
@@ -211,7 +211,10 @@ describe('transcribing a file', () => {
         { text: 'okay', start: 1, end: 2 },
         { text: '', start: 2, end: 3 },
       ]),
-    ).toEqual([{ start: 0, end: 1, text: '你好', translation: '' }]);
+    ).toEqual([
+      { start: 0, end: 1, text: '你好', translation: '' },
+      { start: 1, end: 2, text: 'okay', translation: '' },
+    ]);
     expect(linesFromSubtitles('1\n00:00:01,000 --> 00:00:02,000\n早晨\nMorning\n')).toEqual([
       { start: 1, end: 2, text: '早晨', translation: 'Morning' },
     ]);
@@ -360,18 +363,16 @@ describe('opening your own file', () => {
     const panel = await chooseToImport('Open a video or recording', videoFile('long.mp4', 3));
     fireEvent.click(within(panel).getByRole('button', { name: 'Make study clips' }));
     expect(
-      await within(panel).findByText(/too long to transcribe here \(more than 20 minutes\)/),
+      await within(panel).findByText(/too long to transcribe here \(more than 5 minutes\)/),
     ).toBeTruthy();
   });
 
-  it('says when nothing Chinese was heard', async () => {
+  it('says when nothing was heard', async () => {
     const media = fakeMediaDeps();
-    renderWith('/clips', media, new FakeAsr([{ text: 'hello', startSec: 0, durationSec: 1 }]));
+    renderWith('/clips', media, new FakeAsr([{ text: '...', startSec: 0, durationSec: 1 }]));
     const panel = await chooseToImport('Open a video or recording', videoFile('english.mp4', 4));
     fireEvent.click(within(panel).getByRole('button', { name: 'Make study clips' }));
-    expect(
-      await within(panel).findByText('No Chinese speech was found in this file.'),
-    ).toBeTruthy();
+    expect(await within(panel).findByText('No speech was found in this file.')).toBeTruthy();
   });
 });
 

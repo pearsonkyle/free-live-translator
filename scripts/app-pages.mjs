@@ -5,7 +5,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const ROUTES = [
-  ['translator', ''],
+  ['translator', 'translate'],
+  ['interactive', 'interactive'],
   ['learn', 'learn'],
   ['placement', 'learn/placement'],
   ['lesson', 'learn/hsk1-u1-l1'],

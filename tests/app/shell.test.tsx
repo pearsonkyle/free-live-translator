@@ -18,17 +18,19 @@ beforeEach(() => {
 });
 
 describe('app shell', () => {
-  it('has one navigation with five places, the translator first', () => {
+  it('opens For you first with a dedicated translator tab', async () => {
     renderApp();
     const links = within(nav()).getAllByRole('link');
     expect(links.map((link) => link.textContent)).toEqual([
+      'For you',
       'Translate',
       'Learn',
       'Explore',
       'Review',
       'Me',
     ]);
-    expect(within(nav()).getByRole('link', { name: 'Translate' })).toHaveAttribute(
+    await screen.findByRole('tab', { name: 'For you' });
+    expect(within(nav()).getByRole('link', { name: 'For you' })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -48,7 +50,7 @@ describe('app shell', () => {
       screen.getByRole('heading', { level: 2, name: 'What matters most to you?' }),
     ).toBeInTheDocument();
     await user.click(within(nav()).getByRole('link', { name: 'Explore' }));
-    await user.click(await screen.findByRole('link', { name: 'For you' }));
+    await user.click(within(nav()).getByRole('link', { name: 'For you' }));
     expect(await screen.findByRole('tab', { name: 'For you' })).toHaveAttribute(
       'aria-selected',
       'true',

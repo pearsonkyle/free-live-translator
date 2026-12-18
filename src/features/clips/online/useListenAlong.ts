@@ -20,7 +20,7 @@ export interface ListenAlong {
   stop: () => void;
 }
 
-const HAN = /\p{Script=Han}/u;
+const SPOKEN = /[\p{Script=Han}a-z]/iu;
 
 /**
  * Subtitles made while an online video plays: its sound, from the microphone
@@ -35,6 +35,7 @@ export function useListenAlong(videoTime: () => number): ListenAlong {
   const [lines, setLines] = useState<readonly MediaLine[]>([]);
   const worker = useRef<WorkerLike | null>(null);
   const capture = useRef<CaptureHandle | null>(null);
+  const remaining = useRef(300 * 16000);
   const pending = useRef<ListenSource>('mic');
   const timeRef = useRef(videoTime);
 
@@ -77,6 +78,10 @@ export function useListenAlong(videoTime: () => number): ListenAlong {
   const begin = useCallback(
     (source: ListenSource) => {
       shutDown(false);
+      if (remaining.current === 0) {
+        remaining.current = 300 * 16000;
+        setLines([]);
+      }
       const created = speak.createRecogniser();
       worker.current = created;
       setStatus('loading');
@@ -104,7 +109,15 @@ export function useListenAlong(videoTime: () => number): ListenAlong {
             break;
           case 'ready': {
             const onFrame = (samples: Float32Array): void => {
-              worker.current?.postMessage({ type: 'audio', samples }, [samples.buffer]);
+              if (worker.current !== created) return;
+              const frame =
+                samples.length > remaining.current ? samples.slice(0, remaining.current) : samples;
+              remaining.current -= frame.length;
+              created.postMessage({ type: 'audio', samples: frame }, [frame.buffer]);
+              if (remaining.current === 0) {
+                shutDown(true);
+                setStatus('idle');
+              }
             };
             const started =
               source === 'tab' ? media.captureTab(onFrame) : speak.startCapture(onFrame);
@@ -121,7 +134,7 @@ export function useListenAlong(videoTime: () => number): ListenAlong {
           }
           case 'utterance': {
             const text = message.text.trim();
-            if (HAN.test(text)) {
+            if (SPOKEN.test(text)) {
               const start = anchor + message.startSec;
               setLines((before) =>
                 [
@@ -144,7 +157,7 @@ export function useListenAlong(videoTime: () => number): ListenAlong {
         }
       };
       created.postMessage({ type: 'previews', enabled: false });
-      created.postMessage({ type: 'init', baseUrl: speak.speechBaseUrl, chineseOnly: true });
+      created.postMessage({ type: 'init', baseUrl: speak.speechBaseUrl, chineseOnly: false });
     },
     [speak, media, shutDown],
   );

@@ -1,3 +1,6 @@
+import { StudyPlan } from '../media/StudyPlan';
+import { translateLines } from '../media/translateLines';
+import { studyParts, bilingual, MAX_SUBTITLE_BYTES } from '../media/importMedia';
 import { useCallback, useEffect, useId, useMemo, useState, type JSX } from 'react';
 import { Link } from 'react-router';
 import { useSettings } from '../../../app/settings';
@@ -124,14 +127,49 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
   const videoTime = useCallback(() => control?.currentTime ?? 0, [control]);
   const listener = useListenAlong(videoTime);
 
-  const lines = subtitleLines.length > 0 ? subtitleLines : listener.lines;
+  const [part, setPart] = useState(0);
+  const [working, setWorking] = useState(false);
+  const [problem, setProblem] = useState('');
+  const source = subtitleLines.length > 0 ? subtitleLines : listener.lines;
+  const [translated, setTranslated] = useState<{
+    source: readonly MediaLine[];
+    lines: readonly MediaLine[];
+  } | null>(null);
+  const transcript = translated?.source === source ? translated.lines : source;
+  const listening = listener.status === 'listening' || listener.status === 'loading';
+  const parts = useMemo(() => studyParts(transcript), [transcript]);
+  const lines = listening ? transcript : (parts[part] ?? transcript);
+  const translate = async () => {
+    setWorking(true);
+    setProblem('');
+    try {
+      const worker = media.createTranslator();
+      try {
+        const results = await translateLines(
+          worker,
+          media.translationBaseUrl,
+          source.map((line) => line.text),
+          { target: track === 'cantonese' ? 'cantonese' : 'mandarin' },
+        );
+        const next = source.map((line, i) => bilingual(line, results[i] ?? ''));
+        setTranslated({ source, lines: next });
+        if (next.some((line) => !line.translation)) setProblem(messages.file.translationMissing);
+      } finally {
+        worker.terminate();
+      }
+    } catch {
+      setProblem(messages.file.translationMissing);
+    } finally {
+      setWorking(false);
+    }
+  };
   const lang = mediaLang(
     track,
     lines.map((line) => line.text),
   );
   const clip = useMemo<Clip>(
     () => ({
-      id: `online:${link.provider}:${link.video}`,
+      id: `online:${link.provider}:${link.video}:${String(part)}`,
       title: site,
       zh: '',
       lang,
@@ -143,7 +181,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
         end: line.end,
       })),
     }),
-    [link, site, lang, lines],
+    [link, site, lang, lines, part],
   );
 
   const controls = useMemo(() => elementLinePlayer(() => control), [control]);
@@ -186,14 +224,29 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
     );
   }
 
-  const listening = listener.status === 'listening' || listener.status === 'loading';
-
   return (
     <>
       <div className="row tight">
         <span className="chip online-badge">{t.badge(site)}</span>
         {outside}
       </div>
+      {!listening && parts.length > 1 && (
+        <div className="row wrap">
+          {parts.map((_, i) => (
+            <button
+              type="button"
+              key={i}
+              className="btn"
+              aria-pressed={i === part}
+              onClick={() => {
+                setPart(i);
+              }}
+            >
+              {messages.file.part(i + 1, parts.length)}
+            </button>
+          ))}
+        </div>
+      )}
       <ClipPlayer
         clip={clip}
         player={player}
@@ -213,6 +266,20 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
         note={link.provider === 'bilibili' ? <p className="muted small">{t.manual}</p> : null}
       />
 
+      {!listening && <StudyPlan lines={lines} />}
+      {!listening && source.some((line) => !line.translation) && (
+        <button
+          type="button"
+          className="btn"
+          disabled={working}
+          onClick={() => {
+            void translate();
+          }}
+        >
+          {working ? messages.file.translating(0, source.length) : messages.file.translate}
+        </button>
+      )}
+      {problem && <p role="alert">{problem}</p>}
       <section className="panel stack tight" aria-labelledby={`${subtitlesId}-title`}>
         <h2 className="field-label" id={`${subtitlesId}-title`}>
           {t.subtitles}
@@ -221,6 +288,7 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
           {t.subtitlesDetail}
         </label>
         <input
+          disabled={listening || working}
           id={subtitlesId}
           className="file-input"
           type="file"
@@ -230,9 +298,29 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
             if (!file) {
               return;
             }
-            void file.text().then((content) => {
-              setSubtitleLines(linesFromSubtitles(content));
-            });
+            if (file.size > MAX_SUBTITLE_BYTES) {
+              setProblem(messages.file.detail);
+              return;
+            }
+            void file
+              .text()
+              .then((content) => {
+                const cues = linesFromSubtitles(content);
+                if (!cues.length) {
+                  setProblem(messages.file.noLines);
+                  return;
+                }
+                if (cues.some((l) => l.end - (cues[0]?.start ?? 0) > 300)) {
+                  setProblem(messages.file.tooLong(5));
+                  return;
+                }
+                setProblem('');
+                setPart(0);
+                setSubtitleLines(cues);
+              })
+              .catch(() => {
+                setProblem(messages.file.failed);
+              });
           }}
         />
       </section>
@@ -259,6 +347,8 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
               type="button"
               className="btn"
               onClick={() => {
+                setPart(0);
+                setSubtitleLines([]);
                 listener.start('mic');
               }}
             >
@@ -269,6 +359,8 @@ function OnlineVideo({ link }: { link: VideoLink }): JSX.Element {
                 type="button"
                 className="btn"
                 onClick={() => {
+                  setPart(0);
+                  setSubtitleLines([]);
                   listener.start('tab');
                 }}
               >

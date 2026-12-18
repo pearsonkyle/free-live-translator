@@ -7,6 +7,7 @@ import { ChevronIcon } from '../design/navIcons';
 
 const icons: Record<string, string> = {
   '/clips': 'clapper',
+  '/interactive': 'robot',
   '/feed': 'tv',
   '/tones?sounds': 'mic',
   '/tones': 'tuning',
@@ -30,6 +31,7 @@ const icons: Record<string, string> = {
 };
 const chinese: Record<string, string> = {
   '/clips': '动画短片',
+  '/interactive': '互动课堂',
   '/feed': '为你推荐',
   '/tones?sounds': '拼音发音',
   '/tones': '声调练习',
@@ -67,6 +69,11 @@ export default function Explore(): JSX.Element {
           'scenes videos movies shows film watch dialogue',
         ],
         ['/feed', nav.feed, 'feed quiz'],
+        [
+          '/interactive',
+          tr('Interactive Pages', '互动课堂', '互動課堂'),
+          'AI quiz game custom lesson Mo playground',
+        ],
         [
           '/tones?sounds',
           tr('Pinyin sounds', '拼音发音', '拼音發音'),

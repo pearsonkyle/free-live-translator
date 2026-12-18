@@ -1,3 +1,4 @@
+import { VoicePair } from '../words/VoicePair';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useId, useMemo, useRef, useState, type JSX } from 'react';
 import { Link } from 'react-router';
@@ -169,6 +170,7 @@ function TheirTurn({
           )}
         </div>
       )}
+      {voice.castReady && reply.zh.length <= 24 && <VoicePair text={reply.zh} />}
       {dictionary && <NewWords text={reply.zh} dictionary={dictionary} known={known} />}
     </li>
   );

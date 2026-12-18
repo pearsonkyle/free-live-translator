@@ -110,7 +110,7 @@ mark {
   bottom: 0;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 4px;
   height: var(--tabbar-h);
   padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
@@ -1445,4 +1445,32 @@ svg.picture {
   );
   border-radius: 20%;
   padding: 4px;
+}
+
+@media (max-width: 430px) {
+  .appnav {
+    gap: 1px;
+    padding-inline: 2px;
+    grid-template-columns: 1fr 1.25fr 0.9fr 1fr 1fr 0.8fr;
+  }
+  .appnav a {
+    letter-spacing: 0;
+    font-family: inherit;
+    text-transform: none;
+    font-size: 0.69rem;
+  }
+}
+.interactive-lessons .tool-search {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.interactive-lessons .practice-match {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.interactive-lessons .practice-match > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.interactive-lessons .panel h2 {
+  margin: 0;
 }

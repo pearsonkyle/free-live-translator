@@ -123,7 +123,7 @@ const en: ClipMessages = {
     find: 'Search scenes or characters',
     empty: 'No matches. Try another name or language.',
     cast: 'Meet the cast',
-    yourFiles: 'Your own files',
+    yourFiles: 'Make study clips',
     yourFilesDetail:
       'Open a video or recording; it is transcribed and translated on this device. A subtitle file skips the listening.',
     online: 'Online video',
@@ -166,7 +166,8 @@ const en: ClipMessages = {
   },
   file: {
     open: 'Open a video or recording',
-    detail: 'Stays on this device. About 20 minutes at most on a phone.',
+    detail:
+      'Mandarin, Cantonese or English · up to 100 MB and 5 minutes. Trim longer files first. Subtitles up to 1 MB. Processing stays on this device.',
     subtitles: 'Subtitles (optional)',
     subtitlesDetail: 'A .srt or .vtt file for the same video skips the listening.',
     keep: 'Keep the file on this device',
@@ -176,7 +177,7 @@ const en: ClipMessages = {
     translating: (done, total) => `Translating line ${String(done)} of ${String(total)}…`,
     tooLong: (minutes) =>
       `This file is too long to transcribe here (more than ${String(minutes)} minutes).`,
-    noSpeech: 'No Chinese speech was found in this file.',
+    noSpeech: 'No speech was found in this file.',
     failed: 'This file could not be read.',
     needsModels:
       'Transcribing uses the translator’s speech recogniser, a one-time download from this site.',
@@ -247,7 +248,7 @@ const zhHans: ClipMessages = {
     find: '搜索场景或人物',
     empty: '没有结果，请更换名称或语言。',
     cast: '角色',
-    yourFiles: '你自己的文件',
+    yourFiles: '制作学习短片',
     yourFilesDetail: '打开视频或录音，在这台设备上转写和翻译。有字幕文件就不用听写。',
     online: '在线视频',
     onlineDetail: '一句一句学习 YouTube 或哔哩哔哩的视频：用字幕，或边听边写。',
@@ -288,7 +289,7 @@ const zhHans: ClipMessages = {
   },
   file: {
     open: '打开视频或录音',
-    detail: '只留在这台设备上。手机上最长约 20 分钟。',
+    detail: '只留在这台设备上。普通话、粤语或英语。请先裁剪到 5 分钟、100 MB 以内。字幕限 1 MB。',
     subtitles: '字幕（可选）',
     subtitlesDetail: '同一个视频的 .srt 或 .vtt 文件，就不用听写了。',
     keep: '把文件留在这台设备上',
@@ -297,7 +298,7 @@ const zhHans: ClipMessages = {
     listening: (percent) => `正在听写……${String(percent)}%`,
     translating: (done, total) => `正在翻译第 ${String(done)} 句，共 ${String(total)} 句……`,
     tooLong: (minutes) => `这个文件太长，这里无法转写（超过 ${String(minutes)} 分钟）。`,
-    noSpeech: '这个文件里没有找到中文语音。',
+    noSpeech: '这个文件里没有找到语音。',
     failed: '无法读取这个文件。',
     needsModels: '转写要用翻译器的语音识别，只需从本网站下载一次。',
     download: '下载',
@@ -364,7 +365,7 @@ const zhHant: ClipMessages = {
     find: '搜尋場景或人物',
     empty: '沒有結果，請更換名稱或語言。',
     cast: '角色',
-    yourFiles: '你自己的檔案',
+    yourFiles: '製作學習短片',
     yourFilesDetail: '打開影片或錄音，在這部裝置上轉寫和翻譯。有字幕檔就不用聽寫。',
     online: '網上影片',
     onlineDetail: '一句一句學習 YouTube 或嗶哩嗶哩的影片：用字幕，或邊聽邊寫。',
@@ -405,7 +406,7 @@ const zhHant: ClipMessages = {
   },
   file: {
     open: '打開影片或錄音',
-    detail: '只留在這部裝置上。手機上最長約 20 分鐘。',
+    detail: '只留在這部裝置上。普通話、粵語或英語。請先裁剪到 5 分鐘、100 MB 以內。字幕限 1 MB。',
     subtitles: '字幕（可選）',
     subtitlesDetail: '同一段影片的 .srt 或 .vtt 檔，就不用聽寫了。',
     keep: '把檔案留在這部裝置上',
@@ -414,7 +415,7 @@ const zhHant: ClipMessages = {
     listening: (percent) => `正在聽寫……${String(percent)}%`,
     translating: (done, total) => `正在翻譯第 ${String(done)} 句，共 ${String(total)} 句……`,
     tooLong: (minutes) => `這個檔案太長，這裏無法轉寫（超過 ${String(minutes)} 分鐘）。`,
-    noSpeech: '這個檔案裏沒有找到中文語音。',
+    noSpeech: '這個檔案裏沒有找到語音。',
     failed: '無法讀取這個檔案。',
     needsModels: '轉寫要用翻譯器的語音識別，只需從本網站下載一次。',
     download: '下載',

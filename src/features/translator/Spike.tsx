@@ -239,6 +239,7 @@ const TranscriptRow = memo(function TranscriptRow({
   onRetry,
   onChinese,
   canChinese,
+  castReady,
   onStopReading,
   convert,
   onLookup,
@@ -252,8 +253,9 @@ const TranscriptRow = memo(function TranscriptRow({
   reading: Reading['phase'] | null;
   onRead: (row: Row) => void;
   onRetry: (row: Row) => void;
-  onChinese: (row: Row, speed: number) => void;
+  onChinese: (row: Row, speed: number, sid?: number) => void;
   canChinese: boolean;
+  castReady: boolean;
   onStopReading: () => void;
   /** Simplified → traditional for heard Chinese, when the learner reads traditional. */
   convert: ((text: string) => string) | null;
@@ -341,12 +343,13 @@ const TranscriptRow = memo(function TranscriptRow({
           chinese={toChinese ? translation.text : text}
           english={toChinese ? text : translation.text}
           cantonese={toChinese === 'cantonese' || utterance?.lang === 'yue'}
+          castReady={castReady}
           written={toChinese === 'cantonese'}
           readings={readings}
           play={
             canChinese
-              ? (speed) => {
-                  onChinese(row, speed);
+              ? (speed, sid) => {
+                  onChinese(row, speed, sid);
                 }
               : null
           }
@@ -436,9 +439,16 @@ export function Spike({
   const [copied, setCopied] = useState<'no' | 'yes' | 'failed'>('no');
   const [typed, setTyped] = useState('');
   const typingBox = useMemo((): TypedText => {
-    const language = typingLanguage(locale);
-    return { language, lang: language === 'en' ? 'en' : locale };
-  }, [locale]);
+    const han = typed.match(/\p{Script=Han}/gu)?.length ?? 0;
+    const latin = typed.match(/[a-z]/gi)?.length ?? 0;
+    const language =
+      !han && !latin
+        ? typingLanguage(locale)
+        : han > latin || (han === latin && /^[^a-z]*\p{Script=Han}/iu.test(typed))
+          ? 'zh'
+          : 'en';
+    return { language, lang: language === 'en' ? 'en' : locale === 'en' ? 'zh-Hans' : locale };
+  }, [locale, typed]);
   const [myEnglishChoice, setMyEnglishChoice] = useState(() => readMyEnglish(safeLocalStorage()));
   const track = useSettings((settings) => settings.track);
   /** Where spoken English goes: the choice, or the learning track by default. */
@@ -524,9 +534,13 @@ export function Spike({
   );
 
   const readChinese = useCallback(
-    (row: Row, speed: number) => {
+    (row: Row, speed: number, sid?: number) => {
       if (row.translation.status !== 'done') return;
       unlockAudio();
+      if (sid !== undefined) {
+        speak(row.id, row.toChinese ? row.translation.text : row.text, 'mandarin', speed, 1, sid);
+        return;
+      }
       readAsMo(
         row.id,
         row.toChinese ? row.translation.text : row.text,
@@ -534,7 +548,7 @@ export function Spike({
         speed,
       );
     },
-    [readAsMo, unlockAudio],
+    [readAsMo, unlockAudio, speak],
   );
 
   // Tap-to-learn: a tap on Chinese in a line opens the word sheet, in the
@@ -1139,16 +1153,6 @@ export function Spike({
           <GearIcon />
         </button>
       </header>
-      {deps.speech && (
-        <div className="mo-translator">
-          <Mo track={speech.reading?.phase === 'playing' ? jaw : null} listening={state.speaking} />
-          <strong>{locale === 'en' ? 'Mo · 小墨' : '小墨 · Mo'}</strong>
-          <a className="tap-link" href={import.meta.env.BASE_URL + 'talk/free'}>
-            {locale === 'en' ? 'Chat with Mo' : '和小墨聊天'} →
-          </a>
-        </div>
-      )}
-
       <div className="pair-bar">
         <span>{locale === 'en' ? 'English ↔' : locale === 'zh-Hans' ? '英语 ↔' : '英語 ↔'}</span>
         <select
@@ -1164,6 +1168,19 @@ export function Spike({
           <option value="cantonese">{t.cantoneseName} · 粵語</option>
         </select>
         {chineseOnly && <span>{t.chineseOnly}</span>}
+        {deps.speech && (
+          <a
+            className="mo-translator"
+            href={import.meta.env.BASE_URL + 'talk/free'}
+            aria-label={locale === 'en' ? 'Chat with Mo' : '和小墨聊天'}
+            title={locale === 'en' ? 'Chat with Mo' : '和小墨聊天'}
+          >
+            <Mo
+              track={speech.reading?.phase === 'playing' ? jaw : null}
+              listening={state.speaking}
+            />
+          </a>
+        )}
       </div>
       <main className="spike-feed">
         {previousCrashSec !== null && (
@@ -1281,6 +1298,9 @@ export function Spike({
               reading={speech.reading?.key === row.id ? speech.reading.phase : null}
               onRead={readRow}
               onRetry={retryRow}
+              castReady={speech.voices.some(
+                (v) => v.voice.id === 'zh-cast' && v.status.state === 'stored',
+              )}
               canChinese={
                 voiceFor(
                   row.toChinese ?? (row.utterance?.lang === 'yue' ? 'cantonese' : 'mandarin'),
@@ -1308,7 +1328,13 @@ export function Spike({
             lang={typingBox.lang}
             autoComplete="off"
             enterKeyHint="send"
-            placeholder={typingBox.language === 'en' ? t.typeEnglish : t.typeChinese}
+            placeholder={
+              locale === 'en'
+                ? 'Type or paste English or Chinese'
+                : locale === 'zh-Hant'
+                  ? '輸入或貼上中文或英文'
+                  : '输入或粘贴中文或英文'
+            }
             value={typed}
             maxLength={MAX_SOURCE_LENGTH}
             onChange={(event) => {
@@ -1448,7 +1474,7 @@ export function Spike({
 
         {deps.speech && (
           <SettingsSection title={t.sectionVoices}>
-            <VoiceSettings speech={speech} myEnglish={myEnglish} owner={typingBox.language} />
+            <VoiceSettings speech={speech} myEnglish={myEnglish} owner={typingLanguage(locale)} />
           </SettingsSection>
         )}
 

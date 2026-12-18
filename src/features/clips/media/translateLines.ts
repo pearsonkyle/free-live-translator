@@ -13,10 +13,12 @@ export async function translateLines(
   baseUrl: string,
   texts: readonly string[],
   {
+    target = 'mandarin',
     onLoading,
     onDone,
   }: {
     /** Download progress of the model, 0–100. */
+    target?: 'mandarin' | 'cantonese';
     onLoading?: (percent: number) => void;
     /** Lines translated so far. */
     onDone?: (done: number) => void;
@@ -75,10 +77,13 @@ export async function translateLines(
       type: 'translate',
       id,
       text: prepareForTranslation(text, null),
-      direction: 'zh-en',
+      ...(/\p{Script=Han}/u.test(text)
+        ? { direction: 'zh-en' as const }
+        : { direction: 'en-zh' as const, target }),
     });
     let message = await Promise.race([answer, failed]);
     while (!('id' in message) || message.id !== id) {
+      if (message.type === 'error' && message.id === undefined) throw new Error(message.message);
       message = await Promise.race([next(), failed]);
     }
     out.push(message.type === 'translation' ? message.text : '');

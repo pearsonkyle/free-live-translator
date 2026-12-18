@@ -262,7 +262,7 @@ describe('the online video page', () => {
     expect(recogniser.sent).toContainEqual({
       type: 'init',
       baseUrl: '/sherpa/',
-      chineseOnly: true,
+      chineseOnly: false,
     });
     recogniser.emit(READY);
     expect(await screen.findByText(/^Listening\./)).toBeTruthy();

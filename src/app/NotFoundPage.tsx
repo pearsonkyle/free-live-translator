@@ -9,7 +9,7 @@ export default function NotFoundPage(): JSX.Element {
     <main className="page narrow">
       <PageHeader title={t.notFound.title} lead={t.notFound.detail} />
       <p>
-        <Link className="btn" to="/">
+        <Link className="btn" to="/translate">
           {t.common.openTranslator}
         </Link>
       </p>

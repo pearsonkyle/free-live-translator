@@ -21,6 +21,7 @@ import '../notes/notes.css';
 import { useDictionary, valueOf } from '../words/useContent';
 import { WordsProvider } from '../words/WordsProvider';
 import { useAssistantMessages } from './messages';
+import { VoicePair } from '../words/VoicePair';
 import { Playground } from './Playground';
 import { PracticeCard } from './PracticeCard';
 import { ReplyText } from './ReplyText';
@@ -94,12 +95,17 @@ function NoteDiagrams({ id }: { id: string }): JSX.Element | null {
 function ActionItem({ item }: { item: Extract<AssistantItem, { kind: 'action' }> }): JSX.Element {
   const t = useAssistantMessages();
   const undo = useAssistant((state) => state.undo);
+  const enabled = useAi((state) => state.playground);
   const { action } = item;
   if (action.kind === 'practice') {
     return <PracticeCard practice={action.practice} />;
   }
   if (action.kind === 'playground') {
-    return <Playground title={action.title} html={action.html} />;
+    return enabled ? (
+      <Playground title={action.title} html={action.html} />
+    ) : (
+      <span>{action.title}</span>
+    );
   }
   const text =
     action.kind === 'navigated'
@@ -156,6 +162,8 @@ function ReplyVoice({
     : 'en';
   const spoken = examples?.join('。') ?? text.replace(/[*_`#]/gu, '').trim();
 
+  if (spoken && language === 'mandarin' && spoken.length <= 24 && voice.castReady)
+    return <VoicePair text={spoken} />;
   if (!spoken || !voice.canSpeak(language, spoken)) return null;
 
   return (
@@ -184,10 +192,11 @@ function ReplyItem({
   const t = useAssistantMessages();
   const dictionary = valueOf(useDictionary());
   const toneColours = useSettings((s) => s.toneColours);
-  const cantonese = item.practiceLanguage === 'cantonese';
+  const track = useSettings((s) => s.track);
+  const cantonese = (item.practiceLanguage ?? track) === 'cantonese';
   const reading = cantonese
     ? courseJyutping(item.text)
-    : item.practiceLanguage && dictionary
+    : (item.practiceLanguage || item.text.length <= 120) && dictionary
       ? practiceReading(item.text, dictionary)
       : [];
   const check = item.check;
@@ -250,7 +259,13 @@ function PanelContent(): JSX.Element {
   }, [location.pathname]);
   const assistant = useAssistant();
   const media = mediaFor(useAi());
-  const [text, setText] = useState('');
+  const prefill = useAssistantUi((state) => state.prefill);
+  const [text, setText] = useState(prefill);
+  useEffect(() => {
+    if (prefill) {
+      useAssistantUi.setState({ prefill: '' });
+    }
+  }, [prefill]);
   const [attachment, setAttachment] = useState<Attachment | null>(null);
   const [preparing, setPreparing] = useState(false);
   const [attachProblem, setAttachProblem] = useState<AttachProblem | null>(null);

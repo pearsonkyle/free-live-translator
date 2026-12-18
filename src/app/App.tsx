@@ -13,6 +13,7 @@ const LessonPage = lazy(() => import('../features/learn/LessonPage'));
 const StoryPage = lazy(() => import('../features/learn/StoryPage'));
 const TestPage = lazy(() => import('../features/learn/TestPage'));
 const PlacementPage = lazy(() => import('../features/learn/PlacementPage'));
+const InteractivePage = lazy(() => import('../features/assistant/InteractivePage'));
 const FeedPage = lazy(() => import('../features/feed/FeedPage'));
 const ReviewPage = lazy(() => import('../features/review/ReviewPage'));
 const MePage = lazy(() => import('../features/me/MePage'));
@@ -76,7 +77,8 @@ export function App(): JSX.Element {
         <Routes>
           <Route element={<AppShell />}>
             <Route path="explore" element={<Explore />} />
-            <Route index element={<SpikePage onLocaleChange={changeLocale} />} />
+            <Route index element={<Navigate replace to="/feed" />} />
+            <Route path="translate" element={<SpikePage onLocaleChange={changeLocale} />} />
             <Route
               element={
                 <Lazy>
@@ -121,6 +123,14 @@ export function App(): JSX.Element {
                 element={
                   <Lazy>
                     <LessonPage />
+                  </Lazy>
+                }
+              />
+              <Route
+                path="interactive"
+                element={
+                  <Lazy>
+                    <InteractivePage />
                   </Lazy>
                 }
               />

@@ -445,7 +445,7 @@ try {
   if (REAL_MODELS) {
     log.at('translator');
     // Models already on the device load by themselves, without the download button.
-    await page.goto(BASE);
+    await page.goto(BASE + 'translate');
     await page.waitForFunction(
       () =>
         [...document.querySelectorAll('button')].some(
@@ -467,7 +467,7 @@ try {
           throw new Error('Missing bilingual output for ' + lang);
         console.log('Offline microphone', lang, pair);
       }
-      await page.goto(BASE);
+      await page.goto(BASE + 'translate');
       await page.getByRole('button', { name: 'Start listening' }).waitFor({ timeout: 90000 });
     }
     const sentence = 'Where is the train station?';

@@ -209,7 +209,7 @@ export default function OfflinePage(): JSX.Element {
         </Section>
         {auto && <p className="muted small">{sync.removeNote}</p>}
         <p className="muted small">
-          {t.offline.manage} <Link to="/">{t.common.openTranslator}</Link>
+          {t.offline.manage} <Link to="/translate">{t.common.openTranslator}</Link>
         </p>
       </div>
     </main>

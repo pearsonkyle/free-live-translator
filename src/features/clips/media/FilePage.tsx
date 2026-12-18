@@ -1,3 +1,4 @@
+import { StudyPlan } from './StudyPlan';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState, type JSX } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
@@ -5,7 +6,7 @@ import type { Clip } from '../../../content/clips';
 import type { LessonLang } from '../../../content/course';
 import { db, type MediaRow } from '../../../data/db';
 import { PageHeader, Pills } from '../../../design/controls';
-import { chunkTimed } from '../../../engines/media/chunk';
+import { studyParts } from './importMedia';
 import { fingerprint } from '../../../engines/media/fingerprint';
 import { ClipPlayer } from '../ClipPlayer';
 import { useClipMessages } from '../messages';
@@ -98,7 +99,7 @@ function FileClip({ row }: { row: MediaRow }): JSX.Element {
   const messages = useClipMessages();
   const t = messages.file;
   const [params, setParams] = useSearchParams();
-  const parts = useMemo(() => chunkTimed(row.lines), [row.lines]);
+  const parts = useMemo(() => studyParts(row.lines), [row.lines]);
   const requested = Number(params.get('part') ?? '1');
   const part =
     Number.isInteger(requested) && requested >= 1 && requested <= parts.length ? requested : 1;
@@ -176,7 +177,7 @@ function FileClip({ row }: { row: MediaRow }): JSX.Element {
             )
           }
           note={
-            clip.lines.every((line) => line.en === '') ? (
+            clip.lines.some((line) => line.en === '') ? (
               <p className="muted small">{t.translationMissing}</p>
             ) : null
           }
@@ -190,6 +191,7 @@ function FileClip({ row }: { row: MediaRow }): JSX.Element {
           }
         />
       )}
+      <StudyPlan lines={parts[part - 1] ?? []} />
     </main>
   );
 }

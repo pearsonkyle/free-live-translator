@@ -18,9 +18,15 @@ export interface GuideEntry {
 
 export const GUIDE: readonly GuideEntry[] = [
   {
+    page: 'interactive',
+    what: 'Word matching and custom interactive lessons with Mo.',
+    how: 'Open Explore → Interactive Pages. Try an offline match or set up Mo to draft a quiz. Games with custom code require the interactive pages switch in AI settings.',
+    keywords: 'games exercises quiz custom pages playground',
+  },
+  {
     page: 'translate',
     what: 'Live translation of speech or typed text between Chinese and English.',
-    how: 'Press the microphone and speak, or type. Tap any Chinese word to see it in the dictionary.',
+    how: 'Speak or type in English or Chinese. The app detects the direction. Tap any Chinese word to see it in the dictionary.',
     keywords: 'translator microphone listen speech captions conversation',
   },
   {
@@ -80,7 +86,7 @@ export const GUIDE: readonly GuideEntry[] = [
   {
     page: 'clips',
     what: 'Short animated scenes, your own videos or audio with subtitles, and online videos you choose.',
-    how: 'Play a clip; tap a line to hear it again and tap words to look them up.',
+    how: 'Choose Make study clips for local recordings up to 100 MB and 5 minutes. For YouTube or Bilibili, use subtitles or Listen along.',
     keywords: 'video movie scene listening subtitles youtube media',
   },
   {

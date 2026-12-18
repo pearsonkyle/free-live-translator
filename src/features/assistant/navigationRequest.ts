@@ -16,6 +16,7 @@ const screens: [PageName, RegExp][] = [
   ['notes', /^(?:study notes|notes|笔记|筆記)$/iu],
   ['settings', /^(?:settings|设置|設定)$/iu],
   ['offline', /^(?:offline library|离线资源|離線資源)$/iu],
+  ['interactive', /^(?:interactive pages?|互动课堂|互動課堂)$/iu],
   ['feed', /^(?:for you|推荐|推薦)$/iu],
   ['translate', /^(?:translator|translation|翻译|翻譯)$/iu],
 ];
