@@ -1,6 +1,6 @@
 # Free Live Translator · MCP v1
 
-Each row of [cases.json](cases.json) contains a stable ID, prompt language, synthetic learner message, expected tool and required argument values. A null tool requires a greeting containing 你好. All other cases require exactly one call, strict schema validation and exact matches for the listed fields. Optional schema fields may vary. This measures the first decision only. No learner account or live MCP tool is touched.
+Each row of [cases.json](cases.json) contains a stable ID, prompt language, synthetic learner message, expected tool and required argument values. In `complete-v2`, a null tool requires a standalone Chinese greeting and a normal stop. A truncated tool proposal fails even when its arguments parse. The per-row `legacyPass` preserves the old substring and schema check for comparison. Run the deployed control and candidate together under the same scoring version. All other cases require exactly one call, strict schema validation and exact matches for the listed fields. Optional schema fields may vary. This measures the first decision only. No learner account or live MCP tool is touched.
 
 Run from the [translator repository](https://github.com/pearsonkyle/learn-chinese-for-free) with a local OpenAI-compatible server. The run exports the real system prompt and tools to contract.json and the decisions to results.json.
 

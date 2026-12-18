@@ -179,6 +179,20 @@ describe('ReplyAccumulator', () => {
     expect(result.toolCalls).toHaveLength(1);
   });
 
+  it('preserves length even for a complete tagged call followed by a trailing stop', () => {
+    const reply = new ReplyAccumulator(TOOLS);
+    reply.add({
+      choices: [
+        {
+          message: { content: '<tool_call>{"name":"next_step","arguments":{}}</tool_call>' },
+          finish_reason: 'length',
+        },
+      ],
+    });
+    reply.add({ choices: [{ delta: {}, finish_reason: 'stop' }] });
+    expect(reply.result(0)).toMatchObject({ finish: 'length', toolCalls: [{ name: 'next_step' }] });
+  });
+
   it('maps finish reasons and ignores junk', () => {
     const reply = new ReplyAccumulator();
     expect(reply.add(null)).toBe(false);

@@ -1,3 +1,4 @@
+import { completeDecision } from './firstDecision';
 import { writeFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
 import { ServerProvider, toolsWire } from '../../src/ai/client';
@@ -73,7 +74,7 @@ describe('Translator MCP v1', () => {
       });
       const rows = [];
       for (const row of cases) {
-        const [id, lang, prompt] = row;
+        const [id, lang, prompt, name] = row;
         const result = await provider.chat({
           messages: [
             { role: 'system', content: system },
@@ -86,7 +87,9 @@ describe('Translator MCP v1', () => {
         rows.push({
           id,
           lang,
-          pass: score(row, result),
+          legacyPass: score(row, result),
+          finish: result.finish,
+          pass: score(row, result) && completeDecision(id, name, result.finish, result.content),
           calls: result.toolCalls.map((c) => ({ name: c.name, arguments: c.arguments })),
           answer: result.content,
         });
@@ -94,7 +97,11 @@ describe('Translator MCP v1', () => {
       const passed = rows.filter((r) => r.pass).length;
       await writeFile(
         out + '/results.json',
-        JSON.stringify({ model, passed, total: rows.length, rows }, null, 2),
+        JSON.stringify(
+          { scoring: 'complete-v2', model, passed, total: rows.length, rows },
+          null,
+          2,
+        ),
       );
       console.log(model, passed, rows.length);
     },

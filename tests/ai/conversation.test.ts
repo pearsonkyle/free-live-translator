@@ -1,3 +1,4 @@
+import { ReplyAccumulator } from '../../src/ai/stream';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   estimateTokens,
@@ -305,6 +306,33 @@ describe('runTurn', () => {
     expect(result.rounds).toBe(2);
     expect(result.fallback).toBe(true);
   });
+
+  it.each(['length', 'content_filter'])(
+    'skips parsed writes when the server reports %s',
+    async (reason) => {
+      const stream = new ReplyAccumulator();
+      stream.add({
+        choices: [
+          {
+            delta: {
+              tool_calls: [
+                {
+                  index: 0,
+                  function: { name: 'make_note', arguments: '{"title":"Tea","body":"茶"}' },
+                },
+              ],
+            },
+          },
+        ],
+      });
+      stream.add({ choices: [{ delta: {}, finish_reason: reason }] });
+      const reply = stream.result(1);
+      expect(reply.toolCalls).toHaveLength(1);
+      const result = await turn(scripted([reply]));
+      expect(await ctx.database.notes.count()).toBe(0);
+      expect(result.fallback).toBe(true);
+    },
+  );
 
   it('skips the whole action batch when generation was cut off', async () => {
     const result = await turn(

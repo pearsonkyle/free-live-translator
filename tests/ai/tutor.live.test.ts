@@ -246,10 +246,12 @@ it.skipIf(!url)(
           });
           history.push({ role: 'user', content: question }, ...turn.added);
           const text = turn.reply.normalize('NFC').replace(/[*_\n]/g, ' ');
-          const pass = pattern.test(text) && !turn.fallback && turn.rounds < 5;
+          const pass =
+            turn.final.finish === 'stop' && pattern.test(text) && !turn.fallback && turn.rounds < 5;
           rows.push({
             question,
             answer: turn.reply,
+            finish: turn.final.finish,
             pass,
             ...(practice && track === 'mandarin'
               ? {

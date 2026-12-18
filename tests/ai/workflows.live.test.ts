@@ -215,11 +215,13 @@ it.skipIf(!url)(
             JSON.stringify(notes) === JSON.stringify(task.note ? [task.note] : []);
           const sequence = JSON.stringify(calls.map((c) => c.name)) === JSON.stringify(task.tools);
           const answer = task.reply.test(turn.reply.normalize('NFC').replace(/[*_\n]/g, ' '));
-          const finished = turn.final.toolCalls.length === 0 && !turn.fallback;
+          const finished =
+            turn.final.finish === 'stop' && turn.final.toolCalls.length === 0 && !turn.fallback;
           const pass = effects && sequence && answer && finished;
           rows.push({
             place,
             id: task.id,
+            finish: turn.final.finish,
             pass,
             effects,
             sequence,

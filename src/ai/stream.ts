@@ -141,7 +141,7 @@ export class ReplyAccumulator {
   private raw = '';
   private reasoningField = '';
   private readonly calls: PartialCall[] = [];
-  private finishReason: string | null = null;
+  private finishReason: FinishReason = 'stop';
   private usage: ChatResult['usage'] = null;
 
   constructor(private readonly toolNames: ReadonlySet<string> = new Set()) {}
@@ -163,8 +163,14 @@ export class ReplyAccumulator {
     if (!isRecord(choice)) {
       return false;
     }
-    if (typeof choice['finish_reason'] === 'string') {
-      this.finishReason = choice['finish_reason'];
+    // A later trailer must not turn an interrupted batch into a success.
+    const reason = choice['finish_reason'];
+    if (
+      typeof reason === 'string' &&
+      this.finishReason !== 'length' &&
+      this.finishReason !== 'other'
+    ) {
+      this.finishReason = Object.hasOwn(FINISH, reason) ? (FINISH[reason] ?? 'other') : 'other';
     }
     // Streaming servers send `delta`; a server that ignored stream:true sends `message`.
     const delta = isRecord(choice['delta'])
@@ -239,8 +245,9 @@ export class ReplyAccumulator {
       }
     }
     const reasoning = [this.reasoningField.trim(), thinkingIn(this.raw)].filter(Boolean).join('\n');
-    const finish: FinishReason =
-      toolCalls.length > 0 ? 'tool_calls' : (FINISH[this.finishReason ?? 'stop'] ?? 'other');
+    // A parseable call can be the first item in a truncated batch.
+    const reason = this.finishReason;
+    const finish = reason === 'stop' && toolCalls.length > 0 ? 'tool_calls' : reason;
     return { content, reasoning, toolCalls, finish, usage: this.usage, ms };
   }
 }

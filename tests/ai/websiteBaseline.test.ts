@@ -1,3 +1,4 @@
+import { completeDecision } from './firstDecision';
 import { navigationRequest } from '../../src/features/assistant/navigationRequest';
 import { translationRequest } from '../../src/ai/translationRequest';
 import { writeFile } from 'node:fs/promises';
@@ -108,6 +109,7 @@ describe('Website first actions', () => {
         const reply = destination
           ? {
               content: '',
+              finish: 'tool_calls' as const,
               toolCalls: [
                 {
                   id: 'local',
@@ -130,18 +132,27 @@ describe('Website first actions', () => {
               temperature: 0,
               maxTokens: 128,
             });
+        const legacyPass = correct(row, name, reply);
         rows.push({
           id,
           route: destination ? 'navigation' : translation ? 'translation' : 'model',
           ms: Math.round(performance.now() - start),
-          pass: correct(row, name, reply),
+          finish: reply.finish,
+          legacyPass,
+          pass:
+            (name ? legacyPass : reply.toolCalls.length === 0) &&
+            completeDecision(id, name, reply.finish, reply.content),
           content: reply.content,
           calls: reply.toolCalls,
         });
       }
       await writeFile(
         out + (routed ? '/routed.json' : '/website.json'),
-        JSON.stringify({ passed: rows.filter((r) => r.pass).length, rows }, null, 2),
+        JSON.stringify(
+          { scoring: 'complete-v2', passed: rows.filter((r) => r.pass).length, rows },
+          null,
+          2,
+        ),
       );
     },
     900000,

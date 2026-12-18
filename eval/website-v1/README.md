@@ -13,6 +13,10 @@ WEBSITE_ROUTED=1 npx vitest run tests/ai/websiteBaseline.test.ts
 
 The first two test runs write the raw tool contract, first decisions and eight tutoring turns. The third writes routed.json for the application path. Each navigation command is resolved locally and scored against the same argument expectations. The routing benchmark never opens screens or changes records. The assistant store tests verify actual navigation and undo. The tutoring probe runs the app conversation loop with disposable databases and the packaged dictionary.
 
+New reports use `complete-v2`. A text answer must finish normally and match a complete translation or the requested acknowledgment. The check accepts a limited set of phrasings, so review other valid translations manually. Tool calls must finish without truncation. Each first-decision row includes the provider finish reason and the historical keyword or schema grade as `legacyPass`. Chat and workflow checks also require a normal stop. Rerun both decoders and their deployed controls under the same rules before comparing results.
+
+The table below uses the original scoring rules.
+
 | Deployed decoder    | Raw first action | With routing | Median raw / routed | Tutor patterns |
 | ------------------- | ---------------: | -----------: | ------------------: | -------------: |
 | LFM3 Omni 2B IQ4_XS |             8/16 |        14/16 |      1,755 / 865 ms |            6/8 |

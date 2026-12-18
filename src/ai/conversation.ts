@@ -379,7 +379,7 @@ export async function runTurn(options: TurnOptions): Promise<TurnResult> {
     completionTokens += result.usage?.completion ?? 0;
     if (result.toolCalls.length === 0) break;
     actions += result.toolCalls.length;
-    if (result.finish === 'length') {
+    if (result.finish === 'length' || result.finish === 'other') {
       summaries.push('The response was cut off, so I skipped the incomplete actions.');
       interrupted = true;
       break;
