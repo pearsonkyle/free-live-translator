@@ -416,8 +416,22 @@ try {
     .locator('.word-picture img')
     .first()
     .evaluate((img) => img.decode());
-  await page.getByRole('button', { name: 'Female', exact: true }).first().waitFor();
-  await page.getByRole('button', { name: 'Male', exact: true }).first().waitFor();
+  const speakers = ['Female 1', 'Female 2', 'Male 1', 'Male 2'];
+  const comparison = page.getByRole('group', { name: 'Compare Mandarin voices' }).first();
+  for (const name of speakers) {
+    await comparison.getByRole('button', { name, exact: true }).waitFor();
+  }
+
+  log.at('offline Pinyin comparison');
+  await page.goto(BASE + 'tones?sounds');
+  for (const name of speakers) {
+    const count = await page.evaluate(() => window.__played.length);
+    await comparison.getByRole('button', { name, exact: true }).click();
+    await page.waitForFunction(
+      (n) => window.__played.length > n && window.__played.at(-1) > 0,
+      count,
+    );
+  }
 
   log.at('rare word');
   await page.goto(BASE + `dictionary/${encodeURIComponent(RARE_WORD)}`);
