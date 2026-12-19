@@ -329,12 +329,16 @@ describe('notes', () => {
   });
 });
 
-it('opens an explicit page locally, with undo, without asking the model', async () => {
+it.each([
+  ['帶我去看動畫短片。', '/clips'],
+  ['帮我打开对话练习列表。', '/talk'],
+  ['Show me the practice conversations.', '/talk'],
+])('opens %s locally with undo and no model request', async (request, path) => {
   const navigate = vi.fn();
   const deps = { navigate, currentPath: () => '/learn', locale: 'en' as const };
-  await useAssistant.getState().send('帶我去看動畫短片。', deps);
+  await useAssistant.getState().send(request, deps);
   expect(script.requests).toHaveLength(0);
-  expect(navigate).toHaveBeenCalledWith('/clips');
+  expect(navigate).toHaveBeenCalledWith(path);
   const action = useAssistant.getState().items.at(-1);
   expect(action?.kind).toBe('action');
   if (action?.kind === 'action') await useAssistant.getState().undo(action.id);
