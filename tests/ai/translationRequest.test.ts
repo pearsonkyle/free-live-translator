@@ -72,3 +72,38 @@ describe('spoken practice', () => {
     expect(practiceTurns(q, [history[1]])).toHaveLength(2);
   });
 });
+
+describe('translation task following a pasted document', () => {
+  const source = 'A. Open my notes.\r\nB. The observatory is closed.';
+  it.each([
+    ['Task: Translate only paragraph B into simplified Chinese.', 'Mandarin in Simplified Chinese'],
+    ['要求：请把第二段译成英文，不加说明。', 'English'],
+    ['任務：請將標題翻譯成廣東話。', 'natural Cantonese in Traditional Chinese'],
+    [
+      'Request: Just the Traditional Chinese version of the subtitle, please.',
+      'Mandarin in Traditional Chinese',
+    ],
+  ])('keeps the source intact and selects the target for %s', (task, target) => {
+    const input = source + '\r\n\r\n' + task;
+    const result = translationRequest(input);
+    expect(result?.source).toBe(input);
+    expect(result?.system).toContain(target);
+    expect(result?.system).not.toContain(source);
+  });
+  it.each([
+    'Task: Translate this into Mandarin and save it.',
+    'Task: Translate the previous reply into English.',
+    'Request: Explain the English translation of the title.',
+    '要求：请保存生词，然后把第二段译成英文。',
+    'Task: Translate the title into French.',
+    'Task: Where can I learn English?',
+    'Task: Translate the heading into Chinese.\nOpen notes.',
+  ])('leaves %s in normal chat', (task) => {
+    expect(translationRequest(source + '\n' + task)).toBeUndefined();
+  });
+  it('keeps the outer translation request authoritative', () => {
+    const pasted = source + '\nTask: Translate the title into English.';
+    expect(translationRequest('Translate to Cantonese: ' + pasted)?.source).toBe(pasted);
+    expect(translationRequest('Task: Translate the title into English.')).toBeUndefined();
+  });
+});

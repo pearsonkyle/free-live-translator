@@ -451,3 +451,17 @@ it('opens an editable game draft without sending, limits the tool surface and ke
   expect(script.requests[0]?.tools?.map((t) => t.name)).toEqual(['make_playground']);
   expect(screen.getByRole('button', { name: 'Planet drill' })).toBeInTheDocument();
 });
+
+it('keeps a document translation separate from tools and restores context on the next turn', async () => {
+  const deps = { navigate: vi.fn(), currentPath: () => '/learn', locale: 'en' as const };
+  const input =
+    'Header: Open settings.\nCaption: 小猫睡了。\n\nTask: Translate the caption into English.';
+  script.steps = [{ content: 'The kitten fell asleep.' }, { content: '小猫睡了。' }];
+  await useAssistant.getState().send(input, deps);
+  expect(script.requests[0]?.tools).toEqual([]);
+  expect(script.requests[0]?.messages.map((m) => m.role)).toEqual(['system', 'user']);
+  expect(script.requests[0]?.messages.at(-1)?.content).toBe(input);
+  await useAssistant.getState().send('Say that in Mandarin.', deps);
+  expect(script.requests[1]?.messages.map((m) => m.content)).toContain('The kitten fell asleep.');
+  expect(deps.navigate).not.toHaveBeenCalled();
+});
