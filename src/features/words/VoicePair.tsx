@@ -1,3 +1,5 @@
+import { PracticeVoices } from './PracticeVoices';
+import { canCompare } from './practiceAudio';
 import type { JSX } from 'react';
 import { SpeakerGlyph } from '../../design/SpeakerGlyph';
 import { useLocale } from '../../i18n/context';
@@ -19,7 +21,8 @@ export function VoicePair({
   const en = locale === 'en';
   const trad = locale === 'zh-Hant';
   const mandarin = language === 'mandarin';
-  const paired = mandarin && voice.castReady;
+  if (mandarin && canCompare(text, reading, voice.castReady))
+    return <PracticeVoices text={text} reading={reading} />;
   const available = voice.canSpeak(language, text, reading);
   const label = mandarin ? t.mandarin : t.cantonese;
   return (
@@ -30,42 +33,22 @@ export function VoicePair({
         className="btn"
         disabled={!available}
         onClick={() => {
-          if (paired) voice.speak(text, language, 1, undefined, undefined, reading, 1, 6);
-          else voice.speak(text, language, 1, undefined, undefined, reading);
+          voice.speak(text, language, 1, undefined, undefined, reading);
         }}
       >
         <SpeakerGlyph />
-        {en ? (paired ? 'Female' : 'Original') : paired ? (trad ? '女聲' : '女声') : '原音'}
+        {en ? 'Original' : '原音'}
       </button>
       <button
         type="button"
         className="btn"
         disabled={!available}
         onClick={() => {
-          voice.speak(
-            text,
-            language,
-            1,
-            undefined,
-            undefined,
-            reading,
-            paired ? 1 : 0.81,
-            paired ? 10 : undefined,
-          );
+          voice.speak(text, language, 1, undefined, undefined, reading, 0.81, undefined);
         }}
       >
         <SpeakerGlyph />
-        {en
-          ? paired
-            ? 'Male'
-            : 'Lower · simulated'
-          : paired
-            ? trad
-              ? '男聲'
-              : '男声'
-            : trad
-              ? '低音 · 模擬'
-              : '低音 · 模拟'}
+        {en ? 'Lower · simulated' : trad ? '低音 · 模擬' : '低音 · 模拟'}
       </button>
     </div>
   );

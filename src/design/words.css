@@ -738,3 +738,28 @@
       box-shadow 150ms ease-out;
   }
 }
+
+.practice-voices {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.4rem;
+  width: min(100%, 31rem);
+  margin-inline: auto;
+  text-align: center;
+}
+.practice-choices {
+  display: grid;
+  gap: 0.4rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container (min-width: 28rem) {
+  .practice-choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.practice-choices .btn {
+  min-height: 44px;
+  gap: 0.3rem;
+  padding: 0.4rem 0.25rem;
+  font-size: 0.92rem;
+}

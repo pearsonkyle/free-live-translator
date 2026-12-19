@@ -1,3 +1,5 @@
+import { practiceRecording } from '../words/practiceAudio';
+import { PracticeVoices } from '../words/PracticeVoices';
 import { useLocation } from 'react-router';
 import { useRef, useState, type JSX } from 'react';
 import { useSettings } from '../../app/settings';
@@ -243,15 +245,22 @@ export default function TonesPage(): JSX.Element {
   };
 
   const done = at >= items.length;
-  const reading =
+  const codeFor = (readings: string[]) =>
     system === 'mandarin'
-      ? entry?.readings
+      ? readings
           .map((s) => {
             const { base, tone } = readSyllable(s);
             return base + String(tone);
           })
           .join(' ')
       : undefined;
+  const reading = codeFor(entry?.readings ?? []);
+  const listen = (text: string, code: string | undefined, rate: number) => {
+    player.stop();
+    const demo = speech === 'mandarin' ? practiceRecording(text, code) : undefined;
+    if (demo) voice.speak(text, speech, rate, undefined, undefined, code, 1, undefined, demo);
+    else voice.speak(text, speech, rate, undefined, undefined, code);
+  };
   const canListen = voice.canSpeak(speech, entry?.text, reading);
   const selectSound = (index: number) => {
     voice.stop();
@@ -262,10 +271,8 @@ export default function TonesPage(): JSX.Element {
     setNotice('');
     const selected = items[index];
     if (!selected) return;
-    const syllable = readSyllable(selected.readings[0] ?? '');
-    const code = system === 'mandarin' ? syllable.base + String(syllable.tone) : undefined;
-    if (voice.canSpeak(speech, selected.text, code))
-      voice.speak(selected.text, speech, 1, undefined, undefined, code);
+    const code = codeFor(selected.readings);
+    if (voice.canSpeak(speech, selected.text, code)) listen(selected.text, code, 1);
   };
   const drawn = result ? chartContours(result, system) : [];
   const chartSyllables =
@@ -357,14 +364,22 @@ export default function TonesPage(): JSX.Element {
                 <span className="muted">{entry.gloss}</span>
               </div>
 
+              <PracticeVoices
+                text={entry.text}
+                language={speech}
+                reading={reading}
+                disabled={busy}
+                beforePlay={() => {
+                  player.stop();
+                }}
+              />
               <div className="row wrap sound-controls">
                 <button
                   type="button"
                   className="btn ghost"
                   disabled={!canListen || busy}
                   onClick={() => {
-                    player.stop();
-                    voice.speak(entry.text, speech, 0.8, undefined, undefined, reading);
+                    listen(entry.text, reading, 0.8);
                   }}
                 >
                   {t.tones.listen}

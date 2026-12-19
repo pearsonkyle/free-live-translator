@@ -1,3 +1,4 @@
+import { PracticeVoices } from '../words/PracticeVoices';
 import { useMemo, useRef, useState, type JSX } from 'react';
 import { useSettings } from '../../app/settings';
 import type { LessonLang } from '../../content/course';
@@ -211,6 +212,7 @@ export default function ShadowPage(): JSX.Element {
             <p>{line.en}</p>
           </details>
 
+          <PracticeVoices text={line.zh} language={text.voice} disabled={busy || recognising} />
           <div className="row wrap">
             <button
               type="button"

@@ -1,3 +1,5 @@
+import { useVoice } from '../words/voiceContext';
+import { PracticeVoices } from '../words/PracticeVoices';
 import { useState, type JSX } from 'react';
 import { useSettings } from '../../app/settings';
 import { db } from '../../data/db';
@@ -35,6 +37,7 @@ export function SpeakAnswer({
 }): JSX.Element {
   const t = useSpeakMessages();
   const settings = useSettings();
+  const voice = useVoice();
   const system = question.system === 'jyutping' ? 'cantonese' : 'mandarin';
   const written = readingTones(question.reading);
   const tones = system === 'mandarin' ? spokenWordTones(question.word, written) : written;
@@ -92,6 +95,12 @@ export function SpeakAnswer({
         }))}
         label={t.tones.chart(syllables.length)}
       />
+      <PracticeVoices
+        text={question.word}
+        language={system}
+        reading={question.reading}
+        disabled={busy}
+      />
       <div className="row wrap">
         {busy ? (
           <button type="button" className="btn" onClick={recorder.stop}>
@@ -103,6 +112,7 @@ export function SpeakAnswer({
             className="btn"
             onClick={() => {
               setHeardNothing(false);
+              voice.stop();
               recorder.start();
             }}
           >

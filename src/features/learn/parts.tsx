@@ -1,3 +1,4 @@
+import { PracticeVoices } from '../words/PracticeVoices';
 import { useState, type JSX } from 'react';
 import { useSettings } from '../../app/settings';
 import type { CourseWord, Example, Grammar, Note } from '../../content/course';
@@ -128,6 +129,7 @@ export function WordCard({ word, lesson }: { word: CourseWord; lesson: LessonTex
         <SpeakButton text={lesson.written(word)} lesson={lesson} reading={word.pinyin} />
       </div>
       <p className="word-gloss">{word.gloss}</p>
+      <PracticeVoices text={word.word} language={lesson.voice} reading={word.pinyin} />
       {word.note && <p className="muted small">{lesson.display(word.note)}</p>}
     </div>
   );

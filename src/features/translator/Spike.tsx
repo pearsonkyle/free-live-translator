@@ -501,6 +501,23 @@ export function Spike({
     },
   });
   const { speak, playAudio, isOutputActive, unlock: unlockAudio } = speech;
+  const playLocalLine = useCallback(
+    (key: number, file: string, speed: number, live: () => void) => {
+      playAudio(
+        key,
+        async () => {
+          const response = await fetch(file);
+          if (!response.ok) throw new Error('Missing voice recording');
+          const sampleRate = 24000;
+          const samples = await decodeAudio(await response.arrayBuffer(), sampleRate);
+          if (!samples.length) throw new Error('Empty recording');
+          return { samples: timeStretch(samples, sampleRate, speed), sampleRate };
+        },
+        live,
+      );
+    },
+    [playAudio],
+  );
   const readAsMo = useCallback(
     (key: number, text: string, language: SpokenLanguage, speed = 1) => {
       if (language !== 'mandarin') {
@@ -516,20 +533,9 @@ export function Spike({
         live();
         return;
       }
-      playAudio(
-        key,
-        async () => {
-          const response = await fetch(file);
-          if (!response.ok) throw new Error('Missing Mo recording');
-          const sampleRate = 24000;
-          const samples = await decodeAudio(await response.arrayBuffer(), sampleRate);
-          if (!samples.length) throw new Error('Empty recording');
-          return { samples: timeStretch(samples, sampleRate, speed), sampleRate };
-        },
-        live,
-      );
+      playLocalLine(key, file, speed, live);
     },
-    [speak, playAudio],
+    [speak, playLocalLine],
   );
   const readAloudRef = useRef(speech.readAloud);
   useEffect(() => {
@@ -617,14 +623,18 @@ export function Spike({
       // The translator reads with its own voice, already loaded.
       hasRecording: () => false,
       castReady: speech.voices.some((v) => v.voice.id === 'zh-cast' && v.status.state === 'stored'),
-      speak: (text, language, rate, _end, _start, _reading, pitch, sid) => {
+      speak: (text, language, rate, _end, _start, _reading, pitch, sid, recording) => {
         unlockAudio();
-        speak(LOOKUP_KEY, text, language, rate, pitch, sid);
+        const live = () => {
+          speak(LOOKUP_KEY, text, language, rate, pitch, sid);
+        };
+        if (typeof recording === 'string') playLocalLine(LOOKUP_KEY, recording, rate ?? 1, live);
+        else live();
       },
       stop: stopSpeech,
       speaking: speechReading?.key === LOOKUP_KEY,
     }),
-    [speech.voices, voiceFor, unlockAudio, speak, stopSpeech, speechReading],
+    [speech.voices, voiceFor, unlockAudio, speak, playLocalLine, stopSpeech, speechReading],
   );
 
   useEffect(() => {

@@ -142,3 +142,26 @@ Licences: the Piper voices come from the Piper project (Lessac: Blizzard 2013
 data; Ryan: RyanSpeech), Huayan's training data has no stated licence, and
 Xiaomai is a community VITS model. They are fine for personal use; check
 before any public or commercial release.
+
+## Mandarin practice voices
+
+The Pinyin and tone drills use four AISHELL-3 speaker IDs (6, 13, 10, 58).
+The app caches the MP3s with its service worker. Lesson cards, exercises,
+review answers and word details reuse a file only for a matching reading.
+The optional Mandarin cast provides live synthesis for other text.
+The examples are synthetic. Tone changes apply to the spoken form while
+the lookup key retains the dictionary reading.
+
+To rebuild from the repository root, use Python 3.10+, NumPy, sherpa-onnx,
+praat-parselmouth and ffmpeg with an extracted vits-icefall-zh-aishell3 model.
+
+```sh
+python scripts/sounds/drill-voices.py /path/to/vits-icefall-zh-aishell3 --resume
+```
+
+With `--resume`, the script checks existing files and renders missing ones.
+Omit it to regenerate all takes when changing the lexicon, tones or speakers.
+Commit the MP3s and `src/features/words/drillReadings.json` together.
+The script checks decoded levels and duration, then measures the isolated
+syllables' pitch contours after [Praat pitch adjustment](https://parselmouth.readthedocs.io/en/stable/examples/pitch_manipulation.html).
+Listen to connected speech separately to assess diction, rhythm and tone changes.

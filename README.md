@@ -96,7 +96,11 @@ The [MCP v1 evaluation](eval/mcp-v1/) checks which tool and arguments a model pr
 ## Practise a sound
 
 Open **Explore → Pinyin sounds**. Pick a pair such as **lù / lǜ**.
-Listen to each example, read the mouth-position tip, then choose **Say it**.
+Use **Compare Mandarin voices** to listen to two female and two male examples.
+All 49 Mandarin drill words include four synthesized examples that work offline
+after the app finishes caching. For other words and shadowing lines, install
+the AISHELL-3 voice pack to compare speakers. Read the mouth-position tip,
+then choose **Say it**.
 Replay your recording and compare your pitch with the dashed target. The
 score measures tone shape only. **Spectrogram** shows the energy in each
 frequency band over time. Move the slider to inspect your pitch in Hz.
@@ -299,11 +303,11 @@ Reduced motion keeps the scene still. All scenes use the retro anime renderer.
 
 ## Listen, write and check
 
-Look up **咖啡** and compare **Female** and **Male** after the Mandarin voices
+Look up **咖啡** and compare the four voices after the Mandarin voices
 are saved. **Save word** puts the word in My Words, where you can schedule review.
 Synthetic voices can flatten individual tones or choose a different reading for
 a character in isolation. Cantonese uses one speaker with a simulated lower
-option. The same fallback is available while the Mandarin cast downloads.
+option. Words outside the bundled drills use this fallback while the Mandarin cast downloads.
 
 In [Guided writing](https://pearsonkyle.github.io/learn-chinese-for-free/write/好), draw the strokes in any order. A miss shows the closest unfinished stroke for one second. Miss it again and the guide stays until you draw it correctly. [Start at the dot](docs/images/guided-writing.png). **Trace** and **From memory** still grade stroke order.
 

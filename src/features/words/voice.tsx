@@ -1,3 +1,4 @@
+import { practiceRecording } from './practiceAudio';
 import { wordWindow } from '../../engines/voice/timing';
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
 import { contentStore } from '../../content/store';
@@ -131,7 +132,9 @@ export function VoiceProvider({
 
   const canSpeak = useCallback(
     (language: ChineseVoice | 'en', text?: string, reading?: string) =>
-      (language === 'mandarin' && text !== undefined && hasRecording(text, reading)) ||
+      (language === 'mandarin' &&
+        text !== undefined &&
+        (hasRecording(text, reading) || !!practiceRecording(text, reading))) ||
       voiceFor(language) !== null ||
       pickSystemVoice(systemVoices, language) !== null,
     [hasRecording, voiceFor, systemVoices],
@@ -154,7 +157,7 @@ export function VoiceProvider({
       wordReading?: string,
       pitch = 1,
       sid?: number,
-      recording?: Recording,
+      requestedRecording?: Recording,
       onUnavailable?: () => void,
     ) => {
       stop();
@@ -203,6 +206,16 @@ export function VoiceProvider({
         setSystemSpeaking(true);
         synthesis.speak(utterance);
       };
+      const recording =
+        requestedRecording ??
+        (language === 'mandarin' &&
+        sid === undefined &&
+        pitch === 1 &&
+        !sounds?.find(text, wordReading) &&
+        !voiceFor(language) &&
+        !pickSystemVoice(systemVoices, language)
+          ? practiceRecording(text, wordReading)
+          : undefined);
       if (recording) {
         pendingRef.current = { key, started: false, onEnd, onStart };
         playAudio(key, async () => {

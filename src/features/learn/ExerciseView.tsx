@@ -1,3 +1,4 @@
+import { PracticeVoices } from '../words/PracticeVoices';
 import {
   useEffect,
   useEffectEvent,
@@ -86,9 +87,13 @@ function Prompt({
   const voice = useVoice();
   const autoPlayed = useRef(false);
   const playListen = useEffectEvent(() => {
-    if (exercise.type === 'listen' && !autoPlayed.current && voice.canSpeak(lesson.voice)) {
+    if (
+      exercise.type === 'listen' &&
+      !autoPlayed.current &&
+      voice.canSpeak(lesson.voice, exercise.word, word?.word.pinyin)
+    ) {
       autoPlayed.current = true;
-      voice.speak(lesson.display(exercise.word), lesson.voice);
+      voice.speak(exercise.word, lesson.voice, 1, undefined, undefined, word?.word.pinyin);
     }
   });
   useEffect(() => {
@@ -151,9 +156,10 @@ function Prompt({
     case 'listen':
       return (
         <div className="row wrap">
-          <SpeakButton text={lesson.display(exercise.word)} lesson={lesson} big />
+          <SpeakButton text={exercise.word} reading={word?.word.pinyin} lesson={lesson} big />
           <SpeakButton
-            text={lesson.display(exercise.word)}
+            text={exercise.word}
+            reading={word?.word.pinyin}
             lesson={lesson}
             rate={0.7}
             label={t.playSlowly}
@@ -559,6 +565,12 @@ export function ExerciseView({
         {promptTitle(exercise, word, t, lesson)}
       </h2>
       <Prompt exercise={exercise} lesson={lesson} word={word} t={t} selected={selected} />
+      {(exercise.type === 'listen' || exercise.type === 'meaning') && (
+        <PracticeVoices text={exercise.word} language={lesson.voice} reading={word?.word.pinyin} />
+      )}
+      {exercise.type === 'tone' && exercise.char && (
+        <PracticeVoices text={exercise.char} language={lesson.voice} reading={exercise.syllable} />
+      )}
 
       {question.kind === 'pick' && (
         <PickAnswers

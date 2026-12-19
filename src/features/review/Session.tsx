@@ -1,3 +1,4 @@
+import { PracticeVoices } from '../words/PracticeVoices';
 import { useEffect, useMemo, useEffectEvent, useRef, useState, type JSX } from 'react';
 import { clock } from '../../lib/clock';
 import { useLocale } from '../../i18n/context';
@@ -489,6 +490,9 @@ export function Session({
           onBeforeOpen={voice.stop}
           onWritten={written}
         />
+        {state.revealed && (
+          <PracticeVoices text={info.spoken} language={voiceFor} reading={info.romanisation} />
+        )}
         {state.revealed && (
           <div className="row tight wrap review-card-actions">
             <button
