@@ -18,9 +18,10 @@ export async function saveNote(
   database: LearnDatabase,
   note: NewNote,
   now: number,
+  suffix = Math.random().toString(36).slice(2, 7),
 ): Promise<NoteRow> {
   const row: NoteRow = {
-    id: `note-${now.toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+    id: `note-${now.toString(36)}-${suffix}`,
     title: note.title.trim().slice(0, MAX_TITLE) || 'Note',
     body: note.body.trim().slice(0, MAX_BODY),
     diagrams: note.diagrams.slice(0, MAX_DIAGRAMS),

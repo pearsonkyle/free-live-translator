@@ -13,6 +13,7 @@ import type { ToolContext } from '../../src/ai/tools';
 import type { ChatMessage } from '../../src/ai/types';
 import { translationRequest } from '../../src/ai/translationRequest';
 import { LearnDatabase } from '../../src/data/db';
+import { fixtureNoteIds } from './fixtureNoteIds';
 import { fileContentStore } from '../../mcp/fileContent';
 
 const pairs = [
@@ -210,6 +211,7 @@ it.skipIf(!url)(
     ]);
     for (const [track, turns] of [...(only ? [] : original), ...dialogues]) {
       const database = new LearnDatabase('mo-tutor-' + String(Math.random()));
+      const noteSuffix = fixtureNoteIds();
       try {
         const script = track === 'mandarin' ? 'simplified' : 'traditional';
         const ctx: ToolContext = {
@@ -217,6 +219,7 @@ it.skipIf(!url)(
           dictionary: () => Promise.resolve(dictionary),
           settings: () => ({ track, script }),
           now: () => Date.UTC(2026, 11, 12),
+          noteSuffix,
           navigate: () => {},
           currentPath: () => '/learn',
           source: 'assistant',

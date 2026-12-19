@@ -3,6 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, it } from 'vitest';
 import { fileContentStore } from '../../mcp/fileContent';
 import { LearnDatabase } from '../../src/data/db';
+import { fixtureNoteIds } from './fixtureNoteIds';
 import { ServerProvider } from '../../src/ai/client';
 import { DEFAULT_AI, toolsOff } from '../../src/ai/config';
 import { runTurn } from '../../src/ai/conversation';
@@ -28,6 +29,7 @@ it.skipIf(!url)(
     const rows = [];
     for (const place of ['app', 'mcp'] as const) {
       const database = new LearnDatabase('mo-thread-' + String(Math.random()));
+      const noteSuffix = fixtureNoteIds();
       try {
         const visits: string[] = [];
         const settings = { track: 'mandarin', script: 'simplified' } as const;
@@ -36,6 +38,7 @@ it.skipIf(!url)(
           dictionary: () => Promise.resolve(dictionary),
           settings: () => settings,
           now: () => Date.UTC(2026, 10, 5),
+          noteSuffix,
           currentPath: () => '/learn',
           source: place === 'app' ? 'assistant' : 'mcp',
           ...(place === 'app' ? { navigate: (page: string) => visits.push(page) } : {}),

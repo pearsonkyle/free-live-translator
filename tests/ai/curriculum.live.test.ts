@@ -8,6 +8,7 @@ import { stateCard, systemPrompt, withState } from '../../src/ai/prompt';
 import { runTool, type ToolContext } from '../../src/ai/tools';
 import { toolDefinitions } from '../../src/ai/toolspec';
 import { LearnDatabase } from '../../src/data/db';
+import { fixtureNoteIds } from './fixtureNoteIds';
 import { markedWord } from '../../src/engines/romanise/pinyin';
 
 function required<T>(value: T | null | undefined): T {
@@ -101,6 +102,7 @@ it.skipIf(!out)(
       }
     }
     const db = new LearnDatabase('mo-curriculum-' + String(Math.random()));
+    const noteSuffix = fixtureNoteIds();
     const output: string[] = [];
     let settings: { track: 'mandarin' | 'cantonese'; script: 'simplified' | 'traditional' } = {
       track: 'mandarin',
@@ -143,6 +145,7 @@ it.skipIf(!out)(
           dictionary: () => Promise.resolve(dictionary),
           settings: () => settings,
           now: () => Date.UTC(2026, 10, 5),
+          noteSuffix,
           currentPath: () => page,
           source: place === 'app' ? 'assistant' : 'mcp',
           ...(place === 'app'

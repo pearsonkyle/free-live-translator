@@ -6,6 +6,7 @@ import { runTool, type ToolContext } from '../../src/ai/tools';
 import { LearnDatabase, type NoteRow } from '../../src/data/db';
 import { noteDiagrams, noteMarkdown } from '../../src/data/notes';
 import { cardId, newCardRow } from '../../src/engines/srs/srs';
+import { fixtureNoteIds } from './fixtureNoteIds';
 import { fixtureDictionary } from '../engines/fixtures';
 
 const DAY = 86_400_000;
@@ -198,6 +199,25 @@ describe('runTool', () => {
     const english = await runTool('lookup_word', '{"word":"tea"}', context());
     expect(english.summary).toMatch(/^Chinese words for “tea”: 茶 chá = tea/);
     expect((await runTool('lookup_word', '{"word":"zzqx"}', context())).ok).toBe(false);
+  });
+
+  it('replays the same note IDs and keeps simultaneous saves distinct', async () => {
+    const savePair = async () => {
+      const ctx = context({ noteSuffix: fixtureNoteIds() });
+      const save = (title: string) =>
+        runTool('make_note', JSON.stringify({ title, body: '你好' }), ctx);
+      const first = await save('A');
+      const second = await save('B');
+      const notes = await database.notes.toArray();
+      expect(notes).toHaveLength(2);
+      expect(first.result).toMatchObject({ saved: notes[0]?.id });
+      expect(second.result).toMatchObject({ saved: notes[1]?.id });
+      await first.undo?.();
+      expect(await database.notes.count()).toBe(1);
+      await second.undo?.();
+      return [first.result, second.result];
+    };
+    expect(await savePair()).toEqual(await savePair());
   });
 
   it('saves a note with the diagrams that pass, and leaves out the rest', async () => {

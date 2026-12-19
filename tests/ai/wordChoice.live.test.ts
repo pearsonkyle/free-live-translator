@@ -7,6 +7,7 @@ import { toolDefinitions } from '../../src/ai/toolspec';
 import type { ToolContext } from '../../src/ai/tools';
 import type { ChatMessage } from '../../src/ai/types';
 import { LearnDatabase } from '../../src/data/db';
+import { fixtureNoteIds } from './fixtureNoteIds';
 import { fileContentStore } from '../../mcp/fileContent';
 import { recentPair, wordChoice } from '../../src/features/assistant/wordChoice';
 
@@ -34,11 +35,13 @@ it.skipIf(!url)(
     });
     const dictionary = await fileContentStore('public/content').dictionary();
     const database = new LearnDatabase('choice-' + String(Math.random()));
+    const noteSuffix = fixtureNoteIds();
     const ctx: ToolContext = {
       database,
       dictionary: () => Promise.resolve(dictionary),
       settings: () => ({ track: 'mandarin', script: 'simplified' }),
       now: () => 0,
+      noteSuffix,
       navigate: () => {},
       currentPath: () => '/learn',
       source: 'assistant',

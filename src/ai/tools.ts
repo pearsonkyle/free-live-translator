@@ -40,6 +40,8 @@ export interface ToolContext {
   dictionary: () => Promise<Dictionary>;
   settings: () => Pick<Settings, 'track' | 'script'>;
   now: () => number;
+  /** Optional deterministic ID suffix for isolated benchmark databases. */
+  noteSuffix?: () => string;
   /** Moves the app to a page; absent outside the browser. */
   navigate?: (path: string) => void;
   /** The page the learner is on, to come back to with Undo. */
@@ -609,6 +611,7 @@ const handlers: Record<ToolName, Handler> = {
       ctx.database,
       { title, body, diagrams: kept, source: ctx.source },
       ctx.now(),
+      ctx.noteSuffix?.(),
     );
     const pictures = kept.length
       ? ` with ${String(kept.length)} diagram${kept.length > 1 ? 's' : ''}`

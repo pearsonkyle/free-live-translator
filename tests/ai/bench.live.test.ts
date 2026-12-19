@@ -9,6 +9,7 @@ import { toolDefinitions } from '../../src/ai/toolspec';
 import type { ToolContext } from '../../src/ai/tools';
 import { AiError } from '../../src/ai/types';
 import { LearnDatabase, type NoteRow } from '../../src/data/db';
+import { fixtureNoteIds } from './fixtureNoteIds';
 import { checkDiagram } from '../../src/ai/diagram';
 import type { Dictionary } from '../../src/engines/dictionary/dictionary';
 import { cardId, newCardRow } from '../../src/engines/srs/srs';
@@ -288,6 +289,7 @@ describe.skipIf(URL_ === '')(`model benchmark: ${LABEL}`, () => {
           dictionary: () => Promise.resolve(dictionary),
           settings: () => ({ track: 'mandarin', script: 'simplified' }),
           now: () => NOW,
+          noteSuffix: fixtureNoteIds(),
           source: set === 'app' ? 'assistant' : 'mcp',
           ...(set === 'app'
             ? {

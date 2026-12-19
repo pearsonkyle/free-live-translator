@@ -3,6 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, it } from 'vitest';
 import { fileContentStore } from '../../mcp/fileContent';
 import { LearnDatabase } from '../../src/data/db';
+import { fixtureNoteIds } from './fixtureNoteIds';
 import { ServerProvider } from '../../src/ai/client';
 import { DEFAULT_AI, toolsOff } from '../../src/ai/config';
 import { runTurn } from '../../src/ai/conversation';
@@ -146,12 +147,14 @@ it.skipIf(!url)(
       const system = systemPrompt({ place, ...settings, locale: 'en' });
       for (const task of cases) {
         const database = new LearnDatabase('mo-workflow-' + String(Math.random()));
+        const noteSuffix = fixtureNoteIds();
         try {
           const visits: string[] = [];
           const ctx: ToolContext = {
             database,
             dictionary: () => Promise.resolve(dictionary),
             now: () => Date.UTC(2026, 11, 12),
+            noteSuffix,
             settings: () => settings,
             currentPath: () => '/learn',
             source: place === 'app' ? 'assistant' : 'mcp',
